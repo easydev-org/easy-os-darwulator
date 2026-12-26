@@ -62,6 +62,7 @@ public func NSStringFromSelector(_ s: Selector) -> String { "" }
 public func NSStringFromProtocol(_ p: Protocol) -> String { "" }
 public func NSSelectorFromString(_ s: String) -> Selector { Selector(bitPattern: 0) ?? OpaquePointer(bitPattern: 0)! }
 public func NSProtocolFromString(_ s: String) -> Protocol? { nil }
+public extension NSTask { enum TerminationReason: Int, Hashable { case exit = 1; case uncaughtSignal = 2 } }
 public typealias ObservableObject = Combine.ObservableObject
 public typealias Published = Combine.Published
 public typealias POSIXErrorCode = Int32
@@ -2299,6 +2300,11 @@ public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute {
 
 }
 
+public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field {
+    public typealias RawValue = Int
+
+}
+
 public extension AttributeScopes.FoundationAttributes.ImageURLAttribute {
     public typealias Value = URL
 
@@ -2403,6 +2409,11 @@ public extension AttributeScopes.FoundationAttributes.MeasurementAttribute {
 
 }
 
+public extension AttributeScopes.FoundationAttributes.MeasurementAttribute.Component {
+    public typealias RawValue = Int
+
+}
+
 public extension AttributeScopes.FoundationAttributes.MorphologyAttribute {
     public typealias Value = Morphology
 
@@ -2431,6 +2442,11 @@ public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.Num
 
 }
 
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.NumberPart {
+    public typealias RawValue = Int
+
+}
+
 public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute {
     public enum Symbol: Int, Hashable, Codable {
         case currency
@@ -2441,6 +2457,11 @@ public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.Sym
     }
 
     public typealias Value = AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol
+
+}
+
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol {
+    public typealias RawValue = Int
 
 }
 
@@ -2458,6 +2479,11 @@ public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribu
     public typealias ObjectiveCValue = NSString
 
     public typealias Value = AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component
+
+}
+
+public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component {
+    public typealias RawValue = String
 
 }
 
@@ -2497,6 +2523,9 @@ public extension AttributeScopes.FoundationAttributes.DateFieldAttribute {
 public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field {
+}
+
 public extension AttributeScopes.FoundationAttributes.ImageURLAttribute {
 }
 
@@ -2539,6 +2568,9 @@ public extension AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttr
 public extension AttributeScopes.FoundationAttributes.MeasurementAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.MeasurementAttribute.Component {
+}
+
 public extension AttributeScopes.FoundationAttributes.MorphologyAttribute {
 }
 
@@ -2548,10 +2580,19 @@ public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes {
 public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.NumberPart {
+}
+
 public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol {
+}
+
 public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component {
 }
 
 public extension AttributeScopes.FoundationAttributes.PresentationIntentAttribute {
@@ -2581,6 +2622,12 @@ public extension AttributeScopes.FoundationAttributes.DateFieldAttribute {
 public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field {
+}
+
+public extension AttributeScopes.FoundationAttributes.DurationFieldAttribute.Field {
+}
+
 public extension AttributeScopes.FoundationAttributes.ImageURLAttribute {
 }
 
@@ -2635,6 +2682,12 @@ public extension AttributeScopes.FoundationAttributes.MarkdownSourcePositionAttr
 public extension AttributeScopes.FoundationAttributes.MeasurementAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.MeasurementAttribute.Component {
+}
+
+public extension AttributeScopes.FoundationAttributes.MeasurementAttribute.Component {
+}
+
 public extension AttributeScopes.FoundationAttributes.MorphologyAttribute {
 }
 
@@ -2644,16 +2697,40 @@ public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes {
 public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.NumberPart {
+}
+
 public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol {
 }
 
 public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.NumberPart {
+}
+
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.NumberPartAttribute.NumberPart {
+}
+
 public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute {
 }
 
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol {
+}
+
+public extension AttributeScopes.FoundationAttributes.NumberFormatAttributes.SymbolAttribute.Symbol {
+}
+
 public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribute {
+}
+
+public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component {
+}
+
+public extension AttributeScopes.FoundationAttributes.PersonNameComponentAttribute.Component {
 }
 
 public extension AttributeScopes.FoundationAttributes.PresentationIntentAttribute {
@@ -2779,6 +2856,16 @@ public extension AttributedString.MarkdownParsingOptions {
         case inlineOnly
         case inlineOnlyPreservingWhitespace
     }
+
+}
+
+public extension AttributedString.MarkdownParsingOptions.FailurePolicy {
+    public typealias RawValue = Int
+
+}
+
+public extension AttributedString.MarkdownParsingOptions.InterpretedSyntax {
+    public typealias RawValue = Int
 
 }
 
@@ -2923,6 +3010,18 @@ public extension AttributedString.Runs.Index {
 public extension AttributedString.MarkdownParsingOptions {
 }
 
+public extension AttributedString.MarkdownParsingOptions.FailurePolicy {
+}
+
+public extension AttributedString.MarkdownParsingOptions.InterpretedSyntax {
+}
+
+public extension AttributedString.MarkdownParsingOptions.FailurePolicy {
+}
+
+public extension AttributedString.MarkdownParsingOptions.InterpretedSyntax {
+}
+
 public extension AttributedString.Runs {
 }
 
@@ -3053,7 +3152,15 @@ public extension ByteCountFormatStyle.Attributed {
 
 }
 
+public extension ByteCountFormatStyle.Style {
+    public typealias RawValue = Int
+
+}
+
 public extension ByteCountFormatStyle.Attributed {
+}
+
+public extension ByteCountFormatStyle.Style {
 }
 
 public extension ByteCountFormatter {
@@ -3140,6 +3247,11 @@ public extension Calendar.RecurrenceRule {
 
 }
 
+public extension Calendar.RecurrenceRule.Frequency {
+    public typealias RawValue = Int
+
+}
+
 public extension Calendar.RecurrenceRule.Month {
     public typealias IntegerLiteralType = Int
 
@@ -3148,7 +3260,13 @@ public extension Calendar.RecurrenceRule.Month {
 public extension Calendar.RecurrenceRule {
 }
 
+public extension Calendar.RecurrenceRule.Frequency {
+}
+
 public extension Calendar.RecurrenceRule.Month {
+}
+
+public extension Calendar.RecurrenceRule.Frequency {
 }
 
 public extension Calendar.RecurrenceRule.Month {
@@ -3319,6 +3437,26 @@ public extension Date.ISO8601FormatStyle {
         case colon
         case omitted
     }
+
+}
+
+public extension Date.ISO8601FormatStyle.DateSeparator {
+    public typealias RawValue = String
+
+}
+
+public extension Date.ISO8601FormatStyle.DateTimeSeparator {
+    public typealias RawValue = String
+
+}
+
+public extension Date.ISO8601FormatStyle.TimeSeparator {
+    public typealias RawValue = String
+
+}
+
+public extension Date.ISO8601FormatStyle.TimeZoneSeparator {
+    public typealias RawValue = String
 
 }
 
@@ -3609,6 +3747,30 @@ public extension Date.FormatStyle.Symbol.VerbatimHour {
 }
 
 public extension Date.ISO8601FormatStyle {
+}
+
+public extension Date.ISO8601FormatStyle.DateSeparator {
+}
+
+public extension Date.ISO8601FormatStyle.DateTimeSeparator {
+}
+
+public extension Date.ISO8601FormatStyle.TimeSeparator {
+}
+
+public extension Date.ISO8601FormatStyle.TimeZoneSeparator {
+}
+
+public extension Date.ISO8601FormatStyle.DateSeparator {
+}
+
+public extension Date.ISO8601FormatStyle.DateTimeSeparator {
+}
+
+public extension Date.ISO8601FormatStyle.TimeSeparator {
+}
+
+public extension Date.ISO8601FormatStyle.TimeZoneSeparator {
 }
 
 public extension Date.IntervalFormatStyle {
@@ -4158,6 +4320,15 @@ public extension IndexPath {
 
 }
 
+public extension IndexSet {
+    public typealias Indices = DefaultIndices<IndexSet>
+
+    public typealias Iterator = IndexingIterator<IndexSet>
+
+    public typealias SubSequence = Slice<IndexSet>
+
+}
+
 public extension IntegerFormatStyle {
     public struct Attributed: Hashable, Codable {
         public func hash(into hasher: inout Hasher) { fatalError() }
@@ -4362,6 +4533,22 @@ public extension ListFormatStyle {
 
 }
 
+public extension ListFormatStyle.ListType {
+    public typealias RawValue = Int
+
+}
+
+public extension ListFormatStyle.Width {
+    public typealias RawValue = Int
+
+}
+
+public extension ListFormatStyle.ListType {
+}
+
+public extension ListFormatStyle.Width {
+}
+
 public extension Locale {
     public struct Collation: Hashable, Codable {
         public func hash(into hasher: inout Hasher) { fatalError() }
@@ -4455,6 +4642,11 @@ public extension Locale.Currency {
 
 }
 
+public extension Locale.HourCycle {
+    public typealias RawValue = String
+
+}
+
 public extension Locale.MeasurementSystem {
     public typealias ExtendedGraphemeClusterLiteralType = String
 
@@ -4509,10 +4701,18 @@ public extension Locale.Variant {
 
 }
 
+public extension Locale.Weekday {
+    public typealias RawValue = String
+
+}
+
 public extension Locale.Collation {
 }
 
 public extension Locale.Currency {
+}
+
+public extension Locale.HourCycle {
 }
 
 public extension Locale.Language {
@@ -4553,6 +4753,9 @@ public extension Locale.Subdivision {
 }
 
 public extension Locale.Variant {
+}
+
+public extension Locale.Weekday {
 }
 
 public extension LocalizedStringResource {
@@ -4775,6 +4978,70 @@ public extension Morphology {
         case reflexive
     }
 
+}
+
+public extension Morphology.Definiteness {
+    public typealias RawValue = Int
+
+}
+
+public extension Morphology.Determination {
+    public typealias RawValue = Int
+
+}
+
+public extension Morphology.GrammaticalCase {
+    public typealias RawValue = Int
+
+}
+
+public extension Morphology.GrammaticalGender {
+    public typealias RawValue = Int
+
+}
+
+public extension Morphology.GrammaticalNumber {
+    public typealias RawValue = Int
+
+}
+
+public extension Morphology.GrammaticalPerson {
+    public typealias RawValue = Int
+
+}
+
+public extension Morphology.PartOfSpeech {
+    public typealias RawValue = Int
+
+}
+
+public extension Morphology.PronounType {
+    public typealias RawValue = Int
+
+}
+
+public extension Morphology.Definiteness {
+}
+
+public extension Morphology.Determination {
+}
+
+public extension Morphology.GrammaticalCase {
+}
+
+public extension Morphology.GrammaticalGender {
+}
+
+public extension Morphology.GrammaticalNumber {
+}
+
+public extension Morphology.GrammaticalPerson {
+}
+
+public extension Morphology.PartOfSpeech {
+}
+
+public extension Morphology.PronounType {
 }
 
 public extension NSAppleEventDescriptor {
@@ -5004,6 +5271,8 @@ public extension NSData {
         case zlib
     }
 
+    public typealias Indices = Range<Int>
+
     public struct ReadingOptions: OptionSet, Equatable {
         public let rawValue: UInt
         public init(rawValue: UInt) { self.rawValue = rawValue }
@@ -5043,6 +5312,8 @@ public extension NSData {
         public mutating func update(with newMember: Self) -> Self? { fatalError() }
         public var isEmpty: Bool { fatalError() }
     }
+
+    public typealias SubSequence = Slice<NSData>
 
     public struct WritingOptions: OptionSet, Equatable {
         public let rawValue: UInt
@@ -5919,6 +6190,11 @@ public extension PersonNameComponents.FormatStyle {
 
 }
 
+public extension PersonNameComponents.FormatStyle.Style {
+    public typealias RawValue = Int
+
+}
+
 public extension PersonNameComponents.ParseStrategy {
     public typealias ParseInput = String
 
@@ -5930,6 +6206,12 @@ public extension PersonNameComponents.AttributedStyle {
 }
 
 public extension PersonNameComponents.FormatStyle {
+}
+
+public extension PersonNameComponents.FormatStyle.Style {
+}
+
+public extension PersonNameComponents.FormatStyle.Style {
 }
 
 public extension PersonNameComponents.ParseStrategy {
@@ -6189,7 +6471,18 @@ public extension PresentationIntent.TableColumn {
 
 }
 
+public extension PresentationIntent.TableColumn.Alignment {
+    public typealias RawValue = Int
+
+}
+
 public extension PresentationIntent.TableColumn {
+}
+
+public extension PresentationIntent.TableColumn.Alignment {
+}
+
+public extension PresentationIntent.TableColumn.Alignment {
 }
 
 public extension ProcessInfo {
@@ -6415,6 +6708,11 @@ public extension URL.FormatStyle {
 
 }
 
+public extension URL.FormatStyle.Component {
+    public typealias RawValue = Int
+
+}
+
 public extension URL.ParseStrategy {
     public enum ComponentParseStrategy<Component>: Hashable, Codable where Component : Decodable, Component : Encodable, Component : Hashable, Component : Sendable {
         case defaultValue(Component)
@@ -6439,6 +6737,12 @@ public extension URL.AsyncBytes {
 }
 
 public extension URL.FormatStyle {
+}
+
+public extension URL.FormatStyle.Component {
+}
+
+public extension URL.FormatStyle.Component {
 }
 
 public extension URL.ParseStrategy {
@@ -6486,6 +6790,22 @@ public extension URLError {
         case expensive
     }
 
+}
+
+public extension URLError.BackgroundTaskCancelledReason {
+    public typealias RawValue = Int
+
+}
+
+public extension URLError.NetworkUnavailableReason {
+    public typealias RawValue = Int
+
+}
+
+public extension URLError.BackgroundTaskCancelledReason {
+}
+
+public extension URLError.NetworkUnavailableReason {
 }
 
 public extension URLQueryItem {

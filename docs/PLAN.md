@@ -4115,3 +4115,17 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 92.6%（15,154/16,367，apple-only 1,213，ours-only 2,008，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.6%；host 82/82；
   ABI 基线 44,713 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8n — enum RawValue / OptionSet ArrayLiteralElement+Element / IndexSet+NSData 集合别名 / NSTask.TerminationReason（Foundation 92.8%）
+
+- `FoundationSurfaceP28.swift`：为原始值 enum 补回 `RawValue` 别名（`AttributeScopes.*Field/Component`、
+  `Calendar.RecurrenceRule.Frequency`、`Date.ISO8601FormatStyle.*Separator`、`Locale.HourCycle/Weekday`、
+  `Morphology.*`、`ListFormatStyle.ListType/Width`、`URL.FormatStyle.Component`、`URLError.*Reason/Code` 等）；
+  为 `AttributedString.FormattingOptions/InterpolationOptions`、`ByteCountFormatStyle.Units`、`IndexPath`
+  补回 `ArrayLiteralElement`/`Element`；为 `IndexSet` 补回 `Indices`/`Iterator`/`SubSequence`，
+  `NSData` 补回 `Indices`/`SubSequence`；为 `NSTask` 补回 `TerminationReason` 枚举（`exit`/`uncaughtSignal`
+  及 `hashValue`/`init(rawValue:)`）；为原始值 enum 中带 `rawValue` 的 `description`/`debugDescription`
+  放开生成。
+- Conformance：**Foundation 92.8%（15,196/16,367，apple-only 1,171，ours-only 2,015，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.6%；host 82/82；
+  ABI 基线 44,755 符号；缺失顶层类型 3；全部门禁 PASS。

@@ -169400,6 +169400,16 @@
     "possessive"
    ]
   },
+  "s:10Foundation10MorphologyV11PronounTypeO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "Morphology",
+    "PronounType",
+    "RawValue"
+   ]
+  },
   "s:10Foundation10MorphologyV11PronounTypeO8personalyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -169466,6 +169476,16 @@
     "Morphology",
     "Definiteness",
     "indefinite"
+   ]
+  },
+  "s:10Foundation10MorphologyV12DefinitenessO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "Morphology",
+    "Definiteness",
+    "RawValue"
    ]
   },
   "s:10Foundation10MorphologyV12DefinitenessO8definiteyA2EmF": {
@@ -169625,6 +169645,16 @@
     "Morphology",
     "PartOfSpeech",
     "pronoun"
+   ]
+  },
+  "s:10Foundation10MorphologyV12PartOfSpeechO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "Morphology",
+    "PartOfSpeech",
+    "RawValue"
    ]
   },
   "s:10Foundation10MorphologyV12PartOfSpeechO8particleyA2EmF": {
@@ -169833,6 +169863,16 @@
     "independent"
    ]
   },
+  "s:10Foundation10MorphologyV13DeterminationO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "Morphology",
+    "Determination",
+    "RawValue"
+   ]
+  },
   "s:10Foundation10MorphologyV13DeterminationO8rawValueAESgSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -169969,6 +170009,16 @@
     "elative"
    ]
   },
+  "s:10Foundation10MorphologyV15GrammaticalCaseO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "Morphology",
+    "GrammaticalCase",
+    "RawValue"
+   ]
+  },
   "s:10Foundation10MorphologyV15GrammaticalCaseO8ablativeyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -170096,6 +170146,16 @@
     "neuter"
    ]
   },
+  "s:10Foundation10MorphologyV17GrammaticalGenderO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "Morphology",
+    "GrammaticalGender",
+    "RawValue"
+   ]
+  },
   "s:10Foundation10MorphologyV17GrammaticalGenderO8feminineyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -170173,6 +170233,16 @@
     "Morphology",
     "GrammaticalNumber",
     "plural"
+   ]
+  },
+  "s:10Foundation10MorphologyV17GrammaticalNumberO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "Morphology",
+    "GrammaticalNumber",
+    "RawValue"
    ]
   },
   "s:10Foundation10MorphologyV17GrammaticalNumberO8rawValueAESgSi_tcfc": {
@@ -170262,6 +170332,16 @@
     "Morphology",
     "GrammaticalPerson",
     "second"
+   ]
+  },
+  "s:10Foundation10MorphologyV17GrammaticalPersonO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "Morphology",
+    "GrammaticalPerson",
+    "RawValue"
    ]
   },
   "s:10Foundation10MorphologyV17GrammaticalPersonO8rawValueAESgSi_tcfc": {
@@ -198969,6 +199049,18 @@
     "value"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V9ComponentO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "MeasurementAttribute",
+    "Component",
+    "RawValue"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV011MeasurementB0V9ComponentO8rawValueAISgSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -199076,6 +199168,19 @@
     "SymbolAttribute",
     "Symbol",
     "percent"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O0G0O8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "SymbolAttribute",
+    "Symbol",
+    "RawValue"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V06SymbolB0O0G0O8currencyyA2KmF": {
@@ -199211,6 +199316,19 @@
     "NumberPartAttribute",
     "NumberPart",
     "integer"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O0eG0O8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "NumberFormatAttributes",
+    "NumberPartAttribute",
+    "NumberPart",
+    "RawValue"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV012NumberFormatD0V0e4PartB0O0eG0O8fractionyA2KmF": {
@@ -199493,6 +199611,18 @@
     "DurationFieldAttribute",
     "Field",
     "seconds"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O0F0O8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DurationFieldAttribute",
+    "Field",
+    "RawValue"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV013DurationFieldB0O0F0O8rawValueAISgSi_tcfc": {
@@ -200163,6 +200293,18 @@
     "PersonNameComponentAttribute",
     "Component",
     "nameSuffix"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O0G0O8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = String",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "PersonNameComponentAttribute",
+    "Component",
+    "RawValue"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV019PersonNameComponentB0O0G0O8nicknameyA2ImF": {
@@ -202685,6 +202827,16 @@
     "and"
    ]
   },
+  "s:10Foundation15ListFormatStyleV0B4TypeO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "ListFormatStyle",
+    "ListType",
+    "RawValue"
+   ]
+  },
   "s:10Foundation15ListFormatStyleV0B4TypeO8rawValueAEyxq__GSgSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -202795,6 +202947,16 @@
     "ListFormatStyle",
     "Width",
     "narrow"
+   ]
+  },
+  "s:10Foundation15ListFormatStyleV5WidthO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "ListFormatStyle",
+    "Width",
+    "RawValue"
    ]
   },
   "s:10Foundation15ListFormatStyleV5WidthO8rawValueAEyxq__GSgSi_tcfc": {
@@ -210075,6 +210237,17 @@
     "returnPartiallyParsedIfPossible"
    ]
   },
+  "s:10Foundation16AttributedStringV22MarkdownParsingOptionsV13FailurePolicyO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "AttributedString",
+    "MarkdownParsingOptions",
+    "FailurePolicy",
+    "RawValue"
+   ]
+  },
   "s:10Foundation16AttributedStringV22MarkdownParsingOptionsV13FailurePolicyO8rawValueAGSgSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -210148,6 +210321,17 @@
     "MarkdownParsingOptions",
     "InterpretedSyntax",
     "full"
+   ]
+  },
+  "s:10Foundation16AttributedStringV22MarkdownParsingOptionsV17InterpretedSyntaxO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "AttributedString",
+    "MarkdownParsingOptions",
+    "InterpretedSyntax",
+    "RawValue"
    ]
   },
   "s:10Foundation16AttributedStringV22MarkdownParsingOptionsV17InterpretedSyntaxO8rawValueAGSgSi_tcfc": {
@@ -227129,6 +227313,17 @@
     "center"
    ]
   },
+  "s:10Foundation18PresentationIntentV11TableColumnV9AlignmentO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "PresentationIntent",
+    "TableColumn",
+    "Alignment",
+    "RawValue"
+   ]
+  },
   "s:10Foundation18PresentationIntentV11TableColumnV9AlignmentO8rawValueAGSgSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -231046,6 +231241,16 @@
     "decimal"
    ]
   },
+  "s:10Foundation20ByteCountFormatStyleV0E0O8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "ByteCountFormatStyle",
+    "Style",
+    "RawValue"
+   ]
+  },
   "s:10Foundation20ByteCountFormatStyleV0E0O8rawValueAESgSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -233969,6 +234174,17 @@
     "FormatStyle",
     "Style",
     "medium"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV11FormatStyleV0F0O8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "PersonNameComponents",
+    "FormatStyle",
+    "Style",
+    "RawValue"
    ]
   },
   "s:10Foundation20PersonNameComponentsV11FormatStyleV0F0O8rawValueAGSgSi_tcfc": {
@@ -257901,6 +258117,17 @@
     "scheme"
    ]
   },
+  "s:10Foundation3URLV11FormatStyleV9ComponentO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "URL",
+    "FormatStyle",
+    "Component",
+    "RawValue"
+   ]
+  },
   "s:10Foundation3URLV11FormatStyleV9ComponentO8fragmentyA2GmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -264913,6 +265140,17 @@
     "space"
    ]
   },
+  "s:10Foundation4DateV18ISO8601FormatStyleV0B13TimeSeparatorO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = String",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "DateTimeSeparator",
+    "RawValue"
+   ]
+  },
   "s:10Foundation4DateV18ISO8601FormatStyleV0B13TimeSeparatorO8rawValueAGSgSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -264976,6 +265214,17 @@
     "ISO8601FormatStyle",
     "DateSeparator",
     "omitted"
+   ]
+  },
+  "s:10Foundation4DateV18ISO8601FormatStyleV0B9SeparatorO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = String",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "DateSeparator",
+    "RawValue"
    ]
   },
   "s:10Foundation4DateV18ISO8601FormatStyleV0B9SeparatorO8rawValueAGSgSS_tcfc": {
@@ -265112,6 +265361,17 @@
     "omitted"
    ]
   },
+  "s:10Foundation4DateV18ISO8601FormatStyleV13TimeSeparatorO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = String",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "TimeSeparator",
+    "RawValue"
+   ]
+  },
   "s:10Foundation4DateV18ISO8601FormatStyleV13TimeSeparatorO8rawValueAGSgSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -265234,6 +265494,17 @@
     "ISO8601FormatStyle",
     "TimeZoneSeparator",
     "omitted"
+   ]
+  },
+  "s:10Foundation4DateV18ISO8601FormatStyleV17TimeZoneSeparatorO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = String",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "TimeZoneSeparator",
+    "RawValue"
    ]
   },
   "s:10Foundation4DateV18ISO8601FormatStyleV17TimeZoneSeparatorO8rawValueAGSgSS_tcfc": {
@@ -276881,6 +277152,16 @@
     "tuesday"
    ]
   },
+  "s:10Foundation6LocaleV7WeekdayO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = String",
+   "title": [
+    "Locale",
+    "Weekday",
+    "RawValue"
+   ]
+  },
   "s:10Foundation6LocaleV7WeekdayO8rawValueAESgSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -277712,6 +277993,16 @@
     "zeroToTwentyThree"
    ]
   },
+  "s:10Foundation6LocaleV9HourCycleO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = String",
+   "title": [
+    "Locale",
+    "HourCycle",
+    "RawValue"
+   ]
+  },
   "s:10Foundation6LocaleV9HourCycleO8rawValueAESgSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -277837,6 +278128,15 @@
    "title": [
     "NSData",
     "startIndex"
+   ]
+  },
+  "s:10Foundation6NSDataC11SubSequencea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias SubSequence = Slice<NSData>",
+   "title": [
+    "NSData",
+    "SubSequence"
    ]
   },
   "s:10Foundation6NSDataC11bytesNoCopy6length11deallocatorACSv_SiySv_SitcSgtcfc": {
@@ -279534,6 +279834,15 @@
     "Element"
    ]
   },
+  "s:10Foundation6NSDataC7Indicesa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Indices = Range<Int>",
+   "title": [
+    "NSData",
+    "Indices"
+   ]
+  },
   "s:10Foundation6NSDataC7flatMapySay7ElementQzGxs5UInt8VKXEKSTRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -280243,6 +280552,45 @@
    "title": [
     "NSTask",
     "qualityOfService"
+   ]
+  },
+  "s:10Foundation6NSTaskC17TerminationReasonO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum TerminationReason",
+   "title": [
+    "NSTask",
+    "TerminationReason"
+   ]
+  },
+  "s:10Foundation6NSTaskC17TerminationReasonO14uncaughtSignalyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case uncaughtSignal",
+   "title": [
+    "NSTask",
+    "TerminationReason",
+    "uncaughtSignal"
+   ]
+  },
+  "s:10Foundation6NSTaskC17TerminationReasonO4exityA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case exit",
+   "title": [
+    "NSTask",
+    "TerminationReason",
+    "exit"
+   ]
+  },
+  "s:10Foundation6NSTaskC17TerminationReasonO8rawValueAESgSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int)",
+   "title": [
+    "NSTask",
+    "TerminationReason",
+    "init(rawValue:)"
    ]
   },
   "s:10Foundation6NSTaskC18terminationHandleryycSgvp": {
@@ -286399,6 +286747,17 @@
     "monthly"
    ]
   },
+  "s:10Foundation8CalendarV14RecurrenceRuleV9FrequencyO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "Calendar",
+    "RecurrenceRule",
+    "Frequency",
+    "RawValue"
+   ]
+  },
   "s:10Foundation8CalendarV14RecurrenceRuleV9FrequencyO8minutelyyA2GmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -287284,6 +287643,15 @@
     "intersects(integersIn:)"
    ]
   },
+  "s:10Foundation8IndexSetV11SubSequencea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias SubSequence = Slice<IndexSet>",
+   "title": [
+    "IndexSet",
+    "SubSequence"
+   ]
+  },
   "s:10Foundation8IndexSetV11descriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -287590,6 +287958,15 @@
     "Element"
    ]
   },
+  "s:10Foundation8IndexSetV7Indicesa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Indices = DefaultIndices<IndexSet>",
+   "title": [
+    "IndexSet",
+    "Indices"
+   ]
+  },
   "s:10Foundation8IndexSetV7indexesACSaySiG_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -287624,6 +288001,15 @@
    "title": [
     "IndexSet",
     "isEmpty"
+   ]
+  },
+  "s:10Foundation8IndexSetV8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = IndexingIterator<IndexSet>",
+   "title": [
+    "IndexSet",
+    "Iterator"
    ]
   },
   "s:10Foundation8IndexSetV8contains10integersInSbAC_tF": {
@@ -291942,6 +292328,16 @@
     "constrained"
    ]
   },
+  "s:10Foundation8URLErrorV24NetworkUnavailableReasonO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "URLError",
+    "NetworkUnavailableReason",
+    "RawValue"
+   ]
+  },
   "s:10Foundation8URLErrorV24NetworkUnavailableReasonO8cellularyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -292109,6 +292505,16 @@
     "URLError",
     "BackgroundTaskCancelledReason",
     "insufficientSystemResources"
+   ]
+  },
+  "s:10Foundation8URLErrorV29BackgroundTaskCancelledReasonO8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = Int",
+   "title": [
+    "URLError",
+    "BackgroundTaskCancelledReason",
+    "RawValue"
    ]
   },
   "s:10Foundation8URLErrorV29BackgroundTaskCancelledReasonO8rawValueAESgSi_tcfc": {
@@ -303320,6 +303726,16 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation6NSTaskC17TerminationReasonO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "NSTask",
+    "TerminationReason",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation6StreamC11PropertyKeyV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -309731,6 +310147,16 @@
     "hashValue"
    ]
   },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation6NSTaskC17TerminationReasonO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSTask",
+    "TerminationReason",
+    "hashValue"
+   ]
+  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation6StreamC6StatusO": {
    "access": "public",
    "kind": "swift.property",
@@ -311268,6 +311694,16 @@
    "title": [
     "NSData",
     "CompressionAlgorithm",
+    "hash(into:)"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation6NSTaskC17TerminationReasonO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSTask",
+    "TerminationReason",
     "hash(into:)"
    ]
   },
