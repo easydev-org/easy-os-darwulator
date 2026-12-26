@@ -18850,3 +18850,27 @@ extension Date {
 extension UUID: Comparable {
     public static func < (lhs: UUID, rhs: UUID) -> Bool { fatalError() }
 }
+
+
+public extension URL {
+    func fragment(percentEncoded: Bool = true) -> String? { fatalError() }
+    func host(percentEncoded: Bool = true) -> String? { fatalError() }
+    func password(percentEncoded: Bool = true) -> String? { fatalError() }
+    func path(percentEncoded: Bool = true) -> String { fatalError() }
+    func query(percentEncoded: Bool = true) -> String? { fatalError() }
+    func user(percentEncoded: Bool = true) -> String? { fatalError() }
+    func resourceValues(forKeys keys: Set<URLResourceKey>) throws -> URLResourceValues { fatalError() }
+    static func resourceValues(forKeys keys: Set<URLResourceKey>, fromBookmarkData data: Data) -> URLResourceValues? { fatalError() }
+    func formatted<F>(_ format: F) -> F.FormatOutput where F : Foundation.FormatStyle, F.FormatInput == URL { fatalError() }
+}
+public extension NSURLComponents {
+    var scheme: String? { get { fatalError() } set { } }
+    var host: String? { get { fatalError() } set { } }
+    var port: NSNumber? { get { fatalError() } set { } }
+    var path: String? { get { fatalError() } set { } }
+    var query: String? { get { fatalError() } set { } }
+    var fragment: String? { get { fatalError() } set { } }
+    var string: String? { get { fatalError() } }
+    var url: URL? { get { fatalError() } }
+    var queryItems: [URLQueryItem]? { get { fatalError() } set { } }
+}

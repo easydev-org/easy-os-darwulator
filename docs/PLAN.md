@@ -4305,3 +4305,17 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.2%（15,752/16,367，apple-only 615，ours-only 2,151，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
   ABI 基线 45,503 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9c — URL 百分号编码方法 + NSURLComponents 属性视图（Foundation 96.4%）
+
+- `FoundationSurfaceP28.swift`：`URL` 补回 `fragment(percentEncoded:)`/`host(percentEncoded:)`/
+  `password(percentEncoded:)`/`path(percentEncoded:)`/`query(percentEncoded:)`/`user(percentEncoded:)`、
+  `resourceValues(forKeys:)`/`resourceValues(forKeys:fromBookmarkData:)`、`formatted(_:)`；
+  `NSURLComponents` 补回 `scheme`/`host`/`port`/`path`/`query`/`fragment`/`string`/`url`/`queryItems`
+  属性（共 18 项）。
+- 说明：`URL.deletingLastPathComponent()`/`deletingPathExtension()` 与现有同名属性冲突（`Foundation.swift:2860`），
+  未生成；`NSURL`/`NSOrderedSet`/`NSSet`/`NSDictionary` 的 `absoluteString`/`firstObject`/`allObjects`/`allKeys`
+  等同名属性与现有 `@objc func name()` 在同一模块冲突，仍需类体重构。
+- Conformance：**Foundation 96.4%（15,770/16,367，apple-only 597，ours-only 2,151，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
+  ABI 基线 45,521 符号；缺失顶层类型 2；全部门禁 PASS。

@@ -265116,6 +265116,24 @@
     "relativeString"
    ]
   },
+  "s:10Foundation3URLV14resourceValues7forKeys16fromBookmarkDataAA011URLResourceD0VSgShyAA0J3KeyVG_AA0I0VtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func resourceValues(forKeys keys: Set<URLResourceKey>, fromBookmarkData data: Data) -> URLResourceValues?",
+   "title": [
+    "URL",
+    "resourceValues(forKeys:fromBookmarkData:)"
+   ]
+  },
+  "s:10Foundation3URLV14resourceValues7forKeysAA011URLResourceD0VShyAA0G3KeyVG_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func resourceValues(forKeys keys: Set<URLResourceKey>) throws -> URLResourceValues",
+   "title": [
+    "URL",
+    "resourceValues(forKeys:)"
+   ]
+  },
   "s:10Foundation3URLV14resourceValuesAA011URLResourceD0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -265638,6 +265656,15 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation3URLV4host14percentEncodedSSSgSb_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func host(percentEncoded: Bool = true) -> String?",
+   "title": [
+    "URL",
+    "host(percentEncoded:)"
+   ]
+  },
   "s:10Foundation3URLV4hostSSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -265645,6 +265672,15 @@
    "title": [
     "URL",
     "host"
+   ]
+  },
+  "s:10Foundation3URLV4path14percentEncodedSSSb_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func path(percentEncoded: Bool = true) -> String",
+   "title": [
+    "URL",
+    "path(percentEncoded:)"
    ]
   },
   "s:10Foundation3URLV4pathSSvp": {
@@ -265665,6 +265701,15 @@
     "port"
    ]
   },
+  "s:10Foundation3URLV4user14percentEncodedSSSgSb_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func user(percentEncoded: Bool = true) -> String?",
+   "title": [
+    "URL",
+    "user(percentEncoded:)"
+   ]
+  },
   "s:10Foundation3URLV4userSSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -265681,6 +265726,15 @@
    "title": [
     "URL",
     "lines"
+   ]
+  },
+  "s:10Foundation3URLV5query14percentEncodedSSSgSb_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func query(percentEncoded: Bool = true) -> String?",
+   "title": [
+    "URL",
+    "query(percentEncoded:)"
    ]
   },
   "s:10Foundation3URLV5querySSSgvp": {
@@ -265782,6 +265836,15 @@
     "init(filePath:directoryHint:relativeTo:)"
    ]
   },
+  "s:10Foundation3URLV8fragment14percentEncodedSSSgSb_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fragment(percentEncoded: Bool = true) -> String?",
+   "title": [
+    "URL",
+    "fragment(percentEncoded:)"
+   ]
+  },
   "s:10Foundation3URLV8fragmentSSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -265789,6 +265852,15 @@
    "title": [
     "URL",
     "fragment"
+   ]
+  },
+  "s:10Foundation3URLV8password14percentEncodedSSSgSb_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func password(percentEncoded: Bool = true) -> String?",
+   "title": [
+    "URL",
+    "password(percentEncoded:)"
    ]
   },
   "s:10Foundation3URLV8passwordSSSgvp": {
@@ -265852,6 +265924,15 @@
    "title": [
     "URL",
     "formatted()"
+   ]
+  },
+  "s:10Foundation3URLV9formattedy12FormatOutputQzxAA0D5StyleRzAC0D5InputRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formatted<F>(_ format: F) -> F.FormatOutput where F : FormatStyle, F.FormatInput == URL",
+   "title": [
+    "URL",
+    "formatted(_:)"
    ]
   },
   "s:10Foundation3URLV9hashValueSivp": {
@@ -323933,6 +324014,15 @@
     "init()"
    ]
   },
+  "s:So15NSURLComponentsC10FoundationE10queryItemsSayAC12URLQueryItemVGSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var queryItems: [URLQueryItem]? { get set }",
+   "title": [
+    "NSURLComponents",
+    "queryItems"
+   ]
+  },
   "s:So15NSURLComponentsC10FoundationE11encodedHostSSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -324104,6 +324194,42 @@
     "init(url:resolvingAgainstBaseURL:)"
    ]
   },
+  "s:So15NSURLComponentsC10FoundationE3urlAC3URLVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var url: URL? { get }",
+   "title": [
+    "NSURLComponents",
+    "url"
+   ]
+  },
+  "s:So15NSURLComponentsC10FoundationE4hostSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var host: String? { get set }",
+   "title": [
+    "NSURLComponents",
+    "host"
+   ]
+  },
+  "s:So15NSURLComponentsC10FoundationE4pathSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var path: String? { get set }",
+   "title": [
+    "NSURLComponents",
+    "path"
+   ]
+  },
+  "s:So15NSURLComponentsC10FoundationE4portAC8NSNumberCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var port: NSNumber? { get set }",
+   "title": [
+    "NSURLComponents",
+    "port"
+   ]
+  },
   "s:So15NSURLComponentsC10FoundationE4userSSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -324113,6 +324239,24 @@
     "user"
    ]
   },
+  "s:So15NSURLComponentsC10FoundationE5querySSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var query: String? { get set }",
+   "title": [
+    "NSURLComponents",
+    "query"
+   ]
+  },
+  "s:So15NSURLComponentsC10FoundationE6schemeSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var scheme: String? { get set }",
+   "title": [
+    "NSURLComponents",
+    "scheme"
+   ]
+  },
   "s:So15NSURLComponentsC10FoundationE6string25encodingInvalidCharactersABSgSS_Sbtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -324120,6 +324264,24 @@
    "title": [
     "NSURLComponents",
     "init(string:encodingInvalidCharacters:)"
+   ]
+  },
+  "s:So15NSURLComponentsC10FoundationE6stringSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var string: String? { get }",
+   "title": [
+    "NSURLComponents",
+    "string"
+   ]
+  },
+  "s:So15NSURLComponentsC10FoundationE8fragmentSSSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var fragment: String? { get set }",
+   "title": [
+    "NSURLComponents",
+    "fragment"
    ]
   },
   "s:So15NSURLComponentsC10FoundationE8passwordSSSgvp": {
