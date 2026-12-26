@@ -185014,6 +185014,15 @@
     "formatted()"
    ]
   },
+  "s:10Foundation11MeasurementV9formattedy12FormatOutputQyd__qd__AA0D5StyleRd__ACyxG0D5InputRtd__lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formatted<S>(_ style: S) -> S.FormatOutput where S : FormatStyle, S.FormatInput == Measurement<UnitType>",
+   "title": [
+    "Measurement",
+    "formatted(_:)"
+   ]
+  },
   "s:10Foundation11MeasurementV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -270768,6 +270777,16 @@
     "timeZone"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV8timeZoneyA2E6SymbolV04TimeF0VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func timeZone(_ format: Date.FormatStyle.Symbol.TimeZone = .specificName(.short)) -> Date.FormatStyle",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "timeZone(_:)"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV9consuming_10startingAt2inSS5IndexV10upperBound_AC6outputtSgSS_AJSnyAJGtKF": {
    "access": "public",
    "kind": "swift.method",
@@ -278148,6 +278167,24 @@
     "init(components:)"
    ]
   },
+  "s:10Foundation6LocaleV10identifier011fromWindowsB4CodeSSSgSi_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func identifier(fromWindowsLocaleCode code: Int) -> String?",
+   "title": [
+    "Locale",
+    "identifier(fromWindowsLocaleCode:)"
+   ]
+  },
+  "s:10Foundation6LocaleV10identifier14fromComponentsSSSDyS2SG_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func identifier(fromComponents components: [String : String]) -> String",
+   "title": [
+    "Locale",
+    "identifier(fromComponents:)"
+   ]
+  },
   "s:10Foundation6LocaleV10identifierACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -278164,6 +278201,24 @@
    "title": [
     "Locale",
     "identifier"
+   ]
+  },
+  "s:10Foundation6LocaleV10identifier_4fromSSAC14IdentifierTypeO_SStFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func identifier(_ type: Locale.IdentifierType, from string: String) -> String",
+   "title": [
+    "Locale",
+    "identifier(_:from:)"
+   ]
+  },
+  "s:10Foundation6LocaleV10identifierySSAC14IdentifierTypeOF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func identifier(_ type: Locale.IdentifierType) -> String",
+   "title": [
+    "Locale",
+    "identifier(_:)"
    ]
   },
   "s:10Foundation6LocaleV10regionCodeSSSgvp": {
@@ -278437,6 +278492,16 @@
     "Locale",
     "LanguageCode",
     "identifier"
+   ]
+  },
+  "s:10Foundation6LocaleV12LanguageCodeV10identifierySSSgAE14IdentifierTypeOF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func identifier(_ type: Locale.LanguageCode.IdentifierType) -> String?",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "identifier(_:)"
    ]
   },
   "s:10Foundation6LocaleV12LanguageCodeV10indonesianAEvpZ": {

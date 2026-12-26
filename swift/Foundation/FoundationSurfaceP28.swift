@@ -18874,3 +18874,20 @@ public extension NSURLComponents {
     var url: URL? { get { fatalError() } }
     var queryItems: [URLQueryItem]? { get { fatalError() } set { } }
 }
+
+public extension Locale {
+    func identifier(_ type: Locale.IdentifierType) -> String { fatalError() }
+    static func identifier(_ type: Locale.IdentifierType, from string: String) -> String { fatalError() }
+    static func identifier(fromComponents components: [String : String]) -> String { fatalError() }
+    static func identifier(fromWindowsLocaleCode code: Int) -> String? { fatalError() }
+}
+public extension Locale.LanguageCode {
+    func identifier(_ type: Locale.LanguageCode.IdentifierType) -> String? { fatalError() }
+}
+public extension Measurement {
+    func formatted<S>(_ style: S) -> S.FormatOutput where S : Foundation.FormatStyle, S.FormatInput == Measurement<UnitType> { fatalError() }
+}
+
+public extension Date.FormatStyle {
+    func timeZone(_ format: Date.FormatStyle.Symbol.TimeZone = .specificName(.short)) -> Date.FormatStyle { fatalError() }
+}

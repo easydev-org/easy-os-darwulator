@@ -4319,3 +4319,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.4%（15,770/16,367，apple-only 597，ours-only 2,151，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
   ABI 基线 45,521 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9d — Locale identifier 方法 + LanguageCode.identifier + Measurement.formatted + Date.FormatStyle.timeZone（Foundation 96.4%）
+
+- `FoundationSurfaceP28.swift`：`Locale` 补回 `identifier(_:)`/`identifier(_:from:)`/
+  `identifier(fromComponents:)`/`identifier(fromWindowsLocaleCode:)`；`Locale.LanguageCode` 补回
+  `identifier(_:)`；`Measurement` 补回 `formatted(_:)`（`S : Foundation.FormatStyle,
+  S.FormatInput == Measurement<UnitType>`）；`Date.FormatStyle` 补回 `timeZone(_:)`（+7 符号）。
+- 说明：`Decimal.init(_:strategy:)` 因 `S.ParseInput`/`S.ParseOutput` 无法从全局 `ParseStrategy` 协议
+  解析（与泛型 `Decimal.ParseStrategy<F>` 同名冲突）仍跳过。
+- Conformance：**Foundation 96.4%（15,777/16,367，apple-only 590，ours-only 2,151，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
+  ABI 基线 45,528 符号；缺失顶层类型 2；全部门禁 PASS。

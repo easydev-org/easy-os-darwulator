@@ -72650,6 +72650,32 @@
                 ],
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "timeZone",
+                "printedName": "timeZone(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatStyle",
+                    "printedName": "Foundation.Date.FormatStyle",
+                    "usr": "s:10Foundation4DateV11FormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TimeZone",
+                    "printedName": "Foundation.Date.FormatStyle.Symbol.TimeZone",
+                    "hasDefaultArg": true,
+                    "usr": "s:10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV11FormatStyleV8timeZoneyA2E6SymbolV04TimeF0VF",
+                "mangledName": "$s10Foundation4DateV11FormatStyleV8timeZoneyA2E6SymbolV04TimeF0VF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -127710,6 +127736,39 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "identifier",
+                "printedName": "identifier(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "IdentifierType",
+                    "printedName": "Foundation.Locale.LanguageCode.IdentifierType",
+                    "usr": "s:10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation6LocaleV12LanguageCodeV10identifierySSSgAE14IdentifierTypeOF",
+                "mangledName": "$s10Foundation6LocaleV12LanguageCodeV10identifierySSSgAE14IdentifierTypeOF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -151485,6 +151544,137 @@
             "declAttributes": [
               "AccessControl"
             ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "identifier",
+            "printedName": "identifier(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IdentifierType",
+                "printedName": "Foundation.Locale.IdentifierType",
+                "usr": "s:10Foundation6LocaleV14IdentifierTypeO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation6LocaleV10identifierySSAC14IdentifierTypeOF",
+            "mangledName": "$s10Foundation6LocaleV10identifierySSAC14IdentifierTypeOF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "identifier",
+            "printedName": "identifier(_:from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IdentifierType",
+                "printedName": "Foundation.Locale.IdentifierType",
+                "usr": "s:10Foundation6LocaleV14IdentifierTypeO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation6LocaleV10identifier_4fromSSAC14IdentifierTypeO_SStFZ",
+            "mangledName": "$s10Foundation6LocaleV10identifier_4fromSSAC14IdentifierTypeO_SStFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "identifier",
+            "printedName": "identifier(fromComponents:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation6LocaleV10identifier14fromComponentsSSSDyS2SG_tFZ",
+            "mangledName": "$s10Foundation6LocaleV10identifier14fromComponentsSSSDyS2SG_tFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "identifier",
+            "printedName": "identifier(fromWindowsLocaleCode:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation6LocaleV10identifier011fromWindowsB4CodeSSSgSi_tFZ",
+            "mangledName": "$s10Foundation6LocaleV10identifier011fromWindowsB4CodeSSSgSi_tFZ",
+            "moduleName": "Foundation",
+            "static": true,
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
@@ -348299,6 +348489,31 @@
             "declAttributes": [
               "AccessControl"
             ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "formatted",
+            "printedName": "formatted(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_1_0.FormatOutput"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11MeasurementV9formattedy12FormatOutputQyd__qd__AA0D5StyleRd__ACyxG0D5InputRtd__lF",
+            "mangledName": "$s10Foundation11MeasurementV9formattedy12FormatOutputQyd__qd__AA0D5StyleRd__ACyxG0D5InputRtd__lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : Foundation.Unit, τ_1_0 : Foundation.FormatStyle, τ_1_0.FormatInput == Foundation.Measurement<τ_0_0>>",
+            "sugared_genericSig": "<UnitType, S where UnitType : Foundation.Unit, S : Foundation.FormatStyle, S.FormatInput == Foundation.Measurement<UnitType>>",
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
