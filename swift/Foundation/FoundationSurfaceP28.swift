@@ -18895,3 +18895,28 @@ public extension PredicateExpressions.StringContainsRegex {
     init(subject: Subject, regex: Regex) { fatalError() }
     var subject: Subject { get { fatalError() } }
 }
+
+public extension NSMutableArray {
+    func add(_ anObject: Any) { fatalError() }
+    func filter(using predicate: NSPredicate) { fatalError() }
+    convenience init(capacity numItems: Int) { fatalError() }
+}
+public extension NSMutableDictionary {
+    convenience init(capacity numItems: Int) { fatalError() }
+    convenience init(sharedKeySet keyset: Any) { fatalError() }
+    func removeObject(forKey aKey: Any) { fatalError() }
+    func setObject(_ anObject: Any, forKey aKey: Any) { fatalError() }
+}
+public extension NSMutableSet {
+    convenience init(capacity numItems: Int) { fatalError() }
+    func filter(using predicate: NSPredicate) { fatalError() }
+}
+
+public extension NSMutableOrderedSet {
+    convenience init(capacity numItems: Int) { fatalError() }
+    func filter(using p: NSPredicate) { fatalError() }
+    func insert(_ objects: [Any], at indexes: IndexSet) { fatalError() }
+    func remove(_ anObject: Any) { fatalError() }
+    func remove(_ anObject: Any, in range: NSRange) { fatalError() }
+    func resetBytes(in range: NSRange) { fatalError() }
+}

@@ -190218,6 +190218,15 @@
     "union(_:)"
    ]
   },
+  "s:10Foundation12NSMutableSetC6filter5usingyAA11NSPredicateC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filter(using predicate: NSPredicate)",
+   "title": [
+    "NSMutableSet",
+    "filter(using:)"
+   ]
+  },
   "s:10Foundation12NSMutableSetC6removeyyypF": {
    "access": "public",
    "kind": "swift.method",
@@ -190225,6 +190234,15 @@
    "title": [
     "NSMutableSet",
     "remove(_:)"
+   ]
+  },
+  "s:10Foundation12NSMutableSetC8capacityACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(capacity numItems: Int)",
+   "title": [
+    "NSMutableSet",
+    "init(capacity:)"
    ]
   },
   "s:10Foundation12NSMutableSetC9intersectyyShys11AnyHashableVGF": {
@@ -197086,6 +197104,15 @@
     "replaceObjects(in:withObjectsFrom:)"
    ]
   },
+  "s:10Foundation14NSMutableArrayC3addyyypF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func add(_ anObject: Any)",
+   "title": [
+    "NSMutableArray",
+    "add(_:)"
+   ]
+  },
   "s:10Foundation14NSMutableArrayC4sort10comparatoryAA16ComparisonResultOyp_yptXE_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -197122,6 +197149,15 @@
     "sort(_:context:)"
    ]
   },
+  "s:10Foundation14NSMutableArrayC6filter5usingyAA11NSPredicateC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filter(using predicate: NSPredicate)",
+   "title": [
+    "NSMutableArray",
+    "filter(using:)"
+   ]
+  },
   "s:10Foundation14NSMutableArrayC6insert_2atySayypG_AA8IndexSetVtF": {
    "access": "public",
    "kind": "swift.method",
@@ -197147,6 +197183,15 @@
    "title": [
     "NSMutableArray",
     "remove(_:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayC8capacityACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(capacity numItems: Int)",
+   "title": [
+    "NSMutableArray",
+    "init(capacity:)"
    ]
   },
   "s:10Foundation14NSNotificationC4NameV": {
@@ -232952,6 +232997,24 @@
     "addEntries(from:)"
    ]
   },
+  "s:10Foundation19NSMutableDictionaryC12removeObject6forKeyyyp_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObject(forKey aKey: Any)",
+   "title": [
+    "NSMutableDictionary",
+    "removeObject(forKey:)"
+   ]
+  },
+  "s:10Foundation19NSMutableDictionaryC12sharedKeySetACyp_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(sharedKeySet keyset: Any)",
+   "title": [
+    "NSMutableDictionary",
+    "init(sharedKeySet:)"
+   ]
+  },
   "s:10Foundation19NSMutableDictionaryC13removeObjects7forKeysySayypG_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -232961,6 +233024,15 @@
     "removeObjects(forKeys:)"
    ]
   },
+  "s:10Foundation19NSMutableDictionaryC8capacityACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(capacity numItems: Int)",
+   "title": [
+    "NSMutableDictionary",
+    "init(capacity:)"
+   ]
+  },
   "s:10Foundation19NSMutableDictionaryC8setValue_6forKeyyypSg_SStF": {
    "access": "public",
    "kind": "swift.method",
@@ -232968,6 +233040,15 @@
    "title": [
     "NSMutableDictionary",
     "setValue(_:forKey:)"
+   ]
+  },
+  "s:10Foundation19NSMutableDictionaryC9setObject_6forKeyyyp_yptF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setObject(_ anObject: Any, forKey aKey: Any)",
+   "title": [
+    "NSMutableDictionary",
+    "setObject(_:forKey:)"
    ]
   },
   "s:10Foundation19NSMutableOrderedSetC05minusD0yyShys11AnyHashableVGF": {
@@ -233004,6 +233085,15 @@
    "title": [
     "NSMutableOrderedSet",
     "addObjects(from:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC10resetBytes2inyAA7NSRangeV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func resetBytes(in range: NSRange)",
+   "title": [
+    "NSMutableOrderedSet",
+    "resetBytes(in:)"
    ]
   },
   "s:10Foundation19NSMutableOrderedSetC11moveObjects2at2toyAA05IndexD0V_SitF": {
@@ -233130,6 +233220,51 @@
    "title": [
     "NSMutableOrderedSet",
     "union(_:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC6filter5usingyAA11NSPredicateC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func filter(using p: NSPredicate)",
+   "title": [
+    "NSMutableOrderedSet",
+    "filter(using:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC6insert_2atySayypG_AA05IndexD0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func insert(_ objects: [Any], at indexes: IndexSet)",
+   "title": [
+    "NSMutableOrderedSet",
+    "insert(_:at:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC6remove_2inyyp_AA7NSRangeVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func remove(_ anObject: Any, in range: NSRange)",
+   "title": [
+    "NSMutableOrderedSet",
+    "remove(_:in:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC6removeyyypF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func remove(_ anObject: Any)",
+   "title": [
+    "NSMutableOrderedSet",
+    "remove(_:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC8capacityACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(capacity numItems: Int)",
+   "title": [
+    "NSMutableOrderedSet",
+    "init(capacity:)"
    ]
   },
   "s:10Foundation19NSMutableOrderedSetC9intersectyyAA09NSOrderedD0CF": {

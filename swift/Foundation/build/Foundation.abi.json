@@ -52290,6 +52290,81 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "add",
+            "printedName": "add(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC3addyyypF",
+            "mangledName": "$s10Foundation14NSMutableArrayC3addyyypF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "filter",
+            "printedName": "filter(using:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSPredicate",
+                "printedName": "Foundation.NSPredicate",
+                "usr": "c:@M@Foundation@objc(cs)NSPredicate"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation14NSMutableArrayC6filter5usingyAA11NSPredicateC_tF",
+            "mangledName": "$s10Foundation14NSMutableArrayC6filter5usingyAA11NSPredicateC_tF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(capacity:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableArray",
+                "printedName": "Foundation.NSMutableArray",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableArray"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation14NSMutableArrayC8capacityACSi_tcfc",
+            "mangledName": "$s10Foundation14NSMutableArrayC8capacityACSi_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
           }
         ],
         "declKind": "Class",
@@ -52868,6 +52943,112 @@
             "declAttributes": [
               "AccessControl"
             ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(capacity:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableDictionary",
+                "printedName": "Foundation.NSMutableDictionary",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableDictionary"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation19NSMutableDictionaryC8capacityACSi_tcfc",
+            "mangledName": "$s10Foundation19NSMutableDictionaryC8capacityACSi_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(sharedKeySet:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableDictionary",
+                "printedName": "Foundation.NSMutableDictionary",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableDictionary"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation19NSMutableDictionaryC12sharedKeySetACyp_tcfc",
+            "mangledName": "$s10Foundation19NSMutableDictionaryC12sharedKeySetACyp_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Function",
+            "name": "removeObject",
+            "printedName": "removeObject(forKey:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableDictionaryC12removeObject6forKeyyyp_tF",
+            "mangledName": "$s10Foundation19NSMutableDictionaryC12removeObject6forKeyyyp_tF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setObject",
+            "printedName": "setObject(_:forKey:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableDictionaryC9setObject_6forKeyyyp_yptF",
+            "mangledName": "$s10Foundation19NSMutableDictionaryC9setObject_6forKeyyyp_yptF",
+            "moduleName": "Foundation",
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
@@ -57115,6 +57296,58 @@
             "declAttributes": [
               "AccessControl"
             ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(capacity:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableSet",
+                "printedName": "Foundation.NSMutableSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation12NSMutableSetC8capacityACSi_tcfc",
+            "mangledName": "$s10Foundation12NSMutableSetC8capacityACSi_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Function",
+            "name": "filter",
+            "printedName": "filter(using:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSPredicate",
+                "printedName": "Foundation.NSPredicate",
+                "usr": "c:@M@Foundation@objc(cs)NSPredicate"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12NSMutableSetC6filter5usingyAA11NSPredicateC_tF",
+            "mangledName": "$s10Foundation12NSMutableSetC6filter5usingyAA11NSPredicateC_tF",
+            "moduleName": "Foundation",
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
@@ -192984,6 +193217,171 @@
             "declAttributes": [
               "AccessControl"
             ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(capacity:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSMutableOrderedSet",
+                "printedName": "Foundation.NSMutableOrderedSet",
+                "usr": "c:@M@Foundation@objc(cs)NSMutableOrderedSet"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation19NSMutableOrderedSetC8capacityACSi_tcfc",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC8capacityACSi_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Function",
+            "name": "filter",
+            "printedName": "filter(using:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSPredicate",
+                "printedName": "Foundation.NSPredicate",
+                "usr": "c:@M@Foundation@objc(cs)NSPredicate"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC6filter5usingyAA11NSPredicateC_tF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC6filter5usingyAA11NSPredicateC_tF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "insert",
+            "printedName": "insert(_:at:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Any]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ProtocolComposition",
+                    "printedName": "Any"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IndexSet",
+                "printedName": "Foundation.IndexSet",
+                "usr": "s:10Foundation8IndexSetV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC6insert_2atySayypG_AA05IndexD0VtF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC6insert_2atySayypG_AA05IndexD0VtF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "remove",
+            "printedName": "remove(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC6removeyyypF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC6removeyyypF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "remove",
+            "printedName": "remove(_:in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "Any"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC6remove_2inyyp_AA7NSRangeVtF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC6remove_2inyyp_AA7NSRangeVtF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "resetBytes",
+            "printedName": "resetBytes(in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSRange",
+                "printedName": "Foundation.NSRange",
+                "usr": "s:10Foundation7NSRangeV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation19NSMutableOrderedSetC10resetBytes2inyAA7NSRangeV_tF",
+            "mangledName": "$s10Foundation19NSMutableOrderedSetC10resetBytes2inyAA7NSRangeV_tF",
+            "moduleName": "Foundation",
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }

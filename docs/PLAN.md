@@ -4343,3 +4343,16 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 96.4%（15,779/16,367，apple-only 588，ours-only 2,151，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
   ABI 基线 45,530 符号；缺失顶层类型 2；全部门禁 PASS。
+
+## P27.9f — NSMutableArray/NSMutableDictionary/NSMutableSet/NSMutableOrderedSet 成员补齐（Foundation 96.5%）
+
+- `FoundationSurfaceP28.swift`：补回 `NSMutableArray` 的 `add(_:)`/`filter(using:)`/`init(capacity:)`；
+  `NSMutableDictionary` 的 `init(capacity:)`/`init(sharedKeySet:)`/`removeObject(forKey:)`/
+  `setObject(_:forKey:)`；`NSMutableSet` 的 `init(capacity:)`/`filter(using:)`；
+  `NSMutableOrderedSet` 的 `init(capacity:)`/`filter(using:)`/`insert(_:at:)`/`remove(_:)`/
+  `remove(_:in:)`/`resetBytes(in:)`（共 14 项）。
+- 说明：`init(contentsOfURL:)`/`init(objects:count:)`/`subscript(_:)` 与父类 `NSArray`/`NSDictionary`/
+  `NSSet` extension 初始化器或 `Collection` 一致性冲突（非 `open` 不可覆盖），仍跳过。
+- Conformance：**Foundation 96.5%（15,790/16,367，apple-only 577，ours-only 2,153，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.1%；host 82/82；
+  ABI 基线 45,545 符号；缺失顶层类型 2；全部门禁 PASS。
