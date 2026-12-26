@@ -206440,6 +206440,26 @@
     "compactMap(_:)"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewV10difference4from2bys20CollectionDifferenceVySJGx_SbSJ_SJtXEtSKRzSJ7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func difference<C>(from other: C, by areEquivalent: (C.Element, AttributedString.CharacterView.Element) -> Bool) -> CollectionDifference<AttributedString.CharacterView.Element> where C : BidirectionalCollection, C.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "difference(from:by:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV10difference4froms20CollectionDifferenceVySJGx_tSKRzSJ7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func difference<C>(from other: C) -> CollectionDifference<AttributedString.CharacterView.Element> where C : BidirectionalCollection, C.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "difference(from:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewV10enumerateds18EnumeratedSequenceVyAEGyF": {
    "access": "public",
    "kind": "swift.method",
@@ -206468,6 +206488,16 @@
     "AttributedString",
     "CharacterView",
     "firstIndex(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV10firstRange2ofSnyAC5IndexVGSgx_tSlRzSJ7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstRange<C>(of other: C) -> Range<AttributedString.CharacterView.Index>? where C : Collection, C.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "firstRange(of:)"
    ]
   },
   "s:10Foundation16AttributedStringV13CharacterViewV10removeLastSJyF": {
@@ -206510,6 +206540,16 @@
     "trimPrefix(while:)"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewV10trimPrefixyyxSTRzSJ7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func trimPrefix<Prefix>(_ prefix: Prefix) where Prefix : Sequence, Prefix.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "trimPrefix(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewV11removeFirstSJyF": {
    "access": "public",
    "kind": "swift.method",
@@ -206550,6 +206590,16 @@
     "elementsEqual(_:by:)"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewV13elementsEqualySbxSTRzSJ7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func elementsEqual<OtherSequence>(_ other: OtherSequence) -> Bool where OtherSequence : Sequence, OtherSequence.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "elementsEqual(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewV13randomElement5usingSJSgxz_tSGRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -206570,6 +206620,16 @@
     "randomElement()"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewV14removeSubrangeyyxSXRzAC5IndexV5BoundRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeSubrange<R>(_ bounds: R) where R : RangeExpression, R.Bound == AttributedString.Index",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "removeSubrange(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewV14trimmingPrefix5whiles5SliceVyAEGSbSJKXE_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -206578,6 +206638,16 @@
     "AttributedString",
     "CharacterView",
     "trimmingPrefix(while:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV14trimmingPrefixys5SliceVyAEGxSTRzSJ7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func trimmingPrefix<Prefix>(_ prefix: Prefix) -> AttributedString.CharacterView.SubSequence where Prefix : Sequence, Prefix.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "trimmingPrefix(_:)"
    ]
   },
   "s:10Foundation16AttributedStringV13CharacterViewV15removeSubrangesyys8RangeSetVyAC5IndexVGF": {
@@ -206628,6 +206698,46 @@
     "AttributedString",
     "CharacterView",
     "underestimatedCount"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV1poiyA2E_xtSmRzSJ7ElementRtzlFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func + <Other>(lhs: AttributedString.CharacterView, rhs: Other) -> AttributedString.CharacterView where Other : RangeReplaceableCollection, Other.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "+(_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV25lexicographicallyPrecedes_2bySbx_SbSJ_SJtKXEtKSTRzSJ7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence, by areInIncreasingOrder: (AttributedString.CharacterView.Element, AttributedString.CharacterView.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence, OtherSequence.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "lexicographicallyPrecedes(_:by:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV25lexicographicallyPrecedesySbxSTRzSJ7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence) -> Bool where OtherSequence : Sequence, OtherSequence.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "lexicographicallyPrecedes(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV2peoiyyAEz_xtSTRzSJ7ElementRtzlFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func += <Other>(lhs: inout AttributedString.CharacterView, rhs: Other) where Other : Sequence, Other.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "+=(_:_:)"
    ]
   },
   "s:10Foundation16AttributedStringV13CharacterViewV32withContiguousStorageIfAvailableyxSgxSRySJGKXEKlF": {
@@ -206780,6 +206890,16 @@
     "split(separator:maxSplits:omittingEmptySubsequences:)"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewV6append10contentsOfyx_tSTRzSJ7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func append<S>(contentsOf newElements: S) where S : Sequence, S.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "append(contentsOf:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewV6appendyySJF": {
    "access": "public",
    "kind": "swift.method",
@@ -206798,6 +206918,16 @@
     "AttributedString",
     "CharacterView",
     "filter(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6insert10contentsOf2atyx_AC5IndexVtSlRzSJ7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func insert<C>(contentsOf newElements: C, at i: AttributedString.CharacterView.Index) where C : Collection, C.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "insert(contentsOf:at:)"
    ]
   },
   "s:10Foundation16AttributedStringV13CharacterViewV6insert_2atySJ_AC5IndexVtF": {
@@ -206848,6 +206978,16 @@
     "AttributedString",
     "CharacterView",
     "prefix(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6ranges2ofSaySnyAC5IndexVGGx_tSlRzSJ7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func ranges<C>(of other: C) -> [Range<AttributedString.CharacterView.Index>] where C : Collection, C.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "ranges(of:)"
    ]
   },
   "s:10Foundation16AttributedStringV13CharacterViewV6reduce4into_xx_yxz_SJtKXEtKlF": {
@@ -206908,6 +207048,16 @@
     "AttributedString",
     "CharacterView",
     "starts(with:by:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV6starts4withSbx_tSTRzSJ7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix) -> Bool where PossiblePrefix : Sequence, PossiblePrefix.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "starts(with:)"
    ]
   },
   "s:10Foundation16AttributedStringV13CharacterViewV6suffix4froms5SliceVyAEGAC5IndexV_tF": {
@@ -207008,6 +207158,16 @@
     "AttributedString",
     "CharacterView",
     "popLast()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV7replace_4with15maxReplacementsyx_q_SitSlRzSlR_SJ7ElementRtzSJAIRt_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func replace<C, Replacement>(_ other: C, with replacement: Replacement, maxReplacements: Int) where C : Collection, Replacement : Collection, C.Element == Character, Replacement.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "replace(_:with:maxReplacements:)"
    ]
   },
   "s:10Foundation16AttributedStringV13CharacterViewV8contains5whereS2bSJKXE_tKF": {
@@ -207140,6 +207300,16 @@
     "formIndex(_:offsetBy:)"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewV9formattedy12FormatOutputQzxAA0G5StyleRzAE0G5InputRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formatted<S>(_ style: S) -> S.FormatOutput where S : FormatStyle, S.FormatInput == AttributedString.CharacterView",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "formatted(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewV9lastIndex2ofAC0G0VSgSJ_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -207188,6 +207358,26 @@
     "AttributedString",
     "CharacterView",
     "init(repeating:count:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV9replacing_4with15maxReplacementsAEx_q_SitSlRzSlR_SJ7ElementRtzSJAIRt_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replacing<C, Replacement>(_ other: C, with replacement: Replacement, maxReplacements: Int) -> AttributedString.CharacterView where C : Collection, Replacement : Collection, C.Element == Character, Replacement.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "replacing(_:with:maxReplacements:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewV9replacing_4with8subrange15maxReplacementsAEx_q_SnyAC5IndexVGSitSlRzSlR_SJ7ElementRtzSJAMRt_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replacing<C, Replacement>(_ other: C, with replacement: Replacement, subrange: Range<AttributedString.CharacterView.Index>, maxReplacements: Int) -> AttributedString.CharacterView where C : Collection, Replacement : Collection, C.Element == Character, Replacement.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "replacing(_:with:subrange:maxReplacements:)"
    ]
   },
   "s:10Foundation16AttributedStringV13CharacterViewVySJAC5IndexVcip": {
@@ -207481,6 +207671,26 @@
     "compactMap(_:)"
    ]
   },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV10difference4from2bys20CollectionDifferenceVys0D0O0E0VGx_SbAN_ANtXEtSKRzAN7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func difference<C>(from other: C, by areEquivalent: (C.Element, AttributedString.UnicodeScalarView.Element) -> Bool) -> CollectionDifference<AttributedString.UnicodeScalarView.Element> where C : BidirectionalCollection, C.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "difference(from:by:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV10difference4froms20CollectionDifferenceVys0D0O0E0VGx_tSKRzAM7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func difference<C>(from other: C) -> CollectionDifference<AttributedString.UnicodeScalarView.Element> where C : BidirectionalCollection, C.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "difference(from:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV10enumerateds18EnumeratedSequenceVyAEGyF": {
    "access": "public",
    "kind": "swift.method",
@@ -207509,6 +207719,16 @@
     "AttributedString",
     "UnicodeScalarView",
     "firstIndex(where:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV10firstRange2ofSnyAC5IndexVGSgx_tSlRzs0D0O0E0V7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstRange<C>(of other: C) -> Range<AttributedString.UnicodeScalarView.Index>? where C : Collection, C.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "firstRange(of:)"
    ]
   },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV10removeLasts0D0O0E0VyF": {
@@ -207551,6 +207771,16 @@
     "trimPrefix(while:)"
    ]
   },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV10trimPrefixyyxSTRzs0D0O0E0V7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func trimPrefix<Prefix>(_ prefix: Prefix) where Prefix : Sequence, Prefix.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "trimPrefix(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV11removeFirsts0D0O0E0VyF": {
    "access": "public",
    "kind": "swift.method",
@@ -207591,6 +207821,16 @@
     "elementsEqual(_:by:)"
    ]
   },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV13elementsEqualySbxSTRzs0D0O0E0V7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func elementsEqual<OtherSequence>(_ other: OtherSequence) -> Bool where OtherSequence : Sequence, OtherSequence.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "elementsEqual(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV13randomElement5usings0D0O0E0VSgxz_tSGRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -207611,6 +207851,16 @@
     "randomElement()"
    ]
   },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV14removeSubrangeyyxSXRzAC5IndexV5BoundRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeSubrange<R>(_ bounds: R) where R : RangeExpression, R.Bound == AttributedString.Index",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "removeSubrange(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV14trimmingPrefix5whiles5SliceVyAEGSbs0D0O0E0VKXE_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -207619,6 +207869,16 @@
     "AttributedString",
     "UnicodeScalarView",
     "trimmingPrefix(while:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV14trimmingPrefixys5SliceVyAEGxSTRzs0D0O0E0V7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func trimmingPrefix<Prefix>(_ prefix: Prefix) -> AttributedString.UnicodeScalarView.SubSequence where Prefix : Sequence, Prefix.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "trimmingPrefix(_:)"
    ]
   },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV15removeSubrangesyys8RangeSetVyAC5IndexVGF": {
@@ -207669,6 +207929,46 @@
     "AttributedString",
     "UnicodeScalarView",
     "underestimatedCount"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV1poiyA2E_xtSmRzs0D0O0E0V7ElementRtzlFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func + <Other>(lhs: AttributedString.UnicodeScalarView, rhs: Other) -> AttributedString.UnicodeScalarView where Other : RangeReplaceableCollection, Other.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "+(_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV25lexicographicallyPrecedes_2bySbx_Sbs0D0O0E0V_AKtKXEtKSTRzAK7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence, by areInIncreasingOrder: (AttributedString.UnicodeScalarView.Element, AttributedString.UnicodeScalarView.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence, OtherSequence.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "lexicographicallyPrecedes(_:by:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV25lexicographicallyPrecedesySbxSTRzs0D0O0E0V7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence) -> Bool where OtherSequence : Sequence, OtherSequence.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "lexicographicallyPrecedes(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV2peoiyyAEz_xtSTRzs0D0O0E0V7ElementRtzlFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func += <Other>(lhs: inout AttributedString.UnicodeScalarView, rhs: Other) where Other : Sequence, Other.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "+=(_:_:)"
    ]
   },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV32withContiguousStorageIfAvailableyxSgxSRys0D0O0E0VGKXEKlF": {
@@ -207821,6 +208121,16 @@
     "split(separator:maxSplits:omittingEmptySubsequences:)"
    ]
   },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6append10contentsOfyx_tSTRzs0D0O0E0V7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func append<S>(contentsOf newElements: S) where S : Sequence, S.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "append(contentsOf:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV6appendyys0D0O0E0VF": {
    "access": "public",
    "kind": "swift.method",
@@ -207839,6 +208149,16 @@
     "AttributedString",
     "UnicodeScalarView",
     "filter(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6insert10contentsOf2atyx_AC5IndexVtSlRzs0D0O0E0V7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func insert<C>(contentsOf newElements: C, at i: AttributedString.UnicodeScalarView.Index) where C : Collection, C.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "insert(contentsOf:at:)"
    ]
   },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV6insert_2atys0D0O0E0V_AC5IndexVtF": {
@@ -207889,6 +208209,16 @@
     "AttributedString",
     "UnicodeScalarView",
     "prefix(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6ranges2ofSaySnyAC5IndexVGGx_tSlRzs0D0O0E0V7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func ranges<C>(of other: C) -> [Range<AttributedString.UnicodeScalarView.Index>] where C : Collection, C.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "ranges(of:)"
    ]
   },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV6reduce4into_xx_yxz_s0D0O0E0VtKXEtKlF": {
@@ -207949,6 +208279,16 @@
     "AttributedString",
     "UnicodeScalarView",
     "starts(with:by:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV6starts4withSbx_tSTRzs0D0O0E0V7ElementRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix) -> Bool where PossiblePrefix : Sequence, PossiblePrefix.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "starts(with:)"
    ]
   },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV6suffix4froms5SliceVyAEGAC5IndexV_tF": {
@@ -208049,6 +208389,16 @@
     "AttributedString",
     "UnicodeScalarView",
     "popLast()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV7replace_4with15maxReplacementsyx_q_SitSlRzSlR_s0D0O0E0V7ElementRtzAlMRt_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func replace<C, Replacement>(_ other: C, with replacement: Replacement, maxReplacements: Int) where C : Collection, Replacement : Collection, C.Element == Unicode.Scalar, Replacement.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "replace(_:with:maxReplacements:)"
    ]
   },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV8contains5whereS2bs0D0O0E0VKXE_tKF": {
@@ -208181,6 +208531,16 @@
     "formIndex(_:offsetBy:)"
    ]
   },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV9formattedy12FormatOutputQzxAA0H5StyleRzAE0H5InputRtzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formatted<S>(_ style: S) -> S.FormatOutput where S : FormatStyle, S.FormatInput == AttributedString.UnicodeScalarView",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "formatted(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewV9lastIndex2ofAC0H0VSgs0D0O0E0V_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -208229,6 +208589,26 @@
     "AttributedString",
     "UnicodeScalarView",
     "init(repeating:count:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV9replacing_4with15maxReplacementsAEx_q_SitSlRzSlR_s0D0O0E0V7ElementRtzAlMRt_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replacing<C, Replacement>(_ other: C, with replacement: Replacement, maxReplacements: Int) -> AttributedString.UnicodeScalarView where C : Collection, Replacement : Collection, C.Element == Unicode.Scalar, Replacement.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "replacing(_:with:maxReplacements:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewV9replacing_4with8subrange15maxReplacementsAEx_q_SnyAC5IndexVGSitSlRzSlR_s0D0O0E0V7ElementRtzApQRt_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replacing<C, Replacement>(_ other: C, with replacement: Replacement, subrange: Range<AttributedString.UnicodeScalarView.Index>, maxReplacements: Int) -> AttributedString.UnicodeScalarView where C : Collection, Replacement : Collection, C.Element == Unicode.Scalar, Replacement.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "replacing(_:with:subrange:maxReplacements:)"
    ]
   },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewVys0D0O0E0VAC5IndexVcip": {
@@ -208344,6 +208724,15 @@
    "title": [
     "AttributedString",
     "replacingAttributes(_:with:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV1poiyA2C_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func + (lhs: AttributedString, rhs: AttributedString) -> AttributedString",
+   "title": [
+    "AttributedString",
+    "+(_:_:)"
    ]
   },
   "s:10Foundation16AttributedStringV20AttributeMergePolicyO": {
@@ -208982,6 +209371,15 @@
    "title": [
     "AttributedString",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV2peoiyyACz_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func += (lhs: inout AttributedString, rhs: AttributedString)",
+   "title": [
+    "AttributedString",
+    "+=(_:_:)"
    ]
   },
   "s:10Foundation16AttributedStringV30AttributeInvalidationConditionV": {
@@ -221336,6 +221734,16 @@
     "locale(_:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV10AttributedV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> IntegerFormatStyle.Attributed",
+   "title": [
+    "IntegerFormatStyle",
+    "Attributed",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV10attributedAC10AttributedVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -221613,6 +222021,16 @@
     "rounded(rule:increment:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV7PercentV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> IntegerFormatStyle.Percent",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV7PercentV8groupingyAeA06NumbercD13ConfigurationO8GroupingVF": {
    "access": "public",
    "kind": "swift.method",
@@ -221841,6 +222259,16 @@
     "rounded(rule:increment:)"
    ]
   },
+  "s:10Foundation18IntegerFormatStyleV8CurrencyV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> IntegerFormatStyle.Currency",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation18IntegerFormatStyleV8CurrencyV8groupingyAeA06NumbercD13ConfigurationO8GroupingVF": {
    "access": "public",
    "kind": "swift.method",
@@ -221879,6 +222307,15 @@
     "IntegerFormatStyle",
     "Currency",
     "precision(_:)"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV8currency4codeACSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> IntegerFormatStyle",
+   "title": [
+    "IntegerFormatStyle",
+    "currency(code:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV8groupingSbvp": {
@@ -242239,6 +242676,16 @@
     "locale(_:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV10AttributedV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> FloatingPointFormatStyle.Attributed",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Attributed",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV10attributedAC10AttributedVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -242577,6 +243024,16 @@
     "rounded(rule:increment:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV7PercentV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> FloatingPointFormatStyle.Percent",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV7PercentV8groupingyAeA06NumberdE13ConfigurationO8GroupingVF": {
    "access": "public",
    "kind": "swift.method",
@@ -242795,6 +243252,16 @@
     "rounded(rule:increment:)"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV8CurrencyV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> FloatingPointFormatStyle.Currency",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV8CurrencyV8groupingyAeA06NumberdE13ConfigurationO8GroupingVF": {
    "access": "public",
    "kind": "swift.method",
@@ -242833,6 +243300,15 @@
     "FloatingPointFormatStyle",
     "Currency",
     "precision(_:)"
+   ]
+  },
+  "s:10Foundation24FloatingPointFormatStyleV8currency4codeACSS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> FloatingPointFormatStyle",
+   "title": [
+    "FloatingPointFormatStyle",
+    "currency(code:)"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV8groupingSbvp": {
@@ -260688,6 +261164,16 @@
     "calendar"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Date.FormatStyle",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "currency(code:)"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV8dateTimeAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -261953,6 +262439,16 @@
     "Date",
     "ISO8601FormatStyle",
     "Strategy"
+   ]
+  },
+  "s:10Foundation4DateV18ISO8601FormatStyleV8currency4codeAESS_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func currency(code: String) -> Date.ISO8601FormatStyle",
+   "title": [
+    "Date",
+    "ISO8601FormatStyle",
+    "currency(code:)"
    ]
   },
   "s:10Foundation4DateV18ISO8601FormatStyleV8timeZone9separatorA2E04TimeG9SeparatorO_tF": {

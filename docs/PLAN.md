@@ -3984,3 +3984,16 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 90.0%（14,734/16,367，apple-only 1,633，ours-only 2,003，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.3%；host 82/82；
   ABI 基线 44,257 符号；缺失顶层类型 3；全部门禁 PASS。
+
+## P27.8c — FormatStyle where-Self 工厂 + AttributedString.CharacterView/UnicodeScalarView 可变成员（Foundation 90.2%）
+
+- `FoundationSurfaceP28.swift`：`FormatStyle` 家族（`ByteCountFormatStyle`/`Date.*FormatStyle`/`Decimal.FormatStyle`/
+  `FloatingPointFormatStyle*`/`IntegerFormatStyle*`/`Measurement.FormatStyle*`/`URL.FormatStyle` 等）补齐
+  带 `where Self == ...` 约束的静态工厂方法（`currency(code:)`/`list(...)`/`measurement(...)`/`fixed(...)` 等，
+  生成时剥离到 `-> Self`），跳过引用 `ListFormatStyle<...>`/`Measurement<...>` 泛型参数的签名；
+  `AttributedString.CharacterView`/`UnicodeScalarView` 补回 `+`/`+=`/`append(contentsOf:)`/`insert(contentsOf:at:)`/
+  `replace(_:with:maxReplacements:)`/`replacing(...)`/`trimPrefix(_:)`/`removeSubrange(_:)`/`applying(_:)` 等
+  约 30 项（仅跳过与 `FoundationCollectionsP28` 明确声明的 `Element`/`Index`/`startIndex`/`endIndex`/`index`/`subscript` 及 `init`）。
+- Conformance：**Foundation 90.2%（14,764/16,367，apple-only 1,603，ours-only 2,003，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 91.3%；host 82/82；
+  ABI 基线 44,307 符号；缺失顶层类型 3；全部门禁 PASS。

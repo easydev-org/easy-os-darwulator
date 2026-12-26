@@ -69996,6 +69996,35 @@
                 "funcSelfKind": "NonMutating"
               },
               {
+                "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatStyle",
+                    "printedName": "Foundation.Date.FormatStyle",
+                    "usr": "s:10Foundation4DateV11FormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV11FormatStyleV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation4DateV11FormatStyleV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
                 "kind": "Var",
                 "name": "dateTime",
                 "printedName": "dateTime",
@@ -76538,6 +76567,35 @@
                 ],
                 "isFromExtension": true,
                 "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ISO8601FormatStyle",
+                    "printedName": "Foundation.Date.ISO8601FormatStyle",
+                    "usr": "s:10Foundation4DateV18ISO8601FormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV18ISO8601FormatStyleV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation4DateV18ISO8601FormatStyleV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
@@ -220421,6 +220479,35 @@
               },
               {
                 "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Attributed",
+                    "printedName": "Foundation.IntegerFormatStyle.Attributed",
+                    "usr": "s:10Foundation18IntegerFormatStyleV10AttributedV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV10AttributedV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV10AttributedV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "encode",
                 "printedName": "encode(to:)",
                 "children": [
@@ -220801,6 +220888,35 @@
                 ],
                 "isFromExtension": true,
                 "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.IntegerFormatStyle.Currency",
+                    "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV8CurrencyV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV8CurrencyV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
@@ -221580,6 +221696,35 @@
               },
               {
                 "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.IntegerFormatStyle.Percent",
+                    "usr": "s:10Foundation18IntegerFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation18IntegerFormatStyleV7PercentV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation18IntegerFormatStyleV7PercentV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "decimalSeparator",
                 "printedName": "decimalSeparator(strategy:)",
                 "children": [
@@ -222208,6 +222353,35 @@
             ],
             "isFromExtension": true,
             "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "currency",
+            "printedName": "currency(code:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "IntegerFormatStyle",
+                "printedName": "Foundation.IntegerFormatStyle",
+                "usr": "s:10Foundation18IntegerFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation18IntegerFormatStyleV8currency4codeACSS_tFZ",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV8currency4codeACSS_tFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -223519,6 +223693,35 @@
               },
               {
                 "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Attributed",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Attributed",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV10AttributedV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV10AttributedV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV10AttributedV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "encode",
                 "printedName": "encode(to:)",
                 "children": [
@@ -223899,6 +224102,35 @@
                 ],
                 "isFromExtension": true,
                 "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Currency",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Currency",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV8CurrencyV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV8CurrencyV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
@@ -224643,6 +224875,35 @@
               },
               {
                 "kind": "Function",
+                "name": "currency",
+                "printedName": "currency(code:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Percent",
+                    "printedName": "Foundation.FloatingPointFormatStyle.Percent",
+                    "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV7PercentV8currency4codeAESS_tFZ",
+                "mangledName": "$s10Foundation24FloatingPointFormatStyleV7PercentV8currency4codeAESS_tFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "decimalSeparator",
                 "printedName": "decimalSeparator(strategy:)",
                 "children": [
@@ -225271,6 +225532,35 @@
             ],
             "isFromExtension": true,
             "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "currency",
+            "printedName": "currency(code:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointFormatStyle",
+                "printedName": "Foundation.FloatingPointFormatStyle",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV8currency4codeACSS_tFZ",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV8currency4codeACSS_tFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -236130,6 +236420,78 @@
             "children": [
               {
                 "kind": "Function",
+                "name": "+",
+                "printedName": "+(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CharacterView",
+                    "printedName": "Foundation.AttributedString.CharacterView",
+                    "usr": "s:10Foundation16AttributedStringV13CharacterViewV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CharacterView",
+                    "printedName": "Foundation.AttributedString.CharacterView",
+                    "usr": "s:10Foundation16AttributedStringV13CharacterViewV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV1poiyA2E_xtSmRzSJ7ElementRtzlFZ",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV1poiyA2E_xtSmRzSJ7ElementRtzlFZ",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.RangeReplaceableCollection, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<Other where Other : Swift.RangeReplaceableCollection, Other.Element == Swift.Character>",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "+=",
+                "printedName": "+=(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CharacterView",
+                    "printedName": "Foundation.AttributedString.CharacterView",
+                    "paramValueOwnership": "InOut",
+                    "usr": "s:10Foundation16AttributedStringV13CharacterViewV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV2peoiyyAEz_xtSTRzSJ7ElementRtzlFZ",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV2peoiyyAEz_xtSTRzSJ7ElementRtzlFZ",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<Other where Other : Swift.Sequence, Other.Element == Swift.Character>",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "allSatisfy",
                 "printedName": "allSatisfy(_:)",
                 "children": [
@@ -236195,6 +236557,35 @@
                 "usr": "s:10Foundation16AttributedStringV13CharacterViewV6appendyySJF",
                 "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV6appendyySJF",
                 "moduleName": "Foundation",
+                "declAttributes": [
+                  "Mutating",
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
+                "name": "append",
+                "printedName": "append(contentsOf:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV6append10contentsOfyx_tSTRzSJ7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV6append10contentsOfyx_tSTRzSJ7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<S where S : Swift.Sequence, S.Element == Swift.Character>",
                 "declAttributes": [
                   "Mutating",
                   "AccessControl"
@@ -236429,6 +236820,114 @@
               },
               {
                 "kind": "Function",
+                "name": "difference",
+                "printedName": "difference(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CollectionDifference",
+                    "printedName": "Swift.CollectionDifference<Swift.Character>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Character",
+                        "printedName": "Swift.Character",
+                        "usr": "s:SJ"
+                      }
+                    ],
+                    "usr": "s:s20CollectionDifferenceV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV10difference4froms20CollectionDifferenceVySJGx_tSKRzSJ7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV10difference4froms20CollectionDifferenceVySJGx_tSKRzSJ7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.BidirectionalCollection, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<C where C : Swift.BidirectionalCollection, C.Element == Swift.Character>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "difference",
+                "printedName": "difference(from:by:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CollectionDifference",
+                    "printedName": "Swift.CollectionDifference<Swift.Character>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Character",
+                        "printedName": "Swift.Character",
+                        "usr": "s:SJ"
+                      }
+                    ],
+                    "usr": "s:s20CollectionDifferenceV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(τ_0_0.Element, Swift.Character) -> Swift.Bool",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(τ_0_0.Element, Swift.Character)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "DependentMember",
+                            "printedName": "τ_0_0.Element"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Character",
+                            "printedName": "Swift.Character",
+                            "usr": "s:SJ"
+                          }
+                        ]
+                      }
+                    ],
+                    "typeAttributes": [
+                      "noescape"
+                    ]
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV10difference4from2bys20CollectionDifferenceVySJGx_SbSJ_SJtXEtSKRzSJ7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV10difference4from2bys20CollectionDifferenceVySJGx_SbSJ_SJtXEtSKRzSJ7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.BidirectionalCollection, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<C where C : Swift.BidirectionalCollection, C.Element == Swift.Character>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "distance",
                 "printedName": "distance(from:to:)",
                 "children": [
@@ -236581,6 +237080,35 @@
                 "usr": "s:10Foundation16AttributedStringV13CharacterViewV8dropLastys5SliceVyAEGSiF",
                 "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV8dropLastys5SliceVyAEGSiF",
                 "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "elementsEqual",
+                "printedName": "elementsEqual(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV13elementsEqualySbxSTRzSJ7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV13elementsEqualySbxSTRzSJ7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<OtherSequence where OtherSequence : Swift.Sequence, OtherSequence.Element == Swift.Character>",
                 "declAttributes": [
                   "AccessControl"
                 ],
@@ -236932,6 +237460,51 @@
               },
               {
                 "kind": "Function",
+                "name": "firstRange",
+                "printedName": "firstRange(of:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Range<Foundation.AttributedString.Index>?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Range",
+                        "printedName": "Swift.Range<Foundation.AttributedString.Index>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Index",
+                            "printedName": "Foundation.AttributedString.Index",
+                            "usr": "s:10Foundation16AttributedStringV5IndexV"
+                          }
+                        ],
+                        "usr": "s:Sn"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV10firstRange2ofSnyAC5IndexVGSgx_tSlRzSJ7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV10firstRange2ofSnyAC5IndexVGSgx_tSlRzSJ7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Collection, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<C where C : Swift.Collection, C.Element == Swift.Character>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "flatMap",
                 "printedName": "flatMap(_:)",
                 "children": [
@@ -237160,6 +237733,34 @@
                 "funcSelfKind": "NonMutating"
               },
               {
+                "kind": "Function",
+                "name": "formatted",
+                "printedName": "formatted(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.FormatOutput"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV9formattedy12FormatOutputQzxAA0G5StyleRzAE0G5InputRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV9formattedy12FormatOutputQzxAA0G5StyleRzAE0G5InputRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.AttributedString.CharacterView>",
+                "sugared_genericSig": "<S where S : Foundation.FormatStyle, S.FormatInput == Foundation.AttributedString.CharacterView>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
                 "kind": "Var",
                 "name": "indices",
                 "printedName": "indices",
@@ -237368,6 +237969,41 @@
                 "usr": "s:10Foundation16AttributedStringV13CharacterViewV6insert_2atySJ_AC5IndexVtF",
                 "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV6insert_2atySJ_AC5IndexVtF",
                 "moduleName": "Foundation",
+                "declAttributes": [
+                  "Mutating",
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
+                "name": "insert",
+                "printedName": "insert(contentsOf:at:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Index",
+                    "printedName": "Foundation.AttributedString.Index",
+                    "usr": "s:10Foundation16AttributedStringV5IndexV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV6insert10contentsOf2atyx_AC5IndexVtSlRzSJ7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV6insert10contentsOf2atyx_AC5IndexVtSlRzSJ7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Collection, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<C where C : Swift.Collection, C.Element == Swift.Character>",
                 "declAttributes": [
                   "Mutating",
                   "AccessControl"
@@ -237676,6 +238312,101 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "lexicographicallyPrecedes",
+                "printedName": "lexicographicallyPrecedes(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV25lexicographicallyPrecedesySbxSTRzSJ7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV25lexicographicallyPrecedesySbxSTRzSJ7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<OtherSequence where OtherSequence : Swift.Sequence, OtherSequence.Element == Swift.Character>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "lexicographicallyPrecedes",
+                "printedName": "lexicographicallyPrecedes(_:by:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.Character, Swift.Character) throws -> Swift.Bool",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(Swift.Character, Swift.Character)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Character",
+                            "printedName": "Swift.Character",
+                            "usr": "s:SJ"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Character",
+                            "printedName": "Swift.Character",
+                            "usr": "s:SJ"
+                          }
+                        ]
+                      }
+                    ],
+                    "typeAttributes": [
+                      "noescape"
+                    ]
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV25lexicographicallyPrecedes_2bySbx_SbSJ_SJtKXEtKSTRzSJ7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV25lexicographicallyPrecedes_2bySbx_SbSJ_SJtKXEtKSTRzSJ7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<OtherSequence where OtherSequence : Swift.Sequence, OtherSequence.Element == Swift.Character>",
+                "declAttributes": [
+                  "Rethrows",
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
               },
               {
                 "kind": "Function",
@@ -238023,6 +238754,51 @@
               },
               {
                 "kind": "Function",
+                "name": "ranges",
+                "printedName": "ranges(of:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.Range<Foundation.AttributedString.Index>]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Range",
+                        "printedName": "Swift.Range<Foundation.AttributedString.Index>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Index",
+                            "printedName": "Foundation.AttributedString.Index",
+                            "usr": "s:10Foundation16AttributedStringV5IndexV"
+                          }
+                        ],
+                        "usr": "s:Sn"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV6ranges2ofSaySnyAC5IndexVGGx_tSlRzSJ7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV6ranges2ofSaySnyAC5IndexVGGx_tSlRzSJ7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Collection, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<C where C : Swift.Collection, C.Element == Swift.Character>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "reduce",
                 "printedName": "reduce(_:_:)",
                 "children": [
@@ -238354,6 +239130,35 @@
               },
               {
                 "kind": "Function",
+                "name": "removeSubrange",
+                "printedName": "removeSubrange(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV14removeSubrangeyyxSXRzAC5IndexV5BoundRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV14removeSubrangeyyxSXRzAC5IndexV5BoundRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.RangeExpression, τ_0_0.Bound == Foundation.AttributedString.Index>",
+                "sugared_genericSig": "<R where R : Swift.RangeExpression, R.Bound == Foundation.AttributedString.Index>",
+                "declAttributes": [
+                  "Mutating",
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
                 "name": "removeSubranges",
                 "printedName": "removeSubranges(_:)",
                 "children": [
@@ -238434,6 +239239,46 @@
               },
               {
                 "kind": "Function",
+                "name": "replace",
+                "printedName": "replace(_:with:maxReplacements:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV7replace_4with15maxReplacementsyx_q_SitSlRzSlR_SJ7ElementRtzSJAIRt_r0_lF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV7replace_4with15maxReplacementsyx_q_SitSlRzSlR_SJ7ElementRtzSJAIRt_r0_lF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Collection, τ_0_1 : Swift.Collection, τ_0_0.Element == Swift.Character, τ_0_1.Element == Swift.Character>",
+                "sugared_genericSig": "<C, Replacement where C : Swift.Collection, Replacement : Swift.Collection, C.Element == Swift.Character, Replacement.Element == Swift.Character>",
+                "declAttributes": [
+                  "Mutating",
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
                 "name": "replaceSubrange",
                 "printedName": "replaceSubrange(_:with:)",
                 "children": [
@@ -238473,6 +239318,100 @@
                 ],
                 "isFromExtension": true,
                 "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
+                "name": "replacing",
+                "printedName": "replacing(_:with:maxReplacements:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CharacterView",
+                    "printedName": "Foundation.AttributedString.CharacterView",
+                    "usr": "s:10Foundation16AttributedStringV13CharacterViewV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV9replacing_4with15maxReplacementsAEx_q_SitSlRzSlR_SJ7ElementRtzSJAIRt_r0_lF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV9replacing_4with15maxReplacementsAEx_q_SitSlRzSlR_SJ7ElementRtzSJAIRt_r0_lF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Collection, τ_0_1 : Swift.Collection, τ_0_0.Element == Swift.Character, τ_0_1.Element == Swift.Character>",
+                "sugared_genericSig": "<C, Replacement where C : Swift.Collection, Replacement : Swift.Collection, C.Element == Swift.Character, Replacement.Element == Swift.Character>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "replacing",
+                "printedName": "replacing(_:with:subrange:maxReplacements:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CharacterView",
+                    "printedName": "Foundation.AttributedString.CharacterView",
+                    "usr": "s:10Foundation16AttributedStringV13CharacterViewV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Foundation.AttributedString.Index>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Index",
+                        "printedName": "Foundation.AttributedString.Index",
+                        "usr": "s:10Foundation16AttributedStringV5IndexV"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV9replacing_4with8subrange15maxReplacementsAEx_q_SnyAC5IndexVGSitSlRzSlR_SJ7ElementRtzSJAMRt_r0_lF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV9replacing_4with8subrange15maxReplacementsAEx_q_SnyAC5IndexVGSitSlRzSlR_SJ7ElementRtzSJAMRt_r0_lF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Collection, τ_0_1 : Swift.Collection, τ_0_0.Element == Swift.Character, τ_0_1.Element == Swift.Character>",
+                "sugared_genericSig": "<C, Replacement where C : Swift.Collection, Replacement : Swift.Collection, C.Element == Swift.Character, Replacement.Element == Swift.Character>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               },
               {
                 "kind": "Function",
@@ -238830,6 +239769,35 @@
               {
                 "kind": "Function",
                 "name": "starts",
+                "printedName": "starts(with:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV6starts4withSbx_tSTRzSJ7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV6starts4withSbx_tSTRzSJ7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<PossiblePrefix where PossiblePrefix : Swift.Sequence, PossiblePrefix.Element == Swift.Character>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "starts",
                 "printedName": "starts(with:by:)",
                 "children": [
                   {
@@ -238967,6 +239935,35 @@
               {
                 "kind": "Function",
                 "name": "trimPrefix",
+                "printedName": "trimPrefix(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV10trimPrefixyyxSTRzSJ7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV10trimPrefixyyxSTRzSJ7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<Prefix where Prefix : Swift.Sequence, Prefix.Element == Swift.Character>",
+                "declAttributes": [
+                  "Mutating",
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
+                "name": "trimPrefix",
                 "printedName": "trimPrefix(while:)",
                 "children": [
                   {
@@ -239009,6 +240006,43 @@
                 "isFromExtension": true,
                 "throwing": true,
                 "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
+                "name": "trimmingPrefix",
+                "printedName": "trimmingPrefix(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Slice",
+                    "printedName": "Swift.Slice<Foundation.AttributedString.CharacterView>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "CharacterView",
+                        "printedName": "Foundation.AttributedString.CharacterView",
+                        "usr": "s:10Foundation16AttributedStringV13CharacterViewV"
+                      }
+                    ],
+                    "usr": "s:s5SliceV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV13CharacterViewV14trimmingPrefixys5SliceVyAEGxSTRzSJ7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV13CharacterViewV14trimmingPrefixys5SliceVyAEGxSTRzSJ7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Character>",
+                "sugared_genericSig": "<Prefix where Prefix : Swift.Sequence, Prefix.Element == Swift.Character>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               },
               {
                 "kind": "Function",
@@ -278542,6 +279576,78 @@
             "children": [
               {
                 "kind": "Function",
+                "name": "+",
+                "printedName": "+(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnicodeScalarView",
+                    "printedName": "Foundation.AttributedString.UnicodeScalarView",
+                    "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnicodeScalarView",
+                    "printedName": "Foundation.AttributedString.UnicodeScalarView",
+                    "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV1poiyA2E_xtSmRzs0D0O0E0V7ElementRtzlFZ",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV1poiyA2E_xtSmRzs0D0O0E0V7ElementRtzlFZ",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.RangeReplaceableCollection, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<Other where Other : Swift.RangeReplaceableCollection, Other.Element == Swift.Unicode.Scalar>",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "+=",
+                "printedName": "+=(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnicodeScalarView",
+                    "printedName": "Foundation.AttributedString.UnicodeScalarView",
+                    "paramValueOwnership": "InOut",
+                    "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV2peoiyyAEz_xtSTRzs0D0O0E0V7ElementRtzlFZ",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV2peoiyyAEz_xtSTRzs0D0O0E0V7ElementRtzlFZ",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<Other where Other : Swift.Sequence, Other.Element == Swift.Unicode.Scalar>",
+                "static": true,
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "allSatisfy",
                 "printedName": "allSatisfy(_:)",
                 "children": [
@@ -278607,6 +279713,35 @@
                 "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV6appendyys0D0O0E0VF",
                 "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV6appendyys0D0O0E0VF",
                 "moduleName": "Foundation",
+                "declAttributes": [
+                  "Mutating",
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
+                "name": "append",
+                "printedName": "append(contentsOf:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV6append10contentsOfyx_tSTRzs0D0O0E0V7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV6append10contentsOfyx_tSTRzs0D0O0E0V7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<S where S : Swift.Sequence, S.Element == Swift.Unicode.Scalar>",
                 "declAttributes": [
                   "Mutating",
                   "AccessControl"
@@ -278841,6 +279976,114 @@
               },
               {
                 "kind": "Function",
+                "name": "difference",
+                "printedName": "difference(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CollectionDifference",
+                    "printedName": "Swift.CollectionDifference<Swift.Unicode.Scalar>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Scalar",
+                        "printedName": "Swift.Unicode.Scalar",
+                        "usr": "s:s7UnicodeO6ScalarV"
+                      }
+                    ],
+                    "usr": "s:s20CollectionDifferenceV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV10difference4froms20CollectionDifferenceVys0D0O0E0VGx_tSKRzAM7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV10difference4froms20CollectionDifferenceVys0D0O0E0VGx_tSKRzAM7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.BidirectionalCollection, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<C where C : Swift.BidirectionalCollection, C.Element == Swift.Unicode.Scalar>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "difference",
+                "printedName": "difference(from:by:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CollectionDifference",
+                    "printedName": "Swift.CollectionDifference<Swift.Unicode.Scalar>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Scalar",
+                        "printedName": "Swift.Unicode.Scalar",
+                        "usr": "s:s7UnicodeO6ScalarV"
+                      }
+                    ],
+                    "usr": "s:s20CollectionDifferenceV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(τ_0_0.Element, Swift.Unicode.Scalar) -> Swift.Bool",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(τ_0_0.Element, Swift.Unicode.Scalar)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "DependentMember",
+                            "printedName": "τ_0_0.Element"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Scalar",
+                            "printedName": "Swift.Unicode.Scalar",
+                            "usr": "s:s7UnicodeO6ScalarV"
+                          }
+                        ]
+                      }
+                    ],
+                    "typeAttributes": [
+                      "noescape"
+                    ]
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV10difference4from2bys20CollectionDifferenceVys0D0O0E0VGx_SbAN_ANtXEtSKRzAN7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV10difference4from2bys20CollectionDifferenceVys0D0O0E0VGx_SbAN_ANtXEtSKRzAN7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.BidirectionalCollection, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<C where C : Swift.BidirectionalCollection, C.Element == Swift.Unicode.Scalar>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "distance",
                 "printedName": "distance(from:to:)",
                 "children": [
@@ -278993,6 +280236,35 @@
                 "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV8dropLastys5SliceVyAEGSiF",
                 "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV8dropLastys5SliceVyAEGSiF",
                 "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "elementsEqual",
+                "printedName": "elementsEqual(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV13elementsEqualySbxSTRzs0D0O0E0V7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV13elementsEqualySbxSTRzs0D0O0E0V7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<OtherSequence where OtherSequence : Swift.Sequence, OtherSequence.Element == Swift.Unicode.Scalar>",
                 "declAttributes": [
                   "AccessControl"
                 ],
@@ -279344,6 +280616,51 @@
               },
               {
                 "kind": "Function",
+                "name": "firstRange",
+                "printedName": "firstRange(of:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.Range<Foundation.AttributedString.Index>?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Range",
+                        "printedName": "Swift.Range<Foundation.AttributedString.Index>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Index",
+                            "printedName": "Foundation.AttributedString.Index",
+                            "usr": "s:10Foundation16AttributedStringV5IndexV"
+                          }
+                        ],
+                        "usr": "s:Sn"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV10firstRange2ofSnyAC5IndexVGSgx_tSlRzs0D0O0E0V7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV10firstRange2ofSnyAC5IndexVGSgx_tSlRzs0D0O0E0V7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Collection, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<C where C : Swift.Collection, C.Element == Swift.Unicode.Scalar>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "flatMap",
                 "printedName": "flatMap(_:)",
                 "children": [
@@ -279572,6 +280889,34 @@
                 "funcSelfKind": "NonMutating"
               },
               {
+                "kind": "Function",
+                "name": "formatted",
+                "printedName": "formatted(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.FormatOutput"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV9formattedy12FormatOutputQzxAA0H5StyleRzAE0H5InputRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV9formattedy12FormatOutputQzxAA0H5StyleRzAE0H5InputRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.FormatStyle, τ_0_0.FormatInput == Foundation.AttributedString.UnicodeScalarView>",
+                "sugared_genericSig": "<S where S : Foundation.FormatStyle, S.FormatInput == Foundation.AttributedString.UnicodeScalarView>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
                 "kind": "Var",
                 "name": "indices",
                 "printedName": "indices",
@@ -279780,6 +281125,41 @@
                 "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV6insert_2atys0D0O0E0V_AC5IndexVtF",
                 "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV6insert_2atys0D0O0E0V_AC5IndexVtF",
                 "moduleName": "Foundation",
+                "declAttributes": [
+                  "Mutating",
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
+                "name": "insert",
+                "printedName": "insert(contentsOf:at:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Index",
+                    "printedName": "Foundation.AttributedString.Index",
+                    "usr": "s:10Foundation16AttributedStringV5IndexV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV6insert10contentsOf2atyx_AC5IndexVtSlRzs0D0O0E0V7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV6insert10contentsOf2atyx_AC5IndexVtSlRzs0D0O0E0V7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Collection, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<C where C : Swift.Collection, C.Element == Swift.Unicode.Scalar>",
                 "declAttributes": [
                   "Mutating",
                   "AccessControl"
@@ -280088,6 +281468,101 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "lexicographicallyPrecedes",
+                "printedName": "lexicographicallyPrecedes(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV25lexicographicallyPrecedesySbxSTRzs0D0O0E0V7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV25lexicographicallyPrecedesySbxSTRzs0D0O0E0V7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<OtherSequence where OtherSequence : Swift.Sequence, OtherSequence.Element == Swift.Unicode.Scalar>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "lexicographicallyPrecedes",
+                "printedName": "lexicographicallyPrecedes(_:by:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.Unicode.Scalar, Swift.Unicode.Scalar) throws -> Swift.Bool",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(Swift.Unicode.Scalar, Swift.Unicode.Scalar)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Scalar",
+                            "printedName": "Swift.Unicode.Scalar",
+                            "usr": "s:s7UnicodeO6ScalarV"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Scalar",
+                            "printedName": "Swift.Unicode.Scalar",
+                            "usr": "s:s7UnicodeO6ScalarV"
+                          }
+                        ]
+                      }
+                    ],
+                    "typeAttributes": [
+                      "noescape"
+                    ]
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV25lexicographicallyPrecedes_2bySbx_Sbs0D0O0E0V_AKtKXEtKSTRzAK7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV25lexicographicallyPrecedes_2bySbx_Sbs0D0O0E0V_AKtKXEtKSTRzAK7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<OtherSequence where OtherSequence : Swift.Sequence, OtherSequence.Element == Swift.Unicode.Scalar>",
+                "declAttributes": [
+                  "Rethrows",
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
               },
               {
                 "kind": "Function",
@@ -280435,6 +281910,51 @@
               },
               {
                 "kind": "Function",
+                "name": "ranges",
+                "printedName": "ranges(of:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[Swift.Range<Foundation.AttributedString.Index>]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Range",
+                        "printedName": "Swift.Range<Foundation.AttributedString.Index>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Index",
+                            "printedName": "Foundation.AttributedString.Index",
+                            "usr": "s:10Foundation16AttributedStringV5IndexV"
+                          }
+                        ],
+                        "usr": "s:Sn"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV6ranges2ofSaySnyAC5IndexVGGx_tSlRzs0D0O0E0V7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV6ranges2ofSaySnyAC5IndexVGGx_tSlRzs0D0O0E0V7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Collection, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<C where C : Swift.Collection, C.Element == Swift.Unicode.Scalar>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
                 "name": "reduce",
                 "printedName": "reduce(_:_:)",
                 "children": [
@@ -280766,6 +282286,35 @@
               },
               {
                 "kind": "Function",
+                "name": "removeSubrange",
+                "printedName": "removeSubrange(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV14removeSubrangeyyxSXRzAC5IndexV5BoundRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV14removeSubrangeyyxSXRzAC5IndexV5BoundRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.RangeExpression, τ_0_0.Bound == Foundation.AttributedString.Index>",
+                "sugared_genericSig": "<R where R : Swift.RangeExpression, R.Bound == Foundation.AttributedString.Index>",
+                "declAttributes": [
+                  "Mutating",
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
                 "name": "removeSubranges",
                 "printedName": "removeSubranges(_:)",
                 "children": [
@@ -280846,6 +282395,46 @@
               },
               {
                 "kind": "Function",
+                "name": "replace",
+                "printedName": "replace(_:with:maxReplacements:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV7replace_4with15maxReplacementsyx_q_SitSlRzSlR_s0D0O0E0V7ElementRtzAlMRt_r0_lF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV7replace_4with15maxReplacementsyx_q_SitSlRzSlR_s0D0O0E0V7ElementRtzAlMRt_r0_lF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Collection, τ_0_1 : Swift.Collection, τ_0_0.Element == Swift.Unicode.Scalar, τ_0_1.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<C, Replacement where C : Swift.Collection, Replacement : Swift.Collection, C.Element == Swift.Unicode.Scalar, Replacement.Element == Swift.Unicode.Scalar>",
+                "declAttributes": [
+                  "Mutating",
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
                 "name": "replaceSubrange",
                 "printedName": "replaceSubrange(_:with:)",
                 "children": [
@@ -280885,6 +282474,100 @@
                 ],
                 "isFromExtension": true,
                 "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
+                "name": "replacing",
+                "printedName": "replacing(_:with:maxReplacements:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnicodeScalarView",
+                    "printedName": "Foundation.AttributedString.UnicodeScalarView",
+                    "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV9replacing_4with15maxReplacementsAEx_q_SitSlRzSlR_s0D0O0E0V7ElementRtzAlMRt_r0_lF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV9replacing_4with15maxReplacementsAEx_q_SitSlRzSlR_s0D0O0E0V7ElementRtzAlMRt_r0_lF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Collection, τ_0_1 : Swift.Collection, τ_0_0.Element == Swift.Unicode.Scalar, τ_0_1.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<C, Replacement where C : Swift.Collection, Replacement : Swift.Collection, C.Element == Swift.Unicode.Scalar, Replacement.Element == Swift.Unicode.Scalar>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "replacing",
+                "printedName": "replacing(_:with:subrange:maxReplacements:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnicodeScalarView",
+                    "printedName": "Foundation.AttributedString.UnicodeScalarView",
+                    "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_1"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Foundation.AttributedString.Index>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Index",
+                        "printedName": "Foundation.AttributedString.Index",
+                        "usr": "s:10Foundation16AttributedStringV5IndexV"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV9replacing_4with8subrange15maxReplacementsAEx_q_SnyAC5IndexVGSitSlRzSlR_s0D0O0E0V7ElementRtzApQRt_r0_lF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV9replacing_4with8subrange15maxReplacementsAEx_q_SnyAC5IndexVGSitSlRzSlR_s0D0O0E0V7ElementRtzApQRt_r0_lF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Collection, τ_0_1 : Swift.Collection, τ_0_0.Element == Swift.Unicode.Scalar, τ_0_1.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<C, Replacement where C : Swift.Collection, Replacement : Swift.Collection, C.Element == Swift.Unicode.Scalar, Replacement.Element == Swift.Unicode.Scalar>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               },
               {
                 "kind": "Function",
@@ -281242,6 +282925,35 @@
               {
                 "kind": "Function",
                 "name": "starts",
+                "printedName": "starts(with:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV6starts4withSbx_tSTRzs0D0O0E0V7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV6starts4withSbx_tSTRzs0D0O0E0V7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<PossiblePrefix where PossiblePrefix : Swift.Sequence, PossiblePrefix.Element == Swift.Unicode.Scalar>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "starts",
                 "printedName": "starts(with:by:)",
                 "children": [
                   {
@@ -281379,6 +283091,35 @@
               {
                 "kind": "Function",
                 "name": "trimPrefix",
+                "printedName": "trimPrefix(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV10trimPrefixyyxSTRzs0D0O0E0V7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV10trimPrefixyyxSTRzs0D0O0E0V7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<Prefix where Prefix : Swift.Sequence, Prefix.Element == Swift.Unicode.Scalar>",
+                "declAttributes": [
+                  "Mutating",
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
+                "name": "trimPrefix",
                 "printedName": "trimPrefix(while:)",
                 "children": [
                   {
@@ -281421,6 +283162,43 @@
                 "isFromExtension": true,
                 "throwing": true,
                 "funcSelfKind": "Mutating"
+              },
+              {
+                "kind": "Function",
+                "name": "trimmingPrefix",
+                "printedName": "trimmingPrefix(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Slice",
+                    "printedName": "Swift.Slice<Foundation.AttributedString.UnicodeScalarView>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UnicodeScalarView",
+                        "printedName": "Foundation.AttributedString.UnicodeScalarView",
+                        "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV"
+                      }
+                    ],
+                    "usr": "s:s5SliceV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation16AttributedStringV17UnicodeScalarViewV14trimmingPrefixys5SliceVyAEGxSTRzs0D0O0E0V7ElementRtzlF",
+                "mangledName": "$s10Foundation16AttributedStringV17UnicodeScalarViewV14trimmingPrefixys5SliceVyAEGxSTRzs0D0O0E0V7ElementRtzlF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Sequence, τ_0_0.Element == Swift.Unicode.Scalar>",
+                "sugared_genericSig": "<Prefix where Prefix : Swift.Sequence, Prefix.Element == Swift.Unicode.Scalar>",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
               },
               {
                 "kind": "Function",
@@ -282094,6 +283872,76 @@
                 "mangledName": "$sST"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "+",
+            "printedName": "+(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "AttributedString",
+                "printedName": "Foundation.AttributedString",
+                "usr": "s:10Foundation16AttributedStringV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AttributedString",
+                "printedName": "Foundation.AttributedString",
+                "usr": "s:10Foundation16AttributedStringV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AttributedString",
+                "printedName": "Foundation.AttributedString",
+                "usr": "s:10Foundation16AttributedStringV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation16AttributedStringV1poiyA2C_ACtFZ",
+            "mangledName": "$s10Foundation16AttributedStringV1poiyA2C_ACtFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "+=",
+            "printedName": "+=(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AttributedString",
+                "printedName": "Foundation.AttributedString",
+                "paramValueOwnership": "InOut",
+                "usr": "s:10Foundation16AttributedStringV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "AttributedString",
+                "printedName": "Foundation.AttributedString",
+                "usr": "s:10Foundation16AttributedStringV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation16AttributedStringV2peoiyyACz_ACtFZ",
+            "mangledName": "$s10Foundation16AttributedStringV2peoiyyACz_ACtFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Function",
