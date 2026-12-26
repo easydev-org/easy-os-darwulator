@@ -3914,3 +3914,21 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 88.9%（14,557/16,367，apple-only 1,810，ours-only 2,003，drifts 110，
   `baseline-drifts=1729 new=0 fixed=1361`）**；TOTAL coverage 91.1%；host 82/82；
   ABI 基线 44,001 符号；缺失顶层类型 6 → 3（剩余 `CodableConfiguration`、`DataProtocol`、`MutableDataProtocol`）；全部门禁 PASS。
+
+## P27.7y — 桥接集合 stdlib 默认成员（NSArray/NSDictionary/NSSet/NSOrderedSet/NSIndexSet/NSData/NSEnumerator，Foundation 89.0%）
+
+- 修复 `FoundationCollectionsP28` 显式一致性声明与生成的 Collection 默认成员之间的冲突：仅在
+  `NSArray`/`NSDictionary`/`NSSet`/`NSOrderedSet`/`NSIndexSet`/`NSData`/`NSEnumerator`/`Data` 上跳过
+  已由 `FoundationCollectionsP28` 声明的 `Element`/`Index`/`Indices`/`Iterator`/`SubSequence`/
+  `startIndex`/`endIndex`/`index`/`subscript`/`makeIterator`，其余标准库默认成员
+  （`allSatisfy`/`compactMap`/`contains`/`count`/`count(where:)`/`drop*`/`enumerated`/`filter`/
+  `first`/`firstIndex`/`flatMap`/`forEach`/`indices`/`last`/`lazy`/`map`/`max`/`min`/`prefix*`/
+  `randomElement`/`reduce`/`removedSubranges`/`reversed`/`shuffled`/`sorted`/`split`/`suffix*`/
+  `withContiguousStorageIfAvailable` 等约 160 项）全部生成；在生成器中对 `Self.Element`/`Self.Index`/
+  `Self.SubSequence`/`Self.Indices`/`Self.Iterator` 按集合类型解析为具体类型（`Any`/`Int`/`UInt8`/
+  `(key: Any, value: Any)`/`Slice<Self>` 等），并规避 `NSOrderedSet.reversed()` 与 `reversed` 属性的重名冲突。
+- `conformance.py`：对桥接集合的 `__SELF__.Element/Index/SubSequence` 与具体类型拼写做等价归一化
+  （`Any`/`UInt8`/`Int`/`Slice<Root>`/`[ArraySlice<...>]`/`DiscontiguousSlice<Root>` 等）。
+- Conformance：**Foundation 89.0%（14,561/16,367，apple-only 1,806，ours-only 2,003，drifts 107，
+  `baseline-drifts=1729 new=0 fixed=1364`）**；TOTAL coverage 91.1%；host 82/82；
+  ABI 基线 44,076 符号；缺失顶层类型 3；全部门禁 PASS。

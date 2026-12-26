@@ -8152,6 +8152,7 @@ public extension Data {
     public init(capacity: Int) { fatalError() }
     public init(contentsOf url: URL, options: Data.ReadingOptions) throws { fatalError() }
     public init(referencing reference: NSData) { fatalError() }
+    public mutating func popFirst() -> Self.Element? { fatalError() }
     public func range(of dataToFind: Data, options: Data.SearchOptions, in range: Range<Data.Index>?) -> Range<Data.Index>? { fatalError() }
     public mutating func replaceSubrange(_ subrange: Range<Data.Index>, with bytes: UnsafeRawPointer, count cnt: Int) { fatalError() }
     public mutating func resetBytes(in range: Range<Data.Index>) { fatalError() }
@@ -10477,13 +10478,24 @@ public extension NSArchiver {
 public extension NSArray {
     public func adding(_ anObject: Any) -> [Any] { fatalError() }
     public func addingObjects(from otherArray: [Any]) -> [Any] { fatalError() }
+    public func allSatisfy(_ predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: (Any) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
     public func componentsJoined(by separator: String) -> String { fatalError() }
+    public func contains(_ anObject: Any) -> Bool { fatalError() }
+    public func contains(where predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func count<E>(where predicate: (Any) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public func dropLast(_ k: Int) -> [Any] { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Any, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
     public func enumerateObjects(_ block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateObjects(at s: IndexSet, options opts: NSEnumerationOptions, using block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateObjects(options opts: NSEnumerationOptions, using block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
+    public func filter(_ isIncluded: (Any) throws -> Bool) rethrows -> [Any] { fatalError() }
     public func filtered(using predicate: NSPredicate) -> [Any] { fatalError() }
+    public func first(where predicate: (Any) throws -> Bool) rethrows -> Any? { fatalError() }
     public var firstObject: Any? { get { fatalError() } }
     public func firstObjectCommon(with otherArray: [Any]) -> Any? { fatalError() }
+    public func flatMap<SegmentOfResult>(_ transform: (Any) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
+    public func forEach(_ body: (Any) throws -> Void) rethrows { fatalError() }
     public func indexOfObject(at s: IndexSet, options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
     public func indexOfObject(options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
     public func indexOfObject(passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Int { fatalError() }
@@ -10494,16 +10506,29 @@ public extension NSArray {
     public func indexesOfObjects(passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
     public func isEqual(to otherArray: [Any]) -> Bool { fatalError() }
     public var lastObject: Any? { get { fatalError() } }
+    public func map<T, E>(_ transform: (Any) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
     public func objects(at indexes: IndexSet) -> [Any] { fatalError() }
     public func pathsMatchingExtensions(_ filterTypes: [String]) -> [String] { fatalError() }
+    public func prefix(while predicate: (Any) throws -> Bool) rethrows -> [Any] { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Any) throws -> Result) rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Any) throws -> ()) rethrows -> Result { fatalError() }
+    public func reversed() -> [Any] { fatalError() }
     public func setValue(_ value: Any?, forKey key: String) { fatalError() }
+    public func shuffled() -> [Any] { fatalError() }
+    public func shuffled<T>(using generator: inout T) -> [Any] where T : RandomNumberGenerator { fatalError() }
+    public func sorted(by areInIncreasingOrder: (Any, Any) throws -> Bool) rethrows -> [Any] { fatalError() }
     public func sortedArray(_ comparator: (Any, Any, UnsafeMutableRawPointer?) -> Int, context: UnsafeMutableRawPointer?) -> [Any] { fatalError() }
     public func sortedArray(_ comparator: (Any, Any, UnsafeMutableRawPointer?) -> Int, context: UnsafeMutableRawPointer?, hint: Data?) -> [Any] { fatalError() }
     public func sortedArray(comparator cmptr: (Any, Any) -> ComparisonResult) -> [Any] { fatalError() }
     public func sortedArray(options opts: NSSortOptions, usingComparator cmptr: (Any, Any) -> ComparisonResult) -> [Any] { fatalError() }
     public var sortedArrayHint: Data { get { fatalError() } }
+    public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (Any) throws -> Bool) rethrows -> [ArraySlice<Any>] { fatalError() }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Any, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
     public func subarray(with range: NSRange) -> [Any] { fatalError() }
+    public func suffix(_ maxLength: Int) -> [Any] { fatalError() }
+    public var underestimatedCount: Int { get { fatalError() } }
     public func value(forKey key: String) -> Any { fatalError() }
+    public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Any>) throws -> R) rethrows -> R? { fatalError() }
     public func write(to url: URL) throws { fatalError() }
     public func write(to url: URL, atomically: Bool) -> Bool { fatalError() }
     public func write(toFile path: String, atomically useAuxiliaryFile: Bool) -> Bool { fatalError() }
@@ -10854,20 +10879,72 @@ public extension NSCreateCommand {
 }
 
 public extension NSData {
+    public func allSatisfy(_ predicate: (UInt8) throws -> Bool) rethrows -> Bool { fatalError() }
     public func base64EncodedData(options: NSData.Base64EncodingOptions) -> Data { fatalError() }
     public func base64EncodedString(options: NSData.Base64EncodingOptions) -> String { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: (UInt8) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
     public func compressed(using algorithm: NSData.CompressionAlgorithm) throws -> Self { fatalError() }
+    public func contains(_ element: UInt8) -> Bool { fatalError() }
+    public func contains(where predicate: (UInt8) throws -> Bool) rethrows -> Bool { fatalError() }
     public func copyBytes<DestinationType>(to ptr: UnsafeMutableBufferPointer<DestinationType>) -> Int { fatalError() }
     public func copyBytes<DestinationType>(to ptr: UnsafeMutableBufferPointer<DestinationType>, count: Int) -> Int { fatalError() }
+    public var count: Int { get { fatalError() } }
+    public func count<E>(where predicate: (UInt8) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
     public class func dataWithContentsOfMappedFile(_ path: String) -> Any? { fatalError() }
     public func decompressed(using algorithm: NSData.CompressionAlgorithm) throws -> Self { fatalError() }
+    public func distance(from start: Int, to end: Int) -> Int.Stride { fatalError() }
+    public func drop(while predicate: (UInt8) throws -> Bool) rethrows -> Slice<NSData> { fatalError() }
+    public func dropFirst(_ k: Int) -> Slice<NSData> { fatalError() }
+    public func dropLast(_ k: Int) -> Slice<NSData> { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (UInt8, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
     public func enumerateBytes(_ block: (UnsafeRawPointer, NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
+    public func filter(_ isIncluded: (UInt8) throws -> Bool) rethrows -> [UInt8] { fatalError() }
+    public var first: UInt8? { get { fatalError() } }
+    public func first(where predicate: (UInt8) throws -> Bool) rethrows -> UInt8? { fatalError() }
+    public func firstIndex(of element: UInt8) -> Int? { fatalError() }
+    public func firstIndex(where predicate: (UInt8) throws -> Bool) rethrows -> Int? { fatalError() }
+    public func flatMap<SegmentOfResult>(_ transform: (UInt8) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
+    public func forEach(_ body: (UInt8) throws -> Void) rethrows { fatalError() }
+    public func formIndex(_ i: inout Int, offsetBy distance: Int) { fatalError() }
+    public func formIndex(_ i: inout Int, offsetBy distance: Int, limitedBy limit: Int) -> Bool { fatalError() }
+    public func formIndex(after i: inout Int) { fatalError() }
+    public func formIndex(before i: inout Int) { fatalError() }
     public func getBytes(_ buffer: UnsafeMutableRawPointer) { fatalError() }
     public func getBytes(_ buffer: UnsafeMutableRawPointer, length: Int) { fatalError() }
     public func getBytes(_ buffer: UnsafeMutableRawPointer, range: NSRange) { fatalError() }
+    public var indices: Range<Int> { get { fatalError() } }
+    public func indices(of element: UInt8) -> RangeSet<Int> { fatalError() }
+    public func indices(where predicate: (UInt8) throws -> Bool) rethrows -> RangeSet<Int> { fatalError() }
+    public var isEmpty: Bool { get { fatalError() } }
     public func isEqual(to other: Data) -> Bool { fatalError() }
+    public var last: UInt8? { get { fatalError() } }
+    public func last(where predicate: (UInt8) throws -> Bool) rethrows -> UInt8? { fatalError() }
+    public func lastIndex(of element: UInt8) -> Int? { fatalError() }
+    public func lastIndex(where predicate: (UInt8) throws -> Bool) rethrows -> Int? { fatalError() }
+    public func map<T, E>(_ transform: (UInt8) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
+    public func prefix(_ maxLength: Int) -> Slice<NSData> { fatalError() }
+    public func prefix(through position: Int) -> Slice<NSData> { fatalError() }
+    public func prefix(upTo end: Int) -> Slice<NSData> { fatalError() }
+    public func prefix(while predicate: (UInt8) throws -> Bool) rethrows -> Slice<NSData> { fatalError() }
+    public func randomElement() -> UInt8? { fatalError() }
+    public func randomElement<T>(using generator: inout T) -> UInt8? where T : RandomNumberGenerator { fatalError() }
     public func range(of dataToFind: Data, options mask: NSData.SearchOptions, in searchRange: NSRange) -> NSRange { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, UInt8) throws -> Result) rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, UInt8) throws -> ()) rethrows -> Result { fatalError() }
+    public func removingSubranges(_ subranges: RangeSet<Int>) -> DiscontiguousSlice<NSData> { fatalError() }
+    public func shuffled() -> [UInt8] { fatalError() }
+    public func shuffled<T>(using generator: inout T) -> [UInt8] where T : RandomNumberGenerator { fatalError() }
+    public func sorted() -> [UInt8] { fatalError() }
+    public func sorted(by areInIncreasingOrder: (UInt8, UInt8) throws -> Bool) rethrows -> [UInt8] { fatalError() }
+    public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (UInt8) throws -> Bool) rethrows -> [Slice<NSData>] { fatalError() }
+    public func split(separator: UInt8, maxSplits: Int, omittingEmptySubsequences: Bool) -> [Slice<NSData>] { fatalError() }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (UInt8, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
     public func subdata(with range: NSRange) -> Data { fatalError() }
+    public func suffix(_ maxLength: Int) -> Slice<NSData> { fatalError() }
+    public func suffix(from start: Int) -> Slice<NSData> { fatalError() }
+    public func trimmingPrefix(while predicate: (UInt8) throws -> Bool) rethrows -> Slice<NSData> { fatalError() }
+    public var underestimatedCount: Int { get { fatalError() } }
+    public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<UInt8>) throws -> R) rethrows -> R? { fatalError() }
     public func write(to url: URL, atomically: Bool) -> Bool { fatalError() }
     public func write(to url: URL, options writeOptionsMask: NSData.WritingOptions) throws { fatalError() }
     public func write(toFile path: String, atomically useAuxiliaryFile: Bool) -> Bool { fatalError() }
@@ -11006,7 +11083,13 @@ public extension NSDeleteCommand {
 
 public extension NSDictionary {
     public func allKeys(for anObject: Any) -> [Any] { fatalError() }
+    public func allSatisfy(_ predicate: ((key: Any, value: Any)) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: ((key: Any, value: Any)) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
+    public func contains(where predicate: ((key: Any, value: Any)) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func count<E>(where predicate: ((key: Any, value: Any)) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
     public var descriptionInStringsFileFormat: String { get { fatalError() } }
+    public func dropLast(_ k: Int) -> [(key: Any, value: Any)] { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: ((key: Any, value: Any), OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
     public func enumerateKeysAndObjects(_ block: (Any, Any, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateKeysAndObjects(options opts: NSEnumerationOptions, using block: (Any, Any, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func fileCreationDate() -> Date? { fatalError() }
@@ -11025,15 +11108,32 @@ public extension NSDictionary {
     public func fileSystemFileNumber() -> Int { fatalError() }
     public func fileSystemNumber() -> Int { fatalError() }
     public func fileType() -> String? { fatalError() }
+    public func filter(_ isIncluded: ((key: Any, value: Any)) throws -> Bool) rethrows -> [(key: Any, value: Any)] { fatalError() }
+    public func first(where predicate: ((key: Any, value: Any)) throws -> Bool) rethrows -> (key: Any, value: Any)? { fatalError() }
+    public func flatMap<SegmentOfResult>(_ transform: ((key: Any, value: Any)) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
+    public func forEach(_ body: ((key: Any, value: Any)) throws -> Void) rethrows { fatalError() }
     public func isEqual(to otherDictionary: [AnyHashable : Any]) -> Bool { fatalError() }
     public func keysOfEntries(options opts: NSEnumerationOptions, passingTest predicate: (Any, Any, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Set<AnyHashable> { fatalError() }
     public func keysOfEntries(passingTest predicate: (Any, Any, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Set<AnyHashable> { fatalError() }
     public func keysSortedByValue(comparator cmptr: (Any, Any) -> ComparisonResult) -> [Any] { fatalError() }
     public func keysSortedByValue(options opts: NSSortOptions, usingComparator cmptr: (Any, Any) -> ComparisonResult) -> [Any] { fatalError() }
+    public func map<T, E>(_ transform: ((key: Any, value: Any)) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
     public func objectEnumerator() -> NSEnumerator { fatalError() }
     public func objects(forKeys keys: [Any], notFoundMarker marker: Any) -> [Any] { fatalError() }
+    public func prefix(while predicate: ((key: Any, value: Any)) throws -> Bool) rethrows -> [(key: Any, value: Any)] { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, (key: Any, value: Any)) throws -> Result) rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, (key: Any, value: Any)) throws -> ()) rethrows -> Result { fatalError() }
+    public func reversed() -> [(key: Any, value: Any)] { fatalError() }
     public class func sharedKeySet(forKeys keys: [NSCopying]) -> Any { fatalError() }
+    public func shuffled() -> [(key: Any, value: Any)] { fatalError() }
+    public func shuffled<T>(using generator: inout T) -> [(key: Any, value: Any)] where T : RandomNumberGenerator { fatalError() }
+    public func sorted(by areInIncreasingOrder: ((key: Any, value: Any), (key: Any, value: Any)) throws -> Bool) rethrows -> [(key: Any, value: Any)] { fatalError() }
+    public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: ((key: Any, value: Any)) throws -> Bool) rethrows -> [ArraySlice<(key: Any, value: Any)>] { fatalError() }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: ((key: Any, value: Any), PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
+    public func suffix(_ maxLength: Int) -> [(key: Any, value: Any)] { fatalError() }
+    public var underestimatedCount: Int { get { fatalError() } }
     public func value(forKey key: String) -> Any? { fatalError() }
+    public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<(key: Any, value: Any)>) throws -> R) rethrows -> R? { fatalError() }
     public func write(to url: URL) throws { fatalError() }
     public func write(to url: URL, atomically: Bool) -> Bool { fatalError() }
     public func write(toFile path: String, atomically useAuxiliaryFile: Bool) -> Bool { fatalError() }
@@ -11066,6 +11166,29 @@ public extension NSEnumerationOptions {
 
 public extension NSEnumerator {
     public var allObjects: [Any] { get { fatalError() } }
+    public func allSatisfy(_ predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: (Any) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
+    public func contains(where predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func count<E>(where predicate: (Any) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public func dropLast(_ k: Int) -> [Any] { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Any, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
+    public func filter(_ isIncluded: (Any) throws -> Bool) rethrows -> [Any] { fatalError() }
+    public func first(where predicate: (Any) throws -> Bool) rethrows -> Any? { fatalError() }
+    public func flatMap<SegmentOfResult>(_ transform: (Any) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
+    public func forEach(_ body: (Any) throws -> Void) rethrows { fatalError() }
+    public func map<T, E>(_ transform: (Any) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
+    public func prefix(while predicate: (Any) throws -> Bool) rethrows -> [Any] { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Any) throws -> Result) rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Any) throws -> ()) rethrows -> Result { fatalError() }
+    public func reversed() -> [Any] { fatalError() }
+    public func shuffled() -> [Any] { fatalError() }
+    public func shuffled<T>(using generator: inout T) -> [Any] where T : RandomNumberGenerator { fatalError() }
+    public func sorted(by areInIncreasingOrder: (Any, Any) throws -> Bool) rethrows -> [Any] { fatalError() }
+    public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (Any) throws -> Bool) rethrows -> [ArraySlice<Any>] { fatalError() }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Any, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
+    public func suffix(_ maxLength: Int) -> [Any] { fatalError() }
+    public var underestimatedCount: Int { get { fatalError() } }
+    public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Any>) throws -> R) rethrows -> R? { fatalError() }
 }
 
 public extension NSException {
@@ -11326,19 +11449,45 @@ public extension NSIndexPath {
 }
 
 public extension NSIndexSet {
+    public func allSatisfy(_ predicate: (Int) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: (Int) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
+    public func contains(in range: NSRange) -> Bool { fatalError() }
+    public func contains(where predicate: (Int) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func count<E>(where predicate: (Int) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
     public func countOfIndexes(in range: NSRange) -> Int { fatalError() }
+    public func dropLast(_ k: Int) -> [Int] { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Int, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
     public func enumerate(_ block: (Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerate(in range: NSRange, options opts: NSEnumerationOptions, using block: (Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerate(options opts: NSEnumerationOptions, using block: (Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateRanges(_ block: (NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateRanges(in range: NSRange, options opts: NSEnumerationOptions, using block: (NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateRanges(options opts: NSEnumerationOptions, using block: (NSRange, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
+    public func filter(_ isIncluded: (Int) throws -> Bool) rethrows -> [Int] { fatalError() }
+    public func first(where predicate: (Int) throws -> Bool) rethrows -> Int? { fatalError() }
+    public func flatMap<SegmentOfResult>(_ transform: (Int) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
+    public func forEach(_ body: (Int) throws -> Void) rethrows { fatalError() }
     public func indexGreaterThanIndex(_ value: Int) -> Int { fatalError() }
     public func indexGreaterThanOrEqual(to value: Int) -> Int { fatalError() }
     public func indexLessThanIndex(_ value: Int) -> Int { fatalError() }
     public func indexLessThanOrEqual(to value: Int) -> Int { fatalError() }
     public func intersects(in range: NSRange) -> Bool { fatalError() }
     public func isEqual(to indexSet: IndexSet) -> Bool { fatalError() }
+    public func map<T, E>(_ transform: (Int) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
+    public func prefix(while predicate: (Int) throws -> Bool) rethrows -> [Int] { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Int) throws -> Result) rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Int) throws -> ()) rethrows -> Result { fatalError() }
+    public func reversed() -> [Int] { fatalError() }
+    public func shuffled() -> [Int] { fatalError() }
+    public func shuffled<T>(using generator: inout T) -> [Int] where T : RandomNumberGenerator { fatalError() }
+    public func sorted() -> [Int] { fatalError() }
+    public func sorted(by areInIncreasingOrder: (Int, Int) throws -> Bool) rethrows -> [Int] { fatalError() }
+    public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (Int) throws -> Bool) rethrows -> [ArraySlice<Int>] { fatalError() }
+    public func split(separator: Int, maxSplits: Int, omittingEmptySubsequences: Bool) -> [ArraySlice<Int>] { fatalError() }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Int, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
+    public func suffix(_ maxLength: Int) -> [Int] { fatalError() }
+    public var underestimatedCount: Int { get { fatalError() } }
+    public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Int>) throws -> R) rethrows -> R? { fatalError() }
 }
 
 public extension NSIndexSetIterator {
@@ -11939,10 +12088,20 @@ public extension NSOrderedCollectionDifferenceCalculationOptions {
 }
 
 public extension NSOrderedSet {
+    public func allSatisfy(_ predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: (Any) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
+    public func contains(where predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func count<E>(where predicate: (Any) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public func dropLast(_ k: Int) -> [Any] { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Any, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
     public func enumerateObjects(_ block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateObjects(at s: IndexSet, options opts: NSEnumerationOptions, using block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateObjects(options opts: NSEnumerationOptions, using block: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
+    public func filter(_ isIncluded: (Any) throws -> Bool) rethrows -> [Any] { fatalError() }
     public func filtered(using p: NSPredicate) -> NSOrderedSet { fatalError() }
+    public func first(where predicate: (Any) throws -> Bool) rethrows -> Any? { fatalError() }
+    public func flatMap<SegmentOfResult>(_ transform: (Any) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
+    public func forEach(_ body: (Any) throws -> Void) rethrows { fatalError() }
     public func indexes(ofObjectsAt s: IndexSet, options opts: NSEnumerationOptions, passingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
     public func indexes(ofObjectsPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
     public func indexes(options opts: NSEnumerationOptions, ofObjectsPassingTest predicate: (Any, Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
@@ -11950,14 +12109,27 @@ public extension NSOrderedSet {
     public func intersectsSet(_ set: Set<AnyHashable>) -> Bool { fatalError() }
     public func isEqual(to other: NSOrderedSet) -> Bool { fatalError() }
     public func isSubset(of set: Set<AnyHashable>) -> Bool { fatalError() }
+    public func map<T, E>(_ transform: (Any) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
     public func objectEnumerator() -> NSEnumerator { fatalError() }
     public func objects(at indexes: IndexSet) -> [Any] { fatalError() }
+    public func prefix(while predicate: (Any) throws -> Bool) rethrows -> [Any] { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Any) throws -> Result) rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Any) throws -> ()) rethrows -> Result { fatalError() }
     public func reverseObjectEnumerator() -> NSEnumerator { fatalError() }
+    public var reversed: NSOrderedSet { get { fatalError() } }
     public func setValue(_ value: Any?, forKey key: String) { fatalError() }
+    public func shuffled() -> [Any] { fatalError() }
+    public func shuffled<T>(using generator: inout T) -> [Any] where T : RandomNumberGenerator { fatalError() }
+    public func sorted(by areInIncreasingOrder: (Any, Any) throws -> Bool) rethrows -> [Any] { fatalError() }
     public func sortedArray(comparator cmptr: (Any, Any) -> ComparisonResult) -> [Any] { fatalError() }
     public func sortedArray(options opts: NSSortOptions, usingComparator cmptr: (Any, Any) -> ComparisonResult) -> [Any] { fatalError() }
     public func sortedArray(using sortDescriptors: [NSSortDescriptor]) -> [Any] { fatalError() }
+    public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (Any) throws -> Bool) rethrows -> [ArraySlice<Any>] { fatalError() }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Any, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
+    public func suffix(_ maxLength: Int) -> [Any] { fatalError() }
+    public var underestimatedCount: Int { get { fatalError() } }
     public func value(forKey key: String) -> Any { fatalError() }
+    public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Any>) throws -> R) rethrows -> R? { fatalError() }
 }
 
 public extension NSOrthography {
@@ -12242,18 +12414,41 @@ public extension NSSecureUnarchiveFromDataTransformer {
 public extension NSSet {
     public func adding(_ anObject: Any) -> Set<AnyHashable> { fatalError() }
     public func addingObjects(from other: [Any]) -> Set<AnyHashable> { fatalError() }
+    public func allSatisfy(_ predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func compactMap<ElementOfResult>(_ transform: (Any) throws -> ElementOfResult?) rethrows -> [ElementOfResult] { fatalError() }
+    public func contains(where predicate: (Any) throws -> Bool) rethrows -> Bool { fatalError() }
+    public func count<E>(where predicate: (Any) throws(E) -> Bool) throws(E) -> Int where E : Error { fatalError() }
+    public func dropLast(_ k: Int) -> [Any] { fatalError() }
+    public func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Any, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence { fatalError() }
     public func enumerateObjects(_ block: (Any, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
     public func enumerateObjects(options opts: NSEnumerationOptions, using block: (Any, UnsafeMutablePointer<ObjCBool>) -> Void) { fatalError() }
+    public func filter(_ isIncluded: (Any) throws -> Bool) rethrows -> [Any] { fatalError() }
     public func filtered(using predicate: NSPredicate) -> Set<AnyHashable> { fatalError() }
+    public func first(where predicate: (Any) throws -> Bool) rethrows -> Any? { fatalError() }
+    public func flatMap<SegmentOfResult>(_ transform: (Any) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence { fatalError() }
+    public func forEach(_ body: (Any) throws -> Void) rethrows { fatalError() }
     public func intersects(_ otherSet: Set<AnyHashable>) -> Bool { fatalError() }
     public func isEqual(to otherSet: Set<AnyHashable>) -> Bool { fatalError() }
     public func isSubset(of otherSet: Set<AnyHashable>) -> Bool { fatalError() }
+    public func map<T, E>(_ transform: (Any) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
     public func member(_ object: Any) -> Any? { fatalError() }
     public func objects(options opts: NSEnumerationOptions, passingTest predicate: (Any, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Set<AnyHashable> { fatalError() }
     public func objects(passingTest predicate: (Any, UnsafeMutablePointer<ObjCBool>) -> Bool) -> Set<AnyHashable> { fatalError() }
+    public func prefix(while predicate: (Any) throws -> Bool) rethrows -> [Any] { fatalError() }
+    public func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Any) throws -> Result) rethrows -> Result { fatalError() }
+    public func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Any) throws -> ()) rethrows -> Result { fatalError() }
+    public func reversed() -> [Any] { fatalError() }
     public func setValue(_ value: Any?, forKey key: String) { fatalError() }
+    public func shuffled() -> [Any] { fatalError() }
+    public func shuffled<T>(using generator: inout T) -> [Any] where T : RandomNumberGenerator { fatalError() }
+    public func sorted(by areInIncreasingOrder: (Any, Any) throws -> Bool) rethrows -> [Any] { fatalError() }
     public func sortedArray(using sortDescriptors: [NSSortDescriptor]) -> [Any] { fatalError() }
+    public func split(maxSplits: Int, omittingEmptySubsequences: Bool, whereSeparator isSeparator: (Any) throws -> Bool) rethrows -> [ArraySlice<Any>] { fatalError() }
+    public func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Any, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence { fatalError() }
+    public func suffix(_ maxLength: Int) -> [Any] { fatalError() }
+    public var underestimatedCount: Int { get { fatalError() } }
     public func value(forKey key: String) -> Any { fatalError() }
+    public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Any>) throws -> R) rethrows -> R? { fatalError() }
 }
 
 public extension NSSetCommand {

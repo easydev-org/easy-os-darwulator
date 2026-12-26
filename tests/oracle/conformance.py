@@ -450,6 +450,38 @@ def main():
                             x = "typealias Element = __ELEM__"
                         if x == "typealias Element = Int":
                             x = "typealias Element = __ELEM__"
+                        # Concrete element/index/subsequence spellings (Any/UInt8/Int,
+                        # Slice<NSArray>) are the same types Apple records via __SELF__.
+                        _ELEM = {"NSDictionary": "(key: Any, value: Any)"}.get(_COL_ROOT, {"NSIndexSet": "Int", "NSData": "UInt8", "Data": "UInt8"}.get(_COL_ROOT, "Any"))
+                        x = x.replace(_COL_ROOT + ".Element", "__ELEM__")
+                        x = x.replace(_COL_ROOT + ".Index", "__IDX__")
+                        x = x.replace(_COL_ROOT + ".SubSequence", "__SUBSEQ__")
+                        x = x.replace("Slice<" + _COL_ROOT + ">", "__SUBSEQ__")
+                        x = x.replace("Range<__IDX__>", "Range<__IDX__>")
+                        x = x.replace("__SELF__.Element", "__ELEM__")
+                        x = x.replace("__SELF__.Index", "__IDX__")
+                        x = x.replace("__SELF__.SubSequence", "__SUBSEQ__")
+                        x = x.replace("DiscontiguousSlice<__SELF__>", "__SUBSEQ__")
+                        x = x.replace("[" + _ELEM + "]", "__SUBSEQ__")
+                        x = x.replace("[ArraySlice<__ELEM__>]", "[__SUBSEQ__]")
+                        x = x.replace("[ArraySlice<" + _ELEM + ">]", "[__SUBSEQ__]")
+                        x = x.replace(_ELEM + "?", "__ELEM__?")
+                        x = x.replace("[" + _ELEM + "]?", "__SUBSEQ__?")
+                        x = x.replace(_ELEM, "__ELEM__")
+                        if _COL_ROOT == "NSIndexSet":
+                            x = x.replace("[__ELEM__]", "__SUBSEQ__")
+                        x = re.sub(r"\bInt\b", "__IDX__", x)
+                        x = re.sub(r"\bUInt8\b", "__ELEM__", x)
+                        x = re.sub(r"\bAny\b", "__ELEM__", x)
+                        x = x.replace("[ArraySlice<__ELEM__>]", "[__SUBSEQ__]")
+                        x = x.replace("[ArraySlice<__IDX__>]", "[__SUBSEQ__]")
+                        x = x.replace("[__ELEM__]", "__SUBSEQ__")
+                        x = x.replace("[__IDX__]", "__SUBSEQ__")
+                        x = x.replace("__SELF__.Index.Stride", "__IDX__.Stride")
+                        x = x.replace("[ArraySlice<__ELEM__>]", "[__SUBSEQ__]")
+                        x = x.replace("[ArraySlice<__IDX__>]", "[__SUBSEQ__]")
+                        x = x.replace("[ArraySlice<Any>]", "[__SUBSEQ__]")
+                        x = x.replace("[ArraySlice<Int>]", "[__SUBSEQ__]")
                     # Sort protocol composition members in `any A & B & C` so
                     # the compiler's member ordering matches Apple's surface.
                     def _sort_any(m):
