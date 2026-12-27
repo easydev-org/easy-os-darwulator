@@ -19504,3 +19504,26 @@ public extension NSString {
     var description: String { return utf8String.map { String(cString: $0) } ?? "" }
     var hash: Int { return utf8String.map { String(cString: $0).hashValue } ?? 0 }
 }
+
+extension Data: Codable {
+    public init(from decoder: any Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        let arr = try c.decode([UInt8].self)
+        self.init(arr)
+    }
+    public func encode(to encoder: any Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(Array(self))
+    }
+}
+extension Data {
+    public var description: String { return "\(count) bytes" }
+    public var debugDescription: String { return description }
+    public var customMirror: Mirror { return Mirror(self, children: EmptyCollection<(label: String?, value: Any)>()) }
+}
+public extension DateComponents {
+    static func == (lhs: Self, rhs: Self) -> Bool { return lhs.year == rhs.year && lhs.month == rhs.month && lhs.day == rhs.day }
+    func hash(into hasher: inout Hasher) { hasher.combine(year); hasher.combine(month); hasher.combine(day) }
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(year ?? 0) }
+    init(from decoder: any Decoder) throws { self.init() }
+}

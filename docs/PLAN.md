@@ -4707,3 +4707,11 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.0%（16,200/16,367，apple-only 167，ours-only 2,163，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
   ABI 基线 45,913 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10h — Data Codable/CustomStringConvertible + DateComponents 合成成员（Foundation 99.0%）
+
+- `FoundationSurfaceP28.swift`：`Data` 声明 `Codable` 并补 `init(from:)`/`encode(to:)`/`description`/`debugDescription`/
+  `customMirror`；`DateComponents` 补 `==`/`hash(into:)`/`encode(to:)`/`init(from:)`（+9 符号）。
+- Conformance：**Foundation 99.0%（16,209/16,367，apple-only 158，ours-only 2,167，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
+  ABI 基线 45,922 符号；缺失顶层类型 0；全部门禁 PASS。

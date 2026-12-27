@@ -269035,6 +269035,15 @@
     "init(bytesNoCopy:count:deallocator:)"
    ]
   },
+  "s:10Foundation4DataV11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "Data",
+    "description"
+   ]
+  },
   "s:10Foundation4DataV11referencingAcA6NSDataC_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -269042,6 +269051,15 @@
    "title": [
     "Data",
     "init(referencing:)"
+   ]
+  },
+  "s:10Foundation4DataV12customMirrors0D0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var customMirror: Mirror { get }",
+   "title": [
+    "Data",
+    "customMirror"
    ]
   },
   "s:10Foundation4DataV12makeIteratorAC0D0VyF": {
@@ -269143,6 +269161,15 @@
     "withUnsafeBytes(_:)"
    ]
   },
+  "s:10Foundation4DataV16debugDescriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var debugDescription: String { get }",
+   "title": [
+    "Data",
+    "debugDescription"
+   ]
+  },
   "s:10Foundation4DataV19base64EncodedString7optionsSSSi_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -269195,6 +269222,15 @@
    "title": [
     "Data",
     "ns"
+   ]
+  },
+  "s:10Foundation4DataV4fromACs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Data",
+    "init(from:)"
    ]
   },
   "s:10Foundation4DataV4hash4intoys6HasherVz_tF": {
@@ -269348,6 +269384,15 @@
    "title": [
     "Data",
     "init(buffer:)"
+   ]
+  },
+  "s:10Foundation4DataV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Data",
+    "encode(to:)"
    ]
   },
   "s:10Foundation4DataV7Elementa": {
@@ -295960,6 +296005,16 @@
     "yearForWeekOfYear"
    ]
   },
+  "s:10Foundation8CalendarV14DateComponentsV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: Calendar.DateComponents, rhs: Calendar.DateComponents) -> Bool",
+   "title": [
+    "Calendar",
+    "DateComponents",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation8CalendarV14DateComponentsV3daySiSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -295988,6 +296043,26 @@
     "Calendar",
     "DateComponents",
     "date"
+   ]
+  },
+  "s:10Foundation8CalendarV14DateComponentsV4fromAEs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Calendar",
+    "DateComponents",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation8CalendarV14DateComponentsV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Calendar",
+    "DateComponents",
+    "hash(into:)"
    ]
   },
   "s:10Foundation8CalendarV14DateComponentsV4hourSiSgvp": {
@@ -296038,6 +296113,16 @@
     "Calendar",
     "DateComponents",
     "value(for:)"
+   ]
+  },
+  "s:10Foundation8CalendarV14DateComponentsV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Calendar",
+    "DateComponents",
+    "encode(to:)"
    ]
   },
   "s:10Foundation8CalendarV14DateComponentsV6minuteSiSgvp": {

@@ -93748,6 +93748,189 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Decoder",
+                "printedName": "any Swift.Decoder",
+                "usr": "s:s7DecoderP"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation4DataV4fromACs7Decoder_p_tKcfc",
+            "mangledName": "$s10Foundation4DataV4fromACs7Decoder_p_tKcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "encode",
+            "printedName": "encode(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Encoder",
+                "printedName": "any Swift.Encoder",
+                "usr": "s:s7EncoderP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation4DataV6encode2toys7Encoder_p_tKF",
+            "mangledName": "$s10Foundation4DataV6encode2toys7Encoder_p_tKF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "description",
+            "printedName": "description",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation4DataV11descriptionSSvp",
+            "mangledName": "$s10Foundation4DataV11descriptionSSvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation4DataV11descriptionSSvg",
+                "mangledName": "$s10Foundation4DataV11descriptionSSvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "debugDescription",
+            "printedName": "debugDescription",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation4DataV16debugDescriptionSSvp",
+            "mangledName": "$s10Foundation4DataV16debugDescriptionSSvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation4DataV16debugDescriptionSSvg",
+                "mangledName": "$s10Foundation4DataV16debugDescriptionSSvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "customMirror",
+            "printedName": "customMirror",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Mirror",
+                "printedName": "Swift.Mirror",
+                "usr": "s:s6MirrorV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation4DataV12customMirrors0D0Vvp",
+            "mangledName": "$s10Foundation4DataV12customMirrors0D0Vvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Mirror",
+                    "printedName": "Swift.Mirror",
+                    "usr": "s:s6MirrorV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation4DataV12customMirrors0D0Vvg",
+                "mangledName": "$s10Foundation4DataV12customMirrors0D0Vvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Struct",
@@ -94144,6 +94327,20 @@
             ],
             "usr": "s:ST",
             "mangledName": "$sST"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Decodable",
+            "printedName": "Decodable",
+            "usr": "s:Se",
+            "mangledName": "$sSe"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Encodable",
+            "printedName": "Encodable",
+            "usr": "s:SE",
+            "mangledName": "$sSE"
           }
         ]
       },
@@ -158861,38 +159058,6 @@
                 "funcSelfKind": "NonMutating"
               },
               {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "DateComponents",
-                    "printedName": "Foundation.Calendar.DateComponents",
-                    "usr": "s:10Foundation8CalendarV14DateComponentsV"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "DateComponents",
-                    "printedName": "Foundation.Calendar.DateComponents",
-                    "usr": "s:10Foundation8CalendarV14DateComponentsV"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:10Foundation8CalendarV14DateComponentsV2eeoiySbAE_AEtFZ",
-                "mangledName": "$s10Foundation8CalendarV14DateComponentsV2eeoiySbAE_AEtFZ",
-                "moduleName": "Foundation",
-                "static": true,
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
-              },
-              {
                 "kind": "Var",
                 "name": "calendar",
                 "printedName": "calendar",
@@ -160428,6 +160593,114 @@
                     "accessorKind": "_modify"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateComponents",
+                    "printedName": "Foundation.Calendar.DateComponents",
+                    "usr": "s:10Foundation8CalendarV14DateComponentsV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateComponents",
+                    "printedName": "Foundation.Calendar.DateComponents",
+                    "usr": "s:10Foundation8CalendarV14DateComponentsV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation8CalendarV14DateComponentsV2eeoiySbAE_AEtFZ",
+                "mangledName": "$s10Foundation8CalendarV14DateComponentsV2eeoiySbAE_AEtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "hash",
+                "printedName": "hash(into:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Hasher",
+                    "printedName": "Swift.Hasher",
+                    "paramValueOwnership": "InOut",
+                    "usr": "s:s6HasherV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation8CalendarV14DateComponentsV4hash4intoys6HasherVz_tF",
+                "mangledName": "$s10Foundation8CalendarV14DateComponentsV4hash4intoys6HasherVz_tF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "encode",
+                "printedName": "encode(to:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Encoder",
+                    "printedName": "any Swift.Encoder",
+                    "usr": "s:s7EncoderP"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation8CalendarV14DateComponentsV6encode2toys7Encoder_p_tKF",
+                "mangledName": "$s10Foundation8CalendarV14DateComponentsV6encode2toys7Encoder_p_tKF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DateComponents",
+                    "printedName": "Foundation.Calendar.DateComponents",
+                    "usr": "s:10Foundation8CalendarV14DateComponentsV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decoder",
+                    "printedName": "any Swift.Decoder",
+                    "usr": "s:s7DecoderP"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation8CalendarV14DateComponentsV4fromAEs7Decoder_p_tKcfc",
+                "mangledName": "$s10Foundation8CalendarV14DateComponentsV4fromAEs7Decoder_p_tKcfc",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "throwing": true,
+                "init_kind": "Designated"
               }
             ],
             "declKind": "Struct",
