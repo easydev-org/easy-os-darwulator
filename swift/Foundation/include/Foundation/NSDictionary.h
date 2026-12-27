@@ -10,7 +10,7 @@
 - (void)setObject:(NSObject *)obj forKey:(NSString *)key;
 - (NSString *)stringForKey:(NSString *)key;
 - (NSNumber *)numberForKey:(NSString *)key;
-- (NSObject *)objectForKey:(NSString *)key;
+- (id)objectForKey:(NSString *)key;
 - (void)removeObjectForKey:(NSString *)key;
 @end
 @interface NSMutableDictionary : NSDictionary

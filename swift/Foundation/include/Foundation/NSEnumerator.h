@@ -2,6 +2,6 @@
 #define DARWULATOR_NSENUMERATOR_H
 #import <Foundation/NSObject.h>
 @interface NSEnumerator : NSObject
-- (NSObject *)nextObject;
+- (id)nextObject;
 @end
 #endif

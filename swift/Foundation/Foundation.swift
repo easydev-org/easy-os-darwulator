@@ -2602,8 +2602,11 @@ public class NSUUID: NSObject {
         }
         return s
     }
-    @objc public func getBytes(_ out: UnsafeMutablePointer<UInt8>?) -> Int32 {
-        if let out { for i in 0..<16 { out[i] = bytes[i] } }
+    public func getBytes(_ out: UnsafeMutablePointer<UInt8>) {
+        for i in 0..<16 { out[i] = bytes[i] }
+    }
+    @objc(getBytes:length:) public func getBytesObjC(_ out: UnsafeMutablePointer<UInt8>?, _ len: Int) -> Int32 {
+        if let out { for i in 0..<min(16, len) { out[i] = bytes[i] } }
         return 16
     }
     public init(uuidBytes: [UInt8]) {
@@ -4131,7 +4134,7 @@ public struct Calendar: Hashable, Equatable, Sendable {
         return Date(timeIntervalSince1970: t - Double(timeZone.secondsFromGMT))
     }
 
-    public func dateInterval(of comps: Set<Component>, for date: Date) -> (start: Date, duration: Double)? {
+    public func dateInterval(of component: Component, for date: Date) -> DateInterval? {
         return nil
     }
 
@@ -4378,14 +4381,14 @@ public struct DateInterval: Comparable, Hashable, Codable, Sendable {
 
 @objc(NSDateComponents)
 public class NSDateComponents: NSObject {
-    public var year: Int? = nil
-    public var month: Int? = nil
-    public var day: Int? = nil
-    public var hour: Int? = nil
-    public var minute: Int? = nil
-    public var second: Int? = nil
-    public var weekday: Int? = nil
-    public var weekOfYear: Int? = nil
+    public var year: Int = 0
+    public var month: Int = 0
+    public var day: Int = 0
+    public var hour: Int = 0
+    public var minute: Int = 0
+    public var second: Int = 0
+    public var weekday: Int = 0
+    public var weekOfYear: Int = 0
 
     @objc public override init() { super.init() }
 
@@ -4398,23 +4401,23 @@ public class NSDateComponents: NSObject {
     @objc public func setWeekday(_ v: Int) { weekday = v }
     @objc public func setWeekOfYear(_ v: Int) { weekOfYear = v }
 
-    @objc public func getYear() -> Int { year ?? 0 }
-    @objc public func getMonth() -> Int { month ?? 0 }
-    @objc public func getDay() -> Int { day ?? 0 }
-    @objc public func getHour() -> Int { hour ?? 0 }
-    @objc public func getMinute() -> Int { minute ?? 0 }
-    @objc public func getSecond() -> Int { second ?? 0 }
-    @objc public func getWeekday() -> Int { weekday ?? 0 }
-    @objc public func getWeekOfYear() -> Int { weekOfYear ?? 0 }
+    @objc public func getYear() -> Int { return year }
+    @objc public func getMonth() -> Int { return month }
+    @objc public func getDay() -> Int { return day }
+    @objc public func getHour() -> Int { return hour }
+    @objc public func getMinute() -> Int { return minute }
+    @objc public func getSecond() -> Int { return second }
+    @objc public func getWeekday() -> Int { return weekday }
+    @objc public func getWeekOfYear() -> Int { return weekOfYear }
 
     public func toValue() -> Calendar.DateComponents {
-        return Calendar.DateComponents(year: year, month: month, day: day, hour: hour,
-                                       minute: minute, second: second, weekday: weekday)
+        return Calendar.DateComponents(year: year == 0 ? nil : year, month: month == 0 ? nil : month, day: day == 0 ? nil : day, hour: hour == 0 ? nil : hour,
+                                       minute: minute == 0 ? nil : minute, second: second == 0 ? nil : second, weekday: weekday == 0 ? nil : weekday)
     }
     public init(from v: Calendar.DateComponents) {
         super.init()
-        year = v.year; month = v.month; day = v.day
-        hour = v.hour; minute = v.minute; second = v.second; weekday = v.weekday
+        year = v.year ?? 0; month = v.month ?? 0; day = v.day ?? 0
+        hour = v.hour ?? 0; minute = v.minute ?? 0; second = v.second ?? 0; weekday = v.weekday ?? 0
     }
 }
 
@@ -7222,31 +7225,38 @@ public class NSMutableURLRequest: NSURLRequest {
 }
 
 @objc(NSURLResponse)
-public class NSURLResponse: NSObject {
-    var url: NSURL? = nil
+public class NSURLResponse: URLResponse {
+    var nsURL: NSURL? = nil
     var mime: String = "application/octet-stream"
-    var expectedLen: Int64 = -1
     var encodingName: String? = nil
 
     @objc(initWithURL:MIMEType:expectedContentLength:textEncodingName:)
     public init(url: NSURL?, mimeType: NSString?, expectedContentLength: Int64, textEncodingName: NSString?) {
         super.init()
-        self.url = url
+        self.nsURL = url
         if let m = mimeType?.utf8String { self.mime = String(cString: m) }
         self.expectedLen = expectedContentLength
         self.encodingName = textEncodingName?.utf8String.map { String(cString: $0) }
     }
+    var expectedLen: Int64 {
+        get { return _expectedContentLength }
+        set { _expectedContentLength = newValue }
+    }
     @objc public override init() { super.init() }
-    @objc public func URL() -> NSURL? { return url }
+    open override var url: Foundation.URL? { get { return nsURL.map { Foundation.URL($0) } } }
+    open override var mimeType: String? { get { return mime } }
+    open override var expectedContentLength: Int64 { get { return _expectedContentLength } }
+    open override var textEncodingName: String? { get { return encodingName } }
+    open override var suggestedFilename: String? {
+        guard let u = nsURL, let p = u.lastPathComponentCString() else { return nil }
+        return String(cString: p)
+    }
+    @objc public func URL() -> NSURL? { return nsURL }
     @objc public func MIMEType() -> NSString { return NSString(utf8String: mime) }
-    @objc public func expectedContentLength() -> Int64 { return expectedLen }
-    @objc public func textEncodingName() -> NSString? {
+    @objc public func expectedContentLengthValue() -> Int64 { return _expectedContentLength }
+    @objc public func textEncodingNameValue() -> NSString? {
         if let e = encodingName { return NSString(utf8String: e) }
         return nil
-    }
-    @objc public func suggestedFilename() -> NSString? {
-        guard let u = url, let p = u.lastPathComponentCString() else { return nil }
-        return NSString(utf8String: p)
     }
 }
 
@@ -9268,7 +9278,7 @@ extension NSSet {
         for o in items { a.addObject(o) }
         return a
     }
-    @objc public func anyObject() -> NSObject? { return items.first }
+    @objc public func anyObject() -> Any? { return items.first }
     @objc public func isEqualToSet(_ other: NSSet) -> Int32 {
         if items.count != other.items.count { return 0 }
         for o in items { if contains(o) == 0 { return 0 } }
@@ -9722,11 +9732,7 @@ extension NSBundle {
 // =====================================================================
 
 public final class PropertyListEncoder {
-    public enum OutputFormat {
-        case xml
-        case binary
-    }
-    public var outputFormat: OutputFormat = .xml
+    public var outputFormat: PropertyListDecoder.PropertyListFormat = .xml
     public var userInfo: [CodingUserInfoKey: Any] = [:]
 
     public init() {}
@@ -10142,15 +10148,7 @@ public struct FloatingPointFormatStyle: Equatable {
 }
 
 extension FloatingPointFormatStyle {
-    public struct Configuration {
-        public struct Precision {
-            public var min: Int
-            public var max: Int
-            public static func fractionLength(min: Int = 0, max: Int) -> Precision {
-                return Precision(min: min, max: max)
-            }
-        }
-    }
+    public typealias Configuration = NumberFormatStyleConfiguration
 }
 
 extension Int64 {
@@ -10456,6 +10454,26 @@ extension Date {
 }
 
 public enum NumberFormatStyleConfiguration {
+    public struct Precision: Hashable, Codable {
+        public var min: Int = 0
+        public var max: Int = 0
+        public init(min: Int = 0, max: Int = 0) { self.min = min; self.max = max }
+        public static func fractionLength(min: Int = 0, max: Int) -> Precision {
+            return Precision(min: min, max: max)
+        }
+        public static func fractionLength(_ length: Int) -> Precision {
+            return Precision(min: 0, max: length)
+        }
+        public static func integerAndFractionLength(integer: Int, fraction: Int) -> Precision { return Precision(min: 0, max: fraction) }
+        public static func integerLength(_ length: Int) -> Precision { return Precision(min: 0, max: 0) }
+        public static func significantDigits(_ digits: Int) -> Precision { return Precision(min: 0, max: digits) }
+        public static func integerAndFractionLength<R1, R2>(integerLimits: R1, fractionLimits: R2) -> Precision where R1 : RangeExpression, R2 : RangeExpression, R1.Bound == Int, R2.Bound == Int { return Precision() }
+        public func hash(into hasher: inout Hasher) { hasher.combine(min); hasher.combine(max) }
+        public var hashValue: Int { return min.hashValue ^ max.hashValue }
+        public static func == (a: Precision, b: Precision) -> Bool { return a.min == b.min && a.max == b.max }
+        public func encode(to encoder: Encoder) throws {}
+        public init(from decoder: Decoder) throws {}
+    }
     public struct SignDisplayStrategy: Codable, Hashable, CustomStringConvertible, Sendable {
         public var rawValue: String
         public init(rawValue: String) { self.rawValue = rawValue }

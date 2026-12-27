@@ -4,6 +4,6 @@
 @class NSString;
 @interface NSUUID : NSObject
 - (NSString *)uuidString;
-- (long)getBytes:(unsigned char *)out;
+- (void)getBytes:(unsigned char *)out;
 @end
 #endif

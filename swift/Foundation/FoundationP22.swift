@@ -57,7 +57,7 @@ public class NSTimeZone: NSObject {
         if name == "UTC" || name == "GMT" { return "GMT" }
         return name
     }
-    @objc(abbreviationForDate:) public func abbreviation(for date: NSDate) -> NSString { return NSString(utf8String: abbreviation ?? "") }
+    public func abbreviation(for date: Date) -> String? { return abbreviation }
     @objc public var isDaylightSavingTime: Bool { return false }
     @objc public func isEqualToTimeZone(_ other: NSTimeZone) -> Int32 { return other.name == name ? 1 : 0 }
     public var nextDaylightSavingTimeTransition: Date? { return nil }
@@ -799,7 +799,7 @@ open class NSItemProvider: NSObject {
         let t = String(cString: type.utf8String!)
         return registeredTypes.contains(t) ? 1 : 0
     }
-    @objc public func loadDataRepresentation(forTypeIdentifier type: NSString, completionHandler: @escaping @convention(block) (NSData?, NSError?) -> Void) {
+    @discardableResult @objc public func loadDataRepresentation(forTypeIdentifier type: NSString, completionHandler: @escaping @convention(block) (NSData?, NSError?) -> Void) -> Progress {
         let t = String(cString: type.utf8String!)
         if let d = dataByType[t] { completionHandler(d.ns, nil) }
         else if let s = stringByType[t] { completionHandler(Data(Array(s.utf8)).ns, nil) }
@@ -808,14 +808,16 @@ open class NSItemProvider: NSObject {
             ui.setString(NSString(utf8String: "NSLocalizedDescription"), NSString(utf8String: "no representation"))
             completionHandler(nil, NSError(domain: "NSItemProviderErrorDomain", code: -1000, userInfo: ui))
         }
+        return Progress()
     }
     @objc public func loadDataRepresentationObjC(_ type: NSString, completionHandler: @escaping @convention(block) (NSData?, NSObject?) -> Void) {
         loadDataRepresentation(forTypeIdentifier: type) { d, e in completionHandler(d, e) }
     }
-    public func loadObject<T>(ofClass cls: T.Type, completionHandler: @escaping (T?, Error?) -> Void) {
+    @discardableResult public func loadObject<T>(ofClass cls: T.Type, completionHandler: @escaping (T?, Error?) -> Void) -> Progress {
         if let o = objectByType.values.first as? T { completionHandler(o, nil) }
         else if let s = stringByType.values.first as? T { completionHandler(s, nil) }
         else { completionHandler(nil, nil) }
+        return Progress()
     }
     @objc public func canLoadObject(ofClass cls: AnyClass) -> Int32 {
         return objectByType.isEmpty ? 0 : 1
@@ -836,14 +838,14 @@ open class NSItemProvider: NSObject {
 open class NSUserActivity: NSObject {
     public let activityType: String
     public var title: String? = nil
-    public var userInfo: [String: Any] = [:]
+    public var userInfo: [AnyHashable : Any]? = nil
     public var needsSave: Bool = false
     public var isActive: Bool = false
     public var webpageURL: URL? = nil
     public var targetContentIdentifier: String? = nil
     public var requiredUserInfoKeys: Set<String>? = nil
-    public var keywords: [String] = []
-    public var delegate: AnyObject? = nil
+    public var keywords: Set<String> = []
+    public weak var delegate: (any NSUserActivityDelegate)? = nil
     private var _persistentIdentifier: String
     public init(activityType: String) {
         self.activityType = activityType
@@ -861,16 +863,18 @@ open class NSUserActivity: NSObject {
     open func becomeCurrent() { isActive = true }
     open func invalidate() { isActive = false }
     open func addUserInfoEntries(from other: [String: Any]) {
-        for (k, v) in other { userInfo[k] = v }
+        var ui = userInfo ?? [:]
+        for (k, v) in other { ui[k] = v }
+        userInfo = ui
         needsSave = true
     }
     @objc public func setUserInfoObject(_ obj: AnyObject?, forKey key: NSString) {
-        if let k = key.utf8String { userInfo[String(cString: k)] = obj; needsSave = true }
+        if let k = key.utf8String { var ui = userInfo ?? [:]; ui[String(cString: k)] = obj; userInfo = ui; needsSave = true }
     }
     @objc public func userInfoValue() -> NSDictionary {
         let d = NSDictionary()
-        for (k, v) in userInfo {
-            if let o = v as? NSObject { d.setObject(o, forKey: NSString(utf8String: k)) }
+        for (k, v) in (userInfo ?? [:]) {
+            if let o = v as? NSObject { d.setObject(o, forKey: NSString(utf8String: String(describing: k))) }
         }
         return d
     }
@@ -1177,7 +1181,7 @@ public func _dwNetHTTP(_ url: String, method: String, body: Data?) -> (status: I
 public class NSURLCache: NSObject {
     public var memoryCapacity: Int = 512 * 1024
     public var diskCapacity: Int = 20 * 1024 * 1024
-    private var store: [String: (Data, NSURLResponse)] = [:]
+    private var store: [String: (Data, URLResponse)] = [:]
     private static let _shared: NSURLCache? = NSURLCache(memoryCapacity: 512 * 1024, diskCapacity: 20 * 1024 * 1024, diskPath: nil)
     public init(memoryCapacity: Int, diskCapacity: Int, diskPath: String?) {
         self.memoryCapacity = memoryCapacity
@@ -1201,12 +1205,23 @@ public class NSURLCache: NSObject {
     @objc public func cachedResponseCount() -> Int { return store.count }
 }
 
-public struct CachedURLResponse {
-    public var response: NSURLResponse
+public final class CachedURLResponse: NSObject {
+    public var response: URLResponse
     public var data: Data
-    public var userInfo: [AnyHashable: Any] = [:]
-    public var storagePolicy: Int = 0
-    public init(response: NSURLResponse, data: Data) { self.response = response; self.data = data }
+    public var userInfo: [AnyHashable : Any]? = nil
+    public var storagePolicy: URLCache.StoragePolicy = .allowed
+    public init(response: URLResponse, data: Data) {
+        self.response = response
+        self.data = data
+        super.init()
+    }
+    public init(response: URLResponse, data: Data, userInfo: [AnyHashable : Any]?, storagePolicy: URLCache.StoragePolicy) {
+        self.response = response
+        self.data = data
+        self.userInfo = userInfo
+        self.storagePolicy = storagePolicy
+        super.init()
+    }
 }
 
 @objc(NSURLSessionConfiguration)
@@ -1312,13 +1327,13 @@ public class NSURLAuthenticationChallenge: NSObject {
 // ---- NSKeyedArchiverDelegate / NSKeyedUnarchiverDelegate ---------------
 
 public protocol NSKeyedArchiverDelegate: AnyObject {
-    func archiver(_ archiver: NSKeyedArchiver, willEncode object: Any)
+    func archiver(_ archiver: NSKeyedArchiver, willEncode object: Any) -> Any?
     func archiver(_ archiver: NSKeyedArchiver, didEncode object: Any?)
     func archiverDidFinish(_ archiver: NSKeyedArchiver)
     func archiverWillFinish(_ archiver: NSKeyedArchiver)
 }
 public extension NSKeyedArchiverDelegate {
-    func archiver(_ archiver: NSKeyedArchiver, willEncode object: Any) {}
+    func archiver(_ archiver: NSKeyedArchiver, willEncode object: Any) -> Any? { return object }
     func archiver(_ archiver: NSKeyedArchiver, didEncode object: Any?) {}
     func archiverDidFinish(_ archiver: NSKeyedArchiver) {}
     func archiverWillFinish(_ archiver: NSKeyedArchiver) {}
@@ -1378,7 +1393,7 @@ public struct IndexSet: Equatable, BidirectionalCollection, SetAlgebra, CustomSt
     }
     public struct RangeView: Equatable, BidirectionalCollection {
         public typealias Index = Int
-        public typealias Element = Range<Int>
+        public typealias Element = Range<IndexSet.Element>
         public typealias Indices = DefaultIndices<RangeView>
         public typealias Iterator = IndexingIterator<RangeView>
         public typealias SubSequence = Slice<RangeView>

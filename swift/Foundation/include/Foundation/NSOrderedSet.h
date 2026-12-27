@@ -6,7 +6,7 @@
 @interface NSOrderedSet : NSObject
 + (instancetype)orderedSetWithArray:(NSArray *)a;
 - (unsigned long)count;
-- (NSObject *)objectAtIndex:(long)i;
+- (id)objectAtIndex:(long)i;
 - (NSObject *)firstObject;
 - (NSObject *)lastObject;
 - (BOOL)containsObject:(NSObject *)o;

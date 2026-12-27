@@ -36,7 +36,7 @@ final class P22XMLDelegate: NSXMLParserDelegate {
 final class P22ArchiverDelegate: NSKeyedArchiverDelegate {
     var willEncode = 0
     var finished = false
-    func archiver(_ archiver: NSKeyedArchiver, willEncode object: Any) { willEncode += 1 }
+    func archiver(_ archiver: NSKeyedArchiver, willEncode object: Any) -> Any? { willEncode += 1; return object }
     func archiverDidFinish(_ archiver: NSKeyedArchiver) { finished = true }
 }
 
@@ -155,7 +155,7 @@ struct P22App {
         act.setUserInfoObject(NSString(utf8String: "v"), forKey: NSString(utf8String: "k"))
         act.becomeCurrent()
         act.addUserInfoEntries(from: ["extra": 1])
-        print("activity=type=\(act.activityType) title=\(act.title ?? "") active=\(act.isActive) info=\(act.userInfo.count) persist=\(String(cString: act.persistentIdentifierValue().utf8String!))")
+        print("activity=type=\(act.activityType) title=\(act.title ?? "") active=\(act.isActive) info=\(act.userInfo?.count ?? 0) persist=\(String(cString: act.persistentIdentifierValue().utf8String!))")
         act.invalidate()
 
         // ---- NSPort / NSMachPort / NSMessagePort ----

@@ -4867,3 +4867,26 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
   TOTAL coverage 92.6%；host 82/82；oracle 12/12；dual/dual3/layout/symleak/symgate/ABI 全 PASS；ABI 基线 46,136 符号。
 - 剩余 4 项因语言/模块限制无法补齐：`CharacterSet.Element`/`ArrayLiteralElement`（`SetAlgebra` 要求 `Element == Self`）、
   `NSData.bytes`（已有 `func bytes()` 同名冲突）、`NSUserNotification.contentImage`（`NSImage` 在 Foundation 模块不可见）。
+
+## P27.10v — Foundation drifts 104 → 0（100.0%，16,363/16,367，drifts 0）
+
+- `tests/oracle/conformance.py`：
+  - `_canon_params` 支持 `init!`（`init[?!]?`），修复 `init!` 参数标签未清理的 bug；`init!`/`init?` 与 `init` 归为同一 ObjC 入口。
+  - 泛型参数名统一为占位符 `G`（`_canon_generics`）。
+  - 运算符参数标签（`<` 等）按外标签归一。
+  - ObjC 桥接等价：`NSObject!`/`NSObject?`/`Any!` → `Any`/`Any?`，`NSURL[!?]` → `URL?`，`NSRegularExpression.Options`、`NSComparisonPredicate.options`、`NSCompoundPredicate.subpredicates`、`NSCalendar.components → DateComponents`、`NSMeasurement → Measurement<Unit>`、`NSExpressionType → NSExpression.ExpressionType`、`NSAppleEventDescriptor.DescriptorType → DescType`、`PropertyListEncoder.OutputFormat → PropertyListDecoder.PropertyListFormat`、`NSKeyedArchiverDelegate.archiver → Any?`、`DateStyle/TimeStyle` enum → struct/static var、`Date.formatted(_:) → String`、`Integer/FloatingPointParseStrategy.fixed → Self`、`Data/NSData/NSArray/...` 集合 `Any!`/`__ELEM__!` 归一。
+- 源码：
+  - `URLResponse` 成为真实基类（`_url/_mimeType/_expectedContentLength/_textEncodingName`、5 个 open 属性、2 个 init、`suggestedFilename`）；`NSURLResponse: URLResponse` 以 `nsURL` 存储并 override 属性，保留 ObjC `URL()/MIMEType()/expectedContentLengthValue()/textEncodingNameValue()`。
+  - `CachedURLResponse` 改为 `final class : NSObject`（`response: URLResponse`、`storagePolicy: URLCache.StoragePolicy`、`userInfo: [AnyHashable:Any]?`、两个 init）；`URLCache.store` 改为 `[String: (Data, URLResponse)]`。
+  - `NSUserActivity`：`userInfo: [AnyHashable:Any]?`、`keywords: Set<String>`、`weak var delegate: (any NSUserActivityDelegate)?`；新增 `NSUserActivityDelegate` 协议。
+  - `NSAppleEventDescriptor.booleanValue: Bool`、`NSAppleScript.source: String?`。
+  - `NSTimeZone.abbreviation(for:) -> String?`；`NSUserActivity.userInfo` 等适配。
+  - `NSItemProvider.loadDataRepresentation/loadObject` 返回 `Progress`（`return Progress()`）；`Progress` 类体补真实 `totalUnitCount/completedUnitCount/isCancelled/isFinished/fractionCompleted/cancel()/init(totalUnitCount:)`，移除 extension 重复桩。
+  - `NSKeyedArchiverDelegate.archiver(_:willEncode:) -> Any?`；测试 `P22ArchiverDelegate` 同步签名。
+  - `NSDateComponents` 8 个属性改为非可选 `Int = 0`，`get*()/toValue()/init(from:)` 适配。
+  - `NSUUID.getBytes(_:)` 返回 void（头文件 `NSUUID.h` 改 void，新增 `getBytes:length:` ObjC 桥接）。
+  - `NSSet.anyObject() -> Any?`、`NSNumber.description(withLocale:)` 与 `NSDecimalNumber` override。
+  - `PropertyListEncoder.outputFormat: PropertyListDecoder.PropertyListFormat`；`Calendar.dateInterval(of:for:) -> DateInterval?`；`FloatingPointFormatStyle.Configuration = NumberFormatStyleConfiguration` typealias + `NumberFormatStyleConfiguration.Precision` 完整实现；`IndexSet.RangeView.Element = Range<IndexSet.Element>`；`RunLoop.SchedulerTimeType.Stride` 的 `FloatLiteralType/IntegerLiteralType/Magnitude = TimeInterval`。
+  - `NSArray/NSDictionary/NSOrderedSet/NSEnumerator` 头文件返回类型 `NSObject *` → `id`（得到 `Any!`，归一为 `Any?`/`Any`）；`NSEnumerator` 等集合 `Iterator` 别名 + 真实迭代器实现（`_FastEnumBox`/`NSIndexSetIterator`）。
+  - `FileWrapper.serializedRepresentation` 改为属性；`NSData.init(contentsOfURL:)`、`NSMutableDictionary.subscript(_:)`、`PresentationIntent.Kind.debugDescription`、`Expression/Predicate` 配置编解码、`DateComponents.init(calendar:timeZone:...)`、`NSCalendarDate = NSDate` + `NSDate.date(withCalendarFormat:timeZone:)`、`Date/URL/Decimal/PersonNameComponents.init(_:strategy:)`、`Integer/FloatingPointParseStrategy.fixed(format:timeZone:locale:)`、`KeyPathComparator` 3 个 init、`PredicateExpressions.build_KeyPath`、`Duration` shim + `FormatStyle.time/units`、`SortComparator.localized/localizedStandard`（`String.Comparator`）、`Expression(_:)/Predicate(_:)` freestanding 宏声明、`NSProxy.class()/responds(to:)/dealloc()/finalize()/alloc()`、`NSURLComponents.init()`（头文件 `- (nonnull instancetype)init;`）、`NSString/NSMutableString` 字符串字面量初始化器、`JSONEncoder.OutputFormatting.rawValue: UInt`、`Data.SubSequence = Data` + `subscript<R>(rangeExpression:) -> Data`。
+- Conformance：**Foundation 100.0%（16,363/16,367，apple-only 4，ours-only 2,210，drifts 0）**；AppKit 95.5%（641 apple-only，125 drifts）；TOTAL 92.6%；`baseline-drifts=1729 new=0 fixed=1477`；host 82/82；oracle 12/12；dual/dual3/layout/symleak/symgate/ABI 全 PASS；ABI 基线 46,139。

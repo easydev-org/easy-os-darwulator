@@ -153374,7 +153374,7 @@
   "c:@CM@Foundation@objc(cs)NSSet(im)anyObject": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func anyObject() -> NSObject?",
+   "sig": "@objc func anyObject() -> Any?",
    "title": [
     "NSSet",
     "anyObject()"
@@ -153880,6 +153880,14 @@
    "sig": "class ByteCountFormatter",
    "title": [
     "ByteCountFormatter"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)CachedURLResponse": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "final class CachedURLResponse",
+   "title": [
+    "CachedURLResponse"
    ]
   },
   "c:@M@Foundation@objc(cs)DateComponentsFormatter": {
@@ -157291,7 +157299,7 @@
   "c:@M@Foundation@objc(cs)NSItemProvider(im)loadDataRepresentationForTypeIdentifier:completionHandler:": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func loadDataRepresentation(forTypeIdentifier type: NSString, completionHandler: @escaping (NSData?, NSError?) -> Void)",
+   "sig": "@discardableResult @objc func loadDataRepresentation(forTypeIdentifier type: NSString, completionHandler: @escaping (NSData?, NSError?) -> Void) -> Progress",
    "title": [
     "NSItemProvider",
     "loadDataRepresentation(forTypeIdentifier:completionHandler:)"
@@ -161117,15 +161125,6 @@
     "knownTimeZoneNames"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSTimeZone(im)abbreviationForDate:": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc(abbreviationForDate:) func abbreviation(for date: NSDate) -> NSString",
-   "title": [
-    "NSTimeZone",
-    "abbreviation(for:)"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSTimeZone(im)init": {
    "access": "public",
    "kind": "swift.init",
@@ -162112,13 +162111,13 @@
     "URL()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSURLResponse(im)expectedContentLength": {
+  "c:@M@Foundation@objc(cs)NSURLResponse(im)expectedContentLengthValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func expectedContentLength() -> Int64",
+   "sig": "@objc func expectedContentLengthValue() -> Int64",
    "title": [
     "NSURLResponse",
-    "expectedContentLength()"
+    "expectedContentLengthValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSURLResponse(im)init": {
@@ -162139,22 +162138,13 @@
     "init(url:mimeType:expectedContentLength:textEncodingName:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSURLResponse(im)suggestedFilename": {
+  "c:@M@Foundation@objc(cs)NSURLResponse(im)textEncodingNameValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func suggestedFilename() -> NSString?",
+   "sig": "@objc func textEncodingNameValue() -> NSString?",
    "title": [
     "NSURLResponse",
-    "suggestedFilename()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSURLResponse(im)textEncodingName": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func textEncodingName() -> NSString?",
-   "title": [
-    "NSURLResponse",
-    "textEncodingName()"
+    "textEncodingNameValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSURLSession": {
@@ -162405,13 +162395,13 @@
     "UUIDWithUUIDString(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSUUID(im)getBytes:": {
+  "c:@M@Foundation@objc(cs)NSUUID(im)getBytes:length:": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func getBytes(_ out: UnsafeMutablePointer<UInt8>?) -> Int32",
+   "sig": "@objc(getBytes:length:) func getBytesObjC(_ out: UnsafeMutablePointer<UInt8>?, _ len: Int) -> Int32",
    "title": [
     "NSUUID",
-    "getBytes(_:)"
+    "getBytesObjC(_:_:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSUUID(im)init": {
@@ -162984,6 +162974,15 @@
     "Progress"
    ]
   },
+  "c:@M@Foundation@objc(cs)Progress(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "Progress",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)PropertyListSerialization": {
    "access": "open",
    "kind": "swift.class",
@@ -163112,6 +163111,15 @@
    "sig": "class URLResponse",
    "title": [
     "URLResponse"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)URLResponse(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "URLResponse",
+    "init()"
    ]
   },
   "c:@M@Foundation@objc(cs)URLSession": {
@@ -163707,7 +163715,7 @@
   "c:objc(cs)NSArray(im)objectAt:": {
    "access": "open",
    "kind": "swift.method",
-   "sig": "func object(at i: Int) -> NSObject!",
+   "sig": "func object(at i: Int) -> Any!",
    "title": [
     "NSArray",
     "object(at:)"
@@ -164395,7 +164403,7 @@
   "c:objc(cs)NSDictionary(im)objectForKey:": {
    "access": "open",
    "kind": "swift.method",
-   "sig": "func object(forKey key: NSString!) -> NSObject!",
+   "sig": "func object(forKey key: NSString!) -> Any!",
    "title": [
     "NSDictionary",
     "object(forKey:)"
@@ -164457,7 +164465,7 @@
   "c:objc(cs)NSEnumerator(im)nextObject": {
    "access": "open",
    "kind": "swift.method",
-   "sig": "func nextObject() -> NSObject!",
+   "sig": "func nextObject() -> Any!",
    "title": [
     "NSEnumerator",
     "nextObject()"
@@ -166010,7 +166018,7 @@
   "c:objc(cs)NSOrderedSet(im)objectAtIndex:": {
    "access": "open",
    "kind": "swift.method",
-   "sig": "func object(at i: Int) -> NSObject!",
+   "sig": "func object(at i: Int) -> Any!",
    "title": [
     "NSOrderedSet",
     "object(at:)"
@@ -167051,7 +167059,7 @@
   "c:objc(cs)NSUUID(im)getBytes:": {
    "access": "open",
    "kind": "swift.method",
-   "sig": "func getBytes(_ out: UnsafeMutablePointer<UInt8>!) -> Int",
+   "sig": "func getBytes(_ out: UnsafeMutablePointer<UInt8>!)",
    "title": [
     "NSUUID",
     "getBytes(_:)"
@@ -174387,6 +174395,15 @@
     "description"
    ]
   },
+  "s:10Foundation10NSTimeZoneC12abbreviation3forSSSgAA4DateV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func abbreviation(for date: Date) -> String?",
+   "title": [
+    "NSTimeZone",
+    "abbreviation(for:)"
+   ]
+  },
   "s:10Foundation10NSTimeZoneC12abbreviationACSgSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -174646,7 +174663,7 @@
     "diskCapacity"
    ]
   },
-  "s:10Foundation10NSURLCacheC14cachedResponse3forAA17CachedURLResponseVSgAA12NSURLRequestC_tF": {
+  "s:10Foundation10NSURLCacheC14cachedResponse3forAA17CachedURLResponseCSgAA12NSURLRequestC_tF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func cachedResponse(for request: NSURLRequest) -> CachedURLResponse?",
@@ -174673,7 +174690,7 @@
     "memoryCapacity"
    ]
   },
-  "s:10Foundation10NSURLCacheC19storeCachedResponse_3foryAA0D11URLResponseV_AA12NSURLRequestCtF": {
+  "s:10Foundation10NSURLCacheC19storeCachedResponse_3foryAA0D11URLResponseC_AA12NSURLRequestCtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func storeCachedResponse(_ cachedResponse: CachedURLResponse, for request: NSURLRequest)",
@@ -188491,7 +188508,7 @@
     "registerClass(_:)"
    ]
   },
-  "s:10Foundation11URLProtocolC14cachedResponseAA17CachedURLResponseVSgvp": {
+  "s:10Foundation11URLProtocolC14cachedResponseAA17CachedURLResponseCSgvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var cachedResponse: CachedURLResponse? { get }",
@@ -188536,7 +188553,7 @@
     "requestIsCacheEquivalent(_:to:)"
    ]
   },
-  "s:10Foundation11URLProtocolC4task14cachedResponse6clientAcA14URLSessionTaskC_AA17CachedURLResponseVSgAA0B6Client_pSgtcfc": {
+  "s:10Foundation11URLProtocolC4task14cachedResponse6clientAcA14URLSessionTaskC_AA17CachedURLResponseCSgAA0B6Client_pSgtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "convenience init(task: URLSessionTask, cachedResponse: CachedURLResponse?, client: (any URLProtocolClient)?)",
@@ -188572,7 +188589,7 @@
     "canInit(with:)"
    ]
   },
-  "s:10Foundation11URLProtocolC7request14cachedResponse6clientAcA10URLRequestV_AA17CachedURLResponseVSgAA0B6Client_pSgtcfc": {
+  "s:10Foundation11URLProtocolC7request14cachedResponse6clientAcA10URLRequestV_AA17CachedURLResponseCSgAA0B6Client_pSgtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "convenience init(request: URLRequest, cachedResponse: CachedURLResponse?, client: (any URLProtocolClient)?)",
@@ -188698,7 +188715,7 @@
    ]
   },
   "s:10Foundation11URLResponseC16textEncodingNameSSSgvp": {
-   "access": "public",
+   "access": "open",
    "kind": "swift.property",
    "sig": "var textEncodingName: String? { get }",
    "title": [
@@ -188707,7 +188724,7 @@
    ]
   },
   "s:10Foundation11URLResponseC17suggestedFilenameSSSgvp": {
-   "access": "public",
+   "access": "open",
    "kind": "swift.property",
    "sig": "var suggestedFilename: String? { get }",
    "title": [
@@ -188716,7 +188733,7 @@
    ]
   },
   "s:10Foundation11URLResponseC21expectedContentLengths5Int64Vvp": {
-   "access": "public",
+   "access": "open",
    "kind": "swift.property",
    "sig": "var expectedContentLength: Int64 { get }",
    "title": [
@@ -188736,14 +188753,14 @@
   "s:10Foundation11URLResponseC3url8mimeType21expectedContentLength16textEncodingNameAcA3URLV_SSSgSiAJtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "convenience init(url URL: URL, mimeType MIMEType: String?, expectedContentLength length: Int, textEncodingName name: String?)",
+   "sig": "init(url: URL, mimeType: String?, expectedContentLength: Int, textEncodingName: String?)",
    "title": [
     "URLResponse",
     "init(url:mimeType:expectedContentLength:textEncodingName:)"
    ]
   },
   "s:10Foundation11URLResponseC3urlAA3URLVSgvp": {
-   "access": "public",
+   "access": "open",
    "kind": "swift.property",
    "sig": "var url: URL? { get }",
    "title": [
@@ -188761,7 +188778,7 @@
    ]
   },
   "s:10Foundation11URLResponseC8mimeTypeSSSgvp": {
-   "access": "public",
+   "access": "open",
    "kind": "swift.property",
    "sig": "var mimeType: String? { get }",
    "title": [
@@ -195112,10 +195129,10 @@
     "init(source:)"
    ]
   },
-  "s:10Foundation13NSAppleScriptC6sourceSSvp": {
+  "s:10Foundation13NSAppleScriptC6sourceSSSgvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "let source: String",
+   "sig": "var source: String?",
    "title": [
     "NSAppleScript",
     "source"
@@ -196789,6 +196806,51 @@
    "sig": "let NSURLErrorKey: String",
    "title": [
     "NSURLErrorKey"
+   ]
+  },
+  "s:10Foundation13NSURLResponseC16textEncodingNameSSSgvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override var textEncodingName: String? { get }",
+   "title": [
+    "NSURLResponse",
+    "textEncodingName"
+   ]
+  },
+  "s:10Foundation13NSURLResponseC17suggestedFilenameSSSgvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override var suggestedFilename: String? { get }",
+   "title": [
+    "NSURLResponse",
+    "suggestedFilename"
+   ]
+  },
+  "s:10Foundation13NSURLResponseC21expectedContentLengths5Int64Vvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override var expectedContentLength: Int64 { get }",
+   "title": [
+    "NSURLResponse",
+    "expectedContentLength"
+   ]
+  },
+  "s:10Foundation13NSURLResponseC3urlAA3URLVSgvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override var url: URL? { get }",
+   "title": [
+    "NSURLResponse",
+    "url"
+   ]
+  },
+  "s:10Foundation13NSURLResponseC8mimeTypeSSSgvp": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "override var mimeType: String? { get }",
+   "title": [
+    "NSURLResponse",
+    "mimeType"
    ]
   },
   "s:10Foundation13NSXPCListenerC10invalidateyyF": {
@@ -198638,10 +198700,10 @@
     "init(contentsOf:)"
    ]
   },
-  "s:10Foundation14NSItemProviderC10loadObject7ofClass17completionHandleryxm_yxSg_s5Error_pSgtctlF": {
+  "s:10Foundation14NSItemProviderC10loadObject7ofClass17completionHandlerAA8ProgressCxm_yxSg_s5Error_pSgtctlF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func loadObject<T>(ofClass cls: T.Type, completionHandler: @escaping (T?, (any Error)?) -> Void)",
+   "sig": "@discardableResult func loadObject<T>(ofClass cls: T.Type, completionHandler: @escaping (T?, (any Error)?) -> Void) -> Progress",
    "title": [
     "NSItemProvider",
     "loadObject(ofClass:completionHandler:)"
@@ -200073,10 +200135,10 @@
     "title"
    ]
   },
-  "s:10Foundation14NSUserActivityC8delegateyXlSgvp": {
+  "s:10Foundation14NSUserActivityC8delegateAA0bC8Delegate_pSgvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var delegate: AnyObject?",
+   "sig": "weak var delegate: (any NSUserActivityDelegate)?",
    "title": [
     "NSUserActivity",
     "delegate"
@@ -200091,19 +200153,19 @@
     "isActive"
    ]
   },
-  "s:10Foundation14NSUserActivityC8keywordsSaySSGvp": {
+  "s:10Foundation14NSUserActivityC8keywordsShySSGvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var keywords: [String]",
+   "sig": "var keywords: Set<String>",
    "title": [
     "NSUserActivity",
     "keywords"
    ]
   },
-  "s:10Foundation14NSUserActivityC8userInfoSDySSypGvp": {
+  "s:10Foundation14NSUserActivityC8userInfoSDys11AnyHashableVypGSgvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var userInfo: [String : Any]",
+   "sig": "var userInfo: [AnyHashable : Any]?",
    "title": [
     "NSUserActivity",
     "userInfo"
@@ -222059,10 +222121,10 @@
     "nanosecond"
    ]
   },
-  "s:10Foundation16NSDateComponentsC10weekOfYearSiSgvp": {
+  "s:10Foundation16NSDateComponentsC10weekOfYearSivp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var weekOfYear: Int?",
+   "sig": "var weekOfYear: Int",
    "title": [
     "NSDateComponents",
     "weekOfYear"
@@ -222122,10 +222184,10 @@
     "yearForWeekOfYear"
    ]
   },
-  "s:10Foundation16NSDateComponentsC3daySiSgvp": {
+  "s:10Foundation16NSDateComponentsC3daySivp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var day: Int?",
+   "sig": "var day: Int",
    "title": [
     "NSDateComponents",
     "day"
@@ -222158,19 +222220,19 @@
     "init(from:)"
    ]
   },
-  "s:10Foundation16NSDateComponentsC4hourSiSgvp": {
+  "s:10Foundation16NSDateComponentsC4hourSivp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var hour: Int?",
+   "sig": "var hour: Int",
    "title": [
     "NSDateComponents",
     "hour"
    ]
   },
-  "s:10Foundation16NSDateComponentsC4yearSiSgvp": {
+  "s:10Foundation16NSDateComponentsC4yearSivp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var year: Int?",
+   "sig": "var year: Int",
    "title": [
     "NSDateComponents",
     "year"
@@ -222185,10 +222247,10 @@
     "init(coder:)"
    ]
   },
-  "s:10Foundation16NSDateComponentsC5monthSiSgvp": {
+  "s:10Foundation16NSDateComponentsC5monthSivp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var month: Int?",
+   "sig": "var month: Int",
    "title": [
     "NSDateComponents",
     "month"
@@ -222203,19 +222265,19 @@
     "value(forComponent:)"
    ]
   },
-  "s:10Foundation16NSDateComponentsC6minuteSiSgvp": {
+  "s:10Foundation16NSDateComponentsC6minuteSivp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var minute: Int?",
+   "sig": "var minute: Int",
    "title": [
     "NSDateComponents",
     "minute"
    ]
   },
-  "s:10Foundation16NSDateComponentsC6secondSiSgvp": {
+  "s:10Foundation16NSDateComponentsC6secondSivp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var second: Int?",
+   "sig": "var second: Int",
    "title": [
     "NSDateComponents",
     "second"
@@ -222239,10 +222301,10 @@
     "toValue()"
    ]
   },
-  "s:10Foundation16NSDateComponentsC7weekdaySiSgvp": {
+  "s:10Foundation16NSDateComponentsC7weekdaySivp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var weekday: Int?",
+   "sig": "var weekday: Int",
    "title": [
     "NSDateComponents",
     "weekday"
@@ -223485,24 +223547,16 @@
     "contains(_:)"
    ]
   },
-  "s:10Foundation17CachedURLResponseV": {
-   "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct CachedURLResponse",
-   "title": [
-    "CachedURLResponse"
-   ]
-  },
-  "s:10Foundation17CachedURLResponseV13storagePolicySivp": {
+  "s:10Foundation17CachedURLResponseC13storagePolicyAA8URLCacheC07StorageE0Ovp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var storagePolicy: Int",
+   "sig": "var storagePolicy: URLCache.StoragePolicy",
    "title": [
     "CachedURLResponse",
     "storagePolicy"
    ]
   },
-  "s:10Foundation17CachedURLResponseV4dataAA4DataVvp": {
+  "s:10Foundation17CachedURLResponseC4dataAA4DataVvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var data: Data",
@@ -223511,46 +223565,46 @@
     "data"
    ]
   },
-  "s:10Foundation17CachedURLResponseV5coderACSgAA7NSCoderC_tcfc": {
+  "s:10Foundation17CachedURLResponseC5coderACSgAA7NSCoderC_tcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init?(coder: NSCoder)",
+   "sig": "convenience init?(coder: NSCoder)",
    "title": [
     "CachedURLResponse",
     "init(coder:)"
    ]
   },
-  "s:10Foundation17CachedURLResponseV8response4data8userInfo13storagePolicyAcA0C0C_AA4DataVSDys11AnyHashableVypGSgAA8URLCacheC07StorageI0Otcfc": {
+  "s:10Foundation17CachedURLResponseC8response4data8userInfo13storagePolicyAcA0C0C_AA4DataVSDys11AnyHashableVypGSgAA8URLCacheC07StorageI0Otcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(response: URLResponse, data: Data, userInfo: [AnyHashable : Any]? = nil, storagePolicy: URLCache.StoragePolicy = .allowed)",
+   "sig": "init(response: URLResponse, data: Data, userInfo: [AnyHashable : Any]?, storagePolicy: URLCache.StoragePolicy)",
    "title": [
     "CachedURLResponse",
     "init(response:data:userInfo:storagePolicy:)"
    ]
   },
-  "s:10Foundation17CachedURLResponseV8response4dataAcA13NSURLResponseC_AA4DataVtcfc": {
+  "s:10Foundation17CachedURLResponseC8response4dataAcA0C0C_AA4DataVtcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(response: NSURLResponse, data: Data)",
+   "sig": "init(response: URLResponse, data: Data)",
    "title": [
     "CachedURLResponse",
     "init(response:data:)"
    ]
   },
-  "s:10Foundation17CachedURLResponseV8responseAA13NSURLResponseCvp": {
+  "s:10Foundation17CachedURLResponseC8responseAA0C0Cvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var response: NSURLResponse",
+   "sig": "var response: URLResponse",
    "title": [
     "CachedURLResponse",
     "response"
    ]
   },
-  "s:10Foundation17CachedURLResponseV8userInfoSDys11AnyHashableVypGvp": {
+  "s:10Foundation17CachedURLResponseC8userInfoSDys11AnyHashableVypGSgvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var userInfo: [AnyHashable : Any]",
+   "sig": "var userInfo: [AnyHashable : Any]?",
    "title": [
     "CachedURLResponse",
     "userInfo"
@@ -226755,7 +226809,7 @@
     "urlProtocol(_:didFailWithError:)"
    ]
   },
-  "s:10Foundation17URLProtocolClientP11urlProtocol_21cachedResponseIsValidyAA0B0C_AA17CachedURLResponseVtF": {
+  "s:10Foundation17URLProtocolClientP11urlProtocol_21cachedResponseIsValidyAA0B0C_AA17CachedURLResponseCtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func urlProtocol(_ protocol: URLProtocol, cachedResponseIsValid cachedResponse: CachedURLResponse)",
@@ -226827,7 +226881,7 @@
     "urlProtocol(_:didFailWithError:)"
    ]
   },
-  "s:10Foundation17URLProtocolClientPAAE11urlProtocol_21cachedResponseIsValidyAA0B0C_AA17CachedURLResponseVtF": {
+  "s:10Foundation17URLProtocolClientPAAE11urlProtocol_21cachedResponseIsValidyAA0B0C_AA17CachedURLResponseCtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func urlProtocol(_ protocol: URLProtocol, cachedResponseIsValid cachedResponse: CachedURLResponse)",
@@ -237639,39 +237693,10 @@
     "PropertyListEncoder"
    ]
   },
-  "s:10Foundation19PropertyListEncoderC12OutputFormatO": {
-   "access": "public",
-   "kind": "swift.enum",
-   "sig": "enum OutputFormat",
-   "title": [
-    "PropertyListEncoder",
-    "OutputFormat"
-   ]
-  },
-  "s:10Foundation19PropertyListEncoderC12OutputFormatO3xmlyA2EmF": {
-   "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case xml",
-   "title": [
-    "PropertyListEncoder",
-    "OutputFormat",
-    "xml"
-   ]
-  },
-  "s:10Foundation19PropertyListEncoderC12OutputFormatO6binaryyA2EmF": {
-   "access": "public",
-   "kind": "swift.enum.case",
-   "sig": "case binary",
-   "title": [
-    "PropertyListEncoder",
-    "OutputFormat",
-    "binary"
-   ]
-  },
-  "s:10Foundation19PropertyListEncoderC12outputFormatAC06OutputF0Ovp": {
+  "s:10Foundation19PropertyListEncoderC12outputFormatAA0bC13SerializationC0bcF0Ovp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var outputFormat: PropertyListEncoder.OutputFormat",
+   "sig": "var outputFormat: PropertyListDecoder.PropertyListFormat",
    "title": [
     "PropertyListEncoder",
     "outputFormat"
@@ -249931,10 +249956,10 @@
     "init(aeDescNoCopy:)"
    ]
   },
-  "s:10Foundation22NSAppleEventDescriptorC12booleanValueSbSgvp": {
+  "s:10Foundation22NSAppleEventDescriptorC12booleanValueSbvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var booleanValue: Bool?",
+   "sig": "var booleanValue: Bool { get }",
    "title": [
     "NSAppleEventDescriptor",
     "booleanValue"
@@ -251217,7 +251242,7 @@
     "urlSession(_:dataTask:didReceive:)"
    ]
   },
-  "s:10Foundation22URLSessionDataDelegateP10urlSession_8dataTask17willCacheResponse17completionHandleryAA0B0C_AA0bcH0CAA17CachedURLResponseVyAMSgYbctF": {
+  "s:10Foundation22URLSessionDataDelegateP10urlSession_8dataTask17willCacheResponse17completionHandleryAA0B0C_AA0bcH0CAA17CachedURLResponseCyAMSgYbctF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, willCacheResponse proposedResponse: CachedURLResponse, completionHandler: @escaping @Sendable (CachedURLResponse?) -> Void)",
@@ -251226,7 +251251,7 @@
     "urlSession(_:dataTask:willCacheResponse:completionHandler:)"
    ]
   },
-  "s:10Foundation22URLSessionDataDelegateP10urlSession_8dataTask17willCacheResponseAA17CachedURLResponseVSgAA0B0C_AA0bcH0CAHtYaF": {
+  "s:10Foundation22URLSessionDataDelegateP10urlSession_8dataTask17willCacheResponseAA17CachedURLResponseCSgAA0B0C_AA0bcH0CAHtYaF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, willCacheResponse proposedResponse: CachedURLResponse) async -> CachedURLResponse?",
@@ -251262,7 +251287,7 @@
     "urlSession(_:dataTask:didReceive:)"
    ]
   },
-  "s:10Foundation22URLSessionDataDelegatePAAE10urlSession_8dataTask17willCacheResponse17completionHandleryAA0B0C_AA0bcH0CAA17CachedURLResponseVyAMSgYbctF": {
+  "s:10Foundation22URLSessionDataDelegatePAAE10urlSession_8dataTask17willCacheResponse17completionHandleryAA0B0C_AA0bcH0CAA17CachedURLResponseCyAMSgYbctF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, willCacheResponse proposedResponse: CachedURLResponse, completionHandler: @escaping @Sendable (CachedURLResponse?) -> Void)",
@@ -251271,7 +251296,7 @@
     "urlSession(_:dataTask:willCacheResponse:completionHandler:)"
    ]
   },
-  "s:10Foundation22URLSessionDataDelegatePAAE10urlSession_8dataTask17willCacheResponseAA17CachedURLResponseVSgAA0B0C_AA0bcH0CAHtYaF": {
+  "s:10Foundation22URLSessionDataDelegatePAAE10urlSession_8dataTask17willCacheResponseAA17CachedURLResponseCSgAA0B0C_AA0bcH0CAHtYaF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func urlSession(_ session: URLSession, dataTask: URLSessionDataTask, willCacheResponse proposedResponse: CachedURLResponse) async -> CachedURLResponse?",
@@ -252846,10 +252871,10 @@
     "archiverWillFinish(_:)"
    ]
   },
-  "s:10Foundation23NSKeyedArchiverDelegateP8archiver_10willEncodeyAA0bC0C_yptF": {
+  "s:10Foundation23NSKeyedArchiverDelegateP8archiver_10willEncodeypSgAA0bC0C_yptF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func archiver(_ archiver: NSKeyedArchiver, willEncode object: Any)",
+   "sig": "func archiver(_ archiver: NSKeyedArchiver, willEncode object: Any) -> Any?",
    "title": [
     "NSKeyedArchiverDelegate",
     "archiver(_:willEncode:)"
@@ -252882,10 +252907,10 @@
     "archiverWillFinish(_:)"
    ]
   },
-  "s:10Foundation23NSKeyedArchiverDelegatePAAE8archiver_10willEncodeyAA0bC0C_yptF": {
+  "s:10Foundation23NSKeyedArchiverDelegatePAAE8archiver_10willEncodeypSgAA0bC0C_yptF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func archiver(_ archiver: NSKeyedArchiver, willEncode object: Any)",
+   "sig": "func archiver(_ archiver: NSKeyedArchiver, willEncode object: Any) -> Any?",
    "title": [
     "NSKeyedArchiverDelegate",
     "archiver(_:willEncode:)"
@@ -254651,56 +254676,13 @@
     "measurement(width:usage:hidesScaleName:numberFormatStyle:)"
    ]
   },
-  "s:10Foundation24FloatingPointFormatStyleV13ConfigurationV": {
+  "s:10Foundation24FloatingPointFormatStyleV13Configurationa": {
    "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct Configuration",
+   "kind": "swift.typealias",
+   "sig": "typealias Configuration = NumberFormatStyleConfiguration",
    "title": [
     "FloatingPointFormatStyle",
     "Configuration"
-   ]
-  },
-  "s:10Foundation24FloatingPointFormatStyleV13ConfigurationV9PrecisionV": {
-   "access": "public",
-   "kind": "swift.struct",
-   "sig": "struct Precision",
-   "title": [
-    "FloatingPointFormatStyle",
-    "Configuration",
-    "Precision"
-   ]
-  },
-  "s:10Foundation24FloatingPointFormatStyleV13ConfigurationV9PrecisionV14fractionLength3min3maxAGSi_SitFZ": {
-   "access": "public",
-   "kind": "swift.type.method",
-   "sig": "static func fractionLength(min: Int = 0, max: Int) -> FloatingPointFormatStyle.Configuration.Precision",
-   "title": [
-    "FloatingPointFormatStyle",
-    "Configuration",
-    "Precision",
-    "fractionLength(min:max:)"
-   ]
-  },
-  "s:10Foundation24FloatingPointFormatStyleV13ConfigurationV9PrecisionV3maxSivp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var max: Int",
-   "title": [
-    "FloatingPointFormatStyle",
-    "Configuration",
-    "Precision",
-    "max"
-   ]
-  },
-  "s:10Foundation24FloatingPointFormatStyleV13ConfigurationV9PrecisionV3minSivp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var min: Int",
-   "title": [
-    "FloatingPointFormatStyle",
-    "Configuration",
-    "Precision",
-    "min"
    ]
   },
   "s:10Foundation24FloatingPointFormatStyleV13parseStrategyAA0bc5ParseG0VyACGvp": {
@@ -255622,7 +255604,7 @@
     "hashValue"
    ]
   },
-  "s:10Foundation24FloatingPointFormatStyleV9precisionyA2C13ConfigurationV9PrecisionVF": {
+  "s:10Foundation24FloatingPointFormatStyleV9precisionyAcA06NumberdE13ConfigurationO9PrecisionVF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func precision(_ p: FloatingPointFormatStyle.Configuration.Precision) -> FloatingPointFormatStyle",
@@ -260973,7 +260955,7 @@
     "connection(_:needNewBodyStream:)"
    ]
   },
-  "s:10Foundation27NSURLConnectionDataDelegateP10connection_17willCacheResponseAA17CachedURLResponseVSgAA0B0C_AGtF": {
+  "s:10Foundation27NSURLConnectionDataDelegateP10connection_17willCacheResponseAA17CachedURLResponseCSgAA0B0C_AGtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func connection(_ connection: NSURLConnection, willCacheResponse cachedResponse: CachedURLResponse) -> CachedURLResponse?",
@@ -261027,7 +261009,7 @@
     "connection(_:needNewBodyStream:)"
    ]
   },
-  "s:10Foundation27NSURLConnectionDataDelegatePAAE10connection_17willCacheResponseAA17CachedURLResponseVSgAA0B0C_AGtF": {
+  "s:10Foundation27NSURLConnectionDataDelegatePAAE10connection_17willCacheResponseAA17CachedURLResponseCSgAA0B0C_AGtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func connection(_ connection: NSURLConnection, willCacheResponse cachedResponse: CachedURLResponse) -> CachedURLResponse?",
@@ -264024,6 +264006,16 @@
     "integerLength(_:)"
    ]
   },
+  "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV14fractionLength3min3maxAESi_SitFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func fractionLength(min: Int = 0, max: Int) -> NumberFormatStyleConfiguration.Precision",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "Precision",
+    "fractionLength(min:max:)"
+   ]
+  },
   "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV14fractionLengthyAESiFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -264067,11 +264059,41 @@
   "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV2eeoiySbAE_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
-   "sig": "static func == (lhs: NumberFormatStyleConfiguration.Precision, rhs: NumberFormatStyleConfiguration.Precision) -> Bool",
+   "sig": "static func == (a: NumberFormatStyleConfiguration.Precision, b: NumberFormatStyleConfiguration.Precision) -> Bool",
    "title": [
     "NumberFormatStyleConfiguration",
     "Precision",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV3maxSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var max: Int",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "Precision",
+    "max"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV3min3maxAESi_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(min: Int = 0, max: Int = 0)",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "Precision",
+    "init(min:max:)"
+   ]
+  },
+  "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV3minSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var min: Int",
+   "title": [
+    "NumberFormatStyleConfiguration",
+    "Precision",
+    "min"
    ]
   },
   "s:10Foundation30NumberFormatStyleConfigurationO9PrecisionV4fromAEs7Decoder_p_tKcfc": {
@@ -292295,6 +292317,15 @@
     "compare(_:)"
    ]
   },
+  "s:10Foundation6NSUUIDC8getBytesyySpys5UInt8VGF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func getBytes(_ out: UnsafeMutablePointer<UInt8>)",
+   "title": [
+    "NSUUID",
+    "getBytes(_:)"
+   ]
+  },
   "s:10Foundation6NSUUIDC9UUIDBytesACSPys5UInt8VGSg_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -295247,7 +295278,7 @@
   "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV012FloatLiteralF0a": {
    "access": "public",
    "kind": "swift.typealias",
-   "sig": "typealias FloatLiteralType = Double",
+   "sig": "typealias FloatLiteralType = TimeInterval",
    "title": [
     "RunLoop",
     "SchedulerTimeType",
@@ -295258,7 +295289,7 @@
   "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV014IntegerLiteralF0a": {
    "access": "public",
    "kind": "swift.typealias",
-   "sig": "typealias IntegerLiteralType = Double",
+   "sig": "typealias IntegerLiteralType = TimeInterval",
    "title": [
     "RunLoop",
     "SchedulerTimeType",
@@ -295500,7 +295531,7 @@
   "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV9Magnitudea": {
    "access": "public",
    "kind": "swift.typealias",
-   "sig": "typealias Magnitude = Int",
+   "sig": "typealias Magnitude = TimeInterval",
    "title": [
     "RunLoop",
     "SchedulerTimeType",
@@ -295519,10 +295550,10 @@
     "hashValue"
    ]
   },
-  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV9magnitudeSivp": {
+  "s:10Foundation7RunLoopC17SchedulerTimeTypeV6StrideV9magnitudeSdvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var magnitude: Int",
+   "sig": "var magnitude: TimeInterval",
    "title": [
     "RunLoop",
     "SchedulerTimeType",
@@ -297572,10 +297603,10 @@
     "customMirror"
    ]
   },
-  "s:10Foundation8CalendarV12dateInterval2of3forAA4DateV5start_Sd8durationtSgShyAC9ComponentOG_AHtF": {
+  "s:10Foundation8CalendarV12dateInterval2of3forAA04DateD0VSgAC9ComponentO_AA0G0VtF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func dateInterval(of comps: Set<Calendar.Component>, for date: Date) -> (start: Date, duration: Double)?",
+   "sig": "func dateInterval(of component: Calendar.Component, for date: Date) -> DateInterval?",
    "title": [
     "Calendar",
     "dateInterval(of:for:)"
@@ -300287,7 +300318,7 @@
   "s:10Foundation8IndexSetV9RangeViewV7Elementa": {
    "access": "public",
    "kind": "swift.typealias",
-   "sig": "typealias Element = Range<Int>",
+   "sig": "typealias Element = Range<IndexSet.Element>",
    "title": [
     "IndexSet",
     "RangeView",
@@ -303367,7 +303398,7 @@
   "s:10Foundation8ProgressC10isFinishedSbvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var isFinished: Bool { get }",
+   "sig": "var isFinished: Bool",
    "title": [
     "Progress",
     "isFinished"
@@ -303394,7 +303425,7 @@
   "s:10Foundation8ProgressC11isCancelledSbvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var isCancelled: Bool { get }",
+   "sig": "var isCancelled: Bool",
    "title": [
     "Progress",
     "isCancelled"
@@ -303475,7 +303506,7 @@
   "s:10Foundation8ProgressC14totalUnitCounts5Int64Vvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var totalUnitCount: Int64 { get set }",
+   "sig": "var totalUnitCount: Int64",
    "title": [
     "Progress",
     "totalUnitCount"
@@ -303665,7 +303696,7 @@
   "s:10Foundation8ProgressC18completedUnitCounts5Int64Vvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var completedUnitCount: Int64 { get set }",
+   "sig": "var completedUnitCount: Int64",
    "title": [
     "Progress",
     "completedUnitCount"
@@ -304185,7 +304216,7 @@
     "init(rawValue:)"
    ]
   },
-  "s:10Foundation8URLCacheC14cachedResponse3forAA17CachedURLResponseVSgAA18URLSessionDataTaskC_tYaF": {
+  "s:10Foundation8URLCacheC14cachedResponse3forAA17CachedURLResponseCSgAA18URLSessionDataTaskC_tYaF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func cachedResponse(for dataTask: URLSessionDataTask) async -> CachedURLResponse?",
@@ -304230,7 +304261,7 @@
     "currentDiskUsage"
    ]
   },
-  "s:10Foundation8URLCacheC17getCachedResponse3for17completionHandleryAA18URLSessionDataTaskC_yAA0D11URLResponseVSgYbctF": {
+  "s:10Foundation8URLCacheC17getCachedResponse3for17completionHandleryAA18URLSessionDataTaskC_yAA0D11URLResponseCSgYbctF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func getCachedResponse(for dataTask: URLSessionDataTask, completionHandler: @escaping @Sendable (CachedURLResponse?) -> Void)",
@@ -304248,7 +304279,7 @@
     "currentMemoryUsage"
    ]
   },
-  "s:10Foundation8URLCacheC19storeCachedResponse_3foryAA0D11URLResponseV_AA18URLSessionDataTaskCtF": {
+  "s:10Foundation8URLCacheC19storeCachedResponse_3foryAA0D11URLResponseC_AA18URLSessionDataTaskCtF": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func storeCachedResponse(_ cachedResponse: CachedURLResponse, for dataTask: URLSessionDataTask)",
@@ -314520,16 +314551,6 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "ProgressUserInfoKey",
-    "!=(_:_:)"
-   ]
-  },
-  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10Foundation19PropertyListEncoderC12OutputFormatO": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
-   "title": [
-    "PropertyListEncoder",
-    "OutputFormat",
     "!=(_:_:)"
    ]
   },

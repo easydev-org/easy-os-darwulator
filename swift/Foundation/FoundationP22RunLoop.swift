@@ -179,22 +179,22 @@ extension RunLoop: Combine.Scheduler {
         public static func > (lhs: SchedulerTimeType, rhs: SchedulerTimeType) -> Bool { return lhs.date > rhs.date }
         public static func >= (lhs: SchedulerTimeType, rhs: SchedulerTimeType) -> Bool { return lhs.date >= rhs.date }
         public struct Stride: SchedulerTimeIntervalConvertible, Comparable, SignedNumeric, ExpressibleByFloatLiteral, Hashable, Codable, Sendable {
-            public typealias FloatLiteralType = Double
-            public typealias IntegerLiteralType = Double
-            public typealias Magnitude = Int
-            public var magnitude: Int
+            public typealias FloatLiteralType = TimeInterval
+            public typealias IntegerLiteralType = TimeInterval
+            public typealias Magnitude = TimeInterval
+            public var magnitude: TimeInterval
             public var seconds: Double
-            public init(_ timeInterval: TimeInterval) { self.seconds = timeInterval; self.magnitude = Int(abs(timeInterval)) }
-            public init(floatLiteral value: TimeInterval) { self.seconds = value; self.magnitude = Int(abs(value)) }
-            public init(integerLiteral value: TimeInterval) { self.seconds = value; self.magnitude = Int(abs(value)) }
-            public init?<T: BinaryInteger>(exactly source: T) { guard let v = Double(exactly: source) else { return nil }; self.seconds = v; self.magnitude = Int(abs(v)) }
+            public init(_ timeInterval: TimeInterval) { self.seconds = timeInterval; self.magnitude = abs(timeInterval) }
+            public init(floatLiteral value: TimeInterval) { self.seconds = value; self.magnitude = abs(value) }
+            public init(integerLiteral value: TimeInterval) { self.seconds = value; self.magnitude = abs(value) }
+            public init?<T: BinaryInteger>(exactly source: T) { guard let v = Double(exactly: source) else { return nil }; self.seconds = v; self.magnitude = abs(v) }
             public static func < (lhs: Stride, rhs: Stride) -> Bool { return lhs.seconds < rhs.seconds }
             public static func * (lhs: Stride, rhs: Stride) -> Stride { return Stride(lhs.seconds * rhs.seconds) }
             public static func + (lhs: Stride, rhs: Stride) -> Stride { return Stride(lhs.seconds + rhs.seconds) }
             public static func - (lhs: Stride, rhs: Stride) -> Stride { return Stride(lhs.seconds - rhs.seconds) }
-            public static func += (lhs: inout Stride, rhs: Stride) { lhs.seconds += rhs.seconds; lhs.magnitude = Int(abs(lhs.seconds)) }
-            public static func -= (lhs: inout Stride, rhs: Stride) { lhs.seconds -= rhs.seconds; lhs.magnitude = Int(abs(lhs.seconds)) }
-            public static func *= (lhs: inout Stride, rhs: Stride) { lhs.seconds *= rhs.seconds; lhs.magnitude = Int(abs(lhs.seconds)) }
+            public static func += (lhs: inout Stride, rhs: Stride) { lhs.seconds += rhs.seconds; lhs.magnitude = abs(lhs.seconds) }
+            public static func -= (lhs: inout Stride, rhs: Stride) { lhs.seconds -= rhs.seconds; lhs.magnitude = abs(lhs.seconds) }
+            public static func *= (lhs: inout Stride, rhs: Stride) { lhs.seconds *= rhs.seconds; lhs.magnitude = abs(lhs.seconds) }
             public static func seconds(_ s: Int) -> Stride { return Stride(Double(s)) }
             public static func seconds(_ s: Double) -> Stride { return Stride(s) }
             public static func milliseconds(_ ms: Int) -> Stride { return Stride(Double(ms) / 1000.0) }
@@ -206,7 +206,7 @@ extension RunLoop: Combine.Scheduler {
             public func encode(to encoder: Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(seconds) }
             public init(from decoder: Decoder) throws {
                 let v = try decoder.singleValueContainer().decode(Double.self)
-                self.seconds = v; self.magnitude = Int(abs(v))
+                self.seconds = v; self.magnitude = abs(v)
             }
         }
     }

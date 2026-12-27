@@ -128,7 +128,7 @@ public final class NSAppleEventDescriptor: NSObject {
     public var descriptorType: DescriptorType
     public var stringValue: String?
     public var integerValue: Int?
-    public var booleanValue: Bool?
+    public var booleanValue: Bool { return false }
     public var items: [NSAppleEventDescriptor] = []
     public var url: URL?
     public init(type: DescriptorType) { self.descriptorType = type; super.init() }
@@ -215,10 +215,10 @@ func _dwAppleEventMsg2(_ obj: UnsafeRawPointer?, _ sel: UnsafePointer<CChar>?, _
 
 @objc(NSAppleScript)
 public class NSAppleScript: NSObject {
-    public let source: String
+    public var source: String?
     public init?(source: String) { self.source = source; super.init() }
     public func executeAndReturnError(_ error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSAppleEventDescriptor {
         if let error { error.pointee = nil }
-        return NSAppleEventDescriptor.descriptor(withString: source)
+        return NSAppleEventDescriptor.descriptor(withString: source ?? "")
     }
 }

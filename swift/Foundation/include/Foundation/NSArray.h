@@ -10,7 +10,7 @@
 - (void)addObject:(NSObject *)o;
 - (NSString *)stringAt:(long)i;
 - (NSNumber *)numberAt:(long)i;
-- (NSObject *)objectAt:(long)i;
+- (id)objectAt:(long)i;
 - (void)removeAll;
 @end
 @interface NSMutableArray : NSArray

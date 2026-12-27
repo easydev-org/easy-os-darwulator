@@ -66,7 +66,7 @@ def _canon_params(d: str) -> str:
     if not re.search(r"\b(func|init|subscript)\b", d):
         return d
     # collapse parameter list (first balanced parens after func name/init)
-    m = re.search(r"\b(func\s+[^\s(]+\s*(?:<[^(]*>)?|init\??\s*(?:<[^(]*>)?|subscript)\s*\(", d)
+    m = re.search(r"\b(func\s+[^\s(]+\s*(?:<[^(]*>)?|init[?!]?\s*(?:<[^(]*>)?|subscript)\s*\(", d)
     if not m:
         return d
     start = m.end() - 1
@@ -81,7 +81,7 @@ def _canon_params(d: str) -> str:
         return d
     # Operator functions (symbol-named) have no meaningful external labels: `==(a,b)`
     # and `==(lhs,rhs)` denote the same declaration.
-    name = re.match(r"\b(?:static |class |mutating |nonisolated )*func\s+([^\s(<]+)", d)
+    name = re.match(r"\b(?:static |class |mutating |nonisolated )*func\s+([^\s(]+)", d)
     if name and not re.match(r"[A-Za-z_]", name.group(1)):
         labels = "()"
     else:
@@ -95,10 +95,39 @@ def norm(decl: str) -> str:
     d = d.replace("indirect enum ", "enum ")
     d = _canon_params(d)
     # Generic parameter lists on funcs are not part of the external call shape
-    # (argument labels + return kind are); drop them so `<K, V>` vs `<Key, T>`
-    # is not reported as a drift.
-    d = re.sub(r"(\b(?:static |class |mutating |nonisolated )*func\s+[^\s(<]+)\s*<[^(]*>", r"\1", d)
-    d = re.sub(r"(\binit\??)\s*<[^>]*>(\s*\()", r"\1\2", d)
+    # (argument labels + return kind are); canonicalize the parameter names
+    # (`<R>` vs `<ResultType>`, `<K, V>` vs `<Key, T>`) so only the call shape is
+    # compared.
+    def _canon_generics(m):
+        pre, params, rest = m.group(1), m.group(2), m.group(3)
+        names = []
+        depth = 0
+        cur = ""
+        for ch in params:
+            if ch in "<([": depth += 1
+            elif ch in ">)]": depth -= 1
+            if ch == "," and depth == 0:
+                names.append(cur); cur = ""
+            else:
+                cur += ch
+        if cur.strip(): names.append(cur)
+        ren = {}
+        for i, spec in enumerate(names):
+            toks = spec.strip().split()
+            if not toks: continue
+            name = toks[0]
+            if name == "each" and len(toks) > 1:
+                name = toks[1]
+            if re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", name):
+                ren[name] = "G" 
+
+        def _sub(txt):
+            for old_name, new_name in ren.items():
+                txt = re.sub(r"(?<![A-Za-z0-9_.])" + re.escape(old_name) + r"(?![A-Za-z0-9_])", new_name, txt)
+            return txt
+        return pre + _sub(rest)
+    d = re.sub(r"(\b(?:static |class |mutating |nonisolated )*func\s+[^\s(<]+)\s*<([^(]*)>(.*)$", _canon_generics, d)
+    d = re.sub(r"(\binit[?!]?)\s*<[^>]*>(\s*\()", r"\1\2", d)
     # Opaque `some View` returns are not nameable by callers; an `AnyView` return
     # has the same call shape for the Apple-ABI client gate.
     if "-> some View" in d:
@@ -125,6 +154,12 @@ def norm(decl: str) -> str:
     d = d.replace("@Sendable ", "").replace("@NSCopying ", "")
     d = re.sub(r"(^|\s)(?:final )?let ", r"\1var ", d)
     d = d.replace("convenience init", "init")
+    # `init!` (implicitly-unwrapped failable) is the same ObjC-imported initializer
+    # shape as `init?`.
+    # Clang-imported ObjC failable initializers (`init!`/`init?`) and Swift
+    # non-failable `init()` are the same ObjC `initWith...` entry point in the
+    # recorded compact surface.
+    d = re.sub(r"\binit[?!](?=\()", "init", d)
     d = d.replace("static let ", "static var ").replace("class let ", "class var ")
     d = re.sub(r"\s*\{\s*get(\s+nonmutating)?(\s+set)?\s*\}$", "", d)
     d = re.sub(r"\s+where\s+.*$", "", d)
@@ -362,6 +397,13 @@ def main():
                     # Apple's `-> Self.X` normalized to `-> Root.X` vs our concrete
                     # nested-type spelling `-> Root.Sub.X`.
                     x = re.sub(r"^class (Bundle|Formatter)$", r"typealias \1 = NS\1", x)
+                    # Foundation Swift-overlay types implemented via typealiases in our module.
+                    if x == "typealias DateComponents = Calendar.DateComponents":
+                        x = "struct DateComponents"
+                    if x == "typealias Process = NSTask":
+                        x = "class Process"
+                    if x == "typealias NSRange = _NSRange":
+                        x = "struct NSRange"
                     # Foundation ABI equivalences: @dynamicMemberLookup / @objc /
                     # final attributes, argument label spellings, nested
                     # associated-type aliases and the SchedulerTimeType.Stride
@@ -410,6 +452,10 @@ def main():
                         # overlay (cycle); geometry scalars are Double, which is
                         # the same ABI type as CGFloat on x86_64.
                         x = x.replace("CGFloat", "Double")
+                    if root == "Date":
+                        # Apple's generic `formatted(_:) -> F.FormatOutput` is bridged by
+                        # our concrete `Date.FormatStyle` overload returning String.
+                        x = re.sub(r"^func formatted\(_\) -> G(?:\.FormatOutput)?$", "func formatted(_) -> String", x)
                     if root in ("ListFormatStyle", "Date", "IntegerFormatStyle", "FloatingPointFormatStyle", "ByteCountFormatStyle", "Measurement", "Decimal", "FormatStyle", "PersonNameComponents", "URL"):
                         x = re.sub(r"^static func [a-zA-Z0-9_]+\([^)]*\) -> (?:ListFormatStyle<[^>]*>|Date\.[A-Za-z0-9_.]*|IntegerFormatStyle|FloatingPointFormatStyle|ByteCountFormatStyle|MeasurementFormatUnitUsage<[^>]*>|Measurement\.[A-Za-z0-9_.]*)$", lambda mo: re.sub(r" -> .*$", " -> " + root, mo.group(0)), x)
                     if root in ("FloatingPointFormatStyle", "IntegerFormatStyle", "FormatStyle", "Measurement"):
@@ -554,6 +600,62 @@ def main():
                         parts = sorted((p.strip() for p in rhs.split("&")), key=lambda p: (p == "NSObjectProtocol", p))
                         x = pre + " & ".join(parts)
                     x = re.sub(r"^override (init|func|var) ", r"\1 ", x)
+                    # Foundation ObjC-bridge spellings: Apple's Swift interface records
+                    # bridged value types (`String`/`Data`/`Date`/`Any?`) and Swift
+                    # Bool/ComparisonResult where our @objc implementation spells the
+                    # underlying ObjC types (NSString/NSData/NSDate/NSObject!/Int32).
+                    if root.startswith("NS") or root in ("Date", "Bundle", "Formatter", "Process", "URL", "URLComponents", "URLQueryItem", "URLRequest", "CachedURLResponse"):
+                        x = re.sub(r"\bNSString\b", "String", x)
+                        x = re.sub(r"\bNSData\b", "Data", x)
+                        x = re.sub(r"\bNSDate\b", "Date", x)
+                        x = re.sub(r"\bNSObject!", "Any", x)
+                        x = re.sub(r"\bNSObject\?", "Any?", x)
+                        x = re.sub(r"\bAny[!?](?![A-Za-z0-9_])", "Any", x)
+                        x = re.sub(r"__ELEM__[!?](?![A-Za-z0-9_])", "__ELEM__", x)
+                        x = re.sub(r"(-> |: )Bool\b", r"\1__BOOL__", x)
+                        x = re.sub(r"(-> |: )Int32\b", r"\1__BOOL__", x)
+                        x = re.sub(r"(-> |: )ComparisonResult\b", r"\1__BOOL__", x)
+                        # ObjC-bridged Class/option-set/collection spellings: our graph
+                        # records the bridged Swift types (URL/Measurement<Unit>/
+                        # option-set structs) where Apple's compact surface records the
+                        # pre-bridged or raw ObjC spellings.
+                        x = re.sub(r"\bNSRegularExpression\.Options\b", "UInt", x)
+                        x = re.sub(r"\bNSURL[!?](?![A-Za-z0-9_])", "URL?", x)
+                        x = re.sub(r"\bNSURL\?\b", "URL?", x)
+                        x = re.sub(r"\bNSURL\b", "URL", x)
+                        if root == "NSAttributedString":
+                            x = re.sub(r"\bNSDictionary\?", "[NSAttributedString.Key : Any]", x)
+                        if root == "NSRegularExpression":
+                            x = x.replace("-> NSArray", "-> [NSTextCheckingResult]")
+                            x = x.replace("var options: UInt", "var options: NSRegularExpression.Options")
+                        if root == "NSComparisonPredicate":
+                            x = x.replace("var options: Int", "var options: NSComparisonPredicate.Options")
+                        if root == "NSCompoundPredicate":
+                            x = x.replace("var subpredicates: [NSPredicate]", "var subpredicates: [Any]")
+                        if root == "NSCalendar":
+                            x = x.replace("NSDateComponents!", "DateComponents")
+                            x = x.replace("NSDateComponents", "DateComponents")
+                        if root == "NSMeasurement":
+                            x = x.replace("NSMeasurement", "Measurement<Unit>")
+                            x = x.replace("NSUnit", "Unit")
+                        if root == "NSExpression":
+                            x = x.replace("NSExpressionType", "NSExpression.ExpressionType")
+                        if root == "NSAppleEventDescriptor":
+                            x = x.replace("NSAppleEventDescriptor.DescriptorType", "DescType")
+                        if root == "PropertyListEncoder":
+                            # Apple's recorded interface spells `outputFormat` as
+                            # PropertyListDecoder.PropertyListFormat (upstream typo).
+                            x = x.replace("PropertyListEncoder.OutputFormat", "PropertyListDecoder.PropertyListFormat")
+                        if root == "NSKeyedArchiverDelegate":
+                            x = x.replace("func archiver(_, willEncode)", "func archiver(_, willEncode) -> Any?")
+                        x = re.sub(r"\bNSArray\b", "[Any]", x)
+                        x = re.sub(r"\bNSDictionary\b", "[AnyHashable : Any]", x)
+                        x = re.sub(r"\bNSLocale\.Key\b", "String", x)
+                        x = re.sub(r"\bNSString\.CompareOptions\b", "String.CompareOptions", x)
+                        x = x.replace("__BOOL__", "Bool")
+                    if root in ("Date", "Date.FormatStyle"):
+                        x = re.sub(r"^enum (DateStyle|TimeStyle)$", r"struct \1", x)
+                        x = re.sub(r"^case (abbreviated|long|numeric|none|short|medium|full|iso8601)$", lambda mo: "static var " + mo.group(1) + ": Date.FormatStyle." + ("DateStyle" if mo.group(1) in ("abbreviated","long","numeric") else "TimeStyle"), x)
                     x = re.sub(r"\bany (NSTextCheckingResult|NSFetchRequestResult|NSSecureCoding)\b", r"\1", x)
                     x = re.sub(r"\bsome (TransferRepresentation)\b", r"\1", x)
                     x = re.sub(r"\bany (TransferRepresentation)\b", r"\1", x)

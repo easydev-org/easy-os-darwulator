@@ -1652,6 +1652,19 @@ open class ProcessInfo: NSObject {
 }
 
 open class Progress: NSObject {
+    public var totalUnitCount: Int64 = 0
+    public var completedUnitCount: Int64 = 0
+    public var isCancelled: Bool = false
+    public var isFinished: Bool = false
+    public override init() { super.init() }
+    public convenience init(totalUnitCount unitCount: Int64) {
+        self.init()
+        self.totalUnitCount = unitCount
+    }
+    public var fractionCompleted: Double {
+        return totalUnitCount == 0 ? 0 : Double(completedUnitCount) / Double(totalUnitCount)
+    }
+    public func cancel() { isCancelled = true }
 }
 
 public struct ProgressKind: RawRepresentable, Hashable {
@@ -1854,6 +1867,30 @@ public struct URLResourceKey: RawRepresentable, Hashable {
 }
 
 open class URLResponse: NSObject {
+    var _url: URL? = nil
+    var _mimeType: String? = nil
+    var _expectedContentLength: Int64 = -1
+    var _textEncodingName: String? = nil
+    public override init() { super.init() }
+    public init(url: URL, mimeType: String?, expectedContentLength: Int, textEncodingName: String?) {
+        self._url = url
+        self._mimeType = mimeType
+        self._expectedContentLength = Int64(expectedContentLength)
+        self._textEncodingName = textEncodingName
+        super.init()
+    }
+    public convenience init(URL: URL, MIMEType: String?, expectedContentLength length: Int, textEncodingName name: String?) {
+        self.init(url: URL, mimeType: MIMEType, expectedContentLength: length, textEncodingName: name)
+    }
+    public convenience init?(coder: NSCoder) { return nil }
+    open var url: URL? { get { return _url } }
+    open var mimeType: String? { get { return _mimeType } }
+    open var expectedContentLength: Int64 { get { return _expectedContentLength } }
+    open var textEncodingName: String? { get { return _textEncodingName } }
+    open var suggestedFilename: String? {
+        guard let u = _url else { return nil }
+        return u.lastPathComponent
+    }
 }
 
 open class URLSession: NSObject {
@@ -6248,11 +6285,6 @@ public extension NumberFormatStyleConfiguration {
     }
 
     public struct Notation: Hashable, Codable {
-        public func hash(into hasher: inout Hasher) { fatalError() }
-        public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
-    }
-
-    public struct Precision: Hashable, Codable {
         public func hash(into hasher: inout Hasher) { fatalError() }
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
@@ -15008,15 +15040,6 @@ public extension NumberFormatStyleConfiguration.Notation {
     public static var scientific: NumberFormatStyleConfiguration.Notation { fatalError() }
 }
 
-public extension NumberFormatStyleConfiguration.Precision {
-    public func encode(to encoder: any Encoder) throws { fatalError() }
-    public static func fractionLength(_ length: Int) -> NumberFormatStyleConfiguration.Precision { fatalError() }
-    public var hashValue: Int { get { fatalError() } }
-    public init(from decoder: any Decoder) throws { fatalError() }
-    public static func integerAndFractionLength(integer: Int, fraction: Int) -> NumberFormatStyleConfiguration.Precision { fatalError() }
-    public static func integerLength(_ length: Int) -> NumberFormatStyleConfiguration.Precision { fatalError() }
-    public static func significantDigits(_ digits: Int) -> NumberFormatStyleConfiguration.Precision { fatalError() }
-}
 
 public extension NumberFormatter {
     public var allowsFloats: Bool { get { fatalError() } set { fatalError() } }
@@ -15102,14 +15125,14 @@ public extension OperatingSystemVersion {
 
 public extension Operation {
     public func addDependency(_ op: Operation) { fatalError() }
+    public var isCancelled: Bool { get { fatalError() } }
+    public var isFinished: Bool { get { fatalError() } }
     public func cancel() { fatalError() }
     public var completionBlock: (@Sendable () -> Void)? { get { fatalError() } set { fatalError() } }
     public var dependencies: [Operation] { get { fatalError() } }
     public var isAsynchronous: Bool { get { fatalError() } }
-    public var isCancelled: Bool { get { fatalError() } }
     public var isConcurrent: Bool { get { fatalError() } }
     public var isExecuting: Bool { get { fatalError() } }
-    public var isFinished: Bool { get { fatalError() } }
     public var isReady: Bool { get { fatalError() } }
     public func main() { fatalError() }
     public var name: String? { get { fatalError() } set { fatalError() } }
@@ -16042,9 +16065,7 @@ public extension Progress {
     public func addChild(_ child: Progress, withPendingUnitCount inUnitCount: Int64) { fatalError() }
     public class func addSubscriber(forFileURL url: URL, withPublishingHandler publishingHandler: @escaping Progress.PublishingHandler) -> Any { fatalError() }
     public func becomeCurrent(withPendingUnitCount unitCount: Int64) { fatalError() }
-    public func cancel() { fatalError() }
     public var cancellationHandler: (@Sendable () -> Void)? { get { fatalError() } set { fatalError() } }
-    public var completedUnitCount: Int64 { get { fatalError() } set { fatalError() } }
     public class func current() -> Progress? { fatalError() }
     public class func discreteProgress(totalUnitCount unitCount: Int64) -> Progress { fatalError() }
     public var estimatedTimeRemaining: TimeInterval? { get { fatalError() } set { fatalError() } }
@@ -16052,13 +16073,9 @@ public extension Progress {
     public var fileOperationKind: Progress.FileOperationKind? { get { fatalError() } set { fatalError() } }
     public var fileTotalCount: Int? { get { fatalError() } set { fatalError() } }
     public var fileURL: URL? { get { fatalError() } set { fatalError() } }
-    public var fractionCompleted: Double { get { fatalError() } }
     public convenience init(parent parentProgressOrNil: Progress?, userInfo userInfoOrNil: [ProgressUserInfoKey : Any]?) { fatalError() }
-    public convenience init(totalUnitCount unitCount: Int64) { fatalError() }
     public convenience init(totalUnitCount unitCount: Int64, parent: Progress, pendingUnitCount portionOfParentTotalUnitCount: Int64) { fatalError() }
     public var isCancellable: Bool { get { fatalError() } set { fatalError() } }
-    public var isCancelled: Bool { get { fatalError() } }
-    public var isFinished: Bool { get { fatalError() } }
     public var isIndeterminate: Bool { get { fatalError() } }
     public var isOld: Bool { get { fatalError() } }
     public var isPausable: Bool { get { fatalError() } set { fatalError() } }
@@ -16076,7 +16093,6 @@ public extension Progress {
     public var resumingHandler: (@Sendable () -> Void)? { get { fatalError() } set { fatalError() } }
     public func setUserInfoObject(_ objectOrNil: Any?, forKey key: ProgressUserInfoKey) { fatalError() }
     public var throughput: Int? { get { fatalError() } set { fatalError() } }
-    public var totalUnitCount: Int64 { get { fatalError() } set { fatalError() } }
     public func unpublish() { fatalError() }
     public var userInfo: [ProgressUserInfoKey : Any] { get { fatalError() } }
 }
@@ -17161,16 +17177,6 @@ public extension URLResourceValues {
     public var volumeUUIDString: String? { get { fatalError() } }
 }
 
-public extension URLResponse {
-    public var expectedContentLength: Int64 { get { fatalError() } }
-    public convenience init(URL: URL, MIMEType: String?, expectedContentLength length: Int, textEncodingName name: String?) { fatalError() }
-    public convenience init?(coder: NSCoder) { fatalError() }
-    public convenience init(url URL: URL, mimeType MIMEType: String?, expectedContentLength length: Int, textEncodingName name: String?) { fatalError() }
-    public var mimeType: String? { get { fatalError() } }
-    public var suggestedFilename: String? { get { fatalError() } }
-    public var textEncodingName: String? { get { fatalError() } }
-    public var url: URL? { get { fatalError() } }
-}
 
 public extension URLSession {
     public var allTasks: [URLSessionTask] { get { fatalError() } }
@@ -18732,8 +18738,7 @@ public func pow(_ x: Decimal, _ y: Int) -> Decimal { fatalError() }
 
 // CachedURLResponse + LocalizedNumberFormatAttribute.Value.automatic.
 public extension CachedURLResponse {
-    init?(coder: NSCoder) { fatalError() }
-    init(response: URLResponse, data: Data, userInfo: [AnyHashable : Any]? = nil, storagePolicy: URLCache.StoragePolicy = .allowed) { fatalError() }
+    convenience init?(coder: NSCoder) { fatalError() }
 }
 public extension AttributeScopes.FoundationAttributes.LocalizedNumberFormatAttribute.Value {
     static var automatic: Self { fatalError() }
@@ -19111,9 +19116,6 @@ public extension URLComponents {
 }
 public extension URLError.Code {
     static func ~= (match: Self, error: any Error) -> Bool { fatalError() }
-}
-public extension NumberFormatStyleConfiguration.Precision {
-    static func integerAndFractionLength<R1, R2>(integerLimits: R1, fractionLimits: R2) -> NumberFormatStyleConfiguration.Precision where R1 : RangeExpression, R2 : RangeExpression, R1.Bound == Int, R2.Bound == Int { fatalError() }
 }
 
 public extension NSURLQueryItem {
