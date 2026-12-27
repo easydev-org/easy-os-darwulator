@@ -154067,6 +154067,15 @@
     "NSAffineTransform"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSAffineTransform(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSAffineTransform",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSAppleEventDescriptor": {
    "access": "public",
    "kind": "swift.class",
@@ -155582,6 +155591,15 @@
    "sig": "class NSDateInterval",
    "title": [
     "NSDateInterval"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSDateInterval(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSDateInterval",
+    "init()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSDecimalNumber": {
@@ -160212,6 +160230,15 @@
     "NSScriptWhoseTest"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSScriptWhoseTest(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSScriptWhoseTest",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSSecureUnarchiveFromDataTransformer": {
    "access": "open",
    "kind": "swift.class",
@@ -162569,6 +162596,15 @@
     "NSUserNotification"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSUserNotification(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSUserNotification",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSUserNotificationAction": {
    "access": "open",
    "kind": "swift.class",
@@ -162699,6 +162735,15 @@
     "NetServiceBrowser"
    ]
   },
+  "c:@M@Foundation@objc(cs)NetServiceBrowser(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NetServiceBrowser",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NotificationCenter": {
    "access": "open",
    "kind": "swift.class",
@@ -162827,6 +162872,15 @@
     "SocketPort"
    ]
   },
+  "c:@M@Foundation@objc(cs)SocketPort(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "SocketPort",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)Stream": {
    "access": "open",
    "kind": "swift.class",
@@ -162841,6 +162895,15 @@
    "sig": "class Thread",
    "title": [
     "Thread"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)Thread(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "Thread",
+    "init()"
    ]
   },
   "c:@M@Foundation@objc(cs)Timer": {
@@ -162915,12 +162978,30 @@
     "URLSession"
    ]
   },
+  "c:@M@Foundation@objc(cs)URLSession(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "URLSession",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)URLSessionConfiguration": {
    "access": "open",
    "kind": "swift.class",
    "sig": "class URLSessionConfiguration",
    "title": [
     "URLSessionConfiguration"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)URLSessionConfiguration(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "URLSessionConfiguration",
+    "init()"
    ]
   },
   "c:@M@Foundation@objc(cs)URLSessionDataTask": {
@@ -162931,12 +163012,30 @@
     "URLSessionDataTask"
    ]
   },
+  "c:@M@Foundation@objc(cs)URLSessionDataTask(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "URLSessionDataTask",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)URLSessionDownloadTask": {
    "access": "open",
    "kind": "swift.class",
    "sig": "class URLSessionDownloadTask",
    "title": [
     "URLSessionDownloadTask"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)URLSessionDownloadTask(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "URLSessionDownloadTask",
+    "init()"
    ]
   },
   "c:@M@Foundation@objc(cs)URLSessionStreamTask": {
@@ -162947,12 +163046,30 @@
     "URLSessionStreamTask"
    ]
   },
+  "c:@M@Foundation@objc(cs)URLSessionStreamTask(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "URLSessionStreamTask",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)URLSessionTask": {
    "access": "open",
    "kind": "swift.class",
    "sig": "class URLSessionTask",
    "title": [
     "URLSessionTask"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)URLSessionTask(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "URLSessionTask",
+    "init()"
    ]
   },
   "c:@M@Foundation@objc(cs)URLSessionTaskMetrics": {
@@ -162963,6 +163080,15 @@
     "URLSessionTaskMetrics"
    ]
   },
+  "c:@M@Foundation@objc(cs)URLSessionTaskMetrics(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "URLSessionTaskMetrics",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)URLSessionTaskTransactionMetrics": {
    "access": "open",
    "kind": "swift.class",
@@ -162971,12 +163097,30 @@
     "URLSessionTaskTransactionMetrics"
    ]
   },
+  "c:@M@Foundation@objc(cs)URLSessionTaskTransactionMetrics(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "URLSessionTaskTransactionMetrics",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)URLSessionUploadTask": {
    "access": "open",
    "kind": "swift.class",
    "sig": "class URLSessionUploadTask",
    "title": [
     "URLSessionUploadTask"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)URLSessionUploadTask(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "URLSessionUploadTask",
+    "init()"
    ]
   },
   "c:@M@Foundation@objc(cs)URLSessionWebSocketTask": {
@@ -163195,6 +163339,15 @@
     "UserDefaults"
    ]
   },
+  "c:@M@Foundation@objc(cs)UserDefaults(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "UserDefaults",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)ValueTransformer": {
    "access": "open",
    "kind": "swift.class",
@@ -163211,6 +163364,15 @@
     "XMLDTD"
    ]
   },
+  "c:@M@Foundation@objc(cs)XMLDTD(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "XMLDTD",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)XMLDTDNode": {
    "access": "open",
    "kind": "swift.class",
@@ -163219,12 +163381,30 @@
     "XMLDTDNode"
    ]
   },
+  "c:@M@Foundation@objc(cs)XMLDTDNode(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "XMLDTDNode",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)XMLDocument": {
    "access": "open",
    "kind": "swift.class",
    "sig": "class XMLDocument",
    "title": [
     "XMLDocument"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)XMLDocument(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "XMLDocument",
+    "init()"
    ]
   },
   "c:@M@Foundation@objc(cs)XMLElement": {
@@ -163241,6 +163421,15 @@
    "sig": "class XMLNode",
    "title": [
     "XMLNode"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)XMLNode(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "XMLNode",
+    "init()"
    ]
   },
   "c:@M@Foundation@objc(cs)XMLParser": {
@@ -189933,6 +190122,15 @@
     "Value"
    ]
   },
+  "s:10Foundation12NSDictionaryC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSDictionary",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation12NSDictionaryC5count5whereSiSbyp3key_yp5valuet_txYKXE_txYKs5ErrorRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -190317,6 +190515,15 @@
    "title": [
     "NSEdgeInsets",
     "bottom"
+   ]
+  },
+  "s:10Foundation12NSEdgeInsetsVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSEdgeInsets",
+    "init()"
    ]
   },
   "s:10Foundation12NSEnumeratorC10allObjectsSayypGvp": {
@@ -191121,15 +191328,6 @@
     "add(_:)"
    ]
   },
-  "s:10Foundation12NSMutableSetC5coderACSgAA7NSCoderC_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "convenience init?(coder: NSCoder)",
-   "title": [
-    "NSMutableSet",
-    "init(coder:)"
-   ]
-  },
   "s:10Foundation12NSMutableSetC5minusyyShys11AnyHashableVGF": {
    "access": "public",
    "kind": "swift.method",
@@ -191514,6 +191712,15 @@
    "title": [
     "NSOrderedSet",
     "array"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSOrderedSet",
+    "init(coder:)"
    ]
   },
   "s:10Foundation12NSOrderedSetC5count5whereSiSbypxYKXE_txYKs5ErrorRzlF": {
@@ -198204,15 +198411,6 @@
     "sort(_:context:)"
    ]
   },
-  "s:10Foundation14NSMutableArrayC5coderACSgAA7NSCoderC_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "convenience init?(coder: NSCoder)",
-   "title": [
-    "NSMutableArray",
-    "init(coder:)"
-   ]
-  },
   "s:10Foundation14NSMutableArrayC6filter5usingyAA11NSPredicateC_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -198840,6 +199038,15 @@
    "title": [
     "NSSwappedFloat",
     "v"
+   ]
+  },
+  "s:10Foundation14NSSwappedFloatVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSSwappedFloat",
+    "init()"
    ]
   },
   "s:10Foundation14NSUnitDurationC12millisecondsACvpZ": {
@@ -209047,6 +209254,15 @@
     "NSMapEnumerator"
    ]
   },
+  "s:10Foundation15NSMapEnumeratorVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSMapEnumerator",
+    "init()"
+   ]
+  },
   "s:10Foundation15NSMetadataQueryC10valueListsSDySSSayAA0bC19AttributeValueTupleCGGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -209743,6 +209959,15 @@
    "title": [
     "NSSwappedDouble",
     "v"
+   ]
+  },
+  "s:10Foundation15NSSwappedDoubleVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSSwappedDouble",
+    "init()"
    ]
   },
   "s:10Foundation15NSURLConnectionC10unschedule4from7forModeyAA7RunLoopC_AH0F0VtF": {
@@ -221360,6 +221585,15 @@
    "sig": "struct NSHashEnumerator",
    "title": [
     "NSHashEnumerator"
+   ]
+  },
+  "s:10Foundation16NSHashEnumeratorVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSHashEnumerator",
+    "init()"
    ]
   },
   "s:10Foundation16NSHebrewCalendarSSvp": {
@@ -234620,15 +234854,6 @@
     "removeObjects(forKeys:)"
    ]
   },
-  "s:10Foundation19NSMutableDictionaryC5coderACSgAA7NSCoderC_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "convenience init?(coder: NSCoder)",
-   "title": [
-    "NSMutableDictionary",
-    "init(coder:)"
-   ]
-  },
   "s:10Foundation19NSMutableDictionaryC8capacityACSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -234807,15 +235032,6 @@
    "title": [
     "NSMutableOrderedSet",
     "sort(options:usingComparator:)"
-   ]
-  },
-  "s:10Foundation19NSMutableOrderedSetC5coderACSgAA7NSCoderC_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "convenience init?(coder: NSCoder)",
-   "title": [
-    "NSMutableOrderedSet",
-    "init(coder:)"
    ]
   },
   "s:10Foundation19NSMutableOrderedSetC5minusyyAA09NSOrderedD0CF": {
@@ -238846,6 +239062,15 @@
    "title": [
     "NSHashTableCallBacks",
     "describe"
+   ]
+  },
+  "s:10Foundation20NSHashTableCallBacksVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSHashTableCallBacks",
+    "init()"
    ]
   },
   "s:10Foundation20NSHelpAnchorErrorKeySSvp": {
@@ -249143,6 +249368,15 @@
     "itemsPtr"
    ]
   },
+  "s:10Foundation22NSFastEnumerationStateVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSFastEnumerationState",
+    "init()"
+   ]
+  },
   "s:10Foundation22NSFileReadUnknownErrorSivp": {
    "access": "public",
    "kind": "swift.var",
@@ -249450,6 +249684,15 @@
    "title": [
     "NSMapTableKeyCallBacks",
     "describe"
+   ]
+  },
+  "s:10Foundation22NSMapTableKeyCallBacksVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSMapTableKeyCallBacks",
+    "init()"
    ]
   },
   "s:10Foundation22NSMapTableStrongMemoryAA18NSPointerFunctionsC7OptionsVvp": {
@@ -249846,6 +250089,15 @@
    "title": [
     "OperatingSystemVersion",
     "patchVersion"
+   ]
+  },
+  "s:10Foundation22OperatingSystemVersionVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "OperatingSystemVersion",
+    "init()"
    ]
   },
   "s:10Foundation22URLSessionDataDelegateP": {
@@ -255067,6 +255319,15 @@
    "title": [
     "NSMapTableValueCallBacks",
     "describe"
+   ]
+  },
+  "s:10Foundation24NSMapTableValueCallBacksVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSMapTableValueCallBacks",
+    "init()"
    ]
   },
   "s:10Foundation24NSMetadataItemAuthorsKeySSvp": {
@@ -278248,6 +278509,15 @@
     "Index"
    ]
   },
+  "s:10Foundation5NSSetC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSSet",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation5NSSetC5count5whereSiSbypxYKXE_txYKs5ErrorRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -289461,6 +289731,15 @@
     "init(bytes:length:)"
    ]
   },
+  "s:10Foundation6NSDataC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSData",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation6NSDataC5count5whereSiSbs5UInt8VxYKXE_txYKs5ErrorRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -292210,6 +292489,15 @@
    "title": [
     "NSArray",
     "init(array:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSArray",
+    "init(coder:)"
    ]
   },
   "s:10Foundation7NSArrayC5count5whereSiSbypxYKXE_txYKs5ErrorRzlF": {

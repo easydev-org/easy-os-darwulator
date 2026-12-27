@@ -564,6 +564,7 @@ public struct Morphology: Hashable, Codable {
 public typealias MutableURLRequest = NSMutableURLRequest
 
 open class NSAffineTransform: NSObject {
+    public override init() { super.init() }
 }
 
 public struct NSAffineTransformStruct {
@@ -653,6 +654,7 @@ open class NSDataDetector: NSObject {
 }
 
 open class NSDateInterval: NSObject {
+    public override init() { super.init() }
 }
 
 public protocol NSDecimalNumberBehaviors {
@@ -689,6 +691,7 @@ open class NSDistributedLock: NSObject {
 }
 
 public struct NSEdgeInsets {
+    public init() {}
 }
 
 public struct NSEnumerationOptions: OptionSet, Equatable {
@@ -748,6 +751,7 @@ public struct NSFastEnumerationIterator {
 }
 
 public struct NSFastEnumerationState {
+    public init() {}
 }
 
 open class NSFileAccessIntent: NSObject {
@@ -851,12 +855,14 @@ public enum NSGrammaticalPronounType: Int, Hashable {
 }
 
 public struct NSHashEnumerator {
+    public init() {}
 }
 
 open class NSHashTable<ObjectType>: NSObject where ObjectType : AnyObject {
 }
 
 public struct NSHashTableCallBacks {
+    public init() {}
 }
 
 public typealias NSHashTableOptions = Int
@@ -1022,17 +1028,20 @@ public extension NSMachPortDelegate {
 }
 
 public struct NSMapEnumerator {
+    public init() {}
 }
 
 open class NSMapTable<KeyType, ObjectType>: NSObject where KeyType : AnyObject, ObjectType : AnyObject {
 }
 
 public struct NSMapTableKeyCallBacks {
+    public init() {}
 }
 
 public typealias NSMapTableOptions = Int
 
 public struct NSMapTableValueCallBacks {
+    public init() {}
 }
 
 open class NSMetadataItem: NSObject {
@@ -1177,6 +1186,7 @@ open class NSScriptSuiteRegistry: NSObject {
 }
 
 open class NSScriptWhoseTest: NSObject {
+    public override init() { super.init() }
 }
 
 public protocol NSSecureCoding: NSCoding {
@@ -1240,9 +1250,11 @@ public extension NSSpellServerDelegate {
 }
 
 public struct NSSwappedDouble {
+    public init() {}
 }
 
 public struct NSSwappedFloat {
+    public init() {}
 }
 
 public struct NSTextCheckingKey: RawRepresentable, Hashable {
@@ -1368,6 +1380,7 @@ open class NSUserAutomatorTask: NSObject {
 }
 
 open class NSUserNotification: NSObject {
+    public override init() { super.init() }
 }
 
 open class NSUserNotificationAction: NSObject {
@@ -1439,6 +1452,7 @@ open class NetService: NSObject {
 }
 
 open class NetServiceBrowser: NSObject {
+    public override init() { super.init() }
 }
 
 public protocol NetServiceBrowserDelegate: NSObjectProtocol {
@@ -1508,6 +1522,7 @@ public extension ObjectiveCConvertibleAttributedStringKey {
 }
 
 public struct OperatingSystemVersion {
+    public init() {}
 }
 
 open class Operation: NSObject {
@@ -1644,6 +1659,7 @@ public struct ScopedAttributeContainer<S> where S : AttributeScope {
 public typealias SocketNativeHandle = Int32
 
 open class SocketPort: NSObject {
+    public override init() { super.init() }
 }
 
 public protocol StandardPredicateExpression<Output>: PredicateExpression, Decodable, Encodable, Sendable {
@@ -1701,6 +1717,7 @@ public struct TermOfAddress: Hashable, Codable {
 }
 
 open class Thread: NSObject {
+    public override init() { super.init() }
 }
 
 open class URLAuthenticationChallenge: NSObject {
@@ -1792,9 +1809,11 @@ open class URLResponse: NSObject {
 }
 
 open class URLSession: NSObject {
+    public override init() { super.init() }
 }
 
 open class URLSessionConfiguration: NSObject {
+    public override init() { super.init() }
 }
 
 public protocol URLSessionDataDelegate: URLSessionTaskDelegate {
@@ -1813,6 +1832,7 @@ public extension URLSessionDataDelegate {
 }
 
 open class URLSessionDataTask: NSObject {
+    public override init() { super.init() }
 }
 
 public protocol URLSessionDelegate: NSObjectProtocol, Sendable {
@@ -1840,6 +1860,7 @@ public extension URLSessionDownloadDelegate {
 }
 
 open class URLSessionDownloadTask: NSObject {
+    public override init() { super.init() }
 }
 
 public protocol URLSessionStreamDelegate: URLSessionTaskDelegate {
@@ -1856,9 +1877,11 @@ public extension URLSessionStreamDelegate {
 }
 
 open class URLSessionStreamTask: NSObject {
+    public override init() { super.init() }
 }
 
 open class URLSessionTask: NSObject {
+    public override init() { super.init() }
 }
 
 public protocol URLSessionTaskDelegate: URLSessionDelegate {
@@ -1899,12 +1922,15 @@ public extension URLSessionTaskDelegate {
 }
 
 open class URLSessionTaskMetrics: NSObject {
+    public override init() { super.init() }
 }
 
 open class URLSessionTaskTransactionMetrics: NSObject {
+    public override init() { super.init() }
 }
 
 open class URLSessionUploadTask: NSObject {
+    public override init() { super.init() }
 }
 
 public protocol URLSessionWebSocketDelegate: URLSessionTaskDelegate {
@@ -1998,24 +2024,29 @@ public class UnitSpeed: Dimension {
 }
 
 open class UserDefaults: NSObject {
+    public override init() { super.init() }
 }
 
 open class ValueTransformer: NSObject {
 }
 
 open class XMLDTD: NSObject {
+    public override init() { super.init() }
 }
 
 open class XMLDTDNode: NSObject {
+    public override init() { super.init() }
 }
 
 open class XMLDocument: NSObject {
+    public override init() { super.init() }
 }
 
 open class XMLElement: NSObject {
 }
 
 open class XMLNode: NSObject {
+    public override init() { super.init() }
 }
 
 open class XMLParser: NSObject {
@@ -19146,10 +19177,6 @@ public extension NSBundle {
 }
 public extension NSIndexSet { convenience init?(coder: NSCoder) { fatalError() } }
 public extension NSString { convenience init?(coder: NSCoder) { fatalError() } }
-public extension NSMutableArray { convenience init?(coder: NSCoder) { fatalError() } }
-public extension NSMutableDictionary { convenience init?(coder: NSCoder) { fatalError() } }
-public extension NSMutableSet { convenience init?(coder: NSCoder) { fatalError() } }
-public extension NSMutableOrderedSet { convenience init?(coder: NSCoder) { fatalError() } }
 public extension NSNotification { convenience init?(coder: NSCoder) { fatalError() } }
 public extension NSNull { convenience init?(coder: NSCoder) { fatalError() } }
 
@@ -19566,3 +19593,9 @@ public extension NSOrderedSet {
     override func removeObserver(_ observer: NSObject, forKeyPath keyPath: String) { fatalError() }
     func removeObserver(_ observer: NSObject, forKeyPath keyPath: String, context: UnsafeMutableRawPointer?) { fatalError() }
 }
+
+public extension NSArray { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSSet { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSOrderedSet { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSDictionary { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSData { convenience init?(coder: NSCoder) { fatalError() } }

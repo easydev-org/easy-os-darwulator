@@ -4736,3 +4736,17 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.1%（16,226/16,367，apple-only 141，ours-only 2,167，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
   ABI 基线 45,939 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10k — 空类/空结构体显式 init() + 父类 coder 初始化器（Foundation 99.3%）
+
+- `FoundationSurfaceP28.swift`：为 21 个空类（`URLSession*`、`Thread`、`UserDefaults`、`XML*`、
+  `NSAffineTransform`、`NSDateInterval`、`NSUserNotification`、`NetServiceBrowser`、`SocketPort`、
+  `NSScriptWhoseTest` 等）在类体中加 `public override init() { super.init() }`；为 10 个空结构体
+  （`NSEdgeInsets`、`NSFastEnumerationState`、`NSHashEnumerator`、`NSMapEnumerator`、`NSHashTableCallBacks`、
+  `NSMapTable*CallBacks`、`NSSwappedFloat/Double`、`OperatingSystemVersion`）加 `public init() {}`；
+  `NSArray`/`NSSet`/`NSOrderedSet`/`NSDictionary`/`NSData` 补 `init(coder:)`（共 +32 符号）。
+- 说明：`NSMutableArray`/`NSMutableDictionary`/`NSMutableSet`/`NSMutableOrderedSet` 的 `init(coder:)`
+  与父类 extension `init?(coder:)` 冲突（non-@objc initializer cannot be overridden），需类体继承重构。
+- Conformance：**Foundation 99.3%（16,258/16,367，apple-only 109，ours-only 2,167，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
+  ABI 基线 45,971 符号；缺失顶层类型 0；全部门禁 PASS。
