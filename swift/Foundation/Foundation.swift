@@ -162,6 +162,14 @@ public class NSString: NSObject {
         super.init()
         cf = CFStringCreateWithCString(nil, "", 0x08000100)
     }
+    public required convenience init(extendedGraphemeClusterLiteral value: String) {
+        self.init()
+        self.setCF(CFStringCreateWithCString(nil, value, 0x08000100))
+    }
+    public required convenience init(unicodeScalarLiteral value: String) {
+        self.init()
+        self.setCF(CFStringCreateWithCString(nil, value, 0x08000100))
+    }
 
     @objc(initWithUTF8String:) public init(utf8String: UnsafePointer<CChar>?) {
         super.init()
@@ -215,6 +223,7 @@ public class NSNumber: NSObject {
         var v = value
         cf = CFNumberCreate(nil, 4, &v)
     }
+    public func description(withLocale locale: Any?) -> String { return stringValue }
 
     @objc public init(double value: Double) {
         super.init()
@@ -1156,6 +1165,14 @@ func _dwNSStringString(_ s: NSString) -> String { return String(cString: s.utf8S
 public class NSMutableString: NSString {
     @objc public override init() {
         super.init()
+    }
+    public required convenience init(extendedGraphemeClusterLiteral value: String) {
+        self.init()
+        self.setCF(CFStringCreateWithCString(nil, value, 0x08000100))
+    }
+    public required convenience init(unicodeScalarLiteral value: String) {
+        self.init()
+        self.setCF(CFStringCreateWithCString(nil, value, 0x08000100))
     }
 }
 
@@ -2787,6 +2804,8 @@ public struct Data: Equatable, RandomAccessCollection, MutableCollection, RangeR
     public typealias Index = Int
     public typealias Indices = Range<Int>
     public typealias Element = UInt8
+    public typealias Regions = CollectionOfOne<Data>
+    public typealias SubSequence = Data
     public var ns: NSData
     /// Apple's `@frozen Data` occupies 2 words in the arm64/x86_64 ABI
     /// (its internal `_Representation` enum).  Our first word is the NSData
@@ -2844,6 +2863,18 @@ public struct Data: Equatable, RandomAccessCollection, MutableCollection, RangeR
             b[position] = newValue
             ns = NSData(bytes: b, count: b.count)
         }
+    }
+    public subscript(bounds: Range<Int>) -> Data {
+        get { return subdata(in: bounds) }
+        set {
+            var b = bytes
+            b.replaceSubrange(bounds, with: newValue.bytes)
+            ns = NSData(bytes: b, count: b.count)
+        }
+    }
+    public subscript<R>(rangeExpression: R) -> Data where R : RangeExpression, R.Bound : FixedWidthInteger {
+        get { fatalError() }
+        set { fatalError() }
     }
     public mutating func replaceSubrange<ByteCollection: Collection>(_ subrange: Range<Data.Index>, with newElements: ByteCollection) where ByteCollection.Element == UInt8 {
         var b = bytes
@@ -3453,8 +3484,9 @@ public final class JSONEncoder {
     public struct OutputFormatting: OptionSet {
         public typealias Element = JSONEncoder.OutputFormatting
         public typealias ArrayLiteralElement = JSONEncoder.OutputFormatting
-        public let rawValue: Int
-        public init(rawValue: Int) { self.rawValue = rawValue }
+        public typealias RawValue = UInt
+        public let rawValue: UInt
+        public init(rawValue: UInt) { self.rawValue = rawValue }
         public static let prettyPrinted = OutputFormatting(rawValue: 1)
         public static let sortedKeys = OutputFormatting(rawValue: 2)
     }
@@ -5213,6 +5245,7 @@ public class NSMutableIndexSet: NSIndexSet {
 public struct NSRange: Equatable {
     public var location: Int
     public var length: Int
+    public init() { self.location = 0; self.length = 0 }
     public init(location: Int, length: Int) { self.location = location; self.length = length }
     public static let notFound = NSRange(location: 0x7fffffff, length: 0)
 }
@@ -6866,6 +6899,7 @@ public class NSKeyedUnarchiver: NSObject {
     var objects: NSArray = NSArray()
     var top: NSDictionary = NSDictionary()
     var decoded: [Int: NSObject] = [:]
+    public override init() { super.init() }
 
     @objc(initForReadingWithData:) public init(forReadingWith data: NSData) {
         super.init()
@@ -7530,6 +7564,7 @@ public class NSDecimalNumber: NSNumber {
     @objc public class var zero: NSDecimalNumber { return NSDecimalNumber(decimalString: "0") }
     @objc public class var one: NSDecimalNumber { return NSDecimalNumber(decimalString: "1") }
     @objc public func decimalString() -> NSString { return NSString(utf8String: text) }
+    public override func description(withLocale locale: Any?) -> String { return text }
     public override var doubleValue: Double { return _dwParseDouble(text) ?? 0.0 }
     public override var intValue: Int { return Int(doubleValue) }
     public override var decimalValue: Decimal { return Decimal(doubleValue) }
@@ -10172,7 +10207,7 @@ open class FileWrapper: NSObject {
     open func removeFileWrapper(_ child: FileWrapper) { if let n = child.filename { self.fileWrappers?.removeValue(forKey: n) } }
     open func keyForFileWrapper(_ child: FileWrapper) -> String? { return child.filename }
     open func childFileWrappers() -> [String: FileWrapper]? { return fileWrappers }
-    open func serializedRepresentation() -> Data? { return contents }
+    open var serializedRepresentation: Data? { return contents }
 }
 
 // ---- SortOrder / SortComparator (Foundation ABI) ----

@@ -759,6 +759,26 @@ public extension NSFastEnumeration {
 
 public struct NSFastEnumerationIterator {
     public typealias Element = Any
+    var box: _FastEnumBox?
+    public init(objects: [AnyObject]) { self.box = _FastEnumBox(objects: objects) }
+    public init(_ enumerable: NSFastEnumeration) { self.box = _FastEnumBox(objects: []) }
+    public mutating func next() -> Any? {
+        guard var b = box else { return nil }
+        let v = b.next()
+        box = b
+        return v
+    }
+}
+final class _FastEnumBox {
+    var objects: [AnyObject]
+    var idx = 0
+    init(objects: [AnyObject]) { self.objects = objects }
+    func next() -> Any? {
+        if idx >= objects.count { return nil }
+        let o = objects[idx]
+        idx += 1
+        return o
+    }
 }
 
 public struct NSFastEnumerationState {
@@ -880,6 +900,16 @@ public typealias NSHashTableOptions = Int
 
 public struct NSIndexSetIterator {
     public typealias Element = Int
+    var arr: [Int] = []
+    var idx = 0
+    public init() {}
+    public init(indexes: [Int]) { self.arr = indexes }
+    public mutating func next() -> Int? {
+        if idx >= arr.count { return nil }
+        let v = arr[idx]
+        idx += 1
+        return v
+    }
 }
 
 open class NSIndexSpecifier: NSObject {
@@ -6335,6 +6365,8 @@ public extension PersonNameComponents {
     }
 
     public struct ParseStrategy: Hashable, Codable {
+        public init() {}
+
         public func hash(into hasher: inout Hasher) { fatalError() }
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
@@ -12896,10 +12928,6 @@ public extension NSExtensionItem {
     public var userInfo: [AnyHashable : Any]? { get { fatalError() } set { fatalError() } }
 }
 
-public extension NSFastEnumerationIterator {
-    public init(_ enumerable: NSFastEnumeration) { fatalError() }
-    public mutating func next() -> Any? { fatalError() }
-}
 
 public extension NSFastEnumerationState {
     public var extra: (UInt, UInt, UInt, UInt, UInt) { fatalError() }
@@ -13115,9 +13143,6 @@ public extension NSIndexSet {
     public func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Int>) throws -> R) rethrows -> R? { fatalError() }
 }
 
-public extension NSIndexSetIterator {
-    public mutating func next() -> Int? { fatalError() }
-}
 
 public extension NSIndexSpecifier {
     public var index: Int { get { fatalError() } set { fatalError() } }
@@ -19243,9 +19268,6 @@ public extension NSKeyedUnarchiver { func `class`(forClassName codedName: String
 public extension NSDate {
     func description(with locale: Any?) -> String { fatalError() }
 }
-public extension NSDecimalNumber {
-    func description(withLocale locale: Any?) -> String { fatalError() }
-}
 public extension NSArray {
     func description(withLocale locale: Any?) -> String { fatalError() }
     func description(withLocale locale: Any?, indent level: Int) -> String { fatalError() }
@@ -19649,4 +19671,127 @@ public typealias FilePath = String
 public extension URL {
     init?(_ path: FilePath, isDirectory: Bool) { fatalError() }
     init?(filePath path: FilePath, directoryHint: URL.DirectoryHint = .inferFromPath) { fatalError() }
+}
+
+public extension AttributedString {
+    func encode(to encoder: any Encoder, configuration: AttributeScopeCodableConfiguration) throws { fatalError() }
+    init(from decoder: any Decoder, configuration: AttributeScopeCodableConfiguration) throws { fatalError() }
+}
+
+public extension Decimal {
+    init(from decoder: any Decoder) throws { fatalError() }
+}
+public extension Measurement {
+    init(from decoder: any Decoder) throws { fatalError() }
+}
+
+
+public extension NSData {
+    convenience init?(contentsOfURL url: URL) { fatalError() }
+}
+public extension NSMutableDictionary {
+    subscript(key: any NSCopying) -> Any? { get { fatalError() } set { } }
+}
+public extension PresentationIntent.Kind {
+    var debugDescription: String { fatalError() }
+}
+public extension Expression {
+    func encode(to encoder: any Encoder, configuration: AttributeScopeCodableConfiguration) throws { fatalError() }
+    init(from decoder: any Decoder, configuration: AttributeScopeCodableConfiguration) throws { fatalError() }
+}
+public extension Predicate {
+    init(from decoder: any Decoder, configuration: AttributeScopeCodableConfiguration) throws { fatalError() }
+}
+public extension String {
+    struct Comparator: SortComparator, Hashable {
+        public typealias Compared = String
+        public var order: SortOrder = .forward
+        public init() {}
+        public init(order: SortOrder) { self.order = order }
+        public func compare(_ lhs: String, _ rhs: String) -> ComparisonResult { fatalError() }
+    }
+}
+public extension SortComparator where Self == String.Comparator {
+    static var localized: String.Comparator { fatalError() }
+    static var localizedStandard: String.Comparator { fatalError() }
+}
+public extension DateComponents {
+    init(calendar: Calendar? = nil, timeZone: TimeZone? = nil, era: Int? = nil, year: Int? = nil, month: Int? = nil, day: Int? = nil, hour: Int? = nil, minute: Int? = nil, second: Int? = nil, nanosecond: Int? = nil, weekday: Int? = nil, weekdayOrdinal: Int? = nil, quarter: Int? = nil, weekOfMonth: Int? = nil, weekOfYear: Int? = nil, yearForWeekOfYear: Int? = nil) { fatalError() }
+}
+
+
+public typealias NSCalendarDate = NSDate
+public extension NSDate {
+    func date(withCalendarFormat format: String?, timeZone aTimeZone: TimeZone?) -> NSCalendarDate { fatalError() }
+    func description(withCalendarFormat format: String?, timeZone aTimeZone: TimeZone?, locale: Any?) -> String? { fatalError() }
+}
+public extension Date {
+    init<T, Value>(_ value: Value, strategy: T) throws where T : Foundation.ParseStrategy, Value : StringProtocol, T.ParseInput == String, T.ParseOutput == Date { fatalError() }
+}
+public extension URL {
+    init<T>(_ value: T.ParseInput, strategy: T) throws where T : Foundation.ParseStrategy, T.ParseOutput == URL { fatalError() }
+}
+public extension Decimal {
+    init<S>(_ value: S.ParseInput, strategy: S) throws where S : Foundation.ParseStrategy, S.ParseOutput == Decimal { fatalError() }
+}
+public extension PersonNameComponents {
+    init<S>(_ value: S.ParseInput, strategy: S) throws where S : Foundation.ParseStrategy, S.ParseOutput == PersonNameComponents { fatalError() }
+}
+public extension IntegerParseStrategy {
+    static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale? = nil) -> Self { fatalError() }
+}
+public extension FloatingPointParseStrategy {
+    static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale? = nil) -> Self { fatalError() }
+}
+
+
+public extension KeyPathComparator {
+    init<Value>(_ keyPath: any KeyPath<Compared, Value?> & Sendable, order: SortOrder = .forward) where Value : Comparable { fatalError() }
+    init<Value, Comparator>(_ keyPath: any KeyPath<Compared, Value?> & Sendable, comparator: Comparator) where Value == Comparator.Compared, Comparator : SortComparator { fatalError() }
+    init<Value, Comparator>(_ keyPath: any KeyPath<Compared, Value?> & Sendable, comparator: Comparator, order: SortOrder) where Value == Comparator.Compared, Comparator : SortComparator { fatalError() }
+}
+public extension PredicateExpressions {
+    static func build_KeyPath<Root, Value>(root: Root, keyPath: any Swift.KeyPath<Root.Output, Value> & Sendable) -> PredicateExpressions.KeyPath<Root, Value> where Root : PredicateExpression { fatalError() }
+}
+
+
+public extension Duration {
+    struct TimeFormatStyle {
+        public struct Pattern {}
+    }
+    struct UnitsFormatStyle {
+        public struct Unit: Hashable { public init() {} }
+        public struct UnitWidth: Hashable { public init() {} }
+        public struct ZeroValueUnitsDisplayStrategy: Hashable { public init() {} }
+        public struct FractionalPartDisplayStrategy: Hashable { public init() {} }
+    }
+}
+public extension FormatStyle {
+    static func time(pattern: Duration.TimeFormatStyle.Pattern) -> Self { fatalError() }
+    static func units(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLength: Int? = nil, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self { fatalError() }
+    static func units<ValueRange>(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLengthLimits: Range<ValueRange>, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self { fatalError() }
+}
+
+public extension NSProxy {
+    override class func `class`() -> AnyClass { fatalError() }
+    override class func responds(to aSelector: Selector) -> Bool { fatalError() }
+}
+
+@freestanding(expression)
+public macro Expression<each Input, Output>(_ body: (repeat each Input) -> Output) -> Expression<repeat each Input, Output> = #externalMacro(module: "FoundationMacros", type: "ExpressionMacro")
+@freestanding(expression)
+public macro Predicate<each Input>(_ body: (repeat each Input) -> Bool) -> Predicate<repeat each Input> = #externalMacro(module: "FoundationMacros", type: "PredicateMacro")
+public extension NSProxy {
+    func finalize() { fatalError() }
+}
+
+public extension NSProxy {
+    @nonobjc override class func alloc() -> Self { fatalError() }
+    @nonobjc override func dealloc() { fatalError() }
+}
+public extension IntegerParseStrategy {
+    init(format: Format, lenient: Bool = true) { fatalError() }
+}
+public extension FloatingPointParseStrategy {
+    init(format: Format, lenient: Bool = true) { fatalError() }
 }

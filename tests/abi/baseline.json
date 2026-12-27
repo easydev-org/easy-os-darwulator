@@ -153344,6 +153344,24 @@
     "systemUptime()"
    ]
   },
+  "c:@CM@Foundation@objc(cs)NSProxy(cm)class": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "override class func `class`() -> AnyClass",
+   "title": [
+    "NSProxy",
+    "class()"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSProxy(cm)respondsToSelector:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "override class func responds(to aSelector: Selector) -> Bool",
+   "title": [
+    "NSProxy",
+    "responds(to:)"
+   ]
+  },
   "c:@CM@Foundation@objc(cs)NSSet(im)allObjectsArray": {
    "access": "public",
    "kind": "swift.method",
@@ -156768,13 +156786,13 @@
     "removeFileWrapper(_:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSFileWrapper(im)serializedRepresentation": {
+  "c:@M@Foundation@objc(cs)NSFileWrapper(py)serializedRepresentation": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func serializedRepresentation() -> NSData?",
+   "kind": "swift.property",
+   "sig": "@objc var serializedRepresentation: NSData? { get }",
    "title": [
     "NSFileWrapper",
-    "serializedRepresentation()"
+    "serializedRepresentation"
    ]
   },
   "c:@M@Foundation@objc(cs)NSFormatter": {
@@ -157496,6 +157514,15 @@
    "title": [
     "NSKeyedUnarchiver",
     "decodeTopLevelObject()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSKeyedUnarchiver(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSKeyedUnarchiver",
+    "init()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSKeyedUnarchiver(im)initForReadingWithData:": {
@@ -162501,6 +162528,15 @@
     "NSUserActivity"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSUserActivity(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "NSUserActivity",
+    "init()"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSUserActivity(im)initWithActivityType:": {
    "access": "public",
    "kind": "swift.init",
@@ -166747,6 +166783,15 @@
     "host()"
    ]
   },
+  "c:objc(cs)NSURLComponents(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSURLComponents",
+    "init()"
+   ]
+  },
   "c:objc(cs)NSURLComponents(im)initWithString:": {
    "access": "public",
    "kind": "swift.init",
@@ -169441,6 +169486,15 @@
     "EncodingConfiguration"
    ]
   },
+  "s:10Foundation10ExpressionV4from13configurationACyxxQp_QPq_Gs7Decoder_p_AA34AttributeScopeCodableConfigurationVtKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder, configuration: AttributeScopeCodableConfiguration) throws",
+   "title": [
+    "Expression",
+    "init(from:configuration:)"
+   ]
+  },
   "s:10Foundation10ExpressionV4fromACyxxQp_QPq_Gs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -169448,6 +169502,15 @@
    "title": [
     "Expression",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation10ExpressionV6encode2to13configurationys7Encoder_p_AA34AttributeScopeCodableConfigurationVtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder, configuration: AttributeScopeCodableConfiguration) throws",
+   "title": [
+    "Expression",
+    "encode(to:configuration:)"
    ]
   },
   "s:10Foundation10ExpressionV6encode2toys7Encoder_p_tKF": {
@@ -169484,6 +169547,14 @@
    "title": [
     "Expression",
     "init(_:)"
+   ]
+  },
+  "s:10Foundation10ExpressionyAaBVyxxQp_QPq_Gq_xxQpXEcRvzr0_lufm": {
+   "access": "public",
+   "kind": "swift.macro",
+   "sig": "@freestanding(expression) macro Expression<each Input, Output>(_ body: (repeat each Input) -> Output) -> Expression<repeat each Input, Output>",
+   "title": [
+    "Expression(_:)"
    ]
   },
   "s:10Foundation10FileHandleC011readToEndOfB21InBackgroundAndNotify8forModesySayAA7RunLoopC4ModeVGSg_tF": {
@@ -173090,6 +173161,15 @@
     "startIndex"
    ]
   },
+  "s:10Foundation10NSIndexSetC12makeIteratorAA0bcE0VyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeIterator() -> NSIndexSetIterator",
+   "title": [
+    "NSIndexSet",
+    "makeIterator()"
+   ]
+  },
   "s:10Foundation10NSIndexSetC13elementsEqual_2bySbx_SbSi_7ElementQztKXEtKSTRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -173448,6 +173528,15 @@
    "title": [
     "NSIndexSet",
     "isEqual(to:)"
+   ]
+  },
+  "s:10Foundation10NSIndexSetC8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = NSIndexSetIterator",
+   "title": [
+    "NSIndexSet",
+    "Iterator"
    ]
   },
   "s:10Foundation10NSIndexSetC8contains2inSbAA7NSRangeV_tF": {
@@ -181967,13 +182056,13 @@
     "symbolicLinkDestination()"
    ]
   },
-  "s:10Foundation11FileWrapperC24serializedRepresentationAA4DataVSgyF": {
+  "s:10Foundation11FileWrapperC24serializedRepresentationAA4DataVSgvp": {
    "access": "open",
-   "kind": "swift.method",
-   "sig": "func serializedRepresentation() -> Data?",
+   "kind": "swift.property",
+   "sig": "var serializedRepresentation: Data? { get }",
    "title": [
     "FileWrapper",
-    "serializedRepresentation()"
+    "serializedRepresentation"
    ]
   },
   "s:10Foundation11FileWrapperC24serializedRepresentationACSgAA4DataV_tcfc": {
@@ -183079,6 +183168,360 @@
     "FormatStyle",
     "Currency",
     "name(style:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4time7patternxs8DurationVAAE04TimebC0V7PatternV_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func time(pattern: Duration.TimeFormatStyle.Pattern) -> Self",
+   "title": [
+    "FormatStyle",
+    "time(pattern:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4time7patternxs8DurationVAAE04TimebC0V7PatternV_tFZ::SYNTHESIZED::s:10Foundation11StringStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func time(pattern: Duration.TimeFormatStyle.Pattern) -> Self",
+   "title": [
+    "StringStyle",
+    "time(pattern:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4time7patternxs8DurationVAAE04TimebC0V7PatternV_tFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func time(pattern: Duration.TimeFormatStyle.Pattern) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "time(pattern:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4time7patternxs8DurationVAAE04TimebC0V7PatternV_tFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func time(pattern: Duration.TimeFormatStyle.Pattern) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "time(pattern:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4time7patternxs8DurationVAAE04TimebC0V7PatternV_tFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func time(pattern: Duration.TimeFormatStyle.Pattern) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "time(pattern:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4time7patternxs8DurationVAAE04TimebC0V7PatternV_tFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func time(pattern: Duration.TimeFormatStyle.Pattern) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "time(pattern:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4time7patternxs8DurationVAAE04TimebC0V7PatternV_tFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func time(pattern: Duration.TimeFormatStyle.Pattern) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "time(pattern:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4time7patternxs8DurationVAAE04TimebC0V7PatternV_tFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func time(pattern: Duration.TimeFormatStyle.Pattern) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "time(pattern:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4time7patternxs8DurationVAAE04TimebC0V7PatternV_tFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func time(pattern: Duration.TimeFormatStyle.Pattern) -> Self",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "time(pattern:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4time7patternxs8DurationVAAE04TimebC0V7PatternV_tFZ::SYNTHESIZED::s:So9NSDecimala10FoundationE11FormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func time(pattern: Duration.TimeFormatStyle.Pattern) -> Self",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "time(pattern:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4time7patternxs8DurationVAAE04TimebC0V7PatternV_tFZ::SYNTHESIZED::s:So9NSDecimala10FoundationE11FormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func time(pattern: Duration.TimeFormatStyle.Pattern) -> Self",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Percent",
+    "time(pattern:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE4time7patternxs8DurationVAAE04TimebC0V7PatternV_tFZ::SYNTHESIZED::s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func time(pattern: Duration.TimeFormatStyle.Pattern) -> Self",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Currency",
+    "time(pattern:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits11valueLength14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVAtN010FractionalptU0VtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLength: Int? = nil, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self",
+   "title": [
+    "FormatStyle",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits11valueLength14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVAtN010FractionalptU0VtFZ::SYNTHESIZED::s:10Foundation11StringStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLength: Int? = nil, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self",
+   "title": [
+    "StringStyle",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits11valueLength14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVAtN010FractionalptU0VtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLength: Int? = nil, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits11valueLength14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVAtN010FractionalptU0VtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLength: Int? = nil, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits11valueLength14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVAtN010FractionalptU0VtFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLength: Int? = nil, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits11valueLength14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVAtN010FractionalptU0VtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLength: Int? = nil, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits11valueLength14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVAtN010FractionalptU0VtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLength: Int? = nil, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits11valueLength14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVAtN010FractionalptU0VtFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLength: Int? = nil, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits11valueLength14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVAtN010FractionalptU0VtFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLength: Int? = nil, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits11valueLength14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVAtN010FractionalptU0VtFZ::SYNTHESIZED::s:So9NSDecimala10FoundationE11FormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLength: Int? = nil, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits11valueLength14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVAtN010FractionalptU0VtFZ::SYNTHESIZED::s:So9NSDecimala10FoundationE11FormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLength: Int? = nil, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Percent",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits11valueLength14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVAtN010FractionalptU0VtFZ::SYNTHESIZED::s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLength: Int? = nil, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Currency",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLength:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits17valueLengthLimits14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVSnyqd__GAN010FractionalquV0VtSLRd__lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units<ValueRange>(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLengthLimits: Range<ValueRange>, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self where ValueRange : Comparable",
+   "title": [
+    "FormatStyle",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits17valueLengthLimits14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVSnyqd__GAN010FractionalquV0VtSLRd__lFZ::SYNTHESIZED::s:10Foundation11StringStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units<ValueRange>(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLengthLimits: Range<ValueRange>, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self where ValueRange : Comparable",
+   "title": [
+    "StringStyle",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits17valueLengthLimits14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVSnyqd__GAN010FractionalquV0VtSLRd__lFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units<ValueRange>(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLengthLimits: Range<ValueRange>, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self where ValueRange : Comparable",
+   "title": [
+    "IntegerFormatStyle",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits17valueLengthLimits14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVSnyqd__GAN010FractionalquV0VtSLRd__lFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units<ValueRange>(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLengthLimits: Range<ValueRange>, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self where ValueRange : Comparable",
+   "title": [
+    "IntegerFormatStyle",
+    "Percent",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits17valueLengthLimits14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVSnyqd__GAN010FractionalquV0VtSLRd__lFZ::SYNTHESIZED::s:10Foundation18IntegerFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units<ValueRange>(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLengthLimits: Range<ValueRange>, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self where ValueRange : Comparable",
+   "title": [
+    "IntegerFormatStyle",
+    "Currency",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits17valueLengthLimits14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVSnyqd__GAN010FractionalquV0VtSLRd__lFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units<ValueRange>(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLengthLimits: Range<ValueRange>, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self where ValueRange : Comparable",
+   "title": [
+    "FloatingPointFormatStyle",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits17valueLengthLimits14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVSnyqd__GAN010FractionalquV0VtSLRd__lFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units<ValueRange>(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLengthLimits: Range<ValueRange>, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self where ValueRange : Comparable",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Percent",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits17valueLengthLimits14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVSnyqd__GAN010FractionalquV0VtSLRd__lFZ::SYNTHESIZED::s:10Foundation24FloatingPointFormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units<ValueRange>(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLengthLimits: Range<ValueRange>, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self where ValueRange : Comparable",
+   "title": [
+    "FloatingPointFormatStyle",
+    "Currency",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits17valueLengthLimits14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVSnyqd__GAN010FractionalquV0VtSLRd__lFZ::SYNTHESIZED::s:10Foundation4DateV21ComponentsFormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units<ValueRange>(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLengthLimits: Range<ValueRange>, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self where ValueRange : Comparable",
+   "title": [
+    "Date",
+    "ComponentsFormatStyle",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits17valueLengthLimits14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVSnyqd__GAN010FractionalquV0VtSLRd__lFZ::SYNTHESIZED::s:So9NSDecimala10FoundationE11FormatStyleV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units<ValueRange>(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLengthLimits: Range<ValueRange>, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self where ValueRange : Comparable",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits17valueLengthLimits14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVSnyqd__GAN010FractionalquV0VtSLRd__lFZ::SYNTHESIZED::s:So9NSDecimala10FoundationE11FormatStyleV7PercentV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units<ValueRange>(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLengthLimits: Range<ValueRange>, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self where ValueRange : Comparable",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Percent",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)"
+   ]
+  },
+  "s:10Foundation11FormatStylePAAE5units7allowed5width16maximumUnitCount14zeroValueUnits17valueLengthLimits14fractionalPartxShys8DurationVAAE0lbC0V0H0VG_AN0H5WidthVSiSgAN04ZerokL15DisplayStrategyVSnyqd__GAN010FractionalquV0VtSLRd__lFZ::SYNTHESIZED::s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func units<ValueRange>(allowed units: Set<Duration.UnitsFormatStyle.Unit> = [], width: Duration.UnitsFormatStyle.UnitWidth = .init(), maximumUnitCount: Int? = nil, zeroValueUnits: Duration.UnitsFormatStyle.ZeroValueUnitsDisplayStrategy = .init(), valueLengthLimits: Range<ValueRange>, fractionalPart: Duration.UnitsFormatStyle.FractionalPartDisplayStrategy = .init()) -> Self where ValueRange : Comparable",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Currency",
+    "units(allowed:width:maximumUnitCount:zeroValueUnits:valueLengthLimits:fractionalPart:)"
    ]
   },
   "s:10Foundation11FormatStylePAAE6localeyxAA6LocaleVF": {
@@ -184565,20 +185008,30 @@
     "Element"
    ]
   },
-  "s:10Foundation11JSONEncoderC16OutputFormattingV8rawValueAESi_tcfc": {
+  "s:10Foundation11JSONEncoderC16OutputFormattingV8RawValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias RawValue = UInt",
+   "title": [
+    "JSONEncoder",
+    "OutputFormatting",
+    "RawValue"
+   ]
+  },
+  "s:10Foundation11JSONEncoderC16OutputFormattingV8rawValueAESu_tcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(rawValue: Int)",
+   "sig": "init(rawValue: UInt)",
    "title": [
     "JSONEncoder",
     "OutputFormatting",
     "init(rawValue:)"
    ]
   },
-  "s:10Foundation11JSONEncoderC16OutputFormattingV8rawValueSivp": {
+  "s:10Foundation11JSONEncoderC16OutputFormattingV8rawValueSuvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "let rawValue: Int",
+   "sig": "let rawValue: UInt",
    "title": [
     "JSONEncoder",
     "OutputFormatting",
@@ -185977,6 +186430,15 @@
    "title": [
     "Measurement",
     "==(_:_:)"
+   ]
+  },
+  "s:10Foundation11MeasurementV4fromACyxGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Measurement",
+    "init(from:)"
    ]
   },
   "s:10Foundation11MeasurementV4hash4intoys6HasherVz_tF": {
@@ -190738,10 +191200,10 @@
     "compactMap(_:)"
    ]
   },
-  "s:10Foundation12NSEnumeratorC12makeIteratorAA01_bD0VyF": {
+  "s:10Foundation12NSEnumeratorC12makeIteratorAA017NSFastEnumerationD0VyF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func makeIterator() -> _NSEnumeratorIterator",
+   "sig": "func makeIterator() -> NSFastEnumerationIterator",
    "title": [
     "NSEnumerator",
     "makeIterator()"
@@ -190898,6 +191360,15 @@
    "title": [
     "NSEnumerator",
     "forEach(_:)"
+   ]
+  },
+  "s:10Foundation12NSEnumeratorC8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = NSFastEnumerationIterator",
+   "title": [
+    "NSEnumerator",
+    "Iterator"
    ]
   },
   "s:10Foundation12NSEnumeratorC8contains5whereS2bypKXE_tKF": {
@@ -191746,6 +192217,15 @@
     "init(arrayLiteral:)"
    ]
   },
+  "s:10Foundation12NSOrderedSetC12makeIteratorAA017NSFastEnumerationE0VyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeIterator() -> NSFastEnumerationIterator",
+   "title": [
+    "NSOrderedSet",
+    "makeIterator()"
+   ]
+  },
   "s:10Foundation12NSOrderedSetC13elementsEqual_2bySbx_Sbyp_7ElementQztKXEtKSTRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -192158,6 +192638,15 @@
    "title": [
     "NSOrderedSet",
     "init(objects:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = NSFastEnumerationIterator",
+   "title": [
+    "NSOrderedSet",
+    "Iterator"
    ]
   },
   "s:10Foundation12NSOrderedSetC8contains5whereS2bypKXE_tKF": {
@@ -197600,6 +198089,14 @@
     "recoverySuggestion"
    ]
   },
+  "s:10Foundation14NSCalendarDatea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias NSCalendarDate = NSDate",
+   "title": [
+    "NSCalendarDate"
+   ]
+  },
   "s:10Foundation14NSCharacterSetC10isSuperset2ofSbAA09CharacterC0V_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -200679,6 +201176,24 @@
    "title": [
     "SortComparator",
     "Compared"
+   ]
+  },
+  "s:10Foundation14SortComparatorPAASSAAE0C0VRszrlE17localizedStandardAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var localizedStandard: String.Comparator { get }",
+   "title": [
+    "SortComparator",
+    "localizedStandard"
+   ]
+  },
+  "s:10Foundation14SortComparatorPAASSAAE0C0VRszrlE9localizedAEvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var localized: String.Comparator { get }",
+   "title": [
+    "SortComparator",
+    "localized"
    ]
   },
   "s:10Foundation14SortDescriptorV": {
@@ -208119,7 +208634,7 @@
   "s:10Foundation15NSDecimalNumberC11description10withLocaleSSypSg_tF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func description(withLocale locale: Any?) -> String",
+   "sig": "override func description(withLocale locale: Any?) -> String",
    "title": [
     "NSDecimalNumber",
     "description(withLocale:)"
@@ -209810,6 +210325,15 @@
     "replaceOccurrences(of:with:options:range:)"
    ]
   },
+  "s:10Foundation15NSMutableStringC20unicodeScalarLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "required convenience init(unicodeScalarLiteral value: String)",
+   "title": [
+    "NSMutableString",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
   "s:10Foundation15NSMutableStringC27deleteCharactersInRangeObjCyyAA7NSRangeVF": {
    "access": "public",
    "kind": "swift.method",
@@ -209826,6 +210350,15 @@
    "title": [
     "NSMutableString",
     "replaceCharactersInRangeObjC(_:with:)"
+   ]
+  },
+  "s:10Foundation15NSMutableStringC30extendedGraphemeClusterLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "required convenience init(extendedGraphemeClusterLiteral value: String)",
+   "title": [
+    "NSMutableString",
+    "init(extendedGraphemeClusterLiteral:)"
    ]
   },
   "s:10Foundation15NSMutableStringC6insert_2atySS_SitF": {
@@ -220540,6 +221073,15 @@
     "subscript(_:)"
    ]
   },
+  "s:10Foundation16AttributedStringV4from13configurationACs7Decoder_p_AA34AttributeScopeCodableConfigurationVtKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder, configuration: AttributeScopeCodableConfiguration) throws",
+   "title": [
+    "AttributedString",
+    "init(from:configuration:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV4fromACs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -220793,6 +221335,15 @@
    "title": [
     "AttributedString",
     "append(_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV6encode2to13configurationys7Encoder_p_AA34AttributeScopeCodableConfigurationVtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder, configuration: AttributeScopeCodableConfiguration) throws",
+   "title": [
+    "AttributedString",
+    "encode(to:configuration:)"
    ]
   },
   "s:10Foundation16AttributedStringV6encode2toys7Encoder_p_tKF": {
@@ -223836,6 +224387,33 @@
    "title": [
     "KeyPathComparator",
     "hashValue"
+   ]
+  },
+  "s:10Foundation17KeyPathComparatorV_10comparator5orderACyxGs8Sendable_s0bC0Cyxqd__SgGXc_qd_0_AA9SortOrderOtc8ComparedQyd_0_Rsd__AA0hD0Rd_0_r0_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<Value, Comparator>(_ keyPath: any KeyPath<Compared, Value?> & Sendable, comparator: Comparator, order: SortOrder) where Value == Comparator.Compared, Comparator : SortComparator",
+   "title": [
+    "KeyPathComparator",
+    "init(_:comparator:order:)"
+   ]
+  },
+  "s:10Foundation17KeyPathComparatorV_10comparatorACyxGs8Sendable_s0bC0Cyxqd__SgGXc_qd_0_tc8ComparedQyd_0_Rsd__AA04SortD0Rd_0_r0_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<Value, Comparator>(_ keyPath: any KeyPath<Compared, Value?> & Sendable, comparator: Comparator) where Value == Comparator.Compared, Comparator : SortComparator",
+   "title": [
+    "KeyPathComparator",
+    "init(_:comparator:)"
+   ]
+  },
+  "s:10Foundation17KeyPathComparatorV_5orderACyxGs8Sendable_s0bC0Cyxqd__SgGXc_AA9SortOrderOtcSLRd__lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<Value>(_ keyPath: any KeyPath<Compared, Value?> & Sendable, order: SortOrder = .forward) where Value : Comparable",
+   "title": [
+    "KeyPathComparator",
+    "init(_:order:)"
    ]
   },
   "s:10Foundation17LocalizationValueV": {
@@ -230502,6 +231080,24 @@
     "Element"
    ]
   },
+  "s:10Foundation18NSIndexSetIteratorV7indexesACSaySiG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(indexes: [Int])",
+   "title": [
+    "NSIndexSetIterator",
+    "init(indexes:)"
+   ]
+  },
+  "s:10Foundation18NSIndexSetIteratorVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSIndexSetIterator",
+    "init()"
+   ]
+  },
   "s:10Foundation18NSIntersectionRectySo6CGRectVAD_ADtF": {
    "access": "public",
    "kind": "swift.func",
@@ -233330,6 +233926,16 @@
     "tableHeaderRow"
    ]
   },
+  "s:10Foundation18PresentationIntentV4KindO16debugDescriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var debugDescription: String { get }",
+   "title": [
+    "PresentationIntent",
+    "Kind",
+    "debugDescription"
+   ]
+  },
   "s:10Foundation18PresentationIntentV4KindO2eeoiySbAE_AEtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -235242,6 +235848,15 @@
    "title": [
     "NSMutableDictionary",
     "setObject(_:forKey:)"
+   ]
+  },
+  "s:10Foundation19NSMutableDictionaryCyypSgAA9NSCopying_pcip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(key: any NSCopying) -> Any? { get set }",
+   "title": [
+    "NSMutableDictionary",
+    "subscript(_:)"
    ]
   },
   "s:10Foundation19NSMutableOrderedSetC05minusD0yyShys11AnyHashableVGF": {
@@ -238722,6 +239337,15 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation20IntegerParseStrategyV5fixed6format8timeZone6localeACyxGAA4DateV12FormatStringV_AA04TimeH0VAA6LocaleVSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale? = nil) -> IntegerParseStrategy<Format>",
+   "title": [
+    "IntegerParseStrategy",
+    "fixed(format:timeZone:locale:)"
+   ]
+  },
   "s:10Foundation20IntegerParseStrategyV5parsey11FormatInputQzSSKF": {
    "access": "public",
    "kind": "swift.method",
@@ -238738,6 +239362,15 @@
    "title": [
     "IntegerParseStrategy",
     "encode(to:)"
+   ]
+  },
+  "s:10Foundation20IntegerParseStrategyV6format7lenientACyxGx_Sbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(format: Format, lenient: Bool = true)",
+   "title": [
+    "IntegerParseStrategy",
+    "init(format:lenient:)"
    ]
   },
   "s:10Foundation20IntegerParseStrategyV7lenientSbvp": {
@@ -240892,6 +241525,16 @@
     "hashValue"
    ]
   },
+  "s:10Foundation20PersonNameComponentsV13ParseStrategyVAEycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "PersonNameComponents",
+    "ParseStrategy",
+    "init()"
+   ]
+  },
   "s:10Foundation20PersonNameComponentsV13ReferenceTypea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -241177,6 +241820,15 @@
    "title": [
     "PersonNameComponents",
     "init()"
+   ]
+  },
+  "s:10Foundation20PersonNameComponentsV_8strategyAC10ParseInputQz_xtKcAA0F8StrategyRzAC0F6OutputRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ value: S.ParseInput, strategy: S) throws where S : ParseStrategy, S.ParseOutput == PersonNameComponents",
+   "title": [
+    "PersonNameComponents",
+    "init(_:strategy:)"
    ]
   },
   "s:10Foundation20PersonNameComponentsVyACSSKcfc": {
@@ -242683,6 +243335,15 @@
     "PredicateExpressions",
     "FloatDivision",
     "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO13build_KeyPath4root03keyF0AC0eF0Vy_xq_Gx_s8Sendable_sAGCy6OutputQzq_GXctAA0B10ExpressionRzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_KeyPath<Root, Value>(root: Root, keyPath: any KeyPath<Root.Output, Value> & Sendable) -> PredicateExpressions.KeyPath<Root, Value> where Root : PredicateExpression",
+   "title": [
+    "PredicateExpressions",
+    "build_KeyPath(root:keyPath:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO13build_flatMapyAC012OptionalFlatF0Vy_xq0_q_q1_Gx_q_AC8VariableVy_q0_GXEtAA0B10ExpressionRzAaKR_q0_Sg6OutputRtzr2_lFZ": {
@@ -256608,6 +257269,15 @@
     "Element"
    ]
   },
+  "s:10Foundation25NSFastEnumerationIteratorV7objectsACSayyXlG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(objects: [AnyObject])",
+   "title": [
+    "NSFastEnumerationIterator",
+    "init(objects:)"
+   ]
+  },
   "s:10Foundation25NSFastEnumerationIteratorVyAcA0bC0_pcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -258867,6 +259537,15 @@
     "hash(into:)"
    ]
   },
+  "s:10Foundation26FloatingPointParseStrategyV5fixed6format8timeZone6localeACyxGAA4DateV12FormatStringV_AA04TimeI0VAA6LocaleVSgtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func fixed(format: Date.FormatString, timeZone: TimeZone, locale: Locale? = nil) -> FloatingPointParseStrategy<Format>",
+   "title": [
+    "FloatingPointParseStrategy",
+    "fixed(format:timeZone:locale:)"
+   ]
+  },
   "s:10Foundation26FloatingPointParseStrategyV5parsey11FormatInputQzSSKF": {
    "access": "public",
    "kind": "swift.method",
@@ -258883,6 +259562,15 @@
    "title": [
     "FloatingPointParseStrategy",
     "encode(to:)"
+   ]
+  },
+  "s:10Foundation26FloatingPointParseStrategyV6format7lenientACyxGx_Sbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(format: Format, lenient: Bool = true)",
+   "title": [
+    "FloatingPointParseStrategy",
+    "init(format:lenient:)"
    ]
   },
   "s:10Foundation26FloatingPointParseStrategyV7lenientSbvp": {
@@ -269116,6 +269804,15 @@
     "init(_:isDirectory:)"
    ]
   },
+  "s:10Foundation3URLV_8strategyAC10ParseInputQz_xtKcAA0D8StrategyRzAC0D6OutputRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<T>(_ value: T.ParseInput, strategy: T) throws where T : ParseStrategy, T.ParseOutput == URL",
+   "title": [
+    "URL",
+    "init(_:strategy:)"
+   ]
+  },
   "s:10Foundation3URLVyAcA5NSURLCcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -269881,6 +270578,15 @@
     "custom(_:)"
    ]
   },
+  "s:10Foundation4DataV11SubSequencea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias SubSequence = Data",
+   "title": [
+    "Data",
+    "SubSequence"
+   ]
+  },
   "s:10Foundation4DataV11bytesNoCopy5count11deallocatorACSv_SiAC11DeallocatorOtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -270268,6 +270974,15 @@
     "Indices"
    ]
   },
+  "s:10Foundation4DataV7Regionsa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Regions = CollectionOfOne<Data>",
+   "title": [
+    "Data",
+    "Regions"
+   ]
+  },
   "s:10Foundation4DataV7regionss15CollectionOfOneVyACGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -270423,6 +271138,15 @@
     "init()"
    ]
   },
+  "s:10Foundation4DataVyACSnySiGcip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(bounds: Range<Int>) -> Data { get set }",
+   "title": [
+    "Data",
+    "subscript(_:)"
+   ]
+  },
   "s:10Foundation4DataVyACxcSTRzs5UInt8V7ElementRtzlufc": {
    "access": "public",
    "kind": "swift.init",
@@ -270430,6 +271154,15 @@
    "title": [
     "Data",
     "init(_:)"
+   ]
+  },
+  "s:10Foundation4DataVyACxcSXRzs17FixedWidthInteger5BoundRpzluip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<R>(rangeExpression: R) -> Data where R : RangeExpression, R.Bound : FixedWidthInteger { get set }",
+   "title": [
+    "Data",
+    "subscript(_:)"
    ]
   },
   "s:10Foundation4DataVyAcA6NSDataCcfc": {
@@ -278289,6 +279022,15 @@
     "init()"
    ]
   },
+  "s:10Foundation4DateV_8strategyACq__xtKcAA13ParseStrategyRzSyR_SS0D5InputRtzAC0D6OutputRtzr0_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<T, Value>(_ value: Value, strategy: T) throws where T : ParseStrategy, Value : StringProtocol, T.ParseInput == String, T.ParseOutput == Date",
+   "title": [
+    "Date",
+    "init(_:strategy:)"
+   ]
+  },
   "s:10Foundation4DateVyAcA6NSDateCcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -278885,6 +279627,15 @@
     "customMirror"
    ]
   },
+  "s:10Foundation5NSSetC12makeIteratorAA017NSFastEnumerationD0VyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeIterator() -> NSFastEnumerationIterator",
+   "title": [
+    "NSSet",
+    "makeIterator()"
+   ]
+  },
   "s:10Foundation5NSSetC13addingObjects4fromShys11AnyHashableVGSayypG_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -279198,6 +279949,15 @@
    "title": [
     "NSSet",
     "init(objects:)"
+   ]
+  },
+  "s:10Foundation5NSSetC8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = NSFastEnumerationIterator",
+   "title": [
+    "NSSet",
+    "Iterator"
    ]
   },
   "s:10Foundation5NSSetC8contains5whereS2bypKXE_tKF": {
@@ -289034,6 +289794,15 @@
     "init(contentsOfURL:options:)"
    ]
   },
+  "s:10Foundation6NSDataC13contentsOfURLACSgAA0E0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfURL url: URL)",
+   "title": [
+    "NSData",
+    "init(contentsOfURL:)"
+   ]
+  },
   "s:10Foundation6NSDataC13elementsEqual_2bySbx_Sbs5UInt8V_7ElementQztKXEtKSTRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -290773,6 +291542,15 @@
     "subscript(_:)"
    ]
   },
+  "s:10Foundation6NSDateC11description18withCalendarFormat8timeZone6localeSSSgAH_AA04TimeH0VSgypSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func description(withCalendarFormat format: String?, timeZone aTimeZone: TimeZone?, locale: Any?) -> String?",
+   "title": [
+    "NSDate",
+    "description(withCalendarFormat:timeZone:locale:)"
+   ]
+  },
   "s:10Foundation6NSDateC11description4withSSypSg_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -290879,6 +291657,15 @@
    "title": [
     "NSDate",
     "now"
+   ]
+  },
+  "s:10Foundation6NSDateC4date18withCalendarFormat8timeZoneACSSSg_AA04TimeH0VSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func date(withCalendarFormat format: String?, timeZone aTimeZone: TimeZone?) -> NSCalendarDate",
+   "title": [
+    "NSDate",
+    "date(withCalendarFormat:timeZone:)"
    ]
   },
   "s:10Foundation6NSDateC4date25withNaturalLanguageString6localeypSgSS_AGtFZ": {
@@ -292687,6 +293474,15 @@
     "customMirror"
    ]
   },
+  "s:10Foundation7NSArrayC12makeIteratorAA017NSFastEnumerationD0VyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeIterator() -> NSFastEnumerationIterator",
+   "title": [
+    "NSArray",
+    "makeIterator()"
+   ]
+  },
   "s:10Foundation7NSArrayC13addingObjects4fromSayypGAF_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -293198,6 +293994,15 @@
    "title": [
     "NSArray",
     "init(objects:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = NSFastEnumerationIterator",
+   "title": [
+    "NSArray",
+    "Iterator"
    ]
   },
   "s:10Foundation7NSArrayC8contains5whereS2bypKXE_tKF": {
@@ -293984,6 +294789,33 @@
     "forwardInvocation(_:)"
    ]
   },
+  "s:10Foundation7NSProxyC5allocACXDyFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@nonobjc override class func alloc() -> Self",
+   "title": [
+    "NSProxy",
+    "alloc()"
+   ]
+  },
+  "s:10Foundation7NSProxyC7deallocyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@nonobjc override func dealloc()",
+   "title": [
+    "NSProxy",
+    "dealloc()"
+   ]
+  },
+  "s:10Foundation7NSProxyC8finalizeyyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func finalize()",
+   "title": [
+    "NSProxy",
+    "finalize()"
+   ]
+  },
   "s:10Foundation7NSRangeV": {
    "access": "public",
    "kind": "swift.struct",
@@ -294026,6 +294858,15 @@
    "title": [
     "NSRange",
     "notFound"
+   ]
+  },
+  "s:10Foundation7NSRangeVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSRange",
+    "init()"
    ]
   },
   "s:10Foundation7NSValueC10edgeInsetsAcA06NSEdgeD0V_tcfc": {
@@ -297090,6 +297931,16 @@
     "Calendar",
     "DateComponents",
     "weekday"
+   ]
+  },
+  "s:10Foundation8CalendarV14DateComponentsV8calendar8timeZone3era4year5month3day4hour6minute6second10nanosecond7weekday0P7Ordinal7quarter11weekOfMonth0sT4Year0i7ForWeektV0AeCSg_AA04TimeG0VSgSiSgA13Ztcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(calendar: Calendar? = nil, timeZone: TimeZone? = nil, era: Int? = nil, year: Int? = nil, month: Int? = nil, day: Int? = nil, hour: Int? = nil, minute: Int? = nil, second: Int? = nil, nanosecond: Int? = nil, weekday: Int? = nil, weekdayOrdinal: Int? = nil, quarter: Int? = nil, weekOfMonth: Int? = nil, weekOfYear: Int? = nil, yearForWeekOfYear: Int? = nil)",
+   "title": [
+    "Calendar",
+    "DateComponents",
+    "init(calendar:timeZone:era:year:month:day:hour:minute:second:nanosecond:weekday:weekdayOrdinal:quarter:weekOfMonth:weekOfYear:yearForWeekOfYear:)"
    ]
   },
   "s:10Foundation8CalendarV14DateComponentsV8calendarACSgvp": {
@@ -300390,6 +301241,15 @@
     "uint8Value"
    ]
   },
+  "s:10Foundation8NSNumberC11description10withLocaleSSypSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func description(withLocale locale: Any?) -> String",
+   "title": [
+    "NSNumber",
+    "description(withLocale:)"
+   ]
+  },
   "s:10Foundation8NSNumberC11uint16Values6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -301685,6 +302545,15 @@
     "replacingOccurrences(of:with:options:range:)"
    ]
   },
+  "s:10Foundation8NSStringC20unicodeScalarLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "required convenience init(unicodeScalarLiteral value: String)",
+   "title": [
+    "NSString",
+    "init(unicodeScalarLiteral:)"
+   ]
+  },
   "s:10Foundation8NSStringC21addingPercentEncoding21withAllowedCharactersSSSgAA12CharacterSetV_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -302071,6 +302940,15 @@
    "title": [
     "NSString",
     "getFileSystemRepresentation(_:maxLength:)"
+   ]
+  },
+  "s:10Foundation8NSStringC30extendedGraphemeClusterLiteralACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "required convenience init(extendedGraphemeClusterLiteral value: String)",
+   "title": [
+    "NSString",
+    "init(extendedGraphemeClusterLiteral:)"
    ]
   },
   "s:10Foundation8NSStringC31variantFittingPresentationWidthySSSiF": {
@@ -306489,6 +307367,15 @@
     "EncodingConfiguration"
    ]
   },
+  "s:10Foundation9PredicateV4from13configurationACyxxQp_QPGs7Decoder_p_AA34AttributeScopeCodableConfigurationVtKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder, configuration: AttributeScopeCodableConfiguration) throws",
+   "title": [
+    "Predicate",
+    "init(from:configuration:)"
+   ]
+  },
   "s:10Foundation9PredicateV4fromACyxxQp_QPGs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -306559,6 +307446,14 @@
    "title": [
     "Predicate",
     "init(_:)"
+   ]
+  },
+  "s:10Foundation9PredicateyAaBVyxxQp_QPGSbxxQpXEcRvzlufm": {
+   "access": "public",
+   "kind": "swift.macro",
+   "sig": "@freestanding(expression) macro Predicate<each Input>(_ body: (repeat each Input) -> Bool) -> Predicate<repeat each Input>",
+   "title": [
+    "Predicate(_:)"
    ]
   },
   "s:10Foundation9Publisheda": {
@@ -309816,6 +310711,15 @@
     "firstRange(of:)"
    ]
   },
+  "s:SKs11SubSequenceQzRszrlE10removeLast7ElementQzyF::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func removeLast() -> Self.Element",
+   "title": [
+    "Data",
+    "removeLast()"
+   ]
+  },
   "s:SKs11SubSequenceQzRszrlE10removeLast7ElementQzyF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -309825,6 +310729,15 @@
     "removeLast()"
    ]
   },
+  "s:SKs11SubSequenceQzRszrlE10removeLastyySiF::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeLast(_ k: Int)",
+   "title": [
+    "Data",
+    "removeLast(_:)"
+   ]
+  },
   "s:SKs11SubSequenceQzRszrlE10removeLastyySiF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -309832,6 +310745,15 @@
    "title": [
     "IndexPath",
     "removeLast(_:)"
+   ]
+  },
+  "s:SKs11SubSequenceQzRszrlE7popLast7ElementQzSgyF::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func popLast() -> Self.Element?",
+   "title": [
+    "Data",
+    "popLast()"
    ]
   },
   "s:SKs11SubSequenceQzRszrlE7popLast7ElementQzSgyF::SYNTHESIZED::s:10Foundation9IndexPathV": {
@@ -311693,12 +312615,30 @@
     "partition(by:)"
    ]
   },
+  "s:SMsEy11SubSequenceQzSny5IndexQzGcip::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(bounds: Range<Self.Index>) -> Self.SubSequence { get set }",
+   "title": [
+    "Data",
+    "subscript(_:)"
+   ]
+  },
   "s:SMsEy11SubSequenceQzSny5IndexQzGcip::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.subscript",
    "sig": "subscript(bounds: Range<Self.Index>) -> Self.SubSequence { get set }",
    "title": [
     "IndexPath",
+    "subscript(_:)"
+   ]
+  },
+  "s:SMsEy11SubSequenceQzqd__cSXRd__5BoundQyd__5IndexRtzluip::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<R>(r: R) -> Self.SubSequence where R : RangeExpression, Self.Index == R.Bound { get set }",
+   "title": [
+    "Data",
     "subscript(_:)"
    ]
   },
@@ -311711,12 +312651,30 @@
     "subscript(_:)"
    ]
   },
+  "s:SMsEy11SubSequenceQzys15UnboundedRange_OXEcip::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(x: (UnboundedRange_) -> ()) -> Self.SubSequence { get set }",
+   "title": [
+    "Data",
+    "subscript(_:)"
+   ]
+  },
   "s:SMsEy11SubSequenceQzys15UnboundedRange_OXEcip::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.subscript",
    "sig": "subscript(x: (UnboundedRange_) -> ()) -> Self.SubSequence { get set }",
    "title": [
     "IndexPath",
+    "subscript(_:)"
+   ]
+  },
+  "s:SMsEys5SliceVyxGSny5IndexQzGcip::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(bounds: Range<Self.Index>) -> Slice<Self> { get set }",
+   "title": [
+    "Data",
     "subscript(_:)"
    ]
   },
@@ -325623,6 +326581,15 @@
     "distance(from:to:)"
    ]
   },
+  "s:Sl17_StringProcessing11SubSequenceQzRszSQ7ElementRpzrlE10trimPrefixyyqd__STRd__ADQyd__AERSlF::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func trimPrefix<Prefix>(_ prefix: Prefix) where Prefix : Sequence, Self.Element == Prefix.Element",
+   "title": [
+    "Data",
+    "trimPrefix(_:)"
+   ]
+  },
   "s:Sl17_StringProcessing11SubSequenceQzRszSQ7ElementRpzrlE10trimPrefixyyqd__STRd__ADQyd__AERSlF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -325630,6 +326597,15 @@
    "title": [
     "IndexPath",
     "trimPrefix(_:)"
+   ]
+  },
+  "s:Sl17_StringProcessing11SubSequenceQzRszrlE10trimPrefix5whileySb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func trimPrefix(while predicate: (Self.Element) throws -> Bool) throws",
+   "title": [
+    "Data",
+    "trimPrefix(while:)"
    ]
   },
   "s:Sl17_StringProcessing11SubSequenceQzRszrlE10trimPrefix5whileySb7ElementQzKXE_tKF::SYNTHESIZED::s:10Foundation9IndexPathV": {
@@ -325978,6 +326954,15 @@
     "ranges(of:)"
    ]
   },
+  "s:Sls11SubSequenceQzRszrlE11removeFirst7ElementQzyF::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func removeFirst() -> Self.Element",
+   "title": [
+    "Data",
+    "removeFirst()"
+   ]
+  },
   "s:Sls11SubSequenceQzRszrlE11removeFirst7ElementQzyF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -325987,6 +326972,15 @@
     "removeFirst()"
    ]
   },
+  "s:Sls11SubSequenceQzRszrlE11removeFirstyySiF::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeFirst(_ k: Int)",
+   "title": [
+    "Data",
+    "removeFirst(_:)"
+   ]
+  },
   "s:Sls11SubSequenceQzRszrlE11removeFirstyySiF::SYNTHESIZED::s:10Foundation9IndexPathV": {
    "access": "public",
    "kind": "swift.method",
@@ -325994,6 +326988,15 @@
    "title": [
     "IndexPath",
     "removeFirst(_:)"
+   ]
+  },
+  "s:Sls11SubSequenceQzRszrlE8popFirst7ElementQzSgyF::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func popFirst() -> Self.Element?",
+   "title": [
+    "Data",
+    "popFirst()"
    ]
   },
   "s:Sls11SubSequenceQzRszrlE8popFirst7ElementQzSgyF::SYNTHESIZED::s:10Foundation9IndexPathV": {
@@ -327826,6 +328829,15 @@
     "subscript(_:)"
    ]
   },
+  "s:SlsEy11SubSequenceQzqd__cSXRd__5BoundQyd__5IndexRtzluip::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<R>(r: R) -> Self.SubSequence where R : RangeExpression, Self.Index == R.Bound { get }",
+   "title": [
+    "Data",
+    "subscript(_:)"
+   ]
+  },
   "s:SlsEy11SubSequenceQzqd__cSXRd__5BoundQyd__5IndexRtzluip::SYNTHESIZED::s:10Foundation8IndexSetV": {
    "access": "public",
    "kind": "swift.subscript",
@@ -327864,6 +328876,15 @@
     "subscript(_:)"
    ]
   },
+  "s:SlsEy11SubSequenceQzys15UnboundedRange_OXEcip::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(x: (UnboundedRange_) -> ()) -> Self.SubSequence { get }",
+   "title": [
+    "Data",
+    "subscript(_:)"
+   ]
+  },
   "s:SlsEy11SubSequenceQzys15UnboundedRange_OXEcip::SYNTHESIZED::s:10Foundation8IndexSetV": {
    "access": "public",
    "kind": "swift.subscript",
@@ -327899,6 +328920,15 @@
    "title": [
     "AttributedString",
     "Runs",
+    "subscript(_:)"
+   ]
+  },
+  "s:SlsEys18DiscontiguousSliceVyxGs8RangeSetVy5IndexQzGcip::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(subranges: RangeSet<Self.Index>) -> DiscontiguousSlice<Self> { get }",
+   "title": [
+    "Data",
     "subscript(_:)"
    ]
   },
@@ -328180,48 +329210,12 @@
     "indices(of:)"
    ]
   },
-  "s:Slss16IndexingIteratorVyxG0B0RtzrlE04makeB0ACyF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSArray": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func makeIterator() -> IndexingIterator<Self>",
-   "title": [
-    "NSArray",
-    "makeIterator()"
-   ]
-  },
   "s:Slss16IndexingIteratorVyxG0B0RtzrlE04makeB0ACyF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSData": {
    "access": "public",
    "kind": "swift.method",
    "sig": "func makeIterator() -> IndexingIterator<Self>",
    "title": [
     "NSData",
-    "makeIterator()"
-   ]
-  },
-  "s:Slss16IndexingIteratorVyxG0B0RtzrlE04makeB0ACyF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSIndexSet": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func makeIterator() -> IndexingIterator<Self>",
-   "title": [
-    "NSIndexSet",
-    "makeIterator()"
-   ]
-  },
-  "s:Slss16IndexingIteratorVyxG0B0RtzrlE04makeB0ACyF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSOrderedSet": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func makeIterator() -> IndexingIterator<Self>",
-   "title": [
-    "NSOrderedSet",
-    "makeIterator()"
-   ]
-  },
-  "s:Slss16IndexingIteratorVyxG0B0RtzrlE04makeB0ACyF::SYNTHESIZED::c:@M@Foundation@objc(cs)NSSet": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func makeIterator() -> IndexingIterator<Self>",
-   "title": [
-    "NSSet",
     "makeIterator()"
    ]
   },
@@ -328307,6 +329301,24 @@
    "title": [
     "Data",
     "replacing(_:with:subrange:maxReplacements:)"
+   ]
+  },
+  "s:Sms11SubSequenceQzRszrlE11removeFirst7ElementQzyF::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func removeFirst() -> Self.Element",
+   "title": [
+    "Data",
+    "removeFirst()"
+   ]
+  },
+  "s:Sms11SubSequenceQzRszrlE11removeFirstyySiF::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeFirst(_ k: Int)",
+   "title": [
+    "Data",
+    "removeFirst(_:)"
    ]
   },
   "s:SmsE11removeFirst7ElementQzyF::SYNTHESIZED::s:10Foundation4DataV": {
@@ -328514,6 +329526,33 @@
    "title": [
     "Data",
     "init(_:)"
+   ]
+  },
+  "s:SmsSKRz11SubSequenceSlQzRszrlE10removeLast7ElementSTQzyF::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func removeLast() -> Self.Element",
+   "title": [
+    "Data",
+    "removeLast()"
+   ]
+  },
+  "s:SmsSKRz11SubSequenceSlQzRszrlE10removeLastyySiF::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func removeLast(_ k: Int)",
+   "title": [
+    "Data",
+    "removeLast(_:)"
+   ]
+  },
+  "s:SmsSKRz11SubSequenceSlQzRszrlE7popLast7ElementSTQzSgyF::SYNTHESIZED::s:10Foundation4DataV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func popLast() -> Self.Element?",
+   "title": [
+    "Data",
+    "popLast()"
    ]
   },
   "s:SmsSKRzrlE10removeLast7ElementSTQzyF::SYNTHESIZED::s:10Foundation4DataV": {
@@ -331104,6 +332143,15 @@
     "...(_:)"
    ]
   },
+  "s:So9NSDecimala10FoundationE4fromABs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Decimal",
+    "init(from:)"
+   ]
+  },
   "s:So9NSDecimala10FoundationE4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -331390,6 +332438,15 @@
    "title": [
     "Decimal",
     "init(_:format:lenient:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE_8strategyAB10ParseInputQz_xtKcAC0D8StrategyRzAB0D6OutputRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ value: S.ParseInput, strategy: S) throws where S : ParseStrategy, S.ParseOutput == Decimal",
+   "title": [
+    "Decimal",
+    "init(_:strategy:)"
    ]
   },
   "s:So9NSDecimala10FoundationEyABSdcfc": {

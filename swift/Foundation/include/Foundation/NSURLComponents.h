@@ -11,6 +11,7 @@
 - (NSString *)value;
 @end
 @interface NSURLComponents : NSObject
+- (nonnull instancetype)init;
 + (instancetype)componentsWithString:(NSString *)s;
 - (instancetype)initWithString:(NSString *)s;
 - (NSString *)scheme;

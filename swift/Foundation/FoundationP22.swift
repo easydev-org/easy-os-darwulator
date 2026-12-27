@@ -850,6 +850,11 @@ open class NSUserActivity: NSObject {
         self._persistentIdentifier = "activity-\(activityType)"
         super.init()
     }
+    public override init() {
+        self.activityType = "com.darwulator.activity"
+        self._persistentIdentifier = "activity-com.darwulator.activity"
+        super.init()
+    }
     @objc(initWithActivityType:) public convenience init(type: NSString) {
         self.init(activityType: String(cString: type.utf8String!))
     }
@@ -1036,7 +1041,7 @@ open class NSFileWrapper: NSObject {
             _ = d.ns.writeToFile(url.path)
         }
     }
-    @objc public func serializedRepresentation() -> NSData? {
+    @objc public var serializedRepresentation: NSData? {
         return _dwP22SerializeWrapper(self)
     }
     @objc(initWithSerializedRepresentation:) public convenience init?(serializedRepresentation data: NSData) {

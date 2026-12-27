@@ -177,7 +177,7 @@ struct P22App {
         let f2 = NSFileWrapper(regularFileWithContents: Data(Array("beta".utf8)))
         f2.preferredFilename = "b.txt"
         _ = root.addFileWrapper(f2)
-        let serialized = root.serializedRepresentation()
+        let serialized = root.serializedRepresentation
         let restored = serialized.flatMap { NSFileWrapper(serializedRepresentation: $0) }
         let restFiles = restored?.fileWrappers.count ?? 0
         let firstLen = restored?.fileWrappers["file0"]?.regularFileContents?.count ?? 0

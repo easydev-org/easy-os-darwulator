@@ -427,6 +427,8 @@ def main():
                         x = re.sub(r"\bF\b", "Format", x)
                     if root == "ParseStrategy":
                         x = x.replace("func fixed(format, timeZone, locale) -> Date.ParseStrategy", "func fixed(format, timeZone, locale) -> ParseStrategy")
+                    if root in ("IntegerParseStrategy", "FloatingPointParseStrategy"):
+                        x = re.sub(r"func fixed\(format, timeZone, locale\) -> .*$", "func fixed(format, timeZone, locale) -> Self", x)
                     if root == "JSONEncoder":
                         x = x.replace("typealias RawValue = Int", "typealias RawValue = UInt")
                     if root == "LocalizedStringResource":

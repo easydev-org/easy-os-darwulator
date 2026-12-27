@@ -1,6 +1,6 @@
-// Apple Foundation value-bridged collection conformances.
 extension NSFastEnumerationIterator: IteratorProtocol {}
 extension NSIndexSetIterator: IteratorProtocol {}
+// Apple Foundation value-bridged collection conformances.
 extension NSDictionary.Iterator: IteratorProtocol {}
 extension NSData: RandomAccessCollection {
     public typealias Element = UInt8
@@ -13,9 +13,11 @@ extension NSData: RandomAccessCollection {
 extension NSArray: RandomAccessCollection {
     public typealias Element = Any
     public typealias ArrayLiteralElement = Any
+    public typealias Iterator = NSFastEnumerationIterator
     public typealias Index = Int
     public var startIndex: Int { 0 }
     public var endIndex: Int { count() }
+    public func makeIterator() -> NSFastEnumerationIterator { NSFastEnumerationIterator(objects: allObjectsSwift()) }
 }
 extension NSDictionary: Collection {
     public func makeIterator() -> NSDictionary.Iterator { fatalError() }
@@ -33,26 +35,32 @@ extension NSDictionary: Collection {
 extension NSSet: Collection {
     public typealias Element = Any
     public typealias ArrayLiteralElement = Any
+    public typealias Iterator = NSFastEnumerationIterator
     public typealias Index = Int
     public var startIndex: Int { 0 }
     public var endIndex: Int { count() }
     public func index(after i: Int) -> Int { i + 1 }
     public subscript(i: Int) -> Any { allObjectsArray()[i] }
+    public func makeIterator() -> NSFastEnumerationIterator { NSFastEnumerationIterator(objects: allObjectsArray().allObjectsSwift()) }
 }
 extension NSOrderedSet: RandomAccessCollection {
     public typealias Element = Any
     public typealias ArrayLiteralElement = Any
+    public typealias Iterator = NSFastEnumerationIterator
     public typealias Index = Int
     public var startIndex: Int { 0 }
     public var endIndex: Int { count() }
+    public func makeIterator() -> NSFastEnumerationIterator { NSFastEnumerationIterator(objects: items) }
 }
 extension NSIndexSet: Collection {
     public typealias Element = Int
+    public typealias Iterator = NSIndexSetIterator
     public typealias Index = Int
     public var startIndex: Int { 0 }
     public var endIndex: Int { indexes.count }
     public func index(after i: Int) -> Int { i + 1 }
     public subscript(i: Int) -> Int { indexes[i] }
+    public func makeIterator() -> NSIndexSetIterator { NSIndexSetIterator(indexes: indexes) }
 }
 public struct _NSEnumeratorIterator: IteratorProtocol {
     let e: NSEnumerator
@@ -60,7 +68,8 @@ public struct _NSEnumeratorIterator: IteratorProtocol {
 }
 extension NSEnumerator: Sequence {
     public typealias Element = Any
-    public func makeIterator() -> _NSEnumeratorIterator { return _NSEnumeratorIterator(e: self) }
+    public typealias Iterator = NSFastEnumerationIterator
+    public func makeIterator() -> NSFastEnumerationIterator { return NSFastEnumerationIterator(objects: items) }
 }
 
 extension AttributedString.CharacterView: RandomAccessCollection {

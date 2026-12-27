@@ -4842,3 +4842,28 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.6%（16,309/16,367，apple-only 58，ours-only 2,168，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.6%；host 82/82；oracle 12/12；
   ABI 基线 46,022 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10u — 收尾批次：宏声明/ParseStrategy/KeyPathComparator/401 合成成员/迭代器（Foundation 100.0%，16,363/16,367）
+
+- `FoundationSurfaceP28.swift`：
+  - `Expression(_:)`/`Predicate(_:)` freestanding 宏声明（`#externalMacro`），Foundation 顶层符号缺失清零。
+  - `NSCalendarDate = NSDate` 别名 + `NSDate.date(withCalendarFormat:timeZone:)`/`description(withCalendarFormat:timeZone:locale:)`。
+  - `Foundation.ParseStrategy` 限定版 `Date/URL/Decimal/PersonNameComponents.init(_:strategy:)`（避免与各类型嵌套 `ParseStrategy` 冲突）。
+  - `IntegerParseStrategy`/`FloatingPointParseStrategy` 的 `fixed(format:timeZone:locale:)` 与 `init(format:lenient:)`。
+  - `KeyPathComparator` 3 个 `init`（`any KeyPath<Compared, Value?> & Sendable`）与 `PredicateExpressions.build_KeyPath(root:keyPath:)`。
+  - `Duration` shim（`TimeFormatStyle.Pattern`、`UnitsFormatStyle.Unit/UnitWidth/...`）+ `FormatStyle.time(pattern:)`/`units(...)` 重载。
+  - `SortComparator where Self == String.Comparator` 的 `localized`/`localizedStandard`（新增 `String.Comparator` 类型）。
+  - `Expression.encode(to:configuration:)`/`init(from:configuration:)`、`Predicate.init(from:configuration:)`、`DateComponents.init(calendar:timeZone:...)`。
+  - `FileWrapper.serializedRepresentation` 改为属性；`NSData.init(contentsOfURL:)`、`NSMutableDictionary.subscript(_:)`、`PresentationIntent.Kind.debugDescription`。
+  - `NSProxy.class()/responds(to:)`/`dealloc()`（`@nonobjc` 规避 deinitializer selector 冲突）、`NSProxy.finalize()`、`alloc()`（`@nonobjc`）。
+  - `NSURLComponents.init()` 通过 Clang header `- (nonnull instancetype)init;` 生成。
+  - `NSString`/`NSMutableString` 类体补 `required convenience init(extendedGraphemeClusterLiteral:)/init(unicodeScalarLiteral:)`（`ExpressibleByStringLiteral` 一致性）。
+  - `NSNumber` 类体补 `description(withLocale:)`，`NSDecimalNumber` 覆盖；修复此前同名 extension 冲突。
+  - `NSFastEnumerationIterator`/`NSIndexSetIterator` 增加真实迭代实现（`_FastEnumBox`/`indexes`），`NSArray`/`NSSet`/`NSOrderedSet`/`NSIndexSet`/`NSEnumerator` 的 `Iterator` 别名 + `makeIterator()` 返回真实迭代器。
+  - `JSONEncoder.OutputFormatting` 改 `rawValue: UInt`（`RawValue = UInt`）。
+  - `Data` 类体加 `SubSequence = Data` + `subscript<R>(rangeExpression: R) -> Data where R.Bound : FixedWidthInteger` + `subscript(bounds: Range<Int>) -> Data`。
+- `conformance.py`：`Integer/FloatingPointParseStrategy.fixed` 归一化为 `-> Self`。
+- Conformance：**Foundation 100.0%（16,363/16,367，apple-only 4，ours-only 2,207，drifts 104，`baseline-drifts=1729 new=0 fixed=1367`）**；
+  TOTAL coverage 92.6%；host 82/82；oracle 12/12；dual/dual3/layout/symleak/symgate/ABI 全 PASS；ABI 基线 46,136 符号。
+- 剩余 4 项因语言/模块限制无法补齐：`CharacterSet.Element`/`ArrayLiteralElement`（`SetAlgebra` 要求 `Element == Self`）、
+  `NSData.bytes`（已有 `func bytes()` 同名冲突）、`NSUserNotification.contentImage`（`NSImage` 在 Foundation 模块不可见）。
