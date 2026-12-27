@@ -4762,3 +4762,11 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.4%（16,266/16,367，apple-only 101，ours-only 2,167，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
   ABI 基线 45,979 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10m — Morphology/CharacterView/UnicodeScalarView init() + NSCharacterSet.longCharacterIsMember（Foundation 99.4%）
+
+- `FoundationSurfaceP28.swift`：`Morphology` 加 `init()`；`AttributedString.CharacterView`/`UnicodeScalarView`
+  加 `init()` 与 `init(_:)`（Collection 元素构造）；`NSCharacterSet.longCharacterIsMember(_:)` 补齐（+6 符号）。
+- Conformance：**Foundation 99.4%（16,272/16,367，apple-only 95，ours-only 2,167，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
+  ABI 基线 45,985 符号；缺失顶层类型 0；全部门禁 PASS。

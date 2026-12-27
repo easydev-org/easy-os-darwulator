@@ -171276,6 +171276,15 @@
     "hashValue"
    ]
   },
+  "s:10Foundation10MorphologyVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "Morphology",
+    "init()"
+   ]
+  },
   "s:10Foundation10NSArchiverC12archivedData14withRootObjectAA0D0Vyp_tFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -197604,6 +197613,15 @@
     "init(bitmapRepresentation:)"
    ]
   },
+  "s:10Foundation14NSCharacterSetC21longCharacterIsMemberySbs6UInt32VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func longCharacterIsMember(_ theLongChar: UTF32Char) -> Bool",
+   "title": [
+    "NSCharacterSet",
+    "longCharacterIsMember(_:)"
+   ]
+  },
   "s:10Foundation14NSCharacterSetC21punctuationCharactersAA09CharacterC0VvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -213213,6 +213231,26 @@
     "replacing(_:with:subrange:maxReplacements:)"
    ]
   },
+  "s:10Foundation16AttributedStringV13CharacterViewVAEycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "init()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV13CharacterViewVyAExcSTRzSJ7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ elements: S) where S : Sequence, S.Element == Character",
+   "title": [
+    "AttributedString",
+    "CharacterView",
+    "init(_:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV13CharacterViewVySJAC5IndexVcip": {
    "access": "public",
    "kind": "swift.subscript",
@@ -214512,6 +214550,26 @@
     "AttributedString",
     "UnicodeScalarView",
     "replacing(_:with:subrange:maxReplacements:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewVAEycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "init()"
+   ]
+  },
+  "s:10Foundation16AttributedStringV17UnicodeScalarViewVyAExcSTRzs0D0O0E0V7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ elements: S) where S : Sequence, S.Element == Unicode.Scalar",
+   "title": [
+    "AttributedString",
+    "UnicodeScalarView",
+    "init(_:)"
    ]
   },
   "s:10Foundation16AttributedStringV17UnicodeScalarViewVys0D0O0E0VAC5IndexVcip": {

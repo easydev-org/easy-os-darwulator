@@ -561,6 +561,8 @@ open class MessagePort: NSObject {
 }
 
 public struct Morphology: Hashable, Codable {
+    public init() {}
+
     public func hash(into hasher: inout Hasher) { fatalError() }
     public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
 }
@@ -1138,6 +1140,8 @@ open class NSProtocolChecker: NSObject {
 }
 
 open class NSProxy: NSObject {
+    public var description: String { return "<NSProxy>" }
+
 }
 
 open class NSPurgeableData: NSObject {
@@ -2802,6 +2806,9 @@ public extension AttributedString {
     }
 
     public struct CharacterView {
+    public init() {}
+        public init<S>(_ elements: S) where S : Sequence, S.Element == Character {}
+
     }
 
     public typealias DecodingConfiguration = AttributeScopeCodableConfiguration
@@ -2883,6 +2890,9 @@ public extension AttributedString {
     public typealias UnicodeScalarLiteralType = String
 
     public struct UnicodeScalarView {
+    public init() {}
+        public init<S>(_ elements: S) where S : Sequence, S.Element == Unicode.Scalar {}
+
     }
 
 }
@@ -12275,6 +12285,8 @@ public extension NSCalendar.Unit {
 }
 
 public extension NSCharacterSet {
+    public func longCharacterIsMember(_ theLongChar: UTF32Char) -> Bool { return false }
+
     public class var alphanumerics: CharacterSet { fatalError() }
     public var bitmapRepresentation: Data { get { fatalError() } }
     public class var capitalizedLetters: CharacterSet { fatalError() }
@@ -19571,9 +19583,6 @@ public extension DateComponents {
     init(from decoder: any Decoder) throws { self.init() }
 }
 
-public extension NSProxy {
-    var description: String { return "<NSProxy>" }
-}
 public extension NSDate {
     var description: String { return String(describing: timeIntervalSince1970) }
 }
