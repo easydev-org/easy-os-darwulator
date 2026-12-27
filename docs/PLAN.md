@@ -4833,3 +4833,12 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.6%（16,307/16,367，apple-only 60，ours-only 2,167，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.6%；host 82/82；oracle 12/12；
   ABI 基线 46,019 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10t — FilePath shim + URL.init(_:isDirectory:)/init(filePath:directoryHint:)（Foundation 99.6%）
+
+- `FoundationSurfaceP28.swift`：新增 `public typealias FilePath = String`；`URL` 补回
+  `init?(_ path: FilePath, isDirectory: Bool)` 与 `init?(filePath path: FilePath, directoryHint: URL.DirectoryHint = .inferFromPath)`
+  （共 +2 符号）。
+- Conformance：**Foundation 99.6%（16,309/16,367，apple-only 58，ours-only 2,168，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.6%；host 82/82；oracle 12/12；
+  ABI 基线 46,022 符号；缺失顶层类型 0；全部门禁 PASS。

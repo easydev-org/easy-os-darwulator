@@ -104037,6 +104037,85 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:isDirectory:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.URL?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation3URLV_11isDirectoryACSgSS_Sbtcfc",
+            "mangledName": "$s10Foundation3URLV_11isDirectoryACSgSS_Sbtcfc",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(filePath:directoryHint:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.URL?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "DirectoryHint",
+                "printedName": "Foundation.URL.DirectoryHint",
+                "hasDefaultArg": true,
+                "usr": "s:10Foundation3URLV13DirectoryHintO"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation3URLV8filePath13directoryHintACSgSS_AC09DirectoryF0Otcfc",
+            "mangledName": "$s10Foundation3URLV8filePath13directoryHintACSgSS_AC09DirectoryF0Otcfc",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
             "kind": "Function",
             "name": "_bridgeToObjectiveC",
             "printedName": "_bridgeToObjectiveC()",

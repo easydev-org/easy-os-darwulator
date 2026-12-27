@@ -19644,3 +19644,9 @@ public typealias CGRectEdge = UInt32
 public extension NSRectEdge {
     init(rectEdge: CGRectEdge) { self = .minX }
 }
+
+public typealias FilePath = String
+public extension URL {
+    init?(_ path: FilePath, isDirectory: Bool) { fatalError() }
+    init?(filePath path: FilePath, directoryHint: URL.DirectoryHint = .inferFromPath) { fatalError() }
+}

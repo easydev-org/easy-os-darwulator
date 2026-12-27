@@ -268990,6 +268990,15 @@
     "init(filePath:directoryHint:relativeTo:)"
    ]
   },
+  "s:10Foundation3URLV8filePath13directoryHintACSgSS_AC09DirectoryF0Otcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(filePath path: FilePath, directoryHint: URL.DirectoryHint = .inferFromPath)",
+   "title": [
+    "URL",
+    "init(filePath:directoryHint:)"
+   ]
+  },
   "s:10Foundation3URLV8fragment14percentEncodedSSSgSb_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -269096,6 +269105,15 @@
    "title": [
     "URL",
     "hashValue"
+   ]
+  },
+  "s:10Foundation3URLV_11isDirectoryACSgSS_Sbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(_ path: FilePath, isDirectory: Bool)",
+   "title": [
+    "URL",
+    "init(_:isDirectory:)"
    ]
   },
   "s:10Foundation3URLVyAcA5NSURLCcfc": {
@@ -298708,6 +298726,14 @@
    "sig": "typealias DescType = UInt32",
    "title": [
     "DescType"
+   ]
+  },
+  "s:10Foundation8FilePatha": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias FilePath = String",
+   "title": [
+    "FilePath"
    ]
   },
   "s:10Foundation8IndexSetV": {
