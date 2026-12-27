@@ -73,7 +73,7 @@ struct App {
 
         // ---- URL value type additions + Codable round-trip ----
         let u = URL(fileURLWithPath: "/a/b/c.txt")
-        print("url=\(u.pathExtension) \(u.deletingLastPathComponent.path) \(u.deletingPathExtension.path) \(u.appendingPathExtension("md").lastPathComponent) comps=\(u.pathComponents)")
+        print("url=\(u.pathExtension) \(u.deletingLastPathComponent().path) \(u.deletingPathExtension().path) \(u.appendingPathExtension("md").lastPathComponent) comps=\(u.pathComponents)")
         let enc = JSONEncoder()
         let stamp = Stamp(when: Date(timeIntervalSince1970: 1714521600), link: URL(fileURLWithPath: "/tmp/x.txt"))
         do {

@@ -2956,10 +2956,10 @@ public struct URL: Equatable, Hashable, Codable {
     public func appendingPathExtension(_ pathExtension: String) -> URL {
         return URL(fileURLWithPath: path + "." + pathExtension)
     }
-    public var deletingLastPathComponent: URL {
+    public func deletingLastPathComponent() -> URL {
         return URL(ns.URLByDeletingLastPathComponent())
     }
-    public var deletingPathExtension: URL {
+    public func deletingPathExtension() -> URL {
         var p = path
         if let dot = p.lastIndex(of: "."), let slash = p.lastIndex(of: "/"), dot > slash {
             p = String(p[..<dot])
@@ -7882,7 +7882,7 @@ extension NSFileManager {
         let dst = UnsafePointer(dw_strdup(originalURL.path)!)
         let src = UnsafePointer(dw_strdup(newURL.path)!)
         if let backup = backupItemName {
-            let bakPath = originalURL.deletingLastPathComponent.path + "/" + backup
+            let bakPath = originalURL.deletingLastPathComponent().path + "/" + backup
             _ = bakPath.withCString { b in dw_fs_copy(dst, b) }
         }
         _ = dw_fs_remove(dst)

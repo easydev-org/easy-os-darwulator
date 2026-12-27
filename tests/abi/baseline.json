@@ -191615,6 +191615,15 @@
     "objectEnumerator()"
    ]
   },
+  "s:10Foundation12NSOrderedSetC19ArrayLiteralElementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ArrayLiteralElement = Any",
+   "title": [
+    "NSOrderedSet",
+    "ArrayLiteralElement"
+   ]
+  },
   "s:10Foundation12NSOrderedSetC19underestimatedCountSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -230234,6 +230243,15 @@
     "next()"
    ]
   },
+  "s:10Foundation18NSIndexSetIteratorV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Int",
+   "title": [
+    "NSIndexSetIterator",
+    "Element"
+   ]
+  },
   "s:10Foundation18NSIntersectionRectySo6CGRectVAD_ADtF": {
    "access": "public",
    "kind": "swift.func",
@@ -256284,6 +256302,15 @@
     "next()"
    ]
   },
+  "s:10Foundation25NSFastEnumerationIteratorV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Any",
+   "title": [
+    "NSFastEnumerationIterator",
+    "Element"
+   ]
+  },
   "s:10Foundation25NSFastEnumerationIteratorVyAcA0bC0_pcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -268216,13 +268243,13 @@
     "init(resolvingAliasFileAt:options:)"
    ]
   },
-  "s:10Foundation3URLV21deletingPathExtensionACvp": {
+  "s:10Foundation3URLV21deletingPathExtensionACyF": {
    "access": "public",
-   "kind": "swift.property",
-   "sig": "var deletingPathExtension: URL { get }",
+   "kind": "swift.method",
+   "sig": "func deletingPathExtension() -> URL",
    "title": [
     "URL",
-    "deletingPathExtension"
+    "deletingPathExtension()"
    ]
   },
   "s:10Foundation3URLV21resolveSymlinksInPathyyF": {
@@ -268333,13 +268360,13 @@
     "customPlaygroundQuickLook"
    ]
   },
-  "s:10Foundation3URLV25deletingLastPathComponentACvp": {
+  "s:10Foundation3URLV25deletingLastPathComponentACyF": {
    "access": "public",
-   "kind": "swift.property",
-   "sig": "var deletingLastPathComponent: URL { get }",
+   "kind": "swift.method",
+   "sig": "func deletingLastPathComponent() -> URL",
    "title": [
     "URL",
-    "deletingLastPathComponent"
+    "deletingLastPathComponent()"
    ]
   },
   "s:10Foundation3URLV25removeCachedResourceValue6forKeyyAA011URLResourceH0V_tF": {
@@ -278586,6 +278613,15 @@
    "title": [
     "NSSet",
     "enumerateObjects(_:)"
+   ]
+  },
+  "s:10Foundation5NSSetC19ArrayLiteralElementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ArrayLiteralElement = Any",
+   "title": [
+    "NSSet",
+    "ArrayLiteralElement"
    ]
   },
   "s:10Foundation5NSSetC19underestimatedCountSivp": {
@@ -290233,6 +290269,15 @@
     "subdata(with:)"
    ]
   },
+  "s:10Foundation6NSDataC8Iteratora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Iterator = IndexingIterator<NSData>",
+   "title": [
+    "NSData",
+    "Iterator"
+   ]
+  },
   "s:10Foundation6NSDataC8contains5whereS2bs5UInt8VKXE_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -292541,6 +292586,15 @@
    "title": [
     "NSArray",
     "subarrayWithRange(_:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC19ArrayLiteralElementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ArrayLiteralElement = Any",
+   "title": [
+    "NSArray",
+    "ArrayLiteralElement"
    ]
   },
   "s:10Foundation7NSArrayC19underestimatedCountSivp": {

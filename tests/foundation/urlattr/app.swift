@@ -14,7 +14,7 @@ struct App {
         let u4 = NSURL(filePath: "/a/b/file.txt")
         print("parts=\(u4.pathComponentsArray().count()) \(String(cString: (u4.pathComponents![1] as NSString).utf8String!)) del=\(String(cString: u4.URLByDeletingLastPathComponent().pathCString()!))\(String(cString: u4.URLByDeletingPathExtension().pathCString()!)) ext=\(u4.URLByAppendingPathExtension("md").map { String(cString: $0.pathCString()!) } ?? "nil")")
         let su = URL(fileURLWithPath: "/tmp/x/../y/./z")
-        print("struct=\(su.standardizedFileURL.path) \(su.deletingLastPathComponent.path) \(su.pathComponents.joined(separator: "|")) \(su.scheme ?? "nil")")
+        print("struct=\(su.standardizedFileURL.path) \(su.deletingLastPathComponent().path) \(su.pathComponents.joined(separator: "|")) \(su.scheme ?? "nil")")
         let hex = NSURL(string: "file:///a/../b")!
         print("hex=\(hex.standardizedURL().standardizedURL().pathCF() != nil ? String(cString: hex.standardizedURL().pathCString()!) : "nil")")
 

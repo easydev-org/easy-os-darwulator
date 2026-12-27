@@ -4,6 +4,7 @@ extension NSIndexSetIterator: IteratorProtocol {}
 extension NSDictionary.Iterator: IteratorProtocol {}
 extension NSData: RandomAccessCollection {
     public typealias Element = UInt8
+    public typealias Iterator = IndexingIterator<NSData>
     public typealias Index = Int
     public var startIndex: Int { 0 }
     public var endIndex: Int { length }
@@ -11,6 +12,7 @@ extension NSData: RandomAccessCollection {
 }
 extension NSArray: RandomAccessCollection {
     public typealias Element = Any
+    public typealias ArrayLiteralElement = Any
     public typealias Index = Int
     public var startIndex: Int { 0 }
     public var endIndex: Int { count() }
@@ -31,6 +33,7 @@ extension NSDictionary: Collection {
 }
 extension NSSet: Collection {
     public typealias Element = Any
+    public typealias ArrayLiteralElement = Any
     public typealias Index = Int
     public var startIndex: Int { 0 }
     public var endIndex: Int { count() }
@@ -39,6 +42,7 @@ extension NSSet: Collection {
 }
 extension NSOrderedSet: RandomAccessCollection {
     public typealias Element = Any
+    public typealias ArrayLiteralElement = Any
     public typealias Index = Int
     public var startIndex: Int { 0 }
     public var endIndex: Int { count() }

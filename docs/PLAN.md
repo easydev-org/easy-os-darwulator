@@ -4770,3 +4770,17 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.4%（16,272/16,367，apple-only 95，ours-only 2,167，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
   ABI 基线 45,985 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10n — URL.deletingLastPathComponent()/deletingPathExtension() 改回方法 + 集合 Iterator/ArrayLiteralElement/Element 别名（Foundation 99.5%）
+
+- `Foundation.swift`：`URL.deletingLastPathComponent`/`deletingPathExtension` 由属性改为方法（`func ... -> URL`），
+  同步更新 5 处调用点（`Foundation.swift`、`AppKitP21.swift` 与 3 个测试）。
+- `FoundationCollectionsP28.swift`：`NSArray`/`NSSet`/`NSOrderedSet` 增加 `ArrayLiteralElement = Any`；
+  `NSData` 增加 `Iterator = IndexingIterator<NSData>`。
+- `FoundationSurfaceP28.swift`：`NSFastEnumerationIterator.Element = Any`、`NSIndexSetIterator.Element = Int`（+8 符号）。
+- 说明：`NSArray/NSSet/NSOrderedSet` 的 `Iterator = NSFastEnumerationIterator` 与 `Collection` 的 `makeIterator()` 返回
+  `IndexingIterator` 冲突，`NSDictionary.Iterator = NSFastEnumerationIterator` 与既有嵌套 `Iterator` 类型冲突，
+  均未生成。
+- Conformance：**Foundation 99.5%（16,280/16,367，apple-only 87，ours-only 2,165，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
+  ABI 基线 45,991 符号；缺失顶层类型 0；全部门禁 PASS。

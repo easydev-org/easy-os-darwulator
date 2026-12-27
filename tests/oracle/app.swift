@@ -35,7 +35,7 @@ struct OracleApp {
         let d = Date(timeIntervalSince1970: 1714521600)
         print("date=\(Int(d.timeIntervalSince1970)) \(d.addingTimeInterval(2.5).timeIntervalSince1970)")
         let u = URL(fileURLWithPath: "/tmp/oracle/dir/file.tar.gz")
-        print("url=\(u.path) \(u.lastPathComponent) \(u.pathExtension) \(u.deletingPathExtension.lastPathComponent)")
+        print("url=\(u.path) \(u.lastPathComponent) \(u.pathExtension) \(u.deletingPathExtension().lastPathComponent)")
         let data = Data([0, 1, 2, 250, 255])
         print("data=\(data.count) \(data.bytes) \(data == Data([0, 1, 2, 250, 255]))")
         let s = "Hello, Oracle World"

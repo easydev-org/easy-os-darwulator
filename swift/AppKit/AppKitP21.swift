@@ -400,7 +400,7 @@ open class NSWorkspace: NSObject {
         let contents = url.appendingPathComponent("Contents")
         let infoPath = contents.appendingPathComponent("Info.plist")
         var bid = ""
-        var name = url.deletingPathExtension.lastPathComponent
+        var name = url.deletingPathExtension().lastPathComponent
         var exe: URL? = nil
         if let data = NSData(contentsOfFile: infoPath.path) {
             if let plist = NSPropertyListSerialization.propertyList(with: data, options: 0, format: nil, error: nil) as? NSDictionary {

@@ -756,6 +756,7 @@ public extension NSFastEnumeration {
 }
 
 public struct NSFastEnumerationIterator {
+    public typealias Element = Any
 }
 
 public struct NSFastEnumerationState {
@@ -876,6 +877,7 @@ public struct NSHashTableCallBacks {
 public typealias NSHashTableOptions = Int
 
 public struct NSIndexSetIterator {
+    public typealias Element = Int
 }
 
 open class NSIndexSpecifier: NSObject {
