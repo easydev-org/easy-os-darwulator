@@ -4784,3 +4784,12 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.5%（16,280/16,367，apple-only 87，ours-only 2,165，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
   ABI 基线 45,991 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10o — NSMutableData/NSCharacterSet/Stride/Formatter/CustomPronoun 补齐（Foundation 99.5%）
+
+- `FoundationSurfaceP28.swift`：补回 `NSMutableData.init(capacity:)`/`init(length:)`、`NSCharacterSet.init(coder:)`、
+  `OperationQueue.SchedulerTimeType.Stride.==`、`Formatter.isPartialStringValid(_:proposedSelectedRange:originalString:originalSelectedRange:errorDescription:)`；
+  `Morphology.CustomPronoun` 类体内补 `init()`（+6 符号）。
+- Conformance：**Foundation 99.5%（16,286/16,367，apple-only 81，ours-only 2,166，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.6%；host 82/82；oracle 12/12；
+  ABI 基线 45,997 符号；缺失顶层类型 0；全部门禁 PASS。

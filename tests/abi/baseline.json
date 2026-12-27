@@ -170576,6 +170576,16 @@
     "hashValue"
    ]
   },
+  "s:10Foundation10MorphologyV13CustomPronounVAEycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "Morphology",
+    "CustomPronoun",
+    "init()"
+   ]
+  },
   "s:10Foundation10MorphologyV13DeterminationO": {
    "access": "public",
    "kind": "swift.enum",
@@ -186056,6 +186066,15 @@
     "isPartialStringValid(_:newEditingString:errorDescription:)"
    ]
   },
+  "s:10Foundation11NSFormatterC20isPartialStringValid_21proposedSelectedRange08originalE00jhI016errorDescriptionSbSAyAA8NSStringCG_SpyAA7NSRangeVGSgSSAMSAyAJSgGSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isPartialStringValid(_ partialStringPtr: AutoreleasingUnsafeMutablePointer<NSString>, proposedSelectedRange proposedSelRangePtr: NSRangePointer?, originalString origString: String, originalSelectedRange origSelRange: NSRange, errorDescription error: AutoreleasingUnsafeMutablePointer<NSString?>?) -> Bool",
+   "title": [
+    "NSFormatter",
+    "isPartialStringValid(_:proposedSelectedRange:originalString:originalSelectedRange:errorDescription:)"
+   ]
+  },
   "s:10Foundation11NSFormatterC5coderACSgAA7NSCoderC_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -195628,6 +195647,24 @@
     "append(_:)"
    ]
   },
+  "s:10Foundation13NSMutableDataC6lengthACSgSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(length: Int)",
+   "title": [
+    "NSMutableData",
+    "init(length:)"
+   ]
+  },
+  "s:10Foundation13NSMutableDataC8capacityACSgSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(capacity: Int)",
+   "title": [
+    "NSMutableData",
+    "init(capacity:)"
+   ]
+  },
   "s:10Foundation13NSMutableDataC8compress5usingyAA6NSDataC20CompressionAlgorithmO_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -197647,6 +197684,15 @@
    "title": [
     "NSCharacterSet",
     "whitespacesAndNewlines"
+   ]
+  },
+  "s:10Foundation14NSCharacterSetC5coderAcA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(coder: NSCoder)",
+   "title": [
+    "NSCharacterSet",
+    "init(coder:)"
    ]
   },
   "s:10Foundation14NSCharacterSetC5rangeAcA7NSRangeV_tcfc": {
@@ -199926,6 +199972,17 @@
     "SchedulerTimeType",
     "Stride",
     "-(_:)"
+   ]
+  },
+  "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: OperationQueue.SchedulerTimeType.Stride, b: OperationQueue.SchedulerTimeType.Stride) -> Bool",
+   "title": [
+    "OperationQueue",
+    "SchedulerTimeType",
+    "Stride",
+    "==(_:_:)"
    ]
   },
   "s:10Foundation14OperationQueueC17SchedulerTimeTypeV6StrideV2geoiySbAG_AGtFZ": {

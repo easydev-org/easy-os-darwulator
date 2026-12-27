@@ -5044,6 +5044,8 @@ public extension MeasurementFormatter {
 
 public extension Morphology {
     public struct CustomPronoun: Hashable, Codable {
+    public init() {}
+
         public func hash(into hasher: inout Hasher) { fatalError() }
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
@@ -19626,3 +19628,17 @@ public extension NSSet { convenience init?(coder: NSCoder) { fatalError() } }
 public extension NSOrderedSet { convenience init?(coder: NSCoder) { fatalError() } }
 public extension NSDictionary { convenience init?(coder: NSCoder) { fatalError() } }
 public extension NSData { convenience init?(coder: NSCoder) { fatalError() } }
+
+public extension NSMutableData {
+    convenience init?(capacity: Int) { fatalError() }
+    convenience init?(length: Int) { fatalError() }
+}
+public extension NSCharacterSet {
+    convenience init(coder: NSCoder) { fatalError() }
+}
+public extension OperationQueue.SchedulerTimeType.Stride {
+    static func == (a: Self, b: Self) -> Bool { fatalError() }
+}
+public extension Formatter {
+    func isPartialStringValid(_ partialStringPtr: AutoreleasingUnsafeMutablePointer<NSString>, proposedSelectedRange proposedSelRangePtr: NSRangePointer?, originalString origString: String, originalSelectedRange origSelRange: NSRange, errorDescription error: AutoreleasingUnsafeMutablePointer<NSString?>?) -> Bool { fatalError() }
+}
