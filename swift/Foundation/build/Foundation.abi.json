@@ -112637,31 +112637,6 @@
                 "accessorKind": "get"
               }
             ]
-          },
-          {
-            "kind": "Function",
-            "name": "longCharacterIsMember",
-            "printedName": "longCharacterIsMember(_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "UInt32",
-                "printedName": "Swift.UInt32",
-                "usr": "s:s6UInt32V"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:10Foundation14NSCharacterSetC21longCharacterIsMemberySbs6UInt32VF",
-            "mangledName": "$s10Foundation14NSCharacterSetC21longCharacterIsMemberySbs6UInt32VF",
-            "moduleName": "Foundation",
-            "isFromExtension": true,
-            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -567867,6 +567842,112 @@
             "moduleName": "Foundation",
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "underlyingQueue",
+            "printedName": "underlyingQueue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.OpaquePointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OpaquePointer",
+                    "printedName": "Swift.OpaquePointer",
+                    "usr": "s:s13OpaquePointerV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation14OperationQueueC010underlyingC0s13OpaquePointerVSgvp",
+            "mangledName": "$s10Foundation14OperationQueueC010underlyingC0s13OpaquePointerVSgvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.OpaquePointer?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OpaquePointer",
+                        "printedName": "Swift.OpaquePointer",
+                        "usr": "s:s13OpaquePointerV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation14OperationQueueC010underlyingC0s13OpaquePointerVSgvg",
+                "mangledName": "$s10Foundation14OperationQueueC010underlyingC0s13OpaquePointerVSgvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.OpaquePointer?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "OpaquePointer",
+                        "printedName": "Swift.OpaquePointer",
+                        "usr": "s:s13OpaquePointerV"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation14OperationQueueC010underlyingC0s13OpaquePointerVSgvs",
+                "mangledName": "$s10Foundation14OperationQueueC010underlyingC0s13OpaquePointerVSgvs",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation14OperationQueueC010underlyingC0s13OpaquePointerVSgvM",
+                "mangledName": "$s10Foundation14OperationQueueC010underlyingC0s13OpaquePointerVSgvM",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "isFromExtension": true,
+                "accessorKind": "_modify"
+              }
+            ]
           }
         ],
         "declKind": "Class",
@@ -586849,6 +586930,107 @@
                 "isFromExtension": true,
                 "throwing": true,
                 "init_kind": "Designated"
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(expression:input:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ExpressionEvaluate",
+                    "printedName": "Foundation.PredicateExpressions.ExpressionEvaluate<τ_0_0, repeat each τ_0_1, τ_0_2>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Pack",
+                        "printedName": "Pack{repeat each τ_0_1}"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_2"
+                      }
+                    ],
+                    "usr": "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PackExpansion",
+                    "printedName": "repeat each τ_0_1"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV10expression5inputAEy_xq_q_Qp_QPq0_Gx_q_q_Qptcfc",
+                "mangledName": "$s10Foundation20PredicateExpressionsO18ExpressionEvaluateV10expression5inputAEy_xq_q_Qp_QPq0_Gx_q_q_Qptcfc",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, each τ_0_1, τ_0_2>",
+                "sugared_genericSig": "<Transformation, each Input, Output>",
+                "isFromExtension": true,
+                "init_kind": "Designated"
+              },
+              {
+                "kind": "Var",
+                "name": "input",
+                "printedName": "input",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(repeat each τ_0_1)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "PackExpansion",
+                        "printedName": "repeat each τ_0_1"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV5inputq_q_Qp_tvp",
+                "mangledName": "$s10Foundation20PredicateExpressionsO18ExpressionEvaluateV5inputq_q_Qp_tvp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Tuple",
+                        "printedName": "(repeat each τ_0_1)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "PackExpansion",
+                            "printedName": "repeat each τ_0_1"
+                          }
+                        ]
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV5inputq_q_Qp_tvg",
+                    "mangledName": "$s10Foundation20PredicateExpressionsO18ExpressionEvaluateV5inputq_q_Qp_tvg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0, each τ_0_1, τ_0_2>",
+                    "sugared_genericSig": "<Transformation, each Input, Output>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -590893,6 +591075,82 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "OptionalFlatMap",
+                    "printedName": "Foundation.PredicateExpressions.OptionalFlatMap<τ_0_0, τ_0_1, τ_0_2, τ_0_3>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_1"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_2"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_3"
+                      }
+                    ],
+                    "usr": "s:10Foundation20PredicateExpressionsO15OptionalFlatMapV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Foundation.PredicateExpressions.Variable<τ_0_1>) -> τ_0_2",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_2"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Variable",
+                        "printedName": "Foundation.PredicateExpressions.Variable<τ_0_1>",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "GenericTypeParam",
+                            "printedName": "τ_0_1"
+                          }
+                        ],
+                        "usr": "s:10Foundation20PredicateExpressionsO8VariableV"
+                      }
+                    ],
+                    "typeAttributes": [
+                      "noescape"
+                    ]
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation20PredicateExpressionsO15OptionalFlatMapVyAEy_xq_q0_q1_Gx_q0_AC8VariableVy_q_GXEtcq1_Sg6OutputRt0_rlufc",
+                "mangledName": "$s10Foundation20PredicateExpressionsO15OptionalFlatMapVyAEy_xq_q0_q1_Gx_q0_AC8VariableVy_q_GXEtcq1_Sg6OutputRt0_rlufc",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, τ_0_1, τ_0_2, τ_0_3 where τ_0_0 : Foundation.PredicateExpression, τ_0_2 : Foundation.PredicateExpression, τ_0_0.Output == τ_0_1?, τ_0_2.Output == τ_0_3?>",
+                "sugared_genericSig": "<LHS, Wrapped, RHS, Result where LHS : Foundation.PredicateExpression, RHS : Foundation.PredicateExpression, LHS.Output == Wrapped?, RHS.Output == Result?>",
+                "isFromExtension": true,
+                "init_kind": "Designated"
               }
             ],
             "declKind": "Struct",
@@ -591099,6 +591357,34 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "evaluate",
+                "printedName": "evaluate(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PredicateBindings",
+                    "printedName": "Foundation.PredicateBindings",
+                    "usr": "s:10Foundation17PredicateBindingsV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation20PredicateExpressionsO0B8EvaluateV8evaluateySbAA0B8BindingsVKF",
+                "mangledName": "$s10Foundation20PredicateExpressionsO0B8EvaluateV8evaluateySbAA0B8BindingsVKF",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0, each τ_0_1>",
+                "sugared_genericSig": "<Condition, each Input>",
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
               }
             ],
             "declKind": "Struct",
@@ -598025,6 +598311,84 @@
             "moduleName": "Foundation",
             "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.PredicateExpression, τ_0_1 : Foundation.PredicateExpression, τ_0_0.Output : Swift.Sequence, τ_0_1.Output == Swift.Bool>",
             "sugared_genericSig": "<LHS, RHS where LHS : Foundation.PredicateExpression, RHS : Foundation.PredicateExpression, LHS.Output : Swift.Sequence, RHS.Output == Swift.Bool>",
+            "static": true,
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_Arg",
+            "printedName": "build_Arg(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Value",
+                "printedName": "Foundation.PredicateExpressions.Value<Foundation.PredicateExpressions.PredicateRegex>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PredicateRegex",
+                    "printedName": "Foundation.PredicateExpressions.PredicateRegex",
+                    "usr": "s:10Foundation20PredicateExpressionsO0B5RegexV"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO5ValueV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO9build_ArgyAC5ValueVy_AC0B5RegexVGx17_StringProcessing0G9ComponentRzlFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO9build_ArgyAC5ValueVy_AC0B5RegexVGx17_StringProcessing0G9ComponentRzlFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : _StringProcessing.RegexComponent>",
+            "static": true,
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "build_evaluate",
+            "printedName": "build_evaluate(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "PredicateEvaluate",
+                "printedName": "Foundation.PredicateExpressions.PredicateEvaluate<τ_0_0, repeat each τ_0_1>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Pack",
+                    "printedName": "Pack{repeat each τ_0_1}"
+                  }
+                ],
+                "usr": "s:10Foundation20PredicateExpressionsO0B8EvaluateV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "PackExpansion",
+                "printedName": "repeat each τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation20PredicateExpressionsO14build_evaluateyAC0B8EvaluateVy_xq_q_Qp_QPGx_q_q_QptRv_AA0B10ExpressionRzSb6OutputRtzr0_lFZ",
+            "mangledName": "$s10Foundation20PredicateExpressionsO14build_evaluateyAC0B8EvaluateVy_xq_q_Qp_QPGx_q_q_QptRv_AA0B10ExpressionRzSb6OutputRtzr0_lFZ",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, each τ_0_1 where τ_0_0 : Foundation.PredicateExpression, τ_0_0.Output == Swift.Bool>",
+            "sugared_genericSig": "<Condition, each Input where Condition : Foundation.PredicateExpression, Condition.Output == Swift.Bool>",
             "static": true,
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"

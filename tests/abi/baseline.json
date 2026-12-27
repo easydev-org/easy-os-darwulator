@@ -197142,15 +197142,6 @@
     "init(bitmapRepresentation:)"
    ]
   },
-  "s:10Foundation14NSCharacterSetC21longCharacterIsMemberySbs6UInt32VF": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func longCharacterIsMember(_ theLongChar: UInt32) -> Bool",
-   "title": [
-    "NSCharacterSet",
-    "longCharacterIsMember(_:)"
-   ]
-  },
   "s:10Foundation14NSCharacterSetC21punctuationCharactersAA09CharacterC0VvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -199044,6 +199035,15 @@
    "title": [
     "NSXPCInterface",
     "protocol"
+   ]
+  },
+  "s:10Foundation14OperationQueueC010underlyingC0s13OpaquePointerVSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var underlyingQueue: dispatch_queue_t? { get set }",
+   "title": [
+    "OperationQueue",
+    "underlyingQueue"
    ]
   },
   "s:10Foundation14OperationQueueC013maxConcurrentB5CountSivp": {
@@ -221831,6 +221831,14 @@
     "init(forName:)"
    ]
   },
+  "s:10Foundation16dispatch_queue_ta": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias dispatch_queue_t = OpaquePointer",
+   "title": [
+    "dispatch_queue_t"
+   ]
+  },
   "s:10Foundation16sel_registerNameySVSgSPys4Int8VGSgF": {
    "access": "public",
    "kind": "swift.func",
@@ -240400,6 +240408,16 @@
     "encode(to:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO0B8EvaluateV8evaluateySbAA0B8BindingsVKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func evaluate(_ bindings: PredicateBindings) throws -> PredicateExpressions.PredicateEvaluate<Condition, repeat each Input>.Output",
+   "title": [
+    "PredicateExpressions",
+    "PredicateEvaluate",
+    "evaluate(_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO0B8EvaluateV9predicatexvp": {
    "access": "public",
    "kind": "swift.property",
@@ -241676,6 +241694,15 @@
     "build_contains(_:_:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO14build_evaluateyAC0B8EvaluateVy_xq_q_Qp_QPGx_q_q_QptRv_AA0B10ExpressionRzSb6OutputRtzr0_lFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_evaluate<Condition, each Input>(_ predicate: Condition, _ input: repeat each Input) -> PredicateExpressions.PredicateEvaluate<Condition, repeat each Input> where Condition : PredicateExpression, Condition.Output == Bool",
+   "title": [
+    "PredicateExpressions",
+    "build_evaluate(_:_:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO15ConditionalCastV": {
    "access": "public",
    "kind": "swift.struct",
@@ -241842,6 +241869,16 @@
     "PredicateExpressions",
     "OptionalFlatMap",
     "transform"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO15OptionalFlatMapVyAEy_xq_q0_q1_Gx_q0_AC8VariableVy_q_GXEtcq1_Sg6OutputRt0_rlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ wrapped: LHS, _ builder: (PredicateExpressions.Variable<Wrapped>) -> RHS) where RHS.Output == Result?",
+   "title": [
+    "PredicateExpressions",
+    "OptionalFlatMap",
+    "init(_:_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO15SequenceMaximumV": {
@@ -242405,6 +242442,16 @@
     "ExpressionEvaluate"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV10expression5inputAEy_xq_q_Qp_QPq0_Gx_q_q_Qptcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(expression: Transformation, input: repeat each Input)",
+   "title": [
+    "PredicateExpressions",
+    "ExpressionEvaluate",
+    "init(expression:input:)"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV10expressionxvp": {
    "access": "public",
    "kind": "swift.property",
@@ -242433,6 +242480,16 @@
     "PredicateExpressions",
     "ExpressionEvaluate",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV5inputq_q_Qp_tvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var input: (repeat each Input) { get }",
+   "title": [
+    "PredicateExpressions",
+    "ExpressionEvaluate",
+    "input"
    ]
   },
   "s:10Foundation20PredicateExpressionsO18ExpressionEvaluateV6encode2toys7Encoder_p_tKF": {
@@ -244481,6 +244538,15 @@
     "PredicateExpressions",
     "TypeCheck",
     "init(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO9build_ArgyAC5ValueVy_AC0B5RegexVGx17_StringProcessing0G9ComponentRzlFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func build_Arg(_ component: some RegexComponent) -> PredicateExpressions.Value<PredicateExpressions.PredicateRegex>",
+   "title": [
+    "PredicateExpressions",
+    "build_Arg(_:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO9build_maxyAC15SequenceMaximumVy_xGxAA0B10ExpressionRzST6OutputRpzSLAI_7ElementRPzlFZ": {
@@ -304372,6 +304438,14 @@
    "title": [
     "SortOrder",
     "reverse"
+   ]
+  },
+  "s:10Foundation9UTF32Chara": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias UTF32Char = UInt32",
+   "title": [
+    "UTF32Char"
    ]
   },
   "s:10Foundation9UnitAngleC10arcMinutesACvpZ": {

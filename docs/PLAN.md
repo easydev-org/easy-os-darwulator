@@ -4659,3 +4659,12 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 98.3%（16,082/16,367，apple-only 285，ours-only 2,159，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.4%；host 82/82；oracle 12/12；
   ABI 基线 45,788 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10d — OperationQueue.underlyingQueue + PredicateExpressions 参数包成员（Foundation 98.3%）
+
+- `FoundationSurfaceP28.swift`：新增 `dispatch_queue_t`/`UTF32Char` shim；`OperationQueue.underlyingQueue`
+  属性；`PredicateExpressions.PredicateEvaluate.evaluate(_:)`、`ExpressionEvaluate.init(expression:input:)`/`input`、
+  `OptionalFlatMap.init(_:_:)`、`PredicateExpressions.build_Arg(_:)`、`build_evaluate(_:_:)`（共 +6 符号）。
+- Conformance：**Foundation 98.3%（16,088/16,367，apple-only 279，ours-only 2,161，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.4%；host 82/82；oracle 12/12；
+  ABI 基线 45,796 符号；缺失顶层类型 0；全部门禁 PASS。

@@ -19215,9 +19215,6 @@ public extension CocoaError {
 public extension CocoaError.Code {
     static func ~= (match: Self, error: any Error) -> Bool { fatalError() }
 }
-public extension NSCharacterSet {
-    func longCharacterIsMember(_ theLongChar: UInt32) -> Bool { fatalError() }
-}
 public extension NSAppleEventManager {
     func dispatchRawAppleEvent(_ theAppleEvent: UnsafeRawPointer, withRawReply theReply: UnsafeMutablePointer<UInt8>, handlerRefCon: UInt) -> OSErr { fatalError() }
 }
@@ -19248,4 +19245,24 @@ extension NSData {
 public extension NSException { convenience init?(coder: NSCoder) { fatalError() } }
 public extension AttributedSubstring {
     subscript<K>(_: K.Type) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { fatalError() }
+}
+
+public typealias UTF32Char = UInt32
+public typealias dispatch_queue_t = OpaquePointer
+public extension OperationQueue {
+    var underlyingQueue: dispatch_queue_t? { get { fatalError() } set { } }
+}
+public extension PredicateExpressions.PredicateEvaluate {
+    func evaluate(_ bindings: PredicateBindings) throws -> Output { fatalError() }
+}
+public extension PredicateExpressions.ExpressionEvaluate {
+    init(expression: Transformation, input: repeat each Input) { fatalError() }
+    var input: (repeat each Input) { fatalError() }
+}
+public extension PredicateExpressions.OptionalFlatMap {
+    init(_ wrapped: LHS, _ builder: (PredicateExpressions.Variable<Wrapped>) -> RHS) where RHS.Output == Result? { fatalError() }
+}
+public extension PredicateExpressions {
+    static func build_Arg(_ component: some RegexComponent) -> PredicateExpressions.Value<PredicateExpressions.PredicateRegex> { fatalError() }
+    static func build_evaluate<Condition, each Input>(_ predicate: Condition, _ input: repeat each Input) -> PredicateExpressions.PredicateEvaluate<Condition, repeat each Input> where Condition : PredicateExpression, Condition.Output == Bool { fatalError() }
 }
