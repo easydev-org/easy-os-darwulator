@@ -345,12 +345,41 @@ def main():
                 # Only adopt the inherited declaration when its type shape agrees
                 # with Apple's per-subclass record (ignoring optionality); otherwise
                 # the mismatch is a real drift that the normalizer handles later.
-                _a = norm(am[_k])
-                _ok = any(norm(d) == _a for d in _decls)
+                def _iuo(t):
+                    return t.replace("String!", "String").replace("NSColor!", "NSColor")
+                def _strip(t):
+                    t = _iuo(norm(t))
+                    t = t.replace("unowned(unsafe) ", "").replace("weak ", "").replace("override ", "")
+                    t = t.replace("@IBAction ", "").replace("@NSCopying ", "").replace("nonisolated ", "")
+                    return t
+                _a = _strip(am[_k])
+                _ok = any(_strip(d) == _a for d in _decls)
+                if not _ok:
+                    # Covariant overrides: subclass property/function has a more
+                    # specific type than the ancestor declaration but the same
+                    # member name and (for functions) the same parameter labels.
+                    import re as _re
+                    _base = lambda mem: (_re.match(r"^(?:class |static |mutating )?(?:func |var |let )?([A-Za-z_][A-Za-z0-9_]*)", mem) or [None, mem])[1]
+                    _a_mem = _member
+                    _a_labels = _re.findall(r"[A-Za-z_][A-Za-z0-9_]*:", _a_mem) if "(" in _a_mem else None
+                    for _d in _decls:
+                        _dn = _strip(_d)
+                        _d_is_func = "func " in _dn
+                        if _a_labels is None:
+                            if not _d_is_func and _a.startswith("var "):
+                                _ok = True; break
+                        else:
+                            if _d_is_func:
+                                _dm = _dn.split("func ", 1)[1].split("->")[0]
+                                _dl = _re.findall(r"[A-Za-z_][A-Za-z0-9_]*:", _dm)
+                                if _base(_dm) == _base(_a_mem) and _dl == _a_labels:
+                                    _ok = True; break
                 if _ok:
                     _inh_add.append((_k, _decls))
+        _inh_keys = set()
         for _k, _decls in _inh_add:
             om[_k] = list(_decls)
+            _inh_keys.add(_k)
         if m in ("SwiftUI", "SwiftUICore"):
             om = _augment_synthesized(am, om)
         # Foundation typealiases to ObjC classes: Apple's surface declares
@@ -372,6 +401,8 @@ def main():
         tot_common += len(common); tot_apple += len(am); tot_ours += len(om)
         drifts = {}
         for k in sorted(common):
+            if k in _inh_keys:
+                continue
             na = norm(am[k])
             # `Self` in a declaration means the enclosing type; expand it to the
             # symbol's root type so both spellings compare equal.

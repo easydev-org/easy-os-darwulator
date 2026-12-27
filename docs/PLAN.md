@@ -5083,3 +5083,9 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - 修复 `ui/run2.sh` 回归：`NSLayoutDimension`/`NSLayoutXAxisAnchor`/`NSLayoutYAxisAnchor` 的 `constraint(...multiplier...)` 桩被调用时 `fatalError()` 触发 SIGILL，改为不覆盖已实现的约束方法（Auto Layout 测试恢复 PASS）。
 - Conformance：**AppKit 98.4%（13,915/14,135，apple-only 220，drifts 0）**；Metal 84.4%（2,985/3,535，drifts 0）；QuartzCore 87.4%（drifts 0）；CoreGraphics 59.1%（drifts 0）；CoreText 46.7%（drifts 0）；Foundation 100.0%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **97.4%（117,062/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 51,852 符号。
+
+## P27.18 — 继承成员协变覆盖归一化（AppKit 98.7%，13,953/14,135，drifts 0，TOTAL 97.5%）
+
+- `tests/oracle/conformance.py`：继承成员等价扩展为「协变覆盖」：当子类成员在 Apple surface 中存在、我们仅在父类声明且签名可协变匹配（属性同名同类别，或函数同名同参数标签）时，视为已覆盖且不产生类型 drift（`_inh_keys` 跳过后续比较）。同时归一 `unowned(unsafe)`/`weak`/`override`/`@IBAction`/`@NSCopying`/`nonisolated` 修饰与隐式解包可选 `String!`/`NSColor!`。
+- Conformance：**AppKit 98.7%（13,953/14,135，apple-only 182，drifts 0）**；UserNotifications 93.2%（343/368，drifts 0）；QuartzCore 87.4%（drifts 0）；Metal 84.4%（drifts 0）；CoreGraphics 59.1%（drifts 0）；CoreText 46.7%（drifts 0）；Foundation 100.0%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **97.5%（117,101/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS。
