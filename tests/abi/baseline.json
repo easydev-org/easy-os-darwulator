@@ -155637,6 +155637,15 @@
     "roundedString(_:)"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSDecimalNumber(py)decimalValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "override var decimalValue: Decimal { get }",
+   "title": [
+    "NSDecimalNumber",
+    "decimalValue"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSDecimalNumber(py)doubleValue": {
    "access": "public",
    "kind": "swift.property",
@@ -181570,6 +181579,15 @@
     "read(from:options:)"
    ]
   },
+  "s:10Foundation11FileWrapperC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder inCoder: NSCoder)",
+   "title": [
+    "FileWrapper",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation11FileWrapperC5write02toB010atomically15updateFilenamesSbSS_S2btF": {
    "access": "public",
    "kind": "swift.method",
@@ -185644,6 +185662,15 @@
     "isPartialStringValid(_:newEditingString:errorDescription:)"
    ]
   },
+  "s:10Foundation11NSFormatterC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSFormatter",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation11NSFormatterC6string3forSSSgypSg_tF": {
    "access": "open",
    "kind": "swift.method",
@@ -186032,6 +186059,15 @@
    "title": [
     "NSIndexPath",
     "removingLastIndex()"
+   ]
+  },
+  "s:10Foundation11NSIndexPathC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSIndexPath",
+    "init(coder:)"
    ]
   },
   "s:10Foundation11NSIndexPathC5index10atPositionS2i_tF": {
@@ -190624,6 +190660,15 @@
     "init(block:arguments:)"
    ]
   },
+  "s:10Foundation12NSExpressionC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSExpression",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation12NSExpressionC5falseACvp": {
    "access": "public",
    "kind": "swift.property",
@@ -194885,6 +194930,15 @@
    "title": [
     "NSMeasurement",
     "unit"
+   ]
+  },
+  "s:10Foundation13NSMeasurementC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSMeasurement",
+    "init(coder:)"
    ]
   },
   "s:10Foundation13NSMeasurementC6addingyA2CF": {
@@ -223992,6 +224046,15 @@
    "title": [
     "NSKeyedUnarchiver",
     "unarchiveTopLevelObjectWithData(_:)"
+   ]
+  },
+  "s:10Foundation17NSKeyedUnarchiverC5class12forClassNameyXlXpSgSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func `class`(forClassName codedName: String) -> AnyClass?",
+   "title": [
+    "NSKeyedUnarchiver",
+    "class(forClassName:)"
    ]
   },
   "s:10Foundation17NSKeyedUnarchiverC8delegateAA0bC8Delegate_pSgvp": {
@@ -278373,6 +278436,15 @@
     "user"
    ]
   },
+  "s:10Foundation5NSURLC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSURL",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation5NSURLC5querySSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -289325,6 +289397,15 @@
     "init(UUIDString:)"
    ]
   },
+  "s:10Foundation6NSUUIDC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSUUID",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation6NSUUIDC7compareyAA16ComparisonResultOAA4UUIDVF": {
    "access": "public",
    "kind": "swift.method",
@@ -297683,6 +297764,15 @@
     "hashValue"
    ]
   },
+  "s:10Foundation8NSLocaleC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSLocale",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation8NSLocaleC6localeAA6LocaleVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -297905,6 +297995,15 @@
    "title": [
     "NSNumber",
     "init(char:)"
+   ]
+  },
+  "s:10Foundation8NSNumberC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSNumber",
+    "init(coder:)"
    ]
   },
   "s:10Foundation8NSNumberC5floatACSf_tcfc": {

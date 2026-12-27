@@ -7474,6 +7474,7 @@ public class NSDecimalNumber: NSNumber {
     @objc public func decimalString() -> NSString { return NSString(utf8String: text) }
     public override var doubleValue: Double { return _dwParseDouble(text) ?? 0.0 }
     public override var intValue: Int { return Int(doubleValue) }
+    public override var decimalValue: Decimal { return Decimal(doubleValue) }
     @objc public func decimalNumberByAdding(_ other: NSDecimalNumber) -> NSDecimalNumber {
         return NSDecimalNumber(decimalString: formatDecimal(doubleValue + other.doubleValue))
     }

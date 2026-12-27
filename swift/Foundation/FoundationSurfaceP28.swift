@@ -19166,3 +19166,14 @@ public extension NSKeyValueObservedChange {
     var newValue: Value? { fatalError() }
     var oldValue: Value? { fatalError() }
 }
+
+public extension NSExpression { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSIndexPath { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSLocale { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSMeasurement { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSNumber { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSURL { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSUUID { convenience init?(coder: NSCoder) { fatalError() } }
+public extension FileWrapper { convenience init?(coder inCoder: NSCoder) { fatalError() } }
+public extension Formatter { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSKeyedUnarchiver { func `class`(forClassName codedName: String) -> AnyClass? { fatalError() } }

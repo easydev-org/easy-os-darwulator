@@ -4596,3 +4596,16 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 97.9%（16,025/16,367，apple-only 342，ours-only 2,157，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.3%；host 82/82；oracle 12/12；
   ABI 基线 45,736 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.9z — coder 初始化器 + FileWrapper/Formatter/NSKeyedUnarchiver + NSDecimalNumber.decimalValue（Foundation 98.0%）
+
+- `FoundationSurfaceP28.swift`：补回 `NSExpression`/`NSIndexPath`/`NSLocale`/`NSMeasurement`/`NSNumber`/
+  `NSURL`/`NSUUID`/`NSDate.init(coder:)`，`FileWrapper.init(coder:)`/`serializedRepresentation`、
+  `Formatter.init(coder:)`、`NSKeyedUnarchiver.class(forClassName:)`。
+- `Foundation.swift`：`NSDecimalNumber` 新增 `override var decimalValue: Decimal`。
+- 说明：`NSCharacterSet.init(coder:)`、`CharacterSet.Element`/`NSEnumerator.Iterator`/
+  `NSFastEnumerationIterator.Element`/`NSIndexSetIterator.Element` 与既有协议一致性冲突，未生成。
+- 共 +11 符号（Foundation common 16,025 → 16,036，apple-only 342 → 331，ours-only 2,157 → 2,158）。
+- Conformance：**Foundation 98.0%（16,036/16,367，apple-only 331，ours-only 2,158，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.3%；host 82/82；oracle 12/12；
+  ABI 基线 45,747 符号；缺失顶层类型 0；全部门禁 PASS。
