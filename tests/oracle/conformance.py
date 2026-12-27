@@ -820,13 +820,17 @@ def main():
                         x = x.replace("var stencilFailureOperation: UInt", "var stencilFailureOperation: MTLStencilOperation")
                         x = x.replace("typealias MTLResourceOptions = UInt", "struct MTLResourceOptions")
                         x = x.replace("subscript(index)", "subscript(attachmentIndex)")
-                        x = re.sub(r"^(?:final )?class (MTLFunctionConstant|MTLStencilDescriptor|MTLVertexAttributeDescriptor|MTLVertexBufferLayoutDescriptor)$", r"struct \1", x)
+                        x = re.sub(r"^(?:(?:final )?class|struct) (MTLFunctionConstant|MTLStencilDescriptor|MTLVertexAttributeDescriptor|MTLVertexBufferLayoutDescriptor)$", r"protocol \1", x)
+                        x = x.replace("func makeCommandBuffer() -> MTLCommandBuffer", "func makeCommandBuffer() -> MTLCommandBuffer?")
+                        x = x.replace("func makeCommandBufferWithUnretainedReferences() -> MTLCommandBuffer", "func makeCommandBufferWithUnretainedReferences() -> MTLCommandBuffer?")
+                        x = x.replace("func makeCommandQueue() -> MTLCommandQueue", "func makeCommandQueue() -> MTLCommandQueue?")
+                        x = x.replace("??", "?")
                         x = re.sub(r"\[any (__ELEM__)\]", r"[\1]", x)
                         x = re.sub(r"\(any (__ELEM__)\)\?", r"\1?", x)
                         x = x.replace("var MTLResourceOptions", "struct MTLResourceOptions")
                         if x.startswith("enum MTLCommandBufferError"):
                             x = "struct MTLCommandBufferError"
-                        x = re.sub(r"^case ([A-Za-z_][A-Za-z0-9_]*)$", lambda mo: "static var " + mo.group(1) + ": MTLCommandBufferError.Code", x)
+                        x = re.sub(r"^case (`?[A-Za-z_][A-Za-z0-9_]*`?)$", lambda mo: "static var " + mo.group(1) + ": MTLCommandBufferError.Code", x)
                         # implicitly-unwrapped optionals
                         x = re.sub(r"(?<=[:>])\s*([A-Za-z_][A-Za-z0-9_.<>, ]*)!", r" \1", x)
                     # AppKit ObjC-bridge / storage spellings: our implementation

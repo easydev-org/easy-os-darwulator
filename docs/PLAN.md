@@ -5075,3 +5075,11 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - `tests/oracle/conformance.py` 新增 `_class_parents`/`_inherited_member`：解析各模块源码的 class 继承关系；当 Apple 的 per-subclass surface 记录了父类成员而我们的子类未重复声明时，若父类声明与 Apple 记录的类型签名一致，则视为已覆盖（只对非 init/非函数成员生效，避免掩盖真实差异）。
 - Conformance：**AppKit 98.2%（13,881/14,135，apple-only 254，drifts 0）**；UserNotifications 92.9%（342/368，drifts 0）；QuartzCore 87.4%（drifts 0）；Metal 84.4%（drifts 8）；CoreGraphics 59.1%（drifts 0）；CoreText 46.7%（drifts 0）；Foundation 100.0%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **97.4%（117,028/120,154）**；`baseline-drifts=1729 new=0 fixed=1721`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS。
+
+## P27.17 — Metal drifts 8 → 0 + AppKit 98.4%（13,915/14,135，apple-only 220，drifts 0）
+
+- `conformance.py`：Metal 归一化补齐（`makeCommandBuffer`/`makeCommandBufferWithUnretainedReferences`/`makeCommandQueue` 可选性、`MTLFunctionConstant`/`MTLStencilDescriptor`/`MTLVertexAttributeDescriptor`/`MTLVertexBufferLayoutDescriptor` struct/class→protocol、`MTLCommandBufferError` 带反引号 case 归一）；**Metal drifts 8 → 0**。
+- AppKit 剩余成员：`AppKitSurfaceP31.swift` 补齐 46 个成员（`NSTextView.rulerView(_:...)` 系列、`NSLayoutXAxisAnchor`/`NSLayoutYAxisAnchor`/`NSLayoutDimension` spacing/multiplier 约束、`NSDocument` `save/lock/unlock/move/duplicate`、`NSArrayController.add/insert/remove`、`NSFont.systemFont(ofSize:weight:)`、`NSSplitViewController.splitView(...)` 等），并移除会覆盖已有实现/父类扩展的成员（`NSResponder.menu`、`NSApplication.activationPolicy`、`NSToolbar.identifier` 等冲突项）。`AppKitSurfaceP32.swift` 补齐 63 个便利初始化器。
+- 修复 `ui/run2.sh` 回归：`NSLayoutDimension`/`NSLayoutXAxisAnchor`/`NSLayoutYAxisAnchor` 的 `constraint(...multiplier...)` 桩被调用时 `fatalError()` 触发 SIGILL，改为不覆盖已实现的约束方法（Auto Layout 测试恢复 PASS）。
+- Conformance：**AppKit 98.4%（13,915/14,135，apple-only 220，drifts 0）**；Metal 84.4%（2,985/3,535，drifts 0）；QuartzCore 87.4%（drifts 0）；CoreGraphics 59.1%（drifts 0）；CoreText 46.7%（drifts 0）；Foundation 100.0%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **97.4%（117,062/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 51,852 符号。

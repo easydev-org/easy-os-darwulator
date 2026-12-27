@@ -5725,6 +5725,15 @@
     "lock()"
    ]
   },
+  "s:6AppKit10NSDocumentC4lockyyypSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lock(_ sender: Any?)",
+   "title": [
+    "NSDocument",
+    "lock(_:)"
+   ]
+  },
   "s:6AppKit10NSDocumentC4move17completionHandleryySbcSg_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -5759,6 +5768,15 @@
    "title": [
     "NSDocument",
     "move()"
+   ]
+  },
+  "s:6AppKit10NSDocumentC4moveyyypSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func move(_ sender: Any?)",
+   "title": [
+    "NSDocument",
+    "move(_:)"
    ]
   },
   "s:6AppKit10NSDocumentC4read4from6ofTypey10Foundation3URLV_SStKF": {
@@ -5813,6 +5831,15 @@
    "title": [
     "NSDocument",
     "save(to:ofType:for:)"
+   ]
+  },
+  "s:6AppKit10NSDocumentC4saveyyypSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func save(_ sender: Any?)",
+   "title": [
+    "NSDocument",
+    "save(_:)"
    ]
   },
   "s:6AppKit10NSDocumentC4typeACSS_tKcfc": {
@@ -5941,6 +5968,15 @@
     "unlock()"
    ]
   },
+  "s:6AppKit10NSDocumentC6unlockyyypSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func unlock(_ sender: Any?)",
+   "title": [
+    "NSDocument",
+    "unlock(_:)"
+   ]
+  },
   "s:6AppKit10NSDocumentC7fileURL10Foundation0E0VSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -6038,6 +6074,15 @@
    "title": [
     "NSDocument",
     "duplicate()"
+   ]
+  },
+  "s:6AppKit10NSDocumentC9duplicateyyypSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func duplicate(_ sender: Any?)",
+   "title": [
+    "NSDocument",
+    "duplicate(_:)"
    ]
   },
   "s:6AppKit10NSDocumentC9printInfoAA07NSPrintE0Cvp": {
@@ -16176,6 +16221,15 @@
     "moveColumn(_:toColumn:)"
    ]
   },
+  "s:6AppKit11NSTableViewC10reloadData13forRowIndexes06columnI0yAA8IndexSetV_AHtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reloadData(forRowIndexes rowIndexes: IndexSet, columnIndexes: IndexSet)",
+   "title": [
+    "NSTableView",
+    "reloadData(forRowIndexes:columnIndexes:)"
+   ]
+  },
   "s:6AppKit11NSTableViewC10reloadDatayyF": {
    "access": "public",
    "kind": "swift.method",
@@ -17652,6 +17706,15 @@
    "title": [
     "NSTableView",
     "usesAlternatingRowBackgroundColors"
+   ]
+  },
+  "s:6AppKit11NSTableViewC3row2atSiSo7CGPointV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func row(at point: NSPoint) -> Int",
+   "title": [
+    "NSTableView",
+    "row(at:)"
    ]
   },
   "s:6AppKit11NSTableViewC3row3forSiAA6NSViewC_tF": {
@@ -25550,6 +25613,15 @@
    "title": [
     "NSPasteboard",
     "ruler"
+   ]
+  },
+  "s:6AppKit12NSPasteboardC5types12filterableToSayAC14PasteboardTypeVGAG_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func types(filterableTo type: NSPasteboard.PasteboardType) -> [NSPasteboard.PasteboardType]",
+   "title": [
+    "NSPasteboard",
+    "types(filterableTo:)"
    ]
   },
   "s:6AppKit12NSPasteboardC5typesSayAC14PasteboardTypeVGvp": {
@@ -40830,6 +40902,26 @@
     "application"
    ]
   },
+  "s:6AppKit15NSAccessibilityV4RoleV11description3forSSSgyp_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "static func description(for element: Any) -> String?",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "description(for:)"
+   ]
+  },
+  "s:6AppKit15NSAccessibilityV4RoleV11description4withSSSgAC7SubroleVSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func description(with subrole: NSAccessibility.Subrole?) -> String?",
+   "title": [
+    "NSAccessibility",
+    "Role",
+    "description(with:)"
+   ]
+  },
   "s:6AppKit15NSAccessibilityV4RoleV11descriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -46533,6 +46625,15 @@
    "title": [
     "NSSegmentedCell",
     "interiorBackgroundStyle(forSegment:)"
+   ]
+  },
+  "s:6AppKit15NSSegmentedCellC3tag10forSegmentS2i_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tag(forSegment segment: Int) -> Int",
+   "title": [
+    "NSSegmentedCell",
+    "tag(forSegment:)"
    ]
   },
   "s:6AppKit15NSSegmentedCellC4menu10forSegmentAA6NSMenuCSgSi_tF": {
@@ -52874,6 +52975,15 @@
     "navigateForward(to:)"
    ]
   },
+  "s:6AppKit16NSPageControllerC15navigateForwardyyypSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func navigateForward(_ sender: Any?)",
+   "title": [
+    "NSPageController",
+    "navigateForward(_:)"
+   ]
+  },
   "s:6AppKit16NSPageControllerC15transitionStyleAC010TransitionF0Ovp": {
    "access": "public",
    "kind": "swift.property",
@@ -55146,6 +55256,15 @@
     "insert(_:atArrangedObjectIndexPaths:)"
    ]
   },
+  "s:6AppKit16NSTreeControllerC6insertyyypSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func insert(_ sender: Any?)",
+   "title": [
+    "NSTreeController",
+    "insert(_:)"
+   ]
+  },
   "s:6AppKit16NSTreeControllerC8addChildyyypSgF": {
    "access": "public",
    "kind": "swift.method",
@@ -56934,6 +57053,15 @@
    "title": [
     "NSArrayController",
     "insert(_:atArrangedObjectIndex:)"
+   ]
+  },
+  "s:6AppKit17NSArrayControllerC6insertyyypSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func insert(_ sender: Any?)",
+   "title": [
+    "NSArrayController",
+    "insert(_:)"
    ]
   },
   "s:6AppKit17NSArrayControllerC6remove10contentsOfySayypG_tF": {
@@ -62361,6 +62489,15 @@
     "fetch(with:merge:)"
    ]
   },
+  "s:6AppKit18NSObjectControllerC5fetchyyypSgF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fetch(_ sender: Any?)",
+   "title": [
+    "NSObjectController",
+    "fetch(_:)"
+   ]
+  },
   "s:6AppKit18NSObjectControllerC6canAddSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -62992,6 +63129,15 @@
     "doubleValueForSelectedSegment"
    ]
   },
+  "s:6AppKit18NSSegmentedControlC3tag10forSegmentS2i_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func tag(forSegment segment: Int) -> Int",
+   "title": [
+    "NSSegmentedControl",
+    "tag(forSegment:)"
+   ]
+  },
   "s:6AppKit18NSSegmentedControlC4menu10forSegmentAA6NSMenuCSgSi_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -63173,6 +63319,15 @@
    "title": [
     "NSSegmentedControl",
     "init(labels:trackingMode:target:action:)"
+   ]
+  },
+  "s:6AppKit18NSSegmentedControlC6setTag_10forSegmentySi_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setTag(_ tag: Int, forSegment segment: Int)",
+   "title": [
+    "NSSegmentedControl",
+    "setTag(_:forSegment:)"
    ]
   },
   "s:6AppKit18NSSegmentedControlC7setMenu_10forSegmentyAA6NSMenuCSg_SitF": {
@@ -71227,6 +71382,15 @@
     "presentError(_:)"
    ]
   },
+  "s:6AppKit20NSDocumentControllerC13documentClass7forTypeyXlXpSgSS_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func documentClass(forType typeName: String) -> AnyClass?",
+   "title": [
+    "NSDocumentController",
+    "documentClass(forType:)"
+   ]
+  },
   "s:6AppKit20NSDocumentControllerC13documentClassyXlXpvp": {
    "access": "public",
    "kind": "swift.property",
@@ -76602,6 +76766,51 @@
    "title": [
     "NSSplitViewController",
     "splitView"
+   ]
+  },
+  "s:6AppKit21NSSplitViewControllerC05splitD0_13effectiveRect08forDrawnH011ofDividerAtSo6CGRectVAA0cD0C_A2ISitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func splitView(_ splitView: NSSplitView, effectiveRect proposedEffectiveRect: NSRect, forDrawnRect drawnRect: NSRect, ofDividerAt dividerIndex: Int) -> NSRect",
+   "title": [
+    "NSSplitViewController",
+    "splitView(_:effectiveRect:forDrawnRect:ofDividerAt:)"
+   ]
+  },
+  "s:6AppKit21NSSplitViewControllerC05splitD0_18canCollapseSubviewSbAA0cD0C_AA6NSViewCtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func splitView(_ splitView: NSSplitView, canCollapseSubview subview: NSView) -> Bool",
+   "title": [
+    "NSSplitViewController",
+    "splitView(_:canCollapseSubview:)"
+   ]
+  },
+  "s:6AppKit21NSSplitViewControllerC05splitD0_19shouldHideDividerAtSbAA0cD0C_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func splitView(_ splitView: NSSplitView, shouldHideDividerAt dividerIndex: Int) -> Bool",
+   "title": [
+    "NSSplitViewController",
+    "splitView(_:shouldHideDividerAt:)"
+   ]
+  },
+  "s:6AppKit21NSSplitViewControllerC05splitD0_21shouldCollapseSubview25forDoubleClickOnDividerAtSbAA0cD0C_AA6NSViewCSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func splitView(_ splitView: NSSplitView, shouldCollapseSubview subview: NSView, forDoubleClickOnDividerAt dividerIndex: Int) -> Bool",
+   "title": [
+    "NSSplitViewController",
+    "splitView(_:shouldCollapseSubview:forDoubleClickOnDividerAt:)"
+   ]
+  },
+  "s:6AppKit21NSSplitViewControllerC05splitD0_34additionalEffectiveRectOfDividerAtSo6CGRectVAA0cD0C_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func splitView(_ splitView: NSSplitView, additionalEffectiveRectOfDividerAt dividerIndex: Int) -> NSRect",
+   "title": [
+    "NSSplitViewController",
+    "splitView(_:additionalEffectiveRectOfDividerAt:)"
    ]
   },
   "s:6AppKit21NSSplitViewControllerC05splitD4Item3forAA0cdG0CSgAA06NSViewE0C_tF": {
@@ -100912,6 +101121,24 @@
     "screenFont(with:)"
    ]
   },
+  "s:6AppKit6NSFontC10systemFont6ofSize6weight5widthAC12CoreGraphics7CGFloatV_AC6WeightVAC5WidthVtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func systemFont(ofSize fontSize: CGFloat, weight: NSFont.Weight, width: NSFont.Width) -> NSFont",
+   "title": [
+    "NSFont",
+    "systemFont(ofSize:weight:width:)"
+   ]
+  },
+  "s:6AppKit6NSFontC10systemFont6ofSize6weightAC12CoreGraphics7CGFloatV_AC6WeightVtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func systemFont(ofSize fontSize: CGFloat, weight: NSFont.Weight) -> NSFont",
+   "title": [
+    "NSFont",
+    "systemFont(ofSize:weight:)"
+   ]
+  },
   "s:6AppKit6NSFontC10systemFont6ofSizeAC12CoreGraphics7CGFloatV_tFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -101135,6 +101362,15 @@
    "title": [
     "NSFont",
     "systemFontSize"
+   ]
+  },
+  "s:6AppKit6NSFontC14systemFontSize3for12CoreGraphics7CGFloatVAA9NSControlC07ControlF0O_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func systemFontSize(for controlSize: NSControl.ControlSize) -> CGFloat",
+   "title": [
+    "NSFont",
+    "systemFontSize(for:)"
    ]
   },
   "s:6AppKit6NSFontC15getAdvancements_11forCGGlyphs5countySpySo6CGSizeVG_SPys6UInt16VGSitF": {
@@ -106150,6 +106386,15 @@
     "hashValue"
    ]
   },
+  "s:6AppKit6NSViewC22contentHuggingPriority3forAA18NSLayoutConstraintC0F0VAG11OrientationO_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contentHuggingPriority(for orientation: NSLayoutConstraint.Orientation) -> NSLayoutConstraint.Priority",
+   "title": [
+    "NSView",
+    "contentHuggingPriority(for:)"
+   ]
+  },
   "s:6AppKit6NSViewC22contentHuggingPrioritySfvp": {
    "access": "public",
    "kind": "swift.property",
@@ -106843,6 +107088,15 @@
     "updateConstraintsForSubtreeIfNeeded()"
    ]
   },
+  "s:6AppKit6NSViewC36contentCompressionResistancePriority3forAA18NSLayoutConstraintC0G0VAG11OrientationO_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contentCompressionResistancePriority(for orientation: NSLayoutConstraint.Orientation) -> NSLayoutConstraint.Priority",
+   "title": [
+    "NSView",
+    "contentCompressionResistancePriority(for:)"
+   ]
+  },
   "s:6AppKit6NSViewC36contentCompressionResistancePrioritySfvp": {
    "access": "public",
    "kind": "swift.property",
@@ -106949,6 +107203,15 @@
    "title": [
     "NSView",
     "menu"
+   ]
+  },
+  "s:6AppKit6NSViewC5frame16forAlignmentRectSo6CGRectVAG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func frame(forAlignmentRect alignmentRect: NSRect) -> NSRect",
+   "title": [
+    "NSView",
+    "frame(forAlignmentRect:)"
    ]
   },
   "s:6AppKit6NSViewC5frameACSo6CGRectV_tcfc": {
@@ -110544,6 +110807,15 @@
    "title": [
     "NSEvent",
     "buttonMask"
+   ]
+  },
+  "s:6AppKit7NSEventC10characters19byApplyingModifiersSSSgAC13ModifierFlagsV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func characters(byApplyingModifiers modifiers: NSEvent.ModifierFlags) -> String?",
+   "title": [
+    "NSEvent",
+    "characters(byApplyingModifiers:)"
    ]
   },
   "s:6AppKit7NSEventC10charactersSSSgvp": {
@@ -115229,6 +115501,15 @@
     "cgImage"
    ]
   },
+  "s:6AppKit7NSImageC7cgImage15forProposedRect7context5hints12CoreGraphics7CGImageCSgSpySo6CGRectVGSg_AA17NSGraphicsContextCSgSDyAA0C3RepC7HintKeyVypGSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func cgImage(forProposedRect proposedDestRect: UnsafeMutablePointer<NSRect>?, context referenceContext: NSGraphicsContext?, hints: [NSImageRep.HintKey : Any]?) -> CGImage?",
+   "title": [
+    "NSImage",
+    "cgImage(forProposedRect:context:hints:)"
+   ]
+  },
   "s:6AppKit7NSImageC7cgImage4sizeAC12CoreGraphics7CGImageC_So6CGSizeVtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -118575,6 +118856,15 @@
     "selectCell(atRow:column:)"
    ]
   },
+  "s:6AppKit8NSMatrixC10selectCell7withTagSbSi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func selectCell(withTag tag: Int) -> Bool",
+   "title": [
+    "NSMatrix",
+    "selectCell(withTag:)"
+   ]
+  },
   "s:6AppKit8NSMatrixC10selectText5atRow6columnAA6NSCellCSgSi_SitF": {
    "access": "public",
    "kind": "swift.method",
@@ -119031,6 +119321,15 @@
    "title": [
     "NSMatrix",
     "cell(atRow:column:)"
+   ]
+  },
+  "s:6AppKit8NSMatrixC4cell7withTagAA6NSCellCSgSi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func cell(withTag tag: Int) -> NSCell?",
+   "title": [
+    "NSMatrix",
+    "cell(withTag:)"
    ]
   },
   "s:6AppKit8NSMatrixC4modeAC4ModeOvp": {
@@ -121178,6 +121477,15 @@
    "title": [
     "NSWindow",
     "tryToPerform(_:with:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC12windowNumber2at015belowWindowWithhE0SiSo7CGPointV_SitFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func windowNumber(at point: NSPoint, belowWindowWithWindowNumber windowNumber: Int) -> Int",
+   "title": [
+    "NSWindow",
+    "windowNumber(at:belowWindowWithWindowNumber:)"
    ]
   },
   "s:6AppKit8NSWindowC12windowNumberSivp": {
