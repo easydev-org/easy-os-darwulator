@@ -152255,58 +152255,40 @@
     "URLForResource(_:withExtension:)"
    ]
   },
-  "c:@CM@Foundation@@objc(cs)NSBundle(im)bundleIdentifier": {
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)bundlePathCString": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func bundleIdentifier() -> NSString?",
+   "sig": "@objc(bundlePathCString) func bundlePathCString() -> UnsafePointer<CChar>?",
    "title": [
     "NSBundle",
-    "bundleIdentifier()"
+    "bundlePathCString()"
    ]
   },
-  "c:@CM@Foundation@@objc(cs)NSBundle(im)bundlePath": {
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)bundleURLValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc(bundlePath) func bundlePath() -> UnsafePointer<CChar>?",
+   "sig": "@objc func bundleURLValue() -> NSURL",
    "title": [
     "NSBundle",
-    "bundlePath()"
+    "bundleURLValue()"
    ]
   },
-  "c:@CM@Foundation@@objc(cs)NSBundle(im)bundleURL": {
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)executablePathCString": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func bundleURL() -> NSURL",
+   "sig": "@objc func executablePathCString() -> UnsafePointer<CChar>?",
    "title": [
     "NSBundle",
-    "bundleURL()"
+    "executablePathCString()"
    ]
   },
-  "c:@CM@Foundation@@objc(cs)NSBundle(im)executablePath": {
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)infoDictionaryValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func executablePath() -> UnsafePointer<CChar>?",
+   "sig": "@objc func infoDictionaryValue() -> NSDictionary?",
    "title": [
     "NSBundle",
-    "executablePath()"
-   ]
-  },
-  "c:@CM@Foundation@@objc(cs)NSBundle(im)infoDictionary": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func infoDictionary() -> NSDictionary?",
-   "title": [
-    "NSBundle",
-    "infoDictionary()"
-   ]
-  },
-  "c:@CM@Foundation@@objc(cs)NSBundle(im)isLoaded": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func isLoaded() -> Int32",
-   "title": [
-    "NSBundle",
-    "isLoaded()"
+    "infoDictionaryValue()"
    ]
   },
   "c:@CM@Foundation@@objc(cs)NSBundle(im)load": {
@@ -152354,22 +152336,76 @@
     "pathForResource(_:ofType:)"
    ]
   },
-  "c:@CM@Foundation@@objc(cs)NSBundle(im)resourcePath": {
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)resourcePathCString": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc(resourcePath) func resourcePath() -> UnsafePointer<CChar>?",
+   "sig": "@objc(resourcePathCString) func resourcePathCString() -> UnsafePointer<CChar>?",
    "title": [
     "NSBundle",
-    "resourcePath()"
+    "resourcePathCString()"
    ]
   },
-  "c:@CM@Foundation@@objc(cs)NSBundle(im)resourceURL": {
+  "c:@CM@Foundation@@objc(cs)NSBundle(im)resourceURLValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func resourceURL() -> NSURL?",
+   "sig": "@objc func resourceURLValue() -> NSURL?",
    "title": [
     "NSBundle",
-    "resourceURL()"
+    "resourceURLValue()"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(py)bundleIdentifier": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var bundleIdentifier: String? { get }",
+   "title": [
+    "NSBundle",
+    "bundleIdentifier"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(py)bundlePath": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var bundlePath: String { get }",
+   "title": [
+    "NSBundle",
+    "bundlePath"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(py)executablePath": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var executablePath: String? { get }",
+   "title": [
+    "NSBundle",
+    "executablePath"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(py)infoDictionary": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var infoDictionary: [String : Any]? { get }",
+   "title": [
+    "NSBundle",
+    "infoDictionary"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(py)isLoaded": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var isLoaded: Bool { get }",
+   "title": [
+    "NSBundle",
+    "isLoaded"
+   ]
+  },
+  "c:@CM@Foundation@@objc(cs)NSBundle(py)resourcePath": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var resourcePath: String? { get }",
+   "title": [
+    "NSBundle",
+    "resourcePath"
    ]
   },
   "c:@CM@Foundation@@objc(cs)NSObject(im)className": {
@@ -154451,13 +154487,13 @@
     "date(from:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSCalendar(im)firstWeekday": {
+  "c:@M@Foundation@objc(cs)NSCalendar(im)firstWeekdayValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func firstWeekday() -> Int",
+   "sig": "@objc func firstWeekdayValue() -> Int",
    "title": [
     "NSCalendar",
-    "firstWeekday()"
+    "firstWeekdayValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSCalendar(im)init": {
@@ -154487,15 +154523,6 @@
     "rangeOfUnit(_:inUnit:for:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSCalendar(im)setFirstWeekday:": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func setFirstWeekday(_ d: Int)",
-   "title": [
-    "NSCalendar",
-    "setFirstWeekday(_:)"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSCalendar(im)setTimeZoneOffset:": {
    "access": "public",
    "kind": "swift.method",
@@ -154512,6 +154539,15 @@
    "title": [
     "NSCalendar",
     "timeZoneOffset()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSCalendar(py)firstWeekday": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var firstWeekday: Int { get set }",
+   "title": [
+    "NSCalendar",
+    "firstWeekday"
    ]
   },
   "c:@M@Foundation@objc(cs)NSCharacterSet": {
@@ -172101,6 +172137,15 @@
     "date(_:matchesComponents:)"
    ]
   },
+  "s:10Foundation10NSCalendarC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSCalendar",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation10NSCalendarC5range14ofWeekendStart8interval10containingSbSAyAA6NSDateCSgGSg_SpySdGSgAA4DateVtF": {
    "access": "public",
    "kind": "swift.method",
@@ -172432,6 +172477,15 @@
     "compare(_:to:toUnitGranularity:)"
    ]
   },
+  "s:10Foundation10NSCalendarC7currentAA8CalendarVvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "class var current: Calendar { get }",
+   "title": [
+    "NSCalendar",
+    "current"
+   ]
+  },
   "s:10Foundation10NSCalendarC7getHour_6minute6second10nanosecond4fromySpySiGSg_A3jA4DateVtF": {
    "access": "public",
    "kind": "swift.method",
@@ -172702,6 +172756,15 @@
     "Index"
    ]
   },
+  "s:10Foundation10NSIndexSetC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSIndexSet",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation10NSIndexSetC5count5whereSiSbSixYKXE_txYKs5ErrorRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -172871,6 +172934,33 @@
    "title": [
     "NSIndexSet",
     "forEach(_:)"
+   ]
+  },
+  "s:10Foundation10NSIndexSetC7indexes11passingTestAA05IndexC0VSbSi_SpySbGtXE_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indexes(passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet",
+   "title": [
+    "NSIndexSet",
+    "indexes(passingTest:)"
+   ]
+  },
+  "s:10Foundation10NSIndexSetC7indexes2in7options11passingTestAA05IndexC0VAA7NSRangeV_AA20NSEnumerationOptionsVSbSi_SpySbGtXEtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indexes(in range: NSRange, options opts: NSEnumerationOptions = [], passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet",
+   "title": [
+    "NSIndexSet",
+    "indexes(in:options:passingTest:)"
+   ]
+  },
+  "s:10Foundation10NSIndexSetC7indexes7options11passingTestAA05IndexC0VAA20NSEnumerationOptionsV_SbSi_SpySbGtXEtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func indexes(options opts: NSEnumerationOptions = [], passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet",
+   "title": [
+    "NSIndexSet",
+    "indexes(options:passingTest:)"
    ]
   },
   "s:10Foundation10NSIndexSetC7indexesACSaySiG_tcfc": {
@@ -190685,6 +190775,15 @@
     "addObjects(from:)"
    ]
   },
+  "s:10Foundation12NSMutableSetC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSMutableSet",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation12NSMutableSetC5minusyyShys11AnyHashableVGF": {
    "access": "public",
    "kind": "swift.method",
@@ -197669,6 +197768,15 @@
     "sort(_:context:)"
    ]
   },
+  "s:10Foundation14NSMutableArrayC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSMutableArray",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation14NSMutableArrayC6filter5usingyAA11NSPredicateC_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -198059,6 +198167,15 @@
    "title": [
     "NSNotification",
     "name"
+   ]
+  },
+  "s:10Foundation14NSNotificationC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSNotification",
+    "init(coder:)"
    ]
   },
   "s:10Foundation14NSNotificationC6objectypSgvp": {
@@ -233879,6 +233996,15 @@
     "removeObjects(forKeys:)"
    ]
   },
+  "s:10Foundation19NSMutableDictionaryC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSMutableDictionary",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation19NSMutableDictionaryC8capacityACSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -234057,6 +234183,15 @@
    "title": [
     "NSMutableOrderedSet",
     "sort(options:usingComparator:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSMutableOrderedSet",
+    "init(coder:)"
    ]
   },
   "s:10Foundation19NSMutableOrderedSetC5minusyyAA09NSOrderedD0CF": {
@@ -254084,6 +254219,24 @@
     "NSKeyValueObservedChange"
    ]
   },
+  "s:10Foundation24NSKeyValueObservedChangeV03newC0xSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var newValue: Value? { get }",
+   "title": [
+    "NSKeyValueObservedChange",
+    "newValue"
+   ]
+  },
+  "s:10Foundation24NSKeyValueObservedChangeV03oldC0xSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var oldValue: Value? { get }",
+   "title": [
+    "NSKeyValueObservedChange",
+    "oldValue"
+   ]
+  },
   "s:10Foundation24NSKeyValueObservedChangeV4Kinda": {
    "access": "public",
    "kind": "swift.typealias",
@@ -254091,6 +254244,15 @@
    "title": [
     "NSKeyValueObservedChange",
     "Kind"
+   ]
+  },
+  "s:10Foundation24NSKeyValueObservedChangeV4kindAA0bcE0Ovp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var kind: NSKeyValueObservedChange<Value>.Kind { get }",
+   "title": [
+    "NSKeyValueObservedChange",
+    "kind"
    ]
   },
   "s:10Foundation24NSKeyValueObservedChangeV7indexesAA8IndexSetVSgvp": {
@@ -299383,6 +299545,15 @@
     "init(bytes:length:encoding:)"
    ]
   },
+  "s:10Foundation8NSStringC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSString",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation8NSStringC5range2of7optionsAA7NSRangeVSS_AC14CompareOptionsVtF": {
    "access": "public",
    "kind": "swift.method",
@@ -326022,6 +326193,24 @@
     "classNamed(_:)"
    ]
   },
+  "s:So8NSBundleC10FoundationE10identifierABSgSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(identifier: String)",
+   "title": [
+    "NSBundle",
+    "init(identifier:)"
+   ]
+  },
+  "s:So8NSBundleC10FoundationE11resourceURLAC0D0VSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var resourceURL: URL? { get }",
+   "title": [
+    "NSBundle",
+    "resourceURL"
+   ]
+  },
   "s:So8NSBundleC10FoundationE13allFrameworksSayABGvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -326211,6 +326400,24 @@
     "localizedInfoDictionary"
    ]
   },
+  "s:So8NSBundleC10FoundationE3URLABSgAcDV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(URL url: URL)",
+   "title": [
+    "NSBundle",
+    "init(URL:)"
+   ]
+  },
+  "s:So8NSBundleC10FoundationE3forAByXlXp_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(for aClass: AnyClass)",
+   "title": [
+    "NSBundle",
+    "init(for:)"
+   ]
+  },
   "s:So8NSBundleC10FoundationE3url11forResource13withExtension12subdirectory12localizationAC3URLVSgSSSg_A3LtF": {
    "access": "public",
    "kind": "swift.method",
@@ -326254,6 +326461,15 @@
    "title": [
     "NSBundle",
     "url(forAuxiliaryExecutable:)"
+   ]
+  },
+  "s:So8NSBundleC10FoundationE3urlABSgAC3URLV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(url: URL)",
+   "title": [
+    "NSBundle",
+    "init(url:)"
    ]
   },
   "s:So8NSBundleC10FoundationE4mainABvpZ": {
@@ -326380,6 +326596,24 @@
    "title": [
     "NSBundle",
     "unload()"
+   ]
+  },
+  "s:So8NSBundleC10FoundationE8forClassAByXlXp_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(forClass aClass: AnyClass)",
+   "title": [
+    "NSBundle",
+    "init(forClass:)"
+   ]
+  },
+  "s:So8NSBundleC10FoundationE9bundleURLAC0D0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var bundleURL: URL { get }",
+   "title": [
+    "NSBundle",
+    "bundleURL"
    ]
   },
   "s:So8NSBundleC10FoundationE9preflightyyKF": {

@@ -593,7 +593,7 @@ extension NSApplication {
     /// Register this process with the window server (name + bundle id) and
     /// publish the main menu.  Called from `run()` on first launch.
     public func _wsRegister() {
-        let info = NSBundle.mainBundle().infoDictionary()
+        let info = NSBundle.mainBundle().infoDictionaryValue()
         var name = "App"
         var bid = ""
         if let n = info?.objectForKey(NSString(utf8String: "CFBundleName")) as? NSString { name = String(cString: n.utf8String!) }

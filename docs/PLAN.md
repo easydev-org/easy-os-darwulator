@@ -4579,3 +4579,20 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 97.7%（15,996/16,367，apple-only 371，ours-only 2,147，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.3%；host 82/82；oracle 12/12；
   ABI 基线 45,710 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.9y — 类体重构 Batch F：NSBundle 属性化 + coder 初始化器 + NSCalendar/NSIndexSet/NSKeyValueObservedChange（Foundation 97.9%）
+
+- `Foundation.swift`：`NSBundle.bundleIdentifier`/`infoDictionary`/`bundlePath`/`resourcePath`/`bundleURL`/
+  `resourceURL`/`isLoaded`/`executablePath` 属性化（保留 `infoDictionaryValue()`/`bundlePathCString()` 等
+  ObjC 访问器）；`NSCalendar.firstWeekday` 属性化（保留 `firstWeekdayValue()`）。
+- `FoundationSurfaceP28.swift`：新增 `NSBundle.init(URL:)`/`init(url:)`/`init(identifier:)`/`init(for:)`/
+  `init(forClass:)`，`NSIndexSet`/`NSString`/`NSMutableArray`/`NSMutableDictionary`/`NSMutableSet`/
+  `NSMutableOrderedSet`/`NSNotification.init(coder:)`，`NSCalendar.current`/`init(coder:)`，
+  `NSIndexSet.indexes(...)` 3 个变体，`NSKeyValueObservedChange.kind`/`newValue`/`oldValue`。
+- `NSArray`/`NSSet`/`NSOrderedSet`/`NSData`/`NSDictionary`/`NSNull` 的 `init(coder:)` 与既有 extension 初始化器
+  冲突或需 `override`，未生成。
+- 同步更新 swift/ 与 tests/ 调用点、重建 UI 栈与测试 Mach-O。
+- 共 +42 符号（Foundation common 15,974 → 16,025，apple-only 393 → 342，ours-only 2,147 → 2,157）。
+- Conformance：**Foundation 97.9%（16,025/16,367，apple-only 342，ours-only 2,157，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.3%；host 82/82；oracle 12/12；
+  ABI 基线 45,736 符号；缺失顶层类型 0；全部门禁 PASS。

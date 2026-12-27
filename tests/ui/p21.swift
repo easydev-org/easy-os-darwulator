@@ -62,12 +62,12 @@ struct P21Test {
             && ensureFile(appPath + "/Contents/MacOS/Demo", "bin")
         _ = seeded
         let bundle = NSBundle(path: appPath)
-        let bid = bundle.bundleIdentifier()
-        let info = bundle.infoDictionary()
+        let bid = bundle.bundleIdentifier
+        let info = bundle.infoDictionaryValue()
         let bname = info?.objectForKey(NSString(utf8String: "CFBundleName")) as? NSString
         let bver = bundle.objectForInfoDictionaryKey(NSString(utf8String: "CFBundleShortVersionString")) as? NSString
         let resPath = bundle.pathForResource(NSString(utf8String: "hello"), ofType: NSString(utf8String: "txt"))
-        let exePath = bundle.executablePath()
+        let exePath = bundle.executablePathCString()
         print("bundle=bid=\(bid.map { String(cString: $0.utf8String!) } ?? "") name=\(bname.map { String(cString: $0.utf8String!) } ?? "") ver=\(bver.map { String(cString: $0.utf8String!) } ?? "") res=\(resPath.map { String(cString: $0) } ?? "nil") exe=\(exePath.map { String(cString: $0) } ?? "nil")")
 
         // ---- NSWorkspace launch / runningApplications ----

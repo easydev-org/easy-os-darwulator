@@ -2610,8 +2610,10 @@ extension NSBundle {
         _nsbMain = m
         return m
     }
-    @objc(bundlePath) public func bundlePath() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_rootPath)!) }
-    @objc(resourcePath) public func resourcePath() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_resourcesPath)!) }
+    @objc public var bundlePath: String { return _rootPath }
+    @objc public var resourcePath: String? { return _resourcesPath }
+    @objc(bundlePathCString) public func bundlePathCString() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_rootPath)!) }
+    @objc(resourcePathCString) public func resourcePathCString() -> UnsafePointer<CChar>? { return UnsafePointer(dw_strdup(_resourcesPath)!) }
     @objc(pathForResource:) public func pathForResource(_ name: NSString) -> UnsafePointer<CChar>? {
         let p = _resourcesPath + "/" + String(cString: name.utf8String!)
         return UnsafePointer(dw_strdup(p)!)
@@ -4364,8 +4366,8 @@ public class NSCalendar: NSObject {
         calendar.timeZone = TimeZone(secondsFromGMT: seconds)
     }
     @objc public func timeZoneOffset() -> Int { return calendar.timeZone.secondsFromGMT }
-    @objc public func setFirstWeekday(_ d: Int) { calendar.firstWeekday = d }
-    @objc public func firstWeekday() -> Int { return calendar.firstWeekday }
+    @objc public var firstWeekday: Int { get { return calendar.firstWeekday } set { calendar.firstWeekday = newValue } }
+    @objc public func firstWeekdayValue() -> Int { return calendar.firstWeekday }
 
     /// `components(_:from:)` — unit mask bits: 0x02 era, 0x04 year, 0x08 month,
     /// 0x10 day, 0x20 hour, 0x40 minute, 0x80 second, 0x200 weekday, 0x1000 weekOfYear.
@@ -8329,12 +8331,31 @@ extension NSUserDefaults {
 // ---- NSBundle helpers ----
 
 extension NSBundle {
-    @objc public func bundleIdentifier() -> NSString? {
-        if let b = _loadInfoPlist()?.objectForKey(NSString(utf8String: "CFBundleIdentifier")) as? NSString { return b }
-        return NSString(utf8String: "org.darwulator.bundle")
+    @objc public var bundleIdentifier: String? {
+        if let b = _loadInfoPlist()?.objectForKey(NSString(utf8String: "CFBundleIdentifier")) as? NSString {
+            if let p = b.utf8String { return String(cString: p) }
+        }
+        return "org.darwulator.bundle"
     }
-    @objc public func infoDictionary() -> NSDictionary? {
-        if let d = _loadInfoPlist() { return d }
+    @objc public var infoDictionary: [String : Any]? {
+        let d = NSMutableDictionary()
+        if let pl = _loadInfoPlist() {
+            for k in pl.allKeysArray().allObjectsSwift() {
+                if let ks = k as? NSString, let s = ks.utf8String, let v = pl.objectForKey(ks) { d.setObject(v, forKey: ks) }
+            }
+        } else {
+            d.setObject(NSString(utf8String: "darwulator"), forKey: NSString(utf8String: "CFBundleName"))
+            d.setObject(NSString(utf8String: "1.0"), forKey: NSString(utf8String: "CFBundleShortVersionString"))
+            d.setObject(NSString(utf8String: "org.darwulator.bundle"), forKey: NSString(utf8String: "CFBundleIdentifier"))
+        }
+        var out: [String: Any] = [:]
+        for k in d.allKeysArray().allObjectsSwift() {
+            if let ks = k as? NSString, let s = ks.utf8String { out[String(cString: s)] = d.objectForKey(ks) as Any }
+        }
+        return out
+    }
+    @objc public func infoDictionaryValue() -> NSDictionary? {
+        if let pl = _loadInfoPlist() { return pl }
         let d = NSMutableDictionary()
         d.setObject(NSString(utf8String: "darwulator"), forKey: NSString(utf8String: "CFBundleName"))
         d.setObject(NSString(utf8String: "1.0"), forKey: NSString(utf8String: "CFBundleShortVersionString"))
@@ -8342,7 +8363,7 @@ extension NSBundle {
         return d
     }
     @objc public func objectForInfoDictionaryKey(_ key: NSString) -> NSObject? {
-        return infoDictionary()?.objectForKey(key)
+        return infoDictionaryValue()?.objectForKey(key)
     }
     @objc public func URLForResource(_ name: NSString, withExtension ext: NSString?) -> NSURL? {
         guard let p = pathForResource(name, ofType: ext) else { return nil }
@@ -9574,15 +9595,20 @@ extension NSBundle {
         if let v = value { return v }
         return key
     }
-    @objc public func bundleURL() -> NSURL {
-        return NSURL(filePath: _rootPath)
-    }
-    @objc public func resourceURL() -> NSURL? {
-        return NSURL(filePath: _resourcesPath)
-    }
+    public var bundleURL: URL { return URL(fileURLWithPath: _rootPath) }
+    public var resourceURL: URL? { return URL(fileURLWithPath: _resourcesPath) }
+    @objc public func bundleURLValue() -> NSURL { return NSURL(filePath: _rootPath) }
+    @objc public func resourceURLValue() -> NSURL? { return NSURL(filePath: _resourcesPath) }
     @objc public func load() -> Int32 { return 1 }
-    @objc public func isLoaded() -> Int32 { return 0 }
-    @objc public func executablePath() -> UnsafePointer<CChar>? {
+    @objc public var isLoaded: Bool { return false }
+    @objc public var executablePath: String? {
+        if let pl = _loadInfoPlist(), let e = pl.objectForKey(NSString(utf8String: "CFBundleExecutable")) as? NSString {
+            let p = _contentsPath + "/MacOS/" + String(cString: e.utf8String!)
+            if p.withCString({ dw_fs_exists($0) }) != 0 { return p }
+        }
+        return dw_argv(0).map { String(cString: $0) }
+    }
+    @objc public func executablePathCString() -> UnsafePointer<CChar>? {
         if let pl = _loadInfoPlist(), let e = pl.objectForKey(NSString(utf8String: "CFBundleExecutable")) as? NSString {
             let p = _contentsPath + "/MacOS/" + String(cString: e.utf8String!)
             if p.withCString({ dw_fs_exists($0) }) != 0 { return UnsafePointer(dw_strdup(p)!) }

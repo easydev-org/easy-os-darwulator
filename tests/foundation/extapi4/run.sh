@@ -22,7 +22,7 @@ strfile2=true
 uuid=12345678-9abc-def0-1234-56789abcdef0 bad=true true
 ip=2 2 5 rm=1 add=9 eq=1
 loc=en_US 1 v 5
-bundle=/ 1 0 k
+bundle=/ 1 false k
 EXP
 )"
 if [ "$out" = "$want" ]; then echo "PHASE1_EXTAPI4_PASS"; else echo "PHASE1_EXTAPI4_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi

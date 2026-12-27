@@ -194,7 +194,7 @@ struct App {
 
         let bundle = NSBundle.mainBundle()
         let res = bundle.pathForResource(NSString(utf8String: "Info.plist"))
-        print("bundle=\(String(cString: bundle.bundlePath()!)) \(res != nil)")
+        print("bundle=\(String(cString: bundle.bundlePathCString()!)) \(res != nil)")
 
         // ---- Swift value types (Date/UUID/Data/URL) + NSThread/NSException/NSCharacterSet/NSNumberFormatter ----
         let vd1 = Date(timeIntervalSince1970: 1000)

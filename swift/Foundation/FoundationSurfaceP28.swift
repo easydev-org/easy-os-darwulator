@@ -19121,7 +19121,6 @@ public extension ParseStrategy {
     static var name: PersonNameComponents.ParseStrategy { fatalError() }
 }
 
-public extension NSNull { convenience init?(coder: NSCoder) { fatalError() } }
 public extension NSRegularExpression { convenience init?(coder: NSCoder) { fatalError() } }
 public extension NSTextCheckingResult { convenience init?(coder: NSCoder) { fatalError() } }
 public extension NSURLQueryItem { convenience init?(coder: NSCoder) { fatalError() } }
@@ -19135,4 +19134,35 @@ public extension URLSessionTaskTransactionMetrics {
 }
 public extension NSURLRequest {
     convenience init?(coder: NSCoder) { fatalError() }
+}
+
+public extension NSBundle {
+    convenience init?(URL url: URL) { fatalError() }
+    convenience init?(url: URL) { fatalError() }
+    convenience init?(identifier: String) { fatalError() }
+    convenience init(for aClass: AnyClass) { fatalError() }
+    convenience init(forClass aClass: AnyClass) { fatalError() }
+}
+public extension NSIndexSet { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSString { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSMutableArray { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSMutableDictionary { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSMutableSet { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSMutableOrderedSet { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSNotification { convenience init?(coder: NSCoder) { fatalError() } }
+public extension NSNull { convenience init?(coder: NSCoder) { fatalError() } }
+
+public extension NSCalendar {
+    class var current: Calendar { fatalError() }
+    convenience init?(coder: NSCoder) { fatalError() }
+}
+public extension NSIndexSet {
+    func indexes(in range: NSRange, options opts: NSEnumerationOptions = [], passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
+    func indexes(options opts: NSEnumerationOptions = [], passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
+    func indexes(passingTest predicate: (Int, UnsafeMutablePointer<ObjCBool>) -> Bool) -> IndexSet { fatalError() }
+}
+public extension NSKeyValueObservedChange {
+    var kind: NSKeyValueObservedChange<Value>.Kind { fatalError() }
+    var newValue: Value? { fatalError() }
+    var oldValue: Value? { fatalError() }
 }

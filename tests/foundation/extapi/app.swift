@@ -100,7 +100,7 @@ struct App {
 
         // ---- NSBundle extras ----
         let b = NSBundle.mainBundle()
-        print("bundle=\(String(cString: b.bundleIdentifier()!.utf8String!)) \(String(cString: b.infoDictionary()!.stringForKey(NSString(utf8String: "CFBundleName"))!.utf8String!)) \(String(cString: b.objectForInfoDictionaryKey(NSString(utf8String: "CFBundleShortVersionString"))!.className().utf8String!)) res=\(b.URLForResource(NSString(utf8String: "nope"), withExtension: NSString(utf8String: "txt")) == nil)")
+        print("bundle=\(String(cString: b.bundleIdentifier!.utf8String!)) \(String(cString: b.infoDictionaryValue()!.stringForKey(NSString(utf8String: "CFBundleName"))!.utf8String!)) \(String(cString: b.objectForInfoDictionaryKey(NSString(utf8String: "CFBundleShortVersionString"))!.className().utf8String!)) res=\(b.URLForResource(NSString(utf8String: "nope"), withExtension: NSString(utf8String: "txt")) == nil)")
 
         // ---- NSFileManager URL helpers ----
         let fm = NSFileManager.defaultManager()
