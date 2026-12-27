@@ -4898,3 +4898,108 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - 新增 `AppKitSurfaceP29.swift`：从 Apple 记录的 AppKit surface 自动生成剩余缺失成员桩（属性/方法/静态常量/类型别名），跳过与现有实现冲突或扩展无法覆盖的成员（`init(coder:)`/`init(frame:)` 等初始化器、已被现有扩展定义的属性/方法）。
 - Conformance：**AppKit 97.0%（13,716/14,135，apple-only 419，drifts 125）**；Foundation 100.0%（16,363/16,367，drifts 0）；Combine/SwiftUI/SwiftUICore 100%；TOTAL 92.8%（111,504/120,154）；`baseline-drifts=1729 new=0 fixed=1477`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 46,366 符号。
+
+# 后续计划 — 收官路线（P27.10x+，基线 `1b70a67`）
+
+基线（P27.10w）：Foundation **100.0%**（16,363/16,367，4 apple-only，drifts **0**）、
+Combine/SwiftUI/SwiftUICore 100%、AppKit **97.0%**（13,716/14,135，419 apple-only，125 drifts）、
+TOTAL **92.8%**（111,504/120,154）；缺失顶层类型 0；21/21 Apple-SDK 客户端 100%；
+host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI 基线 46,366。
+
+收官判定（全部满足）：Foundation 100% 且 drifts 0；Combine 100%；AppKit ≥95%（目标 100%、drifts 0）；
+缺失顶层类型 0；`new=0`；21/21 Apple-SDK 客户端 100%；host 82/82；oracle 12/12；
+全部门禁 PASS；文档更新并 commit+push。
+
+## 阶段 1 — Foundation 剩余 4 个 apple-only（尝试清零）
+
+| 符号 | 计划 | 风险 / 结论 |
+|---|---|---|
+| `CharacterSet.Element` / `ArrayLiteralElement` | 评估去掉 `OptionSet` 一致性、手动实现 `SetAlgebra`（`Element = Unicode.Scalar`），保留 `rawValue`；`OptionSet` 默认实现改为显式方法 | 需确认现有调用是否依赖 `OptionSet` 的 `init(rawValue:)`/集合运算；编译 + conformance + 测试验证 |
+| `NSData.bytes` | 把 `@objc func bytes()` 改为属性 `var bytes: UnsafeRawPointer`；同步修改内部约 76 处 `.bytes()` 调用点与测试 | ABI 会移除 `bytes()` 符号（属预期修正）；确认 Swift/ObjC 调用点全部更新 |
+| `NSUserNotification.contentImage` | 尝试用 `Any?` 声明并评估桥接归一化能否匹配 `NSImage?`；不可行则保留为文档化的语言/模块限制 | Foundation 模块无法引用 AppKit 的 `NSImage`，且不能反向依赖 AppKit；预计只能归一化或保留 |
+| 目标 | Foundation 覆盖率四舍五入 100.0%，apple-only 尽量降到 0/1，drifts 保持 0 | 若 `CharacterSet` 改动破坏 `SetAlgebra`，回退并记录原因 |
+
+## 阶段 2 — AppKit 125 drifts → 0（源码优先，桥接归一化兜底）
+
+**A. 源码可直接对齐（优先）**
+- `NSApplication` / `NSWindow` / `NSMenu` / `NSTableView` / `NSOutlineView` / `NSCollectionView` /
+  `NSComboBox` / `NSToolbar` / `NSSearchField` / `NSText` / `NSTokenField` 的 delegate/datasource
+  属性改为对应 `(any XxxDelegate)?`。
+- `NSOutlineViewDelegate`、`NSTableViewDelegate` 继承 `NSControlTextEditingDelegate`。
+- `NSLayoutConstraint.Priority` 改为 `RawRepresentable` struct（`Float` rawValue，含
+  `required/defaultHigh/defaultLow` 与运算符），同步 `NSLayoutConstraint.priority`、
+  `NSSplitViewItem.holdingPriority`。
+- `NSView` 的 8 个 anchor 属性改为 `NSLayoutXAxisAnchor` / `NSLayoutYAxisAnchor` / `NSLayoutDimension`。
+- `NSImageRep.draw()`/`draw(at:)`/`draw(in:)` 返回 `Bool`；`NSColor.getRed` 返回 `Void`；
+  `NSColor.blended/highlight/shadow` 改可选返回。
+- `NSAlert.buttons: [NSButton]`、`NSAlert.runModal()` / `NSSavePanel.runModal()` 返回
+  `NSApplication.ModalResponse`（`CustomStringConvertible` 保持打印输出不变）。
+- `NSWorkspace.activateFileViewerSelecting` 返回 `Void`、`recycle` 返回 `[URL: URL]`、
+  `notificationCenter` 类型对齐。
+- `NSStackView.edgeInsets: NSEdgeInsets`；`NSPasteboard.name/types`、`NSColor.colorSpaceName`、
+  `NSImageRep.colorSpaceName`、`NSScreen.deviceDescription` 对齐类型。
+- 逐项处理 optionality 差异（`NSWindow.contentView/title`、`NSDocument.undoManager/displayName`、
+  `NSEvent.characters`、`NSViewController.title/representedObject/presentedViewControllers` 等），
+  同步调整测试可选链。
+
+**B. ObjC 存储表示桥接归一化（源码保持行为，conformance 增加规则）**
+- `Selector?` 以 `String?` 存储（`action`/`doubleAction` 系列）。
+- 枚举/选项集以 `Int` 存储（`styleMask`、`orientation`、`distribution`、`state`、`alertStyle`、
+  `bezelStyle`、`imagePosition`、`level`、`displayMode` 等）——测试输出依赖数值打印，不改源码。
+- `NSDraggingInfo` 以 class 实现、协议继承关系差异等。
+- 目标：drifts 0，且 `new=0`、测试输出不变。
+
+## 阶段 3 — AppKit 419 apple-only 收敛
+
+按类别推进（当前统计：`init` 149、`backgroundColor` 12、`constraint` 11、`rulerView` 9、
+`customizationLabel` 8、其余为 tag/delegate/menu/splitView 等）：
+1. **可安全新增的成员**：`rulerView` 系列、`splitView` 系列、`customizationLabel`、`tag`、
+   `selectedObjects`、`performKeyEquivalent`、`validRequestor` 等——直接补到类/协议扩展；
+   与父类扩展冲突则移入子类类体或用 `@objc dynamic` 声明。
+2. **初始化器（149 个）**：优先补 `convenience init` 与带独立标签的 `init`；`init(coder:)`/
+   `init(frame:)` 等与现有实现/隐式初始化器冲突的，改为类体内 `override`/`required` 声明，
+   或保留为归一化差异。
+3. **`NSEvent.EventType` 9 个 case**：从 SDK 头文件 `NSEvent.h` 取真实 raw value 后补全。
+4. **`Preview` 宏**：在 AppKit 声明 `@freestanding(declaration) macro Preview(...)` +
+   `PreviewTrait`/`PreviewMacroBodyBuilder` 桩类型。
+5. **`NSView.Invalidating.init(wrappedValue:_:_:)` 9 个泛型初始化器**：按 Apple surface 的
+   泛型约束逐条实现。
+6. **`NSColor`/`NSImage`/`NSSound.Representation`**：尝试 opaque typealias；语言不支持则
+   conformance 归一化。
+
+## 阶段 4 — 提升 TOTAL coverage（92.8% → 接近 100%）
+
+- 先运行完整 conformance 表，列出 Foundation/AppKit 之外覆盖率 <100% 的模块
+  （CoreGraphics、QuartzCore、Metal、CoreText、UniformTypeIdentifiers、UserNotifications、
+  OSLog、Observation 等），量化缺口。
+- 复用 P27.6/P27.10w 方法：按模块生成缺失顶层类型 + 嵌套类型 + 成员桩（跳过冲突初始化器），
+  逐模块编译、裁剪、跑测试。
+- 优先处理缺口最大的模块；每模块完成即跑 conformance + 对应 E2E。
+
+## 阶段 5 — 收官验证与交付
+
+每个里程碑固定流程：
+1. 重建 Foundation/UI（`swift/Foundation/build.sh`、`swift/build_ui.sh`）。
+2. 同步 `lib*.dylib`/`*.swiftmodule`/`*.swiftdoc`/`*.swiftsourceinfo` 到 `tests/foundation`、
+   `tests/ui/libs`、`tests/metal/libs`、`tests/text/libs`、`tests/swiftlibs`。
+3. 重建 UI 依赖 Mach-O（`/root/rebuild_all_ui.sh`、`/root/rebuild_p22cd.sh`）与测试
+   （`/disks/work/rebuild_tests.sh`）。
+4. `bash tests/abi/gen_symbolgraphs.sh` → `DW_ABI_REGEN=1 bash tests/abi/run.sh` →
+   `DW_ORACLE_REGEN=1 python3 tests/abi/apple_symbol_gate.py`。
+5. 全量门禁：`tests/run_all.sh`、`tests/oracle/run.sh`、`dual_run_gate.py`、
+   `run_dual_our.sh`、`apple_layout_gate.py`、`symleak.py`、`apple_symbol_gate.py`、
+   `conformance.py`。
+6. 更新 `docs/PLAN.md` → commit（`easyos <easyos@localhost>`）→ 单独 push →
+   确认 `git status --short` 为空。
+
+## 建议执行顺序
+
+1. 阶段 2A（AppKit 源码可对齐项）→ 快速降低 drifts；
+2. 阶段 1（Foundation 4 个 apple-only）；
+3. 阶段 2B（桥接归一化收尾 drifts → 0）；
+4. 阶段 3（AppKit 419 → 尽可能 0）；
+5. 阶段 4（其他模块 TOTAL coverage）；
+6. 阶段 5 收官。
+
+风险控制：所有改动以“不破坏 host 82/82 与既有测试输出”为前提；凡是改变测试打印值/ABI 的
+改动，先单独小批量验证再提交。
