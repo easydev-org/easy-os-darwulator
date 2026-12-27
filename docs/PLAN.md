@@ -4807,3 +4807,19 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - FoundationSurfaceP28.swift: NSDictionary.Iterator nested class gets Element = (key: Any, value: Any); added CGRectEdge = UInt32 shim and NSRectEdge.init(rectEdge:) (+2 symbols).
 - Note: NSUserNotification.contentImage needs NSImage (not visible in Foundation module); NSMutable* init(coder:)/init(objects:count:)/subscript still blocked by non-@objc initializer in parent extension (reproduced with minimal sample).
 - Conformance: Foundation 99.5% (16,291/16,367, apple-only 76, ours-only 2,167, drifts 106, baseline-drifts 1729 new 0 fixed 1365); TOTAL 92.6%; host 82/82; oracle 12/12; ABI baseline 46,003 symbols; missing top-level types 0; all gates PASS.
+
+## P27.10r — 类体重构 Batch H：NSArray/NSSet/NSOrderedSet/NSDictionary/NSData/NSPredicate coder 初始化器 + NSMutable* 重写 + 类体 subscript（Foundation 99.6%）
+
+- `Foundation.swift`：把 `NSArray`/`NSNSSet`/`NSOrderedSet`/`NSDictionary`/`NSData`/`NSPredicate` 的 `init?(coder:)` 与
+  `init(objects:count:)`/`init(contentsOfURL:)` 移入类体（`@objc public init?(coder:)` 返回 nil，父类 convenience 构造器
+  委托 `self.init()`）；`NSCompoundPredicate`/`NSComparisonPredicate` 加上 `override init?(coder:)`
+  （`NSComparisonPredicate` 的 `leftExpression`/`rightExpression` 给默认值以便 super.init）；
+  `NSMutableArray`/`NSMutableDictionary`/`NSMutableSet`/`NSMutableOrderedSet` 补 `override init?(coder:)` 与
+  `init(objects:count:)`/`init?(contentsOfURL:)`（经 `self.init(coder:)` 委托）。
+- 同时把 `NSArray`/`NSOrderedSet` 的 `subscript(idx: Int) -> Any` 移入类体（`NSMutable*` 用 `override`），
+  `NSDictionary`/`NSMutableDictionary` 的 `subscript(key:)` 因 `@objc` 不能命名 selector 且类型 `any NSCopying`
+  不可表达，仍未生成（-1 项）。
+- 共 +13 符号（Foundation common 16,291 → 16,304，apple-only 76 → 63）。
+- Conformance：**Foundation 99.6%（16,304/16,367，apple-only 63，ours-only 2,167，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.6%；host 82/82；oracle 12/12；
+  ABI 基线 46,016 符号；缺失顶层类型 0；全部门禁 PASS。

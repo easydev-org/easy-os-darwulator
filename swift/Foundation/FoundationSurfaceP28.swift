@@ -12053,11 +12053,9 @@ public extension NSArray {
     public convenience init?(contentsOf url: URL) { fatalError() }
     public convenience init(contentsOf url: URL, error: ()) throws { fatalError() }
     public convenience init?(contentsOfFile path: String) { fatalError() }
-    public convenience init?(contentsOfURL url: URL) { fatalError() }
     public convenience init(contentsOfURL url: URL, error: ()) throws { fatalError() }
     public convenience init(object anObject: Any) { fatalError() }
     public convenience init(objects elements: Any...) { fatalError() }
-    public convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int) { fatalError() }
     public func isEqual(to otherArray: [Any]) -> Bool { fatalError() }
     public var lastObject: Any? { get { fatalError() } }
     public func map<T, E>(_ transform: (Any) throws(E) -> T) throws(E) -> [T] where E : Error { fatalError() }
@@ -12508,7 +12506,6 @@ public extension NSData {
     public convenience init(contentsOf url: URL, options readOptionsMask: NSData.ReadingOptions) throws { fatalError() }
     public convenience init(contentsOfFile path: String, options readOptionsMask: NSData.ReadingOptions) throws { fatalError() }
     public convenience init?(contentsOfMappedFile path: String) { fatalError() }
-    public convenience init?(contentsOfURL url: URL) { fatalError() }
     public convenience init(contentsOfURL url: URL, options readOptionsMask: NSData.ReadingOptions) throws { fatalError() }
     public convenience init(data: Data) { fatalError() }
     public var isEmpty: Bool { get { fatalError() } }
@@ -12713,7 +12710,6 @@ public extension NSDictionary {
     public convenience init?(contentsOf url: URL) { fatalError() }
     public convenience init(contentsOf url: URL, error: ()) throws { fatalError() }
     public convenience init?(contentsOfFile path: String) { fatalError() }
-    public convenience init?(contentsOfURL url: URL) { fatalError() }
     public convenience init(contentsOfURL url: URL, error: ()) throws { fatalError() }
     public convenience init(dictionary otherDictionary: [AnyHashable : Any]) { fatalError() }
     public convenience init(dictionary otherDictionary: [AnyHashable : Any], copyItems flag: Bool) { fatalError() }
@@ -13772,7 +13768,6 @@ public extension NSOrderedSet {
     public convenience init(arrayLiteral elements: Any...) { fatalError() }
     public convenience init(object: Any) { fatalError() }
     public convenience init(objects elements: Any...) { fatalError() }
-    public convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int) { fatalError() }
     public convenience init(orderedSet set: NSOrderedSet) { fatalError() }
     public convenience init(orderedSet set: NSOrderedSet, copyItems flag: Bool) { fatalError() }
     public convenience init(orderedSet set: NSOrderedSet, range: NSRange, copyItems flag: Bool) { fatalError() }
@@ -14112,7 +14107,6 @@ public extension NSSet {
     public convenience init(arrayLiteral elements: Any...) { fatalError() }
     public convenience init(object: Any) { fatalError() }
     public convenience init(objects elements: Any...) { fatalError() }
-    public convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int) { fatalError() }
     public convenience init(set: Set<AnyHashable>) { fatalError() }
     public convenience init(set: Set<AnyHashable>, copyItems flag: Bool) { fatalError() }
     public func intersects(_ otherSet: Set<AnyHashable>) -> Bool { fatalError() }
@@ -19629,11 +19623,6 @@ public extension NSOrderedSet {
     func removeObserver(_ observer: NSObject, forKeyPath keyPath: String, context: UnsafeMutableRawPointer?) { fatalError() }
 }
 
-public extension NSArray { convenience init?(coder: NSCoder) { fatalError() } }
-public extension NSSet { convenience init?(coder: NSCoder) { fatalError() } }
-public extension NSOrderedSet { convenience init?(coder: NSCoder) { fatalError() } }
-public extension NSDictionary { convenience init?(coder: NSCoder) { fatalError() } }
-public extension NSData { convenience init?(coder: NSCoder) { fatalError() } }
 
 public extension NSMutableData {
     convenience init?(capacity: Int) { fatalError() }

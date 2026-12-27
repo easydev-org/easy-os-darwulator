@@ -271,6 +271,13 @@ extension NSNumber {
 @objc(NSArray)
 public class NSArray: NSObject {
     var cf: UnsafeRawPointer?
+    public subscript(idx: Int) -> Any {
+        get { return objectAt(idx) as Any }
+        set { }
+    }
+    @objc public init?(coder: NSCoder) { super.init(); return nil }
+    public convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int) { self.init() }
+    public convenience init?(contentsOfURL url: URL) { self.init() }
 
     @objc public override init() {
         super.init()
@@ -340,6 +347,8 @@ public class NSArray: NSObject {
 @objc(NSDictionary)
 public class NSDictionary: NSObject {
     var cf: UnsafeRawPointer?
+    @objc public init?(coder: NSCoder) { super.init(); return nil }
+    public convenience init?(contentsOfURL url: URL) { self.init() }
     /// Non-CF NSObjects (NSError, NSPredicate, ...) stored by key string.
     var extras: [String: NSObject] = [:]
 
@@ -426,6 +435,7 @@ public class NSDictionary: NSObject {
 @objc(NSData)
 public class NSData: NSObject {
     var cf: UnsafeRawPointer?
+    @objc public init?(coder: NSCoder) { super.init(); return nil }
 
     @objc(initWithBytes:length:) public init(bytes: UnsafePointer<UInt8>?, count: Int) {
         super.init()
@@ -2441,11 +2451,20 @@ public func dw_foundation_json_dict_strfield(_ d: UnsafeRawPointer?, _ key: Unsa
 @objc(NSMutableArray)
 public class NSMutableArray: NSArray {
     @objc public override init() { super.init() }
+    @objc public override init?(coder: NSCoder) { super.init(coder: coder) }
+    public override subscript(idx: Int) -> Any {
+        get { return objectAt(idx) as Any }
+        set { }
+    }
+    public convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int) { self.init(coder: NSCoder())! }
+    public convenience init?(contentsOfURL url: URL) { self.init(coder: NSCoder()) }
 }
 
 @objc(NSMutableDictionary)
 public class NSMutableDictionary: NSDictionary {
     @objc public override init() { super.init() }
+    @objc public override init?(coder: NSCoder) { super.init(coder: coder) }
+    public convenience init?(contentsOfURL url: URL) { self.init(coder: NSCoder()) }
 }
 
 @objc(NSMutableData)
@@ -2491,6 +2510,8 @@ public class NSMutableData: NSData {
 @objc(NSSet)
 public class NSSet: NSObject {
     var items: [NSObject] = []
+    @objc public init?(coder: NSCoder) { super.init(); return nil }
+    public convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int) { self.init() }
     @objc public override init() { super.init() }
     @objc public class func setWithArray(_ a: NSArray) -> NSSet {
         let s = NSSet()
@@ -2524,6 +2545,8 @@ public class NSSet: NSObject {
 @objc(NSMutableSet)
 public class NSMutableSet: NSSet {
     @objc public override init() { super.init() }
+    @objc public override init?(coder: NSCoder) { super.init(coder: coder) }
+    public convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int) { self.init(coder: NSCoder())! }
 }
 
 @objc(NSEnumerator)
@@ -5020,6 +5043,7 @@ func _pEqual(_ l: _PVal, _ r: _PVal, _ ci: Bool) -> Bool {
 
 @objc(NSPredicate)
 public class NSPredicate: NSObject {
+    @objc public init?(coder: NSCoder) { super.init(); return nil }
     var root: _PVal = .bool(true)
     var ctx: _PredContext = _PredContext()
     var formatString: String = ""
@@ -5062,6 +5086,7 @@ public class NSPredicate: NSObject {
 
 @objc(NSCompoundPredicate)
 public class NSCompoundPredicate: NSPredicate {
+    @objc public override init?(coder: NSCoder) { super.init(coder: coder) }
     // 0 = And, 1 = Or, 2 = Not
     public var kind: Int = 0
     public var subpredicates: [NSPredicate] = []
@@ -5612,6 +5637,12 @@ public class NSMutableAttributedString: NSAttributedString {
 @objc(NSOrderedSet)
 public class NSOrderedSet: NSObject {
     public var items: [NSObject] = []
+    public subscript(idx: Int) -> Any {
+        get { return objectAtIndex(idx) as Any }
+        set { }
+    }
+    @objc public init?(coder: NSCoder) { super.init(); return nil }
+    public convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int) { self.init() }
 
     @objc public override init() { super.init() }
     public init(array: [NSObject]) {
@@ -5676,6 +5707,12 @@ public class NSOrderedSet: NSObject {
 @objc(NSMutableOrderedSet)
 public class NSMutableOrderedSet: NSOrderedSet {
     @objc public override init() { super.init() }
+    @objc public override init?(coder: NSCoder) { super.init(coder: coder) }
+    public override subscript(idx: Int) -> Any {
+        get { return objectAtIndex(idx) as Any }
+        set { }
+    }
+    public convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int) { self.init(coder: NSCoder())! }
     @objc public func addObject(_ o: NSObject) { appendUnique(o) }
     @objc public func addObjects(_ a: NSArray) {
         for i in 0..<a.count() { if let o = a.objectAt(i) { appendUnique(o) } }
@@ -9892,8 +9929,9 @@ public enum NSComparisonPredicateOperator: Int {
 
 @objc(NSComparisonPredicate)
 public class NSComparisonPredicate: NSPredicate {
-    public var leftExpression: NSExpression
-    public var rightExpression: NSExpression
+    @objc public override init?(coder: NSCoder) { super.init(coder: coder) }
+    public var leftExpression: NSExpression = NSExpression()
+    public var rightExpression: NSExpression = NSExpression()
     public var op: Int = 4 // NSComparisonPredicateOperator raw value
     public var options: Int = 0
 

@@ -16,7 +16,6 @@ extension NSArray: RandomAccessCollection {
     public typealias Index = Int
     public var startIndex: Int { 0 }
     public var endIndex: Int { count() }
-    public subscript(i: Int) -> Any { objectAt(i) as Any }
 }
 extension NSDictionary: Collection {
     public func makeIterator() -> NSDictionary.Iterator { fatalError() }
@@ -46,7 +45,6 @@ extension NSOrderedSet: RandomAccessCollection {
     public typealias Index = Int
     public var startIndex: Int { 0 }
     public var endIndex: Int { count() }
-    public subscript(i: Int) -> Any { objectAtIndex(i) as Any }
 }
 extension NSIndexSet: Collection {
     public typealias Element = Int

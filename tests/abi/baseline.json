@@ -154179,6 +154179,15 @@
     "init()"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSArray(im)initWithCoder:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "@objc init?(coder: NSCoder)",
+   "title": [
+    "NSArray",
+    "init(coder:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSArray(im)numberAt:": {
    "access": "public",
    "kind": "swift.method",
@@ -154805,6 +154814,15 @@
     "evaluateWithObject(_:)"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSComparisonPredicate(im)initWithCoder:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init?(coder: NSCoder)",
+   "title": [
+    "NSComparisonPredicate",
+    "init(coder:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSComparisonPredicate(im)leftExpressionValue": {
    "access": "public",
    "kind": "swift.method",
@@ -154874,6 +154892,15 @@
    "title": [
     "NSCompoundPredicate",
     "evaluateWithObject(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSCompoundPredicate(im)initWithCoder:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init?(coder: NSCoder)",
+   "title": [
+    "NSCompoundPredicate",
+    "init(coder:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSCondition": {
@@ -155003,6 +155030,15 @@
    "title": [
     "NSData",
     "init(bytes:count:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSData(im)initWithCoder:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "@objc init?(coder: NSCoder)",
+   "title": [
+    "NSData",
+    "init(coder:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSData(im)initWithContentsOfFile:": {
@@ -155785,6 +155821,15 @@
    "title": [
     "NSDictionary",
     "init()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSDictionary(im)initWithCoder:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "@objc init?(coder: NSCoder)",
+   "title": [
+    "NSDictionary",
+    "init(coder:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSDictionary(im)numberForKey:": {
@@ -157835,6 +157880,15 @@
     "init()"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSMutableArray(im)initWithCoder:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init?(coder: NSCoder)",
+   "title": [
+    "NSMutableArray",
+    "init(coder:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSMutableAttributedString": {
    "access": "public",
    "kind": "swift.class",
@@ -157937,6 +157991,15 @@
    "title": [
     "NSMutableDictionary",
     "init()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableDictionary(im)initWithCoder:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init?(coder: NSCoder)",
+   "title": [
+    "NSMutableDictionary",
+    "init(coder:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSMutableIndexSet": {
@@ -158045,6 +158108,15 @@
     "init()"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSMutableOrderedSet(im)initWithCoder:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init?(coder: NSCoder)",
+   "title": [
+    "NSMutableOrderedSet",
+    "init(coder:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSMutableOrderedSet(im)insertObject:atIndex:": {
    "access": "public",
    "kind": "swift.method",
@@ -158123,6 +158195,15 @@
    "title": [
     "NSMutableSet",
     "init()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableSet(im)initWithCoder:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init?(coder: NSCoder)",
+   "title": [
+    "NSMutableSet",
+    "init(coder:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSMutableString": {
@@ -159236,6 +159317,15 @@
     "init()"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSOrderedSet(im)initWithCoder:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "@objc init?(coder: NSCoder)",
+   "title": [
+    "NSOrderedSet",
+    "init(coder:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSOrderedSet(im)isEqualToOrderedSet:": {
    "access": "public",
    "kind": "swift.method",
@@ -159468,6 +159558,15 @@
    "title": [
     "NSPredicate",
     "init()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSPredicate(im)initWithCoder:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "@objc init?(coder: NSCoder)",
+   "title": [
+    "NSPredicate",
+    "init(coder:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSPredicate(im)predicateFormatValue": {
@@ -160298,6 +160397,15 @@
    "title": [
     "NSSet",
     "init()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSSet(im)initWithCoder:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "@objc init?(coder: NSCoder)",
+   "title": [
+    "NSSet",
+    "init(coder:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSSet(im)objectAt:": {
@@ -190167,15 +190275,6 @@
     "Value"
    ]
   },
-  "s:10Foundation12NSDictionaryC5coderACSgAA7NSCoderC_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "convenience init?(coder: NSCoder)",
-   "title": [
-    "NSDictionary",
-    "init(coder:)"
-   ]
-  },
   "s:10Foundation12NSDictionaryC5count5whereSiSbyp3key_yp5valuet_txYKXE_txYKs5ErrorRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -191419,6 +191518,15 @@
     "remove(_:)"
    ]
   },
+  "s:10Foundation12NSMutableSetC7objects5countACSPyyXlG_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int)",
+   "title": [
+    "NSMutableSet",
+    "init(objects:count:)"
+   ]
+  },
   "s:10Foundation12NSMutableSetC8capacityACSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -191778,15 +191886,6 @@
     "array"
    ]
   },
-  "s:10Foundation12NSOrderedSetC5coderACSgAA7NSCoderC_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "convenience init?(coder: NSCoder)",
-   "title": [
-    "NSOrderedSet",
-    "init(coder:)"
-   ]
-  },
   "s:10Foundation12NSOrderedSetC5count5whereSiSbypxYKXE_txYKs5ErrorRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -192114,7 +192213,7 @@
   "s:10Foundation12NSOrderedSetCyypSicip": {
    "access": "public",
    "kind": "swift.subscript",
-   "sig": "subscript(i: Int) -> Any { get }",
+   "sig": "subscript(idx: Int) -> Any { get set }",
    "title": [
     "NSOrderedSet",
     "subscript(_:)"
@@ -198403,6 +198502,15 @@
     "removeObject(at:)"
    ]
   },
+  "s:10Foundation14NSMutableArrayC13contentsOfURLACSgAA0F0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfURL url: URL)",
+   "title": [
+    "NSMutableArray",
+    "init(contentsOfURL:)"
+   ]
+  },
   "s:10Foundation14NSMutableArrayC13removeObjects2atyAA8IndexSetV_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -198547,6 +198655,15 @@
     "remove(_:)"
    ]
   },
+  "s:10Foundation14NSMutableArrayC7objects5countACSPyyXlG_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int)",
+   "title": [
+    "NSMutableArray",
+    "init(objects:count:)"
+   ]
+  },
   "s:10Foundation14NSMutableArrayC8capacityACSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -198554,6 +198671,15 @@
    "title": [
     "NSMutableArray",
     "init(capacity:)"
+   ]
+  },
+  "s:10Foundation14NSMutableArrayCyypSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "override subscript(idx: Int) -> Any { get set }",
+   "title": [
+    "NSMutableArray",
+    "subscript(_:)"
    ]
   },
   "s:10Foundation14NSNotificationC4NameV": {
@@ -235042,6 +235168,15 @@
     "init(sharedKeySet:)"
    ]
   },
+  "s:10Foundation19NSMutableDictionaryC13contentsOfURLACSgAA0F0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfURL url: URL)",
+   "title": [
+    "NSMutableDictionary",
+    "init(contentsOfURL:)"
+   ]
+  },
   "s:10Foundation19NSMutableDictionaryC13removeObjects7forKeysySayypG_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -235285,6 +235420,15 @@
     "remove(_:)"
    ]
   },
+  "s:10Foundation19NSMutableOrderedSetC7objects5countACSPyyXlG_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(objects: UnsafePointer<AnyObject>, count cnt: Int)",
+   "title": [
+    "NSMutableOrderedSet",
+    "init(objects:count:)"
+   ]
+  },
   "s:10Foundation19NSMutableOrderedSetC8capacityACSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -235319,6 +235463,15 @@
    "title": [
     "NSMutableOrderedSet",
     "sortRange(_:options:usingComparator:)"
+   ]
+  },
+  "s:10Foundation19NSMutableOrderedSetCyypSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "override subscript(idx: Int) -> Any { get set }",
+   "title": [
+    "NSMutableOrderedSet",
+    "subscript(_:)"
    ]
   },
   "s:10Foundation19NSMutableURLRequestC11attributionAA12NSURLRequestC11AttributionOvp": {
@@ -278791,15 +278944,6 @@
     "Index"
    ]
   },
-  "s:10Foundation5NSSetC5coderACSgAA7NSCoderC_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "convenience init?(coder: NSCoder)",
-   "title": [
-    "NSSet",
-    "init(coder:)"
-   ]
-  },
   "s:10Foundation5NSSetC5count5whereSiSbypxYKXE_txYKs5ErrorRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -288841,15 +288985,6 @@
     "init(contentsOfURL:options:)"
    ]
   },
-  "s:10Foundation6NSDataC13contentsOfURLACSgAA0E0V_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "convenience init?(contentsOfURL url: URL)",
-   "title": [
-    "NSData",
-    "init(contentsOfURL:)"
-   ]
-  },
   "s:10Foundation6NSDataC13elementsEqual_2bySbx_Sbs5UInt8V_7ElementQztKXEtKSTRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -290011,15 +290146,6 @@
    "title": [
     "NSData",
     "init(bytes:length:)"
-   ]
-  },
-  "s:10Foundation6NSDataC5coderACSgAA7NSCoderC_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "convenience init?(coder: NSCoder)",
-   "title": [
-    "NSData",
-    "init(coder:)"
    ]
   },
   "s:10Foundation6NSDataC5count5whereSiSbs5UInt8VxYKXE_txYKs5ErrorRzlF": {
@@ -292791,15 +292917,6 @@
     "init(array:)"
    ]
   },
-  "s:10Foundation7NSArrayC5coderACSgAA7NSCoderC_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "convenience init?(coder: NSCoder)",
-   "title": [
-    "NSArray",
-    "init(coder:)"
-   ]
-  },
   "s:10Foundation7NSArrayC5count5whereSiSbypxYKXE_txYKs5ErrorRzlF": {
    "access": "public",
    "kind": "swift.method",
@@ -293127,7 +293244,7 @@
   "s:10Foundation7NSArrayCyypSicip": {
    "access": "public",
    "kind": "swift.subscript",
-   "sig": "subscript(i: Int) -> Any { get }",
+   "sig": "subscript(idx: Int) -> Any { get set }",
    "title": [
     "NSArray",
     "subscript(_:)"
