@@ -5024,3 +5024,11 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - `NSUserNotification.contentImage: Any?` 补齐（conformance 归一化为 `NSImage?`）。
 - Conformance：**Foundation 100.0%（16,367/16,367，apple-only 0，ours-only 2,209，drifts 0）**；AppKit 97.1%（409 apple-only，drifts 0）；Combine/SwiftUI/SwiftUICore 100%；TOTAL 92.8%（111,518/120,154）；`baseline-drifts=1729 new=0 fixed=1602`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 46,346 符号。
+
+## P27.10z — AppKit 剩余成员批次：NSEvent.EventType 补齐 + 便利初始化器（AppKit 97.1% → 97.6%，13,798/14,135）
+
+- `NSEvent.EventType` 补齐 9 个 case：`rotate=18`、`beginGesture=19`、`endGesture=20`、`tabletProximity=24`、`smartMagnify=32`、`quickLook=33`、`pressure=34`、`directTouch=37`、`changeMode=38`（raw value 取自 AppKit `NSEvent.h`）。
+- `NSOutlineView` 4 个通知名（`columnDidMoveNotification`/`columnDidResizeNotification`/`selectionDidChangeNotification`/`selectionIsChangingNotification`）改由 `AppKitSurfaceP28.swift` 中已有定义提供（移除重复声明）。
+- 新增 `AppKitSurfaceP30.swift`（剩余成员桩：可安全新增的属性/方法/类型别名）与 `AppKitSurfaceP31.swift`（63 个便利初始化器：`NSButton`/`NSComboBox`/`NSPopUpButton`/`NSGridView`/`NSTouchBarItem` 等；跳过 `init(coder:)`/`init(frame:)` 及与现有实现冲突的项）。
+- Conformance：**AppKit 97.6%（13,798/14,135，apple-only 337，drifts 0）**；Foundation 100.0%（16,367/16,367，apple-only 0，drifts 0）；Combine/SwiftUI/SwiftUICore 100%；TOTAL 92.9%（111,590/120,154）；`baseline-drifts=1729 new=0 fixed=1602`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 46,418 符号。

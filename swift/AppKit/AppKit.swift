@@ -386,6 +386,8 @@ open class NSEvent: NSObject {
         case appKitDefined = 13, systemDefined = 14, applicationDefined = 15, periodic = 16
         case cursorUpdate = 17, scrollWheel = 22, tabletPoint = 23, otherMouseDown = 25
         case otherMouseUp = 26, otherMouseDragged = 27, gesture = 29, magnify = 30, swipe = 31
+        case rotate = 18, beginGesture = 19, endGesture = 20, tabletProximity = 24
+        case smartMagnify = 32, quickLook = 33, pressure = 34, directTouch = 37, changeMode = 38
     }
 
     public var type: EventType = .leftMouseDown

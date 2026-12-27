@@ -6671,6 +6671,15 @@
     "columnSpacing"
    ]
   },
+  "s:6AppKit10NSGridViewC15numberOfColumns4rowsACSi_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(numberOfColumns columnCount: Int, rows rowCount: Int)",
+   "title": [
+    "NSGridView",
+    "init(numberOfColumns:rows:)"
+   ]
+  },
   "s:6AppKit10NSGridViewC15numberOfColumnsSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -6732,6 +6741,15 @@
    "title": [
     "NSGridView",
     "index(of:)"
+   ]
+  },
+  "s:6AppKit10NSGridViewC5viewsACSaySayAA6NSViewCGG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(views rows: [[NSView]])",
+   "title": [
+    "NSGridView",
+    "init(views:)"
    ]
   },
   "s:6AppKit10NSGridViewC6addRow4withAA0cF0CSayAA6NSViewCG_tF": {
@@ -6797,6 +6815,15 @@
     "removeRow(at:)"
    ]
   },
+  "s:6AppKit10NSImageRepC10contentsOfACSg10Foundation3URLV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOf url: URL)",
+   "title": [
+    "NSImageRep",
+    "init(contentsOf:)"
+   ]
+  },
   "s:6AppKit10NSImageRepC10imageTypesSaySSGvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -6804,6 +6831,15 @@
    "title": [
     "NSImageRep",
     "imageTypes"
+   ]
+  },
+  "s:6AppKit10NSImageRepC10pasteboardACSgAA12NSPasteboardC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(pasteboard: NSPasteboard)",
+   "title": [
+    "NSImageRep",
+    "init(pasteboard:)"
    ]
   },
   "s:6AppKit10NSImageRepC10pixelsHighSivp": {
@@ -6842,6 +6878,15 @@
     "bitsPerSample"
    ]
   },
+  "s:6AppKit10NSImageRepC13contentsOfURLACSg10Foundation0G0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfURL url: URL)",
+   "title": [
+    "NSImageRep",
+    "init(contentsOfURL:)"
+   ]
+  },
   "s:6AppKit10NSImageRepC13registerClassyyyXlXpFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -6858,6 +6903,15 @@
    "title": [
     "NSImageRep",
     "colorSpaceName"
+   ]
+  },
+  "s:6AppKit10NSImageRepC14contentsOfFileACSgSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfFile filename: String)",
+   "title": [
+    "NSImageRep",
+    "init(contentsOfFile:)"
    ]
   },
   "s:6AppKit10NSImageRepC14imageFileTypesSaySSGyFZ": {
@@ -10222,6 +10276,15 @@
     "selectedTextAttributes"
    ]
   },
+  "s:6AppKit10NSTextViewC22usingTextLayoutManagerACSb_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(usingTextLayoutManager: Bool)",
+   "title": [
+    "NSTextView",
+    "init(usingTextLayoutManager:)"
+   ]
+  },
   "s:6AppKit10NSTextViewC23changeLayoutOrientationyyypSgF": {
    "access": "public",
    "kind": "swift.method",
@@ -11853,6 +11916,15 @@
     "image"
    ]
   },
+  "s:6AppKit11NSColorWellC5styleA2C5StyleO_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(style: NSColorWell.Style)",
+   "title": [
+    "NSColorWell",
+    "init(style:)"
+   ]
+  },
   "s:6AppKit11NSColorWellC8activateyySbF": {
    "access": "public",
    "kind": "swift.method",
@@ -12566,6 +12638,15 @@
    "title": [
     "NSImageView",
     "image"
+   ]
+  },
+  "s:6AppKit11NSImageViewC5imageAcA0C0C_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(image: NSImage)",
+   "title": [
+    "NSImageView",
+    "init(image:)"
    ]
   },
   "s:6AppKit11NSImageViewC8animatesSbvp": {
@@ -14259,6 +14340,15 @@
    "title": [
     "NSRulerView",
     "clientView"
+   ]
+  },
+  "s:6AppKit11NSRulerViewC06scrollD011orientationAcA08NSScrollD0CSg_AC11OrientationOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(scrollView: NSScrollView?, orientation: NSRulerView.Orientation)",
+   "title": [
+    "NSRulerView",
+    "init(scrollView:orientation:)"
    ]
   },
   "s:6AppKit11NSRulerViewC06scrollD0AA08NSScrollD0CSgvp": {
@@ -18636,6 +18726,15 @@
     "importsGraphics"
    ]
   },
+  "s:6AppKit11NSTextFieldC15labelWithStringACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(labelWithString stringValue: String)",
+   "title": [
+    "NSTextField",
+    "init(labelWithString:)"
+   ]
+  },
   "s:6AppKit11NSTextFieldC15labelWithStringyACSSFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -18753,6 +18852,15 @@
     "preferredMaxLayoutWidth"
    ]
   },
+  "s:6AppKit11NSTextFieldC23wrappingLabelWithStringACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(wrappingLabelWithString stringValue: String)",
+   "title": [
+    "NSTextField",
+    "init(wrappingLabelWithString:)"
+   ]
+  },
   "s:6AppKit11NSTextFieldC23wrappingLabelWithStringyACSSFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -18760,6 +18868,15 @@
    "title": [
     "NSTextField",
     "wrappingLabelWithString(_:)"
+   ]
+  },
+  "s:6AppKit11NSTextFieldC25labelWithAttributedStringAC10Foundation012NSAttributedH0C_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(labelWithAttributedString attributedStringValue: NSAttributedString)",
+   "title": [
+    "NSTextField",
+    "init(labelWithAttributedString:)"
    ]
   },
   "s:6AppKit11NSTextFieldC27allowsEditingTextAttributesSbvp": {
@@ -18814,6 +18931,15 @@
    "title": [
     "NSTextField",
     "draw(_:)"
+   ]
+  },
+  "s:6AppKit11NSTextFieldC6stringACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(string stringValue: String)",
+   "title": [
+    "NSTextField",
+    "init(string:)"
    ]
   },
   "s:6AppKit11NSTextFieldC7keyDown4withyAA7NSEventC_tF": {
@@ -22505,6 +22631,15 @@
     "drawTitle(_:withFrame:in:)"
    ]
   },
+  "s:6AppKit12NSCIImageRepC7CIImageAcaDV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(CIImage image: CIImage)",
+   "title": [
+    "NSCIImageRep",
+    "init(CIImage:)"
+   ]
+  },
   "s:6AppKit12NSCIImageRepC7ciImageAA7CIImageVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -22512,6 +22647,15 @@
    "title": [
     "NSCIImageRep",
     "ciImage"
+   ]
+  },
+  "s:6AppKit12NSCIImageRepC7ciImageAcA7CIImageV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(ciImage image: CIImage)",
+   "title": [
+    "NSCIImageRep",
+    "init(ciImage:)"
    ]
   },
   "s:6AppKit12NSColorPanelC011sharedColorD6ExistsSbvpZ": {
@@ -32138,6 +32282,15 @@
     "hashValue"
    ]
   },
+  "s:6AppKit13NSComboButtonC5image4menu6target6actionAcA7NSImageC_AA6NSMenuCSgypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(image: NSImage, menu: NSMenu?, target: Any?, action: Selector?)",
+   "title": [
+    "NSComboButton",
+    "init(image:menu:target:action:)"
+   ]
+  },
   "s:6AppKit13NSComboButtonC5imageAA7NSImageCSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -32154,6 +32307,24 @@
    "title": [
     "NSComboButton",
     "style"
+   ]
+  },
+  "s:6AppKit13NSComboButtonC5title4menu6target6actionACSS_AA6NSMenuCSgypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(title: String, menu: NSMenu?, target: Any?, action: Selector?)",
+   "title": [
+    "NSComboButton",
+    "init(title:menu:target:action:)"
+   ]
+  },
+  "s:6AppKit13NSComboButtonC5title5image4menu6target6actionACSS_AA7NSImageCAA6NSMenuCSgypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(title: String, image: NSImage, menu: NSMenu?, target: Any?, action: Selector?)",
+   "title": [
+    "NSComboButton",
+    "init(title:image:menu:target:action:)"
    ]
   },
   "s:6AppKit13NSComboButtonC5titleSSvp": {
@@ -32270,6 +32441,15 @@
    "title": [
     "NSEPSImageRep",
     "epsRepresentation"
+   ]
+  },
+  "s:6AppKit13NSEPSImageRepC4dataACSg10Foundation4DataV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(data epsData: Data)",
+   "title": [
+    "NSEPSImageRep",
+    "init(data:)"
    ]
   },
   "s:6AppKit13NSFontManagerC07setFontD7FactoryyyyXlXpSgFZ": {
@@ -33325,6 +33505,15 @@
     "pdfRepresentation"
    ]
   },
+  "s:6AppKit13NSPDFImageRepC4dataACSg10Foundation4DataV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(data pdfData: Data)",
+   "title": [
+    "NSPDFImageRep",
+    "init(data:)"
+   ]
+  },
   "s:6AppKit13NSPDFImageRepC6boundsSo6CGRectVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -33536,6 +33725,15 @@
    "title": [
     "NSPathControl",
     "pathStyle"
+   ]
+  },
+  "s:6AppKit13NSPopUpButtonC03popD4Menu6target6actionAcA6NSMenuC_yXlSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(popUpMenu: NSMenu, target: AnyObject?, action: Selector?)",
+   "title": [
+    "NSPopUpButton",
+    "init(popUpMenu:target:action:)"
    ]
   },
   "s:6AppKit13NSPopUpButtonC07willPopD12Notification10Foundation14NSNotificationC4NameVvpZ": {
@@ -33869,6 +34067,15 @@
     "init(frame:pullsDown:)"
    ]
   },
+  "s:6AppKit13NSPopUpButtonC5image12pullDownMenuAcA7NSImageC_AA6NSMenuCtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(image: NSImage, pullDownMenu: NSMenu)",
+   "title": [
+    "NSPopUpButton",
+    "init(image:pullDownMenu:)"
+   ]
+  },
   "s:6AppKit13NSPopUpButtonC5index2ofSiAA10NSMenuItemC_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -33885,6 +34092,15 @@
    "title": [
     "NSPopUpButton",
     "items"
+   ]
+  },
+  "s:6AppKit13NSPopUpButtonC5title5image12pullDownMenuACSS_AA7NSImageCSgAA6NSMenuCtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(title: String, image: NSImage? = nil, pullDownMenu: NSMenu)",
+   "title": [
+    "NSPopUpButton",
+    "init(title:image:pullDownMenu:)"
    ]
   },
   "s:6AppKit13NSPopUpButtonC6selectyyAA10NSMenuItemCSgF": {
@@ -37334,6 +37550,15 @@
    "title": [
     "NSPICTImageRep",
     "pictRepresentation"
+   ]
+  },
+  "s:6AppKit14NSPICTImageRepC4dataACSg10Foundation4DataV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(data pictData: Data)",
+   "title": [
+    "NSPICTImageRep",
+    "init(data:)"
    ]
   },
   "s:6AppKit14NSPointPointerV": {
@@ -47822,6 +48047,24 @@
     "cgImage"
    ]
   },
+  "s:6AppKit16NSBitmapImageRepC02cgD0AC12CoreGraphics7CGImageC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(cgImage: CGImage)",
+   "title": [
+    "NSBitmapImageRep",
+    "init(cgImage:)"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC02ciD0AcA7CIImageV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(ciImage: CIImage)",
+   "title": [
+    "NSBitmapImageRep",
+    "init(ciImage:)"
+   ]
+  },
   "s:6AppKit16NSBitmapImageRepC10LoadStatusO": {
    "access": "public",
    "kind": "swift.enum",
@@ -48366,6 +48609,15 @@
     "canBeCompressed(using:)"
    ]
   },
+  "s:6AppKit16NSBitmapImageRepC15focusedViewRectACSgSo6CGRectV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(focusedViewRect rect: NSRect)",
+   "title": [
+    "NSBitmapImageRep",
+    "init(focusedViewRect:)"
+   ]
+  },
   "s:6AppKit16NSBitmapImageRepC15incrementalLoad4from8completeSi10Foundation4DataV_SbtF": {
    "access": "public",
    "kind": "swift.method",
@@ -48382,6 +48634,24 @@
    "title": [
     "NSBitmapImageRep",
     "init(bitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bytesPerRow:bitsPerPixel:)"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC16bitmapDataPlanes10pixelsWide0I4High13bitsPerSample07samplesM5Pixel8hasAlpha8isPlanar14colorSpaceName0F6Format05bytesM3Row0lmP0ACSgSpySpys5UInt8VGSgGSg_S4iS2bAA07NSColorvW0VAC0X0VS2itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(bitmapDataPlanes planes: UnsafeMutablePointer<UnsafeMutablePointer<UInt8>?>?, pixelsWide width: Int, pixelsHigh height: Int, bitsPerSample bps: Int, samplesPerPixel spp: Int, hasAlpha alpha: Bool, isPlanar: Bool, colorSpaceName: NSColorSpaceName, bitmapFormat: NSBitmapImageRep.Format, bytesPerRow rBytes: Int, bitsPerPixel pBits: Int)",
+   "title": [
+    "NSBitmapImageRep",
+    "init(bitmapDataPlanes:pixelsWide:pixelsHigh:bitsPerSample:samplesPerPixel:hasAlpha:isPlanar:colorSpaceName:bitmapFormat:bytesPerRow:bitsPerPixel:)"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC18forIncrementalLoadACyt_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(forIncrementalLoad: ())",
+   "title": [
+    "NSBitmapImageRep",
+    "init(forIncrementalLoad:)"
    ]
   },
   "s:6AppKit16NSBitmapImageRepC18tiffRepresentation10Foundation4DataVSgvp": {
@@ -48574,6 +48844,24 @@
     "NSBitmapImageRep",
     "Format",
     "init(_:)"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC7CGImageAC12CoreGraphicsADC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(CGImage cgImage: CGImage)",
+   "title": [
+    "NSBitmapImageRep",
+    "init(CGImage:)"
+   ]
+  },
+  "s:6AppKit16NSBitmapImageRepC7CIImageAcaDV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(CIImage ciImage: CIImage)",
+   "title": [
+    "NSBitmapImageRep",
+    "init(CIImage:)"
    ]
   },
   "s:6AppKit16NSBitmapImageRepC7colorAt1x1yAA7NSColorCSgSi_SitF": {
@@ -49871,6 +50159,15 @@
     "deviceRGB"
    ]
   },
+  "s:6AppKit16NSCustomImageRepC12drawSelector8delegateACs13OpaquePointerV_yptcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(drawSelector selector: Selector, delegate: Any)",
+   "title": [
+    "NSCustomImageRep",
+    "init(drawSelector:delegate:)"
+   ]
+  },
   "s:6AppKit16NSCustomImageRepC12drawSelectors13OpaquePointerVSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -49887,6 +50184,24 @@
    "title": [
     "NSCustomImageRep",
     "drawingHandler"
+   ]
+  },
+  "s:6AppKit16NSCustomImageRepC4draw8delegateACs13OpaquePointerV_yptcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(draw selector: Selector, delegate: Any)",
+   "title": [
+    "NSCustomImageRep",
+    "init(draw:delegate:)"
+   ]
+  },
+  "s:6AppKit16NSCustomImageRepC4size7flipped14drawingHandlerACSo6CGSizeV_S2bSo6CGRectVctcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(size: NSSize, flipped drawingHandlerShouldBeCalledWithFlippedContext: Bool, drawingHandler: @escaping (NSRect) -> Bool)",
+   "title": [
+    "NSCustomImageRep",
+    "init(size:flipped:drawingHandler:)"
    ]
   },
   "s:6AppKit16NSCustomImageRepC8delegateyXlSgvp": {
@@ -62842,6 +63157,24 @@
     "width(forSegment:)"
    ]
   },
+  "s:6AppKit18NSSegmentedControlC6images12trackingMode6target6actionACSayAA7NSImageCG_AC14SwitchTrackingOypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(images: [NSImage], trackingMode: NSSegmentedControl.SwitchTracking, target: Any?, action: Selector?)",
+   "title": [
+    "NSSegmentedControl",
+    "init(images:trackingMode:target:action:)"
+   ]
+  },
+  "s:6AppKit18NSSegmentedControlC6labels12trackingMode6target6actionACSaySSG_AC14SwitchTrackingOypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(labels: [String], trackingMode: NSSegmentedControl.SwitchTracking, target: Any?, action: Selector?)",
+   "title": [
+    "NSSegmentedControl",
+    "init(labels:trackingMode:target:action:)"
+   ]
+  },
   "s:6AppKit18NSSegmentedControlC7setMenu_10forSegmentyAA6NSMenuCSg_SitF": {
    "access": "public",
    "kind": "swift.method",
@@ -64233,6 +64566,24 @@
     "selectionMode"
    ]
   },
+  "s:6AppKit18NSToolbarItemGroupC14itemIdentifier6images13selectionMode6labels6target6actionAcA0cD0C0G0V_SayAA7NSImageCGAC09SelectionJ0OSaySSGSgypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(itemIdentifier: NSToolbarItem.Identifier, images: [NSImage], selectionMode: NSToolbarItemGroup.SelectionMode, labels: [String]?, target: Any?, action: Selector?)",
+   "title": [
+    "NSToolbarItemGroup",
+    "init(itemIdentifier:images:selectionMode:labels:target:action:)"
+   ]
+  },
+  "s:6AppKit18NSToolbarItemGroupC14itemIdentifier6titles13selectionMode6labels6target6actionAcA0cD0C0G0V_SaySSGAC09SelectionJ0OANSgypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(itemIdentifier: NSToolbarItem.Identifier, titles: [String], selectionMode: NSToolbarItemGroup.SelectionMode, labels: [String]?, target: Any?, action: Selector?)",
+   "title": [
+    "NSToolbarItemGroup",
+    "init(itemIdentifier:titles:selectionMode:labels:target:action:)"
+   ]
+  },
   "s:6AppKit18NSToolbarItemGroupC21ControlRepresentationO": {
    "access": "public",
    "kind": "swift.enum",
@@ -65056,6 +65407,15 @@
     "windowDidLoad()"
    ]
   },
+  "s:6AppKit18NSWindowControllerC13windowNibName5ownerACSS_yptcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(windowNibName: NSNib.Name, owner: Any)",
+   "title": [
+    "NSWindowController",
+    "init(windowNibName:owner:)"
+   ]
+  },
   "s:6AppKit18NSWindowControllerC13windowNibNameACSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -65072,6 +65432,15 @@
    "title": [
     "NSWindowController",
     "windowNibName"
+   ]
+  },
+  "s:6AppKit18NSWindowControllerC13windowNibPath5ownerACSS_yptcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(windowNibPath: String, owner: Any)",
+   "title": [
+    "NSWindowController",
+    "init(windowNibPath:owner:)"
    ]
   },
   "s:6AppKit18NSWindowControllerC13windowNibPathSSSgvp": {
@@ -66109,6 +66478,24 @@
     "preferredItemWidth"
    ]
   },
+  "s:6AppKit19NSGroupTouchBarItemC10identifier5items25allowedCompressionOptionsAcA07NSToucheF0C10IdentifierV_SayAHGAA015NSUserInterfacejK0Ctcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(identifier: NSTouchBarItem.Identifier, items: [NSTouchBarItem], allowedCompressionOptions: NSUserInterfaceCompressionOptions)",
+   "title": [
+    "NSGroupTouchBarItem",
+    "init(identifier:items:allowedCompressionOptions:)"
+   ]
+  },
+  "s:6AppKit19NSGroupTouchBarItemC10identifier5itemsAcA07NSToucheF0C10IdentifierV_SayAGGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(identifier: NSTouchBarItem.Identifier, items: [NSTouchBarItem])",
+   "title": [
+    "NSGroupTouchBarItem",
+    "init(identifier:items:)"
+   ]
+  },
   "s:6AppKit19NSGroupTouchBarItemC18prefersEqualWidthsSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -66116,6 +66503,15 @@
    "title": [
     "NSGroupTouchBarItem",
     "prefersEqualWidths"
+   ]
+  },
+  "s:6AppKit19NSGroupTouchBarItemC24alertStyleWithIdentifierAcA07NSToucheF0C0J0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(alertStyleWithIdentifier identifier: NSTouchBarItem.Identifier)",
+   "title": [
+    "NSGroupTouchBarItem",
+    "init(alertStyleWithIdentifier:)"
    ]
   },
   "s:6AppKit19NSGroupTouchBarItemC27effectiveCompressionOptionsAA015NSUserInterfacehI0Cvp": {
@@ -70340,6 +70736,33 @@
     "bezelColor"
    ]
   },
+  "s:6AppKit20NSButtonTouchBarItemC10identifier5image6target6actionAcA07NSToucheF0C10IdentifierV_AA7NSImageCypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(identifier: NSTouchBarItem.Identifier, image: NSImage, target: Any?, action: Selector?)",
+   "title": [
+    "NSButtonTouchBarItem",
+    "init(identifier:image:target:action:)"
+   ]
+  },
+  "s:6AppKit20NSButtonTouchBarItemC10identifier5title5image6target6actionAcA07NSToucheF0C10IdentifierV_SSAA7NSImageCypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(identifier: NSTouchBarItem.Identifier, title: String, image: NSImage, target: Any?, action: Selector?)",
+   "title": [
+    "NSButtonTouchBarItem",
+    "init(identifier:title:image:target:action:)"
+   ]
+  },
+  "s:6AppKit20NSButtonTouchBarItemC10identifier5title6target6actionAcA07NSToucheF0C10IdentifierV_SSypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(identifier: NSTouchBarItem.Identifier, title: String, target: Any?, action: Selector?)",
+   "title": [
+    "NSButtonTouchBarItem",
+    "init(identifier:title:target:action:)"
+   ]
+  },
   "s:6AppKit20NSButtonTouchBarItemC5imageAA7NSImageCSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -71700,6 +72123,24 @@
    "title": [
     "NSPersistentDocument",
     "configurePersistentStoreCoordinator(for:ofType:modelConfiguration:storeOptions:)"
+   ]
+  },
+  "s:6AppKit20NSPickerTouchBarItemC10identifier6images13selectionMode6target6actionAcA07NSToucheF0C10IdentifierV_SayAA7NSImageCGAC09SelectionJ0OypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(identifier: NSTouchBarItem.Identifier, images: [NSImage], selectionMode: NSPickerTouchBarItem.SelectionMode, target: Any?, action: Selector?)",
+   "title": [
+    "NSPickerTouchBarItem",
+    "init(identifier:images:selectionMode:target:action:)"
+   ]
+  },
+  "s:6AppKit20NSPickerTouchBarItemC10identifier6labels13selectionMode6target6actionAcA07NSToucheF0C10IdentifierV_SaySSGAC09SelectionJ0OypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(identifier: NSTouchBarItem.Identifier, labels: [String], selectionMode: NSPickerTouchBarItem.SelectionMode, target: Any?, action: Selector?)",
+   "title": [
+    "NSPickerTouchBarItem",
+    "init(identifier:labels:selectionMode:target:action:)"
    ]
   },
   "s:6AppKit20NSPickerTouchBarItemC10setEnabled_2atySb_SitF": {
@@ -76242,6 +76683,24 @@
    "title": [
     "NSSplitViewController",
     "minimumThicknessForInlineSidebars"
+   ]
+  },
+  "s:6AppKit21NSStepperTouchBarItemC10identifier14drawingHandlerAcA07NSToucheF0C10IdentifierV_ySo6CGRectV_Sdtctcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(identifier: NSTouchBarItem.Identifier, drawingHandler: @escaping (NSRect, Double) -> Void)",
+   "title": [
+    "NSStepperTouchBarItem",
+    "init(identifier:drawingHandler:)"
+   ]
+  },
+  "s:6AppKit21NSStepperTouchBarItemC10identifier9formatterAcA07NSToucheF0C10IdentifierV_10Foundation11NSFormatterCtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(identifier: NSTouchBarItem.Identifier, formatter: Formatter)",
+   "title": [
+    "NSStepperTouchBarItem",
+    "init(identifier:formatter:)"
    ]
   },
   "s:6AppKit21NSStepperTouchBarItemC5valueSdvp": {
@@ -95495,6 +95954,15 @@
     "NSTextWritingDirectionOverride"
    ]
   },
+  "s:6AppKit30NSTrackingSeparatorToolbarItemC10identifier9splitView12dividerIndexAcA09NSToolbarF0C10IdentifierV_AA07NSSplitI0CSitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(identifier: NSToolbarItem.Identifier, splitView: NSSplitView, dividerIndex: Int)",
+   "title": [
+    "NSTrackingSeparatorToolbarItem",
+    "init(identifier:splitView:dividerIndex:)"
+   ]
+  },
   "s:6AppKit30NSTrackingSeparatorToolbarItemC12dividerIndexSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -112042,6 +112510,26 @@
     "appKitDefined"
    ]
   },
+  "s:6AppKit7NSEventC9EventTypeO10changeModeyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case changeMode",
+   "title": [
+    "NSEvent",
+    "EventType",
+    "changeMode"
+   ]
+  },
+  "s:6AppKit7NSEventC9EventTypeO10endGestureyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case endGesture",
+   "title": [
+    "NSEvent",
+    "EventType",
+    "endGesture"
+   ]
+  },
   "s:6AppKit7NSEventC9EventTypeO10mouseMovedyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -112050,6 +112538,16 @@
     "NSEvent",
     "EventType",
     "mouseMoved"
+   ]
+  },
+  "s:6AppKit7NSEventC9EventTypeO11directTouchyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case directTouch",
+   "title": [
+    "NSEvent",
+    "EventType",
+    "directTouch"
    ]
   },
   "s:6AppKit7NSEventC9EventTypeO11leftMouseUpyA2EmF": {
@@ -112090,6 +112588,16 @@
     "NSEvent",
     "EventType",
     "tabletPoint"
+   ]
+  },
+  "s:6AppKit7NSEventC9EventTypeO12beginGestureyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case beginGesture",
+   "title": [
+    "NSEvent",
+    "EventType",
+    "beginGesture"
    ]
   },
   "s:6AppKit7NSEventC9EventTypeO12cursorUpdateyA2EmF": {
@@ -112142,6 +112650,16 @@
     "rightMouseUp"
    ]
   },
+  "s:6AppKit7NSEventC9EventTypeO12smartMagnifyyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case smartMagnify",
+   "title": [
+    "NSEvent",
+    "EventType",
+    "smartMagnify"
+   ]
+  },
   "s:6AppKit7NSEventC9EventTypeO13leftMouseDownyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -112180,6 +112698,16 @@
     "NSEvent",
     "EventType",
     "rightMouseDown"
+   ]
+  },
+  "s:6AppKit7NSEventC9EventTypeO15tabletProximityyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case tabletProximity",
+   "title": [
+    "NSEvent",
+    "EventType",
+    "tabletProximity"
    ]
   },
   "s:6AppKit7NSEventC9EventTypeO16leftMouseDraggedyA2EmF": {
@@ -112242,6 +112770,16 @@
     "swipe"
    ]
   },
+  "s:6AppKit7NSEventC9EventTypeO6rotateyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rotate",
+   "title": [
+    "NSEvent",
+    "EventType",
+    "rotate"
+   ]
+  },
   "s:6AppKit7NSEventC9EventTypeO7gestureyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -112282,6 +112820,16 @@
     "periodic"
    ]
   },
+  "s:6AppKit7NSEventC9EventTypeO8pressureyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case pressure",
+   "title": [
+    "NSEvent",
+    "EventType",
+    "pressure"
+   ]
+  },
   "s:6AppKit7NSEventC9EventTypeO8rawValueAESgSu_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -112290,6 +112838,16 @@
     "NSEvent",
     "EventType",
     "init(rawValue:)"
+   ]
+  },
+  "s:6AppKit7NSEventC9EventTypeO9quickLookyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case quickLook",
+   "title": [
+    "NSEvent",
+    "EventType",
+    "quickLook"
    ]
   },
   "s:6AppKit7NSEventC9absoluteXSivp": {
@@ -116416,6 +116974,15 @@
     "setPeriodicDelay(_:interval:)"
    ]
   },
+  "s:6AppKit8NSButtonC17checkboxWithTitle6target6actionACSS_ypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(checkboxWithTitle title: String, target: Any?, action: Selector?)",
+   "title": [
+    "NSButton",
+    "init(checkboxWithTitle:target:action:)"
+   ]
+  },
   "s:6AppKit8NSButtonC19maxAcceleratorLevelSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -116450,6 +117017,15 @@
    "title": [
     "NSButton",
     "intrinsicContentSize"
+   ]
+  },
+  "s:6AppKit8NSButtonC20radioButtonWithTitle6target6actionACSS_ypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(radioButtonWithTitle title: String, target: Any?, action: Selector?)",
+   "title": [
+    "NSButton",
+    "init(radioButtonWithTitle:target:action:)"
    ]
   },
   "s:6AppKit8NSButtonC24activeCompressionOptionsAA015NSUserInterfaceeF0Cvp": {
@@ -116497,6 +117073,15 @@
     "draw(_:)"
    ]
   },
+  "s:6AppKit8NSButtonC5image6target6actionAcA7NSImageC_ypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(image: NSImage, target: Any?, action: Selector?)",
+   "title": [
+    "NSButton",
+    "init(image:target:action:)"
+   ]
+  },
   "s:6AppKit8NSButtonC5imageAA7NSImageCSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -116522,6 +117107,24 @@
    "title": [
     "NSButton",
     "state"
+   ]
+  },
+  "s:6AppKit8NSButtonC5title5image6target6actionACSS_AA7NSImageCypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(title: String, image: NSImage, target: Any?, action: Selector?)",
+   "title": [
+    "NSButton",
+    "init(title:image:target:action:)"
+   ]
+  },
+  "s:6AppKit8NSButtonC5title6target6actionACSS_ypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(title: String, target: Any?, action: Selector?)",
+   "title": [
+    "NSButton",
+    "init(title:target:action:)"
    ]
   },
   "s:6AppKit8NSButtonC5titleSSvp": {
@@ -117594,6 +118197,15 @@
    "title": [
     "NSCursor",
     "rowResize"
+   ]
+  },
+  "s:6AppKit8NSDrawerC11contentSize13preferredEdgeACSo6CGSizeV_AA06NSRectG0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentSize: NSSize, preferredEdge edge: NSRectEdge)",
+   "title": [
+    "NSDrawer",
+    "init(contentSize:preferredEdge:)"
    ]
   },
   "s:6AppKit8NSDrawerC11contentSizeSo6CGSizeVvp": {
@@ -119380,6 +119992,24 @@
     "draw(_:)"
    ]
   },
+  "s:6AppKit8NSSliderC5value8minValue03maxF06target6actionACSd_S2dypSgs13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(value: Double, minValue: Double, maxValue: Double, target: Any?, action: Selector?)",
+   "title": [
+    "NSSlider",
+    "init(value:minValue:maxValue:target:action:)"
+   ]
+  },
+  "s:6AppKit8NSSliderC6target6actionACypSg_s13OpaquePointerVSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(target: Any?, action: Selector?)",
+   "title": [
+    "NSSlider",
+    "init(target:action:)"
+   ]
+  },
   "s:6AppKit8NSSliderC8intValues5Int32VyF": {
    "access": "open",
    "kind": "swift.method",
@@ -119947,6 +120577,15 @@
    "title": [
     "NSWindow",
     "contentRect(forFrameRect:)"
+   ]
+  },
+  "s:6AppKit8NSWindowC11contentRect9styleMask7backing5defer6screenACSo6CGRectV_AC05StyleG0VAC16BackingStoreTypeOSbAA8NSScreenCSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentRect: NSRect, styleMask style: NSWindow.StyleMask, backing backingStoreType: NSWindow.BackingStoreType, defer flag: Bool, screen: NSScreen?)",
+   "title": [
+    "NSWindow",
+    "init(contentRect:styleMask:backing:defer:screen:)"
    ]
   },
   "s:6AppKit8NSWindowC11contentRect9styleMask7backing5deferACSo6CGRectV_S2iSbtcfc": {
@@ -122498,6 +123137,15 @@
     "contentViewController"
    ]
   },
+  "s:6AppKit8NSWindowC21contentViewControllerAcA06NSViewF0C_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(contentViewController: NSViewController)",
+   "title": [
+    "NSWindow",
+    "init(contentViewController:)"
+   ]
+  },
   "s:6AppKit8NSWindowC21convertPointToBackingySo7CGPointVAFF": {
    "access": "public",
    "kind": "swift.method",
@@ -124321,6 +124969,15 @@
    "title": [
     "NSWindow",
     "styleMask"
+   ]
+  },
+  "s:6AppKit8NSWindowC9windowRefACSgSv_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(windowRef: UnsafeMutableRawPointer)",
+   "title": [
+    "NSWindow",
+    "init(windowRef:)"
    ]
   },
   "s:6AppKit8NSWindowC9windowRefSvvp": {
