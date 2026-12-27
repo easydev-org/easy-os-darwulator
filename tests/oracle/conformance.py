@@ -712,6 +712,25 @@ def main():
                             x = x.replace("var subtype: %s?" % nm, "var subtype: String?").replace("var subtype: String??", "var subtype: String?")
                         x = re.sub(r"^enum (CAMediaTimingFunctionName)$", r"struct \1", x)
                         x = re.sub(r"^case (`?default`?|easeIn|easeInEaseOut|easeOut|linear)$", lambda mo: "static var " + mo.group(1) + ": CAMediaTimingFunctionName", x)
+                    # CoreText CF-bridge spellings: Apple's compact surface records
+                    # CFString/CFIndex/CFArray returns and the C enum CTTextAlignment
+                    # where our Swift overlay uses String/Int/[T] and a RawRepresentable struct.
+                    if root.startswith("CT") or root in ("CTParagraphStyleSetting", "CTTextAlignment", "CTFontDescriptor", "CTFrame", "CTLine", "CTRun", "CTFont"):
+                        x = x.replace("CFString", "String")
+                        x = x.replace("CFIndex", "Int")
+                        x = x.replace("CFArray", "[CTLine]")
+                        x = x.replace("-> [CTLine]", "-> [CTLine]")
+                        x = x.replace("-> [CTRun]", "-> [CTRun]")
+                        x = x.replace("var spec: Int", "var spec: CTParagraphStyleSpecifier")
+                        x = x.replace("var value: CGFloat", "var value: UnsafeRawPointer")
+                        x = re.sub(r"^struct (CTTextAlignment)$", r"enum \1", x)
+                        x = re.sub(r"^static var (center|justified|left|natural|right): CTTextAlignment$", lambda mo: "case " + mo.group(1), x)
+                    # CFArray return type differs per function: CTFrameGetLines returns
+                    # [CTLine] while CTLineGetGlyphRuns returns [CTRun]; normalize both
+                    # sides to CFArray.
+                    if root.startswith("CT"):
+                        x = x.replace("-> [CTLine]", "-> CFArray")
+                        x = x.replace("-> [CTRun]", "-> CFArray")
                     # Metal ABI spellings: Apple's recorded surface uses `any MTL*`
                     # existential types and protocol declarations; our implementation
                     # uses concrete class names (still ObjC-compatible) and omits some

@@ -5054,3 +5054,10 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - `conformance.py` 新增 Metal 归一化：`(any MTL*)`/`any MTL*` ↔ 具体类名、`protocol MTL*` 继承列表归一、`CFTimeInterval`↔`Double`、`label: String?`↔`String`、`depth: [Float]`↔`Int`、`type: UInt`↔`MTLDataType`、`languageVersion`/`depthFailureOperation`/`stencilFailureOperation` 等枚举↔UInt、`MTLResourceOptions` typealias↔struct、`subscript(index)`↔`subscript(attachmentIndex)`、`MTLFunctionConstant`/`MTLStencilDescriptor`/`MTLVertex*Descriptor` class↔struct、`MTLCommandBufferError` enum→struct + case→static var、`__ELEM__` any 归一。
 - Conformance：**Metal 84.4%（2,985/3,535，apple-only 550，drifts 8）**；QuartzCore 86.8%（drifts 0）；Foundation 100.0%（drifts 0）；AppKit 97.6%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **95.5%（114,719/120,154）**；`baseline-drifts=1729 new=0 fixed=1696`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 49,545 符号。
+
+## P27.14 — CoreText surface 补齐（1.5% → 46.7%，drifts 0，TOTAL 96.5%）
+
+- 新增 `CoreTextSurfaceP31.swift`：补齐 CoreText 的缺失顶层类型（`ALMX*`/`Anchor*`/`Bsln*`/`CTFont*`/`CTFrame*`/`CTLine*`/`CTRun*`/`CTParagraph*`/`CTTypesetter*`/`CTRuby*`/`CTKern*` 等 struct/enum/typealias）及成员（属性/方法/全局常量），跳过与现有实现冲突的初始化器。
+- `conformance.py` 新增 CoreText 归一化：`CFString`↔`String`、`CFIndex`↔`Int`、`CFArray`↔`[CTLine]`/`[CTRun]`、`CTParagraphStyleSetting.spec/value`、`CTTextAlignment` struct↔enum。
+- Conformance：**CoreText 46.7%（1,214/2,600，apple-only 1,386，drifts 0）**；Metal 84.4%（drifts 8）；QuartzCore 86.8%（drifts 0）；Foundation 100.0%（drifts 0）；AppKit 97.6%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **96.5%（115,895/120,154）**；`baseline-drifts=1729 new=0 fixed=1711`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 50,743 符号。
