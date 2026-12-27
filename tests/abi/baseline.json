@@ -151017,6 +151017,23 @@
     "init()"
    ]
   },
+  "c:@M@CoreGraphics@objc(cs)CGDisplayStream": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class CGDisplayStream",
+   "title": [
+    "CGDisplayStream"
+   ]
+  },
+  "c:@M@CoreGraphics@objc(cs)CGDisplayStream(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CGDisplayStream",
+    "init()"
+   ]
+  },
   "c:@M@CoreGraphics@objc(cs)CGDisplayStreamUpdate": {
    "access": "public",
    "kind": "swift.class",
@@ -151132,6 +151149,40 @@
    "sig": "override init()",
    "title": [
     "CGLayer",
+    "init()"
+   ]
+  },
+  "c:@M@CoreGraphics@objc(cs)CGPDFDocument": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class CGPDFDocument",
+   "title": [
+    "CGPDFDocument"
+   ]
+  },
+  "c:@M@CoreGraphics@objc(cs)CGPDFDocument(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CGPDFDocument",
+    "init()"
+   ]
+  },
+  "c:@M@CoreGraphics@objc(cs)CGPDFPage": {
+   "access": "public",
+   "kind": "swift.class",
+   "sig": "class CGPDFPage",
+   "title": [
+    "CGPDFPage"
+   ]
+  },
+  "c:@M@CoreGraphics@objc(cs)CGPDFPage(im)init": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "override init()",
+   "title": [
+    "CGPDFPage",
     "init()"
    ]
   },
@@ -151621,6 +151672,14 @@
     "CGPointZero"
    ]
   },
+  "s:12CoreGraphics11CGRectCounta": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGRectCount = UInt32",
+   "title": [
+    "CGRectCount"
+   ]
+  },
   "s:12CoreGraphics11CGTextWidthyAA7CGFloatVSS_ADtF": {
    "access": "public",
    "kind": "swift.func",
@@ -151635,6 +151694,14 @@
    "sig": "var kCGGlyphMax: CGFontIndex { get }",
    "title": [
     "kCGGlyphMax"
+   ]
+  },
+  "s:12CoreGraphics12CFDictionarya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFDictionary = [AnyHashable : Any]",
+   "title": [
+    "CFDictionary"
    ]
   },
   "s:12CoreGraphics12CGBitmapInfoV": {
@@ -152030,6 +152097,14 @@
    "title": [
     "CGColorSpace",
     "hashValue"
+   ]
+  },
+  "s:12CoreGraphics12CGDisplayErra": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDisplayErr = CGError",
+   "title": [
+    "CGDisplayErr"
    ]
   },
   "s:12CoreGraphics12CGEventFieldO": {
@@ -152911,6 +152986,14 @@
     "CGGammaValue"
    ]
   },
+  "s:12CoreGraphics12CGPDFBooleana": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPDFBoolean = UInt8",
+   "title": [
+    "CGPDFBoolean"
+   ]
+  },
   "s:12CoreGraphics12CGPDFIntegera": {
    "access": "public",
    "kind": "swift.typealias",
@@ -153462,6 +153545,31 @@
    "title": [
     "IOSurfaceRef",
     "hashValue"
+   ]
+  },
+  "s:12CoreGraphics13CGButtonCounta": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGButtonCount = UInt32",
+   "title": [
+    "CGButtonCount"
+   ]
+  },
+  "s:12CoreGraphics13CGDeviceColorV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CGDeviceColor",
+   "title": [
+    "CGDeviceColor"
+   ]
+  },
+  "s:12CoreGraphics13CGDeviceColorVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGDeviceColor",
+    "init()"
    ]
   },
   "s:12CoreGraphics13CGDisplayModeV": {
@@ -154117,6 +154225,14 @@
     "init()"
    ]
   },
+  "s:12CoreGraphics13CGPDFArrayRefa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPDFArrayRef = OpaquePointer",
+   "title": [
+    "CGPDFArrayRef"
+   ]
+  },
   "s:12CoreGraphics13CGPSConverterC12isConvertingSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -154186,6 +154302,14 @@
    "title": [
     "CGPathElement",
     "points"
+   ]
+  },
+  "s:12CoreGraphics13CGRefreshRatea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGRefreshRate = Double",
+   "title": [
+    "CGRefreshRate"
    ]
   },
   "s:12CoreGraphics13CGScrollPhaseO": {
@@ -154391,6 +154515,14 @@
     "CGWindowLevel"
    ]
   },
+  "s:12CoreGraphics14CFTimeIntervala": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFTimeInterval = Double",
+   "title": [
+    "CFTimeInterval"
+   ]
+  },
   "s:12CoreGraphics14CGDataConsumerC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -154434,6 +154566,14 @@
    "title": [
     "CGDataProvider",
     "hashValue"
+   ]
+  },
+  "s:12CoreGraphics14CGDisplayCounta": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDisplayCount = UInt32",
+   "title": [
+    "CGDisplayCount"
    ]
   },
   "s:12CoreGraphics14CGGesturePhaseO": {
@@ -154540,6 +154680,22 @@
    "sig": "typealias CGPDFObjectRef = OpaquePointer",
    "title": [
     "CGPDFObjectRef"
+   ]
+  },
+  "s:12CoreGraphics14CGPDFStreamRefa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPDFStreamRef = OpaquePointer",
+   "title": [
+    "CGPDFStreamRef"
+   ]
+  },
+  "s:12CoreGraphics14CGPDFStringRefa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPDFStringRef = OpaquePointer",
+   "title": [
+    "CGPDFStringRef"
    ]
   },
   "s:12CoreGraphics14CGPathFillRuleO": {
@@ -154660,6 +154816,41 @@
    "sig": "func CGMainDisplayID() -> UInt32",
    "title": [
     "CGMainDisplayID()"
+   ]
+  },
+  "s:12CoreGraphics15CGPDFDataFormatO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum CGPDFDataFormat",
+   "title": [
+    "CGPDFDataFormat"
+   ]
+  },
+  "s:12CoreGraphics15CGPDFDataFormatO11jpegEncodedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case jpegEncoded",
+   "title": [
+    "CGPDFDataFormat",
+    "jpegEncoded"
+   ]
+  },
+  "s:12CoreGraphics15CGPDFDataFormatO3rawyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case raw",
+   "title": [
+    "CGPDFDataFormat",
+    "raw"
+   ]
+  },
+  "s:12CoreGraphics15CGPDFDataFormatO8JPEG2000yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case JPEG2000",
+   "title": [
+    "CGPDFDataFormat",
+    "JPEG2000"
    ]
   },
   "s:12CoreGraphics15CGPDFObjectTypeO": {
@@ -154787,6 +154978,14 @@
     "hashValue"
    ]
   },
+  "s:12CoreGraphics15CGPDFScannerRefa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPDFScannerRef = OpaquePointer",
+   "title": [
+    "CGPDFScannerRef"
+   ]
+  },
   "s:12CoreGraphics15CGPatternTilingO": {
    "access": "public",
    "kind": "swift.enum",
@@ -154880,6 +155079,23 @@
    "sig": "var kCGNullWindowID: CGWindowID { get }",
    "title": [
     "kCGNullWindowID"
+   ]
+  },
+  "s:12CoreGraphics16CGCaptureOptionsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CGCaptureOptions",
+   "title": [
+    "CGCaptureOptions"
+   ]
+  },
+  "s:12CoreGraphics16CGCaptureOptionsVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGCaptureOptions",
+    "init()"
    ]
   },
   "s:12CoreGraphics16CGEventTimestampa": {
@@ -155004,6 +155220,31 @@
    "title": [
     "CGImageAlphaInfo",
     "hashValue"
+   ]
+  },
+  "s:12CoreGraphics16CGPDFTagPropertyV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CGPDFTagProperty",
+   "title": [
+    "CGPDFTagProperty"
+   ]
+  },
+  "s:12CoreGraphics16CGPDFTagPropertyVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGPDFTagProperty",
+    "init()"
+   ]
+  },
+  "s:12CoreGraphics16CGPathApplyBlocka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPathApplyBlock = (UnsafePointer<CGPathElement>) -> Void",
+   "title": [
+    "CGPathApplyBlock"
    ]
   },
   "s:12CoreGraphics16CGWindowLevelKeyO": {
@@ -155667,6 +155908,14 @@
     "init()"
    ]
   },
+  "s:12CoreGraphics17CGDirectDisplayIDa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDirectDisplayID = UInt32",
+   "title": [
+    "CGDirectDisplayID"
+   ]
+  },
   "s:12CoreGraphics17CGEventFilterMaskV": {
    "access": "public",
    "kind": "swift.struct",
@@ -156173,12 +156422,71 @@
     "kCGDisplayIOFlags"
    ]
   },
+  "s:12CoreGraphics18CGDisplayConfigRefa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDisplayConfigRef = OpaquePointer",
+   "title": [
+    "CGDisplayConfigRef"
+   ]
+  },
   "s:12CoreGraphics18CGErrorSetCallbackyyyycSgF": {
    "access": "public",
    "kind": "swift.func",
    "sig": "func CGErrorSetCallback(_ callback: CGErrorCallback!)",
    "title": [
     "CGErrorSetCallback(_:)"
+   ]
+  },
+  "s:12CoreGraphics18CGEventTapCallBacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGEventTapCallBack = (CGEventTapProxy, CGEventType, CGEvent, UnsafeMutableRawPointer?) -> Unmanaged<CGEvent>?",
+   "title": [
+    "CGEventTapCallBack"
+   ]
+  },
+  "s:12CoreGraphics18CGEventTapLocationO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum CGEventTapLocation",
+   "title": [
+    "CGEventTapLocation"
+   ]
+  },
+  "s:12CoreGraphics18CGEventTapLocationO010cghidEventD0yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case cghidEventTap",
+   "title": [
+    "CGEventTapLocation",
+    "cghidEventTap"
+   ]
+  },
+  "s:12CoreGraphics18CGEventTapLocationO014cgSessionEventD0yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case cgSessionEventTap",
+   "title": [
+    "CGEventTapLocation",
+    "cgSessionEventTap"
+   ]
+  },
+  "s:12CoreGraphics18CGEventTapLocationO023cgAnnotatedSessionEventD0yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case cgAnnotatedSessionEventTap",
+   "title": [
+    "CGEventTapLocation",
+    "cgAnnotatedSessionEventTap"
+   ]
+  },
+  "s:12CoreGraphics18CGPDFDictionaryRefa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPDFDictionaryRef = OpaquePointer",
+   "title": [
+    "CGPDFDictionaryRef"
    ]
   },
   "s:12CoreGraphics18CGPDFObjectGetTypeyAA0cE0Os13OpaquePointerVF": {
@@ -156679,6 +156987,14 @@
    "sig": "func CGGetLastMouseDelta() -> (x: Int32, y: Int32)",
    "title": [
     "CGGetLastMouseDelta()"
+   ]
+  },
+  "s:12CoreGraphics19CGOpenGLDisplayMaska": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGOpenGLDisplayMask = UInt32",
+   "title": [
+    "CGOpenGLDisplayMask"
    ]
   },
   "s:12CoreGraphics19CGPDFObjectGetValueySbs13OpaquePointerV_AA0C4TypeOSvSgtF": {
@@ -157312,6 +157628,14 @@
     "CGColorSpaceIsPQBased(_:)"
    ]
   },
+  "s:12CoreGraphics21CGDisplayFadeIntervala": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDisplayFadeInterval = Float",
+   "title": [
+    "CGDisplayFadeInterval"
+   ]
+  },
   "s:12CoreGraphics21CGDisplayStreamUpdateC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -157328,6 +157652,14 @@
    "title": [
     "CGDisplayStreamUpdate",
     "hashValue"
+   ]
+  },
+  "s:12CoreGraphics21CGEventTapInformationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGEventTapInformation = __CGEventTapInformation",
+   "title": [
+    "CGEventTapInformation"
    ]
   },
   "s:12CoreGraphics21CGGlyphDeprecatedEnumO": {
@@ -157470,6 +157802,38 @@
    "title": [
     "CGMomentumScrollPhase",
     "hashValue"
+   ]
+  },
+  "s:12CoreGraphics21CGPDFContentStreamRefa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPDFContentStreamRef = OpaquePointer",
+   "title": [
+    "CGPDFContentStreamRef"
+   ]
+  },
+  "s:12CoreGraphics21CGPDFOperatorCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPDFOperatorCallback = (CGPDFScannerRef, UnsafeMutableRawPointer?) -> Void",
+   "title": [
+    "CGPDFOperatorCallback"
+   ]
+  },
+  "s:12CoreGraphics21CGPDFOperatorTableRefa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPDFOperatorTableRef = OpaquePointer",
+   "title": [
+    "CGPDFOperatorTableRef"
+   ]
+  },
+  "s:12CoreGraphics21CGPathApplierFunctiona": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPathApplierFunction = (UnsafeMutableRawPointer?, UnsafePointer<CGPathElement>) -> Void",
+   "title": [
+    "CGPathApplierFunction"
    ]
   },
   "s:12CoreGraphics21kCGDisplayBlendNormalSdvp": {
@@ -157623,6 +157987,14 @@
    "sig": "func CGColorSpaceIsHLGBased(_ s: CGColorSpace) -> Bool",
    "title": [
     "CGColorSpaceIsHLGBased(_:)"
+   ]
+  },
+  "s:12CoreGraphics22CGDisplayBlendFractiona": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDisplayBlendFraction = Float",
+   "title": [
+    "CGDisplayBlendFraction"
    ]
   },
   "s:12CoreGraphics22CGFontPostScriptFormatO": {
@@ -157883,6 +158255,48 @@
     "hashValue"
    ]
   },
+  "s:12CoreGraphics22CGPDFAccessPermissionsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CGPDFAccessPermissions",
+   "title": [
+    "CGPDFAccessPermissions"
+   ]
+  },
+  "s:12CoreGraphics22CGPDFAccessPermissionsVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGPDFAccessPermissions",
+    "init()"
+   ]
+  },
+  "s:12CoreGraphics22CGPDFArrayApplierBlocka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPDFArrayApplierBlock = (Int, CGPDFObjectRef, UnsafeMutableRawPointer?) -> Bool",
+   "title": [
+    "CGPDFArrayApplierBlock"
+   ]
+  },
+  "s:12CoreGraphics22CGPSConverterCallbacksV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CGPSConverterCallbacks",
+   "title": [
+    "CGPSConverterCallbacks"
+   ]
+  },
+  "s:12CoreGraphics22CGPSConverterCallbacksVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGPSConverterCallbacks",
+    "init()"
+   ]
+  },
   "s:12CoreGraphics22CGShieldingWindowLevels5Int32VyF": {
    "access": "public",
    "kind": "swift.func",
@@ -158075,6 +158489,31 @@
    "title": [
     "CGEventSuppressionState",
     "hashValue"
+   ]
+  },
+  "s:12CoreGraphics23CGScreenRefreshCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGScreenRefreshCallback = (UInt32, UnsafePointer<CGRect>, UnsafeMutableRawPointer?) -> Void",
+   "title": [
+    "CGScreenRefreshCallback"
+   ]
+  },
+  "s:12CoreGraphics23CGScreenUpdateMoveDeltaV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CGScreenUpdateMoveDelta",
+   "title": [
+    "CGScreenUpdateMoveDelta"
+   ]
+  },
+  "s:12CoreGraphics23CGScreenUpdateMoveDeltaVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGScreenUpdateMoveDelta",
+    "init()"
    ]
   },
   "s:12CoreGraphics23CGScreenUpdateOperationV": {
@@ -158708,6 +159147,14 @@
     "CGRectApplyAffineTransform(_:_:)"
    ]
   },
+  "s:12CoreGraphics26CGScreenUpdateMoveCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGScreenUpdateMoveCallback = (CGScreenUpdateMoveDelta, Int, UnsafePointer<CGRect>, UnsafeMutableRawPointer?) -> Void",
+   "title": [
+    "CGScreenUpdateMoveCallback"
+   ]
+  },
   "s:12CoreGraphics26CGSizeApplyAffineTransformySo0C0VAD_So08CGAffineF0VtF": {
    "access": "public",
    "kind": "swift.func",
@@ -158756,6 +159203,31 @@
     "CGColorSpaceUsesITUR_2100TF(_:)"
    ]
   },
+  "s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CGDisplayChangeSummaryFlags",
+   "title": [
+    "CGDisplayChangeSummaryFlags"
+   ]
+  },
+  "s:12CoreGraphics27CGDisplayChangeSummaryFlagsVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "init()"
+   ]
+  },
+  "s:12CoreGraphics27CGPDFDictionaryApplierBlocka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPDFDictionaryApplierBlock = (UnsafePointer<CChar>, CGPDFObjectRef, UnsafeMutableRawPointer?) -> Bool",
+   "title": [
+    "CGPDFDictionaryApplierBlock"
+   ]
+  },
   "s:12CoreGraphics27CGPointApplyAffineTransformySo0C0VAD_So08CGAffineF0VtF": {
    "access": "public",
    "kind": "swift.func",
@@ -158786,6 +159258,38 @@
    "sig": "func CGColorSpaceCreateLinearized(_ space: CGColorSpace) -> CGColorSpace?",
    "title": [
     "CGColorSpaceCreateLinearized(_:)"
+   ]
+  },
+  "s:12CoreGraphics28CGDataProviderRewindCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDataProviderRewindCallback = (UnsafeMutableRawPointer?) -> Void",
+   "title": [
+    "CGDataProviderRewindCallback"
+   ]
+  },
+  "s:12CoreGraphics28CGDisplayReservationIntervala": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDisplayReservationInterval = Float",
+   "title": [
+    "CGDisplayReservationInterval"
+   ]
+  },
+  "s:12CoreGraphics28CGPSConverterEndPageCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPSConverterEndPageCallback = (UnsafeMutableRawPointer?, Int, CFDictionary) -> Void",
+   "title": [
+    "CGPSConverterEndPageCallback"
+   ]
+  },
+  "s:12CoreGraphics28CGPSConverterMessageCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPSConverterMessageCallback = (UnsafeMutableRawPointer?, CFString) -> Void",
+   "title": [
+    "CGPSConverterMessageCallback"
    ]
   },
   "s:12CoreGraphics28CGPatternDrawPatternCallbacka": {
@@ -158860,6 +159364,14 @@
    "title": [
     "CGDataProviderDirectCallbacks",
     "init()"
+   ]
+  },
+  "s:12CoreGraphics29CGDisplayFadeReservationTokena": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDisplayFadeReservationToken = UInt32",
+   "title": [
+    "CGDisplayFadeReservationToken"
    ]
   },
   "s:12CoreGraphics29CGDisplayStreamUpdateRectTypeO": {
@@ -158950,6 +159462,14 @@
     "CGFunctionReleaseInfoCallback"
    ]
   },
+  "s:12CoreGraphics29CGPSConverterProgressCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPSConverterProgressCallback = (UnsafeMutableRawPointer?) -> Void",
+   "title": [
+    "CGPSConverterProgressCallback"
+   ]
+  },
   "s:12CoreGraphics2j0yAA7CGFloatVADF": {
    "access": "public",
    "kind": "swift.func",
@@ -159006,6 +159526,30 @@
     "CGDataConsumerPutBytesCallback"
    ]
   },
+  "s:12CoreGraphics30CGDataProviderGetBytesCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDataProviderGetBytesCallback = (UnsafeMutableRawPointer?, UnsafeMutableRawPointer, Int) -> Int",
+   "title": [
+    "CGDataProviderGetBytesCallback"
+   ]
+  },
+  "s:12CoreGraphics30CGPDFDictionaryApplierFunctiona": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPDFDictionaryApplierFunction = (UnsafePointer<CChar>, CGPDFObjectRef, UnsafeMutableRawPointer?) -> Void",
+   "title": [
+    "CGPDFDictionaryApplierFunction"
+   ]
+  },
+  "s:12CoreGraphics30CGPSConverterBeginPageCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPSConverterBeginPageCallback = (UnsafeMutableRawPointer?, Int, CFDictionary) -> Void",
+   "title": [
+    "CGPSConverterBeginPageCallback"
+   ]
+  },
   "s:12CoreGraphics30CGPreflightScreenCaptureAccessSbyF": {
    "access": "public",
    "kind": "swift.func",
@@ -159054,6 +159598,30 @@
     "CGAffineTransformMakeTranslation(_:_:)"
    ]
   },
+  "s:12CoreGraphics32CGDisplayReconfigurationCallBacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDisplayReconfigurationCallBack = (CGDirectDisplayID, CGDisplayChangeSummaryFlags, UnsafeMutableRawPointer?) -> Void",
+   "title": [
+    "CGDisplayReconfigurationCallBack"
+   ]
+  },
+  "s:12CoreGraphics32CGPSConverterEndDocumentCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPSConverterEndDocumentCallback = (UnsafeMutableRawPointer?, Bool) -> Void",
+   "title": [
+    "CGPSConverterEndDocumentCallback"
+   ]
+  },
+  "s:12CoreGraphics32CGPSConverterReleaseInfoCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPSConverterReleaseInfoCallback = (UnsafeMutableRawPointer?) -> Void",
+   "title": [
+    "CGPSConverterReleaseInfoCallback"
+   ]
+  },
   "s:12CoreGraphics32kCGDisplayModeIsTelevisionOutputSSvp": {
    "access": "public",
    "kind": "swift.var",
@@ -159068,6 +159636,47 @@
    "sig": "typealias CGDataConsumerReleaseInfoCallback = (UnsafeMutableRawPointer?) -> Void",
    "title": [
     "CGDataConsumerReleaseInfoCallback"
+   ]
+  },
+  "s:12CoreGraphics33CGDataProviderReleaseDataCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDataProviderReleaseDataCallback = (UnsafeMutableRawPointer?, UnsafeRawPointer, Int) -> Void",
+   "title": [
+    "CGDataProviderReleaseDataCallback"
+   ]
+  },
+  "s:12CoreGraphics33CGDataProviderReleaseInfoCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDataProviderReleaseInfoCallback = (UnsafeMutableRawPointer?) -> Void",
+   "title": [
+    "CGDataProviderReleaseInfoCallback"
+   ]
+  },
+  "s:12CoreGraphics33CGDataProviderSequentialCallbacksV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CGDataProviderSequentialCallbacks",
+   "title": [
+    "CGDataProviderSequentialCallbacks"
+   ]
+  },
+  "s:12CoreGraphics33CGDataProviderSequentialCallbacksVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGDataProviderSequentialCallbacks",
+    "init()"
+   ]
+  },
+  "s:12CoreGraphics33CGDataProviderSkipForwardCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDataProviderSkipForwardCallback = (UnsafeMutableRawPointer?, off_t) -> off_t",
+   "title": [
+    "CGDataProviderSkipForwardCallback"
    ]
   },
   "s:12CoreGraphics33kCGDefaultHDRImageContentHeadroomSfvp": {
@@ -159173,6 +159782,14 @@
     "hashValue"
    ]
   },
+  "s:12CoreGraphics34CGPSConverterBeginDocumentCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPSConverterBeginDocumentCallback = (UnsafeMutableRawPointer?) -> Void",
+   "title": [
+    "CGPSConverterBeginDocumentCallback"
+   ]
+  },
   "s:12CoreGraphics35CGGradientCreateWithColorComponentsyAA0C0CSgAA12CGColorSpaceCSg_SayAA7CGFloatVGAKSgSitF": {
    "access": "public",
    "kind": "swift.func",
@@ -159187,6 +159804,14 @@
    "sig": "func CGColorSpaceCreateExtendedLinearized(_ space: CGColorSpace) -> CGColorSpace?",
    "title": [
     "CGColorSpaceCreateExtendedLinearized(_:)"
+   ]
+  },
+  "s:12CoreGraphics36CGDataProviderGetBytePointerCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDataProviderGetBytePointerCallback = (UnsafeMutableRawPointer?) -> UnsafeRawPointer?",
+   "title": [
+    "CGDataProviderGetBytePointerCallback"
    ]
   },
   "s:12CoreGraphics36CGDisplayStreamFrameAvailableHandlera": {
@@ -159283,6 +159908,22 @@
    "sig": "func tan(_ x: CGFloat) -> CGFloat",
    "title": [
     "tan(_:)"
+   ]
+  },
+  "s:12CoreGraphics40CGDataProviderGetBytesAtPositionCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDataProviderGetBytesAtPositionCallback = (UnsafeMutableRawPointer?, UnsafeMutableRawPointer, off_t, Int) -> Int",
+   "title": [
+    "CGDataProviderGetBytesAtPositionCallback"
+   ]
+  },
+  "s:12CoreGraphics40CGDataProviderReleaseBytePointerCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGDataProviderReleaseBytePointerCallback = (UnsafeMutableRawPointer?, UnsafeRawPointer) -> Void",
+   "title": [
+    "CGDataProviderReleaseBytePointerCallback"
    ]
   },
   "s:12CoreGraphics41kCGMouseDownEventMaskingDeadSwitchTimeoutSdvp": {
@@ -159413,6 +160054,14 @@
     "tanh(_:)"
    ]
   },
+  "s:12CoreGraphics5CFURLa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFURL = URL",
+   "title": [
+    "CFURL"
+   ]
+  },
   "s:12CoreGraphics5acoshyAA7CGFloatVADF": {
    "access": "public",
    "kind": "swift.func",
@@ -159491,6 +160140,22 @@
    "sig": "func log1p(_ x: CGFloat) -> CGFloat",
    "title": [
     "log1p(_:)"
+   ]
+  },
+  "s:12CoreGraphics5off_ta": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias off_t = Int64",
+   "title": [
+    "off_t"
+   ]
+  },
+  "s:12CoreGraphics6CFDataa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFData = Data",
+   "title": [
+    "CFData"
    ]
   },
   "s:12CoreGraphics6CGFontC10unitsPerEms5Int32Vvp": {
@@ -159930,6 +160595,22 @@
    "sig": "func tgamma(_ x: CGFloat) -> CGFloat",
    "title": [
     "tgamma(_:)"
+   ]
+  },
+  "s:12CoreGraphics7CFArraya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFArray = [Any]",
+   "title": [
+    "CFArray"
+   ]
+  },
+  "s:12CoreGraphics7CFIndexa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFIndex = Int",
+   "title": [
+    "CFIndex"
    ]
   },
   "s:12CoreGraphics7CGColorC10colorSpaceAA0cE0CSgvp": {
@@ -161234,12 +161915,89 @@
     "hashValue"
    ]
   },
+  "s:12CoreGraphics8CFStringa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFString = String",
+   "title": [
+    "CFString"
+   ]
+  },
+  "s:12CoreGraphics8CFTypeIDa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFTypeID = UInt",
+   "title": [
+    "CFTypeID"
+   ]
+  },
+  "s:12CoreGraphics8CGPDFBoxO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum CGPDFBox",
+   "title": [
+    "CGPDFBox"
+   ]
+  },
+  "s:12CoreGraphics8CGPDFBoxO6artBoxyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case artBox",
+   "title": [
+    "CGPDFBox",
+    "artBox"
+   ]
+  },
+  "s:12CoreGraphics8CGPDFBoxO7cropBoxyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case cropBox",
+   "title": [
+    "CGPDFBox",
+    "cropBox"
+   ]
+  },
+  "s:12CoreGraphics8CGPDFBoxO7trimBoxyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case trimBox",
+   "title": [
+    "CGPDFBox",
+    "trimBox"
+   ]
+  },
+  "s:12CoreGraphics8CGPDFBoxO8bleedBoxyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bleedBox",
+   "title": [
+    "CGPDFBox",
+    "bleedBox"
+   ]
+  },
+  "s:12CoreGraphics8CGPDFBoxO8mediaBoxyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case mediaBox",
+   "title": [
+    "CGPDFBox",
+    "mediaBox"
+   ]
+  },
   "s:12CoreGraphics8copysignyAA7CGFloatVAD_ADtF": {
    "access": "public",
    "kind": "swift.func",
    "sig": "func copysign(_ lhs: CGFloat, _ rhs: CGFloat) -> CGFloat",
    "title": [
     "copysign(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics9CFTypeRefa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFTypeRef",
+   "title": [
+    "CFTypeRef"
    ]
   },
   "s:12CoreGraphics9CGContextC017userSpaceToDeviceE9TransformSo08CGAffineH0Vvp": {
@@ -162528,6 +163286,14 @@
     "CGKeyCode"
    ]
   },
+  "s:12CoreGraphics9CGPDFReala": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGPDFReal = CGFloat",
+   "title": [
+    "CGPDFReal"
+   ]
+  },
   "s:12CoreGraphics9CGPatternC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -162832,6 +163598,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics15CGPDFDataFormatO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGPDFDataFormat",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics15CGPDFObjectTypeO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -162910,6 +163685,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "CGTextDrawingMode",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics18CGEventTapLocationO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGEventTapLocation",
     "!=(_:_:)"
    ]
   },
@@ -163072,6 +163856,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "CGFloat",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics8CGPDFBoxO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGPDFBox",
     "!=(_:_:)"
    ]
   },
@@ -163724,6 +164517,23 @@
     "hashValue"
    ]
   },
+  "s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CTRunStatus",
+   "title": [
+    "CTRunStatus"
+   ]
+  },
+  "s:8CoreText11CTRunStatusVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CTRunStatus",
+    "init()"
+   ]
+  },
   "s:8CoreText11STEntryZeroV": {
    "access": "public",
    "kind": "swift.struct",
@@ -163862,6 +164672,76 @@
    "sig": "typealias BslnTablePtr = UnsafeMutablePointer<BslnTable>",
    "title": [
     "BslnTablePtr"
+   ]
+  },
+  "s:8CoreText12CFDictionarya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFDictionary = [AnyHashable : Any]",
+   "title": [
+    "CFDictionary"
+   ]
+  },
+  "s:8CoreText12CTFontFormatO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum CTFontFormat",
+   "title": [
+    "CTFontFormat"
+   ]
+  },
+  "s:8CoreText12CTFontFormatO012openTypeTrueF0yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case openTypeTrueType",
+   "title": [
+    "CTFontFormat",
+    "openTypeTrueType"
+   ]
+  },
+  "s:8CoreText12CTFontFormatO10postScriptyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case postScript",
+   "title": [
+    "CTFontFormat",
+    "postScript"
+   ]
+  },
+  "s:8CoreText12CTFontFormatO12unrecognizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case unrecognized",
+   "title": [
+    "CTFontFormat",
+    "unrecognized"
+   ]
+  },
+  "s:8CoreText12CTFontFormatO18openTypePostScriptyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case openTypePostScript",
+   "title": [
+    "CTFontFormat",
+    "openTypePostScript"
+   ]
+  },
+  "s:8CoreText12CTFontFormatO6bitmapyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bitmap",
+   "title": [
+    "CTFontFormat",
+    "bitmap"
+   ]
+  },
+  "s:8CoreText12CTFontFormatO8trueTypeyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case trueType",
+   "title": [
+    "CTFontFormat",
+    "trueType"
    ]
   },
   "s:8CoreText12CTTypesetterC10breakLines_4font8maxWidth0D4ModeSaySSGSS_AA6CTFontC0A8Graphics7CGFloatVSitFZ": {
@@ -164738,6 +165618,14 @@
     "init()"
    ]
   },
+  "s:8CoreText14CFTimeIntervala": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFTimeInterval = Double",
+   "title": [
+    "CFTimeInterval"
+   ]
+  },
   "s:8CoreText14CTFontHasTableySbAA0C0C_s6UInt32VtF": {
    "access": "public",
    "kind": "swift.func",
@@ -165374,6 +166262,23 @@
    "sig": "init()",
    "title": [
     "sfntNameRecord",
+    "init()"
+   ]
+  },
+  "s:8CoreText15BslnFormat0PartV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct BslnFormat0Part",
+   "title": [
+    "BslnFormat0Part"
+   ]
+  },
+  "s:8CoreText15BslnFormat0PartVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "BslnFormat0Part",
     "init()"
    ]
   },
@@ -167541,6 +168446,31 @@
     "init()"
    ]
   },
+  "s:8CoreText16sfntCMapEncodingV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct sfntCMapEncoding",
+   "title": [
+    "sfntCMapEncoding"
+   ]
+  },
+  "s:8CoreText16sfntCMapEncodingVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "sfntCMapEncoding",
+    "init()"
+   ]
+  },
+  "s:8CoreText17BslnBaselineClassa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias BslnBaselineClass = UInt32",
+   "title": [
+    "BslnBaselineClass"
+   ]
+  },
   "s:8CoreText17CTFontOrientationO": {
    "access": "public",
    "kind": "swift.enum",
@@ -168005,6 +168935,22 @@
    "sig": "var ATSFONTREF_DEFINED: Int32 { get }",
    "title": [
     "ATSFONTREF_DEFINED"
+   ]
+  },
+  "s:8CoreText18BslnBaselineRecorda": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias BslnBaselineRecord = (Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed, Fixed)",
+   "title": [
+    "BslnBaselineRecord"
+   ]
+  },
+  "s:8CoreText18CFComparisonResulta": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFComparisonResult = Int32",
+   "title": [
+    "CFComparisonResult"
    ]
   },
   "s:8CoreText18CTFontCopyFullNameySSAA0C0CF": {
@@ -173378,6 +174324,95 @@
     "CTFontCreateUIFontForLanguage(_:_:_:)"
    ]
   },
+  "s:8CoreText29CTFontDescriptorMatchingStateO": {
+   "access": "public",
+   "kind": "swift.enum",
+   "sig": "enum CTFontDescriptorMatchingState",
+   "title": [
+    "CTFontDescriptorMatchingState"
+   ]
+  },
+  "s:8CoreText29CTFontDescriptorMatchingStateO11downloadingyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case downloading",
+   "title": [
+    "CTFontDescriptorMatchingState",
+    "downloading"
+   ]
+  },
+  "s:8CoreText29CTFontDescriptorMatchingStateO16didFailWithErroryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case didFailWithError",
+   "title": [
+    "CTFontDescriptorMatchingState",
+    "didFailWithError"
+   ]
+  },
+  "s:8CoreText29CTFontDescriptorMatchingStateO17willBeginQueryingyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case willBeginQuerying",
+   "title": [
+    "CTFontDescriptorMatchingState",
+    "willBeginQuerying"
+   ]
+  },
+  "s:8CoreText29CTFontDescriptorMatchingStateO20didFinishDownloadingyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case didFinishDownloading",
+   "title": [
+    "CTFontDescriptorMatchingState",
+    "didFinishDownloading"
+   ]
+  },
+  "s:8CoreText29CTFontDescriptorMatchingStateO20willBeginDownloadingyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case willBeginDownloading",
+   "title": [
+    "CTFontDescriptorMatchingState",
+    "willBeginDownloading"
+   ]
+  },
+  "s:8CoreText29CTFontDescriptorMatchingStateO7stalledyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case stalled",
+   "title": [
+    "CTFontDescriptorMatchingState",
+    "stalled"
+   ]
+  },
+  "s:8CoreText29CTFontDescriptorMatchingStateO8didBeginyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case didBegin",
+   "title": [
+    "CTFontDescriptorMatchingState",
+    "didBegin"
+   ]
+  },
+  "s:8CoreText29CTFontDescriptorMatchingStateO8didMatchyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case didMatch",
+   "title": [
+    "CTFontDescriptorMatchingState",
+    "didMatch"
+   ]
+  },
+  "s:8CoreText29CTFontDescriptorMatchingStateO9didFinishyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case didFinish",
+   "title": [
+    "CTFontDescriptorMatchingState",
+    "didFinish"
+   ]
+  },
   "s:8CoreText29CTRubyAnnotationGetSizeFactory0A8Graphics7CGFloatVAA0cD0CF": {
    "access": "public",
    "kind": "swift.func",
@@ -173386,12 +174421,28 @@
     "CTRubyAnnotationGetSizeFactor(_:)"
    ]
   },
+  "s:8CoreText29CTRunDelegateGetWidthCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CTRunDelegateGetWidthCallback = (UnsafeMutableRawPointer) -> CGFloat",
+   "title": [
+    "CTRunDelegateGetWidthCallback"
+   ]
+  },
   "s:8CoreText30CTFontCreateWithFontDescriptoryAA0C0CAA0cG0C_0A8Graphics7CGFloatVSPySo17CGAffineTransformVGSgtF": {
    "access": "public",
    "kind": "swift.func",
    "sig": "func CTFontCreateWithFontDescriptor(_ desc: CTFontDescriptor, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?) -> CTFont",
    "title": [
     "CTFontCreateWithFontDescriptor(_:_:_:)"
+   ]
+  },
+  "s:8CoreText30CTRunDelegateGetAscentCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CTRunDelegateGetAscentCallback = (UnsafeMutableRawPointer) -> CGFloat",
+   "title": [
+    "CTRunDelegateGetAscentCallback"
    ]
   },
   "s:8CoreText30SFNTLookupFormatSpecificHeaderV": {
@@ -173454,6 +174505,30 @@
    "title": [
     "SFNTLookupFormatSpecificHeader",
     "init()"
+   ]
+  },
+  "s:8CoreText31CTFontDescriptorProgressHandlera": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CTFontDescriptorProgressHandler = (CTFontDescriptorMatchingState, CFDictionary) -> Bool",
+   "title": [
+    "CTFontDescriptorProgressHandler"
+   ]
+  },
+  "s:8CoreText31CTRunDelegateDeallocateCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CTRunDelegateDeallocateCallback = (UnsafeMutableRawPointer) -> Void",
+   "title": [
+    "CTRunDelegateDeallocateCallback"
+   ]
+  },
+  "s:8CoreText31CTRunDelegateGetDescentCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CTRunDelegateGetDescentCallback = (UnsafeMutableRawPointer) -> CGFloat",
+   "title": [
+    "CTRunDelegateGetDescentCallback"
    ]
   },
   "s:8CoreText32CTLineCreateWithAttributedString_11defaultFont0H5ColorAA0C0C10Foundation012NSAttributedG0C_AA6CTFontCSg0A8Graphics7CGFloatV_A3OttF": {
@@ -173592,6 +174667,14 @@
     "CTParagraphStyleGetValueForSpecifier(_:_:_:_:)"
    ]
   },
+  "s:8CoreText39CTFontCollectionSortDescriptorsCallbacka": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CTFontCollectionSortDescriptorsCallback = (CTFontDescriptor, CTFontDescriptor, UnsafeMutableRawPointer) -> CFComparisonResult",
+   "title": [
+    "CTFontCollectionSortDescriptorsCallback"
+   ]
+  },
   "s:8CoreText39CTFramesetterCreateWithAttributedString_4fontAA0C0C10Foundation012NSAttributedG0C_AA6CTFontCSgtF": {
    "access": "public",
    "kind": "swift.func",
@@ -173614,6 +174697,14 @@
    "sig": "func CTFontGetTypographicBoundsForAdaptiveImageProvider(_ font: CTFont, _ provider: (any CTAdaptiveImageProviding)?) -> CGRect",
    "title": [
     "CTFontGetTypographicBoundsForAdaptiveImageProvider(_:_:)"
+   ]
+  },
+  "s:8CoreText5CFURLa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFURL = URL",
+   "title": [
+    "CFURL"
    ]
   },
   "s:8CoreText5CTRunC10attributesSDySSypGvp": {
@@ -173731,6 +174822,22 @@
    "title": [
     "CTRun",
     "positions"
+   ]
+  },
+  "s:8CoreText5Fixeda": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Fixed = Int32",
+   "title": [
+    "Fixed"
+   ]
+  },
+  "s:8CoreText6CFDataa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFData = Data",
+   "title": [
+    "CFData"
    ]
   },
   "s:8CoreText6CTFontC10descriptorAA0C10DescriptorCvp": {
@@ -174120,6 +175227,22 @@
     "hashValue"
    ]
   },
+  "s:8CoreText7CFArraya": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFArray = [Any]",
+   "title": [
+    "CFArray"
+   ]
+  },
+  "s:8CoreText7CFIndexa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFIndex = Int",
+   "title": [
+    "CFIndex"
+   ]
+  },
   "s:8CoreText7CGGlypha": {
    "access": "public",
    "kind": "swift.typealias",
@@ -174214,6 +175337,22 @@
    "sig": "typealias UniChar = UInt16",
    "title": [
     "UniChar"
+   ]
+  },
+  "s:8CoreText8CFStringa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFString = String",
+   "title": [
+    "CFString"
+   ]
+  },
+  "s:8CoreText8CFTypeIDa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFTypeID = UInt",
+   "title": [
+    "CFTypeID"
    ]
   },
   "s:8CoreText8STHeaderV": {
@@ -174381,6 +175520,14 @@
    "title": [
     "BslnTable",
     "init()"
+   ]
+  },
+  "s:8CoreText9CFTypeRefa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFTypeRef",
+   "title": [
+    "CFTypeRef"
    ]
   },
   "s:8CoreText9CTFontRefa": {
@@ -174884,6 +176031,23 @@
     "init()"
    ]
   },
+  "s:8CoreText9TrakValuea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias TrakValue = Int16",
+   "title": [
+    "TrakValue"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText12CTFontFormatO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CTFontFormat",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText14CTRubyOverhangO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -175007,6 +176171,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "CTParagraphStyleSpecifier",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText29CTFontDescriptorMatchingStateO": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CTFontDescriptorMatchingState",
     "!=(_:_:)"
    ]
   },
