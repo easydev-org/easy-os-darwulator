@@ -4715,3 +4715,13 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.0%（16,209/16,367，apple-only 158，ours-only 2,167，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
   ABI 基线 45,922 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10i — NSProxy/NSDate/NSTimeZone description + URL FormatStyle.Component + PredicateExpressions.KeyPath 成员（Foundation 99.1%）
+
+- `FoundationSurfaceP28.swift`：`NSProxy.description`、`NSDate.description`、`NSTimeZone.description`、
+  `URL.FormatStyle.Component.description`、`URL.ParseStrategy.ComponentParseStrategy.description`、
+  `PredicateExpressions.KeyPath.CommonKeyPathKind` 的 `==`/`hash(into:)`/`hashValue`、
+  `PredicateExpressions.VariableID.hashValue`（共 +9 符号）。
+- Conformance：**Foundation 99.1%（16,218/16,367，apple-only 149，ours-only 2,167，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
+  ABI 基线 45,931 符号；缺失顶层类型 0；全部门禁 PASS。

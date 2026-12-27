@@ -19527,3 +19527,27 @@ public extension DateComponents {
     func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(year ?? 0) }
     init(from decoder: any Decoder) throws { self.init() }
 }
+
+public extension NSProxy {
+    var description: String { return "<NSProxy>" }
+}
+public extension NSDate {
+    var description: String { return String(describing: timeIntervalSince1970) }
+}
+public extension NSTimeZone {
+    var description: String { return name }
+}
+public extension URL.FormatStyle.Component {
+    var description: String { return "\(self)" }
+}
+public extension URL.ParseStrategy.ComponentParseStrategy {
+    var description: String { return "\(self)" }
+}
+public extension PredicateExpressions.KeyPath.CommonKeyPathKind {
+    static func == (a: Self, b: Self) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+}
+public extension PredicateExpressions.VariableID {
+    var hashValue: Int { return 0 }
+}

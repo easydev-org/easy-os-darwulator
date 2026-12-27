@@ -173920,6 +173920,15 @@
     "timeZoneDataVersion"
    ]
   },
+  "s:10Foundation10NSTimeZoneC11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "NSTimeZone",
+    "description"
+   ]
+  },
   "s:10Foundation10NSTimeZoneC12abbreviationACSgSS_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -241139,6 +241148,16 @@
     "encode(to:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO10VariableIDV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "PredicateExpressions",
+    "VariableID",
+    "hashValue"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO11ClosedRangeV": {
    "access": "public",
    "kind": "swift.struct",
@@ -244419,6 +244438,39 @@
     "KeyPath",
     "CommonKeyPathKind",
     "bidirectionalCollectionLast"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO2eeoiySbAGy_xq__G_AItFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: PredicateExpressions.KeyPath<Root, Output>.CommonKeyPathKind, b: PredicateExpressions.KeyPath<Root, Output>.CommonKeyPathKind) -> Bool",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "CommonKeyPathKind",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "CommonKeyPathKind",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "PredicateExpressions",
+    "KeyPath",
+    "CommonKeyPathKind",
+    "hashValue"
    ]
   },
   "s:10Foundation20PredicateExpressionsO7KeyPathV11descriptionSSvp": {
@@ -266742,6 +266794,17 @@
     "Component"
    ]
   },
+  "s:10Foundation3URLV11FormatStyleV9ComponentO11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "URL",
+    "FormatStyle",
+    "Component",
+    "description"
+   ]
+  },
   "s:10Foundation3URLV11FormatStyleV9ComponentO4hostyA2GmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -267023,6 +267086,17 @@
     "URL",
     "ParseStrategy",
     "ComponentParseStrategy"
+   ]
+  },
+  "s:10Foundation3URLV13ParseStrategyV09ComponentcD0O11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "URL",
+    "ParseStrategy",
+    "ComponentParseStrategy",
+    "description"
    ]
   },
   "s:10Foundation3URLV13ParseStrategyV09ComponentcD0O12defaultValueyAGy__xGxcAImSeRzSERzSHRzs8SendableRzlF": {
@@ -289909,6 +289983,15 @@
     "description(with:)"
    ]
   },
+  "s:10Foundation6NSDateC11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "NSDate",
+    "description"
+   ]
+  },
   "s:10Foundation6NSDateC11distantPastAA4DateVvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -293037,6 +293120,15 @@
    "sig": "typealias NSPoint = CGPoint",
    "title": [
     "NSPoint"
+   ]
+  },
+  "s:10Foundation7NSProxyC11descriptionSSvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var description: String { get }",
+   "title": [
+    "NSProxy",
+    "description"
    ]
   },
   "s:10Foundation7NSProxyC16debugDescriptionSSvp": {

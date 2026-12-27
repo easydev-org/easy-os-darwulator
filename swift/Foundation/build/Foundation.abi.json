@@ -42042,6 +42042,45 @@
             "moduleName": "Foundation",
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "description",
+            "printedName": "description",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation6NSDateC11descriptionSSvp",
+            "mangledName": "$s10Foundation6NSDateC11descriptionSSvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation6NSDateC11descriptionSSvg",
+                "mangledName": "$s10Foundation6NSDateC11descriptionSSvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Class",
@@ -96886,6 +96925,45 @@
                         "accessorKind": "get"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation3URLV11FormatStyleV9ComponentO11descriptionSSvp",
+                    "mangledName": "$s10Foundation3URLV11FormatStyleV9ComponentO11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation3URLV11FormatStyleV9ComponentO11descriptionSSvg",
+                        "mangledName": "$s10Foundation3URLV11FormatStyleV9ComponentO11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
                   }
                 ],
                 "declKind": "Enum",
@@ -99268,6 +99346,47 @@
                     ],
                     "throwing": true,
                     "init_kind": "Designated"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "description",
+                    "printedName": "description",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation3URLV13ParseStrategyV09ComponentcD0O11descriptionSSvp",
+                    "mangledName": "$s10Foundation3URLV13ParseStrategyV09ComponentcD0O11descriptionSSvp",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation3URLV13ParseStrategyV09ComponentcD0O11descriptionSSvg",
+                        "mangledName": "$s10Foundation3URLV13ParseStrategyV09ComponentcD0O11descriptionSSvg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Swift.Decodable, τ_0_0 : Swift.Encodable, τ_0_0 : Swift.Hashable, τ_0_0 : Swift.Sendable>",
+                        "sugared_genericSig": "<Component where Component : Swift.Decodable, Component : Swift.Encodable, Component : Swift.Hashable, Component : Swift.Sendable>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
                   }
                 ],
                 "declKind": "Enum",
@@ -319955,6 +320074,45 @@
             ],
             "isFromExtension": true,
             "init_kind": "Convenience"
+          },
+          {
+            "kind": "Var",
+            "name": "description",
+            "printedName": "description",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation10NSTimeZoneC11descriptionSSvp",
+            "mangledName": "$s10Foundation10NSTimeZoneC11descriptionSSvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation10NSTimeZoneC11descriptionSSvg",
+                "mangledName": "$s10Foundation10NSTimeZoneC11descriptionSSvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Class",
@@ -519182,6 +519340,45 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "description",
+            "printedName": "description",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation7NSProxyC11descriptionSSvp",
+            "mangledName": "$s10Foundation7NSProxyC11descriptionSSvp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation7NSProxyC11descriptionSSvg",
+                "mangledName": "$s10Foundation7NSProxyC11descriptionSSvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Class",
@@ -590740,49 +590937,8 @@
                     "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.PredicateExpression>",
                     "sugared_genericSig": "<Root, Output where Root : Foundation.PredicateExpression>",
                     "static": true,
-                    "implicit": true,
+                    "isFromExtension": true,
                     "funcSelfKind": "NonMutating"
-                  },
-                  {
-                    "kind": "Var",
-                    "name": "hashValue",
-                    "printedName": "hashValue",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Var",
-                    "usr": "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO9hashValueSivp",
-                    "mangledName": "$s10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO9hashValueSivp",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessors": [
-                      {
-                        "kind": "Accessor",
-                        "name": "Get",
-                        "printedName": "Get()",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Int",
-                            "printedName": "Swift.Int",
-                            "usr": "s:Si"
-                          }
-                        ],
-                        "declKind": "Accessor",
-                        "usr": "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO9hashValueSivg",
-                        "mangledName": "$s10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO9hashValueSivg",
-                        "moduleName": "Foundation",
-                        "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.PredicateExpression>",
-                        "sugared_genericSig": "<Root, Output where Root : Foundation.PredicateExpression>",
-                        "implicit": true,
-                        "accessorKind": "get"
-                      }
-                    ]
                   },
                   {
                     "kind": "Function",
@@ -590808,8 +590964,49 @@
                     "moduleName": "Foundation",
                     "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.PredicateExpression>",
                     "sugared_genericSig": "<Root, Output where Root : Foundation.PredicateExpression>",
-                    "implicit": true,
+                    "isFromExtension": true,
                     "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "hashValue",
+                    "printedName": "hashValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO9hashValueSivp",
+                    "mangledName": "$s10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO9hashValueSivp",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO9hashValueSivg",
+                        "mangledName": "$s10Foundation20PredicateExpressionsO7KeyPathV06CommondE4KindO9hashValueSivg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.PredicateExpression>",
+                        "sugared_genericSig": "<Root, Output where Root : Foundation.PredicateExpression>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
                   }
                 ],
                 "declKind": "Enum",
@@ -598276,45 +598473,6 @@
                 "funcSelfKind": "NonMutating"
               },
               {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:10Foundation20PredicateExpressionsO10VariableIDV9hashValueSivp",
-                "mangledName": "$s10Foundation20PredicateExpressionsO10VariableIDV9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation20PredicateExpressionsO10VariableIDV9hashValueSivg",
-                    "mangledName": "$s10Foundation20PredicateExpressionsO10VariableIDV9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
-              },
-              {
                 "kind": "Function",
                 "name": "encode",
                 "printedName": "encode(to:)",
@@ -598370,6 +598528,45 @@
                 "isFromExtension": true,
                 "throwing": true,
                 "init_kind": "Designated"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation20PredicateExpressionsO10VariableIDV9hashValueSivp",
+                "mangledName": "$s10Foundation20PredicateExpressionsO10VariableIDV9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation20PredicateExpressionsO10VariableIDV9hashValueSivg",
+                    "mangledName": "$s10Foundation20PredicateExpressionsO10VariableIDV9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
