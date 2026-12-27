@@ -5509,6 +5509,7 @@ public extension NSDecimalNumber {
 
 public extension NSDictionary {
     open class Iterator: NSObject {
+        public typealias Element = (key: Any, value: Any)
     }
 
     public typealias Key = Any
@@ -19646,4 +19647,9 @@ public extension OperationQueue.SchedulerTimeType.Stride {
 }
 public extension Formatter {
     func isPartialStringValid(_ partialStringPtr: AutoreleasingUnsafeMutablePointer<NSString>, proposedSelectedRange proposedSelRangePtr: NSRangePointer?, originalString origString: String, originalSelectedRange origSelRange: NSRange, errorDescription error: AutoreleasingUnsafeMutablePointer<NSString?>?) -> Bool { fatalError() }
+}
+
+public typealias CGRectEdge = UInt32
+public extension NSRectEdge {
+    init(rectEdge: CGRectEdge) { self = .minX }
 }

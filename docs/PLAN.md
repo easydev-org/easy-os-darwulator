@@ -4801,3 +4801,9 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.5%（16,289/16,367，apple-only 78，ours-only 2,166，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.6%；host 82/82；oracle 12/12；
   ABI 基线 46,000 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10q — NSDictionary.Iterator.Element + NSRectEdge(rectEdge:) + CGRectEdge shim（Foundation 99.5%）
+
+- FoundationSurfaceP28.swift: NSDictionary.Iterator nested class gets Element = (key: Any, value: Any); added CGRectEdge = UInt32 shim and NSRectEdge.init(rectEdge:) (+2 symbols).
+- Note: NSUserNotification.contentImage needs NSImage (not visible in Foundation module); NSMutable* init(coder:)/init(objects:count:)/subscript still blocked by non-@objc initializer in parent extension (reproduced with minimal sample).
+- Conformance: Foundation 99.5% (16,291/16,367, apple-only 76, ours-only 2,167, drifts 106, baseline-drifts 1729 new 0 fixed 1365); TOTAL 92.6%; host 82/82; oracle 12/12; ABI baseline 46,003 symbols; missing top-level types 0; all gates PASS.

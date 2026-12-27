@@ -167138,6 +167138,14 @@
     "AEReturnID"
    ]
   },
+  "s:10Foundation10CGRectEdgea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGRectEdge = UInt32",
+   "title": [
+    "CGRectEdge"
+   ]
+  },
   "s:10Foundation10CocoaErrorV": {
    "access": "public",
    "kind": "swift.struct",
@@ -174082,6 +174090,15 @@
    "sig": "enum NSRectEdge",
    "title": [
     "NSRectEdge"
+   ]
+  },
+  "s:10Foundation10NSRectEdgeO04rectC0ACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rectEdge: CGRectEdge)",
+   "title": [
+    "NSRectEdge",
+    "init(rectEdge:)"
    ]
   },
   "s:10Foundation10NSRectEdgeO4maxXyA2CmF": {
@@ -190392,6 +190409,16 @@
     "NSDictionary",
     "Iterator",
     "next()"
+   ]
+  },
+  "s:10Foundation12NSDictionaryC8IteratorC7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = (key: Any, value: Any)",
+   "title": [
+    "NSDictionary",
+    "Iterator",
+    "Element"
    ]
   },
   "s:10Foundation12NSDictionaryC8contains5whereS2byp3key_yp5valuet_tKXE_tKF": {
