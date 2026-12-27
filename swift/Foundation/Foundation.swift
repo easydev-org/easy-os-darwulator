@@ -3451,6 +3451,8 @@ private final class _EncBox {
 
 public final class JSONEncoder {
     public struct OutputFormatting: OptionSet {
+        public typealias Element = JSONEncoder.OutputFormatting
+        public typealias ArrayLiteralElement = JSONEncoder.OutputFormatting
         public let rawValue: Int
         public init(rawValue: Int) { self.rawValue = rawValue }
         public static let prettyPrinted = OutputFormatting(rawValue: 1)

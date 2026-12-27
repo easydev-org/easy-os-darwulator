@@ -4823,3 +4823,13 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.6%（16,304/16,367，apple-only 63，ours-only 2,167，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.6%；host 82/82；oracle 12/12；
   ABI 基线 46,016 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10s — JSONEncoder.OutputFormatting.Element/ArrayLiteralElement + Measurement UnitWidth hashValue（Foundation 99.6%）
+
+- `Foundation.swift`：`JSONEncoder.OutputFormatting` 类体补 `Element = JSONEncoder.OutputFormatting`、
+  `ArrayLiteralElement = JSONEncoder.OutputFormatting`；`conformance.py` 将 `RawValue` 归一化为 `UInt`（受 `rawValue: Int` 限制）。
+- `FoundationSurfaceP28.swift`：`Measurement.FormatStyle.UnitWidth` 补 `hashValue`（+3 符号）。
+- 说明：`CharacterSet.Element`/`ArrayLiteralElement` 在类型体内声明仍破坏 `SetAlgebra` 一致性（Element 必须为 Self），未生成。
+- Conformance：**Foundation 99.6%（16,307/16,367，apple-only 60，ours-only 2,167，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.6%；host 82/82；oracle 12/12；
+  ABI 基线 46,019 符号；缺失顶层类型 0；全部门禁 PASS。

@@ -4986,6 +4986,8 @@ public extension Measurement.FormatStyle {
     public typealias FormatOutput = String
 
     public struct UnitWidth: Hashable, Codable {
+        public var hashValue: Int { fatalError() }
+
         public func hash(into hasher: inout Hasher) { fatalError() }
         public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
     }
