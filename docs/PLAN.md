@@ -4624,3 +4624,16 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 98.1%（16,052/16,367，apple-only 315，ours-only 2,158，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.4%；host 82/82；oracle 12/12；
   ABI 基线 45,757 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10a — description(withLocale:) 系列 + Calendar.Component.dayOfYear/isLeapMonth + OSErr shim（Foundation 98.2%）
+
+- `FoundationSurfaceP28.swift`：补回 `NSDate.description(with:)`、`NSDecimalNumber.description(withLocale:)`、
+  `NSArray.description(withLocale:)`/`description(withLocale:indent:)`、`NSDictionary`/`NSSet`/`NSOrderedSet`
+  对应方法、`FileHandle.write(contentsOf:)`、`NSMutableSet.add(_:)`、`NSMutableURLRequest.setValue(_:forHTTPHeaderField:)`、
+  `CocoaError !=`/`CocoaError.Code ~=`、`NSCharacterSet.longCharacterIsMember(_:)`、`NSAppleEventManager.dispatchRawAppleEvent`；
+  新增 `OSErr` typealias。
+- `Foundation.swift`：`Calendar.Component` 增补 `dayOfYear`/`isLeapMonth` case。
+- 共 +18 符号（Foundation common 16,052 → 16,070，apple-only 315 → 297）。
+- Conformance：**Foundation 98.2%（16,070/16,367，apple-only 297，ours-only 2,159，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.4%；host 82/82；oracle 12/12；
+  ABI 基线 45,776 符号；缺失顶层类型 0；全部门禁 PASS。

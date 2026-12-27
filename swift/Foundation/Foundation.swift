@@ -4118,6 +4118,7 @@ public struct Calendar: Hashable, Equatable, Sendable {
     public enum Component: Sendable, Hashable {
         case era, year, month, day, hour, minute, second, weekday, weekdayOrdinal, quarter
         case weekOfMonth, weekOfYear, yearForWeekOfYear, nanosecond, calendar, timeZone
+        case dayOfYear, isLeapMonth
     }
 }
 

@@ -19128,6 +19128,7 @@ public extension NSSortDescriptor {
     convenience init<Root, Value>(keyPath: KeyPath<Root, Value>, ascending: Bool, comparator cmptr: @escaping (Any, Any) -> ComparisonResult) { fatalError() }
 }
 public typealias NSUserActivityPersistentIdentifier = String
+public typealias OSErr = Int16
 public typealias tls_ciphersuite_t = Int32
 public extension URLSessionTaskTransactionMetrics {
     var negotiatedTLSCipherSuite: tls_ciphersuite_t? { fatalError() }
@@ -19177,3 +19178,46 @@ public extension NSUUID { convenience init?(coder: NSCoder) { fatalError() } }
 public extension FileWrapper { convenience init?(coder inCoder: NSCoder) { fatalError() } }
 public extension Formatter { convenience init?(coder: NSCoder) { fatalError() } }
 public extension NSKeyedUnarchiver { func `class`(forClassName codedName: String) -> AnyClass? { fatalError() } }
+
+public extension NSDate {
+    func description(with locale: Any?) -> String { fatalError() }
+}
+public extension NSDecimalNumber {
+    func description(withLocale locale: Any?) -> String { fatalError() }
+}
+public extension NSArray {
+    func description(withLocale locale: Any?) -> String { fatalError() }
+    func description(withLocale locale: Any?, indent level: Int) -> String { fatalError() }
+}
+public extension NSDictionary {
+    func description(withLocale locale: Any?) -> String { fatalError() }
+    func description(withLocale locale: Any?, indent level: Int) -> String { fatalError() }
+}
+public extension NSSet {
+    func description(withLocale locale: Any?) -> String { fatalError() }
+}
+public extension NSOrderedSet {
+    func description(withLocale locale: Any?) -> String { fatalError() }
+    func description(withLocale locale: Any?, indent level: Int) -> String { fatalError() }
+}
+public extension FileHandle {
+    func write<T>(contentsOf data: T) throws where T : DataProtocol { fatalError() }
+}
+public extension NSMutableSet {
+    func add(_ object: Any) { fatalError() }
+}
+public extension NSMutableURLRequest {
+    func setValue(_ value: String?, forHTTPHeaderField field: String) { fatalError() }
+}
+public extension CocoaError {
+    static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
+}
+public extension CocoaError.Code {
+    static func ~= (match: Self, error: any Error) -> Bool { fatalError() }
+}
+public extension NSCharacterSet {
+    func longCharacterIsMember(_ theLongChar: UInt32) -> Bool { fatalError() }
+}
+public extension NSAppleEventManager {
+    func dispatchRawAppleEvent(_ theAppleEvent: UnsafeRawPointer, withRawReply theReply: UnsafeMutablePointer<UInt8>, handlerRefCon: UInt) -> OSErr { fatalError() }
+}

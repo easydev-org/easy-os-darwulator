@@ -167830,6 +167830,15 @@
     "fileReadUnknownStringEncoding"
    ]
   },
+  "s:10Foundation10CocoaErrorV2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CocoaError, rhs: CocoaError) -> Bool",
+   "title": [
+    "CocoaError",
+    "!=(_:_:)"
+   ]
+  },
   "s:10Foundation10CocoaErrorV30executableArchitectureMismatchAC4CodeVvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -168799,6 +168808,16 @@
     "fileReadUnknownStringEncoding"
    ]
   },
+  "s:10Foundation10CocoaErrorV4CodeV2teoiySbAE_s0C0_ptFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ~= (match: CocoaError.Code, error: any Error) -> Bool",
+   "title": [
+    "CocoaError",
+    "Code",
+    "~=(_:_:)"
+   ]
+  },
   "s:10Foundation10CocoaErrorV4CodeV30executableArchitectureMismatchAEvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -169576,6 +169595,15 @@
    "title": [
     "FileHandle",
     "init(coder:)"
+   ]
+  },
+  "s:10Foundation10FileHandleC5write10contentsOfyx_tKAA12DataProtocolRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func write<T>(contentsOf data: T) throws where T : DataProtocol",
+   "title": [
+    "FileHandle",
+    "write(contentsOf:)"
    ]
   },
   "s:10Foundation10FileHandleC5writeyyAA4DataVF": {
@@ -189344,6 +189372,24 @@
     "startIndex"
    ]
   },
+  "s:10Foundation12NSDictionaryC11description10withLocale6indentSSypSg_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func description(withLocale locale: Any?, indent level: Int) -> String",
+   "title": [
+    "NSDictionary",
+    "description(withLocale:indent:)"
+   ]
+  },
+  "s:10Foundation12NSDictionaryC11description10withLocaleSSypSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func description(withLocale locale: Any?) -> String",
+   "title": [
+    "NSDictionary",
+    "description(withLocale:)"
+   ]
+  },
   "s:10Foundation12NSDictionaryC11descriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -190865,6 +190911,15 @@
     "addObjects(from:)"
    ]
   },
+  "s:10Foundation12NSMutableSetC3addyyypF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func add(_ object: Any)",
+   "title": [
+    "NSMutableSet",
+    "add(_:)"
+   ]
+  },
   "s:10Foundation12NSMutableSetC5coderACSgAA7NSCoderC_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -191024,6 +191079,24 @@
    "title": [
     "NSOrderedSet",
     "addObserver(_:forKeyPath:options:context:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC11description10withLocale6indentSSypSg_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func description(withLocale locale: Any?, indent level: Int) -> String",
+   "title": [
+    "NSOrderedSet",
+    "description(withLocale:indent:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC11description10withLocaleSSypSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func description(withLocale locale: Any?) -> String",
+   "title": [
+    "NSOrderedSet",
+    "description(withLocale:)"
    ]
   },
   "s:10Foundation12NSOrderedSetC11descriptionSSvp": {
@@ -197058,6 +197131,15 @@
    "title": [
     "NSCharacterSet",
     "init(bitmapRepresentation:)"
+   ]
+  },
+  "s:10Foundation14NSCharacterSetC21longCharacterIsMemberySbs6UInt32VF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func longCharacterIsMember(_ theLongChar: UInt32) -> Bool",
+   "title": [
+    "NSCharacterSet",
+    "longCharacterIsMember(_:)"
    ]
   },
   "s:10Foundation14NSCharacterSetC21punctuationCharactersAA09CharacterC0VvpZ": {
@@ -207188,6 +207270,15 @@
    "sig": "func NSDecimalDivide(_ result: UnsafeMutablePointer<Decimal>, _ leftOperand: UnsafePointer<Decimal>, _ rightOperand: UnsafePointer<Decimal>, _ roundingMode: NSDecimalNumber.RoundingMode) -> NSDecimalNumber.CalculationError",
    "title": [
     "NSDecimalDivide(_:_:_:_:)"
+   ]
+  },
+  "s:10Foundation15NSDecimalNumberC11description10withLocaleSSypSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func description(withLocale locale: Any?) -> String",
+   "title": [
+    "NSDecimalNumber",
+    "description(withLocale:)"
    ]
   },
   "s:10Foundation15NSDecimalNumberC11multiplying11byPowerOf1012withBehaviorACs5Int16V_AA0bC9Behaviors_pSgtF": {
@@ -233535,6 +233626,15 @@
     "setCurrentAppleEventAndReplyEventWithSuspensionID(_:)"
    ]
   },
+  "s:10Foundation19NSAppleEventManagerC016dispatchRawAppleC0_04withF5Reply13handlerRefCons5Int16VSV_Spys5UInt8VGSutF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dispatchRawAppleEvent(_ theAppleEvent: UnsafeRawPointer, withRawReply theReply: UnsafeMutablePointer<UInt8>, handlerRefCon: UInt) -> OSErr",
+   "title": [
+    "NSAppleEventManager",
+    "dispatchRawAppleEvent(_:withRawReply:handlerRefCon:)"
+   ]
+  },
   "s:10Foundation19NSAppleEventManagerC017currentReplyAppleC0AA0bC10DescriptorCSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -234462,6 +234562,15 @@
    "title": [
     "NSMutableURLRequest",
     "httpBody"
+   ]
+  },
+  "s:10Foundation19NSMutableURLRequestC8setValue_18forHTTPHeaderFieldySSSg_SStF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setValue(_ value: String?, forHTTPHeaderField field: String)",
+   "title": [
+    "NSMutableURLRequest",
+    "setValue(_:forHTTPHeaderField:)"
    ]
   },
   "s:10Foundation19NSNotificationQueueC18notificationCenterAcA0bE0C_tcfc": {
@@ -277088,6 +277197,15 @@
     "addObserver(_:forKeyPath:options:context:)"
    ]
   },
+  "s:10Foundation5NSSetC11description10withLocaleSSypSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func description(withLocale locale: Any?) -> String",
+   "title": [
+    "NSSet",
+    "description(withLocale:)"
+   ]
+  },
   "s:10Foundation5NSSetC11descriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -278650,6 +278768,14 @@
    "title": [
     "NSURL",
     "isFileURL"
+   ]
+  },
+  "s:10Foundation5OSErra": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias OSErr = Int16",
+   "title": [
+    "OSErr"
    ]
   },
   "s:10Foundation5TimerC09scheduledB012timeInterval10invocation7repeatsACSd_AA12NSInvocationCSbtFZ": {
@@ -288791,6 +288917,15 @@
     "subscript(_:)"
    ]
   },
+  "s:10Foundation6NSDateC11description4withSSypSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func description(with locale: Any?) -> String",
+   "title": [
+    "NSDate",
+    "description(with:)"
+   ]
+  },
   "s:10Foundation6NSDateC11distantPastAA4DateVvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -290556,6 +290691,24 @@
    "title": [
     "NSArray",
     "addObserver(_:toObjectsAt:forKeyPath:options:context:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC11description10withLocale6indentSSypSg_SitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func description(withLocale locale: Any?, indent level: Int) -> String",
+   "title": [
+    "NSArray",
+    "description(withLocale:indent:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC11description10withLocaleSSypSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func description(withLocale locale: Any?) -> String",
+   "title": [
+    "NSArray",
+    "description(withLocale:)"
    ]
   },
   "s:10Foundation7NSArrayC11descriptionSSvp": {
@@ -296134,6 +296287,16 @@
     "weekOfYear"
    ]
   },
+  "s:10Foundation8CalendarV9ComponentO11isLeapMonthyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case isLeapMonth",
+   "title": [
+    "Calendar",
+    "Component",
+    "isLeapMonth"
+   ]
+  },
   "s:10Foundation8CalendarV9ComponentO11weekOfMonthyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -296272,6 +296435,16 @@
     "Calendar",
     "Component",
     "timeZone"
+   ]
+  },
+  "s:10Foundation8CalendarV9ComponentO9dayOfYearyA2EmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case dayOfYear",
+   "title": [
+    "Calendar",
+    "Component",
+    "dayOfYear"
    ]
   },
   "s:10Foundation8CalendarV9component_4fromSiAC9ComponentO_AA4DateVtF": {
