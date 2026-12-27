@@ -4750,3 +4750,15 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.3%（16,258/16,367，apple-only 109，ours-only 2,167，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
   ABI 基线 45,971 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10l — 结构体类体内 init() 补齐（Foundation 99.4%）
+
+- `FoundationSurfaceP28.swift`：为 `NSAffineTransformStruct`、`PredicateCodableConfiguration`、
+  `AttributeContainer`、`AttributedSubstring`、`PersonNameComponents`、`AttributedString.LocalizationOptions`、
+  `PredicateExpressions.NilLiteral`、`PredicateExpressions.Variable` 在结构体类体中添加 `public init() {}`
+  （共 +8 符号；此前在 extension 中声明与编译器合成 `init()` 冲突，改到类体内即生效）。
+- 说明：`NSRange`/`NSEdgeInsets` 已有显式 `init(location:length:)`/`init(top:left:bottom:right:)` 且
+  类体 `init()` 与扩展 `init()` 冲突仍未能补；`PersonNameComponents.ParseStrategy.init()` 类似。
+- Conformance：**Foundation 99.4%（16,266/16,367，apple-only 101，ours-only 2,167，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
+  ABI 基线 45,979 符号；缺失顶层类型 0；全部门禁 PASS。

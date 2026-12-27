@@ -116,6 +116,8 @@ public struct AsyncUnicodeScalarSequence<Base> where Base : AsyncSequence, Base.
 }
 
 public struct AttributeContainer: Hashable {
+    public init() {}
+
     public func hash(into hasher: inout Hasher) { fatalError() }
     public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
 }
@@ -217,6 +219,8 @@ public extension AttributedStringProtocol {
 }
 
 public struct AttributedSubstring: Hashable {
+    public init() {}
+
     public func hash(into hasher: inout Hasher) { fatalError() }
     public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
 }
@@ -568,6 +572,8 @@ open class NSAffineTransform: NSObject {
 }
 
 public struct NSAffineTransformStruct {
+    public init() {}
+
 }
 
 open class NSArchiver: NSObject {
@@ -1540,6 +1546,8 @@ public struct POSIXError: Hashable {
 }
 
 public struct PersonNameComponents: Hashable, Codable {
+    public init() {}
+
     public func hash(into hasher: inout Hasher) { fatalError() }
     public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
 }
@@ -1570,6 +1578,8 @@ public struct PredicateBindings {
 }
 
 public struct PredicateCodableConfiguration {
+    public init() {}
+
 }
 
 public protocol PredicateCodableKeyPathProviding {
@@ -2849,6 +2859,8 @@ public extension AttributedString {
     }
 
     public struct LocalizationOptions {
+    public init() {}
+
     }
 
     public struct MarkdownParsingOptions {
@@ -6484,6 +6496,8 @@ public extension PredicateExpressions {
     }
 
     public struct NilLiteral<Wrapped>: Codable {
+    public init() {}
+
     }
 
     public struct NotEqual<LHS, RHS>: Codable where LHS : PredicateExpression, RHS : PredicateExpression, LHS.Output : Equatable, LHS.Output == RHS.Output {
@@ -6544,6 +6558,8 @@ public extension PredicateExpressions {
     }
 
     public struct Variable<Output>: Codable {
+    public init() {}
+
     }
 
     public struct VariableID: Hashable, Codable {
