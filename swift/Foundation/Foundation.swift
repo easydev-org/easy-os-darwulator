@@ -2699,6 +2699,7 @@ public struct Date: Comparable, Equatable, Hashable, Codable, Sendable {
     public static let distantFuture = Date(timeIntervalSince1970: 63114076800.0)
     public static var now: Date { Date() }
     public static func < (a: Date, b: Date) -> Bool { a.timeIntervalSince1970 < b.timeIntervalSince1970 }
+    public static func == (a: Date, b: Date) -> Bool { a.timeIntervalSince1970 == b.timeIntervalSince1970 }
     public static func + (a: Date, b: Double) -> Date { Date(timeIntervalSince1970: a.timeIntervalSince1970 + b) }
     public static func - (a: Date, b: Double) -> Date { Date(timeIntervalSince1970: a.timeIntervalSince1970 - b) }
     public static func - (a: Date, b: Date) -> Double { a.timeIntervalSince1970 - b.timeIntervalSince1970 }
@@ -10139,7 +10140,7 @@ open class FileWrapper: NSObject {
 }
 
 // ---- SortOrder / SortComparator (Foundation ABI) ----
-@frozen public enum SortOrder: Hashable, Codable, Sendable {
+@frozen public enum SortOrder: String, Hashable, Codable, Sendable {
     case forward
     case reverse
 }

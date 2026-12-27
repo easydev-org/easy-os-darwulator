@@ -192632,6 +192632,24 @@
     "debugDescription"
    ]
   },
+  "s:10Foundation12URLQueryItemV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: URLQueryItem, rhs: URLQueryItem) -> Bool",
+   "title": [
+    "URLQueryItem",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation12URLQueryItemV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "URLQueryItem",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation12URLQueryItemV4name5valueACSS_SSSgtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -196209,6 +196227,15 @@
     "percentEncodedQueryItems"
    ]
   },
+  "s:10Foundation13URLComponentsV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: URLComponents, rhs: URLComponents) -> Bool",
+   "title": [
+    "URLComponents",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation13URLComponentsV3url10relativeToAA3URLVSgAH_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -196243,6 +196270,24 @@
    "title": [
     "URLComponents",
     "init(url:)"
+   ]
+  },
+  "s:10Foundation13URLComponentsV4fromACs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "URLComponents",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation13URLComponentsV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "URLComponents",
+    "hash(into:)"
    ]
   },
   "s:10Foundation13URLComponentsV4hostSSSgvp": {
@@ -196288,6 +196333,15 @@
    "title": [
     "URLComponents",
     "query"
+   ]
+  },
+  "s:10Foundation13URLComponentsV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "URLComponents",
+    "encode(to:)"
    ]
   },
   "s:10Foundation13URLComponentsV6schemeSSSgvp": {
@@ -276667,6 +276721,15 @@
     "hashValue"
    ]
   },
+  "s:10Foundation4DateV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Date, b: Date) -> Bool",
+   "title": [
+    "Date",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation4DateV2peoiyyACz_SdtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -277098,6 +277161,15 @@
     "==(_:_:)"
    ]
   },
+  "s:10Foundation4UUIDV4fromACs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "UUID",
+    "init(from:)"
+   ]
+  },
   "s:10Foundation4UUIDV4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -277123,6 +277195,15 @@
    "title": [
     "UUID",
     "uuid"
+   ]
+  },
+  "s:10Foundation4UUIDV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "UUID",
+    "encode(to:)"
    ]
   },
   "s:10Foundation4UUIDVACycfc": {
@@ -282561,6 +282642,15 @@
     "canonicalLanguageIdentifier(from:)"
    ]
   },
+  "s:10Foundation6LocaleV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: Locale, rhs: Locale) -> Bool",
+   "title": [
+    "Locale",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation6LocaleV30alternateQuotationEndDelimiterSSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -282577,6 +282667,24 @@
    "title": [
     "Locale",
     "alternateQuotationBeginDelimiter"
+   ]
+  },
+  "s:10Foundation6LocaleV4fromACs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Locale",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation6LocaleV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Locale",
+    "hash(into:)"
    ]
   },
   "s:10Foundation6LocaleV6RegionV": {
@@ -285875,6 +285983,15 @@
     "Locale",
     "Script",
     "init(_:)"
+   ]
+  },
+  "s:10Foundation6LocaleV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Locale",
+    "encode(to:)"
    ]
   },
   "s:10Foundation6LocaleV6regionAC6RegionVSgvp": {
@@ -296234,6 +296351,15 @@
     "shortStandaloneWeekdaySymbols"
    ]
   },
+  "s:10Foundation8CalendarV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: Calendar, rhs: Calendar) -> Bool",
+   "title": [
+    "Calendar",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation8CalendarV31veryShortStandaloneMonthSymbolsSaySSGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -296315,6 +296441,24 @@
     "date(_:matchesComponents:)"
    ]
   },
+  "s:10Foundation8CalendarV4fromACs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Calendar",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation8CalendarV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Calendar",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation8CalendarV5dates10byMatching10startingAt2in14matchingPolicy012repeatedTimeJ09directionST_pAA4DateV7ElementSTRts_XPAC0N10ComponentsV_ALSnyALGSgAC0eJ0OAC08RepeatedlJ0OAC15SearchDirectionOtF": {
    "access": "public",
    "kind": "swift.method",
@@ -296349,6 +296493,15 @@
    "title": [
     "Calendar",
     "range(of:in:for:)"
+   ]
+  },
+  "s:10Foundation8CalendarV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Calendar",
+    "encode(to:)"
    ]
   },
   "s:10Foundation8CalendarV6isDate_11inSameDayAsSbAA0D0V_AGtF": {
@@ -296964,6 +297117,15 @@
     "init(ns:)"
    ]
   },
+  "s:10Foundation8IndexSetV4fromACs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "IndexSet",
+    "init(from:)"
+   ]
+  },
   "s:10Foundation8IndexSetV4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -297052,6 +297214,15 @@
    "title": [
     "IndexSet",
     "union(_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "IndexSet",
+    "encode(to:)"
    ]
   },
   "s:10Foundation8IndexSetV6insert10integersInySnySiG_tF": {
@@ -301041,6 +301212,15 @@
     "abbreviationDictionary"
    ]
   },
+  "s:10Foundation8TimeZoneV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: TimeZone, rhs: TimeZone) -> Bool",
+   "title": [
+    "TimeZone",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation8TimeZoneV3gmtACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -301048,6 +301228,33 @@
    "title": [
     "TimeZone",
     "gmt"
+   ]
+  },
+  "s:10Foundation8TimeZoneV4fromACs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "TimeZone",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation8TimeZoneV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "TimeZone",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation8TimeZoneV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "TimeZone",
+    "encode(to:)"
    ]
   },
   "s:10Foundation8TimeZoneV7currentACvpZ": {
@@ -304413,13 +304620,13 @@
     "SortOrder"
    ]
   },
-  "s:10Foundation9SortOrderO4fromACs7Decoder_p_tKcfc": {
+  "s:10Foundation9SortOrderO2eeoiySbAC_ACtFZ": {
    "access": "public",
-   "kind": "swift.init",
-   "sig": "init(from decoder: any Decoder) throws",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: SortOrder, b: SortOrder) -> Bool",
    "title": [
     "SortOrder",
-    "init(from:)"
+    "==(_:_:)"
    ]
   },
   "s:10Foundation9SortOrderO7forwardyA2CmF": {
@@ -304438,6 +304645,15 @@
    "title": [
     "SortOrder",
     "reverse"
+   ]
+  },
+  "s:10Foundation9SortOrderO8rawValueACSgSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: String)",
+   "title": [
+    "SortOrder",
+    "init(rawValue:)"
    ]
   },
   "s:10Foundation9UTF32Chara": {
@@ -318310,6 +318526,15 @@
     "encode(to:)"
    ]
   },
+  "s:SYsSERzSS8RawValueSYRtzrlE6encode2toys7Encoder_p_tKF::SYNTHESIZED::s:10Foundation9SortOrderO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "SortOrder",
+    "encode(to:)"
+   ]
+  },
   "s:SYsSERzSi8RawValueSYRtzrlE6encode2toys7Encoder_p_tKF::SYNTHESIZED::s:10Foundation10MorphologyV11PronounTypeO": {
    "access": "public",
    "kind": "swift.method",
@@ -319702,6 +319927,15 @@
    "title": [
     "Operation",
     "QueuePriority",
+    "hashValue"
+   ]
+  },
+  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation9SortOrderO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "SortOrder",
     "hashValue"
    ]
   },
@@ -321295,6 +321529,15 @@
     "hash(into:)"
    ]
   },
+  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation9SortOrderO": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "SortOrder",
+    "hash(into:)"
+   ]
+  },
   "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation9XMLParserC29ExternalEntityResolvingPolicyO": {
    "access": "public",
    "kind": "swift.method",
@@ -321388,6 +321631,15 @@
    "title": [
     "Locale",
     "HourCycle",
+    "init(from:)"
+   ]
+  },
+  "s:SYsSeRzSS8RawValueSYRtzrlE4fromxs7Decoder_p_tKcfc::SYNTHESIZED::s:10Foundation9SortOrderO": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "SortOrder",
     "init(from:)"
    ]
   },

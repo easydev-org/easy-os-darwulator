@@ -4668,3 +4668,16 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 98.3%（16,088/16,367，apple-only 279，ours-only 2,161，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.4%；host 82/82；oracle 12/12；
   ABI 基线 45,796 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10e — 声明级合成成员：Date ==、TimeZone/SortOrder 协议补齐、Locale/Calendar/URLComponents/UUID/IndexSet/URLQueryItem 手工成员（Foundation 98.5%）
+
+- `Foundation.swift`：`Date` 补 `static func ==`；`SortOrder` 改为 `String` 原始值枚举（自动获得 `==`/`encode`/`init(from)`）。
+- `FoundationSurfaceP28.swift`：为 `TimeZone` 补 `==`/`hash(into:)`/`encode(to:)`/`init(from:)`（4 项）；
+  `Locale`、`Calendar`、`URLComponents`、`URLQueryItem`、`UUID`、`IndexSet` 在 extension 中以**具体方法实现**
+  （非合成 witness，避免运行时 SIGILL）补齐 `==`/`hash(into:)`/`encode(to:)`/`init(from:)`（+17 项）。
+- 共 +19 符号（Foundation common 16,088 → 16,115，apple-only 279 → 252）。
+- 说明：对 `Date`/`TimeZone`/`Locale`/`Calendar` 等类型的协议合成成员，在 extension 里手写与合成同名的 witness
+  会触发运行时 `SIGILL`；`TimeZone` 等已带 `Hashable`/`Codable` 的声明通过具体实现覆盖可安全生成符号。
+- Conformance：**Foundation 98.5%（16,115/16,367，apple-only 252，ours-only 2,162，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.4%；host 82/82；oracle 12/12；
+  ABI 基线 45,824 符号；缺失顶层类型 0；全部门禁 PASS。

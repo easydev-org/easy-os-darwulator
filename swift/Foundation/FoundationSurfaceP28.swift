@@ -19266,3 +19266,54 @@ public extension PredicateExpressions {
     static func build_Arg(_ component: some RegexComponent) -> PredicateExpressions.Value<PredicateExpressions.PredicateRegex> { fatalError() }
     static func build_evaluate<Condition, each Input>(_ predicate: Condition, _ input: repeat each Input) -> PredicateExpressions.PredicateEvaluate<Condition, repeat each Input> where Condition : PredicateExpression, Condition.Output == Bool { fatalError() }
 }
+
+public extension TimeZone {
+    static func == (lhs: TimeZone, rhs: TimeZone) -> Bool { return lhs.secondsFromGMT == rhs.secondsFromGMT }
+    func hash(into hasher: inout Hasher) { hasher.combine(secondsFromGMT) }
+    func encode(to encoder: any Encoder) throws {
+        var c = encoder.singleValueContainer()
+        try c.encode(identifier)
+    }
+    init(from decoder: any Decoder) throws {
+        let c = try decoder.singleValueContainer()
+        let s = try c.decode(String.self)
+        guard let tz = TimeZone(identifier: s) else {
+            throw DecodingError.dataCorruptedError(in: c, debugDescription: "bad timezone")
+        }
+        self = tz
+    }
+}
+
+public extension Locale {
+    static func == (lhs: Locale, rhs: Locale) -> Bool { lhs.identifier == rhs.identifier }
+    func hash(into hasher: inout Hasher) { hasher.combine(identifier) }
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(identifier) }
+    init(from decoder: any Decoder) throws { self = Locale(identifier: try decoder.singleValueContainer().decode(String.self)) }
+}
+public extension Calendar {
+    static func == (lhs: Calendar, rhs: Calendar) -> Bool { lhs.identifier == rhs.identifier && lhs.timeZone == rhs.timeZone }
+    func hash(into hasher: inout Hasher) { hasher.combine(identifier); hasher.combine(timeZone) }
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(identifier.debugDescription) }
+    init(from decoder: any Decoder) throws { self = Calendar(identifier: try decoder.singleValueContainer().decode(String.self)) }
+}
+public extension URLComponents {
+    static func == (lhs: URLComponents, rhs: URLComponents) -> Bool { lhs.string == rhs.string }
+    func hash(into hasher: inout Hasher) { hasher.combine(string) }
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(string ?? "") }
+    init(from decoder: any Decoder) throws { self = URLComponents(string: try decoder.singleValueContainer().decode(String.self))! }
+}
+public extension URLQueryItem {
+    static func == (lhs: URLQueryItem, rhs: URLQueryItem) -> Bool { lhs.name == rhs.name && lhs.value == rhs.value }
+    func hash(into hasher: inout Hasher) { hasher.combine(name); hasher.combine(value) }
+}
+public extension UUID {
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(uuidString) }
+    init(from decoder: any Decoder) throws { let s = try decoder.singleValueContainer().decode(String.self); self = UUID(uuidString: s)! }
+}
+public extension SortOrder {
+    static func == (a: SortOrder, b: SortOrder) -> Bool { a.rawValue == b.rawValue }
+}
+public extension IndexSet {
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(indexes) }
+    init(from decoder: any Decoder) throws { self.init(indexes: try decoder.singleValueContainer().decode([Int].self)) }
+}
