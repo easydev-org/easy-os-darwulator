@@ -69,3 +69,57 @@ public extension NSAlert {
         return NSButton.buttonWithTitle(title, target: nil, action: nil)
     }
 }
+
+// P27.10w: NSTextContentType (AppKit top-level type missing from the surface).
+
+public struct NSTextContentType: RawRepresentable, Hashable, Sendable, ExpressibleByStringLiteral {
+    public var rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public init(_ rawValue: String) { self.rawValue = rawValue }
+    public init(stringLiteral value: String) { self.rawValue = value }
+    public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+    public var hashValue: Int { return rawValue.hashValue }
+    public static let URL = NSTextContentType(rawValue: "NSURL")
+    public static let addressCity = NSTextContentType(rawValue: "addressCity")
+    public static let addressCityAndState = NSTextContentType(rawValue: "addressCityAndState")
+    public static let addressState = NSTextContentType(rawValue: "addressState")
+    public static let birthdate = NSTextContentType(rawValue: "birthdate")
+    public static let birthdateDay = NSTextContentType(rawValue: "birthdateDay")
+    public static let birthdateMonth = NSTextContentType(rawValue: "birthdateMonth")
+    public static let birthdateYear = NSTextContentType(rawValue: "birthdateYear")
+    public static let countryName = NSTextContentType(rawValue: "countryName")
+    public static let creditCardExpiration = NSTextContentType(rawValue: "creditCardExpiration")
+    public static let creditCardExpirationMonth = NSTextContentType(rawValue: "creditCardExpirationMonth")
+    public static let creditCardExpirationYear = NSTextContentType(rawValue: "creditCardExpirationYear")
+    public static let creditCardFamilyName = NSTextContentType(rawValue: "creditCardFamilyName")
+    public static let creditCardGivenName = NSTextContentType(rawValue: "creditCardGivenName")
+    public static let creditCardMiddleName = NSTextContentType(rawValue: "creditCardMiddleName")
+    public static let creditCardName = NSTextContentType(rawValue: "creditCardName")
+    public static let creditCardNumber = NSTextContentType(rawValue: "creditCardNumber")
+    public static let creditCardSecurityCode = NSTextContentType(rawValue: "creditCardSecurityCode")
+    public static let creditCardType = NSTextContentType(rawValue: "creditCardType")
+    public static let dateTime = NSTextContentType(rawValue: "dateTime")
+    public static let emailAddress = NSTextContentType(rawValue: "emailAddress")
+    public static let familyName = NSTextContentType(rawValue: "familyName")
+    public static let flightNumber = NSTextContentType(rawValue: "flightNumber")
+    public static let fullStreetAddress = NSTextContentType(rawValue: "fullStreetAddress")
+    public static let givenName = NSTextContentType(rawValue: "givenName")
+    public static let jobTitle = NSTextContentType(rawValue: "jobTitle")
+    public static let location = NSTextContentType(rawValue: "location")
+    public static let middleName = NSTextContentType(rawValue: "middleName")
+    public static let name = NSTextContentType(rawValue: "name")
+    public static let namePrefix = NSTextContentType(rawValue: "namePrefix")
+    public static let nameSuffix = NSTextContentType(rawValue: "nameSuffix")
+    public static let newPassword = NSTextContentType(rawValue: "newPassword")
+    public static let nickname = NSTextContentType(rawValue: "nickname")
+    public static let oneTimeCode = NSTextContentType(rawValue: "oneTimeCode")
+    public static let organizationName = NSTextContentType(rawValue: "organizationName")
+    public static let password = NSTextContentType(rawValue: "password")
+    public static let postalCode = NSTextContentType(rawValue: "postalCode")
+    public static let shipmentTrackingNumber = NSTextContentType(rawValue: "shipmentTrackingNumber")
+    public static let streetAddressLine1 = NSTextContentType(rawValue: "streetAddressLine1")
+    public static let streetAddressLine2 = NSTextContentType(rawValue: "streetAddressLine2")
+    public static let sublocality = NSTextContentType(rawValue: "sublocality")
+    public static let telephoneNumber = NSTextContentType(rawValue: "telephoneNumber")
+    public static let username = NSTextContentType(rawValue: "username")
+}

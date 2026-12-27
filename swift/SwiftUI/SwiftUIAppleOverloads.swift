@@ -335,8 +335,3 @@ public extension AXCustomContentImportance {
     static let `default` = AXCustomContentImportanceDefault
     static let high = AXCustomContentImportanceHigh
 }
-public extension NSTextContentType {
-    static let username: String? = nil
-    static let password: String? = nil
-    static let name: String? = nil
-}
