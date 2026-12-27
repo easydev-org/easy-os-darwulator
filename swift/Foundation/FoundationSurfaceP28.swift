@@ -19499,3 +19499,8 @@ public extension DateInterval {
 public extension Measurement {
     func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(value) }
 }
+
+public extension NSString {
+    var description: String { return utf8String.map { String(cString: $0) } ?? "" }
+    var hash: Int { return utf8String.map { String(cString: $0).hashValue } ?? 0 }
+}

@@ -4698,3 +4698,12 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.0%（16,198/16,367，apple-only 169，ours-only 2,163，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
   ABI 基线 45,911 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10g — NSString.description/hash 补齐（Foundation 99.0%）
+
+- `FoundationSurfaceP28.swift`：`NSString` 补回 `description: String` 与 `hash: Int` 属性（+2 符号）。
+- 说明：`NSRange.init()`/`NSEdgeInsets.init()`/`OperatingSystemVersion.init()` 与编译器合成 `init()` 冲突；
+  `NSNumber.description(withLocale:)` 与既有同名 extension 方法冲突，未生成。
+- Conformance：**Foundation 99.0%（16,200/16,367，apple-only 167，ours-only 2,163，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
+  ABI 基线 45,913 符号；缺失顶层类型 0；全部门禁 PASS。
