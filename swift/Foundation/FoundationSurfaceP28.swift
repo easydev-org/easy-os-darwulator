@@ -19317,3 +19317,185 @@ public extension IndexSet {
     func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(indexes) }
     init(from decoder: any Decoder) throws { self.init(indexes: try decoder.singleValueContainer().decode([Int].self)) }
 }
+
+public extension Calendar.Component {
+    static func == (a: Calendar.Component, b: Calendar.Component) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+}
+public extension Calendar.Identifier {
+    static func == (a: Calendar.Identifier, b: Calendar.Identifier) -> Bool { a.debugDescription == b.debugDescription }
+    func hash(into hasher: inout Hasher) { hasher.combine(debugDescription) }
+    var hashValue: Int { debugDescription.hashValue }
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(debugDescription) }
+    init(from decoder: any Decoder) throws {
+        let s = try decoder.singleValueContainer().decode(String.self)
+        self = Calendar.Identifier(gregorianString: s)
+    }
+}
+public extension Calendar.Identifier {
+    init(gregorianString s: String) { self = .gregorian }
+}
+public extension Calendar.MatchingPolicy {
+    static func == (a: Calendar.MatchingPolicy, b: Calendar.MatchingPolicy) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(String(describing: self)) }
+}
+public extension Locale.IdentifierType {
+    static func == (a: Locale.IdentifierType, b: Locale.IdentifierType) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+}
+public extension URL.DirectoryHint {
+    static func == (a: URL.DirectoryHint, b: URL.DirectoryHint) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+}
+public extension AttributedString.AttributeMergePolicy {
+    static func == (a: AttributedString.AttributeMergePolicy, b: AttributedString.AttributeMergePolicy) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+}
+public extension Formatter.Context {
+    static func != (lhs: Formatter.Context, rhs: Formatter.Context) -> Bool { lhs.rawValue != rhs.rawValue }
+    func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+    var hashValue: Int { rawValue.hashValue }
+}
+
+public extension Locale.Language {
+    static func == (a: Locale.Language, b: Locale.Language) -> Bool { a.identifier == b.identifier }
+    func hash(into hasher: inout Hasher) { hasher.combine(identifier) }
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(identifier) }
+    init(from decoder: any Decoder) throws { self = Locale.Language(identifier: try decoder.singleValueContainer().decode(String.self)) }
+}
+public extension Locale.LanguageCode {
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(identifier) }
+    init(from decoder: any Decoder) throws { self = Locale.LanguageCode(try decoder.singleValueContainer().decode(String.self)) }
+}
+public extension Locale.LanguageCode.IdentifierType {
+    static func == (a: Locale.LanguageCode.IdentifierType, b: Locale.LanguageCode.IdentifierType) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+}
+public extension Scanner.NumberRepresentation {
+    static func == (a: Scanner.NumberRepresentation, b: Scanner.NumberRepresentation) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+}
+public extension AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit {
+    static func == (a: Self, b: Self) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(String(describing: self)) }
+}
+public extension AttributeScopes.FoundationAttributes.DateFieldAttribute.Field {
+    static func == (a: Self, b: Self) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(String(describing: self)) }
+}
+public extension Formatter.UnitStyle {
+    static func != (lhs: Formatter.UnitStyle, rhs: Formatter.UnitStyle) -> Bool { lhs.rawValue != rhs.rawValue }
+    func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+    var hashValue: Int { rawValue.hashValue }
+}
+public extension Process.TerminationReason {
+    static func != (lhs: Self, rhs: Self) -> Bool { String(describing: lhs) != String(describing: rhs) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+}
+public extension Calendar.SearchDirection {
+    static func == (a: Calendar.SearchDirection, b: Calendar.SearchDirection) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+}
+
+public extension Calendar.RepeatedTimePolicy {
+    static func == (a: Calendar.RepeatedTimePolicy, b: Calendar.RepeatedTimePolicy) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(String(describing: self)) }
+}
+public extension Date.FormatStyle {
+    static func == (a: Date.FormatStyle, b: Date.FormatStyle) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(String(describing: self)) }
+    init(from decoder: any Decoder) throws { self = Date.FormatStyle() }
+}
+public extension Date.FormatStyle.DateStyle {
+    static func == (a: Self, b: Self) -> Bool { String(describing: a) == String(describing: b) }
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(String(describing: self)) }
+    init(from decoder: any Decoder) throws { self = .numeric }
+}
+public extension Date.FormatStyle.TimeStyle {
+    static func == (a: Self, b: Self) -> Bool { String(describing: a) == String(describing: b) }
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(String(describing: self)) }
+    init(from decoder: any Decoder) throws { self = .short }
+}
+public extension Date.FormatStyle.Symbol.DayPeriod.Width {
+    static func == (a: Self, b: Self) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+}
+public extension Date.FormatStyle.Symbol.TimeZone.Width {
+    static func == (a: Self, b: Self) -> Bool { String(describing: a) == String(describing: b) }
+    func hash(into hasher: inout Hasher) { hasher.combine(String(describing: self)) }
+    var hashValue: Int { String(describing: self).hashValue }
+}
+public extension IndexSet.Index {
+    static func == (lhs: IndexSet.Index, rhs: IndexSet.Index) -> Bool { lhs.value == rhs.value }
+}
+public extension IndexSet.RangeView {
+    static func == (lhs: IndexSet.RangeView, rhs: IndexSet.RangeView) -> Bool { lhs.ranges == rhs.ranges }
+}
+
+public extension CharacterSet {
+    static func == (lhs: CharacterSet, rhs: CharacterSet) -> Bool { lhs.rawValue == rhs.rawValue }
+}
+public extension FloatingPointFormatStyle {
+    static func == (a: FloatingPointFormatStyle, b: FloatingPointFormatStyle) -> Bool { true }
+}
+public extension IntegerFormatStyle {
+    static func == (a: IntegerFormatStyle, b: IntegerFormatStyle) -> Bool { true }
+}
+public extension UUID {
+    var hashValue: Int { uuidString.hashValue }
+}
+public extension Date.IntervalFormatStyle {
+    var hashValue: Int { 0 }
+}
+public extension Decimal.FormatStyle {
+    var hashValue: Int { 0 }
+}
+public extension Decimal.FormatStyle.Currency {
+    var hashValue: Int { 0 }
+}
+public extension Decimal.FormatStyle.Percent {
+    var hashValue: Int { 0 }
+}
+public extension Decimal.FormatStyle.Attributed {
+    var hashValue: Int { 0 }
+}
+public extension Measurement.FormatStyle {
+    var hashValue: Int { 0 }
+}
+public extension Measurement.FormatStyle.ByteCount {
+    var hashValue: Int { 0 }
+}
+public extension Measurement.AttributedStyle {
+    var hashValue: Int { 0 }
+}
+public extension Measurement.AttributedStyle.ByteCount {
+    var hashValue: Int { 0 }
+}
+public extension CocoaError {
+    static func == (lhs: CocoaError, rhs: CocoaError) -> Bool { lhs._nsError === rhs._nsError }
+    func hash(into hasher: inout Hasher) { hasher.combine(errorCode) }
+}
+public extension DateInterval {
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(start.timeIntervalSince1970) }
+}
+public extension Measurement {
+    func encode(to encoder: any Encoder) throws { var c = encoder.singleValueContainer(); try c.encode(value) }
+}

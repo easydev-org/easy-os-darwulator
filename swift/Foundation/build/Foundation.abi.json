@@ -64154,6 +64154,89 @@
                         "accessorKind": "get"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "==",
+                    "printedName": "==(_:_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DateStyle",
+                        "printedName": "Foundation.Date.FormatStyle.DateStyle",
+                        "usr": "s:10Foundation4DateV11FormatStyleV0bD0O"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DateStyle",
+                        "printedName": "Foundation.Date.FormatStyle.DateStyle",
+                        "usr": "s:10Foundation4DateV11FormatStyleV0bD0O"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation4DateV11FormatStyleV0bD0O2eeoiySbAG_AGtFZ",
+                    "mangledName": "$s10Foundation4DateV11FormatStyleV0bD0O2eeoiySbAG_AGtFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation4DateV11FormatStyleV0bD0O6encode2toys7Encoder_p_tKF",
+                    "mangledName": "$s10Foundation4DateV11FormatStyleV0bD0O6encode2toys7Encoder_p_tKF",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Constructor",
+                    "name": "init",
+                    "printedName": "init(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DateStyle",
+                        "printedName": "Foundation.Date.FormatStyle.DateStyle",
+                        "usr": "s:10Foundation4DateV11FormatStyleV0bD0O"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Constructor",
+                    "usr": "s:10Foundation4DateV11FormatStyleV0bD0O4fromAGs7Decoder_p_tKcfc",
+                    "mangledName": "$s10Foundation4DateV11FormatStyleV0bD0O4fromAGs7Decoder_p_tKcfc",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "init_kind": "Designated"
                   }
                 ],
                 "declKind": "Enum",
@@ -64654,6 +64737,89 @@
                         "accessorKind": "get"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "==",
+                    "printedName": "==(_:_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Bool",
+                        "printedName": "Swift.Bool",
+                        "usr": "s:Sb"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TimeStyle",
+                        "printedName": "Foundation.Date.FormatStyle.TimeStyle",
+                        "usr": "s:10Foundation4DateV11FormatStyleV04TimeD0O"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TimeStyle",
+                        "printedName": "Foundation.Date.FormatStyle.TimeStyle",
+                        "usr": "s:10Foundation4DateV11FormatStyleV04TimeD0O"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation4DateV11FormatStyleV04TimeD0O2eeoiySbAG_AGtFZ",
+                    "mangledName": "$s10Foundation4DateV11FormatStyleV04TimeD0O2eeoiySbAG_AGtFZ",
+                    "moduleName": "Foundation",
+                    "static": true,
+                    "isFromExtension": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "encode",
+                    "printedName": "encode(to:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Encoder",
+                        "printedName": "any Swift.Encoder",
+                        "usr": "s:s7EncoderP"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:10Foundation4DateV11FormatStyleV04TimeD0O6encode2toys7Encoder_p_tKF",
+                    "mangledName": "$s10Foundation4DateV11FormatStyleV04TimeD0O6encode2toys7Encoder_p_tKF",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Constructor",
+                    "name": "init",
+                    "printedName": "init(from:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TimeStyle",
+                        "printedName": "Foundation.Date.FormatStyle.TimeStyle",
+                        "usr": "s:10Foundation4DateV11FormatStyleV04TimeD0O"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Decoder",
+                        "printedName": "any Swift.Decoder",
+                        "usr": "s:s7DecoderP"
+                      }
+                    ],
+                    "declKind": "Constructor",
+                    "usr": "s:10Foundation4DateV11FormatStyleV04TimeD0O4fromAGs7Decoder_p_tKcfc",
+                    "mangledName": "$s10Foundation4DateV11FormatStyleV04TimeD0O4fromAGs7Decoder_p_tKcfc",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "throwing": true,
+                    "init_kind": "Designated"
                   }
                 ],
                 "declKind": "Enum",
@@ -64798,38 +64964,6 @@
                 "declAttributes": [
                   "AccessControl"
                 ],
-                "funcSelfKind": "NonMutating"
-              },
-              {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "FormatStyle",
-                    "printedName": "Foundation.Date.FormatStyle",
-                    "usr": "s:10Foundation4DateV11FormatStyleV"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "FormatStyle",
-                    "printedName": "Foundation.Date.FormatStyle",
-                    "usr": "s:10Foundation4DateV11FormatStyleV"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:10Foundation4DateV11FormatStyleV2eeoiySbAE_AEtFZ",
-                "mangledName": "$s10Foundation4DateV11FormatStyleV2eeoiySbAE_AEtFZ",
-                "moduleName": "Foundation",
-                "static": true,
-                "implicit": true,
                 "funcSelfKind": "NonMutating"
               },
               {
@@ -67288,47 +67422,8 @@
                             "mangledName": "$s10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO2eeoiySbAK_AKtFZ",
                             "moduleName": "Foundation",
                             "static": true,
-                            "implicit": true,
+                            "isFromExtension": true,
                             "funcSelfKind": "NonMutating"
-                          },
-                          {
-                            "kind": "Var",
-                            "name": "hashValue",
-                            "printedName": "hashValue",
-                            "children": [
-                              {
-                                "kind": "TypeNominal",
-                                "name": "Int",
-                                "printedName": "Swift.Int",
-                                "usr": "s:Si"
-                              }
-                            ],
-                            "declKind": "Var",
-                            "usr": "s:10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO9hashValueSivp",
-                            "mangledName": "$s10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO9hashValueSivp",
-                            "moduleName": "Foundation",
-                            "implicit": true,
-                            "accessors": [
-                              {
-                                "kind": "Accessor",
-                                "name": "Get",
-                                "printedName": "Get()",
-                                "children": [
-                                  {
-                                    "kind": "TypeNominal",
-                                    "name": "Int",
-                                    "printedName": "Swift.Int",
-                                    "usr": "s:Si"
-                                  }
-                                ],
-                                "declKind": "Accessor",
-                                "usr": "s:10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO9hashValueSivg",
-                                "mangledName": "$s10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO9hashValueSivg",
-                                "moduleName": "Foundation",
-                                "implicit": true,
-                                "accessorKind": "get"
-                              }
-                            ]
                           },
                           {
                             "kind": "Function",
@@ -67352,8 +67447,47 @@
                             "usr": "s:10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO4hash4intoys6HasherVz_tF",
                             "mangledName": "$s10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO4hash4intoys6HasherVz_tF",
                             "moduleName": "Foundation",
-                            "implicit": true,
+                            "isFromExtension": true,
                             "funcSelfKind": "NonMutating"
+                          },
+                          {
+                            "kind": "Var",
+                            "name": "hashValue",
+                            "printedName": "hashValue",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Int",
+                                "printedName": "Swift.Int",
+                                "usr": "s:Si"
+                              }
+                            ],
+                            "declKind": "Var",
+                            "usr": "s:10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO9hashValueSivp",
+                            "mangledName": "$s10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO9hashValueSivp",
+                            "moduleName": "Foundation",
+                            "isFromExtension": true,
+                            "accessors": [
+                              {
+                                "kind": "Accessor",
+                                "name": "Get",
+                                "printedName": "Get()",
+                                "children": [
+                                  {
+                                    "kind": "TypeNominal",
+                                    "name": "Int",
+                                    "printedName": "Swift.Int",
+                                    "usr": "s:Si"
+                                  }
+                                ],
+                                "declKind": "Accessor",
+                                "usr": "s:10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO9hashValueSivg",
+                                "mangledName": "$s10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO9hashValueSivg",
+                                "moduleName": "Foundation",
+                                "isFromExtension": true,
+                                "accessorKind": "get"
+                              }
+                            ]
                           }
                         ],
                         "declKind": "Enum",
@@ -71635,47 +71769,8 @@
                             "mangledName": "$s10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO2eeoiySbAK_AKtFZ",
                             "moduleName": "Foundation",
                             "static": true,
-                            "implicit": true,
+                            "isFromExtension": true,
                             "funcSelfKind": "NonMutating"
-                          },
-                          {
-                            "kind": "Var",
-                            "name": "hashValue",
-                            "printedName": "hashValue",
-                            "children": [
-                              {
-                                "kind": "TypeNominal",
-                                "name": "Int",
-                                "printedName": "Swift.Int",
-                                "usr": "s:Si"
-                              }
-                            ],
-                            "declKind": "Var",
-                            "usr": "s:10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO9hashValueSivp",
-                            "mangledName": "$s10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO9hashValueSivp",
-                            "moduleName": "Foundation",
-                            "implicit": true,
-                            "accessors": [
-                              {
-                                "kind": "Accessor",
-                                "name": "Get",
-                                "printedName": "Get()",
-                                "children": [
-                                  {
-                                    "kind": "TypeNominal",
-                                    "name": "Int",
-                                    "printedName": "Swift.Int",
-                                    "usr": "s:Si"
-                                  }
-                                ],
-                                "declKind": "Accessor",
-                                "usr": "s:10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO9hashValueSivg",
-                                "mangledName": "$s10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO9hashValueSivg",
-                                "moduleName": "Foundation",
-                                "implicit": true,
-                                "accessorKind": "get"
-                              }
-                            ]
                           },
                           {
                             "kind": "Function",
@@ -71699,8 +71794,47 @@
                             "usr": "s:10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO4hash4intoys6HasherVz_tF",
                             "mangledName": "$s10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO4hash4intoys6HasherVz_tF",
                             "moduleName": "Foundation",
-                            "implicit": true,
+                            "isFromExtension": true,
                             "funcSelfKind": "NonMutating"
+                          },
+                          {
+                            "kind": "Var",
+                            "name": "hashValue",
+                            "printedName": "hashValue",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Int",
+                                "printedName": "Swift.Int",
+                                "usr": "s:Si"
+                              }
+                            ],
+                            "declKind": "Var",
+                            "usr": "s:10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO9hashValueSivp",
+                            "mangledName": "$s10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO9hashValueSivp",
+                            "moduleName": "Foundation",
+                            "isFromExtension": true,
+                            "accessors": [
+                              {
+                                "kind": "Accessor",
+                                "name": "Get",
+                                "printedName": "Get()",
+                                "children": [
+                                  {
+                                    "kind": "TypeNominal",
+                                    "name": "Int",
+                                    "printedName": "Swift.Int",
+                                    "usr": "s:Si"
+                                  }
+                                ],
+                                "declKind": "Accessor",
+                                "usr": "s:10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO9hashValueSivg",
+                                "mangledName": "$s10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO9hashValueSivg",
+                                "moduleName": "Foundation",
+                                "isFromExtension": true,
+                                "accessorKind": "get"
+                              }
+                            ]
                           }
                         ],
                         "declKind": "Enum",
@@ -75848,6 +75982,114 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatStyle",
+                    "printedName": "Foundation.Date.FormatStyle",
+                    "usr": "s:10Foundation4DateV11FormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatStyle",
+                    "printedName": "Foundation.Date.FormatStyle",
+                    "usr": "s:10Foundation4DateV11FormatStyleV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV11FormatStyleV2eeoiySbAE_AEtFZ",
+                "mangledName": "$s10Foundation4DateV11FormatStyleV2eeoiySbAE_AEtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "hash",
+                "printedName": "hash(into:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Hasher",
+                    "printedName": "Swift.Hasher",
+                    "paramValueOwnership": "InOut",
+                    "usr": "s:s6HasherV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV11FormatStyleV4hash4intoys6HasherVz_tF",
+                "mangledName": "$s10Foundation4DateV11FormatStyleV4hash4intoys6HasherVz_tF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "encode",
+                "printedName": "encode(to:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Encoder",
+                    "printedName": "any Swift.Encoder",
+                    "usr": "s:s7EncoderP"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation4DateV11FormatStyleV6encode2toys7Encoder_p_tKF",
+                "mangledName": "$s10Foundation4DateV11FormatStyleV6encode2toys7Encoder_p_tKF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FormatStyle",
+                    "printedName": "Foundation.Date.FormatStyle",
+                    "usr": "s:10Foundation4DateV11FormatStyleV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decoder",
+                    "printedName": "any Swift.Decoder",
+                    "usr": "s:s7DecoderP"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation4DateV11FormatStyleV4fromAEs7Decoder_p_tKcfc",
+                "mangledName": "$s10Foundation4DateV11FormatStyleV4fromAEs7Decoder_p_tKcfc",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "throwing": true,
+                "init_kind": "Designated"
               }
             ],
             "declKind": "Struct",
@@ -83883,45 +84125,6 @@
               },
               {
                 "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:10Foundation4DateV19IntervalFormatStyleV9hashValueSivp",
-                "mangledName": "$s10Foundation4DateV19IntervalFormatStyleV9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation4DateV19IntervalFormatStyleV9hashValueSivg",
-                    "mangledName": "$s10Foundation4DateV19IntervalFormatStyleV9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
-              },
-              {
-                "kind": "Var",
                 "name": "calendar",
                 "printedName": "calendar",
                 "children": [
@@ -84707,6 +84910,45 @@
                 ],
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation4DateV19IntervalFormatStyleV9hashValueSivp",
+                "mangledName": "$s10Foundation4DateV19IntervalFormatStyleV9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation4DateV19IntervalFormatStyleV9hashValueSivg",
+                    "mangledName": "$s10Foundation4DateV19IntervalFormatStyleV9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -90539,45 +90781,6 @@
           },
           {
             "kind": "Var",
-            "name": "hashValue",
-            "printedName": "hashValue",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Int",
-                "printedName": "Swift.Int",
-                "usr": "s:Si"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:10Foundation4UUIDV9hashValueSivp",
-            "mangledName": "$s10Foundation4UUIDV9hashValueSivp",
-            "moduleName": "Foundation",
-            "implicit": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:10Foundation4UUIDV9hashValueSivg",
-                "mangledName": "$s10Foundation4UUIDV9hashValueSivg",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Var",
             "name": "customMirror",
             "printedName": "customMirror",
             "children": [
@@ -90828,6 +91031,45 @@
             "isFromExtension": true,
             "throwing": true,
             "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "hashValue",
+            "printedName": "hashValue",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation4UUIDV9hashValueSivp",
+            "mangledName": "$s10Foundation4UUIDV9hashValueSivp",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation4UUIDV9hashValueSivg",
+                "mangledName": "$s10Foundation4UUIDV9hashValueSivg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Struct",
@@ -95821,47 +96063,8 @@
                 "mangledName": "$s10Foundation3URLV13DirectoryHintO2eeoiySbAE_AEtFZ",
                 "moduleName": "Foundation",
                 "static": true,
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
-              },
-              {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:10Foundation3URLV13DirectoryHintO9hashValueSivp",
-                "mangledName": "$s10Foundation3URLV13DirectoryHintO9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation3URLV13DirectoryHintO9hashValueSivg",
-                    "mangledName": "$s10Foundation3URLV13DirectoryHintO9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
               },
               {
                 "kind": "Function",
@@ -95885,8 +96088,47 @@
                 "usr": "s:10Foundation3URLV13DirectoryHintO4hash4intoys6HasherVz_tF",
                 "mangledName": "$s10Foundation3URLV13DirectoryHintO4hash4intoys6HasherVz_tF",
                 "moduleName": "Foundation",
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation3URLV13DirectoryHintO9hashValueSivp",
+                "mangledName": "$s10Foundation3URLV13DirectoryHintO9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation3URLV13DirectoryHintO9hashValueSivg",
+                    "mangledName": "$s10Foundation3URLV13DirectoryHintO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Enum",
@@ -126955,47 +127197,8 @@
                     "mangledName": "$s10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO2eeoiySbAG_AGtFZ",
                     "moduleName": "Foundation",
                     "static": true,
-                    "implicit": true,
+                    "isFromExtension": true,
                     "funcSelfKind": "NonMutating"
-                  },
-                  {
-                    "kind": "Var",
-                    "name": "hashValue",
-                    "printedName": "hashValue",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Var",
-                    "usr": "s:10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO9hashValueSivp",
-                    "mangledName": "$s10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO9hashValueSivp",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessors": [
-                      {
-                        "kind": "Accessor",
-                        "name": "Get",
-                        "printedName": "Get()",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Int",
-                            "printedName": "Swift.Int",
-                            "usr": "s:Si"
-                          }
-                        ],
-                        "declKind": "Accessor",
-                        "usr": "s:10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO9hashValueSivg",
-                        "mangledName": "$s10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO9hashValueSivg",
-                        "moduleName": "Foundation",
-                        "implicit": true,
-                        "accessorKind": "get"
-                      }
-                    ]
                   },
                   {
                     "kind": "Function",
@@ -127019,8 +127222,47 @@
                     "usr": "s:10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO4hash4intoys6HasherVz_tF",
                     "mangledName": "$s10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO4hash4intoys6HasherVz_tF",
                     "moduleName": "Foundation",
-                    "implicit": true,
+                    "isFromExtension": true,
                     "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "hashValue",
+                    "printedName": "hashValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO9hashValueSivp",
+                    "mangledName": "$s10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO9hashValueSivp",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO9hashValueSivg",
+                        "mangledName": "$s10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO9hashValueSivg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
                   }
                 ],
                 "declKind": "Enum",
@@ -132120,6 +132362,57 @@
                 "moduleName": "Foundation",
                 "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "encode",
+                "printedName": "encode(to:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Encoder",
+                    "printedName": "any Swift.Encoder",
+                    "usr": "s:s7EncoderP"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation6LocaleV12LanguageCodeV6encode2toys7Encoder_p_tKF",
+                "mangledName": "$s10Foundation6LocaleV12LanguageCodeV6encode2toys7Encoder_p_tKF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "LanguageCode",
+                    "printedName": "Foundation.Locale.LanguageCode",
+                    "usr": "s:10Foundation6LocaleV12LanguageCodeV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decoder",
+                    "printedName": "any Swift.Decoder",
+                    "usr": "s:s7DecoderP"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation6LocaleV12LanguageCodeV4fromAEs7Decoder_p_tKcfc",
+                "mangledName": "$s10Foundation6LocaleV12LanguageCodeV4fromAEs7Decoder_p_tKcfc",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "throwing": true,
+                "init_kind": "Designated"
               }
             ],
             "declKind": "Struct",
@@ -132509,63 +132802,6 @@
                     "accessorKind": "get"
                   }
                 ]
-              },
-              {
-                "kind": "Function",
-                "name": "hash",
-                "printedName": "hash(into:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Void",
-                    "printedName": "()"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Hasher",
-                    "printedName": "Swift.Hasher",
-                    "paramValueOwnership": "InOut",
-                    "usr": "s:s6HasherV"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:10Foundation6LocaleV8LanguageV4hash4intoys6HasherVz_tF",
-                "mangledName": "$s10Foundation6LocaleV8LanguageV4hash4intoys6HasherVz_tF",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
-              },
-              {
-                "kind": "Function",
-                "name": "==",
-                "printedName": "==(_:_:)",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Bool",
-                    "printedName": "Swift.Bool",
-                    "usr": "s:Sb"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Language",
-                    "printedName": "Foundation.Locale.Language",
-                    "usr": "s:10Foundation6LocaleV8LanguageV"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Language",
-                    "printedName": "Foundation.Locale.Language",
-                    "usr": "s:10Foundation6LocaleV8LanguageV"
-                  }
-                ],
-                "declKind": "Func",
-                "usr": "s:10Foundation6LocaleV8LanguageV2eeoiySbAE_AEtFZ",
-                "mangledName": "$s10Foundation6LocaleV8LanguageV2eeoiySbAE_AEtFZ",
-                "moduleName": "Foundation",
-                "static": true,
-                "implicit": true,
-                "funcSelfKind": "NonMutating"
               },
               {
                 "kind": "TypeDecl",
@@ -133671,6 +133907,114 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "==",
+                "printedName": "==(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Language",
+                    "printedName": "Foundation.Locale.Language",
+                    "usr": "s:10Foundation6LocaleV8LanguageV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Language",
+                    "printedName": "Foundation.Locale.Language",
+                    "usr": "s:10Foundation6LocaleV8LanguageV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation6LocaleV8LanguageV2eeoiySbAE_AEtFZ",
+                "mangledName": "$s10Foundation6LocaleV8LanguageV2eeoiySbAE_AEtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "hash",
+                "printedName": "hash(into:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Hasher",
+                    "printedName": "Swift.Hasher",
+                    "paramValueOwnership": "InOut",
+                    "usr": "s:s6HasherV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation6LocaleV8LanguageV4hash4intoys6HasherVz_tF",
+                "mangledName": "$s10Foundation6LocaleV8LanguageV4hash4intoys6HasherVz_tF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "encode",
+                "printedName": "encode(to:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Encoder",
+                    "printedName": "any Swift.Encoder",
+                    "usr": "s:s7EncoderP"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation6LocaleV8LanguageV6encode2toys7Encoder_p_tKF",
+                "mangledName": "$s10Foundation6LocaleV8LanguageV6encode2toys7Encoder_p_tKF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Language",
+                    "printedName": "Foundation.Locale.Language",
+                    "usr": "s:10Foundation6LocaleV8LanguageV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decoder",
+                    "printedName": "any Swift.Decoder",
+                    "usr": "s:s7DecoderP"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation6LocaleV8LanguageV4fromAEs7Decoder_p_tKcfc",
+                "mangledName": "$s10Foundation6LocaleV8LanguageV4fromAEs7Decoder_p_tKcfc",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "throwing": true,
+                "init_kind": "Designated"
               }
             ],
             "declKind": "Struct",
@@ -136442,47 +136786,8 @@
                 "mangledName": "$s10Foundation6LocaleV14IdentifierTypeO2eeoiySbAE_AEtFZ",
                 "moduleName": "Foundation",
                 "static": true,
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
-              },
-              {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:10Foundation6LocaleV14IdentifierTypeO9hashValueSivp",
-                "mangledName": "$s10Foundation6LocaleV14IdentifierTypeO9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation6LocaleV14IdentifierTypeO9hashValueSivg",
-                    "mangledName": "$s10Foundation6LocaleV14IdentifierTypeO9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
               },
               {
                 "kind": "Function",
@@ -136506,8 +136811,47 @@
                 "usr": "s:10Foundation6LocaleV14IdentifierTypeO4hash4intoys6HasherVz_tF",
                 "mangledName": "$s10Foundation6LocaleV14IdentifierTypeO4hash4intoys6HasherVz_tF",
                 "moduleName": "Foundation",
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation6LocaleV14IdentifierTypeO9hashValueSivp",
+                "mangledName": "$s10Foundation6LocaleV14IdentifierTypeO9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation6LocaleV14IdentifierTypeO9hashValueSivg",
+                    "mangledName": "$s10Foundation6LocaleV14IdentifierTypeO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Enum",
@@ -156840,47 +157184,8 @@
                 "mangledName": "$s10Foundation8CalendarV10IdentifierO2eeoiySbAE_AEtFZ",
                 "moduleName": "Foundation",
                 "static": true,
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
-              },
-              {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:10Foundation8CalendarV10IdentifierO9hashValueSivp",
-                "mangledName": "$s10Foundation8CalendarV10IdentifierO9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation8CalendarV10IdentifierO9hashValueSivg",
-                    "mangledName": "$s10Foundation8CalendarV10IdentifierO9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
               },
               {
                 "kind": "Function",
@@ -156904,8 +157209,123 @@
                 "usr": "s:10Foundation8CalendarV10IdentifierO4hash4intoys6HasherVz_tF",
                 "mangledName": "$s10Foundation8CalendarV10IdentifierO4hash4intoys6HasherVz_tF",
                 "moduleName": "Foundation",
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation8CalendarV10IdentifierO9hashValueSivp",
+                "mangledName": "$s10Foundation8CalendarV10IdentifierO9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation8CalendarV10IdentifierO9hashValueSivg",
+                    "mangledName": "$s10Foundation8CalendarV10IdentifierO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Function",
+                "name": "encode",
+                "printedName": "encode(to:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Encoder",
+                    "printedName": "any Swift.Encoder",
+                    "usr": "s:s7EncoderP"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation8CalendarV10IdentifierO6encode2toys7Encoder_p_tKF",
+                "mangledName": "$s10Foundation8CalendarV10IdentifierO6encode2toys7Encoder_p_tKF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "throwing": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Identifier",
+                    "printedName": "Foundation.Calendar.Identifier",
+                    "usr": "s:10Foundation8CalendarV10IdentifierO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decoder",
+                    "printedName": "any Swift.Decoder",
+                    "usr": "s:s7DecoderP"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation8CalendarV10IdentifierO4fromAEs7Decoder_p_tKcfc",
+                "mangledName": "$s10Foundation8CalendarV10IdentifierO4fromAEs7Decoder_p_tKcfc",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "throwing": true,
+                "init_kind": "Designated"
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(gregorianString:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Identifier",
+                    "printedName": "Foundation.Calendar.Identifier",
+                    "usr": "s:10Foundation8CalendarV10IdentifierO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation8CalendarV10IdentifierO15gregorianStringAESS_tcfc",
+                "mangledName": "$s10Foundation8CalendarV10IdentifierO15gregorianStringAESS_tcfc",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "init_kind": "Designated"
               }
             ],
             "declKind": "Enum",
@@ -160969,47 +161389,8 @@
                 "mangledName": "$s10Foundation8CalendarV9ComponentO2eeoiySbAE_AEtFZ",
                 "moduleName": "Foundation",
                 "static": true,
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
-              },
-              {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:10Foundation8CalendarV9ComponentO9hashValueSivp",
-                "mangledName": "$s10Foundation8CalendarV9ComponentO9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation8CalendarV9ComponentO9hashValueSivg",
-                    "mangledName": "$s10Foundation8CalendarV9ComponentO9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
               },
               {
                 "kind": "Function",
@@ -161033,8 +161414,47 @@
                 "usr": "s:10Foundation8CalendarV9ComponentO4hash4intoys6HasherVz_tF",
                 "mangledName": "$s10Foundation8CalendarV9ComponentO4hash4intoys6HasherVz_tF",
                 "moduleName": "Foundation",
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation8CalendarV9ComponentO9hashValueSivp",
+                "mangledName": "$s10Foundation8CalendarV9ComponentO9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation8CalendarV9ComponentO9hashValueSivg",
+                    "mangledName": "$s10Foundation8CalendarV9ComponentO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Enum",
@@ -161243,6 +161663,32 @@
                 "moduleName": "Foundation"
               },
               {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "MatchingPolicy",
+                    "printedName": "Foundation.Calendar.MatchingPolicy",
+                    "usr": "s:10Foundation8CalendarV14MatchingPolicyO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decoder",
+                    "printedName": "any Swift.Decoder",
+                    "usr": "s:s7DecoderP"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation8CalendarV14MatchingPolicyO4fromAEs7Decoder_p_tKcfc",
+                "mangledName": "$s10Foundation8CalendarV14MatchingPolicyO4fromAEs7Decoder_p_tKcfc",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "throwing": true,
+                "init_kind": "Designated"
+              },
+              {
                 "kind": "Function",
                 "name": "==",
                 "printedName": "==(_:_:)",
@@ -161271,47 +161717,8 @@
                 "mangledName": "$s10Foundation8CalendarV14MatchingPolicyO2eeoiySbAE_AEtFZ",
                 "moduleName": "Foundation",
                 "static": true,
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
-              },
-              {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:10Foundation8CalendarV14MatchingPolicyO9hashValueSivp",
-                "mangledName": "$s10Foundation8CalendarV14MatchingPolicyO9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation8CalendarV14MatchingPolicyO9hashValueSivg",
-                    "mangledName": "$s10Foundation8CalendarV14MatchingPolicyO9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
               },
               {
                 "kind": "Function",
@@ -161335,34 +161742,47 @@
                 "usr": "s:10Foundation8CalendarV14MatchingPolicyO4hash4intoys6HasherVz_tF",
                 "mangledName": "$s10Foundation8CalendarV14MatchingPolicyO4hash4intoys6HasherVz_tF",
                 "moduleName": "Foundation",
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
-                "kind": "Constructor",
-                "name": "init",
-                "printedName": "init(from:)",
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "MatchingPolicy",
-                    "printedName": "Foundation.Calendar.MatchingPolicy",
-                    "usr": "s:10Foundation8CalendarV14MatchingPolicyO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Decoder",
-                    "printedName": "any Swift.Decoder",
-                    "usr": "s:s7DecoderP"
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
                   }
                 ],
-                "declKind": "Constructor",
-                "usr": "s:10Foundation8CalendarV14MatchingPolicyO4fromAEs7Decoder_p_tKcfc",
-                "mangledName": "$s10Foundation8CalendarV14MatchingPolicyO4fromAEs7Decoder_p_tKcfc",
+                "declKind": "Var",
+                "usr": "s:10Foundation8CalendarV14MatchingPolicyO9hashValueSivp",
+                "mangledName": "$s10Foundation8CalendarV14MatchingPolicyO9hashValueSivp",
                 "moduleName": "Foundation",
-                "implicit": true,
-                "throwing": true,
-                "init_kind": "Designated"
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation8CalendarV14MatchingPolicyO9hashValueSivg",
+                    "mangledName": "$s10Foundation8CalendarV14MatchingPolicyO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               },
               {
                 "kind": "Function",
@@ -161385,7 +161805,7 @@
                 "usr": "s:10Foundation8CalendarV14MatchingPolicyO6encode2toys7Encoder_p_tKF",
                 "mangledName": "$s10Foundation8CalendarV14MatchingPolicyO6encode2toys7Encoder_p_tKF",
                 "moduleName": "Foundation",
-                "implicit": true,
+                "isFromExtension": true,
                 "throwing": true,
                 "funcSelfKind": "NonMutating"
               }
@@ -164789,6 +165209,32 @@
                 "moduleName": "Foundation"
               },
               {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(from:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "RepeatedTimePolicy",
+                    "printedName": "Foundation.Calendar.RepeatedTimePolicy",
+                    "usr": "s:10Foundation8CalendarV18RepeatedTimePolicyO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Decoder",
+                    "printedName": "any Swift.Decoder",
+                    "usr": "s:s7DecoderP"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:10Foundation8CalendarV18RepeatedTimePolicyO4fromAEs7Decoder_p_tKcfc",
+                "mangledName": "$s10Foundation8CalendarV18RepeatedTimePolicyO4fromAEs7Decoder_p_tKcfc",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "throwing": true,
+                "init_kind": "Designated"
+              },
+              {
                 "kind": "Function",
                 "name": "==",
                 "printedName": "==(_:_:)",
@@ -164817,47 +165263,8 @@
                 "mangledName": "$s10Foundation8CalendarV18RepeatedTimePolicyO2eeoiySbAE_AEtFZ",
                 "moduleName": "Foundation",
                 "static": true,
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
-              },
-              {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:10Foundation8CalendarV18RepeatedTimePolicyO9hashValueSivp",
-                "mangledName": "$s10Foundation8CalendarV18RepeatedTimePolicyO9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation8CalendarV18RepeatedTimePolicyO9hashValueSivg",
-                    "mangledName": "$s10Foundation8CalendarV18RepeatedTimePolicyO9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
               },
               {
                 "kind": "Function",
@@ -164881,34 +165288,47 @@
                 "usr": "s:10Foundation8CalendarV18RepeatedTimePolicyO4hash4intoys6HasherVz_tF",
                 "mangledName": "$s10Foundation8CalendarV18RepeatedTimePolicyO4hash4intoys6HasherVz_tF",
                 "moduleName": "Foundation",
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               },
               {
-                "kind": "Constructor",
-                "name": "init",
-                "printedName": "init(from:)",
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "RepeatedTimePolicy",
-                    "printedName": "Foundation.Calendar.RepeatedTimePolicy",
-                    "usr": "s:10Foundation8CalendarV18RepeatedTimePolicyO"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Decoder",
-                    "printedName": "any Swift.Decoder",
-                    "usr": "s:s7DecoderP"
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
                   }
                 ],
-                "declKind": "Constructor",
-                "usr": "s:10Foundation8CalendarV18RepeatedTimePolicyO4fromAEs7Decoder_p_tKcfc",
-                "mangledName": "$s10Foundation8CalendarV18RepeatedTimePolicyO4fromAEs7Decoder_p_tKcfc",
+                "declKind": "Var",
+                "usr": "s:10Foundation8CalendarV18RepeatedTimePolicyO9hashValueSivp",
+                "mangledName": "$s10Foundation8CalendarV18RepeatedTimePolicyO9hashValueSivp",
                 "moduleName": "Foundation",
-                "implicit": true,
-                "throwing": true,
-                "init_kind": "Designated"
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation8CalendarV18RepeatedTimePolicyO9hashValueSivg",
+                    "mangledName": "$s10Foundation8CalendarV18RepeatedTimePolicyO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               },
               {
                 "kind": "Function",
@@ -164931,7 +165351,7 @@
                 "usr": "s:10Foundation8CalendarV18RepeatedTimePolicyO6encode2toys7Encoder_p_tKF",
                 "mangledName": "$s10Foundation8CalendarV18RepeatedTimePolicyO6encode2toys7Encoder_p_tKF",
                 "moduleName": "Foundation",
-                "implicit": true,
+                "isFromExtension": true,
                 "throwing": true,
                 "funcSelfKind": "NonMutating"
               }
@@ -165097,47 +165517,8 @@
                 "mangledName": "$s10Foundation8CalendarV15SearchDirectionO2eeoiySbAE_AEtFZ",
                 "moduleName": "Foundation",
                 "static": true,
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
-              },
-              {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:10Foundation8CalendarV15SearchDirectionO9hashValueSivp",
-                "mangledName": "$s10Foundation8CalendarV15SearchDirectionO9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation8CalendarV15SearchDirectionO9hashValueSivg",
-                    "mangledName": "$s10Foundation8CalendarV15SearchDirectionO9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
               },
               {
                 "kind": "Function",
@@ -165161,8 +165542,47 @@
                 "usr": "s:10Foundation8CalendarV15SearchDirectionO4hash4intoys6HasherVz_tF",
                 "mangledName": "$s10Foundation8CalendarV15SearchDirectionO4hash4intoys6HasherVz_tF",
                 "moduleName": "Foundation",
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation8CalendarV15SearchDirectionO9hashValueSivp",
+                "mangledName": "$s10Foundation8CalendarV15SearchDirectionO9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation8CalendarV15SearchDirectionO9hashValueSivg",
+                    "mangledName": "$s10Foundation8CalendarV15SearchDirectionO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Enum",
@@ -171131,31 +171551,6 @@
             "init_kind": "Designated"
           },
           {
-            "kind": "Function",
-            "name": "encode",
-            "printedName": "encode(to:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Void",
-                "printedName": "()"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Encoder",
-                "printedName": "any Swift.Encoder",
-                "usr": "s:s7EncoderP"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:10Foundation12DateIntervalV6encode2toys7Encoder_p_tKF",
-            "mangledName": "$s10Foundation12DateIntervalV6encode2toys7Encoder_p_tKF",
-            "moduleName": "Foundation",
-            "implicit": true,
-            "throwing": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "Var",
             "name": "customMirror",
             "printedName": "customMirror",
@@ -171322,6 +171717,31 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "encode",
+            "printedName": "encode(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Encoder",
+                "printedName": "any Swift.Encoder",
+                "usr": "s:s7EncoderP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12DateIntervalV6encode2toys7Encoder_p_tKF",
+            "mangledName": "$s10Foundation12DateIntervalV6encode2toys7Encoder_p_tKF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -238060,38 +238480,6 @@
             "funcSelfKind": "NonMutating"
           },
           {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "IntegerFormatStyle",
-                "printedName": "Foundation.IntegerFormatStyle",
-                "usr": "s:10Foundation18IntegerFormatStyleV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "IntegerFormatStyle",
-                "printedName": "Foundation.IntegerFormatStyle",
-                "usr": "s:10Foundation18IntegerFormatStyleV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:10Foundation18IntegerFormatStyleV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s10Foundation18IntegerFormatStyleV2eeoiySbAC_ACtFZ",
-            "moduleName": "Foundation",
-            "static": true,
-            "implicit": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
             "kind": "TypeDecl",
             "name": "Attributed",
             "printedName": "Attributed",
@@ -241760,6 +242148,38 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IntegerFormatStyle",
+                "printedName": "Foundation.IntegerFormatStyle",
+                "usr": "s:10Foundation18IntegerFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "IntegerFormatStyle",
+                "printedName": "Foundation.IntegerFormatStyle",
+                "usr": "s:10Foundation18IntegerFormatStyleV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation18IntegerFormatStyleV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s10Foundation18IntegerFormatStyleV2eeoiySbAC_ACtFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -242436,38 +242856,6 @@
             "declAttributes": [
               "AccessControl"
             ],
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Function",
-            "name": "==",
-            "printedName": "==(_:_:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Bool",
-                "printedName": "Swift.Bool",
-                "usr": "s:Sb"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "FloatingPointFormatStyle",
-                "printedName": "Foundation.FloatingPointFormatStyle",
-                "usr": "s:10Foundation24FloatingPointFormatStyleV"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "FloatingPointFormatStyle",
-                "printedName": "Foundation.FloatingPointFormatStyle",
-                "usr": "s:10Foundation24FloatingPointFormatStyleV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:10Foundation24FloatingPointFormatStyleV2eeoiySbAC_ACtFZ",
-            "mangledName": "$s10Foundation24FloatingPointFormatStyleV2eeoiySbAC_ACtFZ",
-            "moduleName": "Foundation",
-            "static": true,
-            "implicit": true,
             "funcSelfKind": "NonMutating"
           },
           {
@@ -246342,6 +246730,38 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointFormatStyle",
+                "printedName": "Foundation.FloatingPointFormatStyle",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FloatingPointFormatStyle",
+                "printedName": "Foundation.FloatingPointFormatStyle",
+                "usr": "s:10Foundation24FloatingPointFormatStyleV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s10Foundation24FloatingPointFormatStyleV2eeoiySbAC_ACtFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -257037,47 +257457,8 @@
                 "mangledName": "$s10Foundation16AttributedStringV20AttributeMergePolicyO2eeoiySbAE_AEtFZ",
                 "moduleName": "Foundation",
                 "static": true,
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
-              },
-              {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:10Foundation16AttributedStringV20AttributeMergePolicyO9hashValueSivp",
-                "mangledName": "$s10Foundation16AttributedStringV20AttributeMergePolicyO9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation16AttributedStringV20AttributeMergePolicyO9hashValueSivg",
-                    "mangledName": "$s10Foundation16AttributedStringV20AttributeMergePolicyO9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
               },
               {
                 "kind": "Function",
@@ -257101,8 +257482,47 @@
                 "usr": "s:10Foundation16AttributedStringV20AttributeMergePolicyO4hash4intoys6HasherVz_tF",
                 "mangledName": "$s10Foundation16AttributedStringV20AttributeMergePolicyO4hash4intoys6HasherVz_tF",
                 "moduleName": "Foundation",
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation16AttributedStringV20AttributeMergePolicyO9hashValueSivp",
+                "mangledName": "$s10Foundation16AttributedStringV20AttributeMergePolicyO9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation16AttributedStringV20AttributeMergePolicyO9hashValueSivg",
+                    "mangledName": "$s10Foundation16AttributedStringV20AttributeMergePolicyO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Enum",
@@ -319933,6 +320353,102 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Function",
+                "name": "!=",
+                "printedName": "!=(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Context",
+                    "printedName": "Foundation.NSFormatter.Context",
+                    "usr": "s:10Foundation11NSFormatterC7ContextO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Context",
+                    "printedName": "Foundation.NSFormatter.Context",
+                    "usr": "s:10Foundation11NSFormatterC7ContextO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation11NSFormatterC7ContextO2neoiySbAE_AEtFZ",
+                "mangledName": "$s10Foundation11NSFormatterC7ContextO2neoiySbAE_AEtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "hash",
+                "printedName": "hash(into:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Hasher",
+                    "printedName": "Swift.Hasher",
+                    "paramValueOwnership": "InOut",
+                    "usr": "s:s6HasherV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation11NSFormatterC7ContextO4hash4intoys6HasherVz_tF",
+                "mangledName": "$s10Foundation11NSFormatterC7ContextO4hash4intoys6HasherVz_tF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation11NSFormatterC7ContextO9hashValueSivp",
+                "mangledName": "$s10Foundation11NSFormatterC7ContextO9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation11NSFormatterC7ContextO9hashValueSivg",
+                    "mangledName": "$s10Foundation11NSFormatterC7ContextO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Enum",
@@ -320252,6 +320768,102 @@
                     "mangledName": "$s10Foundation11NSFormatterC9UnitStyleO8rawValueSivg",
                     "moduleName": "Foundation",
                     "implicit": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Function",
+                "name": "!=",
+                "printedName": "!=(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnitStyle",
+                    "printedName": "Foundation.NSFormatter.UnitStyle",
+                    "usr": "s:10Foundation11NSFormatterC9UnitStyleO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnitStyle",
+                    "printedName": "Foundation.NSFormatter.UnitStyle",
+                    "usr": "s:10Foundation11NSFormatterC9UnitStyleO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation11NSFormatterC9UnitStyleO2neoiySbAE_AEtFZ",
+                "mangledName": "$s10Foundation11NSFormatterC9UnitStyleO2neoiySbAE_AEtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "hash",
+                "printedName": "hash(into:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Hasher",
+                    "printedName": "Swift.Hasher",
+                    "paramValueOwnership": "InOut",
+                    "usr": "s:s6HasherV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation11NSFormatterC9UnitStyleO4hash4intoys6HasherVz_tF",
+                "mangledName": "$s10Foundation11NSFormatterC9UnitStyleO4hash4intoys6HasherVz_tF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation11NSFormatterC9UnitStyleO9hashValueSivp",
+                "mangledName": "$s10Foundation11NSFormatterC9UnitStyleO9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation11NSFormatterC9UnitStyleO9hashValueSivg",
+                    "mangledName": "$s10Foundation11NSFormatterC9UnitStyleO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
                     "accessorKind": "get"
                   }
                 ]
@@ -329705,6 +330317,102 @@
                     "mangledName": "$s10Foundation6NSTaskC17TerminationReasonO8rawValueSivg",
                     "moduleName": "Foundation",
                     "implicit": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Function",
+                "name": "!=",
+                "printedName": "!=(_:_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Bool",
+                    "printedName": "Swift.Bool",
+                    "usr": "s:Sb"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TerminationReason",
+                    "printedName": "Foundation.NSTask.TerminationReason",
+                    "usr": "s:10Foundation6NSTaskC17TerminationReasonO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TerminationReason",
+                    "printedName": "Foundation.NSTask.TerminationReason",
+                    "usr": "s:10Foundation6NSTaskC17TerminationReasonO"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation6NSTaskC17TerminationReasonO2neoiySbAE_AEtFZ",
+                "mangledName": "$s10Foundation6NSTaskC17TerminationReasonO2neoiySbAE_AEtFZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Function",
+                "name": "hash",
+                "printedName": "hash(into:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Hasher",
+                    "printedName": "Swift.Hasher",
+                    "paramValueOwnership": "InOut",
+                    "usr": "s:s6HasherV"
+                  }
+                ],
+                "declKind": "Func",
+                "usr": "s:10Foundation6NSTaskC17TerminationReasonO4hash4intoys6HasherVz_tF",
+                "mangledName": "$s10Foundation6NSTaskC17TerminationReasonO4hash4intoys6HasherVz_tF",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation6NSTaskC17TerminationReasonO9hashValueSivp",
+                "mangledName": "$s10Foundation6NSTaskC17TerminationReasonO9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation6NSTaskC17TerminationReasonO9hashValueSivg",
+                    "mangledName": "$s10Foundation6NSTaskC17TerminationReasonO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
                     "accessorKind": "get"
                   }
                 ]
@@ -347799,7 +348507,7 @@
                 "mangledName": "$s10Foundation8IndexSetV0B0V2eeoiySbAE_AEtFZ",
                 "moduleName": "Foundation",
                 "static": true,
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -348338,7 +349046,7 @@
                 "mangledName": "$s10Foundation8IndexSetV9RangeViewV2eeoiySbAE_AEtFZ",
                 "moduleName": "Foundation",
                 "static": true,
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
               }
             ],
@@ -357208,47 +357916,6 @@
                 "funcSelfKind": "NonMutating"
               },
               {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:10Foundation11MeasurementV15AttributedStyleV9hashValueSivp",
-                "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9hashValueSivg",
-                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
-                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
-              },
-              {
                 "kind": "TypeDecl",
                 "name": "ByteCount",
                 "printedName": "ByteCount",
@@ -357317,47 +357984,6 @@
                       "AccessControl"
                     ],
                     "funcSelfKind": "NonMutating"
-                  },
-                  {
-                    "kind": "Var",
-                    "name": "hashValue",
-                    "printedName": "hashValue",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Var",
-                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV9hashValueSivp",
-                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV9hashValueSivp",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessors": [
-                      {
-                        "kind": "Accessor",
-                        "name": "Get",
-                        "printedName": "Get()",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Int",
-                            "printedName": "Swift.Int",
-                            "usr": "s:Si"
-                          }
-                        ],
-                        "declKind": "Accessor",
-                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV9hashValueSivg",
-                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV9hashValueSivg",
-                        "moduleName": "Foundation",
-                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
-                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
-                        "implicit": true,
-                        "accessorKind": "get"
-                      }
-                    ]
                   },
                   {
                     "kind": "Var",
@@ -358229,6 +358855,47 @@
                         "accessorKind": "_modify"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "hashValue",
+                    "printedName": "hashValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV9hashValueSivp",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV9hashValueSivp",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV9hashValueSivg",
+                        "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9ByteCountV9hashValueSivg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
                   }
                 ],
                 "declKind": "Struct",
@@ -358813,6 +359480,47 @@
                     "accessorKind": "_modify"
                   }
                 ]
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation11MeasurementV15AttributedStyleV9hashValueSivp",
+                "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation11MeasurementV15AttributedStyleV9hashValueSivg",
+                    "mangledName": "$s10Foundation11MeasurementV15AttributedStyleV9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -358941,47 +359649,6 @@
                 "funcSelfKind": "NonMutating"
               },
               {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:10Foundation11MeasurementV11FormatStyleV9hashValueSivp",
-                "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9hashValueSivg",
-                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
-                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
-              },
-              {
                 "kind": "TypeDecl",
                 "name": "ByteCount",
                 "printedName": "ByteCount",
@@ -359050,47 +359717,6 @@
                       "AccessControl"
                     ],
                     "funcSelfKind": "NonMutating"
-                  },
-                  {
-                    "kind": "Var",
-                    "name": "hashValue",
-                    "printedName": "hashValue",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Var",
-                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV9hashValueSivp",
-                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV9hashValueSivp",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessors": [
-                      {
-                        "kind": "Accessor",
-                        "name": "Get",
-                        "printedName": "Get()",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Int",
-                            "printedName": "Swift.Int",
-                            "usr": "s:Si"
-                          }
-                        ],
-                        "declKind": "Accessor",
-                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV9hashValueSivg",
-                        "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV9hashValueSivg",
-                        "moduleName": "Foundation",
-                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
-                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
-                        "implicit": true,
-                        "accessorKind": "get"
-                      }
-                    ]
                   },
                   {
                     "kind": "Var",
@@ -359813,6 +360439,47 @@
                         "declKind": "Accessor",
                         "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV5styleAA0efcD0V0D0Ovg",
                         "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV5styleAA0efcD0V0D0Ovg",
+                        "moduleName": "Foundation",
+                        "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                        "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "hashValue",
+                    "printedName": "hashValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV9hashValueSivp",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV9hashValueSivp",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV9hashValueSivg",
+                        "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9ByteCountV9hashValueSivg",
                         "moduleName": "Foundation",
                         "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
                         "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
@@ -361097,6 +361764,47 @@
                     "accessorKind": "get"
                   }
                 ]
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation11MeasurementV11FormatStyleV9hashValueSivp",
+                "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation11MeasurementV11FormatStyleV9hashValueSivg",
+                    "mangledName": "$s10Foundation11MeasurementV11FormatStyleV9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+                    "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Struct",
@@ -361201,6 +361909,33 @@
             "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : Foundation.Unit, τ_1_0 : Foundation.FormatStyle, τ_1_0.FormatInput == Foundation.Measurement<τ_0_0>>",
             "sugared_genericSig": "<UnitType, S where UnitType : Foundation.Unit, S : Foundation.FormatStyle, S.FormatInput == Foundation.Measurement<UnitType>>",
             "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "encode",
+            "printedName": "encode(to:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Encoder",
+                "printedName": "any Swift.Encoder",
+                "usr": "s:s7EncoderP"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation11MeasurementV6encode2toys7Encoder_p_tKF",
+            "mangledName": "$s10Foundation11MeasurementV6encode2toys7Encoder_p_tKF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.Unit>",
+            "sugared_genericSig": "<UnitType where UnitType : Foundation.Unit>",
+            "isFromExtension": true,
+            "throwing": true,
             "funcSelfKind": "NonMutating"
           }
         ],
@@ -371394,6 +372129,63 @@
             "mangledName": "$s10Foundation10CocoaErrorV2neoiySbAC_ACtFZ",
             "moduleName": "Foundation",
             "static": true,
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CocoaError",
+                "printedName": "Foundation.CocoaError",
+                "usr": "s:10Foundation10CocoaErrorV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CocoaError",
+                "printedName": "Foundation.CocoaError",
+                "usr": "s:10Foundation10CocoaErrorV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation10CocoaErrorV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s10Foundation10CocoaErrorV2eeoiySbAC_ACtFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "hash",
+            "printedName": "hash(into:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Hasher",
+                "printedName": "Swift.Hasher",
+                "paramValueOwnership": "InOut",
+                "usr": "s:s6HasherV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation10CocoaErrorV4hash4intoys6HasherVz_tF",
+            "mangledName": "$s10Foundation10CocoaErrorV4hash4intoys6HasherVz_tF",
+            "moduleName": "Foundation",
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
@@ -392413,6 +393205,32 @@
                         "moduleName": "Foundation"
                       },
                       {
+                        "kind": "Constructor",
+                        "name": "init",
+                        "printedName": "init(from:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Unit",
+                            "printedName": "Foundation.AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Decoder",
+                            "printedName": "any Swift.Decoder",
+                            "usr": "s:s7DecoderP"
+                          }
+                        ],
+                        "declKind": "Constructor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO4fromAIs7Decoder_p_tKcfc",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO4fromAIs7Decoder_p_tKcfc",
+                        "moduleName": "Foundation",
+                        "implicit": true,
+                        "throwing": true,
+                        "init_kind": "Designated"
+                      },
+                      {
                         "kind": "Function",
                         "name": "==",
                         "printedName": "==(_:_:)",
@@ -392441,47 +393259,8 @@
                         "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO2eeoiySbAI_AItFZ",
                         "moduleName": "Foundation",
                         "static": true,
-                        "implicit": true,
+                        "isFromExtension": true,
                         "funcSelfKind": "NonMutating"
-                      },
-                      {
-                        "kind": "Var",
-                        "name": "hashValue",
-                        "printedName": "hashValue",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Int",
-                            "printedName": "Swift.Int",
-                            "usr": "s:Si"
-                          }
-                        ],
-                        "declKind": "Var",
-                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO9hashValueSivp",
-                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO9hashValueSivp",
-                        "moduleName": "Foundation",
-                        "implicit": true,
-                        "accessors": [
-                          {
-                            "kind": "Accessor",
-                            "name": "Get",
-                            "printedName": "Get()",
-                            "children": [
-                              {
-                                "kind": "TypeNominal",
-                                "name": "Int",
-                                "printedName": "Swift.Int",
-                                "usr": "s:Si"
-                              }
-                            ],
-                            "declKind": "Accessor",
-                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO9hashValueSivg",
-                            "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO9hashValueSivg",
-                            "moduleName": "Foundation",
-                            "implicit": true,
-                            "accessorKind": "get"
-                          }
-                        ]
                       },
                       {
                         "kind": "Function",
@@ -392505,34 +393284,47 @@
                         "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO4hash4intoys6HasherVz_tF",
                         "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO4hash4intoys6HasherVz_tF",
                         "moduleName": "Foundation",
-                        "implicit": true,
+                        "isFromExtension": true,
                         "funcSelfKind": "NonMutating"
                       },
                       {
-                        "kind": "Constructor",
-                        "name": "init",
-                        "printedName": "init(from:)",
+                        "kind": "Var",
+                        "name": "hashValue",
+                        "printedName": "hashValue",
                         "children": [
                           {
                             "kind": "TypeNominal",
-                            "name": "Unit",
-                            "printedName": "Foundation.AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit",
-                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO"
-                          },
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Decoder",
-                            "printedName": "any Swift.Decoder",
-                            "usr": "s:s7DecoderP"
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
                           }
                         ],
-                        "declKind": "Constructor",
-                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO4fromAIs7Decoder_p_tKcfc",
-                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO4fromAIs7Decoder_p_tKcfc",
+                        "declKind": "Var",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO9hashValueSivp",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO9hashValueSivp",
                         "moduleName": "Foundation",
-                        "implicit": true,
-                        "throwing": true,
-                        "init_kind": "Designated"
+                        "isFromExtension": true,
+                        "accessors": [
+                          {
+                            "kind": "Accessor",
+                            "name": "Get",
+                            "printedName": "Get()",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Int",
+                                "printedName": "Swift.Int",
+                                "usr": "s:Si"
+                              }
+                            ],
+                            "declKind": "Accessor",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO9hashValueSivg",
+                            "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO9hashValueSivg",
+                            "moduleName": "Foundation",
+                            "isFromExtension": true,
+                            "accessorKind": "get"
+                          }
+                        ]
                       },
                       {
                         "kind": "Function",
@@ -392555,7 +393347,7 @@
                         "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO6encode2toys7Encoder_p_tKF",
                         "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO6encode2toys7Encoder_p_tKF",
                         "moduleName": "Foundation",
-                        "implicit": true,
+                        "isFromExtension": true,
                         "throwing": true,
                         "funcSelfKind": "NonMutating"
                       }
@@ -393610,6 +394402,32 @@
                         "moduleName": "Foundation"
                       },
                       {
+                        "kind": "Constructor",
+                        "name": "init",
+                        "printedName": "init(from:)",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Field",
+                            "printedName": "Foundation.AttributeScopes.FoundationAttributes.DateFieldAttribute.Field",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Decoder",
+                            "printedName": "any Swift.Decoder",
+                            "usr": "s:s7DecoderP"
+                          }
+                        ],
+                        "declKind": "Constructor",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O4fromAIs7Decoder_p_tKcfc",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O4fromAIs7Decoder_p_tKcfc",
+                        "moduleName": "Foundation",
+                        "implicit": true,
+                        "throwing": true,
+                        "init_kind": "Designated"
+                      },
+                      {
                         "kind": "Function",
                         "name": "==",
                         "printedName": "==(_:_:)",
@@ -393638,47 +394456,8 @@
                         "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O2eeoiySbAI_AItFZ",
                         "moduleName": "Foundation",
                         "static": true,
-                        "implicit": true,
+                        "isFromExtension": true,
                         "funcSelfKind": "NonMutating"
-                      },
-                      {
-                        "kind": "Var",
-                        "name": "hashValue",
-                        "printedName": "hashValue",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Int",
-                            "printedName": "Swift.Int",
-                            "usr": "s:Si"
-                          }
-                        ],
-                        "declKind": "Var",
-                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O9hashValueSivp",
-                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O9hashValueSivp",
-                        "moduleName": "Foundation",
-                        "implicit": true,
-                        "accessors": [
-                          {
-                            "kind": "Accessor",
-                            "name": "Get",
-                            "printedName": "Get()",
-                            "children": [
-                              {
-                                "kind": "TypeNominal",
-                                "name": "Int",
-                                "printedName": "Swift.Int",
-                                "usr": "s:Si"
-                              }
-                            ],
-                            "declKind": "Accessor",
-                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O9hashValueSivg",
-                            "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O9hashValueSivg",
-                            "moduleName": "Foundation",
-                            "implicit": true,
-                            "accessorKind": "get"
-                          }
-                        ]
                       },
                       {
                         "kind": "Function",
@@ -393702,34 +394481,47 @@
                         "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O4hash4intoys6HasherVz_tF",
                         "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O4hash4intoys6HasherVz_tF",
                         "moduleName": "Foundation",
-                        "implicit": true,
+                        "isFromExtension": true,
                         "funcSelfKind": "NonMutating"
                       },
                       {
-                        "kind": "Constructor",
-                        "name": "init",
-                        "printedName": "init(from:)",
+                        "kind": "Var",
+                        "name": "hashValue",
+                        "printedName": "hashValue",
                         "children": [
                           {
                             "kind": "TypeNominal",
-                            "name": "Field",
-                            "printedName": "Foundation.AttributeScopes.FoundationAttributes.DateFieldAttribute.Field",
-                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O"
-                          },
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Decoder",
-                            "printedName": "any Swift.Decoder",
-                            "usr": "s:s7DecoderP"
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
                           }
                         ],
-                        "declKind": "Constructor",
-                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O4fromAIs7Decoder_p_tKcfc",
-                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O4fromAIs7Decoder_p_tKcfc",
+                        "declKind": "Var",
+                        "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O9hashValueSivp",
+                        "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O9hashValueSivp",
                         "moduleName": "Foundation",
-                        "implicit": true,
-                        "throwing": true,
-                        "init_kind": "Designated"
+                        "isFromExtension": true,
+                        "accessors": [
+                          {
+                            "kind": "Accessor",
+                            "name": "Get",
+                            "printedName": "Get()",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Int",
+                                "printedName": "Swift.Int",
+                                "usr": "s:Si"
+                              }
+                            ],
+                            "declKind": "Accessor",
+                            "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O9hashValueSivg",
+                            "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O9hashValueSivg",
+                            "moduleName": "Foundation",
+                            "isFromExtension": true,
+                            "accessorKind": "get"
+                          }
+                        ]
                       },
                       {
                         "kind": "Function",
@@ -393752,7 +394544,7 @@
                         "usr": "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O6encode2toys7Encoder_p_tKF",
                         "mangledName": "$s10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O6encode2toys7Encoder_p_tKF",
                         "moduleName": "Foundation",
-                        "implicit": true,
+                        "isFromExtension": true,
                         "throwing": true,
                         "funcSelfKind": "NonMutating"
                       }
@@ -418457,6 +419249,38 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "==",
+            "printedName": "==(_:_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CharacterSet",
+                "printedName": "Foundation.CharacterSet",
+                "usr": "s:10Foundation12CharacterSetV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CharacterSet",
+                "printedName": "Foundation.CharacterSet",
+                "usr": "s:10Foundation12CharacterSetV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12CharacterSetV2eeoiySbAC_ACtFZ",
+            "mangledName": "$s10Foundation12CharacterSetV2eeoiySbAC_ACtFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -611406,47 +612230,8 @@
                 "mangledName": "$s10Foundation7ScannerC20NumberRepresentationO2eeoiySbAE_AEtFZ",
                 "moduleName": "Foundation",
                 "static": true,
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
-              },
-              {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:10Foundation7ScannerC20NumberRepresentationO9hashValueSivp",
-                "mangledName": "$s10Foundation7ScannerC20NumberRepresentationO9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:10Foundation7ScannerC20NumberRepresentationO9hashValueSivg",
-                    "mangledName": "$s10Foundation7ScannerC20NumberRepresentationO9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
               },
               {
                 "kind": "Function",
@@ -611470,8 +612255,47 @@
                 "usr": "s:10Foundation7ScannerC20NumberRepresentationO4hash4intoys6HasherVz_tF",
                 "mangledName": "$s10Foundation7ScannerC20NumberRepresentationO4hash4intoys6HasherVz_tF",
                 "moduleName": "Foundation",
-                "implicit": true,
+                "isFromExtension": true,
                 "funcSelfKind": "NonMutating"
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:10Foundation7ScannerC20NumberRepresentationO9hashValueSivp",
+                "mangledName": "$s10Foundation7ScannerC20NumberRepresentationO9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:10Foundation7ScannerC20NumberRepresentationO9hashValueSivg",
+                    "mangledName": "$s10Foundation7ScannerC20NumberRepresentationO9hashValueSivg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
               }
             ],
             "declKind": "Enum",
@@ -733888,45 +734712,6 @@
                 "funcSelfKind": "NonMutating"
               },
               {
-                "kind": "Var",
-                "name": "hashValue",
-                "printedName": "hashValue",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ],
-                "declKind": "Var",
-                "usr": "s:So9NSDecimala10FoundationE11FormatStyleV9hashValueSivp",
-                "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV9hashValueSivp",
-                "moduleName": "Foundation",
-                "implicit": true,
-                "accessors": [
-                  {
-                    "kind": "Accessor",
-                    "name": "Get",
-                    "printedName": "Get()",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Accessor",
-                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV9hashValueSivg",
-                    "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV9hashValueSivg",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessorKind": "get"
-                  }
-                ]
-              },
-              {
                 "kind": "TypeDecl",
                 "name": "Attributed",
                 "printedName": "Attributed",
@@ -733991,45 +734776,6 @@
                       "AccessControl"
                     ],
                     "funcSelfKind": "NonMutating"
-                  },
-                  {
-                    "kind": "Var",
-                    "name": "hashValue",
-                    "printedName": "hashValue",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Var",
-                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV9hashValueSivp",
-                    "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV10AttributedV9hashValueSivp",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessors": [
-                      {
-                        "kind": "Accessor",
-                        "name": "Get",
-                        "printedName": "Get()",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Int",
-                            "printedName": "Swift.Int",
-                            "usr": "s:Si"
-                          }
-                        ],
-                        "declKind": "Accessor",
-                        "usr": "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV9hashValueSivg",
-                        "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV10AttributedV9hashValueSivg",
-                        "moduleName": "Foundation",
-                        "implicit": true,
-                        "accessorKind": "get"
-                      }
-                    ]
                   },
                   {
                     "kind": "Function",
@@ -734372,6 +735118,45 @@
                     ],
                     "isFromExtension": true,
                     "funcSelfKind": "NonMutating"
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "hashValue",
+                    "printedName": "hashValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV9hashValueSivp",
+                    "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV10AttributedV9hashValueSivp",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV9hashValueSivg",
+                        "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV10AttributedV9hashValueSivg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
                   }
                 ],
                 "declKind": "Struct",
@@ -734492,45 +735277,6 @@
                       "AccessControl"
                     ],
                     "funcSelfKind": "NonMutating"
-                  },
-                  {
-                    "kind": "Var",
-                    "name": "hashValue",
-                    "printedName": "hashValue",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Var",
-                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV9hashValueSivp",
-                    "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV8CurrencyV9hashValueSivp",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessors": [
-                      {
-                        "kind": "Accessor",
-                        "name": "Get",
-                        "printedName": "Get()",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Int",
-                            "printedName": "Swift.Int",
-                            "usr": "s:Si"
-                          }
-                        ],
-                        "declKind": "Accessor",
-                        "usr": "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV9hashValueSivg",
-                        "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV8CurrencyV9hashValueSivg",
-                        "moduleName": "Foundation",
-                        "implicit": true,
-                        "accessorKind": "get"
-                      }
-                    ]
                   },
                   {
                     "kind": "Var",
@@ -735486,6 +736232,45 @@
                         "accessorKind": "get"
                       }
                     ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "hashValue",
+                    "printedName": "hashValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV9hashValueSivp",
+                    "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV8CurrencyV9hashValueSivp",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV9hashValueSivg",
+                        "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV8CurrencyV9hashValueSivg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
                   }
                 ],
                 "declKind": "Struct",
@@ -735641,45 +736426,6 @@
                       "AccessControl"
                     ],
                     "funcSelfKind": "NonMutating"
-                  },
-                  {
-                    "kind": "Var",
-                    "name": "hashValue",
-                    "printedName": "hashValue",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "declKind": "Var",
-                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV9hashValueSivp",
-                    "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV7PercentV9hashValueSivp",
-                    "moduleName": "Foundation",
-                    "implicit": true,
-                    "accessors": [
-                      {
-                        "kind": "Accessor",
-                        "name": "Get",
-                        "printedName": "Get()",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Int",
-                            "printedName": "Swift.Int",
-                            "usr": "s:Si"
-                          }
-                        ],
-                        "declKind": "Accessor",
-                        "usr": "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV9hashValueSivg",
-                        "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV7PercentV9hashValueSivg",
-                        "moduleName": "Foundation",
-                        "implicit": true,
-                        "accessorKind": "get"
-                      }
-                    ]
                   },
                   {
                     "kind": "Var",
@@ -736563,6 +737309,45 @@
                         "declKind": "Accessor",
                         "usr": "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV5regex17_StringProcessing5RegexVyABGvg",
                         "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV7PercentV5regex17_StringProcessing5RegexVyABGvg",
+                        "moduleName": "Foundation",
+                        "isFromExtension": true,
+                        "accessorKind": "get"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "Var",
+                    "name": "hashValue",
+                    "printedName": "hashValue",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Var",
+                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV9hashValueSivp",
+                    "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV7PercentV9hashValueSivp",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessors": [
+                      {
+                        "kind": "Accessor",
+                        "name": "Get",
+                        "printedName": "Get()",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Int",
+                            "printedName": "Swift.Int",
+                            "usr": "s:Si"
+                          }
+                        ],
+                        "declKind": "Accessor",
+                        "usr": "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV9hashValueSivg",
+                        "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV7PercentV9hashValueSivg",
                         "moduleName": "Foundation",
                         "isFromExtension": true,
                         "accessorKind": "get"
@@ -737569,6 +738354,45 @@
                     "declKind": "Accessor",
                     "usr": "s:So9NSDecimala10FoundationE11FormatStyleV5regex17_StringProcessing5RegexVyABGvg",
                     "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV5regex17_StringProcessing5RegexVyABGvg",
+                    "moduleName": "Foundation",
+                    "isFromExtension": true,
+                    "accessorKind": "get"
+                  }
+                ]
+              },
+              {
+                "kind": "Var",
+                "name": "hashValue",
+                "printedName": "hashValue",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:So9NSDecimala10FoundationE11FormatStyleV9hashValueSivp",
+                "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV9hashValueSivp",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:So9NSDecimala10FoundationE11FormatStyleV9hashValueSivg",
+                    "mangledName": "$sSo9NSDecimala10FoundationE11FormatStyleV9hashValueSivg",
                     "moduleName": "Foundation",
                     "isFromExtension": true,
                     "accessorKind": "get"

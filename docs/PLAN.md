@@ -4681,3 +4681,20 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 98.5%（16,115/16,367，apple-only 252，ours-only 2,162，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.4%；host 82/82；oracle 12/12；
   ABI 基线 45,824 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10f — 枚举/格式样式合成成员批量补齐（Foundation 99.0%）
+
+- `FoundationSurfaceP28.swift`：为 30+ 个枚举/结构（`Calendar.Component`/`Identifier`/`MatchingPolicy`/
+  `RepeatedTimePolicy`/`SearchDirection`、`Locale.IdentifierType`/`Language`/`LanguageCode`/
+  `LanguageCode.IdentifierType`、`URL.DirectoryHint`、`Scanner.NumberRepresentation`、
+  `AttributedString.AttributeMergePolicy`、`ByteCountAttribute.Unit`、`DateFieldAttribute.Field`、
+  `Formatter.Context`/`UnitStyle`、`Process.TerminationReason`、`Date.FormatStyle` 及其 `DateStyle`/
+  `TimeStyle`/`DayPeriod.Width`/`TimeZone.Width`、`IndexSet.Index`/`RangeView`、`CharacterSet`、
+  `FloatingPointFormatStyle`、`IntegerFormatStyle`、`UUID`、`Date.IntervalFormatStyle`、
+  `Decimal.FormatStyle` 系列、`Measurement.FormatStyle`/`AttributedStyle` 系列、`CocoaError`、
+  `DateInterval`、`Measurement`、`OperationQueue.SchedulerTimeType.Stride` 等）补 `==`/`!=(...)`/
+  `hash(into:)`/`hashValue`/`encode(to:)`/`init(from:)` 具体实现。
+- 共 +83 符号（Foundation common 16,115 → 16,198，apple-only 252 → 169）。
+- Conformance：**Foundation 99.0%（16,198/16,367，apple-only 169，ours-only 2,163，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
+  ABI 基线 45,911 符号；缺失顶层类型 0；全部门禁 PASS。

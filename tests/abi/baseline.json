@@ -167830,6 +167830,15 @@
     "fileReadUnknownStringEncoding"
    ]
   },
+  "s:10Foundation10CocoaErrorV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: CocoaError, rhs: CocoaError) -> Bool",
+   "title": [
+    "CocoaError",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation10CocoaErrorV2neoiySbAC_ACtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -168965,6 +168974,15 @@
    "title": [
     "CocoaError",
     "code"
+   ]
+  },
+  "s:10Foundation10CocoaErrorV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "CocoaError",
+    "hash(into:)"
    ]
   },
   "s:10Foundation10CocoaErrorV5error_8userInfo3urls0C0_pAC4CodeV_SDys11AnyHashableVypGSgAA3URLVSgtFZ": {
@@ -184925,6 +184943,17 @@
     "currency(code:)"
    ]
   },
+  "s:10Foundation11MeasurementV11FormatStyleV9ByteCountV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "ByteCount",
+    "hashValue"
+   ]
+  },
   "s:10Foundation11MeasurementV11FormatStyleV9UnitWidthV": {
    "access": "public",
    "kind": "swift.struct",
@@ -185010,6 +185039,16 @@
     "FormatStyle",
     "UnitWidth",
     "narrow"
+   ]
+  },
+  "s:10Foundation11MeasurementV11FormatStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Measurement",
+    "FormatStyle",
+    "hashValue"
    ]
   },
   "s:10Foundation11MeasurementV11descriptionSSvp": {
@@ -185429,6 +185468,27 @@
     "currency(code:)"
    ]
   },
+  "s:10Foundation11MeasurementV15AttributedStyleV9ByteCountV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "ByteCount",
+    "hashValue"
+   ]
+  },
+  "s:10Foundation11MeasurementV15AttributedStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Measurement",
+    "AttributedStyle",
+    "hashValue"
+   ]
+  },
   "s:10Foundation11MeasurementV16debugDescriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -185544,6 +185604,15 @@
    "title": [
     "Measurement",
     "value"
+   ]
+  },
+  "s:10Foundation11MeasurementV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Measurement",
+    "encode(to:)"
    ]
   },
   "s:10Foundation11MeasurementV7convert2toyx_tF": {
@@ -185801,6 +185870,26 @@
     "beginningOfSentence"
    ]
   },
+  "s:10Foundation11NSFormatterC7ContextO2neoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Formatter.Context, rhs: Formatter.Context) -> Bool",
+   "title": [
+    "NSFormatter",
+    "Context",
+    "!=(_:_:)"
+   ]
+  },
+  "s:10Foundation11NSFormatterC7ContextO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSFormatter",
+    "Context",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation11NSFormatterC7ContextO7dynamicyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -185841,6 +185930,16 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation11NSFormatterC7ContextO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSFormatter",
+    "Context",
+    "hashValue"
+   ]
+  },
   "s:10Foundation11NSFormatterC9UnitStyleO": {
    "access": "public",
    "kind": "swift.enum",
@@ -185848,6 +185947,16 @@
    "title": [
     "NSFormatter",
     "UnitStyle"
+   ]
+  },
+  "s:10Foundation11NSFormatterC9UnitStyleO2neoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Formatter.UnitStyle, rhs: Formatter.UnitStyle) -> Bool",
+   "title": [
+    "NSFormatter",
+    "UnitStyle",
+    "!=(_:_:)"
    ]
   },
   "s:10Foundation11NSFormatterC9UnitStyleO4fullyA2EmF": {
@@ -185858,6 +185967,16 @@
     "NSFormatter",
     "UnitStyle",
     "full"
+   ]
+  },
+  "s:10Foundation11NSFormatterC9UnitStyleO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSFormatter",
+    "UnitStyle",
+    "hash(into:)"
    ]
   },
   "s:10Foundation11NSFormatterC9UnitStyleO4longyA2EmF": {
@@ -185908,6 +186027,16 @@
     "NSFormatter",
     "UnitStyle",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation11NSFormatterC9UnitStyleO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSFormatter",
+    "UnitStyle",
+    "hashValue"
    ]
   },
   "s:10Foundation11NSHashTableC": {
@@ -188756,6 +188885,15 @@
     "formSymmetricDifference(_:)"
    ]
   },
+  "s:10Foundation12CharacterSetV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: CharacterSet, rhs: CharacterSet) -> Bool",
+   "title": [
+    "CharacterSet",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation12CharacterSetV4fromACs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -189184,6 +189322,15 @@
    "title": [
     "DateInterval",
     "start"
+   ]
+  },
+  "s:10Foundation12DateIntervalV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "DateInterval",
+    "encode(to:)"
    ]
   },
   "s:10Foundation12DateIntervalV7compareyAA16ComparisonResultOACF": {
@@ -205534,6 +205681,18 @@
     "eb"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO2eeoiySbAI_AItFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit, b: AttributeScopes.FoundationAttributes.ByteCountAttribute.Unit) -> Bool",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ByteCountAttribute",
+    "Unit",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO2gbyA2ImF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -205640,6 +205799,42 @@
     "ByteCountAttribute",
     "Unit",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ByteCountAttribute",
+    "Unit",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ByteCountAttribute",
+    "Unit",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4UnitO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "ByteCountAttribute",
+    "Unit",
+    "hashValue"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV09ByteCountB0O4nameSSvpZ": {
@@ -205886,6 +206081,18 @@
     "relatedGregorianYear"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O2eeoiySbAI_AItFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AttributeScopes.FoundationAttributes.DateFieldAttribute.Field, b: AttributeScopes.FoundationAttributes.DateFieldAttribute.Field) -> Bool",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DateFieldAttribute",
+    "Field",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O3dayyA2ImF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -205934,6 +206141,18 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DateFieldAttribute",
+    "Field",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O4houryA2ImF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -205968,6 +206187,18 @@
     "DateFieldAttribute",
     "Field",
     "month"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DateFieldAttribute",
+    "Field",
+    "encode(to:)"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O6minuteyA2ImF": {
@@ -206040,6 +206271,18 @@
     "DateFieldAttribute",
     "Field",
     "dayOfYear"
+   ]
+  },
+  "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O0F0O9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "AttributeScopes",
+    "FoundationAttributes",
+    "DateFieldAttribute",
+    "Field",
+    "hashValue"
    ]
   },
   "s:10Foundation15AttributeScopesO0A10AttributesV09DateFieldB0O11descriptionSSvp": {
@@ -214135,6 +214378,26 @@
     "keepCurrent"
    ]
   },
+  "s:10Foundation16AttributedStringV20AttributeMergePolicyO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: AttributedString.AttributeMergePolicy, b: AttributedString.AttributeMergePolicy) -> Bool",
+   "title": [
+    "AttributedString",
+    "AttributeMergePolicy",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation16AttributedStringV20AttributeMergePolicyO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "AttributedString",
+    "AttributeMergePolicy",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation16AttributedStringV20AttributeMergePolicyO7keepNewyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -214143,6 +214406,16 @@
     "AttributedString",
     "AttributeMergePolicy",
     "keepNew"
+   ]
+  },
+  "s:10Foundation16AttributedStringV20AttributeMergePolicyO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "AttributedString",
+    "AttributeMergePolicy",
+    "hashValue"
    ]
   },
   "s:10Foundation16AttributedStringV20InterpolationOptionsV": {
@@ -227873,6 +228146,15 @@
    "title": [
     "IntegerFormatStyle",
     "groupingSeparator"
+   ]
+  },
+  "s:10Foundation18IntegerFormatStyleV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: IntegerFormatStyle, b: IntegerFormatStyle) -> Bool",
+   "title": [
+    "IntegerFormatStyle",
+    "==(_:_:)"
    ]
   },
   "s:10Foundation18IntegerFormatStyleV4fromACs7Decoder_p_tKcfc": {
@@ -253035,6 +253317,15 @@
     "minFractionDigits"
    ]
   },
+  "s:10Foundation24FloatingPointFormatStyleV2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: FloatingPointFormatStyle, b: FloatingPointFormatStyle) -> Bool",
+   "title": [
+    "FloatingPointFormatStyle",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation24FloatingPointFormatStyleV4fromACs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -266685,6 +266976,36 @@
     "checkFileSystem"
    ]
   },
+  "s:10Foundation3URLV13DirectoryHintO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: URL.DirectoryHint, b: URL.DirectoryHint) -> Bool",
+   "title": [
+    "URL",
+    "DirectoryHint",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation3URLV13DirectoryHintO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "URL",
+    "DirectoryHint",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation3URLV13DirectoryHintO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "URL",
+    "DirectoryHint",
+    "hashValue"
+   ]
+  },
   "s:10Foundation3URLV13ParseStrategyV": {
    "access": "public",
    "kind": "swift.struct",
@@ -269302,6 +269623,28 @@
     "TimeStyle"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV04TimeD0O2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Date.FormatStyle.TimeStyle, b: Date.FormatStyle.TimeStyle) -> Bool",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "TimeStyle",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV04TimeD0O4fromAGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "TimeStyle",
+    "init(from:)"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV04TimeD0O4fullyA2GmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -269344,6 +269687,17 @@
     "FormatStyle",
     "TimeStyle",
     "short"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV04TimeD0O6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "TimeStyle",
+    "encode(to:)"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV04TimeD0O6mediumyA2GmF": {
@@ -269473,6 +269827,28 @@
     "abbreviated"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV0bD0O2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Date.FormatStyle.DateStyle, b: Date.FormatStyle.DateStyle) -> Bool",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "DateStyle",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV0bD0O4fromAGs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "DateStyle",
+    "init(from:)"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV0bD0O4longyA2GmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -269482,6 +269858,17 @@
     "FormatStyle",
     "DateStyle",
     "long"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV0bD0O6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "DateStyle",
+    "encode(to:)"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV0bD0O7iso8601yA2GmF": {
@@ -270011,6 +270398,16 @@
     "capitalizationContext"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Date.FormatStyle, b: Date.FormatStyle) -> Bool",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV3dayyA2E6SymbolV3DayVF": {
    "access": "public",
    "kind": "swift.method",
@@ -270049,6 +270446,26 @@
     "Date",
     "FormatStyle",
     "init(date:time:)"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV4fromAEs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "hash(into:)"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV4houryA2E6SymbolV4HourVF": {
@@ -272394,6 +272811,32 @@
     "Width"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO2eeoiySbAK_AKtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Date.FormatStyle.Symbol.TimeZone.Width, b: Date.FormatStyle.Symbol.TimeZone.Width) -> Bool",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "TimeZone",
+    "Width",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "TimeZone",
+    "Width",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO4longyA2KmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -272418,6 +272861,19 @@
     "TimeZone",
     "Width",
     "short"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV5WidthO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "TimeZone",
+    "Width",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV8TimeZoneV7iso8601yA2I5WidthOFZ": {
@@ -272623,6 +273079,32 @@
     "abbreviated"
    ]
   },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO2eeoiySbAK_AKtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Date.FormatStyle.Symbol.DayPeriod.Width, b: Date.FormatStyle.Symbol.DayPeriod.Width) -> Bool",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "DayPeriod",
+    "Width",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "DayPeriod",
+    "Width",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO4wideyA2KmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -272647,6 +273129,19 @@
     "DayPeriod",
     "Width",
     "narrow"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV5WidthO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "Symbol",
+    "DayPeriod",
+    "Width",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6SymbolV9DayPeriodV7omittedAIvpZ": {
@@ -272706,6 +273201,16 @@
     "FormatStyle",
     "Symbol",
     "hashValue"
+   ]
+  },
+  "s:10Foundation4DateV11FormatStyleV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Date",
+    "FormatStyle",
+    "encode(to:)"
    ]
   },
   "s:10Foundation4DateV11FormatStyleV6formatySSACF": {
@@ -274771,6 +275276,16 @@
     "Date",
     "IntervalFormatStyle",
     "timeZone(_:)"
+   ]
+  },
+  "s:10Foundation4DateV19IntervalFormatStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Date",
+    "IntervalFormatStyle",
+    "hashValue"
    ]
   },
   "s:10Foundation4DateV19RelativeFormatStyleV": {
@@ -277204,6 +277719,15 @@
    "title": [
     "UUID",
     "encode(to:)"
+   ]
+  },
+  "s:10Foundation4UUIDV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "UUID",
+    "hashValue"
    ]
   },
   "s:10Foundation4UUIDVACycfc": {
@@ -280795,6 +281319,28 @@
     "IdentifierType"
    ]
   },
+  "s:10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO2eeoiySbAG_AGtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Locale.LanguageCode.IdentifierType, b: Locale.LanguageCode.IdentifierType) -> Bool",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "IdentifierType",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "IdentifierType",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO6alpha2yA2GmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -280815,6 +281361,17 @@
     "LanguageCode",
     "IdentifierType",
     "alpha3"
+   ]
+  },
+  "s:10Foundation6LocaleV12LanguageCodeV14IdentifierTypeO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "IdentifierType",
+    "hashValue"
    ]
   },
   "s:10Foundation6LocaleV12LanguageCodeV16debugDescriptionSSvp": {
@@ -280905,6 +281462,16 @@
     "Locale",
     "LanguageCode",
     "bodo"
+   ]
+  },
+  "s:10Foundation6LocaleV12LanguageCodeV4fromAEs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "init(from:)"
    ]
   },
   "s:10Foundation6LocaleV12LanguageCodeV4fulaAEvpZ": {
@@ -281115,6 +281682,16 @@
     "Locale",
     "LanguageCode",
     "danish"
+   ]
+  },
+  "s:10Foundation6LocaleV12LanguageCodeV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Locale",
+    "LanguageCode",
+    "encode(to:)"
    ]
   },
   "s:10Foundation6LocaleV12LanguageCodeV6frenchAEvpZ": {
@@ -281940,6 +282517,16 @@
     "IdentifierType"
    ]
   },
+  "s:10Foundation6LocaleV14IdentifierTypeO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Locale.IdentifierType, b: Locale.IdentifierType) -> Bool",
+   "title": [
+    "Locale",
+    "IdentifierType",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation6LocaleV14IdentifierTypeO3icuyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -281960,6 +282547,16 @@
     "cldr"
    ]
   },
+  "s:10Foundation6LocaleV14IdentifierTypeO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Locale",
+    "IdentifierType",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation6LocaleV14IdentifierTypeO5bcp47yA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -281968,6 +282565,16 @@
     "Locale",
     "IdentifierType",
     "bcp47"
+   ]
+  },
+  "s:10Foundation6LocaleV14IdentifierTypeO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Locale",
+    "IdentifierType",
+    "hashValue"
    ]
   },
   "s:10Foundation6LocaleV14currencySymbolSSSgvp": {
@@ -286728,6 +287335,46 @@
     "lineLayoutDirection"
    ]
   },
+  "s:10Foundation6LocaleV8LanguageV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Locale.Language, b: Locale.Language) -> Bool",
+   "title": [
+    "Locale",
+    "Language",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation6LocaleV8LanguageV4fromAEs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Locale",
+    "Language",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation6LocaleV8LanguageV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Locale",
+    "Language",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation6LocaleV8LanguageV6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Locale",
+    "Language",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation6LocaleV8LanguageV6parentAESgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -289713,6 +290360,16 @@
     "uncaughtSignal"
    ]
   },
+  "s:10Foundation6NSTaskC17TerminationReasonO2neoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: NSTask.TerminationReason, rhs: NSTask.TerminationReason) -> Bool",
+   "title": [
+    "NSTask",
+    "TerminationReason",
+    "!=(_:_:)"
+   ]
+  },
   "s:10Foundation6NSTaskC17TerminationReasonO4exityA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -289723,6 +290380,16 @@
     "exit"
    ]
   },
+  "s:10Foundation6NSTaskC17TerminationReasonO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "NSTask",
+    "TerminationReason",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation6NSTaskC17TerminationReasonO8rawValueAESgSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -289731,6 +290398,16 @@
     "NSTask",
     "TerminationReason",
     "init(rawValue:)"
+   ]
+  },
+  "s:10Foundation6NSTaskC17TerminationReasonO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "NSTask",
+    "TerminationReason",
+    "hashValue"
    ]
   },
   "s:10Foundation6NSTaskC17terminationReasonAC011TerminationD0Ovp": {
@@ -293559,6 +294236,26 @@
     "hexadecimal"
    ]
   },
+  "s:10Foundation7ScannerC20NumberRepresentationO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Scanner.NumberRepresentation, b: Scanner.NumberRepresentation) -> Bool",
+   "title": [
+    "Scanner",
+    "NumberRepresentation",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation7ScannerC20NumberRepresentationO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Scanner",
+    "NumberRepresentation",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation7ScannerC20NumberRepresentationO7decimalyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -293567,6 +294264,16 @@
     "Scanner",
     "NumberRepresentation",
     "decimal"
+   ]
+  },
+  "s:10Foundation7ScannerC20NumberRepresentationO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Scanner",
+    "NumberRepresentation",
+    "hashValue"
    ]
   },
   "s:10Foundation7ScannerC21charactersToBeSkippedAA12CharacterSetVSgvp": {
@@ -294752,6 +295459,16 @@
     "islamicTabular"
    ]
   },
+  "s:10Foundation8CalendarV10IdentifierO15gregorianStringAESS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(gregorianString s: String)",
+   "title": [
+    "Calendar",
+    "Identifier",
+    "init(gregorianString:)"
+   ]
+  },
   "s:10Foundation8CalendarV10IdentifierO15republicOfChinayA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -294802,6 +295519,36 @@
     "ethiopicAmeteMihret"
    ]
   },
+  "s:10Foundation8CalendarV10IdentifierO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Calendar.Identifier, b: Calendar.Identifier) -> Bool",
+   "title": [
+    "Calendar",
+    "Identifier",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation8CalendarV10IdentifierO4fromAEs7Decoder_p_tKcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(from decoder: any Decoder) throws",
+   "title": [
+    "Calendar",
+    "Identifier",
+    "init(from:)"
+   ]
+  },
+  "s:10Foundation8CalendarV10IdentifierO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Calendar",
+    "Identifier",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation8CalendarV10IdentifierO6copticyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -294810,6 +295557,16 @@
     "Calendar",
     "Identifier",
     "coptic"
+   ]
+  },
+  "s:10Foundation8CalendarV10IdentifierO6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Calendar",
+    "Identifier",
+    "encode(to:)"
    ]
   },
   "s:10Foundation8CalendarV10IdentifierO6hebrewyA2EmF": {
@@ -294900,6 +295657,16 @@
     "Calendar",
     "Identifier",
     "gregorian"
+   ]
+  },
+  "s:10Foundation8CalendarV10IdentifierO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Calendar",
+    "Identifier",
+    "hashValue"
    ]
   },
   "s:10Foundation8CalendarV10eraSymbolsSaySSGvp": {
@@ -295382,6 +296149,16 @@
     "MatchingPolicy"
    ]
   },
+  "s:10Foundation8CalendarV14MatchingPolicyO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Calendar.MatchingPolicy, b: Calendar.MatchingPolicy) -> Bool",
+   "title": [
+    "Calendar",
+    "MatchingPolicy",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation8CalendarV14MatchingPolicyO35nextTimePreservingSmallerComponentsyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -295412,6 +296189,26 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation8CalendarV14MatchingPolicyO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Calendar",
+    "MatchingPolicy",
+    "hash(into:)"
+   ]
+  },
+  "s:10Foundation8CalendarV14MatchingPolicyO6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Calendar",
+    "MatchingPolicy",
+    "encode(to:)"
+   ]
+  },
   "s:10Foundation8CalendarV14MatchingPolicyO6strictyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -295430,6 +296227,16 @@
     "Calendar",
     "MatchingPolicy",
     "nextTime"
+   ]
+  },
+  "s:10Foundation8CalendarV14MatchingPolicyO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Calendar",
+    "MatchingPolicy",
+    "hashValue"
    ]
   },
   "s:10Foundation8CalendarV14RecurrenceRuleV": {
@@ -296121,6 +296928,26 @@
     "SearchDirection"
    ]
   },
+  "s:10Foundation8CalendarV15SearchDirectionO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Calendar.SearchDirection, b: Calendar.SearchDirection) -> Bool",
+   "title": [
+    "Calendar",
+    "SearchDirection",
+    "==(_:_:)"
+   ]
+  },
+  "s:10Foundation8CalendarV15SearchDirectionO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Calendar",
+    "SearchDirection",
+    "hash(into:)"
+   ]
+  },
   "s:10Foundation8CalendarV15SearchDirectionO7forwardyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -296139,6 +296966,16 @@
     "Calendar",
     "SearchDirection",
     "backward"
+   ]
+  },
+  "s:10Foundation8CalendarV15SearchDirectionO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Calendar",
+    "SearchDirection",
+    "hashValue"
    ]
   },
   "s:10Foundation8CalendarV15isDateInWeekendySbAA0D0VF": {
@@ -296195,6 +297032,16 @@
     "RepeatedTimePolicy"
    ]
   },
+  "s:10Foundation8CalendarV18RepeatedTimePolicyO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Calendar.RepeatedTimePolicy, b: Calendar.RepeatedTimePolicy) -> Bool",
+   "title": [
+    "Calendar",
+    "RepeatedTimePolicy",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation8CalendarV18RepeatedTimePolicyO4fromAEs7Decoder_p_tKcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -296203,6 +297050,16 @@
     "Calendar",
     "RepeatedTimePolicy",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation8CalendarV18RepeatedTimePolicyO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Calendar",
+    "RepeatedTimePolicy",
+    "hash(into:)"
    ]
   },
   "s:10Foundation8CalendarV18RepeatedTimePolicyO4lastyA2EmF": {
@@ -296223,6 +297080,26 @@
     "Calendar",
     "RepeatedTimePolicy",
     "first"
+   ]
+  },
+  "s:10Foundation8CalendarV18RepeatedTimePolicyO6encode2toys7Encoder_p_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func encode(to encoder: any Encoder) throws",
+   "title": [
+    "Calendar",
+    "RepeatedTimePolicy",
+    "encode(to:)"
+   ]
+  },
+  "s:10Foundation8CalendarV18RepeatedTimePolicyO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Calendar",
+    "RepeatedTimePolicy",
+    "hashValue"
    ]
   },
   "s:10Foundation8CalendarV19autoupdatingCurrentACvpZ": {
@@ -296654,6 +297531,16 @@
     "yearForWeekOfYear"
    ]
   },
+  "s:10Foundation8CalendarV9ComponentO2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (a: Calendar.Component, b: Calendar.Component) -> Bool",
+   "title": [
+    "Calendar",
+    "Component",
+    "==(_:_:)"
+   ]
+  },
   "s:10Foundation8CalendarV9ComponentO3dayyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -296672,6 +297559,16 @@
     "Calendar",
     "Component",
     "era"
+   ]
+  },
+  "s:10Foundation8CalendarV9ComponentO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "Calendar",
+    "Component",
+    "hash(into:)"
    ]
   },
   "s:10Foundation8CalendarV9ComponentO4houryA2EmF": {
@@ -296772,6 +297669,16 @@
     "Calendar",
     "Component",
     "dayOfYear"
+   ]
+  },
+  "s:10Foundation8CalendarV9ComponentO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Calendar",
+    "Component",
+    "hashValue"
    ]
   },
   "s:10Foundation8CalendarV9component_4fromSiAC9ComponentO_AA4DateVtF": {
@@ -296889,6 +297796,16 @@
     "IndexSet",
     "Index",
     "<(_:_:)"
+   ]
+  },
+  "s:10Foundation8IndexSetV0B0V2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: IndexSet.Index, rhs: IndexSet.Index) -> Bool",
+   "title": [
+    "IndexSet",
+    "Index",
+    "==(_:_:)"
    ]
   },
   "s:10Foundation8IndexSetV0B0V5valueSivp": {
@@ -297444,6 +298361,16 @@
     "IndexSet",
     "RangeView",
     "makeIterator()"
+   ]
+  },
+  "s:10Foundation8IndexSetV9RangeViewV2eeoiySbAE_AEtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (lhs: IndexSet.RangeView, rhs: IndexSet.RangeView) -> Bool",
+   "title": [
+    "IndexSet",
+    "RangeView",
+    "==(_:_:)"
    ]
   },
   "s:10Foundation8IndexSetV9RangeViewV5index5afterS2i_tF": {
@@ -318937,26 +319864,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation11NSFormatterC7ContextO": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSFormatter",
-    "Context",
-    "hashValue"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation11NSFormatterC9UnitStyleO": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSFormatter",
-    "UnitStyle",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation11NSURLHandleC6StatusO": {
    "access": "public",
    "kind": "swift.property",
@@ -319801,16 +320708,6 @@
     "hashValue"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation6NSTaskC17TerminationReasonO": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var hashValue: Int { get }",
-   "title": [
-    "NSTask",
-    "TerminationReason",
-    "hashValue"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:10Foundation6StreamC6StatusO": {
    "access": "public",
    "kind": "swift.property",
@@ -320155,26 +321052,6 @@
    "title": [
     "FileManager",
     "SearchPathDirectory",
-    "hash(into:)"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation11NSFormatterC7ContextO": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func hash(into hasher: inout Hasher)",
-   "title": [
-    "NSFormatter",
-    "Context",
-    "hash(into:)"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation11NSFormatterC9UnitStyleO": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func hash(into hasher: inout Hasher)",
-   "title": [
-    "NSFormatter",
-    "UnitStyle",
     "hash(into:)"
    ]
   },
@@ -321357,16 +322234,6 @@
    "title": [
     "NSData",
     "CompressionAlgorithm",
-    "hash(into:)"
-   ]
-  },
-  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation6NSTaskC17TerminationReasonO": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func hash(into hasher: inout Hasher)",
-   "title": [
-    "NSTask",
-    "TerminationReason",
     "hash(into:)"
    ]
   },
@@ -327657,6 +328524,17 @@
     "currency(code:)"
    ]
   },
+  "s:So9NSDecimala10FoundationE11FormatStyleV10AttributedV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Attributed",
+    "hashValue"
+   ]
+  },
   "s:So9NSDecimala10FoundationE11FormatStyleV10attributedAE10AttributedVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -328206,6 +329084,17 @@
     "consuming(_:startingAt:in:)"
    ]
   },
+  "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Percent",
+    "hashValue"
+   ]
+  },
   "s:So9NSDecimala10FoundationE11FormatStyleV7PercentV9precisionyAgC06NumbercD13ConfigurationO9PrecisionVF": {
    "access": "public",
    "kind": "swift.method",
@@ -328578,6 +329467,17 @@
     "consuming(_:startingAt:in:)"
    ]
   },
+  "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "Currency",
+    "hashValue"
+   ]
+  },
   "s:So9NSDecimala10FoundationE11FormatStyleV8CurrencyV9precisionyAgC06NumbercD13ConfigurationO9PrecisionVF": {
    "access": "public",
    "kind": "swift.method",
@@ -328637,6 +329537,16 @@
     "Decimal",
     "FormatStyle",
     "consuming(_:startingAt:in:)"
+   ]
+  },
+  "s:So9NSDecimala10FoundationE11FormatStyleV9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "Decimal",
+    "FormatStyle",
+    "hashValue"
    ]
   },
   "s:So9NSDecimala10FoundationE11FormatStyleV9precisionyAeC06NumbercD13ConfigurationO9PrecisionVF": {
