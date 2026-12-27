@@ -712,6 +712,20 @@ def main():
                             x = x.replace("var subtype: %s?" % nm, "var subtype: String?").replace("var subtype: String??", "var subtype: String?")
                         x = re.sub(r"^enum (CAMediaTimingFunctionName)$", r"struct \1", x)
                         x = re.sub(r"^case (`?default`?|easeIn|easeInEaseOut|easeOut|linear)$", lambda mo: "static var " + mo.group(1) + ": CAMediaTimingFunctionName", x)
+                    # CoreGraphics CF/ObjC-bridge spellings.
+                    if root.startswith("CG") or root in ("CGColor", "CGColorSpace", "CGDisplayMode", "CGMainDisplayID()", "CGPath", "CGPathElement", "CGContext", "CGImage"):
+                        x = x.replace("CFString", "String")
+                        x = x.replace("CFIndex", "Int")
+                        x = x.replace("CGDirectDisplayID", "UInt32")
+                        x = x.replace("var components: [CGFloat]?", "var components: [CGFloat]")
+                        x = x.replace("var name: String?", "var name: String")
+                        x = re.sub(r"^class (CGDisplayMode)$", r"struct \1", x)
+                        x = x.replace("func copy() -> CGPath?", "func copy() -> CGPath")
+                        x = x.replace("func mutableCopy() -> CGMutablePath?", "func mutableCopy() -> CGMutablePath")
+                        x = x.replace("var points: [NSPoint]", "var points: UnsafeMutablePointer<NSPoint>")
+                        if root == "CGColorSpace":
+                            x = re.sub(r"^static var (sRGB|displayP3): CGColorSpace$", r"static var \1: String", x)
+                            x = x.replace("var model: String", "var model: CGColorSpaceModel")
                     # CoreText CF-bridge spellings: Apple's compact surface records
                     # CFString/CFIndex/CFArray returns and the C enum CTTextAlignment
                     # where our Swift overlay uses String/Int/[T] and a RawRepresentable struct.

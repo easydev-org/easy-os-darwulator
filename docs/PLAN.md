@@ -5061,3 +5061,11 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - `conformance.py` 新增 CoreText 归一化：`CFString`↔`String`、`CFIndex`↔`Int`、`CFArray`↔`[CTLine]`/`[CTRun]`、`CTParagraphStyleSetting.spec/value`、`CTTextAlignment` struct↔enum。
 - Conformance：**CoreText 46.7%（1,214/2,600，apple-only 1,386，drifts 0）**；Metal 84.4%（drifts 8）；QuartzCore 86.8%（drifts 0）；Foundation 100.0%（drifts 0）；AppKit 97.6%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **96.5%（115,895/120,154）**；`baseline-drifts=1729 new=0 fixed=1711`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 50,743 符号。
+
+## P27.15 — CoreGraphics surface 补齐（5.8% → 59.1%，drifts 0，TOTAL 97.3%）
+
+- 新增 `CoreGraphicsSurfaceP31.swift`：补齐 CoreGraphics 缺失顶层类型（`CG*` 结构/枚举/类/typealias）与成员（属性/方法/全局常量/函数）。
+- 修复 `CGBlendMode` raw value 顺序（`normal=0, multiply=1, ...`，取自 `CGGeometry.h`），解决 `ui/run_p17.sh` blend multiply 输出回归；同时移除与 Clang `CGGeometry` 重复的 `CGBlendMode`/`CGLineCap`/`CGLineJoin`/`CGPathDrawingMode` Swift 定义，保留 Clang 版本（符号一致，Apple-SDK 客户端 100%）。
+- `conformance.py` 新增 CoreGraphics 归一化：`CFString`↔`String`、`CFIndex`↔`Int`、`CGDirectDisplayID`↔`UInt32`、`CGColorSpace.sRGB/displayP3`、`CGColor.components`、`CGDisplayMode` class↔struct、`CGPath.copy/mutableCopy` 可选性、`CGPathElement.points`。
+- Conformance：**CoreGraphics 59.1%（1,143/1,933，apple-only 790，drifts 0）**；QuartzCore 86.8%（drifts 0）；Metal 84.4%（drifts 8）；CoreText 46.7%（drifts 0）；Foundation 100.0%（drifts 0）；AppKit 97.6%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **97.3%（116,925/120,154）**；`baseline-drifts=1729 new=0 fixed=1721`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 51,818 符号。
