@@ -202449,6 +202449,15 @@
     "translate(x:y:)"
    ]
   },
+  "s:10Foundation15AffineTransformVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "AffineTransform",
+    "init()"
+   ]
+  },
   "s:10Foundation15AttributeScopesO": {
    "access": "public",
    "kind": "swift.enum",
@@ -241173,6 +241182,16 @@
     "init(from:)"
    ]
   },
+  "s:10Foundation20PredicateExpressionsO0B8EvaluateV5inputq_q_Qp_tvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let input: (repeat each Input)",
+   "title": [
+    "PredicateExpressions",
+    "PredicateEvaluate",
+    "input"
+   ]
+  },
   "s:10Foundation20PredicateExpressionsO0B8EvaluateV6Outputa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -241201,6 +241220,16 @@
     "PredicateExpressions",
     "PredicateEvaluate",
     "evaluate(_:)"
+   ]
+  },
+  "s:10Foundation20PredicateExpressionsO0B8EvaluateV9predicate5inputAEy_xq_q_Qp_QPGx_q_q_Qptcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(predicate: Condition, input: repeat each Input)",
+   "title": [
+    "PredicateExpressions",
+    "PredicateEvaluate",
+    "init(predicate:input:)"
    ]
   },
   "s:10Foundation20PredicateExpressionsO0B8EvaluateV9predicatexvp": {

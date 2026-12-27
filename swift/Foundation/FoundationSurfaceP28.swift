@@ -82,6 +82,8 @@ extension URLSession.DataTaskPublisher: Combine.Publisher { public typealias Out
 
 
 public struct AffineTransform: Hashable, Codable {
+    public init() {}
+
     public func hash(into hasher: inout Hasher) { fatalError() }
     public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
 }
@@ -6521,6 +6523,9 @@ public extension PredicateExpressions {
     }
 
     public struct PredicateEvaluate<Condition, each Input>: Codable {
+        public init(predicate: Condition, input: repeat each Input) { self.input = (repeat each input) }
+        public let input: (repeat each Input)
+
     }
 
     public struct PredicateRegex: Codable {

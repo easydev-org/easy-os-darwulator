@@ -4793,3 +4793,11 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.5%（16,286/16,367，apple-only 81，ours-only 2,166，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.6%；host 82/82；oracle 12/12；
   ABI 基线 45,997 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10p — AffineTransform.init() + PredicateEvaluate 参数包成员（Foundation 99.5%）
+
+- `FoundationSurfaceP28.swift`：`AffineTransform` 类体内补 `init()`；`PredicateExpressions.PredicateEvaluate`
+  补 `init(predicate:input:)` 与 `let input: (repeat each Input)`（+3 符号）。
+- Conformance：**Foundation 99.5%（16,289/16,367，apple-only 78，ours-only 2,166，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.6%；host 82/82；oracle 12/12；
+  ABI 基线 46,000 符号；缺失顶层类型 0；全部门禁 PASS。
