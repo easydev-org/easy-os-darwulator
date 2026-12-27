@@ -610,6 +610,8 @@ def main():
                         x = re.sub(r"\bNSDate\b", "Date", x)
                         x = re.sub(r"\bNSObject!", "Any", x)
                         x = re.sub(r"\bNSObject\?", "Any?", x)
+                        if root == "NSUserNotification":
+                            x = x.replace("var contentImage: Any?", "var contentImage: NSImage?")
                         x = re.sub(r"\bAny[!?](?![A-Za-z0-9_])", "Any", x)
                         x = re.sub(r"__ELEM__[!?](?![A-Za-z0-9_])", "__ELEM__", x)
                         x = x.replace("pid_t", "Int32")

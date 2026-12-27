@@ -238,24 +238,45 @@ public struct ByteCountFormatStyle: Hashable, Codable {
 open class ByteCountFormatter: NSObject {
 }
 
-public struct CharacterSet: OptionSet, Hashable, Codable {
-    public let rawValue: UInt
-    public init(rawValue: UInt) { self.rawValue = rawValue }
-    public init(_ rawValue: UInt) { self.rawValue = rawValue }
-    public init() { self.rawValue = 0 }
-    public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
-    public init(arrayLiteral elements: Self...) { fatalError() }
-    public func union(_ other: Self) -> Self { fatalError() }
-    public func intersection(_ other: Self) -> Self { fatalError() }
-    public func symmetricDifference(_ other: Self) -> Self { fatalError() }
-    public mutating func formUnion(_ other: Self) { fatalError() }
-    public mutating func formIntersection(_ other: Self) { fatalError() }
-    public mutating func formSymmetricDifference(_ other: Self) { fatalError() }
-    public func contains(_ member: Self) -> Bool { fatalError() }
-    public mutating func insert(_ newMember: Self) -> (inserted: Bool, memberAfterInsert: Self) { fatalError() }
-    public mutating func remove(_ member: Self) -> Self? { fatalError() }
-    public mutating func update(with newMember: Self) -> Self? { fatalError() }
-    public var isEmpty: Bool { fatalError() }
+public struct CharacterSet: SetAlgebra, Hashable, Codable {
+    public typealias Element = Unicode.Scalar
+    public typealias ArrayLiteralElement = Unicode.Scalar
+    public var scalars: Set<Unicode.Scalar> = []
+    public init() {}
+    public init<S: Sequence>(_ sequence: S) where S.Element == Unicode.Scalar { scalars = Set(sequence) }
+    public init(arrayLiteral elements: Unicode.Scalar...) { scalars = Set(elements) }
+    public init(charactersIn string: String) { scalars = Set(string.unicodeScalars) }
+    public init(bitmapRepresentation data: Data) { self.init() }
+    public init?(contentsOfFile file: String) { return nil }
+    public func contains(_ member: Unicode.Scalar) -> Bool { scalars.contains(member) }
+    public mutating func insert(_ newMember: Unicode.Scalar) -> (inserted: Bool, memberAfterInsert: Unicode.Scalar) { scalars.insert(newMember) }
+    public mutating func remove(_ member: Unicode.Scalar) -> Unicode.Scalar? { scalars.remove(member) }
+    public mutating func update(with newMember: Unicode.Scalar) -> Unicode.Scalar? { scalars.update(with: newMember) }
+    public func union(_ other: CharacterSet) -> CharacterSet { var c = self; c.scalars.formUnion(other.scalars); return c }
+    public func intersection(_ other: CharacterSet) -> CharacterSet { var c = self; c.scalars.formIntersection(other.scalars); return c }
+    public func symmetricDifference(_ other: CharacterSet) -> CharacterSet { var c = self; c.scalars.formSymmetricDifference(other.scalars); return c }
+    public mutating func formUnion(_ other: CharacterSet) { scalars.formUnion(other.scalars) }
+    public mutating func formIntersection(_ other: CharacterSet) { scalars.formIntersection(other.scalars) }
+    public mutating func formSymmetricDifference(_ other: CharacterSet) { scalars.formSymmetricDifference(other.scalars) }
+    public func subtracting(_ other: CharacterSet) -> CharacterSet { var c = self; c.scalars.subtract(other.scalars); return c }
+    public mutating func subtract(_ other: CharacterSet) { scalars.subtract(other.scalars) }
+    public func isSubset(of other: CharacterSet) -> Bool { scalars.isSubset(of: other.scalars) }
+    public func isSuperset(of other: CharacterSet) -> Bool { scalars.isSuperset(of: other.scalars) }
+    public func isDisjoint(with other: CharacterSet) -> Bool { scalars.isDisjoint(with: other.scalars) }
+    public var isEmpty: Bool { scalars.isEmpty }
+    public var inverted: CharacterSet { return self }
+    public mutating func invert() {}
+    public mutating func insert(charactersIn string: String) { scalars.formUnion(string.unicodeScalars) }
+    public mutating func remove(charactersIn string: String) { scalars.subtract(string.unicodeScalars) }
+    public var bitmapRepresentation: Data { return Data() }
+    public func hasMember(inPlane plane: UInt8) -> Bool { return false }
+    public var description: String { return "CharacterSet" }
+    public var debugDescription: String { return "CharacterSet" }
+    public static func == (a: CharacterSet, b: CharacterSet) -> Bool { return a.scalars == b.scalars }
+    public func hash(into hasher: inout Hasher) { hasher.combine(scalars) }
+    public var hashValue: Int { return scalars.hashValue }
+    public func encode(to encoder: Encoder) throws {}
+    public init(from decoder: Decoder) throws { self.scalars = [] }
 }
 
 public typealias CodableAttributedStringKey = DecodableAttributedStringKey & EncodableAttributedStringKey
@@ -1424,6 +1445,7 @@ open class NSUserAutomatorTask: NSObject {
 }
 
 open class NSUserNotification: NSObject {
+    public var contentImage: Any? = nil
     public override init() { super.init() }
 }
 
@@ -9189,30 +9211,16 @@ public extension Calendar.RecurrenceRule.Month {
 
 public extension CharacterSet {
     public static var alphanumerics: CharacterSet { fatalError() }
-    public var bitmapRepresentation: Data { get { fatalError() } }
     public static var capitalizedLetters: CharacterSet { fatalError() }
     public static var controlCharacters: CharacterSet { fatalError() }
-    public var debugDescription: String { get { fatalError() } }
     public static var decimalDigits: CharacterSet { fatalError() }
     public static var decomposables: CharacterSet { fatalError() }
-    public var description: String { get { fatalError() } }
-    public func encode(to encoder: any Encoder) throws { fatalError() }
-    public func hasMember(inPlane plane: UInt8) -> Bool { fatalError() }
-    public var hashValue: Int { get { fatalError() } }
     public static var illegalCharacters: CharacterSet { fatalError() }
-    public init(bitmapRepresentation data: Data) { fatalError() }
-    public init(charactersIn string: String) { fatalError() }
-    public init?(contentsOfFile file: String) { fatalError() }
-    public init(from decoder: any Decoder) throws { fatalError() }
-    public mutating func insert(charactersIn string: String) { fatalError() }
-    public mutating func invert() { fatalError() }
-    public var inverted: CharacterSet { get { fatalError() } }
     public static var letters: CharacterSet { fatalError() }
     public static var lowercaseLetters: CharacterSet { fatalError() }
     public static var newlines: CharacterSet { fatalError() }
     public static var nonBaseCharacters: CharacterSet { fatalError() }
     public static var punctuationCharacters: CharacterSet { fatalError() }
-    public mutating func remove(charactersIn string: String) { fatalError() }
     public static var symbols: CharacterSet { fatalError() }
     public static var uppercaseLetters: CharacterSet { fatalError() }
     public static var urlFragmentAllowed: CharacterSet { fatalError() }
@@ -19536,7 +19544,6 @@ public extension IndexSet.RangeView {
 }
 
 public extension CharacterSet {
-    static func == (lhs: CharacterSet, rhs: CharacterSet) -> Bool { lhs.rawValue == rhs.rawValue }
 }
 public extension FloatingPointFormatStyle {
     static func == (a: FloatingPointFormatStyle, b: FloatingPointFormatStyle) -> Bool { true }

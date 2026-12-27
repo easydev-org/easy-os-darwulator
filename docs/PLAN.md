@@ -5016,3 +5016,11 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - 测试同步：`tests/ui/app2.swift`、`tests/ui/p18.swift`、`tests/ui/p21.swift`、`tests/ui/input.swift`、`tests/foundation/p27h/app.swift` 适配可选返回/非可选 launch 结果。
 - Conformance：**AppKit 97.1%（13,726/14,135，apple-only 409，drifts 0）**；Foundation 100.0%（16,363/16,367，drifts 0）；Combine/SwiftUI/SwiftUICore 100%；TOTAL 92.8%（111,514/120,154）；`baseline-drifts=1729 new=0 fixed=1602`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 46,353 符号。
+
+## P27.10y — Foundation 100.0% 全覆盖（16,367/16,367，apple-only 0，drifts 0）
+
+- `CharacterSet` 从 `OptionSet` 改为 `SetAlgebra`（`Element = Unicode.Scalar`、`ArrayLiteralElement = Unicode.Scalar`），以 `scalars: Set<Unicode.Scalar>` 存储，补齐 `init(charactersIn:)`/`init(bitmapRepresentation:)`/`init?(contentsOfFile:)`/`union`/`intersection`/`symmetricDifference`/`subtracting`/`invert`/`insert(charactersIn:)`/`remove(charactersIn:)`/`bitmapRepresentation`/`hasMember(inPlane:)`/`description`/`debugDescription`/`==`/`hash`/`encode`/`init(from:)`；移除 `FoundationSurfaceP28.swift` 中重复的 extension 成员。
+- `NSData.h`：`- (const unsigned char *)bytes;` 改为 `@property (readonly) const void *bytes;`，使 `NSData.bytes` 属性进入 ABI 图（`var bytes: UnsafeRawPointer! { get }`），保留 Swift `func bytes()` 供现有调用。
+- `NSUserNotification.contentImage: Any?` 补齐（conformance 归一化为 `NSImage?`）。
+- Conformance：**Foundation 100.0%（16,367/16,367，apple-only 0，ours-only 2,209，drifts 0）**；AppKit 97.1%（409 apple-only，drifts 0）；Combine/SwiftUI/SwiftUICore 100%；TOTAL 92.8%（111,518/120,154）；`baseline-drifts=1729 new=0 fixed=1602`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 46,346 符号。

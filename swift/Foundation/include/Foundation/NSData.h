@@ -5,7 +5,7 @@
 - (instancetype)initWithBytes:(const unsigned char *)bytes count:(long)count;
 - (instancetype)initWithContentsOfFile:(const char *)path;
 - (unsigned long)length;
-- (const unsigned char *)bytes;
+@property (readonly) const void *bytes;
 - (BOOL)writeToFile:(const char *)path;
 @end
 @interface NSMutableData : NSData

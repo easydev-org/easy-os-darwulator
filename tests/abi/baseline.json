@@ -166048,15 +166048,6 @@
     "NSData"
    ]
   },
-  "c:objc(cs)NSData(im)bytes": {
-   "access": "open",
-   "kind": "swift.method",
-   "sig": "func bytes() -> UnsafePointer<UInt8>!",
-   "title": [
-    "NSData",
-    "bytes()"
-   ]
-  },
   "c:objc(cs)NSData(im)initWithBytes:count:": {
    "access": "public",
    "kind": "swift.init",
@@ -166091,6 +166082,15 @@
    "title": [
     "NSData",
     "write(toFile:)"
+   ]
+  },
+  "c:objc(cs)NSData(py)bytes": {
+   "access": "open",
+   "kind": "swift.property",
+   "sig": "var bytes: UnsafeRawPointer! { get }",
+   "title": [
+    "NSData",
+    "bytes"
    ]
   },
   "c:objc(cs)NSDate": {
@@ -191488,6 +191488,24 @@
     "CharacterSet"
    ]
   },
+  "s:10Foundation12CharacterSetV10isDisjoint4withSbAC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isDisjoint(with other: CharacterSet) -> Bool",
+   "title": [
+    "CharacterSet",
+    "isDisjoint(with:)"
+   ]
+  },
+  "s:10Foundation12CharacterSetV10isSuperset2ofSbAC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isSuperset(of other: CharacterSet) -> Bool",
+   "title": [
+    "CharacterSet",
+    "isSuperset(of:)"
+   ]
+  },
   "s:10Foundation12CharacterSetV11descriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -191495,6 +191513,15 @@
    "title": [
     "CharacterSet",
     "description"
+   ]
+  },
+  "s:10Foundation12CharacterSetV11subtractingyA2CF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func subtracting(_ other: CharacterSet) -> CharacterSet",
+   "title": [
+    "CharacterSet",
+    "subtracting(_:)"
    ]
   },
   "s:10Foundation12CharacterSetV11whitespacesACvpZ": {
@@ -191506,10 +191533,10 @@
     "whitespaces"
    ]
   },
-  "s:10Foundation12CharacterSetV12arrayLiteralA2Cd_tcfc": {
+  "s:10Foundation12CharacterSetV12arrayLiteralACs7UnicodeO6ScalarVd_tcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(arrayLiteral elements: CharacterSet...)",
+   "sig": "init(arrayLiteral elements: Unicode.Scalar...)",
    "title": [
     "CharacterSet",
     "init(arrayLiteral:)"
@@ -191704,6 +191731,15 @@
     "urlPasswordAllowed"
    ]
   },
+  "s:10Foundation12CharacterSetV19ArrayLiteralElementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias ArrayLiteralElement = Unicode.Scalar",
+   "title": [
+    "CharacterSet",
+    "ArrayLiteralElement"
+   ]
+  },
   "s:10Foundation12CharacterSetV19symmetricDifferenceyA2CF": {
    "access": "public",
    "kind": "swift.method",
@@ -191761,7 +191797,7 @@
   "s:10Foundation12CharacterSetV2eeoiySbAC_ACtFZ": {
    "access": "public",
    "kind": "swift.func.op",
-   "sig": "static func == (lhs: CharacterSet, rhs: CharacterSet) -> Bool",
+   "sig": "static func == (a: CharacterSet, b: CharacterSet) -> Bool",
    "title": [
     "CharacterSet",
     "==(_:_:)"
@@ -191774,6 +191810,15 @@
    "title": [
     "CharacterSet",
     "init(from:)"
+   ]
+  },
+  "s:10Foundation12CharacterSetV4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "CharacterSet",
+    "hash(into:)"
    ]
   },
   "s:10Foundation12CharacterSetV5unionyA2CF": {
@@ -191803,10 +191848,10 @@
     "insert(charactersIn:)"
    ]
   },
-  "s:10Foundation12CharacterSetV6insertySb8inserted_AC17memberAfterInserttACF": {
+  "s:10Foundation12CharacterSetV6insertySb8inserted_s7UnicodeO6ScalarV17memberAfterInserttAIF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "mutating func insert(_ newMember: CharacterSet) -> (inserted: Bool, memberAfterInsert: CharacterSet)",
+   "sig": "mutating func insert(_ newMember: Unicode.Scalar) -> (inserted: Bool, memberAfterInsert: Unicode.Scalar)",
    "title": [
     "CharacterSet",
     "insert(_:)"
@@ -191830,22 +191875,31 @@
     "remove(charactersIn:)"
    ]
   },
-  "s:10Foundation12CharacterSetV6removeyACSgACF": {
+  "s:10Foundation12CharacterSetV6removeys7UnicodeO6ScalarVSgAHF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "mutating func remove(_ member: CharacterSet) -> CharacterSet?",
+   "sig": "mutating func remove(_ member: Unicode.Scalar) -> Unicode.Scalar?",
    "title": [
     "CharacterSet",
     "remove(_:)"
    ]
   },
-  "s:10Foundation12CharacterSetV6update4withACSgAC_tF": {
+  "s:10Foundation12CharacterSetV6update4withs7UnicodeO6ScalarVSgAI_tF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "mutating func update(with newMember: CharacterSet) -> CharacterSet?",
+   "sig": "mutating func update(with newMember: Unicode.Scalar) -> Unicode.Scalar?",
    "title": [
     "CharacterSet",
     "update(with:)"
+   ]
+  },
+  "s:10Foundation12CharacterSetV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = Unicode.Scalar",
+   "title": [
+    "CharacterSet",
+    "Element"
    ]
   },
   "s:10Foundation12CharacterSetV7isEmptySbvp": {
@@ -191866,6 +191920,15 @@
     "letters"
    ]
   },
+  "s:10Foundation12CharacterSetV7scalarsShys7UnicodeO6ScalarVGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var scalars: Set<Unicode.Scalar>",
+   "title": [
+    "CharacterSet",
+    "scalars"
+   ]
+  },
   "s:10Foundation12CharacterSetV7symbolsACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -191875,10 +191938,10 @@
     "symbols"
    ]
   },
-  "s:10Foundation12CharacterSetV8containsySbACF": {
+  "s:10Foundation12CharacterSetV8containsySbs7UnicodeO6ScalarVF": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "func contains(_ member: CharacterSet) -> Bool",
+   "sig": "func contains(_ member: Unicode.Scalar) -> Bool",
    "title": [
     "CharacterSet",
     "contains(_:)"
@@ -191893,6 +191956,15 @@
     "inverted"
    ]
   },
+  "s:10Foundation12CharacterSetV8isSubset2ofSbAC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isSubset(of other: CharacterSet) -> Bool",
+   "title": [
+    "CharacterSet",
+    "isSubset(of:)"
+   ]
+  },
   "s:10Foundation12CharacterSetV8newlinesACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -191902,22 +191974,13 @@
     "newlines"
    ]
   },
-  "s:10Foundation12CharacterSetV8rawValueACSu_tcfc": {
+  "s:10Foundation12CharacterSetV8subtractyyACF": {
    "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: UInt)",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: CharacterSet)",
    "title": [
     "CharacterSet",
-    "init(rawValue:)"
-   ]
-  },
-  "s:10Foundation12CharacterSetV8rawValueSuvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "let rawValue: UInt",
-   "title": [
-    "CharacterSet",
-    "rawValue"
+    "subtract(_:)"
    ]
   },
   "s:10Foundation12CharacterSetV9formUnionyyACF": {
@@ -191956,19 +192019,10 @@
     "init()"
    ]
   },
-  "s:10Foundation12CharacterSetVyACSucfc": {
+  "s:10Foundation12CharacterSetVyACxcSTRzs7UnicodeO6ScalarV7ElementRtzlufc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(_ rawValue: UInt)",
-   "title": [
-    "CharacterSet",
-    "init(_:)"
-   ]
-  },
-  "s:10Foundation12CharacterSetVyACxcSTRzAC7ElementRtzlufc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CharacterSet",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == Unicode.Scalar",
    "title": [
     "CharacterSet",
     "init(_:)"
@@ -234175,6 +234229,15 @@
    "title": [
     "NSUserNotification",
     "isPresented"
+   ]
+  },
+  "s:10Foundation18NSUserNotificationC12contentImageypSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var contentImage: Any?",
+   "title": [
+    "NSUserNotification",
+    "contentImage"
    ]
   },
   "s:10Foundation18NSUserNotificationC12deliveryDateAA0E0VSgvp": {
@@ -325097,15 +325160,6 @@
     "hash(into:)"
    ]
   },
-  "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func hash(into hasher: inout Hasher)",
-   "title": [
-    "CharacterSet",
-    "hash(into:)"
-   ]
-  },
   "s:SYsSHRzSH8RawValueSYRpzrlE4hash4intoys6HasherVz_tF::SYNTHESIZED::s:10Foundation12NSExpressionC14ExpressionTypeO": {
    "access": "public",
    "kind": "swift.method",
@@ -326713,15 +326767,6 @@
     "Calendar",
     "RecurrenceRule",
     "Frequency",
-    "init(from:)"
-   ]
-  },
-  "s:SYsSeRzSu8RawValueSYRtzrlE4fromxs7Decoder_p_tKcfc::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(from decoder: any Decoder) throws",
-   "title": [
-    "CharacterSet",
     "init(from:)"
    ]
   },
@@ -335252,15 +335297,6 @@
     "isDisjoint(with:)"
    ]
   },
-  "s:s10SetAlgebraPsE10isDisjoint4withSbx_tF::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func isDisjoint(with other: Self) -> Bool",
-   "title": [
-    "CharacterSet",
-    "isDisjoint(with:)"
-   ]
-  },
   "s:s10SetAlgebraPsE10isDisjoint4withSbx_tF::SYNTHESIZED::s:10Foundation13NSFileVersionC13AddingOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -335872,15 +335908,6 @@
     "isSuperset(of:)"
    ]
   },
-  "s:s10SetAlgebraPsE10isSuperset2ofSbx_tF::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func isSuperset(of other: Self) -> Bool",
-   "title": [
-    "CharacterSet",
-    "isSuperset(of:)"
-   ]
-  },
   "s:s10SetAlgebraPsE10isSuperset2ofSbx_tF::SYNTHESIZED::s:10Foundation13NSFileVersionC13AddingOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -336489,15 +336516,6 @@
    "title": [
     "ProcessInfo",
     "ActivityOptions",
-    "subtracting(_:)"
-   ]
-  },
-  "s:s10SetAlgebraPsE11subtractingyxxF::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func subtracting(_ other: Self) -> Self",
-   "title": [
-    "CharacterSet",
     "subtracting(_:)"
    ]
   },
@@ -338369,15 +338387,6 @@
    "title": [
     "ProcessInfo",
     "ActivityOptions",
-    "isSubset(of:)"
-   ]
-  },
-  "s:s10SetAlgebraPsE8isSubset2ofSbx_tF::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func isSubset(of other: Self) -> Bool",
-   "title": [
-    "CharacterSet",
     "isSubset(of:)"
    ]
   },
@@ -340345,15 +340354,6 @@
     "insert(_:)"
    ]
   },
-  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
-   "title": [
-    "CharacterSet",
-    "insert(_:)"
-   ]
-  },
   "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:10Foundation13NSFileVersionC13AddingOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -340956,15 +340956,6 @@
     "remove(_:)"
    ]
   },
-  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
-   "title": [
-    "CharacterSet",
-    "remove(_:)"
-   ]
-  },
   "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:10Foundation13NSFileVersionC13AddingOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -341564,15 +341555,6 @@
    "title": [
     "ProcessInfo",
     "ActivityOptions",
-    "update(with:)"
-   ]
-  },
-  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
-   "title": [
-    "CharacterSet",
     "update(with:)"
    ]
   },
@@ -342195,15 +342177,6 @@
    "title": [
     "ProcessInfo",
     "ActivityOptions",
-    "insert(_:)"
-   ]
-  },
-  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
-   "title": [
-    "CharacterSet",
     "insert(_:)"
    ]
   },
@@ -342869,15 +342842,6 @@
     "formIntersection(_:)"
    ]
   },
-  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "mutating func formIntersection(_ other: Self)",
-   "title": [
-    "CharacterSet",
-    "formIntersection(_:)"
-   ]
-  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:10Foundation13NSFileVersionC13AddingOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -343477,15 +343441,6 @@
    "title": [
     "ProcessInfo",
     "ActivityOptions",
-    "formSymmetricDifference(_:)"
-   ]
-  },
-  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "mutating func formSymmetricDifference(_ other: Self)",
-   "title": [
-    "CharacterSet",
     "formSymmetricDifference(_:)"
    ]
   },
@@ -344091,15 +344046,6 @@
     "formUnion(_:)"
    ]
   },
-  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "mutating func formUnion(_ other: Self)",
-   "title": [
-    "CharacterSet",
-    "formUnion(_:)"
-   ]
-  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:10Foundation13NSFileVersionC13AddingOptionsV": {
    "access": "public",
    "kind": "swift.method",
@@ -344699,15 +344645,6 @@
    "title": [
     "ProcessInfo",
     "ActivityOptions",
-    "init()"
-   ]
-  },
-  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:10Foundation12CharacterSetV": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init()",
-   "title": [
-    "CharacterSet",
     "init()"
    ]
   },
