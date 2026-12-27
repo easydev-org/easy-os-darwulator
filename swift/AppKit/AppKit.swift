@@ -134,16 +134,15 @@ open class NSColor: NSObject {
     public func getHue(_ h: UnsafeMutablePointer<CGFloat>?, saturation s: UnsafeMutablePointer<CGFloat>?, brightness v: UnsafeMutablePointer<CGFloat>?, alpha a: UnsafeMutablePointer<CGFloat>?) {
         h?.pointee = hueComponent; s?.pointee = saturationComponent; v?.pointee = brightnessComponent; a?.pointee = alphaComponent
     }
-    public func getRed(_ r: UnsafeMutablePointer<CGFloat>?, green g: UnsafeMutablePointer<CGFloat>?, blue b: UnsafeMutablePointer<CGFloat>?, alpha a: UnsafeMutablePointer<CGFloat>?) -> Bool {
+    public func getRed(_ r: UnsafeMutablePointer<CGFloat>?, green g: UnsafeMutablePointer<CGFloat>?, blue b: UnsafeMutablePointer<CGFloat>?, alpha a: UnsafeMutablePointer<CGFloat>?) {
         r?.pointee = redComponent; g?.pointee = greenComponent; b?.pointee = blueComponent; a?.pointee = alphaComponent
-        return cgColorValue.components.count >= 4
     }
     public func withAlphaComponent(_ a: CGFloat) -> NSColor {
         let c = cgColorValue.components
         if c.count >= 4 { return NSColor(cg: CGColor(red: c[0], green: c[1], blue: c[2], alpha: a)) }
         return NSColor(cg: CGColor(gray: c[0], alpha: a))
     }
-    public func blended(withFraction fraction: CGFloat, of color: NSColor) -> NSColor {
+    public func blended(withFraction fraction: CGFloat, of color: NSColor) -> NSColor? {
         let a = cgColorValue.components, b = color.cgColorValue.components
         let ar = a.count >= 3 ? a[0] : a[0], ag = a.count >= 3 ? a[1] : a[0], ab = a.count >= 3 ? a[2] : a[0]
         let br = b.count >= 3 ? b[0] : b[0], bg = b.count >= 3 ? b[1] : b[0], bb = b.count >= 3 ? b[2] : b[0]
@@ -151,10 +150,10 @@ open class NSColor: NSObject {
         return NSColor(cg: CGColor(red: ar + (br - ar) * f, green: ag + (bg - ag) * f, blue: ab + (bb - ab) * f,
                                    alpha: alphaComponent + (color.alphaComponent - alphaComponent) * f))
     }
-    public func highlight(withLevel val: CGFloat) -> NSColor {
+    public func highlight(withLevel val: CGFloat) -> NSColor? {
         return blended(withFraction: max(0, min(1, val)), of: .white)
     }
-    public func shadow(withLevel val: CGFloat) -> NSColor {
+    public func shadow(withLevel val: CGFloat) -> NSColor? {
         return blended(withFraction: max(0, min(1, val)), of: .black)
     }
     public func toCGColor() -> CGColor { return cgColorValue }
@@ -393,8 +392,8 @@ open class NSEvent: NSObject {
     public var typeName: String = "leftMouseDown"
     public var location: CGPoint = .zero
     public var keyCode: UInt16 = 0
-    public var characters: String = ""
-    public var charactersIgnoringModifiers: String = ""
+    public var characters: String? = ""
+    public var charactersIgnoringModifiers: String? = ""
     public var modifierFlags: ModifierFlags = []
     public var clickCount: Int = 1
     public var buttonNumber: Int = 0
@@ -491,7 +490,7 @@ open class NSEvent: NSObject {
     public func typeString() -> String { return typeName }
     public func locationInWindow() -> CGPoint { return location }
     public func keyCodeValue() -> UInt16 { return keyCode }
-    public func charactersString() -> String { return characters }
+    public func charactersString() -> String { return characters ?? "" }
     public func modifierFlagsValue() -> Int { return Int(modifierFlags.rawValue) }
     public func windowObject() -> NSWindow? { return windowRef ?? window }
     public func hasCommandModifier() -> Bool { return modifierFlags.contains(.command) }
@@ -546,8 +545,8 @@ open class NSResponder: NSObject {
     open func doCommand(by selector: Selector) {}
     open func interpretKeyEvents(_ eventArray: [NSEvent]) {
         for e in eventArray {
-            if e.type == .keyDown && !e.characters.isEmpty {
-                insertText(e.characters)
+            if e.type == .keyDown, let ch = e.characters, !ch.isEmpty {
+                insertText(ch)
             }
         }
     }
@@ -730,7 +729,7 @@ public extension NSApplicationDelegate {
 @objc(NSApplication)
 open class NSApplication: NSResponder {
     private static var _shared: NSApplication? = nil
-    public var delegate: AnyObject? = nil
+    public var delegate: (any NSApplicationDelegate)? = nil
     public var windows: [NSWindow] = []
     public var mainWindow: NSWindow? = nil
     public var keyWindow: NSWindow? = nil
@@ -947,7 +946,32 @@ open class NSLayoutConstraint: NSObject {
         case centerX, centerY, lastBaseline, firstBaseline, notAnAttribute = 0
     }
     public enum Relation: Int { case lessThanOrEqual = -1, equal = 0, greaterThanOrEqual = 1 }
-    public enum Priority { public static let required: Float = 1000; public static let defaultHigh: Float = 750; public static let defaultLow: Float = 250 }
+    public struct Priority: RawRepresentable, Comparable, Hashable, Sendable {
+        public var rawValue: Float
+        public init(rawValue: Float) { self.rawValue = rawValue }
+        public init(_ rawValue: Float) { self.rawValue = rawValue }
+        public static let required = Priority(1000)
+        public static let defaultHigh = Priority(750)
+        public static let defaultLow = Priority(250)
+        public static let dragThatCanResizeWindow = Priority(500)
+        public static let dragThatCannotResizeWindow = Priority(490)
+        public static let fittingSizeCompression = Priority(50)
+        public static let windowSizeStayPut = Priority(500)
+        public func hash(into hasher: inout Hasher) { hasher.combine(rawValue) }
+        public var hashValue: Int { return rawValue.hashValue }
+        public static func == (a: Priority, b: Priority) -> Bool { return a.rawValue == b.rawValue }
+        public static func < (lhs: Priority, rhs: Priority) -> Bool { return lhs.rawValue < rhs.rawValue }
+        public static func <= (lhs: Priority, rhs: Priority) -> Bool { return lhs.rawValue <= rhs.rawValue }
+        public static func > (lhs: Priority, rhs: Priority) -> Bool { return lhs.rawValue > rhs.rawValue }
+        public static func >= (lhs: Priority, rhs: Priority) -> Bool { return lhs.rawValue >= rhs.rawValue }
+        public static func != (lhs: Priority, rhs: Priority) -> Bool { return lhs.rawValue != rhs.rawValue }
+        public static func + (lhs: Priority.RawValue, rhs: Priority) -> Priority { return Priority(lhs + rhs.rawValue) }
+        public static func += (lhs: inout Priority, rhs: Priority.RawValue) { lhs.rawValue += rhs }
+        public static func - (lhs: Priority, rhs: Priority) -> Priority.RawValue { return lhs.rawValue - rhs.rawValue }
+        public static func -= (lhs: inout Priority, rhs: Priority.RawValue) { lhs.rawValue -= rhs }
+        public static func ... (minimum: Priority, maximum: Priority) -> ClosedRange<Priority> { return ClosedRange(uncheckedBounds: (minimum, maximum)) }
+        public static func ..< (minimum: Priority, maximum: Priority) -> Range<Priority> { return Range(uncheckedBounds: (minimum, maximum)) }
+    }
     public weak var firstItem: AnyObject?
     public var firstAttribute: Attribute
     public var relation: Relation
@@ -955,7 +979,7 @@ open class NSLayoutConstraint: NSObject {
     public var secondAttribute: Attribute
     public var multiplier: CGFloat
     public var constant: CGFloat
-    public var priority: Float = 1000
+    public var priority: NSLayoutConstraint.Priority = .required
     public var identifier: String = ""
     public var isActive: Bool = false
     public var shouldBeArchived: Bool = false
@@ -970,9 +994,13 @@ open class NSLayoutConstraint: NSObject {
         self.constant = constant
         super.init()
     }
-    public convenience init(item: Any, attribute: Attribute, relatedBy: Relation, toItem: Any?, attribute secondAttribute: Attribute, multiplier: CGFloat, constant: CGFloat, priority: Float) {
+    public convenience init(item: Any, attribute: Attribute, relatedBy: Relation, toItem: Any?, attribute secondAttribute: Attribute, multiplier: CGFloat, constant: CGFloat, priority: NSLayoutConstraint.Priority) {
         self.init(item: item, attribute: attribute, relatedBy: relatedBy, toItem: toItem, attribute: secondAttribute, multiplier: multiplier, constant: constant)
         self.priority = priority
+    }
+    public convenience init(item: Any, attribute: Attribute, relatedBy: Relation, toItem: Any?, attribute secondAttribute: Attribute, multiplier: CGFloat, constant: CGFloat, priority: Float) {
+        self.init(item: item, attribute: attribute, relatedBy: relatedBy, toItem: toItem, attribute: secondAttribute, multiplier: multiplier, constant: constant)
+        self.priority = NSLayoutConstraint.Priority(priority)
     }
     public static var _activeConstraints: [NSLayoutConstraint] = []
     public class func activate(_ constraints: [NSLayoutConstraint]) {
@@ -1183,14 +1211,14 @@ open class NSView: NSResponder {
     public var fittingSize: CGSize { return frame.size }
 
     // ---- anchors ----
-    public var leadingAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .leading) }
-    public var trailingAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .trailing) }
-    public var leftAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .left) }
-    public var rightAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .right) }
-    public var topAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .top) }
-    public var bottomAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .bottom) }
-    public var centerXAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .centerX) }
-    public var centerYAnchor: NSLayoutAnchor<NSLayoutAnchor<AnyObject>> { return NSLayoutAnchor(view: self, attribute: .centerY) }
+    public var leadingAnchor: NSLayoutXAxisAnchor { return NSLayoutXAxisAnchor(view: self, attribute: .leading) }
+    public var trailingAnchor: NSLayoutXAxisAnchor { return NSLayoutXAxisAnchor(view: self, attribute: .trailing) }
+    public var leftAnchor: NSLayoutXAxisAnchor { return NSLayoutXAxisAnchor(view: self, attribute: .left) }
+    public var rightAnchor: NSLayoutXAxisAnchor { return NSLayoutXAxisAnchor(view: self, attribute: .right) }
+    public var topAnchor: NSLayoutYAxisAnchor { return NSLayoutYAxisAnchor(view: self, attribute: .top) }
+    public var bottomAnchor: NSLayoutYAxisAnchor { return NSLayoutYAxisAnchor(view: self, attribute: .bottom) }
+    public var centerXAnchor: NSLayoutXAxisAnchor { return NSLayoutXAxisAnchor(view: self, attribute: .centerX) }
+    public var centerYAnchor: NSLayoutYAxisAnchor { return NSLayoutYAxisAnchor(view: self, attribute: .centerY) }
     public var widthAnchor: NSLayoutDimension { return NSLayoutDimension(view: self, attribute: .width) }
     public var heightAnchor: NSLayoutDimension { return NSLayoutDimension(view: self, attribute: .height) }
 
@@ -1452,7 +1480,7 @@ open class NSTextField: NSControl {
     open override func keyDown(with event: NSEvent) {
         if isEditable {
             if event.keyCode == 51 { if !stringValue.isEmpty { stringValue.removeLast() } }
-            else if !event.characters.isEmpty { stringValue += event.characters }
+            else if let ch = event.characters, !ch.isEmpty { stringValue += ch }
         }
         // do not bubble to the application when editing a text field
     }
@@ -1486,7 +1514,7 @@ open class NSTextView: NSView {
     open override func keyDown(with event: NSEvent) {
         if isEditable {
             if event.keyCode == 51 { if !string.isEmpty { string.removeLast() } }
-            else if !event.characters.isEmpty { string += event.characters }
+            else if let ch = event.characters, !ch.isEmpty { string += ch }
         }
     }
     open override func draw(_ dirtyRect: CGRect) {
@@ -1568,7 +1596,7 @@ open class NSPopUpButton: NSControl {
     public func addItems(withTitles titles: [String]) { for t in titles { addItemWithTitle(t) } }
     public func removeAllItems() { items.removeAll(); selectedIndex = -1; stringValue = "" }
     public func numberOfItems() -> Int { return items.count }
-    public func itemTitle(at index: Int) -> String? { return index >= 0 && index < items.count ? items[index] : nil }
+    public func itemTitle(at index: Int) -> String { return index >= 0 && index < items.count ? items[index] : "" }
     public func titleOfSelectedItem() -> String? { return selectedIndex >= 0 && selectedIndex < items.count ? items[selectedIndex] : nil }
     public func indexOfSelectedItem() -> Int { return selectedIndex }
     public func selectItem(at index: Int) {
@@ -1642,7 +1670,7 @@ open class NSStackView: NSView {
     public var spacing: CGFloat = 8
     public var distribution: Int = 0 // 0 gravityAreas/fill, 1 fillEqually, 2 fillProportionally
     public var alignment: Int = 0 // 0 leading, 1 center, 2 trailing, 3 top, 4 centerY, 5 bottom
-    public var edgeInsets: EdgeInsets = EdgeInsets()
+    public var edgeInsets: NSEdgeInsets = NSEdgeInsets()
     public var arrangedSubviews: [NSView] { return subviews }
     public override init() { super.init() }
     public init(views: [NSView]) {
@@ -2059,7 +2087,7 @@ open class NSWindow: NSResponder {
     public var level: Int = 0
     public var backgroundColor: NSColor = NSColor.windowBackgroundColor
     public var isOpaque: Bool = true
-    public var delegate: AnyObject? = nil
+    public weak var delegate: (any NSWindowDelegate)? = nil
     public var screenFrame: CGRect = CGRect(x: 0, y: 0, width: 1920, height: 1080)
     public var windowNumber: Int = 0
     public var firstResponder: NSResponder? = nil
@@ -2191,7 +2219,7 @@ open class NSWindow: NSResponder {
                                y: (screenFrame.size.height - frame.size.height) / 2)
     }
     public func isVisibleValue() -> Int32 { return isVisible ? 1 : 0 }
-    public func setDelegate(_ d: AnyObject?) { delegate = d }
+    public func setDelegate(_ d: (any NSWindowDelegate)?) { delegate = d }
     public func makeFirstResponder(_ r: NSResponder?) -> Bool {
         if let r, !r.acceptsFirstResponder { return false }
         if let cur = firstResponder, cur !== r {
@@ -2215,7 +2243,7 @@ open class NSWindow: NSResponder {
         (delegate as? NSWindowDelegate)?.windowDidDeminiaturize(_nsNote("NSWindowDidDeminiaturizeNotification", self))
         _wsSync()
     }
-    public func fieldEditor(_ create: Bool, for object: Any?) -> Any? { return nil }
+    public func fieldEditor(_ create: Bool, for object: Any?) -> NSText? { return nil }
     public func endEditing(for object: Any?) {}
 
     open func sendEvent(_ event: NSEvent) {
@@ -2377,7 +2405,7 @@ open class NSMenu: NSObject {
     public var title: String = ""
     public var items: [NSMenuItem] = []
     public var autoenablesItems: Bool = true
-    public var delegate: AnyObject? = nil
+    public weak var delegate: (any NSMenuDelegate)? = nil
     public override init() { super.init() }
     public init(title: String) { self.title = title; super.init() }
     public func addItem(_ item: NSMenuItem) { items.append(item) }
@@ -2397,7 +2425,7 @@ open class NSMenu: NSObject {
     public func item(withTitle title: String) -> NSMenuItem? { return items.first { $0.title == title } }
     public func update() {}
     open func performKeyEquivalent(_ event: NSEvent) -> Bool {
-        let chars = event.charactersIgnoringModifiers.lowercased()
+        let chars = (event.charactersIgnoringModifiers ?? "").lowercased()
         for it in items {
             if !it.keyEquivalent.isEmpty && it.keyEquivalent.lowercased() == chars && it.isEnabled {
                 if event.modifierFlags.contains(.command) {
@@ -2452,7 +2480,7 @@ open class NSMenuItem: NSObject {
 open class NSAlert: NSObject {
     public var messageText: String = ""
     public var informativeText: String = ""
-    public var buttons: [String] = []
+    public var buttons: [NSButton] = []
     public var alertStyle: Int = 0
     public var accessoryView: NSView? = nil
     public var suppressionButton: NSButton? = nil
@@ -2470,8 +2498,9 @@ open class NSAlert: NSObject {
     public func setMessageText(_ s: String) { messageText = s }
     public func setInformativeText(_ s: String) { informativeText = s }
     public func addButtonWithTitle(_ s: String) -> NSButton {
-        buttons.append(s)
-        return NSButton.buttonWithTitle(s, target: nil, action: nil)
+        let b = NSButton.buttonWithTitle(s, target: nil, action: nil)
+        buttons.append(b)
+        return b
     }
     public func runModal() -> Int { return 1 }
     public func beginSheetModal(for window: NSWindow?, completionHandler handler: ((Int) -> Void)?) { handler?(1) }

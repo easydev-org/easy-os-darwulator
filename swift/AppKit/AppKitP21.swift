@@ -162,15 +162,15 @@ open class NSCursor: NSObject {
         NSCursor._current = self
         _ = _wsCursorKind(kind.rawValue)
     }
-    public static func hide() {}
-    public static func unhide() {}
-    public static func setHiddenUntilMouseMoves(_ flag: Bool) {}
+    public class func hide() {}
+    public class func unhide() {}
+    public class func setHiddenUntilMouseMoves(_ flag: Bool) {}
     public func push() {
         NSCursor._stack.append(NSCursor._current)
         set()
     }
-    public class func pop() {
-        if let prev = _stack.popLast() { prev.set() }
+    public func pop() {
+        if let prev = NSCursor._stack.popLast() { prev.set() }
     }
     public class func current() -> NSCursor { return _current }
 }
@@ -308,7 +308,7 @@ open class NSWorkspace: NSObject {
     /// the NSWorkspace launch notifications; the real process launch is done by
     /// the host/easyos service manager, which is out of process scope here.
     @discardableResult
-    public func launchApplication(at url: URL, options: Int, configuration: NSWorkspaceOpenConfiguration?) -> NSRunningApplication? {
+    public func launchApplication(at url: URL, options: Int, configuration: NSWorkspaceOpenConfiguration?) -> NSRunningApplication {
         let app = bundleInfo(at: url)
         let nextPid = Int32((runningApplications.map { Int($0.pid) }.max() ?? 0) + 1)
         let pid = max(2, nextPid)
@@ -376,14 +376,15 @@ open class NSWorkspace: NSObject {
     @discardableResult
     public func reveal(_ url: URL) -> Bool { return selectFile(url.path, inFileViewerRootedAtPath: "") }
     @discardableResult
-    public func activateFileViewerSelecting(_ fileURLs: [URL]) -> Bool {
+    public func activateFileViewerSelecting(_ fileURLs: [URL]) {
         _openedURLs.append(contentsOf: fileURLs)
-        return true
     }
     @discardableResult
-    public func recycle(_ urls: [URL]) -> Bool {
+    public func recycle(_ urls: [URL]) -> [URL: URL] {
         _recycled.append(contentsOf: urls)
-        return true
+        var map: [URL: URL] = [:]
+        for u in urls { map[u] = u }
+        return map
     }
     public func hide() { if let f = frontmostApplication { _ = f.hide() } }
     public func unhideAllApplications() {

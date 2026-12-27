@@ -53,7 +53,7 @@ struct P27H {
         // ---- real behaviour: colors, fonts, bezier paths ----
         let c = NSColor(cg: CGColor(red: 1, green: 0.5, blue: 0, alpha: 1))
         let c2 = NSColor(cg: CGColor(gray: 0.5, alpha: 1))
-        let blended = c.blended(withFraction: 0.5, of: .white)
+        let blended = c.blended(withFraction: 0.5, of: .white)!
         let alpha = c.withAlphaComponent(0.25)
         print("color=\(c.redComponent > 0.9) \(c.greenComponent > 0.4) \(c2.whiteComponent > 0.4) \(blended.redComponent > 0.9) \(abs(alpha.alphaComponent - 0.25) < 0.001) \(NSColor.labelColor.alphaComponent) \(c.hexString)")
 

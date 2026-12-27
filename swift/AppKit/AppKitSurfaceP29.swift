@@ -204,39 +204,6 @@ public extension NSForm {
 public extension NSForm {
     func selectText(at index: Int) { fatalError() }
 }
-public extension NSLayoutConstraint.Priority {
-    static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension NSLayoutConstraint.Priority {
-    static func < (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension NSLayoutConstraint.Priority {
-    static func <= (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension NSLayoutConstraint.Priority {
-    static func > (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension NSLayoutConstraint.Priority {
-    static func >= (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension NSLayoutConstraint.Priority {
-    static var dragThatCanResizeWindow: NSLayoutConstraint.Priority { fatalError() }
-}
-public extension NSLayoutConstraint.Priority {
-    static var dragThatCannotResizeWindow: NSLayoutConstraint.Priority { fatalError() }
-}
-public extension NSLayoutConstraint.Priority {
-    static var fittingSizeCompression: NSLayoutConstraint.Priority { fatalError() }
-}
-public extension NSLayoutConstraint.Priority {
-    func hash(into hasher: inout Hasher) { fatalError() }
-}
-public extension NSLayoutConstraint.Priority {
-    var hashValue: Int { fatalError() }
-}
-public extension NSLayoutConstraint.Priority {
-    static var windowSizeStayPut: NSLayoutConstraint.Priority { fatalError() }
-}
 public extension NSLayoutManager {
     var firstTextView: NSTextView? { fatalError() }
 }

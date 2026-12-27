@@ -95,7 +95,7 @@ struct P18Test {
         vc.presentAsSheet(child)
         print("vc=loaded=\(vc.didLoad) appeared=\(child.appeared) sheet=\(win.sheets.count + (child.view.superview != nil ? 1 : 0))")
         child.dismiss(nil)
-        print("vc2=presented=\(vc.presentedViewControllers.isEmpty)")
+        print("vc2=presented=\((vc.presentedViewControllers ?? []).isEmpty)")
 
         // ---- NSTableView (data source + delegate + selection + sort) ----
         let tv = NSTableView()
@@ -186,7 +186,7 @@ cv.frame = CGRect(x: 0, y: 0, width: 300, height: 200)
         print("pasteboard=\(read) count=\(pb.changeCount > 0) types=\(pb.types.contains(.string))")
         pb.clearContents()
         pb.writeObjects([NSString(utf8String: "obj1"), NSString(utf8String: "obj2")])
-        print("pasteboard2=objs=\(pb.readObjects(forClasses: [NSString.self]).count)")
+        print("pasteboard2=objs=\(pb.readObjects(forClasses: [NSString.self])?.count ?? 0)")
 
         // ---- NSUndoManager ----
         let um = NSUndoManager()

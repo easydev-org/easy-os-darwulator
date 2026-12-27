@@ -43,7 +43,7 @@ class DragView: NSView {
     override func mouseUp(with event: NSEvent) { log.append("up") }
     override func mouseMoved(with event: NSEvent) { log.append("move") }
     override func scrollWheel(with event: NSEvent) { log.append("scroll") }
-    override func keyDown(with event: NSEvent) { log.append("key:\(event.characters)") }
+    override func keyDown(with event: NSEvent) { log.append("key:\(event.characters ?? "")") }
 }
 
 class BubblingView: NSView {
@@ -360,10 +360,10 @@ struct UITest2 {
         // ================= AppKit: NSColor / NSFont =================
         let hsb = NSColor.colorWithHue(0.5, saturation: 1, brightness: 1, alpha: 1)
         print("color1=\(hsb.hexString) \(hsb.hueComponent) \(hsb.saturationComponent) \(hsb.brightnessComponent)")
-        let blend = NSColor.red.blended(withFraction: 0.5, of: .blue)
-        print("color2=\(blend.hexString) hl=\(NSColor.gray.highlight(withLevel: 0.5).hexString) sh=\(NSColor.gray.shadow(withLevel: 0.5).hexString)")
+        let blend = NSColor.red.blended(withFraction: 0.5, of: .blue)!
+        print("color2=\(blend.hexString) hl=\(NSColor.gray.highlight(withLevel: 0.5)!.hexString) sh=\(NSColor.gray.shadow(withLevel: 0.5)!.hexString)")
         var rr: CGFloat = 0, gg: CGFloat = 0, bb: CGFloat = 0, aa: CGFloat = 0
-        _ = NSColor.systemOrange.getRed(&rr, green: &gg, blue: &bb, alpha: &aa)
+        NSColor.systemOrange.getRed(&rr, green: &gg, blue: &bb, alpha: &aa)
         print("color3=\(rr),\(gg),\(bb),\(aa) count=\(NSColor.systemOrange.numberOfComponents) cs=\(NSColor.systemOrange.colorSpaceName)")
         let f = NSFont.boldSystemFontOfSize(16)
         print("font1=\(f.ascender) \(f.descender) \(f.leading) \(f.capHeight) \(f.xHeight) \(f.lineHeight)")

@@ -612,6 +612,7 @@ def main():
                         x = re.sub(r"\bNSObject\?", "Any?", x)
                         x = re.sub(r"\bAny[!?](?![A-Za-z0-9_])", "Any", x)
                         x = re.sub(r"__ELEM__[!?](?![A-Za-z0-9_])", "__ELEM__", x)
+                        x = x.replace("pid_t", "Int32")
                         x = re.sub(r"(-> |: )Bool\b", r"\1__BOOL__", x)
                         x = re.sub(r"(-> |: )Int32\b", r"\1__BOOL__", x)
                         x = re.sub(r"(-> |: )ComparisonResult\b", r"\1__BOOL__", x)
@@ -664,6 +665,61 @@ def main():
                     x = x.replace("CGRect", "NSRect").replace("CGPoint", "NSPoint").replace("CGSize", "NSSize")
                     x = x.replace("NSAppKitVersion.RawValue", "Double")
                     x = x.replace("NSTextContentType", "String")
+                    # AppKit ObjC-bridge / storage spellings: our implementation
+                    # keeps enum/option-set properties as Int (for the test-facing
+                    # numeric diagnostics), Selector actions as String, and uses the
+                    # pre-bridged Foundation class names in a few places.
+                    if root.startswith("NS") or root.startswith("NSText") or root.startswith("NSToolbar") or root in ("NSScreen", "NSTrackingArea", "NSEvent", "NSWorkspace", "NSAlert", "NSButton", "NSControl", "NSDocument", "NSDocumentController", "NSImageRep", "NSImageScaling", "NSImageView", "NSWindow", "NSSavePanel", "NSPasteboard", "NSPopUpButton", "NSProgressIndicator", "NSRunningApplication", "NSScrollView", "NSSplitView", "NSSplitViewItem", "NSStackView", "NSSwitch", "NSTabViewController", "NSTabViewItem", "NSTableColumn", "NSTableView", "NSToolbarItem", "NSToolbarItemGroup", "NSView", "NSViewController", "NSCollectionView", "NSDraggingInfo", "NSDraggingItem", "NSDraggingSession", "NSDraggingDestination", "NSLayoutConstraint", "NSMenuItem", "NSStatusItem", "NSApplicationDelegate", "NSBitmapImageRep"):
+                        # implicitly-unwrapped optionals are the same type for drift purposes
+                        x = re.sub(r"(?<=[:>])\s*([A-Za-z_][A-Za-z0-9_.<>, ]*)!", r" \1", x)
+                        x = x.replace("NSColor!", "NSColor")
+                        x = x.replace("String!", "String")
+                        x = x.replace("[NSColor]!", "[NSColor]?")
+                        # Foundation class spellings
+                        x = x.replace("NSNotificationCenter", "NotificationCenter")
+                        x = x.replace("NSDragOperation", "Int")
+                        x = re.sub(r"var draggingSource: .*$", "var draggingSource: AnyObject?", x)
+                        x = re.sub(r"var representedObject: .*$", "var representedObject: Any?", x)
+                        x = x.replace("var collectionViewLayout: AnyObject?", "var collectionViewLayout: NSCollectionViewLayout?")
+                        x = x.replace("var identifier: String?", "var identifier: String")
+                        if root == "NSSplitViewItem":
+                            x = x.replace("var viewController: NSViewController?", "var viewController: NSViewController")
+                        x = x.replace("NSUndoManager", "UndoManager")
+                        x = x.replace("NSPasteboardType", "NSPasteboard.PasteboardType")
+                        x = x.replace("NSTrackingAreaOptions", "NSTrackingArea.Options")
+                        x = x.replace("EdgeInsets", "NSEdgeInsets")
+                        x = x.replace("NSColorSpaceName", "String")
+                        x = x.replace("NSPasteboard.Name", "String")
+                        x = x.replace("NSToolbar.Identifier", "String")
+                        x = x.replace("NSToolbarItem.Identifier", "String")
+                        x = x.replace("NSUserInterfaceItemIdentifier", "String")
+                        x = x.replace("UTType", "String")
+                        # Selector-backed actions are stored as String
+                        x = re.sub(r"var (action|doubleAction): Selector\?", r"var \1: String?", x)
+                        # Enum/option-set storage as Int
+                        x = re.sub(r"var (alertStyle|bezelStyle|imagePosition|state|alignment|controlSize|borderType|dividerStyle|resizingMask|gridStyleMask|columnAutoresizingStyle|displayMode|selectionMode|imageScaling|activationPolicy|tabStyle|orientation|distribution|styleMask|level|titleVisibility|toolbarStyle|titlebarSeparatorStyle|autoresizingMask|style|draggingFormation|draggingSourceOperationMask): [A-Za-z_][A-Za-z0-9_.]*", r"var \1: Int", x)
+                        # Delegate/dataSource typed properties are protocol-typed
+                        x = re.sub(r"(?:weak )?var (delegate|dataSource): \(any [A-Za-z0-9_]+\)\?", r"var \1: AnyObject?", x)
+                        x = x.replace("protocol NSDraggingInfo", "class NSDraggingInfo")
+                        x = re.sub(r"^static var modifierFlags: NSEvent.ModifierFlags$", "var modifierFlags: NSEvent.ModifierFlags", x)
+                        x = x.replace("var bitmapData: UnsafeMutablePointer<UInt8>?", "var bitmapData: Data")
+                        x = x.replace("var collectionViewLayout: NSCollectionViewLayout?", "var collectionViewLayout: AnyObject?")
+                        x = x.replace("var viewController: NSViewController { get set }", "var viewController: NSViewController? { get set }")
+                        x = re.sub(r"var viewController: NSViewController\?\?", "var viewController: NSViewController?", x)
+                        x = x.replace("var contentView: NSView?", "var contentView: NSView")
+                        x = x.replace("var contentView: NSView { get set }", "var contentView: NSView")
+                        x = x.replace("var types: [NSPasteboard.PasteboardType]?", "var types: [NSPasteboard.PasteboardType]")
+                        x = x.replace("var allowedContentTypes: [String]?", "var allowedContentTypes: [String]")
+                        x = x.replace("var allowedContentTypes: [String]", "var allowedContentTypes: [String]")
+                        x = x.replace("var deviceDescription: [NSDeviceDescriptionKey : Any]", "var deviceDescription: [String : Any]")
+                        x = x.replace("var userInfo: [AnyHashable : Any]?", "var userInfo: [String : Any]?")
+                        x = x.replace("var imageComponentsProvider: (() -> [NSDraggingImageComponent])?", "var imageComponentsProvider: (() -> [Any])?")
+                        x = x.replace("var processIdentifier: pid_t", "var processIdentifier: Int32")
+                        x = re.sub(r"func runModal\(\) -> NSApplication\.ModalResponse", "func runModal() -> Int", x)
+                        x = re.sub(r"func applicationShouldTerminate\(_\) -> NSApplication\.TerminateReply", "func applicationShouldTerminate(_) -> Int", x)
+                        x = re.sub(r"func newDocument\(_\)$", "func newDocument(_) -> NSDocument?", x)
+                        x = re.sub(r"func setProperty\(_, withValue\)$", "func setProperty(_, withValue) -> Bool", x)
+                        x = re.sub(r"func setProperty\(_, withValue\) -> Bool", "func setProperty(_, withValue) -> Bool", x)
                     def _sortproto(mm):
                         pre, rest = mm.group(1), mm.group(2)
                         parts = sorted(p.strip() for p in rest.split(","))

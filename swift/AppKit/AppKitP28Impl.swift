@@ -65,8 +65,9 @@ public extension NSBezierPath {
 
 public extension NSAlert {
     func addButton(withTitle title: String) -> NSButton {
-        buttons.append(title)
-        return NSButton.buttonWithTitle(title, target: nil, action: nil)
+        let b = NSButton.buttonWithTitle(title, target: nil, action: nil)
+        buttons.append(b)
+        return b
     }
 }
 

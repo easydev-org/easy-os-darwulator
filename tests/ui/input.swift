@@ -28,7 +28,7 @@ func writeEvdev(_ path: String, _ recs: [(UInt16, UInt16, Int32)]) {
 class KeyView: NSView {
     var log: [String] = []
     override var acceptsFirstResponder: Bool { return true }
-    override func keyDown(with event: NSEvent) { log.append("key:\(event.characters)") }
+    override func keyDown(with event: NSEvent) { log.append("key:\(event.characters ?? "")") }
     override func mouseDown(with event: NSEvent) { log.append("click:\(Int(event.location.x)),\(Int(event.location.y))") }
 }
 

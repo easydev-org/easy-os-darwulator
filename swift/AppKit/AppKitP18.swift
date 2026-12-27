@@ -13,6 +13,8 @@
 
 public struct NSEdgeInsets: Equatable {
     public var top: CGFloat, left: CGFloat, bottom: CGFloat, right: CGFloat
+    public var leading: CGFloat { get { left } set { left = newValue } }
+    public var trailing: CGFloat { get { right } set { right = newValue } }
     public init(top: CGFloat = 0, left: CGFloat = 0, bottom: CGFloat = 0, right: CGFloat = 0) {
         self.top = top; self.left = left; self.bottom = bottom; self.right = right
     }
@@ -150,7 +152,7 @@ open class NSPasteboard: NSObject {
         }
         return true
     }
-    public func readObjects(forClasses classes: [AnyClass], options: [String: Any]? = nil) -> [Any] {
+    public func readObjects(forClasses classes: [AnyClass], options: [String: Any]? = nil) -> [Any]? {
         var out: [Any] = []
         if let s = string(forType: .string) { out.append(s) }
         if let u = string(forType: .URL) { out.append(u) }
@@ -294,28 +296,16 @@ open class NSUndoManager: NSObject {
 // NSTrackingArea
 // =====================================================================
 
-public struct NSTrackingAreaOptions: OptionSet {
-    public let rawValue: Int
-    public init(rawValue: Int) { self.rawValue = rawValue }
-    public static let mouseEnteredAndExited = NSTrackingAreaOptions(rawValue: 1)
-    public static let mouseMoved = NSTrackingAreaOptions(rawValue: 2)
-    public static let cursorUpdate = NSTrackingAreaOptions(rawValue: 4)
-    public static let activeWhenFirstResponder = NSTrackingAreaOptions(rawValue: 16)
-    public static let activeInKeyWindow = NSTrackingAreaOptions(rawValue: 32)
-    public static let activeInActiveApp = NSTrackingAreaOptions(rawValue: 64)
-    public static let activeAlways = NSTrackingAreaOptions(rawValue: 128)
-    public static let assumeInside = NSTrackingAreaOptions(rawValue: 256)
-    public static let inVisibleRect = NSTrackingAreaOptions(rawValue: 512)
-    public static let enabledDuringMouseDrag = NSTrackingAreaOptions(rawValue: 1024)
-}
+public typealias NSTrackingAreaOptions = NSTrackingArea.Options
+
 
 @objc(NSTrackingArea)
 open class NSTrackingArea: NSObject {
     public var rect: CGRect
-    public var options: NSTrackingAreaOptions
+    public var options: NSTrackingArea.Options
     public var owner: AnyObject?
-    public var userInfo: [String: Any]?
-    public init(rect: CGRect, options: NSTrackingAreaOptions, owner: AnyObject?, userInfo: [String: Any]?) {
+    public var userInfo: [AnyHashable: Any]?
+    public init(rect: CGRect, options: NSTrackingArea.Options, owner: AnyObject?, userInfo: [AnyHashable: Any]?) {
         self.rect = rect
         self.options = options
         self.owner = owner
@@ -340,9 +330,9 @@ open class NSImageRep: NSObject {
     public var colorSpaceName: String = "NSCalibratedRGBColorSpace"
     public var bytesPerRow: Int = 0
     public override init() { super.init() }
-    open func draw(in rect: CGRect) {}
-    open func draw(at point: CGPoint) {}
-    open func draw() {}
+    open func draw(in rect: CGRect) -> Bool { return true }
+    open func draw(at point: CGPoint) -> Bool { return true }
+    open func draw() -> Bool { return true }
 }
 
 @objc(NSBitmapImageRep)
@@ -578,7 +568,7 @@ extension NSView {
         }
         _p18ApplyIntrinsicSizes()
         // Sort by descending priority so required constraints dominate.
-        let sorted = all.sorted { $0.priority > $1.priority }
+        let sorted = all.sorted { $0.priority.rawValue > $1.priority.rawValue }
         let guides = _p18Guides()
         for _ in 0..<120 {
             var moved = false
@@ -757,12 +747,12 @@ public class NSLayoutYAxisAnchor: NSLayoutAnchor<NSLayoutYAxisAnchor> {
 @objc(NSViewController)
 open class NSViewController: NSResponder {
     public var view: NSView
-    public var title: String = ""
-    public var representedObject: AnyObject? = nil
+    public var title: String? = ""
+    public var representedObject: Any? = nil
     open var identifier: NSUserInterfaceItemIdentifier? = nil
     public var parent: NSViewController? = nil
     public var childViewControllers: [NSViewController] = []
-    public var presentedViewControllers: [NSViewController] = []
+    public var presentedViewControllers: [NSViewController]? = []
     open var preferredContentSize: NSSize = NSSize(width: 0, height: 0)
     public var isViewLoaded: Bool = true
     private var _viewLoadedOnce = false
@@ -837,7 +827,7 @@ open class NSViewController: NSResponder {
         vc.parent = self
         let size = vc.preferredContentSize.width > 0 ? vc.preferredContentSize : CGSize(width: 400, height: 300)
         let w = NSWindow(contentRect: CGRect(origin: .zero, size: size), styleMask: 1, backing: 2, defer: false)
-        w.title = vc.title
+        w.title = vc.title ?? ""
         w.contentView = vc.view
         w.beginSheet(vc.view, completionHandler: nil)
         vc.viewDidAppear()
@@ -853,9 +843,9 @@ open class NSViewController: NSResponder {
         } else {
             view.removeFromSuperview()
         }
-        for vc in presentedViewControllers { vc.viewDidDisappear() }
+        for vc in presentedViewControllers ?? [] { vc.viewDidDisappear() }
         presentedViewControllers = []
-        if let p = parent { p.presentedViewControllers.removeAll { $0 === self } }
+        if let p = parent { p.presentedViewControllers?.removeAll { $0 === self } }
         viewDidDisappear()
     }
     open func dismiss(_ vc: NSViewController) {
@@ -895,7 +885,7 @@ open class NSSplitViewItem: NSObject {
     public var maximumThickness: CGFloat = 10000
     public var isCollapsed: Bool = false
     public var canCollapse: Bool = true
-    public var holdingPriority: Float = 250
+    public var holdingPriority: NSLayoutConstraint.Priority = .defaultLow
     public override init() { super.init() }
     public class func sidebarWithViewController(_ vc: NSViewController) -> NSSplitViewItem {
         let i = NSSplitViewItem()
@@ -998,12 +988,12 @@ open class NSTabViewController: NSViewController {
 open class NSTabViewItem: NSObject {
     public var viewController: NSViewController?
     public var label: String = ""
-    public var identifier: String = ""
-    public var color: NSColor? = nil
+    public var identifier: Any? = ""
+    public var color: NSColor = NSColor.controlBackgroundColor
     public override init() { super.init() }
     public init(viewController: NSViewController) {
         self.viewController = viewController
-        self.label = viewController.title
+        self.label = viewController.title ?? ""
         super.init()
     }
     public class func tabViewItem(withViewController vc: NSViewController) -> NSTabViewItem {
@@ -1027,7 +1017,7 @@ public extension NSTableViewDataSource {
     func tableView(_ tableView: NSTableView, sortDescriptorsDidChange oldDescriptors: [NSSortDescriptor]) {}
 }
 
-public protocol NSTableViewDelegate: AnyObject {
+public protocol NSTableViewDelegate: NSControlTextEditingDelegate {
     func tableView(_ tableView: NSTableView, viewFor tableColumn: NSTableColumn?, row: Int) -> NSView?
     func tableView(_ tableView: NSTableView, heightOfRow row: Int) -> CGFloat
     func tableViewSelectionDidChange(_ notification: NSNotification)
@@ -1056,7 +1046,7 @@ open class NSTableColumn: NSObject {
     public var resizingMask: Int = 0
     public var isEditable: Bool = false
     public var sortDescriptorPrototype: NSSortDescriptor? = nil
-    public var headerCell: AnyObject? = nil
+    public var headerCell: NSTableHeaderCell = NSTableHeaderCell()
     public weak var tableView: NSTableView? = nil
     public init(identifier: String) {
         self.identifier = identifier
@@ -1070,7 +1060,7 @@ open class NSTableColumn: NSObject {
     public func setTitle(_ t: String) { title = t }
     public func setEditable(_ e: Bool) { isEditable = e }
     public func setResizingMask(_ m: Int) { resizingMask = m }
-    public func setHeaderCell(_ c: AnyObject?) { headerCell = c }
+    public func setHeaderCell(_ c: NSTableHeaderCell) { headerCell = c }
 }
 
 @objc(NSTableHeaderCell)
@@ -1106,8 +1096,8 @@ open class NSTableCellView: NSView {
 open class NSTableView: NSView {
     public var tableColumns: [NSTableColumn] = []
     public var numberOfRows: Int = 0
-    public weak var dataSource: AnyObject? = nil
-    public weak var delegate: AnyObject? = nil
+    public weak var dataSource: (any NSTableViewDataSource)? = nil
+    public weak var delegate: (any NSTableViewDelegate)? = nil
     public var rowHeight: CGFloat = 20
     public var intercellSpacing: CGSize = CGSize(width: 2, height: 2)
     public var usesAlternatingRowBackgroundColors: Bool = false
@@ -1386,7 +1376,7 @@ public extension NSOutlineViewDataSource {
     func outlineView(_ outlineView: NSOutlineView, setObjectValue object: Any?, for tableColumn: NSTableColumn?, byItem item: Any?) {}
 }
 
-public protocol NSOutlineViewDelegate: AnyObject {
+public protocol NSOutlineViewDelegate: NSControlTextEditingDelegate {
     func outlineView(_ outlineView: NSOutlineView, viewFor tableColumn: NSTableColumn?, item: Any) -> NSView?
     func outlineView(_ outlineView: NSOutlineView, isGroupItem item: Any) -> Bool
     func outlineView(_ outlineView: NSOutlineView, shouldSelectItem item: Any) -> Bool
@@ -1594,8 +1584,8 @@ public extension NSCollectionViewDelegate {
 
 @objc(NSCollectionView)
 open class NSCollectionView: NSView {
-    public weak var dataSource: AnyObject? = nil
-    public weak var delegate: AnyObject? = nil
+    public weak var dataSource: (any NSCollectionViewDataSource)? = nil
+    public weak var delegate: (any NSCollectionViewDelegate)? = nil
     public var itemSize: CGSize = CGSize(width: 50, height: 50)
     public var minimumInteritemSpacing: CGFloat = 10
     public var minimumLineSpacing: CGFloat = 10
@@ -1825,7 +1815,7 @@ open class NSToolbar: NSObject {
     public var autosavesConfiguration: Bool = false
     public var displayMode: Int = 0
     public var toolbarDisplayMode: Int { get { displayMode } set { displayMode = newValue } }
-    public var delegate: AnyObject? = nil
+    public weak var delegate: (any NSToolbarDelegate)? = nil
     public weak var toolbarView: NSView? = nil
     public init(identifier: String) { self.identifier = identifier; super.init() }
     public override init() { self.identifier = "toolbar"; super.init() }
@@ -1895,7 +1885,7 @@ open class NSDocument: NSObject {
     public var fileType: String? = nil
     public var displayName: String = "Untitled"
     public var isDocumentEdited: Bool = false
-    public var undoManager: NSUndoManager = NSUndoManager()
+    public var undoManager: UndoManager? = UndoManager()
     public var windowControllers: [NSWindowController] = []
     public var fileModificationDate: Date? = nil
     public override init() { super.init() }

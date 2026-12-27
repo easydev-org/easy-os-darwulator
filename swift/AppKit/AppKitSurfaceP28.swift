@@ -1579,7 +1579,7 @@ public struct NSDirectionalRectEdge: OptionSet, Equatable {
     public init(rawValue: UInt) { self.rawValue = rawValue }
     public init(_ rawValue: UInt) { self.rawValue = rawValue }
     public init() { self.rawValue = 0 }
-    public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
 }
 
 public enum NSDisplayGamut: Int, Hashable {
@@ -1615,7 +1615,7 @@ public struct NSDraggingItemEnumerationOptions: OptionSet, Equatable {
     public init(rawValue: UInt) { self.rawValue = rawValue }
     public init(_ rawValue: UInt) { self.rawValue = rawValue }
     public init() { self.rawValue = 0 }
-    public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
 }
 
 @objc(NSDrawer) open class NSDrawer: NSResponder {
@@ -1752,7 +1752,7 @@ public struct NSFontCollectionOptions: OptionSet, Equatable {
     public init(rawValue: UInt) { self.rawValue = rawValue }
     public init(_ rawValue: UInt) { self.rawValue = rawValue }
     public init() { self.rawValue = 0 }
-    public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
 }
 
 @objc(NSFontDescriptor) open class NSFontDescriptor: NSObject {
@@ -1780,7 +1780,7 @@ public struct NSFontTraitMask: OptionSet, Equatable {
     public init(rawValue: UInt) { self.rawValue = rawValue }
     public init(_ rawValue: UInt) { self.rawValue = rawValue }
     public init() { self.rawValue = 0 }
-    public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
 }
 
 @objc(NSForm) open class NSForm: NSMatrix {
@@ -2603,7 +2603,7 @@ public struct NSSpringLoadingOptions: OptionSet, Equatable {
     public init(rawValue: UInt) { self.rawValue = rawValue }
     public init(_ rawValue: UInt) { self.rawValue = rawValue }
     public init() { self.rawValue = 0 }
-    public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
 }
 
 public protocol NSStackViewDelegate: NSObjectProtocol {
@@ -3335,7 +3335,7 @@ public struct NSTextStorageEditActions: OptionSet, Equatable {
     public init(rawValue: UInt) { self.rawValue = rawValue }
     public init(_ rawValue: UInt) { self.rawValue = rawValue }
     public init() { self.rawValue = 0 }
-    public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
 }
 
 public protocol NSTextStorageObserving: NSObjectProtocol {
@@ -3577,7 +3577,7 @@ public struct NSTypesetterControlCharacterAction: OptionSet, Equatable {
     public init(rawValue: UInt) { self.rawValue = rawValue }
     public init(_ rawValue: UInt) { self.rawValue = rawValue }
     public init() { self.rawValue = 0 }
-    public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
 }
 
 public struct NSUnderlineStyle: OptionSet, Hashable {
@@ -3585,7 +3585,7 @@ public struct NSUnderlineStyle: OptionSet, Hashable {
     public init(rawValue: Int) { self.rawValue = rawValue }
     public init(_ rawValue: Int) { self.rawValue = rawValue }
     public init() { self.rawValue = 0 }
-    public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
 }
 
 public protocol NSUserActivityRestoring: NSObjectProtocol {
@@ -3728,7 +3728,7 @@ public struct NSWritingToolsAllowedInputOptions: OptionSet, Equatable {
     public init(rawValue: UInt) { self.rawValue = rawValue }
     public init(_ rawValue: UInt) { self.rawValue = rawValue }
     public init() { self.rawValue = 0 }
-    public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
 }
 
 public enum NSWritingToolsBehavior: Int, Hashable {
@@ -3743,7 +3743,7 @@ public struct NSWritingToolsResultOptions: OptionSet, Equatable {
     public init(rawValue: UInt) { self.rawValue = rawValue }
     public init(_ rawValue: UInt) { self.rawValue = rawValue }
     public init() { self.rawValue = 0 }
-    public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
 }
 
 public extension NSAccessibility {
@@ -3891,7 +3891,7 @@ public extension NSApplication {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum ActivationPolicy: Int, Hashable {
@@ -3919,7 +3919,7 @@ public extension NSApplication {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public struct PresentationOptions: OptionSet, Equatable {
@@ -3927,7 +3927,7 @@ public extension NSApplication {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum PrintReply: UInt, Hashable {
@@ -3942,7 +3942,7 @@ public extension NSApplication {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum RequestUserAttentionType: UInt, Hashable {
@@ -3961,7 +3961,7 @@ public extension NSApplication {
         public init(rawValue: Int) { self.rawValue = rawValue }
         public init(_ rawValue: Int) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -4009,7 +4009,7 @@ public extension NSBitmapImageRep {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum LoadStatus: Int, Hashable {
@@ -4148,7 +4148,7 @@ public extension NSCell {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public typealias StateValue = NSControl.StateValue
@@ -4158,7 +4158,7 @@ public extension NSCell {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -4181,7 +4181,7 @@ public extension NSCollectionView {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public typealias SupplementaryElementKind = String
@@ -4261,7 +4261,7 @@ public extension NSColorPanel {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -4354,7 +4354,7 @@ public extension NSCursor.FrameResizeDirection {
         public init(rawValue: Int8) { self.rawValue = rawValue }
         public init(_ rawValue: Int8) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -4396,7 +4396,7 @@ public extension NSDatePicker {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum Mode: UInt, Hashable {
@@ -4459,7 +4459,7 @@ public extension NSEvent {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum EventSubtype: Int16, Hashable {
@@ -4476,7 +4476,7 @@ public extension NSEvent {
         public init(rawValue: UInt64) { self.rawValue = rawValue }
         public init(_ rawValue: UInt64) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum GestureAxis: Int, Hashable {
@@ -4490,7 +4490,7 @@ public extension NSEvent {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum PointingDeviceType: UInt, Hashable {
@@ -4520,7 +4520,7 @@ public extension NSEvent {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -4566,7 +4566,7 @@ public extension NSFontAssetRequest {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -4593,7 +4593,7 @@ public extension NSFontCollection {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -4616,7 +4616,7 @@ public extension NSFontDescriptor {
         public init(rawValue: UInt32) { self.rawValue = rawValue }
         public init(_ rawValue: UInt32) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public struct SystemDesign: RawRepresentable, Hashable {
@@ -4642,7 +4642,7 @@ public extension NSFontPanel {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -4665,7 +4665,7 @@ public extension NSGradient {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -4739,7 +4739,7 @@ public extension NSHorizontalDirection {
         public init(rawValue: Int8) { self.rawValue = rawValue }
         public init(_ rawValue: Int8) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -4829,7 +4829,7 @@ public extension NSLayoutConstraint {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum Orientation: Int, Hashable {
@@ -4845,7 +4845,7 @@ public extension NSLayoutManager {
         public init(rawValue: Int) { self.rawValue = rawValue }
         public init(_ rawValue: Int) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public struct GlyphProperty: OptionSet, Equatable {
@@ -4853,7 +4853,7 @@ public extension NSLayoutManager {
         public init(rawValue: Int) { self.rawValue = rawValue }
         public init(_ rawValue: Int) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum TextLayoutOrientation: Int, Hashable {
@@ -4904,7 +4904,7 @@ public extension NSMediaLibraryBrowserController {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -4920,7 +4920,7 @@ public extension NSMenu {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum SelectionMode: Int, Hashable {
@@ -4973,7 +4973,7 @@ public extension NSPDFPanel {
         public init(rawValue: Int) { self.rawValue = rawValue }
         public init(_ rawValue: Int) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -5003,7 +5003,7 @@ public extension NSParagraphStyle {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum TextTabType: UInt, Hashable {
@@ -5021,7 +5021,7 @@ public extension NSPasteboard {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public struct Name: RawRepresentable, Hashable {
@@ -5040,7 +5040,7 @@ public extension NSPasteboard {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public struct WritingOptions: OptionSet, Equatable {
@@ -5048,7 +5048,7 @@ public extension NSPasteboard {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -5180,7 +5180,7 @@ public extension NSPrintPanel {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum Result: Int, Hashable {
@@ -5363,7 +5363,7 @@ public extension NSSharingService {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public struct Name: RawRepresentable, Hashable {
@@ -5570,7 +5570,7 @@ public extension NSStatusItem {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -5661,7 +5661,7 @@ public extension NSTableColumn {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -5672,7 +5672,7 @@ public extension NSTableView {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public typealias AutosaveName = String
@@ -5703,7 +5703,7 @@ public extension NSTableView {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum RowActionEdge: Int, Hashable {
@@ -5788,7 +5788,7 @@ public extension NSTextContentManager {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -5833,7 +5833,7 @@ public extension NSTextInsertionIndicator {
         public init(rawValue: Int) { self.rawValue = rawValue }
         public init(_ rawValue: Int) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum DisplayMode: Int, Hashable {
@@ -5850,7 +5850,7 @@ public extension NSTextLayoutFragment {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum State: UInt, Hashable {
@@ -5868,7 +5868,7 @@ public extension NSTextLayoutManager {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum SegmentType: Int, Hashable {
@@ -5891,7 +5891,7 @@ public extension NSTextList {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -5942,7 +5942,7 @@ public extension NSTextSelectionNavigation {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum WritingDirection: Int, Hashable {
@@ -6043,7 +6043,7 @@ public extension NSTouch {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum TouchType: Int, Hashable {
@@ -6056,18 +6056,28 @@ public extension NSTouch {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
 
 public extension NSTrackingArea {
-    public struct Options: OptionSet, Equatable {
+    struct Options: OptionSet, Equatable {
         public let rawValue: UInt
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
+        public static let mouseEnteredAndExited = Options(rawValue: 1)
+        public static let mouseMoved = Options(rawValue: 2)
+        public static let cursorUpdate = Options(rawValue: 4)
+        public static let activeWhenFirstResponder = Options(rawValue: 16)
+        public static let activeInKeyWindow = Options(rawValue: 32)
+        public static let activeInActiveApp = Options(rawValue: 64)
+        public static let activeAlways = Options(rawValue: 128)
+        public static let assumeInside = Options(rawValue: 256)
+        public static let inVisibleRect = Options(rawValue: 512)
+        public static let enabledDuringMouseDrag = Options(rawValue: 1024)
     }
 
 }
@@ -6082,7 +6092,7 @@ public extension NSVerticalDirection {
         public init(rawValue: Int8) { self.rawValue = rawValue }
         public init(_ rawValue: Int8) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
 }
@@ -6105,7 +6115,7 @@ public extension NSView {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum BackgroundStyle: Int, Hashable {
@@ -6200,7 +6210,7 @@ public extension NSViewController {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public struct ViewLoading<Value> {
@@ -6279,7 +6289,7 @@ public extension NSWindow {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum Depth: Int32, Hashable {
@@ -6302,7 +6312,7 @@ public extension NSWindow {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public struct OcclusionState: OptionSet, Equatable {
@@ -6310,7 +6320,7 @@ public extension NSWindow {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public enum OrderingMode: Int, Hashable {
@@ -6337,7 +6347,7 @@ public extension NSWindow {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public typealias TabbingIdentifier = String
@@ -6400,7 +6410,7 @@ public extension NSWorkspace {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     public struct LaunchConfigurationKey: RawRepresentable, Hashable {
@@ -6413,7 +6423,7 @@ public extension NSWorkspace {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v = Self().rawValue; for e in sequence { v |= e.rawValue }; self.init(rawValue: v) }
     }
 
     @objc(NSWorkspaceOpenConfiguration) open class OpenConfiguration: NSObject {
@@ -14648,18 +14658,6 @@ public extension NSTrackingArea {
     public convenience init?(coder: NSCoder) { fatalError() }
 }
 
-public extension NSTrackingArea.Options {
-    public static var activeAlways: NSTrackingArea.Options { fatalError() }
-    public static var activeInActiveApp: NSTrackingArea.Options { fatalError() }
-    public static var activeInKeyWindow: NSTrackingArea.Options { fatalError() }
-    public static var activeWhenFirstResponder: NSTrackingArea.Options { fatalError() }
-    public static var assumeInside: NSTrackingArea.Options { fatalError() }
-    public static var cursorUpdate: NSTrackingArea.Options { fatalError() }
-    public static var enabledDuringMouseDrag: NSTrackingArea.Options { fatalError() }
-    public static var inVisibleRect: NSTrackingArea.Options { fatalError() }
-    public static var mouseEnteredAndExited: NSTrackingArea.Options { fatalError() }
-    public static var mouseMoved: NSTrackingArea.Options { fatalError() }
-}
 
 public extension NSTrackingSeparatorToolbarItem {
     public var dividerIndex: Int { get { fatalError() } set { fatalError() } }

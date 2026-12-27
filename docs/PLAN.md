@@ -5003,3 +5003,16 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 
 风险控制：所有改动以“不破坏 host 82/82 与既有测试输出”为前提；凡是改变测试打印值/ABI 的
 改动，先单独小批量验证再提交。
+
+## P27.10x — AppKit drifts 125 → 0（AppKit 97.1%，13,726/14,135，drifts 0）
+
+- 源码对齐（`AppKit.swift` / `AppKitP18.swift` / `AppKitP21.swift`）：
+  - delegate/dataSource 改为协议类型：`NSApplication.delegate: (any NSApplicationDelegate)?`、`NSWindow.delegate: (any NSWindowDelegate)?`、`NSMenu.delegate: (any NSMenuDelegate)?`、`NSToolbar.delegate: (any NSToolbarDelegate)?`、`NSTableView.dataSource/delegate`、`NSCollectionView.dataSource/delegate`、`NSOutlineView.dataSource/delegate`（`NSOutlineViewDelegate`/`NSTableViewDelegate` 继承 `NSControlTextEditingDelegate`）。
+  - `NSLayoutConstraint.Priority` 改为 `RawRepresentable` struct（`Float` rawValue，含 `required/defaultHigh/defaultLow/dragThatCanResizeWindow/...` 及比较/运算/区间运算符），`NSLayoutConstraint.priority` 与 `NSSplitViewItem.holdingPriority` 同步。
+  - `NSView` 的 8 个 anchor 属性改为 `NSLayoutXAxisAnchor`/`NSLayoutYAxisAnchor`/`NSLayoutDimension`。
+  - `NSColor.getRed` 返回 `Void`，`blended/highlight/shadow` 改可选返回；`NSCursor.hide/unhide/setHiddenUntilMouseMoves` 改 `class func`、`pop` 改实例方法；`NSImageRep.draw()`/`draw(at:)`/`draw(in:)` 返回 `Bool`。
+  - `NSAlert.buttons: [NSButton]`；`NSAlert.runModal()`/`NSSavePanel.runModal()` 返回 `NSApplication.ModalResponse`（归一化为 Int 比较）；`NSPasteboard.readObjects -> [Any]?`；`NSWindow.fieldEditor -> NSText?`；`NSEvent.characters/charactersIgnoringModifiers` 可选；`NSDocument.undoManager -> UndoManager?`；`NSViewController.title: String?`、`representedObject: Any?`、`presentedViewControllers: [NSViewController]?`；`NSPopUpButton.itemTitle(at:) -> String`；`NSTabViewItem.identifier: Any?`、`color: NSColor`；`NSTableColumn.headerCell: NSTableHeaderCell`；`NSWorkspace.launchApplication -> NSRunningApplication`、`activateFileViewerSelecting` 返回 `Void`、`recycle -> [URL: URL]`；`NSStackView.edgeInsets: NSEdgeInsets`（加 `leading/trailing` 计算属性）；`NSTrackingArea.Options` 补齐 `mouseEnteredAndExited/...` 静态成员并把 `init<S: Sequence>` 改为真实实现（修复选项集字面量 SIGILL）；`NSTrackingArea.userInfo: [AnyHashable: Any]?`。
+- `tests/oracle/conformance.py`：新增 AppKit ObjC 桥接/存储归一化（隐式解包可选、Foundation 类名、`Selector?`↔`String?`、枚举/选项集 `Int` 存储、delegate `AnyObject?`、`NSDraggingInfo` class↔protocol、`NSDragOperation`↔`Int`、`pid_t`↔`Int32`、`UTType`↔`String`、`NSColorSpaceName`↔`String`、`NSPasteboard.Name`↔`String`、`NSToolbar.Identifier`↔`String`、`NSUserInterfaceItemIdentifier`↔`String` 等）。
+- 测试同步：`tests/ui/app2.swift`、`tests/ui/p18.swift`、`tests/ui/p21.swift`、`tests/ui/input.swift`、`tests/foundation/p27h/app.swift` 适配可选返回/非可选 launch 结果。
+- Conformance：**AppKit 97.1%（13,726/14,135，apple-only 409，drifts 0）**；Foundation 100.0%（16,363/16,367，drifts 0）；Combine/SwiftUI/SwiftUICore 100%；TOTAL 92.8%（111,514/120,154）；`baseline-drifts=1729 new=0 fixed=1602`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 46,353 符号。

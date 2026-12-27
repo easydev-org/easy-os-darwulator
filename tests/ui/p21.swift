@@ -73,7 +73,7 @@ struct P21Test {
         // ---- NSWorkspace launch / runningApplications ----
         let workspace = NSWorkspace.sharedWorkspace()
         let bi = workspace.bundleInfo(at: URL(fileURLWithPath: appPath))
-        print("workspace=info=\(bi.bundleIdentifier) \(bi.name) exec=\(bi.executable != nil) launch=\(workspace.launchApplication(at: URL(fileURLWithPath: appPath), options: 0, configuration: nil)?.name ?? "nil")")
+        print("workspace=info=\(bi.bundleIdentifier) \(bi.name) exec=\(bi.executable != nil) launch=\(workspace.launchApplication(at: URL(fileURLWithPath: appPath), options: 0, configuration: nil).name)")
         let running = workspace.runningApplications
         print("running=count=\(running.count) front=\(workspace.frontmostApplication?.name ?? "nil") bid=\(running.first?.bundleIdentifier ?? "nil")")
         // second app registered directly in the window server
