@@ -4637,3 +4637,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 98.2%（16,070/16,367，apple-only 297，ours-only 2,159，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.4%；host 82/82；oracle 12/12；
   ABI 基线 45,776 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10b — Data/NSData DataProtocol 成员补齐（Foundation 98.2%）
+
+- `FoundationSurfaceP28.swift`：`Data` 补回 `Regions`/`regions`/`sort(using:)`/`withUnsafeMutableBytes(_:)`/
+  `firstRange(of:in:)`/`lastRange(of:)`/`lastRange(of:in:)`；`NSData` 补回 `copyBytes(to:from:)`/
+  `firstRange(of:in:)`/`lastRange(of:)`/`lastRange(of:in:)`（共 +10 符号）。
+- 说明：给 `Data`/`NSData` 显式添加 `DataProtocol`/`ContiguousBytes` 一致性与现有 Collection 合成冲突
+  （`Data` 已通过 Predefined extensions 隐式具备），故以成员方式补齐。
+- Conformance：**Foundation 98.2%（16,080/16,367，apple-only 287，ours-only 2,159，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.4%；host 82/82；oracle 12/12；
+  ABI 基线 45,786 符号；缺失顶层类型 0；全部门禁 PASS。

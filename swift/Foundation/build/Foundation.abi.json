@@ -30805,6 +30805,194 @@
             "funcSelfKind": "NonMutating"
           },
           {
+            "kind": "Function",
+            "name": "firstRange",
+            "printedName": "firstRange(of:in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Range<Swift.Int>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.Int>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation6NSDataC10firstRange2of2inSnySiGSgx_q_tAA12DataProtocolRzSXR_Si5BoundRt_r0_lF",
+            "mangledName": "$s10Foundation6NSDataC10firstRange2of2inSnySiGSgx_q_tAA12DataProtocolRzSXR_Si5BoundRt_r0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DataProtocol, τ_0_1 : Swift.RangeExpression, τ_0_1.Bound == Swift.Int>",
+            "sugared_genericSig": "<D, R where D : Foundation.DataProtocol, R : Swift.RangeExpression, R.Bound == Swift.Int>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "lastRange",
+            "printedName": "lastRange(of:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Range<Swift.Int>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.Int>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation6NSDataC9lastRange2ofSnySiGSgx_tAA12DataProtocolRzlF",
+            "mangledName": "$s10Foundation6NSDataC9lastRange2ofSnySiGSgx_tAA12DataProtocolRzlF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.DataProtocol>",
+            "sugared_genericSig": "<D where D : Foundation.DataProtocol>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "lastRange",
+            "printedName": "lastRange(of:in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Range<Swift.Int>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.Int>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation6NSDataC9lastRange2of2inSnySiGSgx_q_tAA12DataProtocolRzSXR_Si5BoundRt_r0_lF",
+            "mangledName": "$s10Foundation6NSDataC9lastRange2of2inSnySiGSgx_q_tAA12DataProtocolRzSXR_Si5BoundRt_r0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DataProtocol, τ_0_1 : Swift.RangeExpression, τ_0_1.Bound == Swift.Int>",
+            "sugared_genericSig": "<D, R where D : Foundation.DataProtocol, R : Swift.RangeExpression, R.Bound == Swift.Int>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "copyBytes",
+            "printedName": "copyBytes(to:from:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableBufferPointer",
+                "printedName": "Swift.UnsafeMutableBufferPointer<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:Sr"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation6NSDataC9copyBytes2to4fromSiSryxG_q_tSXR_Si5BoundRt_r0_lF",
+            "mangledName": "$s10Foundation6NSDataC9copyBytes2to4fromSiSryxG_q_tSXR_Si5BoundRt_r0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_1 : Swift.RangeExpression, τ_0_1.Bound == Swift.Int>",
+            "sugared_genericSig": "<DestinationType, R where R : Swift.RangeExpression, R.Bound == Swift.Int>",
+            "declAttributes": [
+              "AccessControl",
+              "DiscardableResult"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
             "kind": "Var",
             "name": "startIndex",
             "printedName": "startIndex",
@@ -92907,6 +93095,285 @@
             ],
             "isFromExtension": true,
             "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "regions",
+            "printedName": "regions",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CollectionOfOne",
+                "printedName": "Swift.CollectionOfOne<Foundation.Data>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Data",
+                    "printedName": "Foundation.Data",
+                    "usr": "s:10Foundation4DataV"
+                  }
+                ],
+                "usr": "s:s15CollectionOfOneV"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation4DataV7regionss15CollectionOfOneVyACGvp",
+            "mangledName": "$s10Foundation4DataV7regionss15CollectionOfOneVyACGvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "CollectionOfOne",
+                    "printedName": "Swift.CollectionOfOne<Foundation.Data>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Data",
+                        "printedName": "Foundation.Data",
+                        "usr": "s:10Foundation4DataV"
+                      }
+                    ],
+                    "usr": "s:s15CollectionOfOneV"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation4DataV7regionss15CollectionOfOneVyACGvg",
+                "mangledName": "$s10Foundation4DataV7regionss15CollectionOfOneVyACGvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "sort",
+            "printedName": "sort(using:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation4DataV4sort5usingyx_tSTRzAA14SortComparatorR_7ElementQzRs_s5UInt8V8ComparedRt_r0_lF",
+            "mangledName": "$s10Foundation4DataV4sort5usingyx_tSTRzAA14SortComparatorR_7ElementQzRs_s5UInt8V8ComparedRt_r0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Swift.Sequence, τ_0_1 : Foundation.SortComparator, τ_0_1 == τ_0_0.Element, τ_0_1.Compared == Swift.UInt8>",
+            "sugared_genericSig": "<S, Comparator where S : Swift.Sequence, Comparator : Foundation.SortComparator, Comparator == S.Element, Comparator.Compared == Swift.UInt8>",
+            "declAttributes": [
+              "Mutating",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "Mutating"
+          },
+          {
+            "kind": "Function",
+            "name": "withUnsafeMutableBytes",
+            "printedName": "withUnsafeMutableBytes(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Swift.UnsafeMutableRawBufferPointer) throws -> τ_0_0",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafeMutableRawBufferPointer",
+                    "printedName": "Swift.UnsafeMutableRawBufferPointer",
+                    "usr": "s:Sw"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation4DataV22withUnsafeMutableBytesyxxSwKXEKlF",
+            "mangledName": "$s10Foundation4DataV22withUnsafeMutableBytesyxxSwKXEKlF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<ResultType>",
+            "declAttributes": [
+              "Rethrows",
+              "Mutating",
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "throwing": true,
+            "funcSelfKind": "Mutating"
+          },
+          {
+            "kind": "Function",
+            "name": "firstRange",
+            "printedName": "firstRange(of:in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Range<Swift.Int>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.Int>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation4DataV10firstRange2of2inSnySiGSgx_q_tAA0B8ProtocolRzSXR_Si5BoundRt_r0_lF",
+            "mangledName": "$s10Foundation4DataV10firstRange2of2inSnySiGSgx_q_tAA0B8ProtocolRzSXR_Si5BoundRt_r0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DataProtocol, τ_0_1 : Swift.RangeExpression, τ_0_1.Bound == Swift.Int>",
+            "sugared_genericSig": "<D, R where D : Foundation.DataProtocol, R : Swift.RangeExpression, R.Bound == Swift.Int>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "lastRange",
+            "printedName": "lastRange(of:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Range<Swift.Int>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.Int>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation4DataV9lastRange2ofSnySiGSgx_tAA0B8ProtocolRzlF",
+            "mangledName": "$s10Foundation4DataV9lastRange2ofSnySiGSgx_tAA0B8ProtocolRzlF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.DataProtocol>",
+            "sugared_genericSig": "<D where D : Foundation.DataProtocol>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "lastRange",
+            "printedName": "lastRange(of:in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.Range<Swift.Int>?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.Int>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_1"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation4DataV9lastRange2of2inSnySiGSgx_q_tAA0B8ProtocolRzSXR_Si5BoundRt_r0_lF",
+            "mangledName": "$s10Foundation4DataV9lastRange2of2inSnySiGSgx_q_tAA0B8ProtocolRzSXR_Si5BoundRt_r0_lF",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0, τ_0_1 where τ_0_0 : Foundation.DataProtocol, τ_0_1 : Swift.RangeExpression, τ_0_1.Bound == Swift.Int>",
+            "sugared_genericSig": "<D, R where D : Foundation.DataProtocol, R : Swift.RangeExpression, R.Bound == Swift.Int>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
             "funcSelfKind": "NonMutating"
           }
         ],

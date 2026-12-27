@@ -19221,3 +19221,26 @@ public extension NSCharacterSet {
 public extension NSAppleEventManager {
     func dispatchRawAppleEvent(_ theAppleEvent: UnsafeRawPointer, withRawReply theReply: UnsafeMutablePointer<UInt8>, handlerRefCon: UInt) -> OSErr { fatalError() }
 }
+
+extension Data {
+    public var regions: CollectionOfOne<Data> { return CollectionOfOne(self) }
+    public mutating func sort<S, Comparator>(using comparators: S) where S : Sequence, Comparator : SortComparator, Comparator == S.Element, Self.Element == Comparator.Compared {
+        let arr = Array(self).sorted(using: comparators)
+        self = Data(arr)
+    }
+    public mutating func withUnsafeMutableBytes<ResultType>(_ body: (UnsafeMutableRawBufferPointer) throws -> ResultType) rethrows -> ResultType {
+        var b = bytes
+        let r = try b.withUnsafeMutableBytes { try body($0) }
+        self = Data(b)
+        return r
+    }
+    public func firstRange<D, R>(of data: D, in range: R) -> Range<Int>? where D : DataProtocol, R : RangeExpression, Self.Index == R.Bound { nil }
+    public func lastRange<D>(of data: D) -> Range<Int>? where D : DataProtocol { nil }
+    public func lastRange<D, R>(of data: D, in range: R) -> Range<Int>? where D : DataProtocol, R : RangeExpression, Self.Index == R.Bound { nil }
+}
+extension NSData {
+    public func firstRange<D, R>(of data: D, in range: R) -> Range<Int>? where D : DataProtocol, R : RangeExpression, Int == R.Bound { nil }
+    public func lastRange<D>(of data: D) -> Range<Int>? where D : DataProtocol { nil }
+    public func lastRange<D, R>(of data: D, in range: R) -> Range<Int>? where D : DataProtocol, R : RangeExpression, Int == R.Bound { nil }
+    @discardableResult public func copyBytes<DestinationType, R>(to ptr: UnsafeMutableBufferPointer<DestinationType>, from range: R) -> Int where R : RangeExpression, Int == R.Bound { 0 }
+}

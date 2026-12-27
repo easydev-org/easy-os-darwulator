@@ -268481,6 +268481,15 @@
     "init(contentsOf:)"
    ]
   },
+  "s:10Foundation4DataV10firstRange2of2inSnySiGSgx_q_tAA0B8ProtocolRzSXR_Si5BoundRt_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstRange<D, R>(of data: D, in range: R) -> Range<Int>? where D : DataProtocol, R : RangeExpression, R.Bound == Int",
+   "title": [
+    "Data",
+    "firstRange(of:in:)"
+   ]
+  },
   "s:10Foundation4DataV10resetBytes2inySnySiG_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -268702,6 +268711,15 @@
     "Base64EncodingOptions"
    ]
   },
+  "s:10Foundation4DataV22withUnsafeMutableBytesyxxSwKXEKlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func withUnsafeMutableBytes<ResultType>(_ body: (UnsafeMutableRawBufferPointer) throws -> ResultType) rethrows -> ResultType",
+   "title": [
+    "Data",
+    "withUnsafeMutableBytes(_:)"
+   ]
+  },
   "s:10Foundation4DataV2eeoiySbAC_ACtFZ": {
    "access": "public",
    "kind": "swift.func.op",
@@ -268727,6 +268745,15 @@
    "title": [
     "Data",
     "hash(into:)"
+   ]
+  },
+  "s:10Foundation4DataV4sort5usingyx_tSTRzAA14SortComparatorR_7ElementQzRs_s5UInt8V8ComparedRt_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func sort<S, Comparator>(using comparators: S) where S : Sequence, Comparator : SortComparator, Comparator == S.Element, Comparator.Compared == UInt8",
+   "title": [
+    "Data",
+    "sort(using:)"
    ]
   },
   "s:10Foundation4DataV5Indexa": {
@@ -268882,6 +268909,15 @@
     "Indices"
    ]
   },
+  "s:10Foundation4DataV7regionss15CollectionOfOneVyACGvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var regions: CollectionOfOne<Data> { get }",
+   "title": [
+    "Data",
+    "regions"
+   ]
+  },
   "s:10Foundation4DataV7subdata2inACSnySiG_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -268990,6 +269026,24 @@
    "title": [
     "Data",
     "hashValue"
+   ]
+  },
+  "s:10Foundation4DataV9lastRange2of2inSnySiGSgx_q_tAA0B8ProtocolRzSXR_Si5BoundRt_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastRange<D, R>(of data: D, in range: R) -> Range<Int>? where D : DataProtocol, R : RangeExpression, R.Bound == Int",
+   "title": [
+    "Data",
+    "lastRange(of:in:)"
+   ]
+  },
+  "s:10Foundation4DataV9lastRange2ofSnySiGSgx_tAA0B8ProtocolRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastRange<D>(of data: D) -> Range<Int>? where D : DataProtocol",
+   "title": [
+    "Data",
+    "lastRange(of:)"
    ]
   },
   "s:10Foundation4DataV9repeating5countACs5UInt8V_Sitcfc": {
@@ -286925,6 +286979,15 @@
     "firstIndex(where:)"
    ]
   },
+  "s:10Foundation6NSDataC10firstRange2of2inSnySiGSgx_q_tAA12DataProtocolRzSXR_Si5BoundRt_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func firstRange<D, R>(of data: D, in range: R) -> Range<Int>? where D : DataProtocol, R : RangeExpression, R.Bound == Int",
+   "title": [
+    "NSData",
+    "firstRange(of:in:)"
+   ]
+  },
   "s:10Foundation6NSDataC10startIndexSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -288827,6 +288890,15 @@
     "shuffled()"
    ]
   },
+  "s:10Foundation6NSDataC9copyBytes2to4fromSiSryxG_q_tSXR_Si5BoundRt_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult func copyBytes<DestinationType, R>(to ptr: UnsafeMutableBufferPointer<DestinationType>, from range: R) -> Int where R : RangeExpression, R.Bound == Int",
+   "title": [
+    "NSData",
+    "copyBytes(to:from:)"
+   ]
+  },
   "s:10Foundation6NSDataC9copyBytes2to5countSiSryxG_SitlF": {
    "access": "public",
    "kind": "swift.method",
@@ -288906,6 +288978,24 @@
    "title": [
     "NSData",
     "lastIndex(where:)"
+   ]
+  },
+  "s:10Foundation6NSDataC9lastRange2of2inSnySiGSgx_q_tAA12DataProtocolRzSXR_Si5BoundRt_r0_lF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastRange<D, R>(of data: D, in range: R) -> Range<Int>? where D : DataProtocol, R : RangeExpression, R.Bound == Int",
+   "title": [
+    "NSData",
+    "lastRange(of:in:)"
+   ]
+  },
+  "s:10Foundation6NSDataC9lastRange2ofSnySiGSgx_tAA12DataProtocolRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lastRange<D>(of data: D) -> Range<Int>? where D : DataProtocol",
+   "title": [
+    "NSData",
+    "lastRange(of:)"
    ]
   },
   "s:10Foundation6NSDataCys5UInt8VSicip": {
