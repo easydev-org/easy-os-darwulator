@@ -19244,3 +19244,8 @@ extension NSData {
     public func lastRange<D, R>(of data: D, in range: R) -> Range<Int>? where D : DataProtocol, R : RangeExpression, Int == R.Bound { nil }
     @discardableResult public func copyBytes<DestinationType, R>(to ptr: UnsafeMutableBufferPointer<DestinationType>, from range: R) -> Int where R : RangeExpression, Int == R.Bound { 0 }
 }
+
+public extension NSException { convenience init?(coder: NSCoder) { fatalError() } }
+public extension AttributedSubstring {
+    subscript<K>(_: K.Type) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { fatalError() }
+}

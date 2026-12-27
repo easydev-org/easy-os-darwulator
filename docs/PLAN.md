@@ -4648,3 +4648,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 98.2%（16,080/16,367，apple-only 287，ours-only 2,159，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.4%；host 82/82；oracle 12/12；
   ABI 基线 45,786 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10c — NSException.init(coder:) + AttributedSubstring 下标（Foundation 98.3%）
+
+- `FoundationSurfaceP28.swift`：补回 `NSException.init(coder:)` 与 `AttributedSubstring` 的
+  `subscript(_:)` 单属性下标（共 +2 符号）。
+- 说明：`JSONEncoder.OutputFormatting` 的 `Element`/`ArrayLiteralElement`/`RawValue` 与 OptionSet 合成成员
+  冲突，`FileWrapper.serializedRepresentation` 与既有同名方法冲突，未生成；`SortComparator.localized`、
+  `URL.init(_:strategy:)` 因 `String.Comparator`/`URL.ParseStrategy` 与全局符号冲突未能生成。
+- Conformance：**Foundation 98.3%（16,082/16,367，apple-only 285，ours-only 2,159，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.4%；host 82/82；oracle 12/12；
+  ABI 基线 45,788 符号；缺失顶层类型 0；全部门禁 PASS。

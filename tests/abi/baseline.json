@@ -185672,6 +185672,15 @@
     "name"
    ]
   },
+  "s:10Foundation11NSExceptionC5coderACSgAA7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "NSException",
+    "init(coder:)"
+   ]
+  },
   "s:10Foundation11NSExceptionC5raise_6format9argumentsyAA0B4NameV_SSs14CVaListPointerVtFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -233205,6 +233214,15 @@
    "title": [
     "AttributedSubstring",
     "hashValue"
+   ]
+  },
+  "s:10Foundation19AttributedSubstringVy5ValueQzSgxmcAA0B9StringKeyRzs8SendableAERQluip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript<K>(_: K.Type) -> K.Value? where K : AttributedStringKey, K.Value : Sendable { get }",
+   "title": [
+    "AttributedSubstring",
+    "subscript(_:)"
    ]
   },
   "s:10Foundation19DiscreteFormatStyleP": {

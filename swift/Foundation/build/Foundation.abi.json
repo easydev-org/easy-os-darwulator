@@ -110957,6 +110957,42 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(coder:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSException?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSException",
+                    "printedName": "Foundation.NSException",
+                    "usr": "c:@M@Foundation@objc(cs)NSException"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSCoder",
+                "printedName": "Foundation.NSCoder",
+                "usr": "c:@M@Foundation@objc(cs)NSCoder"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation11NSExceptionC5coderACSgAA7NSCoderC_tcfc",
+            "mangledName": "$s10Foundation11NSExceptionC5coderACSgAA7NSCoderC_tcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Convenience"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Convenience"
           }
         ],
         "declKind": "Class",
@@ -410071,6 +410107,87 @@
                 "usr": "s:10Foundation19AttributedSubstringV14unicodeScalarsAA0B6StringV17UnicodeScalarViewVvg",
                 "mangledName": "$s10Foundation19AttributedSubstringV14unicodeScalarsAA0B6StringV17UnicodeScalarViewVvg",
                 "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Subscript",
+            "name": "subscript",
+            "printedName": "subscript(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "τ_0_0.Value?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "DependentMember",
+                    "printedName": "τ_0_0.Value"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Metatype",
+                "printedName": "τ_0_0.Type",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Subscript",
+            "usr": "s:10Foundation19AttributedSubstringVy5ValueQzSgxmcAA0B9StringKeyRzs8SendableAERQluip",
+            "mangledName": "$s10Foundation19AttributedSubstringVy5ValueQzSgxmcAA0B9StringKeyRzs8SendableAERQluip",
+            "moduleName": "Foundation",
+            "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+            "sugared_genericSig": "<K where K : Foundation.AttributedStringKey, K.Value : Swift.Sendable>",
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "τ_0_0.Value?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DependentMember",
+                        "printedName": "τ_0_0.Value"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "τ_0_0.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation19AttributedSubstringVy5ValueQzSgxmcAA0B9StringKeyRzs8SendableAERQluig",
+                "mangledName": "$s10Foundation19AttributedSubstringVy5ValueQzSgxmcAA0B9StringKeyRzs8SendableAERQluig",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Foundation.AttributedStringKey, τ_0_0.Value : Swift.Sendable>",
+                "sugared_genericSig": "<K where K : Foundation.AttributedStringKey, K.Value : Swift.Sendable>",
                 "isFromExtension": true,
                 "accessorKind": "get"
               }
