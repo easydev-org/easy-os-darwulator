@@ -667,6 +667,51 @@ def main():
                     x = x.replace("CGRect", "NSRect").replace("CGPoint", "NSPoint").replace("CGSize", "NSSize")
                     x = x.replace("NSAppKitVersion.RawValue", "Double")
                     x = x.replace("NSTextContentType", "String")
+                    if root == "CAMetalDrawable":
+                        x = x.replace("protocol CAMetalDrawable : NSObjectProtocol", "protocol CAMetalDrawable").replace("protocol CAMetalDrawable : MTLDrawable", "protocol CAMetalDrawable")
+                    # QuartzCore ObjC-bridge spellings: Apple records Swift struct wrappers
+                    # for string-typed CA properties and CF types, while our implementation
+                    # stores the underlying String/Any/Double forms.
+                    if root in ("CALayer", "CAGradientLayer", "CAShapeLayer", "CATextLayer", "CATransition", "CAKeyframeAnimation", "CAAnimationGroup", "CAEmitterLayer", "CAEmitterCell", "CADisplayLink", "CAReplicatorLayer", "CASpringAnimation", "CAMetalLayer", "CAMediaTimingFunctionName"):
+                        x = x.replace("CFTimeInterval", "Double")
+                        x = x.replace("var duration: Double", "var duration: Double")
+                        x = x.replace("var targetTimestamp: Double", "var targetTimestamp: Double")
+                        x = x.replace("var timestamp: Double", "var timestamp: Double")
+                        x = x.replace("var instanceDelay: Double", "var instanceDelay: Double")
+                        x = x.replace("var settlingDuration: Double", "var settlingDuration: Double")
+                        x = x.replace("var endProgress: CGFloat", "var endProgress: Float")
+                        x = x.replace("var startProgress: CGFloat", "var startProgress: Float")
+                        x = x.replace("var animations: [CAAnimation]?", "var animations: [CAAnimation]")
+                        x = x.replace("var sublayers: [CALayer]?", "var sublayers: [CALayer]")
+                        x = x.replace("var name: String?", "var name: String")
+                        x = x.replace("var contents: Any?", "var contents: CGImage?")
+                        x = x.replace("var colors: [CGColor]?", "var colors: [Any]?")
+                        x = x.replace("var keyTimes: [Double]?", "var keyTimes: [NSNumber]?")
+                        x = x.replace("var values: [Any]?", "var values: [Any]")
+                        x = x.replace("var actions: [String : CAAnimation]", "var actions: [String : any CAAction]?")
+                        x = x.replace("var transform: CGAffineTransform", "var transform: CATransform3D")
+                        x = x.replace("var delegate: AnyObject?", "var delegate: (any CALayerDelegate)?")
+                        x = x.replace("var device: AnyObject?", "var device: (any MTLDevice)?")
+                        x = x.replace("var pixelFormat: Int", "var pixelFormat: MTLPixelFormat")
+                        x = x.replace("func nextDrawable() -> AnyObject?", "func nextDrawable() -> (any CAMetalDrawable)?")
+                        x = x.replace("var font: String", "var font: CFTypeRef?")
+                        # enum-to-struct wrapper spellings
+                        for nm in ("CAAnimationCalculationMode", "CAGradientLayerType", "CALayerContentsGravity", "CAShapeLayerFillRule", "CAShapeLayerLineCap", "CAShapeLayerLineJoin", "CATextLayerAlignmentMode", "CATextLayerTruncationMode", "CATransitionType", "CATransitionSubtype", "CAEmitterLayerEmitterMode", "CAEmitterLayerEmitterShape", "CAEmitterLayerRenderMode", "CAMediaTimingFunctionName"):
+                            x = x.replace("var emitterMode: %s" % nm, "var emitterMode: String")
+                            x = x.replace("var emitterShape: %s" % nm, "var emitterShape: String")
+                            x = x.replace("var renderMode: %s" % nm, "var renderMode: String")
+                            x = x.replace("var type: %s" % nm, "var type: String")
+                            x = x.replace("var calculationMode: %s" % nm, "var calculationMode: String")
+                            x = x.replace("var contentsGravity: %s" % nm, "var contentsGravity: String")
+                            x = x.replace("var fillRule: %s" % nm, "var fillRule: String")
+                            x = x.replace("var lineCap: %s" % nm, "var lineCap: String")
+                            x = x.replace("var lineJoin: %s" % nm, "var lineJoin: String")
+                            x = x.replace("var alignmentMode: %s" % nm, "var alignmentMode: String")
+                            x = x.replace("var truncationMode: %s" % nm, "var truncationMode: String")
+                            x = x.replace("var subtype: %s" % nm, "var subtype: String?")
+                            x = x.replace("var subtype: %s?" % nm, "var subtype: String?").replace("var subtype: String??", "var subtype: String?")
+                        x = re.sub(r"^enum (CAMediaTimingFunctionName)$", r"struct \1", x)
+                        x = re.sub(r"^case (`?default`?|easeIn|easeInEaseOut|easeOut|linear)$", lambda mo: "static var " + mo.group(1) + ": CAMediaTimingFunctionName", x)
                     # AppKit ObjC-bridge / storage spellings: our implementation
                     # keeps enum/option-set properties as Int (for the test-facing
                     # numeric diagnostics), Selector actions as String, and uses the
