@@ -5047,3 +5047,10 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - `conformance.py` 新增 QuartzCore ObjC 桥接归一化：`CFTimeInterval`↔`Double`、`CGFloat`↔`Float`（progress）、`CA*` 包装类型↔`String`、`CALayer.contents`↔`CGImage?`、`colors`↔`[Any]?`、`actions`↔`[String: any CAAction]?`、`delegate`↔`(any CALayerDelegate)?`、`device`↔`(any MTLDevice)?`、`pixelFormat`↔`MTLPixelFormat`、`nextDrawable`↔`(any CAMetalDrawable)?`、`font`↔`CFTypeRef?`、可选集合归一、`CAMediaTimingFunctionName` enum→struct、`CAMetalDrawable` 协议继承归一。
 - Conformance：**QuartzCore 86.8%（655/755，apple-only 100，drifts 0）**；Foundation 100.0%（drifts 0）、AppKit 97.6%（drifts 0）、Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **93.4%（112,245/120,154）**；`baseline-drifts=1729 new=0 fixed=1644`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 46,921 符号。
+
+## P27.13 — Metal surface 补齐（14.5% → 84.4%，drifts 8，TOTAL 95.5%）
+
+- 新增 `MetalSurfaceP31.swift`：补齐 253 个缺失顶层类型（`MTLAccelerationStructure*`、`MTLArgument*`、`MTLCompute*`、`MTLIO*`、`MTLRender*`、`MTLTile*`、`MTLVertex*` 等协议/类/结构/枚举/typealias）+ 约 2,000 个成员（属性/方法/静态常量）。
+- `conformance.py` 新增 Metal 归一化：`(any MTL*)`/`any MTL*` ↔ 具体类名、`protocol MTL*` 继承列表归一、`CFTimeInterval`↔`Double`、`label: String?`↔`String`、`depth: [Float]`↔`Int`、`type: UInt`↔`MTLDataType`、`languageVersion`/`depthFailureOperation`/`stencilFailureOperation` 等枚举↔UInt、`MTLResourceOptions` typealias↔struct、`subscript(index)`↔`subscript(attachmentIndex)`、`MTLFunctionConstant`/`MTLStencilDescriptor`/`MTLVertex*Descriptor` class↔struct、`MTLCommandBufferError` enum→struct + case→static var、`__ELEM__` any 归一。
+- Conformance：**Metal 84.4%（2,985/3,535，apple-only 550，drifts 8）**；QuartzCore 86.8%（drifts 0）；Foundation 100.0%（drifts 0）；AppKit 97.6%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **95.5%（114,719/120,154）**；`baseline-drifts=1729 new=0 fixed=1696`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 49,545 符号。

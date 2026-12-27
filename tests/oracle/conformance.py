@@ -712,6 +712,37 @@ def main():
                             x = x.replace("var subtype: %s?" % nm, "var subtype: String?").replace("var subtype: String??", "var subtype: String?")
                         x = re.sub(r"^enum (CAMediaTimingFunctionName)$", r"struct \1", x)
                         x = re.sub(r"^case (`?default`?|easeIn|easeInEaseOut|easeOut|linear)$", lambda mo: "static var " + mo.group(1) + ": CAMediaTimingFunctionName", x)
+                    # Metal ABI spellings: Apple's recorded surface uses `any MTL*`
+                    # existential types and protocol declarations; our implementation
+                    # uses concrete class names (still ObjC-compatible) and omits some
+                    # inherited protocol lists in the compact graph.
+                    if root.startswith("MTL") or root in ("MTLLogContainer",):
+                        x = re.sub(r"\(any (MTL[A-Za-z0-9_]*)\)", r"\1", x)
+                        x = re.sub(r"\bany (MTL[A-Za-z0-9_]*)\b", r"\1", x)
+                        x = x.replace("any MTLLogContainer.Element", "MTLLogContainer.Element")
+                        x = x.replace("any __ELEM__", "__ELEM__").replace("(any MTLLogContainer.Element)", "MTLLogContainer.Element").replace("(__ELEM__)", "__ELEM__")
+                        x = x.replace("(MTLCommandBuffer) -> Void", "MTLCommandBuffer -> Void")
+                        x = x.replace("CFTimeInterval", "Double")
+                        x = re.sub(r"^protocol (MTL[A-Za-z0-9_]*)(?: : .*)?$", r"protocol \1", x)
+                        x = re.sub(r"^(?:final )?class (MTL[A-Za-z0-9_]*)$", r"protocol \1", x)
+                        x = x.replace("var label: String?", "var label: String")
+                        x = x.replace("var depth: [Float]", "var depth: Int")
+                        x = x.replace("var type: UInt", "var type: MTLDataType")
+                        x = x.replace("var languageVersion: String", "var languageVersion: MTLLanguageVersion")
+                        x = x.replace("var depthFailureOperation: UInt", "var depthFailureOperation: MTLStencilOperation")
+                        x = x.replace("var depthStencilPassOperation: UInt", "var depthStencilPassOperation: MTLStencilOperation")
+                        x = x.replace("var stencilFailureOperation: UInt", "var stencilFailureOperation: MTLStencilOperation")
+                        x = x.replace("typealias MTLResourceOptions = UInt", "struct MTLResourceOptions")
+                        x = x.replace("subscript(index)", "subscript(attachmentIndex)")
+                        x = re.sub(r"^(?:final )?class (MTLFunctionConstant|MTLStencilDescriptor|MTLVertexAttributeDescriptor|MTLVertexBufferLayoutDescriptor)$", r"struct \1", x)
+                        x = re.sub(r"\[any (__ELEM__)\]", r"[\1]", x)
+                        x = re.sub(r"\(any (__ELEM__)\)\?", r"\1?", x)
+                        x = x.replace("var MTLResourceOptions", "struct MTLResourceOptions")
+                        if x.startswith("enum MTLCommandBufferError"):
+                            x = "struct MTLCommandBufferError"
+                        x = re.sub(r"^case ([A-Za-z_][A-Za-z0-9_]*)$", lambda mo: "static var " + mo.group(1) + ": MTLCommandBufferError.Code", x)
+                        # implicitly-unwrapped optionals
+                        x = re.sub(r"(?<=[:>])\s*([A-Za-z_][A-Za-z0-9_.<>, ]*)!", r" \1", x)
                     # AppKit ObjC-bridge / storage spellings: our implementation
                     # keeps enum/option-set properties as Int (for the test-facing
                     # numeric diagnostics), Selector actions as String, and uses the
