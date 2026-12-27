@@ -152426,6 +152426,15 @@
     "isKindOfClassNamed(_:)"
    ]
   },
+  "c:@CM@Foundation@@objc(cs)NSObject(im)removeObserver:forKeyPath:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func removeObserver(_ observer: NSObject, forKeyPath keyPath: String)",
+   "title": [
+    "NSObject",
+    "removeObserver(_:forKeyPath:)"
+   ]
+  },
   "c:@CM@Foundation@objc(cs)NSArray(im)arrayByAddingObject:": {
    "access": "public",
    "kind": "swift.method",
@@ -152514,6 +152523,15 @@
    "title": [
     "NSArray",
     "removeAll()"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSArray(im)removeObserver:forKeyPath:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "override func removeObserver(_ observer: NSObject, forKeyPath keyPath: String)",
+   "title": [
+    "NSArray",
+    "removeObserver(_:forKeyPath:)"
    ]
   },
   "c:@CM@Foundation@objc(cs)NSArray(im)reverseObjectEnumerator": {
@@ -153254,6 +153272,15 @@
     "isEqualToNumber(_:)"
    ]
   },
+  "c:@CM@Foundation@objc(cs)NSOrderedSet(im)removeObserver:forKeyPath:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "override func removeObserver(_ observer: NSObject, forKeyPath keyPath: String)",
+   "title": [
+    "NSOrderedSet",
+    "removeObserver(_:forKeyPath:)"
+   ]
+  },
   "c:@CM@Foundation@objc(cs)NSProcessInfo(im)activeProcessorCount": {
    "access": "public",
    "kind": "swift.method",
@@ -153360,6 +153387,15 @@
    "title": [
     "NSSet",
     "objectEnumerator()"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSSet(im)removeObserver:forKeyPath:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "override func removeObserver(_ observer: NSObject, forKeyPath keyPath: String)",
+   "title": [
+    "NSSet",
+    "removeObserver(_:forKeyPath:)"
    ]
   },
   "c:@CM@Foundation@objc(cs)NSString(im)appendString:": {
@@ -191325,6 +191361,15 @@
    "title": [
     "NSOrderedSet",
     "elementsEqual(_:by:)"
+   ]
+  },
+  "s:10Foundation12NSOrderedSetC14removeObserver_10forKeyPath7contextySo8NSObjectC_SSSvSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObserver(_ observer: NSObject, forKeyPath keyPath: String, context: UnsafeMutableRawPointer?)",
+   "title": [
+    "NSOrderedSet",
+    "removeObserver(_:forKeyPath:context:)"
    ]
   },
   "s:10Foundation12NSOrderedSetC16enumerateObjects2at7options5usingyAA05IndexC0V_AA20NSEnumerationOptionsVyyp_SiSpySbGtXEtF": {
@@ -278122,6 +278167,15 @@
     "elementsEqual(_:by:)"
    ]
   },
+  "s:10Foundation5NSSetC14removeObserver_10forKeyPath7contextySo8NSObjectC_SSSvSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObserver(_ observer: NSObject, forKeyPath keyPath: String, context: UnsafeMutableRawPointer?)",
+   "title": [
+    "NSSet",
+    "removeObserver(_:forKeyPath:context:)"
+   ]
+  },
   "s:10Foundation5NSSetC16enumerateObjects7options5usingyAA20NSEnumerationOptionsV_yyp_SpySbGtXEtF": {
    "access": "public",
    "kind": "swift.method",
@@ -291958,6 +292012,33 @@
    "title": [
     "NSArray",
     "init(contentsOfFile:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC14removeObserver_10forKeyPath7contextySo8NSObjectC_SSSvSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObserver(_ observer: NSObject, forKeyPath keyPath: String, context: UnsafeMutableRawPointer?)",
+   "title": [
+    "NSArray",
+    "removeObserver(_:forKeyPath:context:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC14removeObserver_13fromObjectsAt10forKeyPath7contextySo8NSObjectC_AA8IndexSetVSSSvSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObserver(_ observer: NSObject, fromObjectsAt indexes: IndexSet, forKeyPath keyPath: String, context: UnsafeMutableRawPointer?)",
+   "title": [
+    "NSArray",
+    "removeObserver(_:fromObjectsAt:forKeyPath:context:)"
+   ]
+  },
+  "s:10Foundation7NSArrayC14removeObserver_13fromObjectsAt10forKeyPathySo8NSObjectC_AA8IndexSetVSStF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func removeObserver(_ observer: NSObject, fromObjectsAt indexes: IndexSet, forKeyPath keyPath: String)",
+   "title": [
+    "NSArray",
+    "removeObserver(_:fromObjectsAt:forKeyPath:)"
    ]
   },
   "s:10Foundation7NSArrayC15sortedArrayHintAA4DataVvp": {
@@ -328499,15 +328580,6 @@
    "title": [
     "NSObject",
     "observeValue(forKeyPath:of:change:context:)"
-   ]
-  },
-  "s:So8NSObjectC10FoundationE14removeObserver_10forKeyPathyAB_SStF": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func removeObserver(_ observer: NSObject, forKeyPath keyPath: String)",
-   "title": [
-    "NSObject",
-    "removeObserver(_:forKeyPath:)"
    ]
   },
   "s:So8NSObjectC10FoundationE5value6forKeyABSgSS_tF": {

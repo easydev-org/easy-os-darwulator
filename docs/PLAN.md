@@ -4725,3 +4725,14 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 99.1%（16,218/16,367，apple-only 149，ours-only 2,167，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
   ABI 基线 45,931 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10j — NSObject.removeObserver(forKeyPath:) 开放 + NSArray/NSSet/NSOrderedSet 覆盖（Foundation 99.1%）
+
+- `Foundation.swift`：`NSObject.removeObserver(_:forKeyPath:)` 标记 `@objc` 并移除冲突的 `_objcRemoveObserver` 桥接；
+  原先的 `@objc(removeObserver:forKeyPath:)` 桥接与 Swift 方法同名冲突，改由本方法直接暴露 ObjC selector。
+- `FoundationSurfaceP28.swift`：`NSArray` 补回 4 个 `removeObserver(_:forKeyPath:)` 变体（含 `context`、`fromObjectsAt`），
+  `NSSet`/`NSOrderedSet` 各补 2 个（共 +8 符号）；同时验证了 `NSUserNotification`/`NSUserActivity`/
+  `NSDateInterval`/`URLSession*` 等 `init()` 无法在 extension 中声明（需 `override` 或类体重构）。
+- Conformance：**Foundation 99.1%（16,226/16,367，apple-only 141，ours-only 2,167，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.5%；host 82/82；oracle 12/12；
+  ABI 基线 45,939 符号；缺失顶层类型 0；全部门禁 PASS。

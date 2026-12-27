@@ -1074,7 +1074,7 @@ extension NSObject {
         list.append((observer, keyPath, context))
         NSObject._kvoStore[id] = list
     }
-    public func removeObserver(_ observer: NSObject, forKeyPath keyPath: String) {
+    @objc public func removeObserver(_ observer: NSObject, forKeyPath keyPath: String) {
         let id = _kvoID()
         var list = NSObject._kvoStore[id] ?? []
         list.removeAll { $0.0 === observer && $0.1 == keyPath }
@@ -1123,10 +1123,6 @@ extension NSObject {
     @objc(addObserver:forKeyPath:options:context:)
     public func _objcAddObserver(_ observer: NSObject, forKeyPath keyPath: NSString, options: Int, context: UnsafeMutableRawPointer?) {
         addObserver(observer, forKeyPath: _dwNSStringString(keyPath), options: options, context: context)
-    }
-    @objc(removeObserver:forKeyPath:)
-    public func _objcRemoveObserver(_ observer: NSObject, forKeyPath keyPath: NSString) {
-        removeObserver(observer, forKeyPath: _dwNSStringString(keyPath))
     }
     @objc(setValue:forKey:)
     public func _objcSetValue(_ value: NSObject?, forKey key: NSString) {

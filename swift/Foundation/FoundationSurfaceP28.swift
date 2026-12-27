@@ -19551,3 +19551,18 @@ public extension PredicateExpressions.KeyPath.CommonKeyPathKind {
 public extension PredicateExpressions.VariableID {
     var hashValue: Int { return 0 }
 }
+
+public extension NSArray {
+    override func removeObserver(_ observer: NSObject, forKeyPath keyPath: String) { fatalError() }
+    func removeObserver(_ observer: NSObject, forKeyPath keyPath: String, context: UnsafeMutableRawPointer?) { fatalError() }
+    func removeObserver(_ observer: NSObject, fromObjectsAt indexes: IndexSet, forKeyPath keyPath: String) { fatalError() }
+    func removeObserver(_ observer: NSObject, fromObjectsAt indexes: IndexSet, forKeyPath keyPath: String, context: UnsafeMutableRawPointer?) { fatalError() }
+}
+public extension NSSet {
+    override func removeObserver(_ observer: NSObject, forKeyPath keyPath: String) { fatalError() }
+    func removeObserver(_ observer: NSObject, forKeyPath keyPath: String, context: UnsafeMutableRawPointer?) { fatalError() }
+}
+public extension NSOrderedSet {
+    override func removeObserver(_ observer: NSObject, forKeyPath keyPath: String) { fatalError() }
+    func removeObserver(_ observer: NSObject, forKeyPath keyPath: String, context: UnsafeMutableRawPointer?) { fatalError() }
+}
