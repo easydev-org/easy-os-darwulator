@@ -109,7 +109,7 @@ struct P22App {
             task.launch()
             task.waitUntilExit()
             let outStr = String(decoding: task.outputData.bytes, as: UTF8.self)
-            print("process=path=\(String(cString: task.launchPathValue()!.utf8String!)) args=\(task.argumentsValue().count()) status=\(task.terminationStatus()) out=\(p22Trim(outStr)) avail=true")
+            print("process=path=\(String(cString: task.launchPathValue()!.utf8String!)) args=\(task.argumentsValue().count()) status=\(task.terminationStatus) out=\(p22Trim(outStr)) avail=true")
         } else {
             // easyos / offline: no host process spawn; pipe + task model still work
             let task = Process()
@@ -155,7 +155,7 @@ struct P22App {
         act.setUserInfoObject(NSString(utf8String: "v"), forKey: NSString(utf8String: "k"))
         act.becomeCurrent()
         act.addUserInfoEntries(from: ["extra": 1])
-        print("activity=type=\(act.activityType) title=\(act.title ?? "") active=\(act.isActive) info=\(act.userInfo.count) persist=\(String(cString: act.persistentIdentifier().utf8String!))")
+        print("activity=type=\(act.activityType) title=\(act.title ?? "") active=\(act.isActive) info=\(act.userInfo.count) persist=\(String(cString: act.persistentIdentifierValue().utf8String!))")
         act.invalidate()
 
         // ---- NSPort / NSMachPort / NSMessagePort ----

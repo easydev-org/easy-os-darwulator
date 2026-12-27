@@ -4609,3 +4609,18 @@ servers（init / vfsd / fs-image / console / timer / virtio-*）。
 - Conformance：**Foundation 98.0%（16,036/16,367，apple-only 331，ours-only 2,158，drifts 106，
   `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.3%；host 82/82；oracle 12/12；
   ABI 基线 45,747 符号；缺失顶层类型 0；全部门禁 PASS。
+
+## P27.10 — 类体重构 Batch G：NSString/NSLock/NSRecursiveLock/NSPredicate/NSSortDescriptor/NSAppleEventDescriptor/Process/NSUserActivity（Foundation 98.1%）
+
+- `Foundation.swift`：`NSString.lowercased`/`uppercased`/`contains(_:)` 及 `lowercased(with:)`/`uppercased(with:)`
+  属性/方法补齐（`contains` 采用字节扫描实现，避免 String.contains 递归）；`NSPredicate.predicateFormat`
+  属性化；`NSSortDescriptor.key`/`ascending` 属性化（内部 `keyStorage`，保留 `keyString()`/`ascendingValue()`）；
+  `NSLock`/`NSRecursiveLock.name` 属性化（保留 `nameValue()`，移除冲突的 `setName`）。
+- `FoundationP22.swift`：`Process.isRunning`/`terminationStatus`/`terminationReason`/`processIdentifier` 属性化；
+  `NSUserActivity.persistentIdentifier: NSUserActivityPersistentIdentifier?` 属性化（保留 `persistentIdentifierValue()`）。
+- `FoundationP21.swift`：`NSAppleEventDescriptor.numberOfItems` 属性化（保留 `numberOfItemsValue()`）。
+- 同步更新 swift/ 与 tests/ 调用点、重建 UI 栈与测试 Mach-O。
+- 共 +16 符号（Foundation common 16,036 → 16,052，apple-only 331 → 315，ours-only 2,158 → 2,158）。
+- Conformance：**Foundation 98.1%（16,052/16,367，apple-only 315，ours-only 2,158，drifts 106，
+  `baseline-drifts=1729 new=0 fixed=1365`）**；TOTAL coverage 92.4%；host 82/82；oracle 12/12；
+  ABI 基线 45,757 符号；缺失顶层类型 0；全部门禁 PASS。

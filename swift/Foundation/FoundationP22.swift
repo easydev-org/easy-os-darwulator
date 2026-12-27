@@ -516,10 +516,10 @@ public class NSTask: NSObject {
     @objc public func waitUntilExit() { if !launched { runProcess() } }
     @objc public func terminate() { isRunningValue = false }
     @objc public func interrupt() { isRunningValue = false }
-    @objc public func isRunning() -> Int32 { return isRunningValue ? 1 : 0 }
-    @objc public func terminationStatus() -> Int32 { return terminationStatusValue }
-    @objc public func terminationReason() -> Int { return terminationReasonValue }
-    @objc public func processIdentifier() -> Int32 { return processIdentifierValue }
+    @objc public var isRunning: Bool { return isRunningValue }
+    @objc public var terminationStatus: Int32 { return terminationStatusValue }
+    public var terminationReason: Process.TerminationReason { return .exit }
+    @objc public var processIdentifier: Int32 { return processIdentifierValue }
     @objc public func setTerminationHandler(_ b: @escaping @convention(block) () -> Void) { terminationHandler = { b() } }
     @objc public class func launchedProcess() -> NSTask { return NSTask() }
     @objc public func standardOutputData() -> NSData { return outputData.ns }
@@ -872,7 +872,8 @@ open class NSUserActivity: NSObject {
     @objc public func setTitle(_ t: NSString?) { title = t.map { String(cString: $0.utf8String!) } }
     @objc public func titleValue() -> NSString? { return title.map { NSString(utf8String: $0) } }
     @objc public func setNeedsSave(_ v: Int32) { needsSave = v != 0 }
-    @objc public func persistentIdentifier() -> NSString { return NSString(utf8String: _persistentIdentifier) }
+    @objc public var persistentIdentifier: NSUserActivityPersistentIdentifier? { get { return _persistentIdentifier } set { _persistentIdentifier = newValue ?? "" } }
+    @objc public func persistentIdentifierValue() -> NSString { return NSString(utf8String: _persistentIdentifier) }
     public class func buildFromData(_ data: Data) -> NSUserActivity? { return nil }
 }
 

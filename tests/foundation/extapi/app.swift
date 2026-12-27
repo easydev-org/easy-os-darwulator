@@ -131,13 +131,13 @@ struct App {
 
         // ---- Locks ----
         let lock = NSLock()
-        "mylock".withCString { lock.setName($0) }
+        lock.name = "mylock"
         lock.lock(); lock.unlock()
         let rlock = NSRecursiveLock()
         rlock.lock(); rlock.lock(); rlock.unlock(); rlock.unlock()
         let cond = NSCondition()
         cond.lock(); cond.signal(); cond.broadcast(); cond.unlock()
-        print("lock=\(lock.tryLock() == 1) \(String(cString: lock.name()!.utf8String!)) \(rlock.tryLock() == 1) \(cond.wait() == 1)")
+        print("lock=\(lock.tryLock() == 1) \(String(cString: lock.nameValue()!.utf8String!)) \(rlock.tryLock() == 1) \(cond.wait() == 1)")
 
         // ---- NSScanner ----
         let sc = NSScanner(string: NSString(utf8String: " 42 3.5 rest word"))

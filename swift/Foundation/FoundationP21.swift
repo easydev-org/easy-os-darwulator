@@ -143,7 +143,8 @@ public final class NSAppleEventDescriptor: NSObject {
     public class func descriptor(withInt32 v: Int32) -> NSAppleEventDescriptor {
         let d = NSAppleEventDescriptor(type: .integer); d.integerValue = Int(v); return d
     }
-    public func numberOfItems() -> Int { return items.count }
+    public var numberOfItems: Int { return items.count }
+    public func numberOfItemsValue() -> Int { return items.count }
     public func atIndex(_ i: Int) -> NSAppleEventDescriptor? { return i >= 1 && i <= items.count ? items[i - 1] : nil }
     public func insert(_ d: NSAppleEventDescriptor, atIndex i: Int) {
         if i <= 1 { items.insert(d, at: 0) }

@@ -46,7 +46,7 @@ struct App {
         print("p9=\(p9.evaluateWithObject(alice)) \(p9.evaluateWithObject(bob))")
         // format string + format accessor
         let p10 = NSPredicate.predicate("age == %@", [42])
-        print("p10=\(p10.evaluateWithObject(carol)) fmt=\(String(cString: p10.predicateFormat().utf8String!))")
+        print("p10=\(p10.evaluateWithObject(carol)) fmt=\(String(cString: p10.predicateFormatValue().utf8String!))")
 
         // ---- NSOperation / NSBlockOperation ----
         var order: [Int] = []

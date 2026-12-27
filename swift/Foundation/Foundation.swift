@@ -1015,6 +1015,24 @@ extension NSData {
 }
 
 extension NSString {
+    @objc public var lowercased: String { return String(cString: utf8String!).lowercased() }
+    @objc public var uppercased: String { return String(cString: utf8String!).uppercased() }
+    public func lowercased(with locale: Locale?) -> String { return lowercased }
+    public func uppercased(with locale: Locale?) -> String { return uppercased }
+    public func contains(_ str: String) -> Bool {
+        let hay = _dwStringBytes(self)
+        let needle = Array(str.utf8)
+        if needle.isEmpty { return true }
+        if needle.count > hay.count { return false }
+        var i = 0
+        while i + needle.count <= hay.count {
+            var ok = true
+            for j in 0..<needle.count where hay[i + j] != needle[j] { ok = false; break }
+            if ok { return true }
+            i += 1
+        }
+        return false
+    }
     @objc public func appendString(_ other: NSString) {
         CFStringAppend(cfValue(), other.cfValue())
     }
@@ -5038,7 +5056,8 @@ public class NSPredicate: NSObject {
         return _pTruth(v) ? 1 : 0
     }
 
-    @objc public func predicateFormat() -> NSString { return NSString(utf8String: formatString) }
+    @objc public var predicateFormat: String { return formatString }
+    @objc public func predicateFormatValue() -> NSString { return NSString(utf8String: formatString) }
 
     @objc public func compoundPredicateType() -> Int { return 0 }
 }
@@ -7368,16 +7387,18 @@ extension NSSet {
 /// Sort descriptor used by sortedArrayUsingDescriptors / sortedArrayUsingComparator.
 @objc(NSSortDescriptor)
 public class NSSortDescriptor: NSObject {
-    var key: String = ""
+    var keyStorage: String = ""
     var ascendingOrder: Bool = true
+    @objc public var key: String? { return keyStorage }
+    @objc public var ascending: Bool { return ascendingOrder }
 
     @objc(initWithKey:ascending:) public init(key: NSString, ascending: Bool) {
         super.init()
-        self.key = key.utf8String.map { String(cString: $0) } ?? ""
+        self.keyStorage = key.utf8String.map { String(cString: $0) } ?? ""
         self.ascendingOrder = ascending
     }
-    @objc public func keyString() -> NSString { return NSString(utf8String: key) }
-    @objc public func ascending() -> Int32 { return ascendingOrder ? 1 : 0 }
+    @objc public func keyString() -> NSString { return NSString(utf8String: keyStorage) }
+    @objc public func ascendingValue() -> Int32 { return ascendingOrder ? 1 : 0 }
     @objc public class func sortDescriptorWithKey(_ k: NSString, ascending: Bool) -> NSSortDescriptor {
         return NSSortDescriptor(key: k, ascending: ascending)
     }
@@ -7388,7 +7409,7 @@ public class NSSortDescriptor: NSObject {
         let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj).toOpaque())
         if dw_objc_isKindOf(raw, "NSDictionary") {
             let d = obj as! NSDictionary
-            if let v = d.objectForKey(NSString(utf8String: key)) { return v }
+            if let v = d.objectForKey(NSString(utf8String: keyStorage)) { return v }
         }
         return obj
     }
@@ -8495,8 +8516,11 @@ public class NSLock: NSObject {
     @objc public func lock() {}
     @objc public func unlock() {}
     @objc public func tryLock() -> Int32 { return 1 }
-    @objc public func setName(_ n: UnsafePointer<CChar>?) { if let n { lockName = String(cString: n) } }
-    @objc public func name() -> NSString? { return lockName.isEmpty ? nil : NSString(utf8String: lockName) }
+    @objc public var name: String? {
+        get { return lockName.isEmpty ? nil : lockName }
+        set { lockName = newValue ?? "" }
+    }
+    @objc public func nameValue() -> NSString? { return lockName.isEmpty ? nil : NSString(utf8String: lockName) }
 }
 
 @objc(NSRecursiveLock)
@@ -8506,8 +8530,11 @@ public class NSRecursiveLock: NSObject {
     @objc public func lock() {}
     @objc public func unlock() {}
     @objc public func tryLock() -> Int32 { return 1 }
-    @objc public func setName(_ n: UnsafePointer<CChar>?) { if let n { lockName = String(cString: n) } }
-    @objc public func name() -> NSString? { return lockName.isEmpty ? nil : NSString(utf8String: lockName) }
+    @objc public var name: String? {
+        get { return lockName.isEmpty ? nil : lockName }
+        set { lockName = newValue ?? "" }
+    }
+    @objc public func nameValue() -> NSString? { return lockName.isEmpty ? nil : NSString(utf8String: lockName) }
 }
 
 @objc(NSCondition)

@@ -153695,6 +153695,24 @@
     "integerValue"
    ]
   },
+  "c:@CM@Foundation@objc(cs)NSString(py)lowercased": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var lowercased: String { get }",
+   "title": [
+    "NSString",
+    "lowercased"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSString(py)uppercased": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var uppercased: String { get }",
+   "title": [
+    "NSString",
+    "uppercased"
+   ]
+  },
   "c:@CM@Foundation@objc(cs)NSUUID(im)initWithUUIDString:": {
    "access": "public",
    "kind": "swift.init",
@@ -157531,22 +157549,13 @@
     "lock()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSLock(im)name": {
+  "c:@M@Foundation@objc(cs)NSLock(im)nameValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func name() -> NSString?",
+   "sig": "@objc func nameValue() -> NSString?",
    "title": [
     "NSLock",
-    "name()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSLock(im)setName:": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func setName(_ n: UnsafePointer<CChar>?)",
-   "title": [
-    "NSLock",
-    "setName(_:)"
+    "nameValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSLock(im)tryLock": {
@@ -157565,6 +157574,15 @@
    "title": [
     "NSLock",
     "unlock()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSLock(py)name": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var name: String? { get set }",
+   "title": [
+    "NSLock",
+    "name"
    ]
   },
   "c:@M@Foundation@objc(cs)NSLogicalTest": {
@@ -159398,13 +159416,22 @@
     "init()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSPredicate(im)predicateFormat": {
+  "c:@M@Foundation@objc(cs)NSPredicate(im)predicateFormatValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func predicateFormat() -> NSString",
+   "sig": "@objc func predicateFormatValue() -> NSString",
    "title": [
     "NSPredicate",
-    "predicateFormat()"
+    "predicateFormatValue()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSPredicate(py)predicateFormat": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var predicateFormat: String { get }",
+   "title": [
+    "NSPredicate",
+    "predicateFormat"
    ]
   },
   "c:@M@Foundation@objc(cs)NSProcessInfo": {
@@ -159819,22 +159846,13 @@
     "lock()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSRecursiveLock(im)name": {
+  "c:@M@Foundation@objc(cs)NSRecursiveLock(im)nameValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func name() -> NSString?",
+   "sig": "@objc func nameValue() -> NSString?",
    "title": [
     "NSRecursiveLock",
-    "name()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSRecursiveLock(im)setName:": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func setName(_ n: UnsafePointer<CChar>?)",
-   "title": [
-    "NSRecursiveLock",
-    "setName(_:)"
+    "nameValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSRecursiveLock(im)tryLock": {
@@ -159853,6 +159871,15 @@
    "title": [
     "NSRecursiveLock",
     "unlock()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSRecursiveLock(py)name": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var name: String? { get set }",
+   "title": [
+    "NSRecursiveLock",
+    "name"
    ]
   },
   "c:@M@Foundation@objc(cs)NSRegularExpression": {
@@ -160244,13 +160271,13 @@
     "sortDescriptorWithKey(_:ascending:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSSortDescriptor(im)ascending": {
+  "c:@M@Foundation@objc(cs)NSSortDescriptor(im)ascendingValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func ascending() -> Int32",
+   "sig": "@objc func ascendingValue() -> Int32",
    "title": [
     "NSSortDescriptor",
-    "ascending()"
+    "ascendingValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSSortDescriptor(im)compareObject:withObject:": {
@@ -160278,6 +160305,24 @@
    "title": [
     "NSSortDescriptor",
     "keyString()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSSortDescriptor(py)ascending": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var ascending: Bool { get }",
+   "title": [
+    "NSSortDescriptor",
+    "ascending"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSSortDescriptor(py)key": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var key: String? { get }",
+   "title": [
+    "NSSortDescriptor",
+    "key"
    ]
   },
   "c:@M@Foundation@objc(cs)NSSpecifierTest": {
@@ -160509,15 +160554,6 @@
     "interrupt()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSTask(im)isRunning": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func isRunning() -> Int32",
-   "title": [
-    "NSTask",
-    "isRunning()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSTask(im)launch": {
    "access": "public",
    "kind": "swift.method",
@@ -160543,15 +160579,6 @@
    "title": [
     "NSTask",
     "launchPathValue()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSTask(im)processIdentifier": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func processIdentifier() -> Int32",
-   "title": [
-    "NSTask",
-    "processIdentifier()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSTask(im)setArguments:": {
@@ -160653,24 +160680,6 @@
     "terminate()"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSTask(im)terminationReason": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func terminationReason() -> Int",
-   "title": [
-    "NSTask",
-    "terminationReason()"
-   ]
-  },
-  "c:@M@Foundation@objc(cs)NSTask(im)terminationStatus": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "@objc func terminationStatus() -> Int32",
-   "title": [
-    "NSTask",
-    "terminationStatus()"
-   ]
-  },
   "c:@M@Foundation@objc(cs)NSTask(im)waitUntilExit": {
    "access": "public",
    "kind": "swift.method",
@@ -160678,6 +160687,33 @@
    "title": [
     "NSTask",
     "waitUntilExit()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSTask(py)isRunning": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var isRunning: Bool { get }",
+   "title": [
+    "NSTask",
+    "isRunning"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSTask(py)processIdentifier": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var processIdentifier: Int32 { get }",
+   "title": [
+    "NSTask",
+    "processIdentifier"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSTask(py)terminationStatus": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var terminationStatus: Int32 { get }",
+   "title": [
+    "NSTask",
+    "terminationStatus"
    ]
   },
   "c:@M@Foundation@objc(cs)NSTextAttachment": {
@@ -162303,13 +162339,13 @@
     "init(type:)"
    ]
   },
-  "c:@M@Foundation@objc(cs)NSUserActivity(im)persistentIdentifier": {
+  "c:@M@Foundation@objc(cs)NSUserActivity(im)persistentIdentifierValue": {
    "access": "public",
    "kind": "swift.method",
-   "sig": "@objc func persistentIdentifier() -> NSString",
+   "sig": "@objc func persistentIdentifierValue() -> NSString",
    "title": [
     "NSUserActivity",
-    "persistentIdentifier()"
+    "persistentIdentifierValue()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSUserActivity(im)setNeedsSave:": {
@@ -162355,6 +162391,15 @@
    "title": [
     "NSUserActivity",
     "userInfoValue()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSUserActivity(py)persistentIdentifier": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var persistentIdentifier: NSUserActivityPersistentIdentifier? { get set }",
+   "title": [
+    "NSUserActivity",
+    "persistentIdentifier"
    ]
   },
   "c:@M@Foundation@objc(cs)NSUserAppleScriptTask": {
@@ -247989,13 +248034,13 @@
     "enumCodeValue"
    ]
   },
-  "s:10Foundation22NSAppleEventDescriptorC13numberOfItemsSiyF": {
+  "s:10Foundation22NSAppleEventDescriptorC13numberOfItemsSivp": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "func numberOfItems() -> Int",
+   "kind": "swift.property",
+   "sig": "var numberOfItems: Int { get }",
    "title": [
     "NSAppleEventDescriptor",
-    "numberOfItems()"
+    "numberOfItems"
    ]
   },
   "s:10Foundation22NSAppleEventDescriptorC13transactionIDs5Int32Vvp": {
@@ -248077,6 +248122,15 @@
    "title": [
     "NSAppleEventDescriptor",
     "init(processIdentifier:)"
+   ]
+  },
+  "s:10Foundation22NSAppleEventDescriptorC18numberOfItemsValueSiyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func numberOfItemsValue() -> Int",
+   "title": [
+    "NSAppleEventDescriptor",
+    "numberOfItemsValue()"
    ]
   },
   "s:10Foundation22NSAppleEventDescriptorC20descriptorForKeywordyACSgAA9AEKeywordVF": {
@@ -289253,6 +289307,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:10Foundation6NSTaskC17terminationReasonAC011TerminationD0Ovp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var terminationReason: Process.TerminationReason { get }",
+   "title": [
+    "NSTask",
+    "terminationReason"
+   ]
+  },
   "s:10Foundation6NSTaskC18terminationHandleryycSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -298123,6 +298186,24 @@
     "getCString(_:maxLength:encoding:)"
    ]
   },
+  "s:10Foundation8NSStringC10lowercased4withSSAA6LocaleVSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lowercased(with locale: Locale?) -> String",
+   "title": [
+    "NSString",
+    "lowercased(with:)"
+   ]
+  },
+  "s:10Foundation8NSStringC10uppercased4withSSAA6LocaleVSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func uppercased(with locale: Locale?) -> String",
+   "title": [
+    "NSString",
+    "uppercased(with:)"
+   ]
+  },
   "s:10Foundation8NSStringC11bytesNoCopy6length8encoding11deallocatorACSgSv_SiSuySv_SitcSgtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -299831,6 +299912,15 @@
    "title": [
     "NSString",
     "strings(byAppendingPaths:)"
+   ]
+  },
+  "s:10Foundation8NSStringC8containsySbSSF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ str: String) -> Bool",
+   "title": [
+    "NSString",
+    "contains(_:)"
    ]
   },
   "s:10Foundation8NSStringC8getBytes_9maxLength04usedF08encoding7options5range9remainingSbSvSg_SiSpySiGSgSuAC25EncodingConversionOptionsVAA7NSRangeVSpyAQGSgtF": {
