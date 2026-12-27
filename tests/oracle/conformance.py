@@ -241,6 +241,39 @@ def load_ours(module):
 
 
 
+_INHERIT_CACHE = {}
+
+def _class_parents(module):
+    """Parse superclass relationships for a module from its Swift sources."""
+    if module in _INHERIT_CACHE:
+        return _INHERIT_CACHE[module]
+    import glob, re as _re
+    src = ""
+    for f in glob.glob(os.path.join(ROOT, "swift", module, "*.swift")):
+        try:
+            src += open(f).read() + "\n"
+        except Exception:
+            pass
+    parents = {}
+    for m in _re.finditer(r"(?:open |public )?(?:final )?class\s+([A-Za-z_][A-Za-z0-9_]*)\s*:\s*([A-Za-z_][A-Za-z0-9_]*)", src):
+        parents[m.group(1)] = m.group(2)
+    _INHERIT_CACHE[module] = parents
+    return parents
+
+def _inherited_member(module, om, root, member):
+    """If `root.member` is not declared directly but an ancestor class declares it,
+    return the ancestor's declarations (member is inherited and available)."""
+    parents = _class_parents(module)
+    seen = set()
+    cur = root
+    while cur in parents and cur not in seen:
+        seen.add(cur)
+        cur = parents[cur]
+        key = cur + "." + member
+        if key in om:
+            return om[key]
+    return None
+
 def _augment_synthesized(am, om):
     """Swift compiler-synthesized declarations (projected `$` properties from
     property wrappers, and associated types inferred from `some` body/row-body
@@ -298,6 +331,26 @@ def main():
         # @_originallyDefinedIn(module: "SwiftUI")).  Compare both Apple surfaces
         # against the single merged graph so SwiftUICore coverage is measured.
         om = load_ours("SwiftUI" if m == "SwiftUICore" else m)
+        # Subclass members recorded on Apple's per-type surface are inherited from
+        # a superclass in our module; treat the inherited declaration as present.
+        _inh_add = []
+        for _k in am:
+            if _k in om or "." not in _k:
+                continue
+            _root, _member = _k.split(".", 1)
+            if "(" in _member or _member.startswith("init"):
+                continue
+            _decls = _inherited_member(m, om, _root, _member)
+            if _decls:
+                # Only adopt the inherited declaration when its type shape agrees
+                # with Apple's per-subclass record (ignoring optionality); otherwise
+                # the mismatch is a real drift that the normalizer handles later.
+                _a = norm(am[_k])
+                _ok = any(norm(d) == _a for d in _decls)
+                if _ok:
+                    _inh_add.append((_k, _decls))
+        for _k, _decls in _inh_add:
+            om[_k] = list(_decls)
         if m in ("SwiftUI", "SwiftUICore"):
             om = _augment_synthesized(am, om)
         # Foundation typealiases to ObjC classes: Apple's surface declares
