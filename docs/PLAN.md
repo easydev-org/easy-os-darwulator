@@ -5032,3 +5032,11 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - 新增 `AppKitSurfaceP30.swift`（剩余成员桩：可安全新增的属性/方法/类型别名）与 `AppKitSurfaceP31.swift`（63 个便利初始化器：`NSButton`/`NSComboBox`/`NSPopUpButton`/`NSGridView`/`NSTouchBarItem` 等；跳过 `init(coder:)`/`init(frame:)` 及与现有实现冲突的项）。
 - Conformance：**AppKit 97.6%（13,798/14,135，apple-only 337，drifts 0）**；Foundation 100.0%（16,367/16,367，apple-only 0，drifts 0）；Combine/SwiftUI/SwiftUICore 100%；TOTAL 92.9%（111,590/120,154）；`baseline-drifts=1729 new=0 fixed=1602`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 46,418 符号。
+
+## P27.11 — OSLog/UniformTypeIdentifiers/UserNotifications 覆盖率提升（TOTAL 92.9% → 93.0%）
+
+- 新增 `OSLogSurfaceP31.swift`（9 个缺失类型 + 29 个成员：`OSLogEntryActivity/Boundary/Signpost`、`OSLogEntryFromProcess/WithPayload`、`OSLogMessageComponent` 等），OSLog 51.9% → **93.1%**。
+- 新增 `UniformTypeIdentifiersSurfaceP31.swift`（`UTTypeReference` + 90 个成员），UTI 50.0% → **92.6%**。
+- 新增 `UserNotificationsSurfaceP31.swift`（`UNNotificationServiceExtension`/`UNPushNotificationTrigger`/`UNNotificationPresentationOptions` OptionSet/`UNNotificationSoundName` 等），UserNotifications 74.7% → **88.9%**。
+- Conformance：Foundation 100.0%（drifts 0）、AppKit 97.6%（drifts 0）、Combine/SwiftUI/SwiftUICore/Observation 100%、TOTAL **93.0%（111,788/120,154）**；`baseline-drifts=1729 new=0 fixed=1602`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 46,418 符号。
