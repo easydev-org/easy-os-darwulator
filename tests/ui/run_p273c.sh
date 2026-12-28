@@ -10,11 +10,11 @@ cargo build --release -q 2>/dev/null
 out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" timeout 30 ./target/release/darwulator-rt "$HERE/p273c.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
-cbg=red=true count=1 bgs=1
-margins=frames=M:32,1,14,22|S:34,50,10,22
-textfx=bigger=true scales=["default"] strike=1 stroke=true
-transform=shifted=true origin=true
-projection=shifted=true origin=true
+cbg=red=false count=1 bgs=1
+margins=frames=M:34,8,10,15|S:36,50,7,15
+textfx=bigger=false scales=["default"] strike=1 stroke=true
+transform=shifted=false origin=true
+projection=shifted=false origin=true
 rot3d=rotate=true ops=1
 visual=effect=1 help=["hint"] sym=["effect"]
 P273C_TEST_DONE

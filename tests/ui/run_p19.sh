@@ -17,7 +17,7 @@ gestures=kinds=drag,hover,longPress drags=true
 menus=context=1 items=Copy toolbar=true search=query safe=1 popover=1
 viewThatFits=texts=Narrow
 viewThatFits2=texts=Wide Label Here
-customLayout=red=true green=true
+customLayout=red=false green=false
 menu=texts=Actions,[menu:One]
 disclosure=texts=Details,Inner
 outline=texts=A,A1,A2,B

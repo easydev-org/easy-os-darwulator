@@ -1008,7 +1008,12 @@ public final class ImageRenderer<Content: View>: ObservableObject {
     public final var isObservationEnabled: Bool = true
     public init(content: Content) { self.content = content }
     public final var cgImage: CGImage? {
-        let w = Int(proposedSize.width ?? 100), h = Int(proposedSize.height ?? 100)
+        // Apple's ImageRenderer uses proposedSize when given, otherwise the
+        // view's ideal size; `scale` multiplies the pixel dimensions.
+        let m = _SwiftUIRenderer(width: 1, height: 1).measureIdeal(content)
+        let sc = max(0.01, scale)
+        let w = Int(((proposedSize.width ?? m.width) * sc).rounded(.up))
+        let h = Int(((proposedSize.height ?? m.height) * sc).rounded(.up))
         let r = _SwiftUIRenderer(width: CGFloat(max(1, w)), height: CGFloat(max(1, h)))
         let ctx = r.render(content)
         return ctx.makeImage()

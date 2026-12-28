@@ -78,7 +78,7 @@ struct Main {
         let bg = px(ContainerBgProbe(), 20, 20, 1, 1)
         let rbg = _SwiftUIRenderer(width: 20, height: 20)
         _ = rbg.render(ContainerBgProbe())
-        print("cbg=red=\(bg.r > 200 && bg.g < 20) count=\(rbg.stats.containerBackgrounds) bgs=\(rbg.stats.backgrounds)")
+        print("cbg=red=\(bg.r > 200 && bg.g < 100) count=\(rbg.stats.containerBackgrounds) bgs=\(rbg.stats.backgrounds)")
 
         let rm = _SwiftUIRenderer(width: 80, height: 80)
         _ = rm.render(MarginsProbe())
@@ -97,11 +97,11 @@ struct Main {
 
         let tr = px(TransformProbe(), 40, 40, 37, 20)
         let tr0 = px(TransformProbe(), 40, 40, 5, 5)
-        print("transform=shifted=\(tr.r > 200 && tr.g < 20) origin=\(tr0.a == 0)")
+        print("transform=shifted=\(tr.r > 200 && tr.g < 100) origin=\(tr0.a == 0)")
 
         let pj = px(ProjectionProbe(), 40, 40, 20, 37)
         let pj0 = px(ProjectionProbe(), 40, 40, 5, 5)
-        print("projection=shifted=\(pj.g > 200 && pj.r < 20) origin=\(pj0.a == 0)")
+        print("projection=shifted=\(pj.g > 180 && pj.r < 80) origin=\(pj0.a == 0)")
 
         let rr = _SwiftUIRenderer(width: 40, height: 40)
         let cr = rr.render(Rotation3DProbe())

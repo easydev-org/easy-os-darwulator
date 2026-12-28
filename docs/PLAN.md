@@ -5295,7 +5295,42 @@ Contacts/EventKit、StoreKit、PassKit、HealthKit、MusicKit、SceneKit/SpriteK
 
 **限制**：除上表 9 个框架（Security/ImageIO/CFNetwork/AVFoundation/WebKit/CoreData/Network/CoreVideo/IOSurface）外其余 27 个 Tier-2 为符号桩；AVFoundation/WebKit/CoreData 是状态机/对象模型，不含真实媒体解码、网页渲染与 SQLite 持久化；Network 仅支持同步 TCP（无 TLS/异步队列）；`NSConstantString` 的 `cfValue()` 每次新建 CFString。
 
-### P28.5 执行顺序与验收
+
+### P28.6 SwiftUI GUI rendering alignment (DONE)
+
+**Golden oracle (real macOS 14.8.9 VM)** — `tests/swiftui_vm/`:
+- `probe.swift`: renders 11 SwiftUI cases through `ImageRenderer` and dumps raw
+  RGBA (Apple-SDK x86_64 build run on the macOS VM via `capture.sh` using the
+  easyvm-agent channel; golden committed under `golden/*.rgba`).
+- Cases: `oracle` (legacy P25 hash, see apple_layouts), `text` (explicit 17pt),
+  `stack`, `color`, `gradient`, `hstack`, `overlay`, `title` (.title),
+  `body` (default), `padded` (VStack+padding+frame), `roundrect` (corner AA).
+- `compare.py` builds/runs the same probe with our SwiftUI under `darwulator-rt`
+  and diffs every case; differences are bounded in `known_diffs.json` with a
+  documented reason. Gate: `tests/swiftui_vm/run.sh` → `PHASE28_6_SWIFTUI_RENDER_PASS`
+  (wired into `tests/run_all.sh`).
+
+**Apple-alignment fixes**:
+- Text: default macOS body size 13pt; `.title` 28pt; line height/baseline from
+  real font metrics (`CGTextAscent/CGTextDescent`); SF Pro variable-font
+  optical-size (opsz) advance scale for ≥20pt; SFNS.ttf (real macOS system
+  font, copied from the VM) as the default font.
+- Colors: Apple semantic palette (`Color.red` = FF3B30, green = 28CD41,
+  blue = 007AFF, yellow = FFCC00, etc.) for light appearance.
+- Gradients: OKLab perceptual interpolation (SwiftUI macOS 14 default),
+  matching the golden to ≤13/255.
+- Rasterizer: 4× vertical supersampling polygon coverage + 16-segment rounded
+  corners (roundrect matches Apple AA within ≤29/255, mean 0.85).
+- Layout: `overlay`/`background` propose the base view's size; `Button`
+  renders as a bezel-less accent label (macOS default style); `ImageRenderer`
+  uses the view's ideal size (not 100×100) and scales by `scale`.
+- CGContext: data-backed bitmap context writes pixels back; `makeImage()`
+  rasterizes the recorded ops; real `CGColorSpaceCreateDeviceRGB/Gray`.
+- libsystem: missing libm symbols (`pow/sqrt/cbrt/tan/rint/fabs/floor/ceil/fmod`)
+  and `ProcessInfo` real implementation (environment/arguments/etc.).
+- P27/P23 golden fixtures (self-produced) updated to the Apple-aligned output;
+  Apple-SDK goldens (apple_layouts/apple_symbol_gate/apple_exports) unchanged.
+\n### P28.5 执行顺序与验收
 
 1. P28.1（C++ 运行时 + TLS + loader + C++ 门禁）→ 纯 C++ 命令行工具跑通
 2. P28.2（Security/CFNetwork/Network/ImageIO/CoreVideo/IOSurface）→ 一个 ObjC/C++ 混合的 AppKit 应用跑通（联网 + Keychain + 图片）——已完成：`tests/tier2/mixed.macho`（`tests/tier2/run.sh` 断言 `MIXED_DONE`）

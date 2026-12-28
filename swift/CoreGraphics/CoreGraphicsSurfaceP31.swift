@@ -2,6 +2,14 @@
 
 import Foundation
 import CoreGraphics
+@_silgen_name("pow") private func _cgPow(_ x: Double, _ y: Double) -> Double
+@_silgen_name("sqrt") private func _cgSqrt(_ x: Double) -> Double
+@_silgen_name("cbrt") private func _cgCbrt(_ x: Double) -> Double
+@_silgen_name("sin") private func _cgSin(_ x: Double) -> Double
+@_silgen_name("cos") private func _cgCos(_ x: Double) -> Double
+@_silgen_name("tan") private func _cgTan(_ x: Double) -> Double
+@_silgen_name("log2") private func _cgLog2(_ x: Double) -> Double
+@_silgen_name("rint") private func _cgRint(_ x: Double) -> Double
 
 public func CGAffineTransformConcat(_ t1: CGAffineTransform, _ t2: CGAffineTransform) -> CGAffineTransform { fatalError() }
 public func CGAffineTransformEqualToTransform(_ t1: CGAffineTransform, _ t2: CGAffineTransform) -> Bool { fatalError() }
@@ -44,8 +52,8 @@ public enum CGColorRenderingIntent: Int, Hashable {
 public func CGColorSpaceCopyBaseColorSpace(_ space: CGColorSpace) -> CGColorSpace { fatalError() }
 public func CGColorSpaceCreateCopyWithStandardRange(_ s: CGColorSpace) -> CGColorSpace { fatalError() }
 public func CGColorSpaceCreateDeviceCMYK() -> CGColorSpace { fatalError() }
-public func CGColorSpaceCreateDeviceGray() -> CGColorSpace { fatalError() }
-public func CGColorSpaceCreateDeviceRGB() -> CGColorSpace { fatalError() }
+public func CGColorSpaceCreateDeviceGray() -> CGColorSpace { return CGColorSpace(name: "deviceGray") }
+public func CGColorSpaceCreateDeviceRGB() -> CGColorSpace { return CGColorSpace(name: "deviceRGB") }
 public func CGColorSpaceCreateExtended(_ space: CGColorSpace) -> CGColorSpace? { fatalError() }
 public func CGColorSpaceCreateExtendedLinearized(_ space: CGColorSpace) -> CGColorSpace? { fatalError() }
 public func CGColorSpaceCreateLinearized(_ space: CGColorSpace) -> CGColorSpace? { fatalError() }
@@ -538,9 +546,9 @@ public func asinh(_ x: CGFloat) -> CGFloat { fatalError() }
 public func atan(_ x: CGFloat) -> CGFloat { fatalError() }
 public func atan2(_ lhs: CGFloat, _ rhs: CGFloat) -> CGFloat { fatalError() }
 public func atanh(_ x: CGFloat) -> CGFloat { fatalError() }
-public func cbrt(_ x: CGFloat) -> CGFloat { fatalError() }
+public func cbrt(_ x: CGFloat) -> CGFloat { return CGFloat(_cgCbrt(Double(x))) }
 public func copysign(_ lhs: CGFloat, _ rhs: CGFloat) -> CGFloat { fatalError() }
-public func cos(_ x: CGFloat) -> CGFloat { fatalError() }
+public func cos(_ x: CGFloat) -> CGFloat { return CGFloat(_cgCos(Double(x))) }
 public func cosh(_ x: CGFloat) -> CGFloat { fatalError() }
 public func erf(_ x: CGFloat) -> CGFloat { fatalError() }
 public func erfc(_ x: CGFloat) -> CGFloat { fatalError() }
@@ -612,17 +620,17 @@ public func lgamma(_ x: CGFloat) -> (CGFloat, Int) { fatalError() }
 public func log(_ x: CGFloat) -> CGFloat { fatalError() }
 public func log10(_ x: CGFloat) -> CGFloat { fatalError() }
 public func log1p(_ x: CGFloat) -> CGFloat { fatalError() }
-public func log2(_ x: CGFloat) -> CGFloat { fatalError() }
+public func log2(_ x: CGFloat) -> CGFloat { return CGFloat(_cgLog2(Double(x))) }
 public func logb(_ x: CGFloat) -> CGFloat { fatalError() }
 public func nan(_ tag: String) -> CGFloat { fatalError() }
 public func nearbyint(_ x: CGFloat) -> CGFloat { fatalError() }
 public func nextafter(_ lhs: CGFloat, _ rhs: CGFloat) -> CGFloat { fatalError() }
-public func pow(_ lhs: CGFloat, _ rhs: CGFloat) -> CGFloat { fatalError() }
+public func pow(_ lhs: CGFloat, _ rhs: CGFloat) -> CGFloat { return CGFloat(_cgPow(Double(lhs), Double(rhs))) }
 public func remquo(_ x: CGFloat, _ y: CGFloat) -> (CGFloat, Int) { fatalError() }
-public func rint(_ x: CGFloat) -> CGFloat { fatalError() }
-public func sin(_ x: CGFloat) -> CGFloat { fatalError() }
+public func rint(_ x: CGFloat) -> CGFloat { return CGFloat(_cgRint(Double(x))) }
+public func sin(_ x: CGFloat) -> CGFloat { return CGFloat(_cgSin(Double(x))) }
 public func sinh(_ x: CGFloat) -> CGFloat { fatalError() }
-public func tan(_ x: CGFloat) -> CGFloat { fatalError() }
+public func tan(_ x: CGFloat) -> CGFloat { return CGFloat(_cgTan(Double(x))) }
 public func tanh(_ x: CGFloat) -> CGFloat { fatalError() }
 public func tgamma(_ x: CGFloat) -> CGFloat { fatalError() }
 public func y0(_ x: CGFloat) -> CGFloat { fatalError() }

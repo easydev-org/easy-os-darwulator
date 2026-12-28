@@ -499,6 +499,17 @@ public class CGContext: NSObject {
     public func draw(_ image: CGImage, in rect: CGRect) {
         if !image.pixels.isEmpty && image.pixels.count >= image.width * image.height * 4 {
             drawPixels(image.pixels, width: image.width, height: image.height, in: rect)
+            if CGContext._bmpTable[ObjectIdentifier(self)] != nil,
+               Int(rect.origin.x) == 0 && Int(rect.origin.y) == 0,
+               Int(rect.size.width) == width && Int(rect.size.height) == height {
+                let dst = CGContext._bmpTable[ObjectIdentifier(self)]!.0.assumingMemoryBound(to: UInt8.self)
+                let bpr = CGContext._bmpTable[ObjectIdentifier(self)]!.1
+                for y in 0..<height {
+                    let srcOff = y * image.width * 4
+                    let dstOff = y * bpr
+                    for x in 0..<width * 4 { dst[dstOff + x] = image.pixels[srcOff + x] }
+                }
+            }
         } else {
             emit("drawImage", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height], image.label)
         }
@@ -563,7 +574,28 @@ public class CGContext: NSObject {
     }
     public func flush() {}
     public func makeImage() -> CGImage? {
-        return CGImage(width: width, height: height, label: "context")
+        let b = _rasterBuffer()
+        return CGImage(width: width, height: height, rgba: b, label: "context")
+    }
+
+    // Data-backed bitmap contexts: stores the caller's buffer; draw() copies
+    // the rasterized output into it (matches CGContext(data:...) on Apple).
+    private static var _bmpTable: [ObjectIdentifier: (UnsafeMutableRawPointer, Int)] = [:]
+    public static func _bmpSet(_ ctx: CGContext, _ data: UnsafeMutableRawPointer, _ bpr: Int) {
+        ctx._bmpPtr = data; ctx._bmpBpr = bpr
+    }
+    var _bmpPtr: UnsafeMutableRawPointer? { get { CGContext._bmpTable[ObjectIdentifier(self)]?.0 } set { if let p = newValue { CGContext._bmpTable[ObjectIdentifier(self)] = (p, _bmpBpr) } } }
+    var _bmpBpr: Int { get { CGContext._bmpTable[ObjectIdentifier(self)]?.1 ?? 0 } set { if let p = _bmpPtr { CGContext._bmpTable[ObjectIdentifier(self)] = (p, newValue) } } }
+    public func _flushBitmap() {
+        guard let (ptr, bpr) = CGContext._bmpTable[ObjectIdentifier(self)] else { return }
+        let b = _rasterBuffer()
+        if b.count < width * height * 4 { return }
+        let dst = ptr.assumingMemoryBound(to: UInt8.self)
+        for y in 0..<height {
+            let srcOff = y * width * 4
+            let dstOff = y * bpr
+            for x in 0..<width * 4 { dst[dstOff + x] = b[srcOff + x] }
+        }
     }
 
     // ---- raster buffer shared with CoreText glyph drawing ----

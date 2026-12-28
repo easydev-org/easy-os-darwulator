@@ -618,7 +618,11 @@ pub extern "C" fn dw_ct_default_font() -> usize {
     static DEF: OnceLock<Mutex<usize>> = OnceLock::new();
     let dm = DEF.get_or_init(|| Mutex::new(usize::MAX));
     if let Ok(m) = dm.lock() { if *m != usize::MAX { return *m; } }
+    // SFNS.ttf is the real macOS system font (copied from the macOS 14 VM);
+    // using it makes text metrics/rendering match the Apple golden.
     let candidates = [
+        "swift/CoreText/SFNS.ttf",
+        "/dw/fonts/SFNS.ttf",
         "/dw/fonts/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "swift/CoreText/DejaVuSans.ttf",

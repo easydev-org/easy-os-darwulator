@@ -13,7 +13,7 @@ effects=texts=Base,Blur,Gray,Rot,Scale,Track,Hit,Fix,Overlay,Z
 effects=blur=[6.0] gray=["grayscale"] hidden=1 hit=1
 effects=z=[3.0] prio=[2.0] kern=[1.5] track=[2.0] line=[3.0] base=[1.0]
 effects=shapes=1 ops=71
-effects=rects=Base:49,-38|Blur:52,-8|Gray:49,17|Rot:55,43|Scale:47,69|Hidden:-1,-1|Z:64,122|Track:47,148|Hit:57,174|Fix:58,200|Overlay:36,226
+effects=rects=Base:56,-1|Blur:59,22|Gray:56,41|Rot:60,60|Scale:54,80|Hidden:-1,-1|Z:65,118|Track:54,137|Hit:62,157|Fix:62,176|Overlay:49,195
 angle=3.141592653589793 spring=0.19999999999999996
 curve=0.24999999999999822
 path=20x20 moved=5,5 elements=6
@@ -24,7 +24,7 @@ binding=3 trans=true
 env=light leading true automatic
 key=x mods=24 kc=true
 gradient=2
-color=800080
+color=803d80
 zstack=CGSize(width: 10.0, height: 20.0)
 layoutprops=CGSize(width: 0.0, height: 0.0)
 alert=false

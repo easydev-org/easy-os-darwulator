@@ -28,6 +28,34 @@ private func _cgRasterizeGlyph(_ h: Int, _ gid: UInt16, _ size: Double, _ ox: Do
 
 private var _cgCachedFont: Int = -1
 
+private func _srgbToLinear(_ c: Double) -> Double {
+    return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4)
+}
+private func _linearToSrgb(_ c: Double) -> Double {
+    let x = max(0, min(1, c))
+    return x <= 0.0031308 ? 12.92 * x : 1.055 * pow(x, 1.0 / 2.4) - 0.055
+}
+private func _rgbToOklab(_ r: Double, _ g: Double, _ b: Double) -> (Double, Double, Double) {
+    let lr = _srgbToLinear(r), lg = _srgbToLinear(g), lb = _srgbToLinear(b)
+    let l = 0.4122214708 * lr + 0.5363325363 * lg + 0.0514459929 * lb
+    let m = 0.2119034982 * lr + 0.6806995451 * lg + 0.1073969566 * lb
+    let s = 0.0883024619 * lr + 0.2817188376 * lg + 0.6299787005 * lb
+    let l_ = cbrt(l), m_ = cbrt(m), s_ = cbrt(s)
+    return (0.2104542553 * l_ + 0.7936177850 * m_ - 0.0040720468 * s_,
+            1.9779984951 * l_ - 2.4285922050 * m_ + 0.4505937099 * s_,
+            0.0259040371 * l_ + 0.7827717662 * m_ - 0.8086757660 * s_)
+}
+private func _oklabToRgb(_ L: Double, _ a: Double, _ b: Double) -> (Double, Double, Double) {
+    let l_ = L + 0.3963377774 * a + 0.2158037573 * b
+    let m_ = L - 0.1055613458 * a - 0.0638541728 * b
+    let s_ = L - 0.0894841775 * a - 1.2914855480 * b
+    let l = l_ * l_ * l_, m = m_ * m_ * m_, s = s_ * s_ * s_
+    let r = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s
+    let g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s
+    let bl = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s
+    return (_linearToSrgb(r), _linearToSrgb(g), _linearToSrgb(bl))
+}
+
 private struct _RColor {
     var r: Double, g: Double, b: Double, a: Double
 }
@@ -177,7 +205,15 @@ public func CGTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat {
         w += CGFloat(_cgGlyphAdvance(h, g)) * s
         prev = g; hasPrev = true
     }
-    return w
+    return w * _cgOpszScale(fontSize)
+}
+
+/// Optical-size (opsz) advance scale: SF Pro Display at large sizes is
+/// tighter than the Text instance (opsz 17) stored in hmtx.
+func _cgOpszScale(_ fontSize: CGFloat) -> CGFloat {
+    let f = Double(fontSize)
+    if f <= 20 { return 1.0 }
+    return CGFloat(max(0.80, 1.0 - (f - 20.0) * (1.0 - 0.80) / 8.0))
 }
 
 public func CGTextAscent(_ fontSize: CGFloat) -> CGFloat {
@@ -520,32 +556,77 @@ public final class _CGRaster {
             }
         }
         if minY.isInfinite || maxY <= minY { return }
+        let SS = 4
         var y = max(0, Int(_rFloor(minY)))
         let yEnd = min(height - 1, Int(_rCeil(maxY)))
+        var cov = [Double](repeating: 0, count: width)
+        var xminUsed = width, xmaxUsed = -1
         while y <= yEnd {
-            let sy = Double(y) + 0.5
-            var xs: [Double] = []
-            for sp in subs {
-                let pts = sp.points
-                if pts.count < 2 { continue }
-                let n = pts.count
-                var i = 0
-                while i < n {
-                    let a = pts[i], b = pts[(i + 1) % n]
-                    if (a.y <= sy && b.y > sy) || (b.y <= sy && a.y > sy) {
-                        let t = (sy - a.y) / (b.y - a.y)
-                        xs.append(a.x + t * (b.x - a.x))
+            var used = false
+            var sx = xminUsed
+            while sx <= xmaxUsed { cov[sx] = 0; sx += 1 }
+            xminUsed = width; xmaxUsed = -1
+            for sub in 0..<SS {
+                let sy = Double(y) + (Double(sub) + 0.5) / Double(SS)
+                var xs: [Double] = []
+                for sp in subs {
+                    let pts = sp.points
+                    if pts.count < 2 { continue }
+                    let n = pts.count
+                    var i = 0
+                    while i < n {
+                        let a = pts[i], b = pts[(i + 1) % n]
+                        if (a.y <= sy && b.y > sy) || (b.y <= sy && a.y > sy) {
+                            let t = (sy - a.y) / (b.y - a.y)
+                            xs.append(a.x + t * (b.x - a.x))
+                        }
+                        i += 1
                     }
-                    i += 1
                 }
-            }
-            if xs.count >= 2 {
+                if xs.count < 2 { continue }
                 xs.sort()
                 var k = 0
                 while k + 1 < xs.count {
-                    let xa = xs[k], xb = xs[k + 1]
-                    fillSpanAA(xa, xb, y, c, alpha, clip)
+                    let xa = max(0, xs[k]), xb = min(Double(width), xs[k + 1])
+                    if xb > xa {
+                        var px = Int(_rFloor(xa))
+                        let pe = min(width - 1, Int(_rCeil(xb)) - 1)
+                        while px <= pe {
+                            let l = max(xa, Double(px)), r = min(xb, Double(px) + 1)
+                            if r > l {
+                                cov[px] += (r - l) / Double(SS)
+                                if px < xminUsed { xminUsed = px }
+                                if px > xmaxUsed { xmaxUsed = px }
+                                used = true
+                            }
+                            px += 1
+                        }
+                    }
                     k += 2
+                }
+            }
+            if used && xmaxUsed >= xminUsed {
+                var px = xminUsed
+                while px <= xmaxUsed {
+                    let cv = cov[px]
+                    if cv > 0.0005 {
+                        if let cl = clip {
+                            if Double(y) < Double(cl.minY) || Double(y) >= Double(cl.maxY) || Double(px) < Double(cl.minX) || Double(px) >= Double(cl.maxX) {
+                                px += 1; continue
+                            }
+                        }
+                        let a2 = alpha * min(1.0, cv)
+                        if c.a * a2 >= 1.0 && _blendMode == 0 && _activeClipPath == nil && y >= 0 && y < height {
+                            let i = (y * width + px) * 4
+                            pixels[i] = UInt8(max(0, min(255, Int((c.r * 255).rounded()))))
+                            pixels[i + 1] = UInt8(max(0, min(255, Int((c.g * 255).rounded()))))
+                            pixels[i + 2] = UInt8(max(0, min(255, Int((c.b * 255).rounded()))))
+                            pixels[i + 3] = 255
+                        } else {
+                            blend(px, y, c, a2)
+                        }
+                    }
+                    px += 1
                 }
             }
             y += 1
@@ -683,6 +764,22 @@ public final class _CGRaster {
         let u = _cgFontUnits(h)
         return size / (u > 0 ? u : 1000.0)
     }
+    private func _ttfAscent(_ size: Double) -> Double {
+        let h = _ttfFont()
+        if h == 0 { return size * 0.8 }
+        let u = _cgFontUnits(h)
+        return _cgFontAscent(h) * size / (u > 0 ? u : 1000)
+    }
+    private func _ttfDescent(_ size: Double) -> Double {
+        let h = _ttfFont()
+        if h == 0 { return size * 0.2 }
+        let u = _cgFontUnits(h)
+        return abs(_cgFontDescent(h)) * size / (u > 0 ? u : 1000)
+    }
+    private func _ttfLineHeight(_ size: Double) -> Double {
+        return _ttfAscent(size) + _ttfDescent(size)
+    }
+
     func _ttfTextWidth(_ text: String, _ size: Double) -> Double {
         let h = _ttfFont()
         if h == 0 { return 0 }
@@ -697,13 +794,13 @@ public final class _CGRaster {
             w += _cgGlyphAdvance(h, g) * s
             prev = g; hasPrev = true
         }
-        return w
+        return w * Double(_cgOpszScale(CGFloat(size)))
     }
     private func _ttfDrawLine(_ text: String, _ x: Double, _ baseline: Double, _ size: Double,
                               _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
         let h = _ttfFont()
         if h == 0 { return }
-        let s = _ttfScale(h, size)
+        let s = _ttfScale(h, size) * Double(_cgOpszScale(CGFloat(size)))
         var clipArr: [Double] = []
         if let cl = clip { clipArr = [Double(cl.minX), Double(cl.minY), Double(cl.width), Double(cl.height)] }
         let w = width, ht = height
@@ -788,7 +885,8 @@ public final class _CGRaster {
     private func drawTextBlock(_ text: String, _ rx: Double, _ ry: Double, _ rw: Double, _ rh: Double, _ fontSize: Double, _ c: _RColor, _ alpha: Double, _ align: Int, _ clip: CGRect?) {
         if _ttfFont() != 0 {
             let lines = _ttfBreakLines(text, fontSize, rw)
-            let lineH = fontSize * 1.25
+            let asc = _ttfAscent(fontSize)
+            let lineH = _ttfLineHeight(fontSize)
             var ly = ry
             for line in lines {
                 let lw = _ttfTextWidth(line, fontSize)
@@ -796,7 +894,7 @@ public final class _CGRaster {
                 if align == 1 { lx = rx + max(0, (rw - lw) / 2) }
                 else if align == 2 { lx = rx + max(0, rw - lw) }
                 if rh > 0 && ly >= ry + rh { break }
-                _ttfDrawLine(line, lx, ly + fontSize * 0.8, fontSize, c, alpha, clip)
+                _ttfDrawLine(line, lx, ly + asc, fontSize, c, alpha, clip)
                 ly += lineH
             }
             return
@@ -896,8 +994,8 @@ public final class _CGRaster {
             var first = true
             for (cx, cy, start) in corners {
                 var k = 0
-                while k <= 6 {
-                    let a = start + Double(k) * 1.5707963267948966 / 6.0
+                while k <= 16 {
+                    let a = start + Double(k) * 1.5707963267948966 / 16.0
                     let p = _RPoint(x: cx + _rCos(a) * r, y: cy + _rSin(a) * r)
                     if first { cur.points.append(p); first = false } else { cur.points.append(p) }
                     k += 1
@@ -1312,11 +1410,15 @@ private func _rParseColors(_ label: String) -> [_RColor] {
 
 private func _rSampleColors(_ colors: [_RColor], _ t: Double) -> _RColor {
     if colors.count == 1 { return colors[0] }
-    let pos = max(0, min(1, t)) * Double(colors.count - 1)
-    let i = min(colors.count - 2, Int(_rFloor(pos)))
-    let f = pos - Double(i)
-    let a = colors[i], b = colors[i + 1]
-    return _RColor(r: a.r + (b.r - a.r) * f, g: a.g + (b.g - a.g) * f, b: a.b + (b.b - a.b) * f, a: a.a + (b.a - a.a) * f)
+    // Perceptual gradient interpolation in OKLab (SwiftUI's default on macOS 14+).
+    let seg = max(0, min(colors.count - 1, Int(t * Double(colors.count - 1))))
+    let segF = Double(seg) / Double(colors.count - 1)
+    let segNext = Double(seg + 1) / Double(colors.count - 1)
+    let lt = segNext > segF ? max(0, min(1, (t - segF) / (segNext - segF))) : 0
+    let a = colors[seg], b = colors[min(colors.count - 1, seg + 1)]
+    let oa = _rgbToOklab(a.r, a.g, a.b), ob = _rgbToOklab(b.r, b.g, b.b)
+    let rgb = _oklabToRgb(oa.0 + (ob.0 - oa.0) * lt, oa.1 + (ob.1 - oa.1) * lt, oa.2 + (ob.2 - oa.2) * lt)
+    return _RColor(r: rgb.0, g: rgb.1, b: rgb.2, a: a.a + (b.a - a.a) * lt)
 }
 
 extension CGContext {

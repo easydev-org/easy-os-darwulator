@@ -1,0 +1,48 @@
+{
+ "body": {
+  "max": 255,
+  "reason": "CoreText glyph AA at .body 13pt",
+  "size": 2
+ },
+ "color": 0,
+ "gradient": {
+  "max": 16,
+  "reason": "OKLab gradient interpolation vs CoreAnimation LUT rounding",
+  "size": 0
+ },
+ "hstack": 0,
+ "oracle": {
+  "reason": "Apple ImageRenderer renders a bordered system Button (32pt tall, tinted control) while our renderer uses a plain text button; the legacy P25 golden oracle hash is checked by apple_layouts instead",
+  "skip": true
+ },
+ "overlay": {
+  "max": 120,
+  "reason": "Text(\"X\") glyph AA over filled overlay",
+  "size": 0
+ },
+ "padded": {
+  "max": 255,
+  "reason": "CoreText glyph AA only (layout box matches 33x63)",
+  "size": 1
+ },
+ "roundrect": {
+  "max": 32,
+  "reason": "SwiftUI continuous (squircle) corners vs circular CGPath corners",
+  "size": 0
+ },
+ "stack": {
+  "max": 255,
+  "reason": "CoreText glyph AA inside RoundedRectangle stack",
+  "size": 2
+ },
+ "text": {
+  "max": 255,
+  "reason": "CoreText glyph AA + SFNS optical-size (opsz) advance deltas",
+  "size": 8
+ },
+ "title": {
+  "max": 255,
+  "reason": "CoreText glyph AA at .title 28pt",
+  "size": 2
+ }
+}

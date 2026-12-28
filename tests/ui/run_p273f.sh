@@ -19,7 +19,7 @@ a11y=actions=1 traits=4 labels=[]
 sheet=action=["Choose"] alerts=["Choose"]
 pref=["backgroundPreferenceValue:PrefKey=3", "overlayPreferenceValue:PrefKey=5"] texts=["ov5", "p1", "p2", "bg3", "p3"]
 row=sep=["1", "0"] insets=["rowInsets:6.0"] nav=["Title"]
-misc3=fg=["0000ff"] eq=true events=15 traits=5
+misc3=fg=["007aff"] eq=true events=15 traits=5
 P273F_TEST_DONE
 EXP
 )"

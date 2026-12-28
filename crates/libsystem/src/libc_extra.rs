@@ -262,6 +262,8 @@ math1!(_exp, exp, f64); math1!(_expf, expf, f32); math1!(_expl, exp, f64);
 math1!(_exp2, exp2, f64); math1!(_exp2f, exp2f, f32); math1!(_exp2l, exp2, f64);
 math1!(_log, log, f64); math1!(_logf, logf, f32); math1!(_logl, log, f64);
 math1!(_log2, log2, f64); math1!(_log2f, log2f, f32); math1!(_log2l, log2, f64);
+
+
 math1!(_log10, log10, f64); math1!(_log10f, log10f, f32); math1!(_log10l, log10, f64);
 math1!(_ceill, ceil, f64); math1!(_floorl, floor, f64); math1!(_truncl, truncl, f64);
 math1!(_roundl, roundl, f64); math1!(_nearbyintl, nearbyintl, f64); math1!(_rintl, rintl, f64);
@@ -696,3 +698,21 @@ static mut IMG_FUNC_COUNT: usize = 0;
 #[no_mangle] pub static _NSDeviceRGBColorSpace: [u8; 40] = [0; 40];
 #[no_mangle] pub static _NSDeviceWhiteColorSpace: [u8; 40] = [0; 40];
 #[no_mangle] pub static _NSCalibratedRGBColorSpace: [u8; 40] = [0; 40];
+
+#[no_mangle] pub extern "C" fn _pow(x: f64, y: f64) -> f64 { x.powf(y) }
+#[no_mangle] pub extern "C" fn _powf(x: f32, y: f32) -> f32 { x.powf(y) }
+#[no_mangle] pub extern "C" fn _sqrt(x: f64) -> f64 { x.sqrt() }
+#[no_mangle] pub extern "C" fn _sqrtf(x: f32) -> f32 { x.sqrt() }
+#[no_mangle] pub extern "C" fn _cbrt(x: f64) -> f64 { x.cbrt() }
+#[no_mangle] pub extern "C" fn _cbrtf(x: f32) -> f32 { x.cbrt() }
+#[no_mangle] pub extern "C" fn _tan(x: f64) -> f64 { x.tan() }
+#[no_mangle] pub extern "C" fn _tanf(x: f32) -> f32 { x.tan() }
+#[no_mangle] pub extern "C" fn _rint(x: f64) -> f64 { x.round_ties_even() }
+#[no_mangle] pub extern "C" fn _rintf(x: f32) -> f32 { x.round_ties_even() }
+#[no_mangle] pub extern "C" fn _fabs(x: f64) -> f64 { x.abs() }
+#[no_mangle] pub extern "C" fn _fabsf(x: f32) -> f32 { x.abs() }
+#[no_mangle] pub extern "C" fn _floor(x: f64) -> f64 { x.floor() }
+#[no_mangle] pub extern "C" fn _floorf(x: f32) -> f32 { x.floor() }
+#[no_mangle] pub extern "C" fn _ceil(x: f64) -> f64 { x.ceil() }
+#[no_mangle] pub extern "C" fn _ceilf(x: f32) -> f32 { x.ceil() }
+

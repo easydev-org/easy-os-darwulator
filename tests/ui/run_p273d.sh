@@ -11,12 +11,12 @@ out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
 scroll=trans=["1", "auto"] count=2
-guide=["h:leading=5.3021240234375", "v:top=11.05"]
+guide=["h:leading=3.4150390625", "v:top=7.6552734375"]
 tagid=tags=["1", "2"] ids=["second"] drag=["String"] drop=["String"]
 cover=covers=1 texts=["base", "covered"]
 env=transforms=["env"]
 labels=hidden=1 texts=["V"]
-misc=mono=1 img=["large"] acc=["ff0000"] cs=1 onchg=1 dis=1
+misc=mono=1 img=["large"] acc=["ff3b30"] cs=1 onchg=1 dis=1
 misc=unred=true texts=2
 P273D_TEST_DONE
 EXP

@@ -1671,6 +1671,86 @@ public struct PresentationIntent: Hashable, Codable {
 }
 
 open class ProcessInfo: NSObject {
+    public override init() { super.init() }
+    private static let shared = ProcessInfo()
+    public class var processInfo: ProcessInfo { return shared }
+    public var environment: [String: String] {
+        var e: [String: String] = [:]
+        for k in ["HOME", "PATH", "TZ", "TMPDIR", "USER", "LANG", "DW_PROBE_OUT"] {
+            if let v = dw_getenv_c(k) { e[k] = String(cString: v) }
+        }
+        return e
+    }
+    public var arguments: [String] {
+        var out: [String] = []
+        let n = dw_argc()
+        var i: Int32 = 0
+        while i < n { if let a = dw_argv(i) { out.append(String(cString: a)) }; i += 1 }
+        return out
+    }
+    public var processIdentifier: Int32 { return 1 }
+    public var processName: String {
+        get { return arguments.first.map { ($0 as NSString).lastPathComponent } ?? "darwulator" }
+        set { _ = newValue }
+    }
+    public var processorCount: Int { return 1 }
+    public var activeProcessorCount: Int { return 1 }
+    public var physicalMemory: UInt64 { return 8 << 30 }
+    public var systemUptime: TimeInterval { return 1 }
+    public var globallyUniqueString: String { return UUID().uuidString }
+    public var operatingSystemVersionString: String { return "Version 26.0 (darwulator)" }
+    public var operatingSystemVersion: OperatingSystemVersion { return OperatingSystemVersion(majorVersion: 26, minorVersion: 0, patchVersion: 0) }
+    public var userName: String { return "root" }
+    public var fullUserName: String { return "root" }
+    public func isOperatingSystemAtLeast(_ version: OperatingSystemVersion) -> Bool { return true }
+    public var thermalState: ThermalState { return .nominal }
+    public var isLowPowerModeEnabled: Bool { return false }
+    public var isMacCatalystApp: Bool { return false }
+    public var isiOSAppOnMac: Bool { return false }
+    public func operatingSystem() -> Int { return 0 }
+    public func operatingSystemName() -> String { return "macOS" }
+    public var hostName: String { return "localhost" }
+    public class var thermalStateDidChangeNotification: NSNotification.Name { return NSNotification.Name("NSProcessInfoThermalStateDidChangeNotification") }
+    public func performActivity(options: ProcessInfo.ActivityOptions, reason: String, using block: @escaping () -> Void) { block() }
+    final class ActivityToken: NSObject, NSObjectProtocol {}
+    public func beginActivity(options: ProcessInfo.ActivityOptions, reason: String) -> NSObjectProtocol { return ActivityToken() }
+    public func endActivity(_ activity: NSObjectProtocol) {}
+    public func disableAutomaticTermination(_ reason: String) {}
+    public func disableSuddenTermination() {}
+    public func enableAutomaticTermination(_ reason: String) {}
+    public func enableSuddenTermination() {}
+    public var automaticTerminationSupportEnabled: Bool { get { return false } set {} }
+}
+
+
+public extension ProcessInfo {
+    public struct ActivityOptions: OptionSet, Equatable {
+        public let rawValue: UInt64
+        public init(rawValue: UInt64) { self.rawValue = rawValue }
+        public init(_ rawValue: UInt64) { self.rawValue = rawValue }
+        public init() { self.rawValue = 0 }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
+        public init(arrayLiteral elements: Self...) { fatalError() }
+        public func union(_ other: Self) -> Self { fatalError() }
+        public func intersection(_ other: Self) -> Self { fatalError() }
+        public func symmetricDifference(_ other: Self) -> Self { fatalError() }
+        public mutating func formUnion(_ other: Self) { fatalError() }
+        public mutating func formIntersection(_ other: Self) { fatalError() }
+        public mutating func formSymmetricDifference(_ other: Self) { fatalError() }
+        public func contains(_ member: Self) -> Bool { fatalError() }
+        public mutating func insert(_ newMember: Self) -> (inserted: Bool, memberAfterInsert: Self) { fatalError() }
+        public mutating func remove(_ member: Self) -> Self? { fatalError() }
+        public mutating func update(with newMember: Self) -> Self? { fatalError() }
+        public var isEmpty: Bool { fatalError() }
+    }
+
+    public enum ThermalState: Int, Hashable {
+        case critical
+        case fair
+        case nominal
+        case serious
+    }
+
 }
 
 open class Progress: NSObject {
@@ -7070,35 +7150,7 @@ public extension PresentationIntent.TableColumn.Alignment {
 public extension PresentationIntent.TableColumn.Alignment {
 }
 
-public extension ProcessInfo {
-    public struct ActivityOptions: OptionSet, Equatable {
-        public let rawValue: UInt64
-        public init(rawValue: UInt64) { self.rawValue = rawValue }
-        public init(_ rawValue: UInt64) { self.rawValue = rawValue }
-        public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
-        public init(arrayLiteral elements: Self...) { fatalError() }
-        public func union(_ other: Self) -> Self { fatalError() }
-        public func intersection(_ other: Self) -> Self { fatalError() }
-        public func symmetricDifference(_ other: Self) -> Self { fatalError() }
-        public mutating func formUnion(_ other: Self) { fatalError() }
-        public mutating func formIntersection(_ other: Self) { fatalError() }
-        public mutating func formSymmetricDifference(_ other: Self) { fatalError() }
-        public func contains(_ member: Self) -> Bool { fatalError() }
-        public mutating func insert(_ newMember: Self) -> (inserted: Bool, memberAfterInsert: Self) { fatalError() }
-        public mutating func remove(_ member: Self) -> Self? { fatalError() }
-        public mutating func update(with newMember: Self) -> Self? { fatalError() }
-        public var isEmpty: Bool { fatalError() }
-    }
 
-    public enum ThermalState: Int, Hashable {
-        case critical
-        case fair
-        case nominal
-        case serious
-    }
-
-}
 
 public extension Progress {
     public struct FileOperationKind: RawRepresentable, Hashable {
@@ -16030,39 +16082,7 @@ public extension Process {
     public func suspend() -> Bool { fatalError() }
 }
 
-public extension ProcessInfo {
-    public var activeProcessorCount: Int { get { fatalError() } }
-    public var arguments: [String] { get { fatalError() } }
-    public var automaticTerminationSupportEnabled: Bool { get { fatalError() } set { fatalError() } }
-    public func beginActivity(options: ProcessInfo.ActivityOptions, reason: String) -> NSObjectProtocol { fatalError() }
-    public func disableAutomaticTermination(_ reason: String) { fatalError() }
-    public func disableSuddenTermination() { fatalError() }
-    public func enableAutomaticTermination(_ reason: String) { fatalError() }
-    public func enableSuddenTermination() { fatalError() }
-    public func endActivity(_ activity: NSObjectProtocol) { fatalError() }
-    public var environment: [String : String] { get { fatalError() } }
-    public var fullUserName: String { get { fatalError() } }
-    public var globallyUniqueString: String { get { fatalError() } }
-    public var hostName: String { get { fatalError() } }
-    public var isLowPowerModeEnabled: Bool { get { fatalError() } }
-    public var isMacCatalystApp: Bool { get { fatalError() } }
-    public func isOperatingSystemAtLeast(_ version: OperatingSystemVersion) -> Bool { fatalError() }
-    public var isiOSAppOnMac: Bool { get { fatalError() } }
-    public func operatingSystem() -> Int { fatalError() }
-    public func operatingSystemName() -> String { fatalError() }
-    public var operatingSystemVersion: OperatingSystemVersion { get { fatalError() } }
-    public var operatingSystemVersionString: String { get { fatalError() } }
-    public func performActivity(options: ProcessInfo.ActivityOptions, reason: String, using block: @escaping () -> Void) { fatalError() }
-    public var physicalMemory: UInt64 { get { fatalError() } }
-    public var processIdentifier: Int32 { get { fatalError() } }
-    public class var processInfo: ProcessInfo { fatalError() }
-    public var processName: String { get { fatalError() } set { fatalError() } }
-    public var processorCount: Int { get { fatalError() } }
-    public var systemUptime: TimeInterval { get { fatalError() } }
-    public var thermalState: ProcessInfo.ThermalState { get { fatalError() } }
-    public class var thermalStateDidChangeNotification: NSNotification.Name { fatalError() }
-    public var userName: String { get { fatalError() } }
-}
+
 
 public extension ProcessInfo.ActivityOptions {
     public static var animationTrackingEnabled: ProcessInfo.ActivityOptions { fatalError() }

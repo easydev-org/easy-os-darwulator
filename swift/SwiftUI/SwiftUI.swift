@@ -547,24 +547,26 @@ public struct _VariadicView_Children: View {
     }
     public static let black = Color(red: 0, green: 0, blue: 0)
     public static let white = Color(red: 1, green: 1, blue: 1)
-    public static let red = Color(red: 1, green: 0, blue: 0)
-    public static let green = Color(red: 0, green: 1, blue: 0)
-    public static let blue = Color(red: 0, green: 0, blue: 1)
-    public static let yellow = Color(red: 1, green: 1, blue: 0)
-    public static let orange = Color(red: 1, green: 0.5, blue: 0)
-    public static let purple = Color(red: 0.5, green: 0, blue: 0.5)
-    public static let pink = Color(red: 1, green: 0.176, blue: 0.333)
-    public static let brown = Color(red: 0.6, green: 0.4, blue: 0.2)
-    public static let indigo = Color(red: 0.345, green: 0.337, blue: 0.839)
-    public static let mint = Color(red: 0, green: 0.78, blue: 0.745)
-    public static let teal = Color(red: 0.353, green: 0.784, blue: 0.98)
-    public static let cyan = Color(red: 0.196, green: 0.678, blue: 0.902)
-    public static let gray = Color(red: 0.5, green: 0.5, blue: 0.5)
+    // Apple semantic system colors (sRGB, light appearance) — measured from
+    // the real macOS 14 SwiftUI golden (tests/swiftui_vm/golden/).
+    public static let red = Color(red: 1.0, green: 59.0 / 255.0, blue: 48.0 / 255.0)
+    public static let green = Color(red: 40.0 / 255.0, green: 205.0 / 255.0, blue: 65.0 / 255.0)
+    public static let blue = Color(red: 0.0, green: 122.0 / 255.0, blue: 1.0)
+    public static let yellow = Color(red: 1.0, green: 204.0 / 255.0, blue: 0.0)
+    public static let orange = Color(red: 1.0, green: 149.0 / 255.0, blue: 0.0)
+    public static let purple = Color(red: 175.0 / 255.0, green: 82.0 / 255.0, blue: 222.0 / 255.0)
+    public static let pink = Color(red: 1.0, green: 45.0 / 255.0, blue: 85.0 / 255.0)
+    public static let brown = Color(red: 162.0 / 255.0, green: 132.0 / 255.0, blue: 94.0 / 255.0)
+    public static let indigo = Color(red: 88.0 / 255.0, green: 86.0 / 255.0, blue: 214.0 / 255.0)
+    public static let mint = Color(red: 0.0, green: 199.0 / 255.0, blue: 190.0 / 255.0)
+    public static let teal = Color(red: 48.0 / 255.0, green: 176.0 / 255.0, blue: 199.0 / 255.0)
+    public static let cyan = Color(red: 50.0 / 255.0, green: 173.0 / 255.0, blue: 230.0 / 255.0)
+    public static let gray = Color(red: 142.0 / 255.0, green: 142.0 / 255.0, blue: 147.0 / 255.0)
     public static let darkGray = Color(red: 0.33, green: 0.33, blue: 0.33)
     public static let lightGray = Color(red: 0.66, green: 0.66, blue: 0.66)
     public static let clear = Color(red: 0, green: 0, blue: 0, opacity: 0)
     public static let primary = Color(red: 0, green: 0, blue: 0)
-    public static let secondary = Color(red: 0.4, green: 0.4, blue: 0.4)
+    public static let secondary = Color(red: 0.5, green: 0.5, blue: 0.5)
     public static let accentColor = Color(red: 0, green: 0.478, blue: 1)
     public static let primaryLabel = Color(red: 0, green: 0, blue: 0)
     public static let secondaryLabel = Color(red: 0.4, green: 0.4, blue: 0.4)
@@ -734,7 +736,7 @@ public struct _VariadicView_Children: View {
     public static let title2 = Font(size: 22, weight: .regular)
     public static let title3 = Font(size: 20, weight: .regular)
     public static let headline = Font(size: 17, weight: .semibold)
-    public static let body = Font(size: 17, weight: .regular)
+    public static let body = Font(size: 13, weight: .regular)
     public static let callout = Font(size: 16, weight: .regular)
     public static let subheadline = Font(size: 15, weight: .regular)
     public static let footnote = Font(size: 13, weight: .regular)
@@ -4395,7 +4397,7 @@ public struct _RenderStats {
 }
 
 struct _Env {
-    var fontSize: CGFloat = 17
+    var fontSize: CGFloat = 13
     var fontWeight: Font.Weight = .regular
     var weightExplicit: Bool = false
     var foreground: Color = Color(red: 0, green: 0, blue: 0)
@@ -4464,6 +4466,10 @@ func _swCGColor(_ hex: String) -> CGColor {
 @_silgen_name("_dwObservationIsTracking")
 func _dwObservationIsTrackingRaw() -> Bool
 func _dwObservationIsTrackingPublic() -> Bool { return _dwObservationIsTrackingRaw() }
+
+func _swTextLineHeight(_ fontSize: CGFloat) -> CGFloat {
+    return CGTextAscent(fontSize) + CGTextDescent(fontSize)
+}
 
 func _swTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat {
     return CGTextWidth(text, fontSize)
@@ -4592,6 +4598,20 @@ public final class _SwiftUIRenderer {
         })
         stats.observationTracked = true
         return node
+    }
+
+    /// Measure the view's ideal (unspecified-proposal) size without drawing.
+    public func measureIdeal<V: View>(_ view: V) -> CGSize {
+        _resetStats()
+        observationInvalidated = false
+        _dwStateStore.removeAll()
+        _dwStateCaptureActive = true
+        _dwStateCaptureIndex = 0
+        let node = buildTree(view)
+        _dwStateCaptureActive = false
+        var env = _Env()
+        env.envValues = EnvironmentValues.current
+        return _measure(node, proposed: CGSize(width: -1, height: -1), env: env)
     }
 
     /// Render a root view into a bitmap CGContext.
@@ -4765,9 +4785,9 @@ public final class _SwiftUIRenderer {
             if env.minScale < 1 && pw >= 0 && pw > 0 && natural > pw {
                 let sc = max(env.minScale, pw / natural)
                 let ss = size * sc
-                return CGSize(width: min(_swTextWidth(t, ss), pw), height: ss * 1.3)
+                return CGSize(width: min(_swTextWidth(t, ss), pw), height: _swTextLineHeight(ss))
             }
-            let lineH = size * 1.3
+            let lineH = _swTextLineHeight(size)
             if t.contains("\n") {
                 let lines = t.split(separator: "\n", omittingEmptySubsequences: false)
                 let widest = lines.map { _swTextWidth(String($0), size) }.max() ?? 0
@@ -4876,7 +4896,8 @@ public final class _SwiftUIRenderer {
             let label = n.children.first
             var ls = CGSize(width: 60, height: 20)
             if let l = label { ls = _measure(l, proposed: CGSize(width: -1, height: -1), env: env) }
-            return CGSize(width: max(80, ls.width + 24), height: max(32, ls.height + 12))
+            // macOS default button style is a bezel-less label (no min box).
+            return CGSize(width: ls.width, height: ls.height)
         case "Toggle":
             let label = n.children.first
             var lw: CGFloat = 0, lh: CGFloat = 0
@@ -5611,8 +5632,8 @@ public final class _SwiftUIRenderer {
             let label = n.children.first ?? _VNode(kind: "Empty")
             let title = _labelText(label)
             stats.buttons.append(title)
-            ctx.setFillColor(_swCGColor("007aff"))
-            ctx.fillRoundedRect(rect, cornerRadius: 6)
+            // macOS default button style: plain label tinted with the accent
+            // color (no filled background).
             let ls = _measure(label, proposed: CGSize(width: -1, height: -1), env: env)
             var lenv = env
             lenv.foreground = Color.white
@@ -6818,7 +6839,7 @@ public final class _SwiftUIRenderer {
             n.childRects = [rect]
             // A flexible background (Color/Gradient/Shape) fills the modified
             // view's bounds; other backgrounds are laid out at their measured size.
-            let bgSize = _measure(bgNode, proposed: CGSize(width: -1, height: -1), env: env)
+            let bgSize = _measure(bgNode, proposed: rect.size, env: env)
             let bgFlexible = _isWidthFlexible(bgNode) || _isHeightFlexible(bgNode)
             let bgAlign = _dwParseAlign(m.args["align"])
             let bgRect = bgFlexible ? br : CGRect(origin: _alignOrigin(bgAlign, child: bgSize, in: br), size: bgSize)
@@ -6829,6 +6850,8 @@ public final class _SwiftUIRenderer {
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             let ov = m.builder?() ?? _VNode(kind: "Empty")
+            // Overlay content is proposed the base view's size: a flexible child
+            // (Color/Rectangle) fills it, a fixed one (frame) keeps its size.
             let os = _measure(ov, proposed: rect.size, env: env)
             let align = _dwParseAlign(m.args["align"])
             let cr = CGRect(origin: _alignOrigin(align, child: os, in: rect), size: os)

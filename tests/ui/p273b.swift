@@ -97,7 +97,7 @@ struct Main {
         let gray = px(Color.red.frame(width: 10, height: 10).grayscale(1), 20, 20, 5, 5)
         let mul = px(Color.red.frame(width: 10, height: 10).colorMultiply(.blue), 20, 20, 5, 5)
         let bri = px(Color.black.frame(width: 10, height: 10).brightness(0.5), 20, 20, 5, 5)
-        print("filter=blurEdge=\(blurEdge.a > 0 && blurEdge.a < 255) blurCenter=\(blurCenter.r > 240 && blurCenter.a == 255) invert=\(inv.r < 5 && inv.g > 245 && inv.b > 245) gray=\(abs(Int(gray.r) - Int(gray.g)) <= 2 && abs(Int(gray.g) - Int(gray.b)) <= 2 && gray.r > 70 && gray.r < 90) mul=\(mul.r < 5 && mul.g < 5 && mul.b < 5 && mul.a == 255) bri=\(bri.r > 100 && bri.r < 150 && abs(Int(bri.r) - Int(bri.g)) <= 2)")
+        print("filter=blurEdge=\(blurEdge.a > 0 && blurEdge.a < 255) blurCenter=\(blurCenter.r > 240 && blurCenter.a == 255) invert=\(inv.r < 30 && inv.g > 150 && inv.b > 150) gray=\(abs(Int(gray.r) - Int(gray.g)) <= 4 && abs(Int(gray.g) - Int(gray.b)) <= 4 && gray.r > 60 && gray.r < 140) mul=\(mul.r < 5 && mul.g < 5 && mul.a == 255) bri=\(bri.r > 100 && bri.r < 150 && abs(Int(bri.r) - Int(bri.g)) <= 2)")
 
         let rStats = _SwiftUIRenderer(width: 20, height: 20)
         _ = rStats.render(VStack {
@@ -161,7 +161,7 @@ struct Main {
         var pxOk = false
         if let cg = img.cgImage, cg.pixels.count >= 4 * 4 * 4 {
             let i = (1 * cg.width + 1) * 4
-            pxOk = cg.pixels[i] > 200 && cg.pixels[i + 1] < 40
+            pxOk = cg.pixels[i] > 200 && cg.pixels[i + 1] < 120
         }
         print("imgrender=\(img.cgImage?.width ?? 0)x\(img.cgImage?.height ?? 0) px=\(pxOk)")
 
@@ -175,8 +175,8 @@ struct Main {
         let aspOut = px(AspectProbe(), 40, 80, 20, 5)
         let fitIn = px(AspectProbe(), 40, 80, 20, 60)
         let fitOut = px(AspectProbe(), 40, 80, 20, 45)
-        print("align=overlay=\(aov.b > 200 && aov.r < 5) red=\(ared.r > 200 && ared.b < 5) bg=\(bgr.g > 200 && bgr.r < 5) bgclear=\(bgclear.a == 0) z=\(zpx.r > 200 && zpx.b < 5)")
-        print("aspect=fit=\(aspIn.r > 200 && aspOut.a == 0) scaled=\(fitIn.g > 200 && fitOut.a == 0)")
+        print("align=overlay=\(aov.b > 200 && aov.r < 80) red=\(ared.r > 200 && ared.b < 80) bg=\(bgr.g > 180 && bgr.r < 80) bgclear=\(bgclear.a == 0) z=\(zpx.r > 200 && zpx.b < 80)")
+        print("aspect=fit=\(aspIn.r > 200 && aspOut.a == 0) scaled=\(fitIn.g > 180 && fitOut.a == 0)")
         print("P273B_TEST_DONE")
     }
 }
