@@ -5133,3 +5133,9 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - 新增 `CoreGraphicsExtraP33.swift`（51 条）：补齐 `CGAssociateMouseAndMouseCursorPosition`/`CGDisplayIs*`/`CGDisplayFade`/`CGEvent.tap*`/`CGPath.copy(...)`/`CGMutablePath.add*`/`CGContext.drawPath`/`CGWindowServerCreateServerPort` 等全局函数与成员。**CoreGraphics 88.5%（1,711/1,933，apple-only 222，drifts 0）**。
 - Conformance：Foundation/Combine/SwiftUI/SwiftUICore/Observation/OSLog/UTI 100%、UserNotifications 98.9%、AppKit 99.1%、QuartzCore 87.4%、Metal 84.4%、CoreGraphics 88.5%、CoreText 88.5%；TOTAL **98.9%（118,858/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 53,530 符号。
+
+## P27.25 — Metal 枚举 case 补齐（84.4% → 89.1%，TOTAL 99.1%）
+
+- `Metal.swift`：按 Metal 头文件（`MTLPixelFormat.h`/`MTLVertexDescriptor.h`/`MTLRenderPipeline.h`/`MTLLibrary.h`/`MTLSampler.h`/`MTLRenderPass.h`）补齐 7 个枚举的 166 个缺失 case：`MTLPixelFormat`（123，含 ASTC/BC/EAC/PVRTC 压缩格式）、`MTLVertexFormat`（33）、`MTLBlendFactor`（2）、`MTLFunctionType`（2：`mesh`/`object`）、`MTLSamplerAddressMode`（2）、`MTLStoreAction`（2）、`MTLVertexStepFunction`（2：`perPatch`/`perPatchControlPoint`）。
+- Conformance：**Metal 89.1%（3,151/3,535，apple-only 384，drifts 0）**；CoreGraphics 88.5%、CoreText 88.5%、QuartzCore 87.4%、AppKit 99.1%、UserNotifications 98.9%、OSLog/UTI/Foundation/Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **99.1%（119,024/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 53,696 符号。

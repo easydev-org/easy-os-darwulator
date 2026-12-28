@@ -85,6 +85,129 @@ public enum MTLPixelFormat: UInt {
     public var isDepthFormat: Bool {
         return self == .depth32Float || self == .depth32Float_stencil8 || self == .depth24Unorm_stencil8
     }
+    case a1bgr5Unorm = 41
+    case abgr4Unorm = 42
+    case astc_10x10_hdr = 234
+    case astc_10x10_ldr = 216
+    case astc_10x10_srgb = 198
+    case astc_10x5_hdr = 231
+    case astc_10x5_ldr = 213
+    case astc_10x5_srgb = 195
+    case astc_10x6_hdr = 232
+    case astc_10x6_ldr = 214
+    case astc_10x6_srgb = 196
+    case astc_10x8_hdr = 233
+    case astc_10x8_ldr = 215
+    case astc_10x8_srgb = 197
+    case astc_12x10_hdr = 235
+    case astc_12x10_ldr = 217
+    case astc_12x10_srgb = 199
+    case astc_12x12_hdr = 236
+    case astc_12x12_ldr = 218
+    case astc_12x12_srgb = 200
+    case astc_4x4_hdr = 222
+    case astc_4x4_ldr = 204
+    case astc_4x4_srgb = 186
+    case astc_5x4_hdr = 223
+    case astc_5x4_ldr = 205
+    case astc_5x4_srgb = 187
+    case astc_5x5_hdr = 224
+    case astc_5x5_ldr = 206
+    case astc_5x5_srgb = 188
+    case astc_6x5_hdr = 225
+    case astc_6x5_ldr = 207
+    case astc_6x5_srgb = 189
+    case astc_6x6_hdr = 226
+    case astc_6x6_ldr = 208
+    case astc_6x6_srgb = 190
+    case astc_8x5_hdr = 228
+    case astc_8x5_ldr = 210
+    case astc_8x5_srgb = 192
+    case astc_8x6_hdr = 229
+    case astc_8x6_ldr = 211
+    case astc_8x6_srgb = 193
+    case astc_8x8_hdr = 230
+    case astc_8x8_ldr = 212
+    case astc_8x8_srgb = 194
+    case b5g6r5Unorm = 40
+    case bc1_rgba = 130
+    case bc1_rgba_srgb = 131
+    case bc2_rgba = 132
+    case bc2_rgba_srgb = 133
+    case bc3_rgba = 134
+    case bc3_rgba_srgb = 135
+    case bc4_rSnorm = 141
+    case bc4_rUnorm = 140
+    case bc5_rgSnorm = 143
+    case bc5_rgUnorm = 142
+    case bc6H_rgbFloat = 150
+    case bc6H_rgbuFloat = 151
+    case bc7_rgbaUnorm = 152
+    case bc7_rgbaUnorm_srgb = 153
+    case bgr10_xr = 554
+    case bgr10_xr_srgb = 555
+    case bgr10a2Unorm = 94
+    case bgr5A1Unorm = 43
+    case bgra10_xr = 552
+    case bgra10_xr_srgb = 553
+    case bgrg422 = 241
+    case depth16Unorm = 250
+    case eac_r11Snorm = 172
+    case eac_r11Unorm = 170
+    case eac_rg11Snorm = 176
+    case eac_rg11Unorm = 174
+    case eac_rgba8 = 178
+    case eac_rgba8_srgb = 179
+    case etc2_rgb8 = 180
+    case etc2_rgb8_srgb = 181
+    case etc2_rgb8a1 = 182
+    case etc2_rgb8a1_srgb = 183
+    case gbgr422 = 240
+    case pvrtc_rgb_2bpp = 160
+    case pvrtc_rgb_2bpp_srgb = 161
+    case pvrtc_rgb_4bpp = 162
+    case pvrtc_rgb_4bpp_srgb = 163
+    case pvrtc_rgba_2bpp = 164
+    case pvrtc_rgba_2bpp_srgb = 165
+    case pvrtc_rgba_4bpp = 166
+    case pvrtc_rgba_4bpp_srgb = 167
+    case r16Sint = 24
+    case r16Snorm = 22
+    case r16Uint = 23
+    case r16Unorm = 20
+    case r32Sint = 54
+    case r32Uint = 53
+    case r8Sint = 14
+    case r8Snorm = 12
+    case r8Uint = 13
+    case r8Unorm_srgb = 11
+    case rg11b10Float = 92
+    case rg16Float = 65
+    case rg16Sint = 64
+    case rg16Snorm = 62
+    case rg16Uint = 63
+    case rg16Unorm = 60
+    case rg32Float = 105
+    case rg32Sint = 104
+    case rg32Uint = 103
+    case rg8Sint = 34
+    case rg8Snorm = 32
+    case rg8Uint = 33
+    case rg8Unorm = 30
+    case rg8Unorm_srgb = 31
+    case rgb10a2Uint = 91
+    case rgb10a2Unorm = 90
+    case rgb9e5Float = 93
+    case rgba16Sint = 114
+    case rgba16Snorm = 112
+    case rgba16Uint = 113
+    case rgba16Unorm = 110
+    case rgba32Sint = 124
+    case rgba32Uint = 123
+    case rgba8Sint = 74
+    case rgba8Uint = 73
+    case x24_stencil8 = 262
+    case x32_stencil8 = 261
 }
 
 public enum MTLTextureType: UInt {
@@ -121,8 +244,44 @@ public enum MTLVertexFormat: UInt {
         default: return 0
         }
     }
+    case char = 46
+    case char2 = 47
+    case char2Normalized = 48
+    case char3 = 49
+    case char3Normalized = 50
+    case char4 = 51
+    case char4Normalized = 52
+    case charNormalized = 53
+    case floatRG11B10 = 54
+    case floatRGB9E5 = 55
+    case int1010102Normalized = 40
+    case short = 56
+    case short2 = 16
+    case short2Normalized = 22
+    case short3 = 17
+    case short3Normalized = 23
+    case short4 = 18
+    case short4Normalized = 24
+    case shortNormalized = 57
+    case uchar2Normalized = 58
+    case uchar3Normalized = 59
+    case uchar4Normalized = 60
+    case uchar4Normalized_bgra = 42
+    case ucharNormalized = 61
+    case uint1010102Normalized = 41
+    case ushort = 62
+    case ushort2 = 13
+    case ushort2Normalized = 19
+    case ushort3 = 14
+    case ushort3Normalized = 20
+    case ushort4 = 15
+    case ushort4Normalized = 21
+    case ushortNormalized = 63
 }
-public enum MTLVertexStepFunction: UInt { case constant = 0, perVertex = 1, perInstance = 2 }
+public enum MTLVertexStepFunction: UInt { case constant = 0, perVertex = 1, perInstance = 2 
+    case perPatch = 3
+    case perPatchControlPoint = 4
+}
 public struct MTLVertexBufferLayoutDescriptor: Equatable {
     public var stride: Int = 0
     public var stepFunction: MTLVertexStepFunction = .perVertex
@@ -163,12 +322,17 @@ public enum MTLIndexType: UInt { case uint16 = 0, uint32 = 1 }
 public enum MTLCullMode: UInt { case none = 0, front = 1, back = 2 }
 public enum MTLWinding: UInt { case clockwise = 0, counterClockwise = 1 }
 public enum MTLLoadAction: UInt { case dontCare = 0, load = 1, clear = 2 }
-public enum MTLStoreAction: UInt { case dontCare = 0, store = 1, multisampleResolve = 2, storeAndMultisampleResolve = 3 }
+public enum MTLStoreAction: UInt { case dontCare = 0, store = 1, multisampleResolve = 2, storeAndMultisampleResolve = 3 
+    case customSampleDepthStore = 5
+    case unknown = 4
+}
 public enum MTLBlendFactor: UInt {
     case zero = 0, one = 1, sourceColor = 2, oneMinusSourceColor = 3, sourceAlpha = 4, oneMinusSourceAlpha = 5
     case destinationColor = 6, oneMinusDestinationColor = 7, destinationAlpha = 8, oneMinusDestinationAlpha = 9
     case sourceAlphaSaturated = 10, blendColor = 11, oneMinusBlendColor = 12, blendAlpha = 13, oneMinusBlendAlpha = 14
     case source1Color = 15, oneMinusSource1Color = 16
+    case oneMinusSource1Alpha = 18
+    case source1Alpha = 17
 }
 public enum MTLBlendOperation: UInt { case add = 0, subtract = 1, reverseSubtract = 2, min = 3, max = 4 }
 public struct MTLColorWriteMask: OptionSet {
@@ -204,7 +368,10 @@ public final class MTLDepthStencilDescriptor {
 public struct MTLFunctionConstant {
     public var name: String; public var type: UInt; public var index: Int; public var required: Bool
 }
-public enum MTLFunctionType: UInt { case vertex = 1, fragment = 2, kernel = 3, visible = 4, intersection = 5 }
+public enum MTLFunctionType: UInt { case vertex = 1, fragment = 2, kernel = 3, visible = 4, intersection = 5 
+    case mesh = 7
+    case object = 8
+}
 
 public struct _DWShaderInfo {
     public var kind: String          // "vertex" | "fragment" | "kernel"
@@ -690,7 +857,10 @@ public final class MTLTexture: NSObject {
 
 public enum MTLSamplerMinMagFilter: UInt { case nearest = 0, linear = 1 }
 public enum MTLSamplerMipFilter: UInt { case notMipmapped = 0, nearest = 1, linear = 2 }
-public enum MTLSamplerAddressMode: UInt { case clampToEdge = 0, mirrorClampToEdge = 1, repeatMode = 2, mirrorRepeat = 3, clampToZero = 4 }
+public enum MTLSamplerAddressMode: UInt { case clampToEdge = 0, mirrorClampToEdge = 1, repeatMode = 2, mirrorRepeat = 3, clampToZero = 4 
+    case clampToBorderColor = 5
+    case `repeat` = 6
+}
 public final class MTLSamplerDescriptor: NSObject {
     public var minFilter: MTLSamplerMinMagFilter = .nearest
     public var magFilter: MTLSamplerMinMagFilter = .nearest

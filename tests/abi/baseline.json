@@ -385400,6 +385400,15 @@
     "sourceColor"
    ]
   },
+  "s:5Metal14MTLBlendFactorO12source1AlphayA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case source1Alpha",
+   "title": [
+    "MTLBlendFactor",
+    "source1Alpha"
+   ]
+  },
   "s:5Metal14MTLBlendFactorO12source1ColoryA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -385461,6 +385470,15 @@
    "title": [
     "MTLBlendFactor",
     "oneMinusSourceColor"
+   ]
+  },
+  "s:5Metal14MTLBlendFactorO20oneMinusSource1AlphayA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case oneMinusSource1Alpha",
+   "title": [
+    "MTLBlendFactor",
+    "oneMinusSource1Alpha"
    ]
   },
   "s:5Metal14MTLBlendFactorO20oneMinusSource1ColoryA2CmF": {
@@ -385649,6 +385667,33 @@
     "isDepthFormat"
    ]
   },
+  "s:5Metal14MTLPixelFormatO10abgr4UnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case abgr4Unorm",
+   "title": [
+    "MTLPixelFormat",
+    "abgr4Unorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO10bc4_rSnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc4_rSnorm",
+   "title": [
+    "MTLPixelFormat",
+    "bc4_rSnorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO10bc4_rUnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc4_rUnorm",
+   "title": [
+    "MTLPixelFormat",
+    "bc4_rUnorm"
+   ]
+  },
   "s:5Metal14MTLPixelFormatO10bgra8UnormyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -385656,6 +385701,42 @@
    "title": [
     "MTLPixelFormat",
     "bgra8Unorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO10rgba16SintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rgba16Sint",
+   "title": [
+    "MTLPixelFormat",
+    "rgba16Sint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO10rgba16UintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rgba16Uint",
+   "title": [
+    "MTLPixelFormat",
+    "rgba16Uint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO10rgba32SintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rgba32Sint",
+   "title": [
+    "MTLPixelFormat",
+    "rgba32Sint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO10rgba32UintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rgba32Uint",
+   "title": [
+    "MTLPixelFormat",
+    "rgba32Uint"
    ]
   },
   "s:5Metal14MTLPixelFormatO10rgba8SnormyA2CmF": {
@@ -385676,6 +385757,78 @@
     "rgba8Unorm"
    ]
   },
+  "s:5Metal14MTLPixelFormatO11a1bgr5UnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case a1bgr5Unorm",
+   "title": [
+    "MTLPixelFormat",
+    "a1bgr5Unorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO11b5g6r5UnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case b5g6r5Unorm",
+   "title": [
+    "MTLPixelFormat",
+    "b5g6r5Unorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO11bc5_rgSnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc5_rgSnorm",
+   "title": [
+    "MTLPixelFormat",
+    "bc5_rgSnorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO11bc5_rgUnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc5_rgUnorm",
+   "title": [
+    "MTLPixelFormat",
+    "bc5_rgUnorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO11bgr5A1UnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bgr5A1Unorm",
+   "title": [
+    "MTLPixelFormat",
+    "bgr5A1Unorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO11etc2_rgb8a1yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case etc2_rgb8a1",
+   "title": [
+    "MTLPixelFormat",
+    "etc2_rgb8a1"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO11rgb10a2UintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rgb10a2Uint",
+   "title": [
+    "MTLPixelFormat",
+    "rgb10a2Uint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO11rgb9e5FloatyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rgb9e5Float",
+   "title": [
+    "MTLPixelFormat",
+    "rgb9e5Float"
+   ]
+  },
   "s:5Metal14MTLPixelFormatO11rgba16FloatyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -385683,6 +385836,24 @@
    "title": [
     "MTLPixelFormat",
     "rgba16Float"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO11rgba16SnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rgba16Snorm",
+   "title": [
+    "MTLPixelFormat",
+    "rgba16Snorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO11rgba16UnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rgba16Unorm",
+   "title": [
+    "MTLPixelFormat",
+    "rgba16Unorm"
    ]
   },
   "s:5Metal14MTLPixelFormatO11rgba32FloatyA2CmF": {
@@ -385694,6 +385865,168 @@
     "rgba32Float"
    ]
   },
+  "s:5Metal14MTLPixelFormatO12astc_4x4_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_4x4_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_4x4_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_4x4_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_4x4_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_4x4_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_5x4_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_5x4_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_5x4_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_5x4_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_5x4_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_5x4_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_5x5_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_5x5_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_5x5_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_5x5_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_5x5_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_5x5_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_6x5_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_6x5_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_6x5_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_6x5_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_6x5_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_6x5_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_6x6_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_6x6_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_6x6_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_6x6_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_6x6_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_6x6_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_8x5_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_8x5_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_8x5_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_8x5_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_8x5_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_8x5_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_8x6_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_8x6_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_8x6_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_8x6_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_8x6_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_8x6_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_8x8_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_8x8_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_8x8_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12astc_8x8_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_8x8_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_8x8_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12bgr10a2UnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bgr10a2Unorm",
+   "title": [
+    "MTLPixelFormat",
+    "bgr10a2Unorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12depth16UnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case depth16Unorm",
+   "title": [
+    "MTLPixelFormat",
+    "depth16Unorm"
+   ]
+  },
   "s:5Metal14MTLPixelFormatO12depth32FloatyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -385701,6 +386034,249 @@
    "title": [
     "MTLPixelFormat",
     "depth32Float"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12eac_r11SnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case eac_r11Snorm",
+   "title": [
+    "MTLPixelFormat",
+    "eac_r11Snorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12eac_r11UnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case eac_r11Unorm",
+   "title": [
+    "MTLPixelFormat",
+    "eac_r11Unorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12r8Unorm_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case r8Unorm_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "r8Unorm_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12rg11b10FloatyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg11b10Float",
+   "title": [
+    "MTLPixelFormat",
+    "rg11b10Float"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12rgb10a2UnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rgb10a2Unorm",
+   "title": [
+    "MTLPixelFormat",
+    "rgb10a2Unorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12x24_stencil8yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case x24_stencil8",
+   "title": [
+    "MTLPixelFormat",
+    "x24_stencil8"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO12x32_stencil8yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case x32_stencil8",
+   "title": [
+    "MTLPixelFormat",
+    "x32_stencil8"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_10x5_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_10x5_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_10x5_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_10x5_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_10x5_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_10x5_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_10x6_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_10x6_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_10x6_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_10x6_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_10x6_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_10x6_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_10x8_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_10x8_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_10x8_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_10x8_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_10x8_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_10x8_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_4x4_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_4x4_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_4x4_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_5x4_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_5x4_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_5x4_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_5x5_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_5x5_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_5x5_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_6x5_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_6x5_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_6x5_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_6x6_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_6x6_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_6x6_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_8x5_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_8x5_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_8x5_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_8x6_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_8x6_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_8x6_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13astc_8x8_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_8x8_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_8x8_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13bc1_rgba_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc1_rgba_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "bc1_rgba_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13bc2_rgba_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc2_rgba_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "bc2_rgba_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13bc3_rgba_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc3_rgba_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "bc3_rgba_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13bc6H_rgbFloatyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc6H_rgbFloat",
+   "title": [
+    "MTLPixelFormat",
+    "bc6H_rgbFloat"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13bc7_rgbaUnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc7_rgbaUnorm",
+   "title": [
+    "MTLPixelFormat",
+    "bc7_rgbaUnorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13bgr10_xr_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bgr10_xr_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "bgr10_xr_srgb"
    ]
   },
   "s:5Metal14MTLPixelFormatO13bytesPerPixelSivp": {
@@ -385712,6 +386288,195 @@
     "bytesPerPixel"
    ]
   },
+  "s:5Metal14MTLPixelFormatO13eac_rg11SnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case eac_rg11Snorm",
+   "title": [
+    "MTLPixelFormat",
+    "eac_rg11Snorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13eac_rg11UnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case eac_rg11Unorm",
+   "title": [
+    "MTLPixelFormat",
+    "eac_rg11Unorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO13rg8Unorm_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg8Unorm_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "rg8Unorm_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14astc_10x10_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_10x10_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_10x10_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14astc_10x10_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_10x10_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_10x10_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14astc_10x5_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_10x5_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_10x5_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14astc_10x6_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_10x6_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_10x6_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14astc_10x8_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_10x8_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_10x8_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14astc_12x10_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_12x10_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_12x10_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14astc_12x10_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_12x10_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_12x10_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14astc_12x12_hdryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_12x12_hdr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_12x12_hdr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14astc_12x12_ldryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_12x12_ldr",
+   "title": [
+    "MTLPixelFormat",
+    "astc_12x12_ldr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14bc6H_rgbuFloatyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc6H_rgbuFloat",
+   "title": [
+    "MTLPixelFormat",
+    "bc6H_rgbuFloat"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14bgra10_xr_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bgra10_xr_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "bgra10_xr_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14eac_rgba8_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case eac_rgba8_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "eac_rgba8_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14etc2_rgb8_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case etc2_rgb8_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "etc2_rgb8_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14pvrtc_rgb_2bppyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case pvrtc_rgb_2bpp",
+   "title": [
+    "MTLPixelFormat",
+    "pvrtc_rgb_2bpp"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO14pvrtc_rgb_4bppyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case pvrtc_rgb_4bpp",
+   "title": [
+    "MTLPixelFormat",
+    "pvrtc_rgb_4bpp"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO15astc_10x10_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_10x10_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_10x10_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO15astc_12x10_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_12x10_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_12x10_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO15astc_12x12_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case astc_12x12_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "astc_12x12_srgb"
+   ]
+  },
   "s:5Metal14MTLPixelFormatO15bgra8Unorm_srgbyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -385721,6 +386486,24 @@
     "bgra8Unorm_srgb"
    ]
   },
+  "s:5Metal14MTLPixelFormatO15pvrtc_rgba_2bppyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case pvrtc_rgba_2bpp",
+   "title": [
+    "MTLPixelFormat",
+    "pvrtc_rgba_2bpp"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO15pvrtc_rgba_4bppyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case pvrtc_rgba_4bpp",
+   "title": [
+    "MTLPixelFormat",
+    "pvrtc_rgba_4bpp"
+   ]
+  },
   "s:5Metal14MTLPixelFormatO15rgba8Unorm_srgbyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -385728,6 +386511,60 @@
    "title": [
     "MTLPixelFormat",
     "rgba8Unorm_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO16etc2_rgb8a1_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case etc2_rgb8a1_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "etc2_rgb8a1_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO18bc7_rgbaUnorm_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc7_rgbaUnorm_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "bc7_rgbaUnorm_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO19pvrtc_rgb_2bpp_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case pvrtc_rgb_2bpp_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "pvrtc_rgb_2bpp_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO19pvrtc_rgb_4bpp_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case pvrtc_rgb_4bpp_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "pvrtc_rgb_4bpp_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO20pvrtc_rgba_2bpp_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case pvrtc_rgba_2bpp_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "pvrtc_rgba_2bpp_srgb"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO20pvrtc_rgba_4bpp_srgbyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case pvrtc_rgba_4bpp_srgb",
+   "title": [
+    "MTLPixelFormat",
+    "pvrtc_rgba_4bpp_srgb"
    ]
   },
   "s:5Metal14MTLPixelFormatO21depth24Unorm_stencil8yA2CmF": {
@@ -385748,6 +386585,24 @@
     "depth32Float_stencil8"
    ]
   },
+  "s:5Metal14MTLPixelFormatO6r8SintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case r8Sint",
+   "title": [
+    "MTLPixelFormat",
+    "r8Sint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO6r8UintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case r8Uint",
+   "title": [
+    "MTLPixelFormat",
+    "r8Uint"
+   ]
+  },
   "s:5Metal14MTLPixelFormatO7a8UnormyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -385755,6 +386610,24 @@
    "title": [
     "MTLPixelFormat",
     "a8Unorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO7bgrg422yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bgrg422",
+   "title": [
+    "MTLPixelFormat",
+    "bgrg422"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO7gbgr422yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case gbgr422",
+   "title": [
+    "MTLPixelFormat",
+    "gbgr422"
    ]
   },
   "s:5Metal14MTLPixelFormatO7invalidyA2CmF": {
@@ -385766,6 +386639,51 @@
     "invalid"
    ]
   },
+  "s:5Metal14MTLPixelFormatO7r16SintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case r16Sint",
+   "title": [
+    "MTLPixelFormat",
+    "r16Sint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO7r16UintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case r16Uint",
+   "title": [
+    "MTLPixelFormat",
+    "r16Uint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO7r32SintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case r32Sint",
+   "title": [
+    "MTLPixelFormat",
+    "r32Sint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO7r32UintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case r32Uint",
+   "title": [
+    "MTLPixelFormat",
+    "r32Uint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO7r8SnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case r8Snorm",
+   "title": [
+    "MTLPixelFormat",
+    "r8Snorm"
+   ]
+  },
   "s:5Metal14MTLPixelFormatO7r8UnormyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -385775,6 +386693,60 @@
     "r8Unorm"
    ]
   },
+  "s:5Metal14MTLPixelFormatO7rg8SintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg8Sint",
+   "title": [
+    "MTLPixelFormat",
+    "rg8Sint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO7rg8UintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg8Uint",
+   "title": [
+    "MTLPixelFormat",
+    "rg8Uint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO8bc1_rgbayA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc1_rgba",
+   "title": [
+    "MTLPixelFormat",
+    "bc1_rgba"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO8bc2_rgbayA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc2_rgba",
+   "title": [
+    "MTLPixelFormat",
+    "bc2_rgba"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO8bc3_rgbayA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bc3_rgba",
+   "title": [
+    "MTLPixelFormat",
+    "bc3_rgba"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO8bgr10_xryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bgr10_xr",
+   "title": [
+    "MTLPixelFormat",
+    "bgr10_xr"
+   ]
+  },
   "s:5Metal14MTLPixelFormatO8r16FloatyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -385782,6 +386754,24 @@
    "title": [
     "MTLPixelFormat",
     "r16Float"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO8r16SnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case r16Snorm",
+   "title": [
+    "MTLPixelFormat",
+    "r16Snorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO8r16UnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case r16Unorm",
+   "title": [
+    "MTLPixelFormat",
+    "r16Unorm"
    ]
   },
   "s:5Metal14MTLPixelFormatO8r32FloatyA2CmF": {
@@ -385802,6 +386792,60 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal14MTLPixelFormatO8rg16SintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg16Sint",
+   "title": [
+    "MTLPixelFormat",
+    "rg16Sint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO8rg16UintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg16Uint",
+   "title": [
+    "MTLPixelFormat",
+    "rg16Uint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO8rg32SintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg32Sint",
+   "title": [
+    "MTLPixelFormat",
+    "rg32Sint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO8rg32UintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg32Uint",
+   "title": [
+    "MTLPixelFormat",
+    "rg32Uint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO8rg8SnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg8Snorm",
+   "title": [
+    "MTLPixelFormat",
+    "rg8Snorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO8rg8UnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg8Unorm",
+   "title": [
+    "MTLPixelFormat",
+    "rg8Unorm"
+   ]
+  },
   "s:5Metal14MTLPixelFormatO8stencil8yA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -385809,6 +386853,87 @@
    "title": [
     "MTLPixelFormat",
     "stencil8"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO9bgra10_xryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case bgra10_xr",
+   "title": [
+    "MTLPixelFormat",
+    "bgra10_xr"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO9eac_rgba8yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case eac_rgba8",
+   "title": [
+    "MTLPixelFormat",
+    "eac_rgba8"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO9etc2_rgb8yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case etc2_rgb8",
+   "title": [
+    "MTLPixelFormat",
+    "etc2_rgb8"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO9rg16FloatyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg16Float",
+   "title": [
+    "MTLPixelFormat",
+    "rg16Float"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO9rg16SnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg16Snorm",
+   "title": [
+    "MTLPixelFormat",
+    "rg16Snorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO9rg16UnormyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg16Unorm",
+   "title": [
+    "MTLPixelFormat",
+    "rg16Unorm"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO9rg32FloatyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rg32Float",
+   "title": [
+    "MTLPixelFormat",
+    "rg32Float"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO9rgba8SintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rgba8Sint",
+   "title": [
+    "MTLPixelFormat",
+    "rgba8Sint"
+   ]
+  },
+  "s:5Metal14MTLPixelFormatO9rgba8UintyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case rgba8Uint",
+   "title": [
+    "MTLPixelFormat",
+    "rgba8Uint"
    ]
   },
   "s:5Metal14MTLPointerTypeC012elementArrayC0AA08MTLArrayC0CSgyF": {
@@ -386041,6 +387166,15 @@
     "multisampleResolve"
    ]
   },
+  "s:5Metal14MTLStoreActionO22customSampleDepthStoreyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case customSampleDepthStore",
+   "title": [
+    "MTLStoreAction",
+    "customSampleDepthStore"
+   ]
+  },
   "s:5Metal14MTLStoreActionO26storeAndMultisampleResolveyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -386057,6 +387191,15 @@
    "title": [
     "MTLStoreAction",
     "store"
+   ]
+  },
+  "s:5Metal14MTLStoreActionO7unknownyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case unknown",
+   "title": [
+    "MTLStoreAction",
+    "unknown"
    ]
   },
   "s:5Metal14MTLStoreActionO8dontCareyA2CmF": {
@@ -386967,6 +388110,15 @@
     "intersection"
    ]
   },
+  "s:5Metal15MTLFunctionTypeO4meshyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case mesh",
+   "title": [
+    "MTLFunctionType",
+    "mesh"
+   ]
+  },
   "s:5Metal15MTLFunctionTypeO6kernelyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -386974,6 +388126,15 @@
    "title": [
     "MTLFunctionType",
     "kernel"
+   ]
+  },
+  "s:5Metal15MTLFunctionTypeO6objectyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case object",
+   "title": [
+    "MTLFunctionType",
+    "object"
    ]
   },
   "s:5Metal15MTLFunctionTypeO6vertexyA2CmF": {
@@ -388186,6 +389347,24 @@
     "MTLVertexFormat"
    ]
   },
+  "s:5Metal15MTLVertexFormatO11floatRGB9E5yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case floatRGB9E5",
+   "title": [
+    "MTLVertexFormat",
+    "floatRGB9E5"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO12floatRG11B10yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case floatRG11B10",
+   "title": [
+    "MTLVertexFormat",
+    "floatRG11B10"
+   ]
+  },
   "s:5Metal15MTLVertexFormatO14bytesPerVertexSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -388195,6 +389374,177 @@
     "bytesPerVertex"
    ]
   },
+  "s:5Metal15MTLVertexFormatO14charNormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case charNormalized",
+   "title": [
+    "MTLVertexFormat",
+    "charNormalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO15char2NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case char2Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "char2Normalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO15char3NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case char3Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "char3Normalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO15char4NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case char4Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "char4Normalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO15shortNormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case shortNormalized",
+   "title": [
+    "MTLVertexFormat",
+    "shortNormalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO15ucharNormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case ucharNormalized",
+   "title": [
+    "MTLVertexFormat",
+    "ucharNormalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO16short2NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case short2Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "short2Normalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO16short3NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case short3Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "short3Normalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO16short4NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case short4Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "short4Normalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO16uchar2NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case uchar2Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "uchar2Normalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO16uchar3NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case uchar3Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "uchar3Normalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO16uchar4NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case uchar4Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "uchar4Normalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO16ushortNormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case ushortNormalized",
+   "title": [
+    "MTLVertexFormat",
+    "ushortNormalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO17ushort2NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case ushort2Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "ushort2Normalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO17ushort3NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case ushort3Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "ushort3Normalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO17ushort4NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case ushort4Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "ushort4Normalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO20int1010102NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case int1010102Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "int1010102Normalized"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO21uchar4Normalized_bgrayA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case uchar4Normalized_bgra",
+   "title": [
+    "MTLVertexFormat",
+    "uchar4Normalized_bgra"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO21uint1010102NormalizedyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case uint1010102Normalized",
+   "title": [
+    "MTLVertexFormat",
+    "uint1010102Normalized"
+   ]
+  },
   "s:5Metal15MTLVertexFormatO3intyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -388202,6 +389552,15 @@
    "title": [
     "MTLVertexFormat",
     "int"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO4charyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case char",
+   "title": [
+    "MTLVertexFormat",
+    "char"
    ]
   },
   "s:5Metal15MTLVertexFormatO4halfyA2CmF": {
@@ -388249,6 +389608,33 @@
     "uint"
    ]
   },
+  "s:5Metal15MTLVertexFormatO5char2yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case char2",
+   "title": [
+    "MTLVertexFormat",
+    "char2"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO5char3yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case char3",
+   "title": [
+    "MTLVertexFormat",
+    "char3"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO5char4yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case char4",
+   "title": [
+    "MTLVertexFormat",
+    "char4"
+   ]
+  },
   "s:5Metal15MTLVertexFormatO5floatyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -388283,6 +389669,15 @@
    "title": [
     "MTLVertexFormat",
     "half4"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO5shortyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case short",
+   "title": [
+    "MTLVertexFormat",
+    "short"
    ]
   },
   "s:5Metal15MTLVertexFormatO5ucharyA2CmF": {
@@ -388348,6 +389743,33 @@
     "float4"
    ]
   },
+  "s:5Metal15MTLVertexFormatO6short2yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case short2",
+   "title": [
+    "MTLVertexFormat",
+    "short2"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO6short3yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case short3",
+   "title": [
+    "MTLVertexFormat",
+    "short3"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO6short4yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case short4",
+   "title": [
+    "MTLVertexFormat",
+    "short4"
+   ]
+  },
   "s:5Metal15MTLVertexFormatO6uchar2yA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -388375,6 +389797,15 @@
     "uchar4"
    ]
   },
+  "s:5Metal15MTLVertexFormatO6ushortyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case ushort",
+   "title": [
+    "MTLVertexFormat",
+    "ushort"
+   ]
+  },
   "s:5Metal15MTLVertexFormatO7invalidyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -388382,6 +389813,33 @@
    "title": [
     "MTLVertexFormat",
     "invalid"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO7ushort2yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case ushort2",
+   "title": [
+    "MTLVertexFormat",
+    "ushort2"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO7ushort3yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case ushort3",
+   "title": [
+    "MTLVertexFormat",
+    "ushort3"
+   ]
+  },
+  "s:5Metal15MTLVertexFormatO7ushort4yA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case ushort4",
+   "title": [
+    "MTLVertexFormat",
+    "ushort4"
    ]
   },
   "s:5Metal15MTLVertexFormatO8rawValueACSgSu_tcfc": {
@@ -394334,6 +395792,24 @@
     "mirrorClampToEdge"
    ]
   },
+  "s:5Metal21MTLSamplerAddressModeO18clampToBorderColoryA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case clampToBorderColor",
+   "title": [
+    "MTLSamplerAddressMode",
+    "clampToBorderColor"
+   ]
+  },
+  "s:5Metal21MTLSamplerAddressModeO6repeatyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case `repeat`",
+   "title": [
+    "MTLSamplerAddressMode",
+    "repeat"
+   ]
+  },
   "s:5Metal21MTLSamplerAddressModeO8rawValueACSgSu_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -394627,6 +396103,15 @@
     "perInstance"
    ]
   },
+  "s:5Metal21MTLVertexStepFunctionO20perPatchControlPointyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case perPatchControlPoint",
+   "title": [
+    "MTLVertexStepFunction",
+    "perPatchControlPoint"
+   ]
+  },
   "s:5Metal21MTLVertexStepFunctionO8constantyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -394634,6 +396119,15 @@
    "title": [
     "MTLVertexStepFunction",
     "constant"
+   ]
+  },
+  "s:5Metal21MTLVertexStepFunctionO8perPatchyA2CmF": {
+   "access": "public",
+   "kind": "swift.enum.case",
+   "sig": "case perPatch",
+   "title": [
+    "MTLVertexStepFunction",
+    "perPatch"
    ]
   },
   "s:5Metal21MTLVertexStepFunctionO8rawValueACSgSu_tcfc": {
