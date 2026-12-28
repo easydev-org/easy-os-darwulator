@@ -17,7 +17,7 @@ import base64, json, os, subprocess, sys, urllib.request
 here, api = sys.argv[1], sys.argv[2]
 out = os.path.join(here, "golden")
 os.makedirs(out, exist_ok=True)
-names = ["oracle","text","stack","color","gradient","hstack","overlay","title","body","padded","roundrect"]
+names = ["oracle","text","stack","color","gradient","hstack","overlay","title","body","padded","roundrect","list","scroll","nav","tab","sheet","canvas","vstack_align","zstack","gradient_radial","opacity","text_styles","geometry","clip","spacer"]
 for n in names:
     req = urllib.request.Request(api + "/get?path=" + "/tmp/svprobe_out/" + n + ".rgba")
     d = json.load(urllib.request.urlopen(req, timeout=20))

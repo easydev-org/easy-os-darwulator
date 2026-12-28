@@ -406,6 +406,22 @@ pub extern "C" fn dw_ct_font_advance(h: usize, gid: u16) -> f64 {
     fonts().lock().ok().and_then(|m| m.get(&h).map(|f| f.advance(gid))).unwrap_or(0.0)
 }
 #[no_mangle]
+/// CoreText-compatible pixel advance for one glyph at a point size: uses
+/// FreeType with the SF Pro optical-size (opsz) axis when available, else the
+/// hmtx advance scaled by size/units_per_em.
+#[no_mangle]
+pub extern "C" fn dw_ct_font_advance_px(h: usize, gid: u16, size: f64) -> f64 {
+    let (ptr, len, units, raw) = {
+        let m = match fonts().lock() { Ok(m) => m, Err(_) => return 0.0 };
+        match m.get(&h) {
+            Some(f) => (f.data.as_ptr(), f.data.len(), f.units_per_em, f.advance(gid)),
+            None => return 0.0,
+        }
+    };
+    if let Some(px) = crate::ft_shims::advance(ptr, len, gid, size) { return px; }
+    raw * size / (if units > 0.0 { units } else { 1000.0 })
+}
+#[no_mangle]
 pub extern "C" fn dw_ct_font_kern(h: usize, a: u16, b: u16) -> f64 {
     fonts().lock().ok().and_then(|m| m.get(&h).map(|f| f.kerning(a, b))).unwrap_or(0.0)
 }
@@ -445,6 +461,12 @@ pub extern "C" fn dw_ct_font_rasterize(
     if rgba.is_null() || width == 0 || height == 0 { return; }
     let mut m = match fonts().lock() { Ok(m) => m, Err(_) => return };
     let font = match m.get_mut(&h) { Some(f) => f, None => return };
+    // Prefer FreeType (CoreText-compatible no-hinting AA + variable axes).
+    if crate::ft_shims::rasterize(font.data.as_ptr(), font.data.len(), gid, size,
+                                  origin_x, baseline_y, width, height, rgba,
+                                  r, g, b, a, alpha_mul, clip) {
+        return;
+    }
     let polys = font.outline(gid);
     if polys.is_empty() { return; }
     let scale = size / font.units_per_em;
@@ -477,72 +499,78 @@ pub extern "C" fn dw_ct_font_rasterize(
     let y_start = (min_y.floor() as isize).max(0) as usize;
     let y_end = ((max_y.ceil() as isize).min(height as isize)).max(0) as usize;
     if y_start >= y_end { return; }
-    let mut buckets: Vec<Vec<usize>> = vec![Vec::new(); y_end - y_start];
-    for (ei, e) in edges.iter().enumerate() {
-        let y0 = (e.1.floor() as isize).max(0) as usize;
-        if y0 < y_start || y0 >= y_end { continue; }
-        buckets[y0 - y_start].push(ei);
-    }
-    let mut active: Vec<usize> = Vec::new();
-    let mut xs: Vec<(f64, i32)> = Vec::new();
+    // Glyph rasterization: analytic horizontal coverage, 4x vertical
+    // supersampling (CoreText-quality AA), clamped and composited once per
+    // pixel per row so edges never double-accumulate.
+    let vs = 4usize;
+    let mut cov = vec![0.0f64; width];
+    let mut used_min = width;
+    let mut used_max = 0usize;
     for y in y_start..y_end {
-        for &ei in &buckets[y - y_start] { active.push(ei); }
-        active.retain(|&ei| edges[ei].3 > y as f64 + 1e-9);
-        if active.is_empty() { continue; }
-        xs.clear();
-        let py = y as f64 + 0.5;
-        for &ei in &active {
-            let e = edges[ei];
-            if py >= e.1 && py < e.3 {
-                let t = (py - e.1) / (e.3 - e.1);
-                xs.push((e.0 + t * (e.2 - e.0), e.4));
-            }
-        }
-        if xs.is_empty() { continue; }
-        xs.sort_by(|p, q| p.0.partial_cmp(&q.0).unwrap_or(std::cmp::Ordering::Equal));
-        let mut winding = 0;
-        let mut i = 0;
-        while i + 1 < xs.len() {
-            winding += xs[i].1;
-            let xa = xs[i].0;
-            let xb = xs[i + 1].0;
-            if winding != 0 && xb > xa {
-                let mut px = xa.floor() as isize;
-                while (px as f64) < xb {
-                    let l = (px as f64).max(xa);
-                    let rgt = ((px + 1) as f64).min(xb);
-                    let cov = rgt - l;
-                    if cov > 0.0 && px >= 0 && (px as usize) < width {
-                        let mut skip = false;
-                        if let Some((cx0, cy0, cx1, cy1)) = clip_rect {
-                            let pxd = px as f64;
-                            if pxd < cx0 || pxd + 1.0 > cx1 || (y as f64) < cy0 || (y as f64) >= cy1 {
-                                skip = true;
-                            }
-                        }
-                        if !skip {
-                            let aa = (a * alpha_mul * cov).clamp(0.0, 1.0);
-                            if aa > 0.0 {
-                                let idx = (y * width + px as usize) * 4;
-                                let dr = out[idx] as f64 / 255.0;
-                                let dg = out[idx + 1] as f64 / 255.0;
-                                let db = out[idx + 2] as f64 / 255.0;
-                                let da = out[idx + 3] as f64 / 255.0;
-                                let rr = r * aa + dr * (1.0 - aa);
-                                let gg = g * aa + dg * (1.0 - aa);
-                                let bb = b * aa + db * (1.0 - aa);
-                                let oa = aa + da * (1.0 - aa);
-                                out[idx] = (rr * 255.0).round().clamp(0.0, 255.0) as u8;
-                                out[idx + 1] = (gg * 255.0).round().clamp(0.0, 255.0) as u8;
-                                out[idx + 2] = (bb * 255.0).round().clamp(0.0, 255.0) as u8;
-                                out[idx + 3] = (oa * 255.0).round().clamp(0.0, 255.0) as u8;
-                            }
-                        }
-                    }
-                    px += 1;
+        for sub in 0..vs {
+            let py = y as f64 + (sub as f64 + 0.5) / vs as f64;
+            let mut xs: Vec<(f64, i32)> = Vec::new();
+            for e in &edges {
+                if py >= e.1 && py < e.3 {
+                    let t = (py - e.1) / (e.3 - e.1);
+                    xs.push((e.0 + t * (e.2 - e.0), e.4));
                 }
             }
-            i += 1;
+            if xs.is_empty() { continue; }
+            xs.sort_by(|p, q| p.0.partial_cmp(&q.0).unwrap_or(std::cmp::Ordering::Equal));
+            let mut winding = 0;
+            let mut i = 0;
+            while i + 1 < xs.len() {
+                winding += xs[i].1;
+                let xa = xs[i].0;
+                let xb = xs[i + 1].0;
+                if winding != 0 && xb > xa {
+                    let mut px = xa.floor() as isize;
+                    while (px as f64) < xb {
+                        let l = (px as f64).max(xa);
+                        let rgt = ((px + 1) as f64).min(xb);
+                        let c = rgt - l;
+                        if c > 0.0 && px >= 0 && (px as usize) < width {
+                            let p = px as usize;
+                            cov[p] += c / vs as f64;
+                            if p < used_min { used_min = p; }
+                            if p > used_max { used_max = p; }
+                        }
+                        px += 1;
+                    }
+                }
+                i += 1;
+            }
+        }
+        if used_max >= used_min {
+            for px in used_min..=used_max {
+                let c = cov[px].min(1.0);
+                cov[px] = 0.0;
+                if c <= 0.0 { continue; }
+                let pxd = px as f64;
+                if let Some((cx0, cy0, cx1, cy1)) = clip_rect {
+                    if pxd < cx0 || pxd + 1.0 > cx1 || (y as f64) < cy0 || (y as f64) >= cy1 {
+                        continue;
+                    }
+                }
+                let aa = (a * alpha_mul * c).clamp(0.0, 1.0);
+                if aa > 0.0 {
+                    let idx = (y * width + px) * 4;
+                    let dr = out[idx] as f64 / 255.0;
+                    let dg = out[idx + 1] as f64 / 255.0;
+                    let db = out[idx + 2] as f64 / 255.0;
+                    let da = out[idx + 3] as f64 / 255.0;
+                    let rr = r * aa + dr * (1.0 - aa);
+                    let gg = g * aa + dg * (1.0 - aa);
+                    let bb = b * aa + db * (1.0 - aa);
+                    let oa = aa + da * (1.0 - aa);
+                    out[idx] = (rr * 255.0).round().clamp(0.0, 255.0) as u8;
+                    out[idx + 1] = (gg * 255.0).round().clamp(0.0, 255.0) as u8;
+                    out[idx + 2] = (bb * 255.0).round().clamp(0.0, 255.0) as u8;
+                    out[idx + 3] = (oa * 255.0).round().clamp(0.0, 255.0) as u8;
+                }
+            }
+            used_min = width; used_max = 0;
         }
     }
 }
@@ -654,6 +682,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_ct_font_glyph_id", dw_ct_font_glyph_id as *const () as usize),
         ("dw_ct_font_has_glyph", dw_ct_font_has_glyph as *const () as usize),
         ("dw_ct_font_advance", dw_ct_font_advance as *const () as usize),
+        ("dw_ct_font_advance_px", dw_ct_font_advance_px as *const () as usize),
         ("dw_ct_font_kern", dw_ct_font_kern as *const () as usize),
         ("dw_ct_font_name", dw_ct_font_name as *const () as usize),
         ("dw_ct_font_rasterize", dw_ct_font_rasterize as *const () as usize),

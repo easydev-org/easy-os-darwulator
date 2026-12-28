@@ -18,10 +18,10 @@ image=tl=255,0,0 tr=0,255,0 bl=0,0,255 br=255,255,0
 png=size=2x2 px0=255,0,0 px3=255,255,0
 nsimage_draw=255,0,0,255 ops=["drawPixels"]
 list=texts=row0,row1,row2 fills=3
-list_bg=71,71,71,255
+list_bg=164,164,164,255
 scroll=255,59,48 40,205,65 ops=true
 shadow=alpha=true fills=3
-round=corner=0,0 mid=255,255 ops=["saveGState", "addRoundedRect", "clip", "setFillColor", "fill", "restoreGState"]
+round=corner=0,0 mid=255,255 ops=["saveGState", "beginPath", "moveTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "addLineTo", "closePath", "clip", "setFillColor", "fill", "restoreGState"]
 traffic=// frames=8,98 actions=_trafficClose:,_trafficMiniaturize:,_trafficZoom:
 P9_TEST_DONE
 split=texts=Sidebar,Item 1,Detail sidebar_bg=240,240,240

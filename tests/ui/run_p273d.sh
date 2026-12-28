@@ -11,7 +11,7 @@ out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
 scroll=trans=["1", "auto"] count=2
-guide=["h:leading=3.4150390625", "v:top=7.6552734375"]
+guide=["h:leading=3.741943359375", "v:top=8.0"]
 tagid=tags=["1", "2"] ids=["second"] drag=["String"] drop=["String"]
 cover=covers=1 texts=["base", "covered"]
 env=transforms=["env"]

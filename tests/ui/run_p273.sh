@@ -12,8 +12,8 @@ want="$(cat <<'EXP'
 effects=texts=Base,Blur,Gray,Rot,Scale,Track,Hit,Fix,Overlay,Z
 effects=blur=[6.0] gray=["grayscale"] hidden=1 hit=1
 effects=z=[3.0] prio=[2.0] kern=[1.5] track=[2.0] line=[3.0] base=[1.0]
-effects=shapes=1 ops=71
-effects=rects=Base:56,-1|Blur:59,22|Gray:56,41|Rot:60,60|Scale:54,80|Hidden:-1,-1|Z:65,118|Track:54,137|Hit:62,157|Fix:62,176|Overlay:49,195
+effects=shapes=1 ops=273
+effects=rects=Base:55,-5|Blur:57,19|Gray:55,39|Rot:59,59|Scale:53,79|Hidden:-1,-1|Z:65,119|Track:52,139|Hit:61,159|Fix:61,179|Overlay:46,199
 angle=3.141592653589793 spring=0.19999999999999996
 curve=0.24999999999999822
 path=20x20 moved=5,5 elements=6

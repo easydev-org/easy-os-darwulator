@@ -716,3 +716,10 @@ static mut IMG_FUNC_COUNT: usize = 0;
 #[no_mangle] pub extern "C" fn _ceil(x: f64) -> f64 { x.ceil() }
 #[no_mangle] pub extern "C" fn _ceilf(x: f32) -> f32 { x.ceil() }
 
+
+#[no_mangle] pub extern "C" fn _atan(x: f64) -> f64 { x.atan() }
+#[no_mangle] pub extern "C" fn _asin(x: f64) -> f64 { x.asin() }
+#[no_mangle] pub extern "C" fn _acos(x: f64) -> f64 { x.acos() }
+#[no_mangle] pub extern "C" fn _atan2(y: f64, x: f64) -> f64 { y.atan2(x) }
+
+#[no_mangle] pub extern "C" fn _round(x: f64) -> f64 { x.round() }

@@ -16,7 +16,7 @@ color1=00ffff 0.5 1.0 1.0
 color2=800080 hl=bfbfbf sh=404040
 color3=1.0,0.584,0.0,1.0 count=4 cs=sRGB
 font1=15.46875 -3.375 1.6 11.2 8.0 20.44375
-font2=34.40625x20.44375 max=13.296875 mono=.SFNS-Mono
+font2=36.9765625x20.44375 max=13.71875 mono=.SFNS-Mono
 ev1=1 true didBecomeKey true
 ev2=down@20,20,up,move,scroll,key:x firstResponder=true
 ev3=child parent
@@ -30,19 +30,19 @@ stack=0:50,60:100,170:30
 stack2=[50, 50]
 autolayout=20.0,30.0,100.0,50.0 175.0,140.0,50.0,20.0
 draw1=12 text=true bg=true
-draw2=67.1953125x20.44375 ops=["drawAttributedText"] label=Attributed
+draw2=72.90625x20.44375 ops=["drawAttributedText"] label=Attributed
 alert=Title 2 1 wc=true
 app=didFinish,willTerminate
 layout1=root=0,0,300,400
-layout2=12,63.5,40.4,33|12,106.5,91.9,40|12,156.5,100,50|12,216.5,276,120
-layout3=12,116.5,20,20|38,106.5,30,40|74,118.8,29.9,15.3
-layout4=12,156.5,100,50|12,156.5,50,23.3
-layout6=141,216.5,18,15.3|150,239.8,0,73.4|130.4,321.2,39.3,15.3
+layout2=12,63.5,41.2,33|12,106.5,95,40|12,156.5,100,50|12,216.5,276,120
+layout3=12,116.5,20,20|38,106.5,30,40|74,118.5,33,16
+layout4=12,156.5,100,50|12,156.5,54.5,24
+layout6=139.9,216.5,20.1,16|150,240.5,0,72|128.2,320.5,43.7,16
 layout5=8,40,50,20|68,40,30,20|108,50,134,0|252,40,40,20
 list=one,#3,two,#3,three,#5 frames=true
 geo=w=240,h=120
 grid=r1c1,r1c2,r2c1,r2c2 rows=0,17,200,18|0,41,200,22
-shapes=5 grad=2 ops=beginPath,moveTo,addLineTo,addLineTo,addLineTo,closePath,setFillColor,fillPath,beginPath,moveTo,addLineTo,addCurve,addLineTo,addCurve,addLineTo,addCurve,addLineTo,addCurve,closePath,setFillColor,fillPath,beginPath,moveTo,addCurve,addCurve,addCurve,addCurve,closePath,setStrokeColor,setLineWidth,strokePath,beginPath,moveTo,addLineTo,addCurve,addLineTo,addCurve,addLineTo,addCurve,addLineTo,addCurve,closePath,setFillColor,fillPath,beginPath,moveTo,addCurve,addCurve,addCurve,addCurve,closePath,setFillColor,fillPath,saveGState,clip,linearGradient,restoreGState,saveGState,clip,radialGradient,restoreGState
+shapes=5 grad=2 ops=beginPath,moveTo,addLineTo,addLineTo,addLineTo,closePath,setFillColor,fillPath,beginPath,moveTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,closePath,setFillColor,fillPath,beginPath,moveTo,addCurve,addCurve,addCurve,addCurve,closePath,setStrokeColor,setLineWidth,strokePath,beginPath,moveTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,addLineTo,closePath,setFillColor,fillPath,beginPath,moveTo,addCurve,addCurve,addCurve,addCurve,closePath,setFillColor,fillPath,saveGState,clip,linearGradient,restoreGState,saveGState,clip,radialGradient,restoreGState
 mods=texts=Box,Shadowed,Moved,Clipped,Opacity,Overlay,!,Z rounded=true stroke=true clip=true alpha=true
 pref=PreferenceKeyMax,PreferenceKeyMax value=PreferenceKeyMax=5
 nav1=Root,Go buttons=Go path=
@@ -57,7 +57,7 @@ multi=texts=Hello World stroke=true
 fancy=Fancy,on,i0,i1,i2,g1,g2
 anim=easeInOut:0.25 trans=slide
 tap=1
-path=10 0.0,0.0,100.0,50.0 contains=true empty=true
+path=101 0.0,0.0,100.0,50.0 contains=true empty=true
 path2=6 40.0x40.0
 EXP
 )"

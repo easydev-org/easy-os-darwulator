@@ -684,6 +684,8 @@ public struct _VariadicView_Children: View {
         var weight: Weight
         var design: String
         var isMonospaced: Bool
+        var lineAscent: CGFloat? = nil
+        var lineDescent: CGFloat? = nil
         var isItalic: Bool
         public init(size: CGFloat, weight: Weight, design: String, isMonospaced: Bool = false, isItalic: Bool = false) {
             self.size = size; self.weight = weight; self.design = design; self.isMonospaced = isMonospaced; self.isItalic = isItalic
@@ -694,7 +696,9 @@ public struct _VariadicView_Children: View {
     // Font values (e.g. the static `title`/`body`) are never modified in place.
     private mutating func _freshBox() {
         let b = provider
-        provider = Box(size: b.size, weight: b.weight, design: b.design, isMonospaced: b.isMonospaced, isItalic: b.isItalic)
+        let nb = Box(size: b.size, weight: b.weight, design: b.design, isMonospaced: b.isMonospaced, isItalic: b.isItalic)
+        nb.lineAscent = b.lineAscent; nb.lineDescent = b.lineDescent
+        provider = nb
     }
     public var size: CGFloat {
         get { provider.size }
@@ -731,17 +735,25 @@ public struct _VariadicView_Children: View {
         f.design = design.rawValue
         return f
     }
-    public static let largeTitle = Font(size: 34, weight: .bold)
-    public static let title = Font(size: 28, weight: .regular)
-    public static let title2 = Font(size: 22, weight: .regular)
-    public static let title3 = Font(size: 20, weight: .regular)
-    public static let headline = Font(size: 17, weight: .semibold)
-    public static let body = Font(size: 13, weight: .regular)
-    public static let callout = Font(size: 16, weight: .regular)
-    public static let subheadline = Font(size: 15, weight: .regular)
-    public static let footnote = Font(size: 13, weight: .regular)
-    public static let caption = Font(size: 12, weight: .regular)
-    public static let caption2 = Font(size: 11, weight: .regular)
+    // macOS 14 SwiftUI text styles: NSFont.preferredFont(forTextStyle:) sizes and
+    // ascender/descender (measured on the real macOS VM).  Line height is
+    // ceil(ascender + |descender|) like CoreText.
+    private static func _styled(_ size: CGFloat, _ weight: Weight, _ asc: CGFloat, _ desc: CGFloat) -> Font {
+        var f = Font(size: size, weight: weight)
+        f.provider.lineAscent = asc; f.provider.lineDescent = desc
+        return f
+    }
+    public static let largeTitle = Font._styled(26, .regular, 29.0205, 8.6006)
+    public static let title = Font._styled(22, .regular, 25.3865, 7.5236)
+    public static let title2 = Font._styled(17, .regular, 19.3013, 5.7202)
+    public static let title3 = Font._styled(15, .regular, 16.7129, 4.9531)
+    public static let headline = Font._styled(13, .semibold, 14.1516, 4.1590)
+    public static let body = Font._styled(13, .regular, 12.5684, 2.7422)
+    public static let callout = Font._styled(12, .regular, 13.2161, 3.9167)
+    public static let subheadline = Font._styled(11, .regular, 12.3076, 3.6475)
+    public static let footnote = Font._styled(10, .regular, 11.3991, 3.3783)
+    public static let caption = Font._styled(10, .regular, 11.3991, 3.3783)
+    public static let caption2 = Font._styled(10, .medium, 11.4349, 3.3425)
     public func weight(_ w: Weight) -> Font { var c = self; c.weight = w; return c }
     public func bold() -> Font { return weight(.bold) }
     public func italic() -> Font { var c = self; c.isItalic = true; return c }
@@ -1641,6 +1653,10 @@ extension _ConditionalContent: _SwiftUIViewNode where TrueContent: View, FalseCo
         closeSubpath()
     }
     public mutating func addRoundedRect(in rect: CGRect, cornerSize: CGSize, style: RoundedCornerStyle = .continuous, transform: CGAffineTransform = .identity) {
+        if style == .continuous && cornerSize.width > 0 && cornerSize.height > 0 {
+            addSquircle(in: rect, cornerSize: cornerSize)
+            return
+        }
         let rx = min(cornerSize.width, rect.size.width / 2)
         let ry = min(cornerSize.height, rect.size.height / 2)
         let k: CGFloat = 0.5522847498
@@ -1653,6 +1669,39 @@ extension _ConditionalContent: _SwiftUIViewNode where TrueContent: View, FalseCo
         addCurve(to: CGPoint(x: rect.minX, y: rect.maxY - ry), control1: CGPoint(x: rect.minX + rx - rx * k, y: rect.maxY), control2: CGPoint(x: rect.minX, y: rect.maxY - ry + ry * k))
         addLine(to: CGPoint(x: rect.minX, y: rect.minY + ry))
         addCurve(to: CGPoint(x: rect.minX + rx, y: rect.minY), control1: CGPoint(x: rect.minX, y: rect.minY + ry - ry * k), control2: CGPoint(x: rect.minX + rx - rx * k, y: rect.minY))
+        closeSubpath()
+    }
+    /// Apple continuous (squircle) rounded rect: superellipse corners with
+    /// exponent 2.6 and effective corner size 1.25*r (calibrated against the
+    /// real macOS SwiftUI golden).  Sampled as a polygon with 24 segments per
+    /// corner.
+    public mutating func addSquircle(in rect: CGRect, cornerSize: CGSize) {
+        let rx = min(cornerSize.width, rect.size.width / 2)
+        let ry = min(cornerSize.height, rect.size.height / 2)
+        let ex = rx * 1.32, ey = ry * 1.32
+        let n = 2.8
+        func corner(_ cx: CGFloat, _ cy: CGFloat, _ sx: CGFloat, _ sy: CGFloat, _ rev: Bool) -> [CGPoint] {
+            var pts: [CGPoint] = []
+            let steps = 24
+            for i in 0...steps {
+                let t = CGFloat(i) / CGFloat(steps)
+                let ang = (rev ? (1 - t) : t) * (.pi / 2)
+                // superellipse point: x = ex * cos^(2/n), y = ey * sin^(2/n)
+                let c = max(0, cos(ang)), s = max(0, sin(ang))
+                let px = cx + sx * ex * pow(c, 2.0 / n)
+                let py = cy + sy * ey * pow(s, 2.0 / n)
+                pts.append(CGPoint(x: px, y: py))
+            }
+            return pts
+        }
+        // Build clockwise in screen coordinates (y down): TL -> TR -> BR -> BL.
+        var pts: [CGPoint] = []
+        pts.append(contentsOf: corner(rect.minX + ex, rect.minY + ey, -1, -1, false))   // top-left: from left edge to top edge
+        pts.append(contentsOf: corner(rect.maxX - ex, rect.minY + ey, 1, -1, true))     // top-right
+        pts.append(contentsOf: corner(rect.maxX - ex, rect.maxY - ey, 1, 1, false))     // bottom-right
+        pts.append(contentsOf: corner(rect.minX + ex, rect.maxY - ey, -1, 1, true))     // bottom-left
+        move(to: pts[0])
+        for pt in pts.dropFirst() { addLine(to: pt) }
         closeSubpath()
     }
     public mutating func addArc(center: CGPoint, radius: CGFloat, startAngle: CGFloat, endAngle: CGFloat, clockwise: Bool) {
@@ -2230,8 +2279,12 @@ extension Shape {
         var n = _VNode(kind: "Text", props: ["text": content])
         if let f = _resolvedFont() {
             let m = _VNode(kind: "Modified", props: ["mod": "font"])
-            m.mod = _Mod(name: "font", args: ["size": "\(f.size)", "weight": f.weight.rawValue,
-                                              "mono": f.isMonospaced ? "1" : "0", "italic": f.isItalic ? "1" : "0"])
+            var args: [String: String] = ["size": "\(f.size)", "weight": f.weight.rawValue,
+                                          "mono": f.isMonospaced ? "1" : "0", "italic": f.isItalic ? "1" : "0"]
+            if let la = f.provider.lineAscent, let ld = f.provider.lineDescent {
+                args["asc"] = "\(la)"; args["desc"] = "\(ld)"
+            }
+            m.mod = _Mod(name: "font", args: args)
             m.add(n)
             n = m
         }
@@ -3712,7 +3765,9 @@ extension _EnvironmentKeyWritingModifier: _SwiftUIModifierNode {
         if Value.self == Font?.self, let kp = keyPath as? WritableKeyPath<EnvironmentValues, Font?>, kp == \EnvironmentValues._font {
             let ff: Font = ((value as Any) as? Font) ?? .body
             let node = _VNode(kind: "Modified", props: ["mod": "font"])
-            node.mod = _Mod(name: "font", args: ["size": "\(ff.size)", "weight": ff.weight.rawValue, "mono": ff.isMonospaced ? "1" : "0", "italic": ff.isItalic ? "1" : "0"])
+            var fargs: [String: String] = ["size": "\(ff.size)", "weight": ff.weight.rawValue, "mono": ff.isMonospaced ? "1" : "0", "italic": ff.isItalic ? "1" : "0"]
+            if let la = ff.provider.lineAscent, let ld = ff.provider.lineDescent { fargs["asc"] = "\(la)"; fargs["desc"] = "\(ld)" }
+            node.mod = _Mod(name: "font", args: fargs)
             node.add(content())
             return node
         }
@@ -4399,8 +4454,11 @@ public struct _RenderStats {
 struct _Env {
     var fontSize: CGFloat = 13
     var fontWeight: Font.Weight = .regular
+    var lineAscent: CGFloat? = nil
+    var lineDescent: CGFloat? = nil
     var weightExplicit: Bool = false
-    var foreground: Color = Color(red: 0, green: 0, blue: 0)
+    // Apple labelColor (light) is black at alpha 216/255 = 0.8470588.
+    var foreground: Color = Color(red: 0, green: 0, blue: 0, opacity: 216.0 / 255.0)
     var foregroundExplicit: Bool = false
     var opacity: Double = 1
     var isEnabled: Bool = true
@@ -4468,7 +4526,109 @@ func _dwObservationIsTrackingRaw() -> Bool
 func _dwObservationIsTrackingPublic() -> Bool { return _dwObservationIsTrackingRaw() }
 
 func _swTextLineHeight(_ fontSize: CGFloat) -> CGFloat {
-    return CGTextAscent(fontSize) + CGTextDescent(fontSize)
+    let h = CGTextAscent(fontSize) + CGTextDescent(fontSize)
+    return h < 16 ? CGFloat(_swCeilD(Double(h))) : _swRd(h)
+}
+
+func _swLineHeight(_ env: _Env) -> CGFloat {
+    if let a = env.lineAscent, let d = env.lineDescent {
+        let h = a + d
+        return h < 16 ? CGFloat(_swCeilD(Double(h))) : _swRd(h)
+    }
+    return _swTextLineHeight(env.fontSize)
+}
+func _swLineAscent(_ env: _Env) -> CGFloat {
+    if let a = env.lineAscent { return a }
+    return CGTextAscent(env.fontSize)
+}
+func _swLineDescent(_ env: _Env) -> CGFloat {
+    if let d = env.lineDescent { return d }
+    return CGTextDescent(env.fontSize)
+}
+
+/// Apple ImageRenderer "unsupported control" placeholder: yellow rounded
+/// rect (FFCC00) with a red prohibition ring (FF3B30).  Geometry fitted to the
+/// real macOS 14 golden: ring outer radius 40.5, inner 31.5, slash thickness 9.
+@_silgen_name("cos") private func _swCosD(_ x: Double) -> Double
+@_silgen_name("sin") private func _swSinD(_ x: Double) -> Double
+@_silgen_name("atan2") private func _swAtan2D(_ y: Double, _ x: Double) -> Double
+@_silgen_name("sqrt") private func _swSqrtD(_ x: Double) -> Double
+@_silgen_name("round") private func _swRoundD(_ x: Double) -> Double
+@_silgen_name("ceil") private func _swCeilD(_ x: Double) -> Double
+func _swRd(_ x: CGFloat) -> CGFloat { return CGFloat(_swRoundD(Double(x))) }
+
+func _swDrawPlaceholder(_ ctx: CGContext, in rect: CGRect, natural: CGSize? = nil) {
+    let yellow = _swCGColor("ffcc00")
+    let red = _swCGColor("ff3b30")
+    // Apple ImageRenderer placeholder: yellow fill + red prohibition ring.
+    // Geometry fitted to the real macOS 14 golden: ring outer radius 0.45*m,
+    // inner radius 0.35*m, slash thickness 0.1*m (m = min(w,h) of the natural
+    // placeholder size), centered on the control rect.
+    let ns = natural ?? rect.size
+    let ox = _swRd(rect.midX - ns.width / 2)
+    let oy = _swRd(rect.midY - ns.height / 2)
+    let r = CGRect(x: ox, y: oy, width: _swRd(ns.width), height: _swRd(ns.height))
+    let m = min(r.width, r.height)
+    let ro = 0.45 * m, ri = 0.35 * m, hw = 0.05 * m
+    ctx.saveGState()
+    ctx.setFillColor(yellow)
+    ctx.beginPath()
+    ctx.move(to: CGPoint(x: r.minX, y: r.minY))
+    ctx.addLine(to: CGPoint(x: r.maxX, y: r.minY))
+    ctx.addLine(to: CGPoint(x: r.maxX, y: r.maxY))
+    ctx.addLine(to: CGPoint(x: r.minX, y: r.maxY))
+    ctx.closePath()
+    ctx.fillPath()
+    let cx = r.midX, cy = r.midY
+    func circle(_ rad: CGFloat, _ steps: Int, _ reverse: Bool = false) {
+        var i = 0
+        while i <= steps {
+            let k = reverse ? (steps - i) : i
+            let a = CGFloat(k) * 6.283185307179586 / CGFloat(steps)
+            let p = CGPoint(x: cx + CGFloat(_swCosD(Double(a))) * rad, y: cy + CGFloat(_swSinD(Double(a))) * rad)
+            if i == 0 { ctx.move(to: p) } else { ctx.addLine(to: p) }
+            i += 1
+        }
+        ctx.closePath()
+    }
+    ctx.setFillColor(red)
+    ctx.beginPath()
+    circle(ro, 720)
+    circle(ri, 720, true)
+    ctx.fillPath()
+    // Slash: 45-degree band of thickness 2*hw clipped to the inner circle.
+    let hl: CGFloat = CGFloat(_swSqrtD(Double(ri * ri - hw * hw)))
+    let k = 0.7071067811865476
+    func pt(_ u: CGFloat, _ v: CGFloat) -> CGPoint {
+        CGPoint(x: cx + k * u - k * v, y: cy + k * u + k * v)
+    }
+    let a0 = CGFloat(_swAtan2D(Double(k * hl + k * hw), Double(k * hl - k * hw)))
+    let a1 = CGFloat(_swAtan2D(Double(k * hl - k * hw), Double(k * hl + k * hw)))
+    var dda = a1 - a0
+    if dda > 0 { dda -= 6.283185307179586 }
+    let steps = 16
+    ctx.beginPath()
+    var i = 0
+    while i <= steps {
+        let a = a0 + dda * CGFloat(i) / CGFloat(steps)
+        let p = CGPoint(x: cx + CGFloat(_swCosD(Double(a))) * ri, y: cy + CGFloat(_swSinD(Double(a))) * ri)
+        if i == 0 { ctx.move(to: p) } else { ctx.addLine(to: p) }
+        i += 1
+    }
+    ctx.addLine(to: pt(-hl, -hw))
+    let b0 = CGFloat(_swAtan2D(Double(k * (-hl) - k * hw), Double(k * (-hl) + k * hw)))
+    let b1 = CGFloat(_swAtan2D(Double(k * (-hl) + k * hw), Double(k * (-hl) - k * hw)))
+    var db = b1 - b0
+    if db > 0 { db -= 6.283185307179586 }
+    i = 0
+    while i <= steps {
+        let a = b0 + db * CGFloat(i) / CGFloat(steps)
+        ctx.addLine(to: CGPoint(x: cx + CGFloat(_swCosD(Double(a))) * ri, y: cy + CGFloat(_swSinD(Double(a))) * ri))
+        i += 1
+    }
+    ctx.closePath()
+    ctx.fillPath()
+    ctx.restoreGState()
 }
 
 func _swTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat {
@@ -4577,6 +4737,12 @@ public final class _SwiftUIRenderer {
     public var observationInvalidated: Bool = false
     public var rootNode: _VNode? = nil
     public var rootContext: CGContext? = nil
+    /// Apple ImageRenderer renders interactive controls (Button/List/TabView/
+    /// ScrollView/NavigationLink) as yellow/red "unsupported control"
+    /// placeholders.  Direct _SwiftUIRenderer.render() calls used by the P27
+    /// UI suite render real controls, so placeholders are opt-in (enabled by
+    /// ImageRenderer.cgImage).
+    public var placeholderMode: Bool = false
     private var _lastEnv = _Env()
     private var _tracking = false
 
@@ -4785,9 +4951,9 @@ public final class _SwiftUIRenderer {
             if env.minScale < 1 && pw >= 0 && pw > 0 && natural > pw {
                 let sc = max(env.minScale, pw / natural)
                 let ss = size * sc
-                return CGSize(width: min(_swTextWidth(t, ss), pw), height: _swTextLineHeight(ss))
+                return CGSize(width: min(_swTextWidth(t, ss), pw), height: _swLineHeight(env))
             }
-            let lineH = _swTextLineHeight(size)
+            let lineH = _swLineHeight(env)
             if t.contains("\n") {
                 let lines = t.split(separator: "\n", omittingEmptySubsequences: false)
                 let widest = lines.map { _swTextWidth(String($0), size) }.max() ?? 0
@@ -4842,6 +5008,12 @@ public final class _SwiftUIRenderer {
         case "ZStack":
             return _measureZStack(n, proposed: proposed, env: env)
         case "List", "Form", "GroupBox", "Section":
+            if n.kind == "List" && placeholderMode {
+                // List is a flexible container: it fills the proposed size.
+                let w = proposed.width >= 0 ? proposed.width : 120
+                let h = proposed.height >= 0 ? proposed.height : 0
+                return CGSize(width: w, height: h)
+            }
             var sz = _measureVStackLike(n, proposed: proposed, env: env, spacing: n.kind == "List" ? 0 : 8)
             if n.kind == "List" && proposed.height >= 0 {
                 sz.height = min(proposed.height, sz.height)
@@ -4875,8 +5047,20 @@ public final class _SwiftUIRenderer {
         case "LazyVGrid", "LazyHGrid":
             return _measureVStackLike(n, proposed: proposed, env: env, spacing: 8)
         case "NavigationStack", "NavigationView", "TabView":
+            if n.kind == "TabView" && placeholderMode {
+                // TabView is a flexible container: it fills the proposed size.
+                let w = proposed.width >= 0 ? proposed.width : 120
+                let h = proposed.height >= 0 ? proposed.height : 90
+                return CGSize(width: w, height: h)
+            }
             let kids = _flatten(n.children)
-            if let k = kids.first { return _measure(k, proposed: proposed, env: env) }
+            if let k = kids.first {
+                if placeholderMode {
+                    let ideal = _measure(k, proposed: CGSize(width: -1, height: -1), env: env)
+                    return CGSize(width: pw >= 0 ? pw : ideal.width, height: ph >= 0 ? ph : ideal.height)
+                }
+                return _measure(k, proposed: proposed, env: env)
+            }
             return CGSize(width: pw >= 0 ? pw : 0, height: ph >= 0 ? ph : 0)
         case "NavigationSplitView":
             let kids = _flatten(n.children)
@@ -4889,15 +5073,16 @@ public final class _SwiftUIRenderer {
             return _measureLayoutContainer(n, proposed: proposed, env: env)
         case "NavigationLink":
             let label = n.children.last
-            var ls = CGSize(width: 80, height: 32)
-            if let l = label { let s = _measure(l, proposed: CGSize(width: -1, height: -1), env: env); ls = CGSize(width: max(80, s.width + 24), height: max(32, s.height + 12)) }
-            return ls
+            var lw: CGFloat = 0
+            if let l = label { lw = _measure(l, proposed: CGSize(width: -1, height: -1), env: env).width }
+            if placeholderMode { return CGSize(width: lw + 16, height: 20) }
+            return CGSize(width: max(80, lw + 24), height: 32)
         case "Button":
             let label = n.children.first
             var ls = CGSize(width: 60, height: 20)
             if let l = label { ls = _measure(l, proposed: CGSize(width: -1, height: -1), env: env) }
-            // macOS default button style is a bezel-less label (no min box).
-            return CGSize(width: ls.width, height: ls.height)
+            if placeholderMode { return CGSize(width: ls.width + 16, height: max(20, ls.height)) }
+            return CGSize(width: max(80, ls.width + 24), height: max(32, ls.height + 12))
         case "Toggle":
             let label = n.children.first
             var lw: CGFloat = 0, lh: CGFloat = 0
@@ -5006,6 +5191,11 @@ public final class _SwiftUIRenderer {
             return _measure(child, proposed: proposed, env: cenv)
         case "font":
             cenv.fontSize = CGFloat(_swDouble(m.args["size"] ?? "17", 17))
+            if let asc = m.args["asc"], let desc = m.args["desc"] {
+                cenv.lineAscent = CGFloat(_swDouble(asc)); cenv.lineDescent = CGFloat(_swDouble(desc))
+            } else {
+                cenv.lineAscent = nil; cenv.lineDescent = nil
+            }
             if !env.weightExplicit, let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
             if m.args["italic"] == "1" { cenv.italic = true }
             return _measure(child, proposed: proposed, env: cenv)
@@ -5412,10 +5602,11 @@ public final class _SwiftUIRenderer {
                 ctx.restoreGState()
                 return
             }
-            ctx.drawTextAligned(drawT, in: drawRect, fontSize: fontSize, color: env.foreground._cg, alignment: env.textAlign)
+            let ascent = _swLineAscent(env)
+            ctx.drawTextAligned(drawT, in: drawRect, fontSize: fontSize, color: env.foreground._cg, alignment: env.textAlign, ascent: ascent)
             if env.fontWeight == .bold || env.fontWeight == .semibold || env.fontWeight == .heavy || env.fontWeight == .black {
                 // Faux bold: draw the glyphs once more shifted right by 1px.
-                ctx.drawTextAligned(drawT, in: drawRect.offsetBy(dx: 1, dy: 0), fontSize: fontSize, color: env.foreground._cg, alignment: env.textAlign)
+                ctx.drawTextAligned(drawT, in: drawRect.offsetBy(dx: 1, dy: 0), fontSize: fontSize, color: env.foreground._cg, alignment: env.textAlign, ascent: ascent)
             }
             if env.strikethrough && !drawT.isEmpty {
                 stats.strikethroughs += 1
@@ -5507,6 +5698,10 @@ public final class _SwiftUIRenderer {
             for i in order { _draw(kids[i], rect: rects[i], env: env, ctx: ctx) }
             return
         case "List", "Form", "GroupBox", "Section":
+            if n.kind == "List" && placeholderMode {
+                _swDrawPlaceholder(ctx, in: rect)
+                return
+            }
             if n.kind == "GroupBox" {
                 ctx.saveGState()
                 ctx.setStrokeColor(CGColor(red: 0.75, green: 0.75, blue: 0.75, alpha: 1))
@@ -5538,6 +5733,8 @@ public final class _SwiftUIRenderer {
             }
             return
         case "ScrollView":
+            // ImageRenderer placeholder: ScrollView content is not rendered.
+            if placeholderMode { return }
             let kids = _flatten(n.children)
             if let c = kids.first {
                 let horizontal = n.props["axes"] == "0"
@@ -5572,8 +5769,12 @@ public final class _SwiftUIRenderer {
             } else {
                 child = n.children.first ?? _VNode(kind: "Empty")
             }
-            n.childRects = [rect]
-            _draw(child, rect: rect, env: env, ctx: ctx)
+            // GeometryReader places its content at the top-leading corner and
+            // proposes its own size; a smaller child keeps its ideal size.
+            let cs = _measure(child, proposed: rect.size, env: env)
+            let cr = CGRect(x: rect.minX, y: rect.minY, width: min(cs.width, rect.width), height: min(cs.height, rect.height))
+            n.childRects = [cr]
+            _draw(child, rect: cr, env: env, ctx: ctx)
             return
         case "Grid":
             _drawGrid(n, rect: rect, env: env, ctx: ctx)
@@ -5588,6 +5789,10 @@ public final class _SwiftUIRenderer {
             _drawVStack(n, rect: rect, env: env, ctx: ctx, spacing: 8)
             return
         case "NavigationStack", "NavigationView", "TabView":
+            if n.kind == "TabView" && placeholderMode {
+                _swDrawPlaceholder(ctx, in: rect)
+                return
+            }
             _drawNavigation(n, rect: rect, env: env, ctx: ctx)
             return
         case "NavigationSplitView":
@@ -5621,6 +5826,11 @@ public final class _SwiftUIRenderer {
             let label = n.children.last ?? n
             let title = _labelText(label)
             stats.buttons.append(title)
+            if placeholderMode {
+                let lw = _measure(label, proposed: CGSize(width: -1, height: -1), env: env).width
+                _swDrawPlaceholder(ctx, in: rect, natural: CGSize(width: lw + 30, height: 32))
+                return
+            }
             ctx.setFillColor(_swCGColor("e8f0fe"))
             ctx.fillRoundedRect(rect, cornerRadius: 5)
             let ls = _measure(label, proposed: CGSize(width: -1, height: -1), env: env)
@@ -5632,6 +5842,13 @@ public final class _SwiftUIRenderer {
             let label = n.children.first ?? _VNode(kind: "Empty")
             let title = _labelText(label)
             stats.buttons.append(title)
+            if placeholderMode {
+                let lw = _measure(label, proposed: CGSize(width: -1, height: -1), env: env).width
+                _swDrawPlaceholder(ctx, in: rect, natural: CGSize(width: lw + 30, height: 32))
+                return
+            }
+            ctx.setFillColor(_swCGColor("007aff"))
+            ctx.fillRoundedRect(rect, cornerRadius: 6)
             // macOS default button style: plain label tinted with the accent
             // color (no filled background).
             let ls = _measure(label, proposed: CGSize(width: -1, height: -1), env: env)
@@ -6033,6 +6250,12 @@ public final class _SwiftUIRenderer {
         }
         if let k = kids.first {
             n.childRects = [rect]
+            if (n.kind == "NavigationStack" || n.kind == "NavigationView") && placeholderMode {
+                let cs = _measure(k, proposed: CGSize(width: -1, height: -1), env: cenv)
+                let cr = CGRect(origin: _alignOrigin(Alignment.center, child: cs, in: rect), size: cs)
+                _draw(k, rect: cr, env: cenv, ctx: ctx)
+                return
+            }
             if k.kind == "Tab" {
                 // render only the Tab's content child (children: [label, content])
                 if k.children.count > 1 {
@@ -6091,6 +6314,11 @@ public final class _SwiftUIRenderer {
         case "font":
             var cenv = env
             cenv.fontSize = CGFloat(_swDouble(m.args["size"] ?? "17", 17))
+            if let asc = m.args["asc"], let desc = m.args["desc"] {
+                cenv.lineAscent = CGFloat(_swDouble(asc)); cenv.lineDescent = CGFloat(_swDouble(desc))
+            } else {
+                cenv.lineAscent = nil; cenv.lineDescent = nil
+            }
             if !env.weightExplicit, let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
             if m.args["italic"] == "1" { cenv.italic = true }
             n.childRects = [rect]
@@ -6877,8 +7105,21 @@ public final class _SwiftUIRenderer {
         case "clip", "clipped":
             ctx.saveGState()
             if let rr = m.clipShape as? RoundedRectangle {
-                let r = rr.cornerSize.width
-                ctx.addRoundedRect(in: rect, cornerWidth: r, cornerHeight: r)
+                // SwiftUI's default RoundedRectangle style is .continuous
+                // (squircle): use the shape path, not circular CGPath corners.
+                let path = rr.path(in: CGRect(origin: .zero, size: rect.size))
+                let t = CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: rect.minX, ty: rect.minY)
+                let p = path.applying(t)
+                ctx.beginPath()
+                for e in p.elements {
+                    switch e {
+                    case .move(to: let pt): ctx.move(to: pt)
+                    case .line(to: let pt): ctx.addLine(to: pt)
+                    case .quadCurve(to: let pt, control: let c): ctx.addQuadCurve(to: pt, control: c)
+                    case .curve(to: let pt, control1: let c1, control2: let c2): ctx.addCurve(to: pt, controlPoint1: c1, controlPoint2: c2)
+                    case .closeSubpath: ctx.closePath()
+                    }
+                }
                 ctx.clipPath()
             } else if let shape = m.clipShape as? any Shape, !(shape is Rectangle) {
                 let path = shape.path(in: CGRect(origin: .zero, size: rect.size))
@@ -7000,14 +7241,16 @@ public final class _SwiftUIRenderer {
             if let pres = n.isPresented, pres(), let builder = n.sheetBuilder {
                 let sheet = builder()
                 stats.sheets.append(_labelText(sheet))
-                let sr = CGRect(x: rect.midX - 150, y: rect.midY - 100, width: 300, height: 200)
-                ctx.saveGState()
-                ctx.setFillColor(CGColor(red: 0, green: 0, blue: 0, alpha: 0.3))
-                ctx.fill(rect)
-                ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
-                ctx.fillRoundedRect(sr, cornerRadius: 12)
-                ctx.restoreGState()
-                _draw(sheet, rect: sr.insetBy(dx: 16, dy: 16), env: env, ctx: ctx)
+                if !placeholderMode {
+                    let sr = CGRect(x: rect.midX - 150, y: rect.midY - 100, width: 300, height: 200)
+                    ctx.saveGState()
+                    ctx.setFillColor(CGColor(red: 0, green: 0, blue: 0, alpha: 0.3))
+                    ctx.fill(rect)
+                    ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+                    ctx.fillRoundedRect(sr, cornerRadius: 12)
+                    ctx.restoreGState()
+                    _draw(sheet, rect: sr.insetBy(dx: 16, dy: 16), env: env, ctx: ctx)
+                }
             }
             return
         case "alert":

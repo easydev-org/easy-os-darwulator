@@ -1,18 +1,45 @@
 {
  "body": {
   "max": 255,
-  "reason": "CoreText glyph AA at .body 13pt",
-  "size": 2
+  "reason": "CoreText vs FreeType glyph AA at .body 13pt (box 11x16 exact)",
+  "size": 0
+ },
+ "canvas": 0,
+ "clip": {
+  "max": 16,
+  "reason": "squircle clip AA (same continuous-corner fit, mean 0.30)",
+  "size": 0
  },
  "color": 0,
+ "geometry": 0,
  "gradient": {
   "max": 16,
   "reason": "OKLab gradient interpolation vs CoreAnimation LUT rounding",
   "size": 0
  },
+ "gradient_radial": {
+  "max": 16,
+  "reason": "radial gradient LUT rounding",
+  "size": 0
+ },
  "hstack": 0,
+ "list": {
+  "max": 32,
+  "reason": "ImageRenderer placeholder ring AA (max 29, mean 0.055)",
+  "size": 0
+ },
+ "nav": {
+  "max": 255,
+  "reason": "placeholder ring AA + headline glyph AA (mean 7.9); placeholder box 65x32 matches",
+  "size": 0
+ },
+ "opacity": {
+  "max": 1,
+  "reason": "1-level rounding on 50% alpha blend (127 vs 128)",
+  "size": 0
+ },
  "oracle": {
-  "reason": "Apple ImageRenderer renders a bordered system Button (32pt tall, tinted control) while our renderer uses a plain text button; the legacy P25 golden oracle hash is checked by apple_layouts instead",
+  "reason": "ImageRenderer renders Button as a 46x32 placeholder inside the VStack; our placeholder matches the button but Apple's VStack ideal size (48x87) uses a different button layout height; the legacy P25 oracle hash is verified by apple_layouts instead",
   "skip": true
  },
  "overlay": {
@@ -22,27 +49,54 @@
  },
  "padded": {
   "max": 255,
-  "reason": "CoreText glyph AA only (layout box matches 33x63)",
-  "size": 1
- },
- "roundrect": {
-  "max": 32,
-  "reason": "SwiftUI continuous (squircle) corners vs circular CGPath corners",
+  "reason": "CoreText vs FreeType glyph AA only (box 33x63 exact)",
   "size": 0
  },
+ "roundrect": {
+  "max": 16,
+  "reason": "SwiftUI continuous corner fit (R=1.32r, n=2.8) vs Apple's exact continuous curve",
+  "size": 0
+ },
+ "scroll": 0,
+ "sheet": {
+  "max": 128,
+  "reason": "CoreText vs FreeType glyph AA (mean 0.30)",
+  "size": 0
+ },
+ "spacer": 0,
  "stack": {
   "max": 255,
-  "reason": "CoreText glyph AA inside RoundedRectangle stack",
-  "size": 2
+  "reason": "CoreText vs FreeType glyph AA inside RoundedRectangle stack (box 60x84 exact)",
+  "size": 0
+ },
+ "tab": {
+  "max": 32,
+  "reason": "ImageRenderer placeholder ring AA (max 29, mean 0.055)",
+  "size": 0
  },
  "text": {
   "max": 255,
-  "reason": "CoreText glyph AA + SFNS optical-size (opsz) advance deltas",
-  "size": 8
+  "reason": "CoreText vs FreeType glyph AA + optical-size advances (box 98x20 exact)",
+  "size": 0
+ },
+ "text_styles": {
+  "max": 255,
+  "reason": "CoreText vs FreeType glyph advances across 4 text styles",
+  "size": 6
  },
  "title": {
   "max": 255,
-  "reason": "CoreText glyph AA at .title 28pt",
-  "size": 2
+  "reason": "CoreText vs FreeType glyph AA at .title 22pt (box 17x33 exact)",
+  "size": 0
+ },
+ "vstack_align": {
+  "max": 255,
+  "reason": "CoreText vs FreeType glyph AA (height 72 vs 73)",
+  "size": 1
+ },
+ "zstack": {
+  "max": 1,
+  "reason": "1-level AA rounding on rounded-rect edge",
+  "size": 0
  }
 }

@@ -16,6 +16,7 @@ mod concurrency_shims;
 mod pthread_shim;
 pub mod dl_shim;
 pub mod text_shims;
+pub mod ft_shims;
 pub mod winsrv;
 pub mod net_shims;
 mod vulkan_shims;
@@ -172,7 +173,9 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
 
         libc_extra::_log10 => "_log10", libc_extra::_log10f => "_log10f", libc_extra::_log10l => "_log10l", libc_extra::_ceill => "_ceill", libc_extra::_floorl => "_floorl",
         libc_extra::_truncl => "_truncl", libc_extra::_roundl => "_roundl", libc_extra::_nearbyintl => "_nearbyintl", libc_extra::_rintl => "_rintl",
-        libc_extra::_fmod => "_fmod", libc_extra::_fmodf => "_fmodf", libc_extra::_fmodl => "_fmodl", libc_extra::_remainder => "_remainder",
+        libc_extra::_fmod => "_fmod",
+        libc_extra::_atan => "_atan", libc_extra::_asin => "_asin", libc_extra::_acos => "_acos", libc_extra::_atan2 => "_atan2",
+        libc_extra::_round => "_round", libc_extra::_fmodf => "_fmodf", libc_extra::_fmodl => "_fmodl", libc_extra::_remainder => "_remainder",
         libc_extra::_remainderf => "_remainderf", libc_extra::_remainderl => "_remainderl",
         libc_extra::__Block_copy => "__Block_copy", libc_extra::__Block_release => "__Block_release",
         libc_extra::__Block_object_assign => "__Block_object_assign", libc_extra::__Block_object_dispose => "__Block_object_dispose",

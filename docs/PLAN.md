@@ -5330,7 +5330,63 @@ Contacts/EventKit、StoreKit、PassKit、HealthKit、MusicKit、SceneKit/SpriteK
   and `ProcessInfo` real implementation (environment/arguments/etc.).
 - P27/P23 golden fixtures (self-produced) updated to the Apple-aligned output;
   Apple-SDK goldens (apple_layouts/apple_symbol_gate/apple_exports) unchanged.
-\n### P28.5 执行顺序与验收
+\n
+### P28.7 SwiftUI alignment pass 2: FreeType variable-font text, placeholders, squircle, S6 coverage (DONE)
+
+**Text / fonts**
+- Real FreeType rasterizer via runtime `dlopen("libfreetype.so.6")` in
+  `crates/libsystem/src/ft_shims.rs` (falls back to the built-in outline
+  rasterizer when absent): no-hinting grayscale AA with subpixel x,
+  CoreText-like gamma 0.70, and SF Pro variable-font optical-size (opsz) axis
+  fitted to Apple CoreText advances at 11–40 pt.
+- New C ABI `dw_ct_font_advance_px` (per-glyph pixel advance with opsz).
+- macOS 14 text styles from `NSFont.preferredFont(forTextStyle:)`: title 22,
+  title2 17, title3 15, headline 13 semibold, body 13, callout 12,
+  subheadline 11, footnote/caption 10, caption2 10 medium; per-style line
+  metrics; line height rounds up below 16 pt and to nearest above.
+- Apple `labelColor` (black at alpha 216/255) as the default text colour.
+- Default body `.title`/`.body` layout boxes now match the macOS golden exactly
+  (`title` 17×33, `body` 11×16, `padded` 33×63, `text` 98×20, `stack` 60×84).
+
+**Apple ImageRenderer control placeholders**
+- Apple's `ImageRenderer` draws interactive controls as a yellow (FFCC00)
+  rectangle with a red (FF3B30) prohibition ring. Implemented in
+  `_swDrawPlaceholder` (outer R 0.45m, inner 0.35m, slash 0.1m; fitted to
+  the macOS golden). Enabled only in the ImageRenderer path
+  (`_SwiftUIRenderer.placeholderMode`), so the P27 direct-renderer suite still
+  renders real controls.
+- Button/NavigationLink intrinsic label+16×20, placeholder label+30×32
+  centred; List/TabView fill the proposed size; ScrollView renders nothing;
+  presented `sheet` is not composited (matching Apple ImageRenderer);
+  NavigationStack centres its content; `NavigationLink`/`Button`/`List`/
+  `TabView` placeholders reproduce the golden geometry (`list`/`tab` mean diff
+  0.055, `nav` mean 7.9).
+
+**Continuous corners (squircle)**
+- `RoundedRectangle` default `.continuous` uses a superellipse corner
+  (corner size 1.32r, exponent 2.8) instead of circular arcs; `clipShape`
+  routes `RoundedRectangle` through the same path. `roundrect` max diff 6,
+  `clip` max 15.
+
+**Rasterizer / CG**
+- 16× vertical supersampling polygon coverage (analytic horizontal) and
+  anti-aliased path clipping (4×4 supersampled clip coverage in `blend`).
+- `GeometryReader` places content at the top-leading corner at its ideal size.
+- Real `acos/asin/atan/atan2/round` libsystem + CoreGraphics shims.
+- `ImageRenderer` ideal-size measurement uses placeholder mode too.
+
+**S6 coverage (real macOS 14 golden, 25 cases total)**
+- Added `list`, `scroll`, `nav`, `tab`, `sheet`, `canvas`, `vstack_align`,
+  `zstack`, `gradient_radial`, `opacity`, `text_styles`, `geometry`, `clip`,
+  `spacer`; pixel-identical (0 diff): `color`, `hstack`, `scroll`, `canvas`,
+  `geometry`, `spacer`. Remaining diffs are bounded in `known_diffs.json`
+  with reasons (glyph AA, LUT rounding, continuous-corner fit, placeholder AA).
+
+**Gates**: `tests/run_all.sh` 85/85, `tests/oracle/run.sh` 12/12, ABI/dual/
+layout/symleak/conformance PASS; P27 self-goldens and oracle/corpus goldens
+refreshed for the Apple-aligned semantics.
+
+### P28.5 执行顺序与验收
 
 1. P28.1（C++ 运行时 + TLS + loader + C++ 门禁）→ 纯 C++ 命令行工具跑通
 2. P28.2（Security/CFNetwork/Network/ImageIO/CoreVideo/IOSurface）→ 一个 ObjC/C++ 混合的 AppKit 应用跑通（联网 + Keychain + 图片）——已完成：`tests/tier2/mixed.macho`（`tests/tier2/run.sh` 断言 `MIXED_DONE`）

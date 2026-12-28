@@ -13,9 +13,9 @@ want="$(cat <<'EXP'
 input1=6 events=keyDown,keyUp,mouseMoved,mouseMoved,leftMouseDown,leftMouseUp keys=click:70,55 btnHits=0 pos=70,55
 input2=4 btnHits=1 pos=150,35
 sui0=count=0,Bump
-sui1=btn=Bump frame=7,23,32,15
-sui2=events=4 pos=23,30
-sui3=count=0,Bump
+sui1=btn=Bump frame=0,24,80,32
+sui2=events=4 pos=40,40
+sui3=count=1,Bump
 INPUT_TEST_DONE
 EXP
 )"

@@ -10,6 +10,10 @@ import CoreGraphics
 @_silgen_name("tan") private func _cgTan(_ x: Double) -> Double
 @_silgen_name("log2") private func _cgLog2(_ x: Double) -> Double
 @_silgen_name("rint") private func _cgRint(_ x: Double) -> Double
+@_silgen_name("atan2") private func _cgAtan2(_ y: Double, _ x: Double) -> Double
+@_silgen_name("atan") private func _cgAtan(_ x: Double) -> Double
+@_silgen_name("asin") private func _cgAsin(_ x: Double) -> Double
+@_silgen_name("acos") private func _cgAcos(_ x: Double) -> Double
 
 public func CGAffineTransformConcat(_ t1: CGAffineTransform, _ t2: CGAffineTransform) -> CGAffineTransform { fatalError() }
 public func CGAffineTransformEqualToTransform(_ t1: CGAffineTransform, _ t2: CGAffineTransform) -> Bool { fatalError() }
@@ -539,12 +543,12 @@ public class ColorSyncProfile: NSObject {
 public class IOSurfaceRef: NSObject {
     public override init() { super.init() }
 }
-public func acos(_ x: CGFloat) -> CGFloat { fatalError() }
+public func acos(_ x: CGFloat) -> CGFloat { return CGFloat(_cgAcos(Double(x))) }
 public func acosh(_ x: CGFloat) -> CGFloat { fatalError() }
-public func asin(_ x: CGFloat) -> CGFloat { fatalError() }
+public func asin(_ x: CGFloat) -> CGFloat { return CGFloat(_cgAsin(Double(x))) }
 public func asinh(_ x: CGFloat) -> CGFloat { fatalError() }
-public func atan(_ x: CGFloat) -> CGFloat { fatalError() }
-public func atan2(_ lhs: CGFloat, _ rhs: CGFloat) -> CGFloat { fatalError() }
+public func atan(_ x: CGFloat) -> CGFloat { return CGFloat(_cgAtan(Double(x))) }
+public func atan2(_ lhs: CGFloat, _ rhs: CGFloat) -> CGFloat { return CGFloat(_cgAtan2(Double(lhs), Double(rhs))) }
 public func atanh(_ x: CGFloat) -> CGFloat { fatalError() }
 public func cbrt(_ x: CGFloat) -> CGFloat { return CGFloat(_cgCbrt(Double(x))) }
 public func copysign(_ lhs: CGFloat, _ rhs: CGFloat) -> CGFloat { fatalError() }

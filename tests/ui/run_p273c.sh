@@ -11,7 +11,7 @@ out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
 cbg=red=false count=1 bgs=1
-margins=frames=M:34,8,10,15|S:36,50,7,15
+margins=frames=M:34,8,11,16|S:35,50,8,16
 textfx=bigger=false scales=["default"] strike=1 stroke=true
 transform=shifted=false origin=true
 projection=shifted=false origin=true

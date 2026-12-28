@@ -22,7 +22,7 @@ GOLD = os.path.join(HERE, "golden")
 KNOWN = os.path.join(HERE, "known_diffs.json")
 OURS = os.path.join(HERE, "build", "ours", "probe")
 RT = os.path.join(ROOT, "target", "release", "darwulator-rt")
-CASES = ["oracle", "text", "stack", "color", "gradient", "hstack", "overlay", "title", "body", "padded", "roundrect"]
+CASES = ["oracle", "text", "stack", "color", "gradient", "hstack", "overlay", "title", "body", "padded", "roundrect", "list", "scroll", "nav", "tab", "sheet", "canvas", "vstack_align", "zstack", "gradient_radial", "opacity", "text_styles", "geometry", "clip", "spacer"]
 
 
 def load_rgba(path):

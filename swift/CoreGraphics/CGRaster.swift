@@ -18,6 +18,8 @@ private func _cgFontDescent(_ h: Int) -> Double
 private func _cgGlyphID(_ h: Int, _ cp: UInt32) -> UInt16
 @_silgen_name("dw_ct_font_advance")
 private func _cgGlyphAdvance(_ h: Int, _ gid: UInt16) -> Double
+@_silgen_name("dw_ct_font_advance_px")
+private func _cgGlyphAdvancePx(_ h: Int, _ gid: UInt16, _ size: Double) -> Double
 @_silgen_name("dw_ct_font_kern")
 private func _cgGlyphKern(_ h: Int, _ a: UInt16, _ b: UInt16) -> Double
 @_silgen_name("dw_ct_font_rasterize")
@@ -202,10 +204,10 @@ public func CGTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat {
         let cp = ch.unicodeScalars.first?.value ?? 32
         let g = _cgGlyphID(h, cp)
         if hasPrev { w += CGFloat(_cgGlyphKern(h, prev, g)) * s }
-        w += CGFloat(_cgGlyphAdvance(h, g)) * s
+        w += CGFloat(_cgGlyphAdvancePx(h, g, Double(fontSize)))
         prev = g; hasPrev = true
     }
-    return w * _cgOpszScale(fontSize)
+    return w
 }
 
 /// Optical-size (opsz) advance scale: SF Pro Display at large sizes is
@@ -267,10 +269,21 @@ public final class _CGRaster {
     /// Blend one source pixel over the destination using `_blendMode`.
     private func blend(_ x: Int, _ y: Int, _ c: _RColor, _ alphaMul: Double) {
         if x < 0 || y < 0 || x >= width || y >= height { return }
+        var clipCov = 1.0
         if let cp = _activeClipPath {
-            if !pointInClipPath(Double(x) + 0.5, Double(y) + 0.5, cp) { return }
+            // 4x4 supersampled clip coverage (anti-aliased path clip like CG).
+            var inside = 0
+            for sy in 0..<4 {
+                for sx in 0..<4 {
+                    let px = Double(x) + (Double(sx) + 0.5) / 4.0
+                    let py = Double(y) + (Double(sy) + 0.5) / 4.0
+                    if pointInClipPath(px, py, cp) { inside += 1 }
+                }
+            }
+            if inside == 0 { return }
+            clipCov = Double(inside) / 16.0
         }
-        let a = max(0, min(1, c.a * alphaMul))
+        let a = max(0, min(1, c.a * alphaMul * clipCov))
         if a <= 0 { return }
         let i = (y * width + x) * 4
         // Fast path: fully opaque source in normal blend mode -> store source
@@ -556,7 +569,7 @@ public final class _CGRaster {
             }
         }
         if minY.isInfinite || maxY <= minY { return }
-        let SS = 4
+        let SS = 16
         var y = max(0, Int(_rFloor(minY)))
         let yEnd = min(height - 1, Int(_rCeil(maxY)))
         var cov = [Double](repeating: 0, count: width)
@@ -791,16 +804,16 @@ public final class _CGRaster {
             let cp = ch.unicodeScalars.first?.value ?? 32
             let g = _cgGlyphID(h, cp)
             if hasPrev { w += _cgGlyphKern(h, prev, g) * s }
-            w += _cgGlyphAdvance(h, g) * s
+            w += _cgGlyphAdvancePx(h, g, size)
             prev = g; hasPrev = true
         }
-        return w * Double(_cgOpszScale(CGFloat(size)))
+        return w
     }
     private func _ttfDrawLine(_ text: String, _ x: Double, _ baseline: Double, _ size: Double,
                               _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
         let h = _ttfFont()
         if h == 0 { return }
-        let s = _ttfScale(h, size) * Double(_cgOpszScale(CGFloat(size)))
+        let s = _ttfScale(h, size)
         var clipArr: [Double] = []
         if let cl = clip { clipArr = [Double(cl.minX), Double(cl.minY), Double(cl.width), Double(cl.height)] }
         let w = width, ht = height
@@ -817,7 +830,7 @@ public final class _CGRaster {
                 if hasPrev { cx += _cgGlyphKern(h, prev, g) * s }
                 _cgRasterizeGlyph(h, g, size, cx, baseline, w, ht, base,
                                   c.r, c.g, c.b, c.a, alpha, cp)
-                cx += _cgGlyphAdvance(h, g) * s
+                cx += _cgGlyphAdvancePx(h, g, size)
                 prev = g; hasPrev = true
             }
         }
@@ -882,11 +895,11 @@ public final class _CGRaster {
     }
 
     /// Draw possibly multi-line text clipped/aligned inside `rect`.
-    private func drawTextBlock(_ text: String, _ rx: Double, _ ry: Double, _ rw: Double, _ rh: Double, _ fontSize: Double, _ c: _RColor, _ alpha: Double, _ align: Int, _ clip: CGRect?) {
+    private func drawTextBlock(_ text: String, _ rx: Double, _ ry: Double, _ rw: Double, _ rh: Double, _ fontSize: Double, _ c: _RColor, _ alpha: Double, _ align: Int, _ clip: CGRect?, _ ascOverride: Double? = nil) {
         if _ttfFont() != 0 {
             let lines = _ttfBreakLines(text, fontSize, rw)
-            let asc = _ttfAscent(fontSize)
-            let lineH = _ttfLineHeight(fontSize)
+            let asc = ascOverride ?? _ttfAscent(fontSize)
+            let lineH = ascOverride != nil ? asc + _ttfDescent(fontSize) : _ttfLineHeight(fontSize)
             var ly = ry
             for line in lines {
                 let lw = _ttfTextWidth(line, fontSize)
@@ -1308,7 +1321,8 @@ public final class _CGRaster {
                 if a.count >= 5 {
                     let col = a.count >= 9 ? _RColor(r: a[5], g: a[6], b: a[7], a: a[8]) : st.fill
                     let align = a.count >= 10 ? Int(a[9]) : 0
-                    drawTextBlock(op.label, a[0] + st.tx, a[1] + st.ty, a[2], a[3], a[4], col, st.alpha, align, st.clip)
+                    let ascOverride = a.count >= 11 ? a[10] : nil
+                    drawTextBlock(op.label, a[0] + st.tx, a[1] + st.ty, a[2], a[3], a[4], col, st.alpha, align, st.clip, ascOverride)
                 }
             default:
                 break
