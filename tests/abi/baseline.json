@@ -7130,6 +7130,15 @@
     "class(forType:)"
    ]
   },
+  "s:6AppKit10NSImageRepC5coderACSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(coder: NSCoder)",
+   "title": [
+    "NSImageRep",
+    "init(coder:)"
+   ]
+  },
   "s:6AppKit10NSImageRepC7HintKeyV": {
    "access": "public",
    "kind": "swift.struct",
@@ -14279,6 +14288,24 @@
     "wantsScrollEventsForSwipeTracking(on:)"
    ]
   },
+  "s:6AppKit11NSResponderC4menuAA6NSMenuCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var menu: NSMenu? { get set }",
+   "title": [
+    "NSResponder",
+    "menu"
+   ]
+  },
+  "s:6AppKit11NSResponderC5coderACSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(coder: NSCoder)",
+   "title": [
+    "NSResponder",
+    "init(coder:)"
+   ]
+  },
   "s:6AppKit11NSResponderC5keyUp4withyAA7NSEventC_tF": {
    "access": "open",
    "kind": "swift.method",
@@ -20035,13 +20062,13 @@
     "URLForApplication(withBundleIdentifier:)"
    ]
   },
-  "s:6AppKit11NSWorkspaceC17activeApplicationAA09NSRunningE0CSgvp": {
+  "s:6AppKit11NSWorkspaceC17activeApplicationSDys11AnyHashableVypGSgyF": {
    "access": "public",
-   "kind": "swift.property",
-   "sig": "var activeApplication: NSRunningApplication? { get }",
+   "kind": "swift.method",
+   "sig": "func activeApplication() -> [AnyHashable : Any]?",
    "title": [
     "NSWorkspace",
-    "activeApplication"
+    "activeApplication()"
    ]
   },
   "s:6AppKit11NSWorkspaceC17filenameExtension_14isValidForTypeSbSS_SStF": {
@@ -24325,6 +24352,15 @@
    "title": [
     "NSOpenGLView",
     "defaultPixelFormat()"
+   ]
+  },
+  "s:6AppKit12NSOpenGLViewC5frame11pixelFormatACSgSo6CGRectV_AA0c7GLPixelG0CSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(frame frameRect: NSRect, pixelFormat format: NSOpenGLPixelFormat?)",
+   "title": [
+    "NSOpenGLView",
+    "init(frame:pixelFormat:)"
    ]
   },
   "s:6AppKit12NSOpenGLViewC6updateyyF": {
@@ -29813,13 +29849,13 @@
     "hashValue"
    ]
   },
-  "s:6AppKit13NSApplicationC16activationPolicySivp": {
+  "s:6AppKit13NSApplicationC16activationPolicyAC010ActivationE0OyF": {
    "access": "public",
-   "kind": "swift.property",
-   "sig": "var activationPolicy: Int",
+   "kind": "swift.method",
+   "sig": "func activationPolicy() -> NSApplication.ActivationPolicy",
    "title": [
     "NSApplication",
-    "activationPolicy"
+    "activationPolicy()"
    ]
   },
   "s:6AppKit13NSApplicationC16enumerateWindows7options5usingyAC17WindowListOptionsV_yAA8NSWindowC_SpySbGtXEtF": {
@@ -44280,6 +44316,15 @@
     "setLocation(_:forStartOfGlyphRange:)"
    ]
   },
+  "s:6AppKit15NSLayoutManagerC11textStorageAA06NSTextF0CSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var textStorage: NSTextStorage? { get set }",
+   "title": [
+    "NSLayoutManager",
+    "textStorage"
+   ]
+  },
   "s:6AppKit15NSLayoutManagerC11textStorage_6edited5range14changeInLength16invalidatedRangeyAA06NSTextF0C_Si10Foundation7NSRangeVSiAMtF": {
    "access": "public",
    "kind": "swift.method",
@@ -53486,13 +53531,13 @@
     "data(forType:)"
    ]
   },
-  "s:6AppKit16NSPasteboardItemC5typesSayAA0C0C14PasteboardTypeVGyF": {
+  "s:6AppKit16NSPasteboardItemC5typesSayAA0C0C14PasteboardTypeVGvp": {
    "access": "public",
-   "kind": "swift.method",
-   "sig": "func types() -> [NSPasteboardType]",
+   "kind": "swift.property",
+   "sig": "var types: [NSPasteboardType] { get }",
    "title": [
     "NSPasteboardItem",
-    "types()"
+    "types"
    ]
   },
   "s:6AppKit16NSPasteboardItemC6string7forTypeSSSgAA0C0C010PasteboardG0V_tF": {
@@ -55478,6 +55523,16 @@
     "NSViewController",
     "ViewLoading",
     "init(wrappedValue:)"
+   ]
+  },
+  "s:6AppKit16NSViewControllerC11ViewLoadingVAEy_xGycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSViewController",
+    "ViewLoading",
+    "init()"
    ]
   },
   "s:6AppKit16NSViewControllerC11insertChild_2atyAC_SitF": {
@@ -65013,12 +65068,34 @@
     "constraints"
    ]
   },
+  "s:6AppKit18NSViewInvalidatingPAAE11constraintsAA0C0C13InvalidationsO11ConstraintsVvpZ::SYNTHESIZED::s:6AppKit6NSViewC13InvalidationsO5TupleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var constraints: NSView.Invalidations.Constraints { get }",
+   "title": [
+    "NSView",
+    "Invalidations",
+    "Tuple",
+    "constraints"
+   ]
+  },
   "s:6AppKit18NSViewInvalidatingPAAE15restorableStateAA0C0C13InvalidationsO010RestorableF0VvpZ": {
    "access": "public",
    "kind": "swift.type.property",
    "sig": "static var restorableState: NSView.Invalidations.RestorableState { get }",
    "title": [
     "NSViewInvalidating",
+    "restorableState"
+   ]
+  },
+  "s:6AppKit18NSViewInvalidatingPAAE15restorableStateAA0C0C13InvalidationsO010RestorableF0VvpZ::SYNTHESIZED::s:6AppKit6NSViewC13InvalidationsO5TupleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var restorableState: NSView.Invalidations.RestorableState { get }",
+   "title": [
+    "NSView",
+    "Invalidations",
+    "Tuple",
     "restorableState"
    ]
   },
@@ -65031,6 +65108,17 @@
     "intrinsicContentSize"
    ]
   },
+  "s:6AppKit18NSViewInvalidatingPAAE20intrinsicContentSizeAA0C0C13InvalidationsO09IntrinsicfG0VvpZ::SYNTHESIZED::s:6AppKit6NSViewC13InvalidationsO5TupleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var intrinsicContentSize: NSView.Invalidations.IntrinsicContentSize { get }",
+   "title": [
+    "NSView",
+    "Invalidations",
+    "Tuple",
+    "intrinsicContentSize"
+   ]
+  },
   "s:6AppKit18NSViewInvalidatingPAAE6layoutAA0C0C13InvalidationsO6LayoutVvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -65040,12 +65128,34 @@
     "layout"
    ]
   },
+  "s:6AppKit18NSViewInvalidatingPAAE6layoutAA0C0C13InvalidationsO6LayoutVvpZ::SYNTHESIZED::s:6AppKit6NSViewC13InvalidationsO5TupleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var layout: NSView.Invalidations.Layout { get }",
+   "title": [
+    "NSView",
+    "Invalidations",
+    "Tuple",
+    "layout"
+   ]
+  },
   "s:6AppKit18NSViewInvalidatingPAAE7displayAA0C0C13InvalidationsO7DisplayVvpZ": {
    "access": "public",
    "kind": "swift.type.property",
    "sig": "static var display: NSView.Invalidations.Display { get }",
    "title": [
     "NSViewInvalidating",
+    "display"
+   ]
+  },
+  "s:6AppKit18NSViewInvalidatingPAAE7displayAA0C0C13InvalidationsO7DisplayVvpZ::SYNTHESIZED::s:6AppKit6NSViewC13InvalidationsO5TupleV": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var display: NSView.Invalidations.Display { get }",
+   "title": [
+    "NSView",
+    "Invalidations",
+    "Tuple",
     "display"
    ]
   },
@@ -65596,6 +65706,16 @@
     "NSWindowController",
     "WindowLoading",
     "init(wrappedValue:)"
+   ]
+  },
+  "s:6AppKit18NSWindowControllerC13WindowLoadingVAEy_xGycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSWindowController",
+    "WindowLoading",
+    "init()"
    ]
   },
   "s:6AppKit18NSWindowControllerC13windowDidLoadyyF": {
@@ -84449,7 +84569,7 @@
   "s:6AppKit23NSDirectionalEdgeInsetsV3top12CoreGraphics7CGFloatVvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var top: CGFloat { get }",
+   "sig": "var top: CGFloat",
    "title": [
     "NSDirectionalEdgeInsets",
     "top"
@@ -84467,7 +84587,7 @@
   "s:6AppKit23NSDirectionalEdgeInsetsV6bottom12CoreGraphics7CGFloatVvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var bottom: CGFloat { get }",
+   "sig": "var bottom: CGFloat",
    "title": [
     "NSDirectionalEdgeInsets",
     "bottom"
@@ -84476,7 +84596,7 @@
   "s:6AppKit23NSDirectionalEdgeInsetsV7leading12CoreGraphics7CGFloatVvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var leading: CGFloat { get }",
+   "sig": "var leading: CGFloat",
    "title": [
     "NSDirectionalEdgeInsets",
     "leading"
@@ -84485,10 +84605,19 @@
   "s:6AppKit23NSDirectionalEdgeInsetsV8trailing12CoreGraphics7CGFloatVvp": {
    "access": "public",
    "kind": "swift.property",
-   "sig": "var trailing: CGFloat { get }",
+   "sig": "var trailing: CGFloat",
    "title": [
     "NSDirectionalEdgeInsets",
     "trailing"
+   ]
+  },
+  "s:6AppKit23NSDirectionalEdgeInsetsVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSDirectionalEdgeInsets",
+    "init()"
    ]
   },
   "s:6AppKit23NSFontCollectionOptionsV": {
@@ -87068,6 +87197,15 @@
    "title": [
     "NSSuggestionItemResponse",
     "hashValue"
+   ]
+  },
+  "s:6AppKit24NSSuggestionItemResponseVACyxGycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSSuggestionItemResponse",
+    "init()"
    ]
   },
   "s:6AppKit24NSTextCheckingControllerC012considerTextD03fory10Foundation7NSRangeV_tF": {
@@ -92248,6 +92386,15 @@
    "title": [
     "NSDiffableDataSourceSnapshot",
     "moveItem(_:beforeItem:)"
+   ]
+  },
+  "s:6AppKit28NSDiffableDataSourceSnapshotVACyxq_Gycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSDiffableDataSourceSnapshot",
+    "init()"
    ]
   },
   "s:6AppKit28NSFontPanelStandardModesMasks6UInt32Vvp": {
@@ -104344,6 +104491,96 @@
     "init(wrappedValue:_:)"
    ]
   },
+  "s:6AppKit6NSViewC12InvalidatingV12wrappedValue__AEy_xAC13InvalidationsO5TupleVy__qd__qd_0_GGx_qd__qd_0_tcAKRs_AA0cD0Rd__AaMRd_0_r0_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<InvalidationType1, InvalidationType2>(wrappedValue: Value, _ invalidation1: InvalidationType1, _ invalidation2: InvalidationType2) where InvalidationType == NSView.Invalidations.Tuple<InvalidationType1, InvalidationType2>, InvalidationType1 : NSViewInvalidating, InvalidationType2 : NSViewInvalidating",
+   "title": [
+    "NSView",
+    "Invalidating",
+    "init(wrappedValue:_:_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC12InvalidatingV12wrappedValue___AEy_xAC13InvalidationsO5TupleVy__AJy__qd__qd_0_Gqd_1_GGx_qd__qd_0_qd_1_tcALRs_AA0cD0Rd__AaNRd_0_AaNRd_1_r1_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<InvalidationType1, InvalidationType2, InvalidationType3>(wrappedValue: Value, _ invalidation1: InvalidationType1, _ invalidation2: InvalidationType2, _ invalidation3: InvalidationType3) where InvalidationType == NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<InvalidationType1, InvalidationType2>, InvalidationType3>, InvalidationType1 : NSViewInvalidating, InvalidationType2 : NSViewInvalidating, InvalidationType3 : NSViewInvalidating",
+   "title": [
+    "NSView",
+    "Invalidating",
+    "init(wrappedValue:_:_:_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC12InvalidatingV12wrappedValue____AEy_xAC13InvalidationsO5TupleVy__AJy__qd__qd_0_GAJy__qd_1_qd_2_GGGx_qd__qd_0_qd_1_qd_2_tcAMRs_AA0cD0Rd__AaORd_0_AaORd_1_AaORd_2_r2_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<InvalidationType1, InvalidationType2, InvalidationType3, InvalidationType4>(wrappedValue: Value, _ invalidation1: InvalidationType1, _ invalidation2: InvalidationType2, _ invalidation3: InvalidationType3, _ invalidation4: InvalidationType4) where InvalidationType == NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<InvalidationType1, InvalidationType2>, NSView.Invalidations.Tuple<InvalidationType3, InvalidationType4>>, InvalidationType1 : NSViewInvalidating, InvalidationType2 : NSViewInvalidating, InvalidationType3 : NSViewInvalidating, InvalidationType4 : NSViewInvalidating",
+   "title": [
+    "NSView",
+    "Invalidating",
+    "init(wrappedValue:_:_:_:_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC12InvalidatingV12wrappedValue_____AEy_xAC13InvalidationsO5TupleVy__AJy__AJy__qd__qd_0_GAJy__qd_1_qd_2_GGqd_3_GGx_qd__qd_0_qd_1_qd_2_qd_3_tcANRs_AA0cD0Rd__AaPRd_0_AaPRd_1_AaPRd_2_AaPRd_3_r3_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<InvalidationType1, InvalidationType2, InvalidationType3, InvalidationType4, InvalidationType5>(wrappedValue: Value, _ invalidation1: InvalidationType1, _ invalidation2: InvalidationType2, _ invalidation3: InvalidationType3, _ invalidation4: InvalidationType4, _ invalidation5: InvalidationType5) where InvalidationType == NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<InvalidationType1, InvalidationType2>, NSView.Invalidations.Tuple<InvalidationType3, InvalidationType4>>, InvalidationType5>, InvalidationType1 : NSViewInvalidating, InvalidationType2 : NSViewInvalidating, InvalidationType3 : NSViewInvalidating, InvalidationType4 : NSViewInvalidating, InvalidationType5 : NSViewInvalidating",
+   "title": [
+    "NSView",
+    "Invalidating",
+    "init(wrappedValue:_:_:_:_:_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC12InvalidatingV12wrappedValue______AEy_xAC13InvalidationsO5TupleVy__AJy__AJy__qd__qd_0_GAJy__qd_1_qd_2_GGAJy__qd_3_qd_4_GGGx_qd__qd_0_qd_1_qd_2_qd_3_qd_4_tcAORs_AA0cD0Rd__AaQRd_0_AaQRd_1_AaQRd_2_AaQRd_3_AaQRd_4_r4_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<InvalidationType1, InvalidationType2, InvalidationType3, InvalidationType4, InvalidationType5, InvalidationType6>(wrappedValue: Value, _ invalidation1: InvalidationType1, _ invalidation2: InvalidationType2, _ invalidation3: InvalidationType3, _ invalidation4: InvalidationType4, _ invalidation5: InvalidationType5, _ invalidation6: InvalidationType6) where InvalidationType == NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<InvalidationType1, InvalidationType2>, NSView.Invalidations.Tuple<InvalidationType3, InvalidationType4>>, NSView.Invalidations.Tuple<InvalidationType5, InvalidationType6>>, InvalidationType1 : NSViewInvalidating, InvalidationType2 : NSViewInvalidating, InvalidationType3 : NSViewInvalidating, InvalidationType4 : NSViewInvalidating, InvalidationType5 : NSViewInvalidating, InvalidationType6 : NSViewInvalidating",
+   "title": [
+    "NSView",
+    "Invalidating",
+    "init(wrappedValue:_:_:_:_:_:_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC12InvalidatingV12wrappedValue_______AEy_xAC13InvalidationsO5TupleVy__AJy__AJy__AJy__qd__qd_0_GAJy__qd_1_qd_2_GGAJy__qd_3_qd_4_GGqd_5_GGx_qd__qd_0_qd_1_qd_2_qd_3_qd_4_qd_5_tcAPRs_AA0cD0Rd__AaRRd_0_AaRRd_1_AaRRd_2_AaRRd_3_AaRRd_4_AaRRd_5_r5_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<InvalidationType1, InvalidationType2, InvalidationType3, InvalidationType4, InvalidationType5, InvalidationType6, InvalidationType7>(wrappedValue: Value, _ invalidation1: InvalidationType1, _ invalidation2: InvalidationType2, _ invalidation3: InvalidationType3, _ invalidation4: InvalidationType4, _ invalidation5: InvalidationType5, _ invalidation6: InvalidationType6, _ invalidation7: InvalidationType7) where InvalidationType == NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<InvalidationType1, InvalidationType2>, NSView.Invalidations.Tuple<InvalidationType3, InvalidationType4>>, NSView.Invalidations.Tuple<InvalidationType5, InvalidationType6>>, InvalidationType7>, InvalidationType1 : NSViewInvalidating, InvalidationType2 : NSViewInvalidating, InvalidationType3 : NSViewInvalidating, InvalidationType4 : NSViewInvalidating, InvalidationType5 : NSViewInvalidating, InvalidationType6 : NSViewInvalidating, InvalidationType7 : NSViewInvalidating",
+   "title": [
+    "NSView",
+    "Invalidating",
+    "init(wrappedValue:_:_:_:_:_:_:_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC12InvalidatingV12wrappedValue________AEy_xAC13InvalidationsO5TupleVy__AJy__AJy__AJy__qd__qd_0_GAJy__qd_1_qd_2_GGAJy__AJy__qd_3_qd_4_Gqd_5_GGqd_6_GGx_qd__qd_0_qd_1_qd_2_qd_3_qd_4_qd_5_qd_6_tcAQRs_AA0cD0Rd__AaSRd_0_AaSRd_1_AaSRd_2_AaSRd_3_AaSRd_4_AaSRd_5_AaSRd_6_r6_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<InvalidationType1, InvalidationType2, InvalidationType3, InvalidationType4, InvalidationType5, InvalidationType6, InvalidationType7, InvalidationType8>(wrappedValue: Value, _ invalidation1: InvalidationType1, _ invalidation2: InvalidationType2, _ invalidation3: InvalidationType3, _ invalidation4: InvalidationType4, _ invalidation5: InvalidationType5, _ invalidation6: InvalidationType6, _ invalidation7: InvalidationType7, _ invalidation8: InvalidationType8) where InvalidationType == NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<InvalidationType1, InvalidationType2>, NSView.Invalidations.Tuple<InvalidationType3, InvalidationType4>>, NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<InvalidationType5, InvalidationType6>, InvalidationType7>>, InvalidationType8>, InvalidationType1 : NSViewInvalidating, InvalidationType2 : NSViewInvalidating, InvalidationType3 : NSViewInvalidating, InvalidationType4 : NSViewInvalidating, InvalidationType5 : NSViewInvalidating, InvalidationType6 : NSViewInvalidating, InvalidationType7 : NSViewInvalidating, InvalidationType8 : NSViewInvalidating",
+   "title": [
+    "NSView",
+    "Invalidating",
+    "init(wrappedValue:_:_:_:_:_:_:_:_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC12InvalidatingV12wrappedValue_________AEy_xAC13InvalidationsO5TupleVy__AJy__AJy__AJy__qd__qd_0_GAJy__qd_1_qd_2_GGAJy__AJy__qd_3_qd_4_GAJy__qd_5_qd_6_GGGqd_7_GGx_qd__qd_0_qd_1_qd_2_qd_3_qd_4_qd_5_qd_6_qd_7_tcARRs_AA0cD0Rd__AaTRd_0_AaTRd_1_AaTRd_2_AaTRd_3_AaTRd_4_AaTRd_5_AaTRd_6_AaTRd_7_r7_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<InvalidationType1, InvalidationType2, InvalidationType3, InvalidationType4, InvalidationType5, InvalidationType6, InvalidationType7, InvalidationType8, InvalidationType9>(wrappedValue: Value, _ invalidation1: InvalidationType1, _ invalidation2: InvalidationType2, _ invalidation3: InvalidationType3, _ invalidation4: InvalidationType4, _ invalidation5: InvalidationType5, _ invalidation6: InvalidationType6, _ invalidation7: InvalidationType7, _ invalidation8: InvalidationType8, _ invalidation9: InvalidationType9) where InvalidationType == NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<InvalidationType1, InvalidationType2>, NSView.Invalidations.Tuple<InvalidationType3, InvalidationType4>>, NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<InvalidationType5, InvalidationType6>, NSView.Invalidations.Tuple<InvalidationType7, InvalidationType8>>>, InvalidationType9>, InvalidationType1 : NSViewInvalidating, InvalidationType2 : NSViewInvalidating, InvalidationType3 : NSViewInvalidating, InvalidationType4 : NSViewInvalidating, InvalidationType5 : NSViewInvalidating, InvalidationType6 : NSViewInvalidating, InvalidationType7 : NSViewInvalidating, InvalidationType8 : NSViewInvalidating, InvalidationType9 : NSViewInvalidating",
+   "title": [
+    "NSView",
+    "Invalidating",
+    "init(wrappedValue:_:_:_:_:_:_:_:_:_:)"
+   ]
+  },
+  "s:6AppKit6NSViewC12InvalidatingV12wrappedValue__________AEy_xAC13InvalidationsO5TupleVy__AJy__AJy__AJy__qd__qd_0_GAJy__qd_1_qd_2_GGAJy__AJy__qd_3_qd_4_GAJy__qd_5_qd_6_GGGAJy__qd_7_qd_8_GGGx_qd__qd_0_qd_1_qd_2_qd_3_qd_4_qd_5_qd_6_qd_7_qd_8_tcASRs_AA0cD0Rd__AaURd_0_AaURd_1_AaURd_2_AaURd_3_AaURd_4_AaURd_5_AaURd_6_AaURd_7_AaURd_8_r8_lufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<InvalidationType1, InvalidationType2, InvalidationType3, InvalidationType4, InvalidationType5, InvalidationType6, InvalidationType7, InvalidationType8, InvalidationType9, InvalidationType10>(wrappedValue: Value, _ invalidation1: InvalidationType1, _ invalidation2: InvalidationType2, _ invalidation3: InvalidationType3, _ invalidation4: InvalidationType4, _ invalidation5: InvalidationType5, _ invalidation6: InvalidationType6, _ invalidation7: InvalidationType7, _ invalidation8: InvalidationType8, _ invalidation9: InvalidationType9, _ invalidation10: InvalidationType10) where InvalidationType == NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<InvalidationType1, InvalidationType2>, NSView.Invalidations.Tuple<InvalidationType3, InvalidationType4>>, NSView.Invalidations.Tuple<NSView.Invalidations.Tuple<InvalidationType5, InvalidationType6>, NSView.Invalidations.Tuple<InvalidationType7, InvalidationType8>>>, NSView.Invalidations.Tuple<InvalidationType9, InvalidationType10>>, InvalidationType1 : NSViewInvalidating, InvalidationType2 : NSViewInvalidating, InvalidationType3 : NSViewInvalidating, InvalidationType4 : NSViewInvalidating, InvalidationType5 : NSViewInvalidating, InvalidationType6 : NSViewInvalidating, InvalidationType7 : NSViewInvalidating, InvalidationType8 : NSViewInvalidating, InvalidationType9 : NSViewInvalidating, InvalidationType10 : NSViewInvalidating",
+   "title": [
+    "NSView",
+    "Invalidating",
+    "init(wrappedValue:_:_:_:_:_:_:_:_:_:_:)"
+   ]
+  },
   "s:6AppKit6NSViewC12adjustScrollySo6CGRectVAFF": {
    "access": "public",
    "kind": "swift.method",
@@ -104565,6 +104802,17 @@
     "constraints"
    ]
   },
+  "s:6AppKit6NSViewC13InvalidationsO11ConstraintsVAGycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSView",
+    "Invalidations",
+    "Constraints",
+    "init()"
+   ]
+  },
   "s:6AppKit6NSViewC13InvalidationsO15RestorableStateV": {
    "access": "public",
    "kind": "swift.struct",
@@ -104597,6 +104845,17 @@
     "invalidate(view:)"
    ]
   },
+  "s:6AppKit6NSViewC13InvalidationsO15RestorableStateVAGycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSView",
+    "Invalidations",
+    "RestorableState",
+    "init()"
+   ]
+  },
   "s:6AppKit6NSViewC13InvalidationsO20IntrinsicContentSizeV": {
    "access": "public",
    "kind": "swift.struct",
@@ -104627,6 +104886,17 @@
     "Invalidations",
     "IntrinsicContentSize",
     "invalidate(view:)"
+   ]
+  },
+  "s:6AppKit6NSViewC13InvalidationsO20IntrinsicContentSizeVAGycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSView",
+    "Invalidations",
+    "IntrinsicContentSize",
+    "init()"
    ]
   },
   "s:6AppKit6NSViewC13InvalidationsO5TupleV": {
@@ -104693,6 +104963,17 @@
     "layout"
    ]
   },
+  "s:6AppKit6NSViewC13InvalidationsO6LayoutVAGycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSView",
+    "Invalidations",
+    "Layout",
+    "init()"
+   ]
+  },
   "s:6AppKit6NSViewC13InvalidationsO7DisplayV": {
    "access": "public",
    "kind": "swift.struct",
@@ -104723,6 +105004,17 @@
     "Invalidations",
     "Display",
     "display"
+   ]
+  },
+  "s:6AppKit6NSViewC13InvalidationsO7DisplayVAGycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "NSView",
+    "Invalidations",
+    "Display",
+    "init()"
    ]
   },
   "s:6AppKit6NSViewC13addConstraintyyAA08NSLayoutE0CF": {
@@ -107295,15 +107587,6 @@
     "menu(for:)"
    ]
   },
-  "s:6AppKit6NSViewC4menuAA6NSMenuCSgvp": {
-   "access": "public",
-   "kind": "swift.property",
-   "sig": "var menu: NSMenu? { get set }",
-   "title": [
-    "NSView",
-    "menu"
-   ]
-  },
   "s:6AppKit6NSViewC5frame16forAlignmentRectSo6CGRectVAG_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -108609,6 +108892,15 @@
    "title": [
     "NSColor",
     "getComponents(_:)"
+   ]
+  },
+  "s:6AppKit7NSColorC14Representationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Representation = StringTransfer",
+   "title": [
+    "NSColor",
+    "Representation"
    ]
   },
   "s:6AppKit7NSColorC14alphaComponent12CoreGraphics7CGFloatVvp": {
@@ -113844,6 +114136,15 @@
     "userGuestName"
    ]
   },
+  "s:6AppKit7NSImageC14Representationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Representation = StringTransfer",
+   "title": [
+    "NSImage",
+    "Representation"
+   ]
+  },
   "s:6AppKit7NSImageC14colorPanelNameSSvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -115519,13 +115820,13 @@
     "draw(in:)"
    ]
   },
-  "s:6AppKit7NSImageC4nameSSvp": {
+  "s:6AppKit7NSImageC4nameSSSgyF": {
    "access": "public",
-   "kind": "swift.property",
-   "sig": "var name: String",
+   "kind": "swift.method",
+   "sig": "func name() -> String?",
    "title": [
     "NSImage",
-    "name"
+    "name()"
    ]
   },
   "s:6AppKit7NSImageC4size7flipped14drawingHandlerACSo6CGSizeV_S2bSo6CGRectVctcfc": {
@@ -115884,6 +116185,15 @@
    "title": [
     "NSSound",
     "init(contentsOfURL:byReference:)"
+   ]
+  },
+  "s:6AppKit7NSSoundC14Representationa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Representation = StringTransfer",
+   "title": [
+    "NSSound",
+    "Representation"
    ]
   },
   "s:6AppKit7NSSoundC14contentsOfFile11byReferenceACSgSS_Sbtcfc": {
@@ -116486,6 +116796,14 @@
    "title": [
     "NSTouch",
     "isResting"
+   ]
+  },
+  "s:6AppKit7Preview_6traits4bodyySSSg_21DeveloperToolsSupport0C5TraitVyAfBO10ViewTraitsVGdAA16NSViewControllerCyScMYcctcfm": {
+   "access": "public",
+   "kind": "swift.macro",
+   "sig": "@freestanding(declaration) macro Preview(_ name: String? = nil, traits: PreviewTrait<Preview.ViewTraits>..., @PreviewMacroBodyBuilder<NSViewController> body: @escaping @MainActor () -> NSViewController)",
+   "title": [
+    "Preview(_:traits:body:)"
    ]
   },
   "s:6AppKit8IndexSetV": {
@@ -119474,6 +119792,24 @@
    "title": [
     "NSMatrix",
     "cells"
+   ]
+  },
+  "s:6AppKit8NSMatrixC5frame4mode9cellClass12numberOfRows0hI7ColumnsACSo6CGRectV_AC4ModeOyXlXpSgS2itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(frame frameRect: NSRect, mode: NSMatrix.Mode, cellClass factoryId: AnyClass?, numberOfRows rowsHigh: Int, numberOfColumns colsWide: Int)",
+   "title": [
+    "NSMatrix",
+    "init(frame:mode:cellClass:numberOfRows:numberOfColumns:)"
+   ]
+  },
+  "s:6AppKit8NSMatrixC5frame4mode9prototype12numberOfRows0gH7ColumnsACSo6CGRectV_AC4ModeOAA6NSCellCS2itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(frame frameRect: NSRect, mode: NSMatrix.Mode, prototype cell: NSCell, numberOfRows rowsHigh: Int, numberOfColumns colsWide: Int)",
+   "title": [
+    "NSMatrix",
+    "init(frame:mode:prototype:numberOfRows:numberOfColumns:)"
    ]
   },
   "s:6AppKit8NSMatrixC6addRow4withySayAA6NSCellCG_tF": {

@@ -1566,12 +1566,18 @@ public struct NSDeviceDescriptionKey: RawRepresentable, Hashable {
 }
 
 public struct NSDiffableDataSourceSnapshot<SectionIdentifierType, ItemIdentifierType> where SectionIdentifierType : Hashable, ItemIdentifierType : Hashable {
+    public init() {}
 }
 
 @objc(NSDiffableDataSourceSnapshotReference) open class NSDiffableDataSourceSnapshotReference: NSObject {
 }
 
 public struct NSDirectionalEdgeInsets {
+    public var top: CGFloat = 0
+    public var leading: CGFloat = 0
+    public var bottom: CGFloat = 0
+    public var trailing: CGFloat = 0
+    public init() {}
 }
 
 public struct NSDirectionalRectEdge: OptionSet, Equatable {
@@ -2836,6 +2842,7 @@ public struct NSSuggestionItem<SuggestionItemType>: Hashable {
 }
 
 public struct NSSuggestionItemResponse<SuggestionItemType>: Hashable {
+    public init() {}
     public func hash(into hasher: inout Hasher) { fatalError() }
     public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
 }
@@ -6169,21 +6176,26 @@ public extension NSView {
 
 public extension NSView.Invalidations {
     public struct Constraints {
+        public init() {}
     }
 
     public struct Display {
+        public init() {}
     }
 
     public struct IntrinsicContentSize {
+        public init() {}
     }
 
     public struct Layout {
+        public init() {}
     }
 
     public struct RestorableState {
+        public init() {}
     }
 
-    public struct Tuple<Invalidation1, Invalidation2> where Invalidation1 : NSViewInvalidating, Invalidation2 : NSViewInvalidating {
+    public struct Tuple<Invalidation1, Invalidation2>: NSViewInvalidating where Invalidation1 : NSViewInvalidating, Invalidation2 : NSViewInvalidating {
     }
 
 }
@@ -6214,6 +6226,7 @@ public extension NSViewController {
     }
 
     public struct ViewLoading<Value> {
+        public init() {}
     }
 
 }
@@ -6381,6 +6394,7 @@ public extension NSWindow {
 
 public extension NSWindowController {
     public struct WindowLoading<Value> {
+        public init() {}
     }
 
 }
@@ -9009,11 +9023,7 @@ public extension NSDiffableDataSourceSnapshotReference {
 }
 
 public extension NSDirectionalEdgeInsets {
-    public var bottom: CGFloat { fatalError() }
-    public init(top: CGFloat, leading: CGFloat, bottom: CGFloat, trailing: CGFloat) { fatalError() }
-    public var leading: CGFloat { fatalError() }
-    public var top: CGFloat { fatalError() }
-    public var trailing: CGFloat { fatalError() }
+    public init(top: CGFloat, leading: CGFloat, bottom: CGFloat, trailing: CGFloat) { self.init(); self.top = top; self.leading = leading; self.bottom = bottom; self.trailing = trailing }
 }
 
 public extension NSDirectionalRectEdge {
@@ -10747,7 +10757,7 @@ public extension NSLayoutManager {
     public func textContainerChangedGeometry(_ container: NSTextContainer) { fatalError() }
     public func textContainerChangedTextView(_ container: NSTextContainer) { fatalError() }
     public var textContainers: [NSTextContainer] { get { fatalError() } }
-    // UNPARSED var: unowned(unsafe) var textStorage: NSTextStorage? { get set }
+    public var textStorage: NSTextStorage? { get { nil } set {} }
     public func textStorage(_ str: NSTextStorage, edited editedMask: Int, range newCharRange: NSRange, changeInLength delta: Int, invalidatedRange invalidatedCharRange: NSRange) { fatalError() }
     // UNPARSED var: unowned(unsafe) var textViewForBeginningOfSelection: NSTextView? { get }
     public func truncatedGlyphRange(inLineFragmentForGlyphAt glyphIndex: Int) -> NSRange { fatalError() }

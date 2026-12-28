@@ -5193,3 +5193,15 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - `UserNotificationsSurfaceP31.swift`：`INSendMessageIntent`、`UNNotificationAttributedMessageContext.init(sendMessageIntent:attributedContent:)`、`UNUserNotificationCenterDelegate` async 方法；conformance 属性↔零参方法等价扩展到 UserNotifications。**UserNotifications 100.0%（368/368，apple-only 0）**。
 - Conformance：**TOTAL 99.9%（120,057/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`；Foundation/Combine/SwiftUI/SwiftUICore/Observation/OSLog/UTI/CoreText/CoreGraphics/QuartzCore/UserNotifications 100%，Metal 99.9%（4，apple-only 匿名嵌套类型）、AppKit 99.3%（93）。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 55,027 符号。
+
+## P27.33 — AppKit 100%（14,135/14,135）、TOTAL 100.0%（120,150/120,154）
+
+- `conformance.py`：继承成员判定扩展到初始化器（子类未声明但祖先已实现的 `init` 视为可用）；NSObject 成员回退仅对 class 生效（struct/enum 不再错误继承）；Apple 省略 opaque typealias RHS 时（`typealias Representation = some TransferRepresentation`）接受具体实现类型。
+- `AppKit.swift`：`NSResponder.init?(coder:)` 直接声明在类体中；`NSImage` 存储属性 `name` 改为 `_name` + `func name() -> String?`；`NSApplication.activationPolicy` 改为 `func activationPolicy() -> NSApplication.ActivationPolicy`（`setActivationPolicy` 继续写内部存储）。
+- `AppKitP18.swift`：`NSPasteboardItem.types` 改为属性；`NSImageRep.init?(coder:)` 加入类体；`menu` 属性从 `NSView` 扩展上移至 `NSResponder` 扩展。
+- `AppKitP21.swift`：`NSWorkspace.activeApplication()` 改为返回 `[AnyHashable : Any]?` 的方法。
+- `AppKitSurfaceP28.swift`：`NSLayoutManager.textStorage` 属性；`NSView.Invalidations.{Constraints,Display,IntrinsicContentSize,Layout,RestorableState}`、`NSViewController.ViewLoading`、`NSWindowController.WindowLoading` 补 `init()`；`NSDirectionalEdgeInsets` 存储属性 + `init()`；`NSDiffableDataSourceSnapshot`/`NSSuggestionItemResponse` 补 `init()`；`NSView.Invalidations.Tuple` 符合 `NSViewInvalidating`。
+- 新增 `AppKitP39.swift`：`NSMatrix` 两个便捷初始化器、`NSOpenGLView.init?(frame:pixelFormat:)`、`NSView.Invalidating` 的 2–10 参数泛型初始化器、`NSColor`/`NSImage`/`NSSound` 的 `Representation` typealias、`Preview` 宏。
+- `DeveloperToolsSupport.swift`：补 `Preview`、`PreviewTrait<T>`、`PreviewMacroBodyBuilder<Content>`；`build_ui.sh` 将 DeveloperToolsSupport 构建提前到 AppKit 之前（供 AppKit 的 `Preview` 宏使用）。
+- Conformance：**AppKit 100.0%（14,135/14,135，apple-only 0）**；Metal 99.9%（3,531/3,535，仅剩 4 个匿名嵌套类型）；其余模块 100%；TOTAL **100.0%（120,150/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 55,061 符号。

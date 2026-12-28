@@ -512,6 +512,7 @@ open class NSResponder: NSObject {
     open var acceptsFirstResponder: Bool { return false }
     public var isFirstResponder: Bool { return false }
     public override init() { super.init() }
+    public init?(coder: NSCoder) { super.init() }
 
     open func becomeFirstResponder() -> Bool { return acceptsFirstResponder }
     open func resignFirstResponder() -> Bool { return true }
@@ -736,7 +737,7 @@ open class NSApplication: NSResponder {
     public var mainWindow: NSWindow? = nil
     public var keyWindow: NSWindow? = nil
     public var isRunning: Bool = false
-    public var activationPolicy: Int = 0 // 0 regular, 1 accessory, 2 prohibited
+    private var _activationPolicy: Int = 0 // 0 regular, 1 accessory, 2 prohibited
     public var events: [String] = []
     public var appName: String = "App"
     public var eventQueue: [NSEvent] = []
@@ -754,7 +755,8 @@ open class NSApplication: NSResponder {
         _shared = s
         return s
     }
-    public func setActivationPolicy(_ p: Int) -> Int32 { activationPolicy = p; return 1 }
+    public func activationPolicy() -> NSApplication.ActivationPolicy { return NSApplication.ActivationPolicy(rawValue: _activationPolicy) ?? .regular }
+    public func setActivationPolicy(_ p: Int) -> Int32 { _activationPolicy = p; return 1 }
     public func activateIgnoringOtherApps(_ flag: Int32) { _ = flag }
     public func finishLaunching() {
         if let dd = delegate as? NSApplicationDelegate {
@@ -1782,14 +1784,15 @@ open class NSGridView: NSView {
 open class NSImage: NSObject {
     public var size: CGSize
     public var cgImage: CGImage?
-    public var name: String
-    public init(size: CGSize) { self.size = size; self.name = ""; super.init() }
-    public override init() { self.size = CGSize(width: 24, height: 24); self.name = ""; super.init() }
-    public init?(named name: String) { self.size = CGSize(width: 24, height: 24); self.name = name; super.init() }
+    private var _name: String
+    public func name() -> String? { return _name.isEmpty ? nil : _name }
+    public init(size: CGSize) { self.size = size; self._name = ""; super.init() }
+    public override init() { self.size = CGSize(width: 24, height: 24); self._name = ""; super.init() }
+    public init?(named name: String) { self.size = CGSize(width: 24, height: 24); self._name = name; super.init() }
     public init(cgImage: CGImage) {
         self.cgImage = cgImage
         self.size = CGSize(width: CGFloat(cgImage.width), height: CGFloat(cgImage.height))
-        self.name = cgImage.label
+        self._name = cgImage.label
         super.init()
     }
     public convenience init?(contentsOfFile path: String) {

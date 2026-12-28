@@ -299,6 +299,22 @@ def _class_parents(module):
     _INHERIT_CACHE[module] = parents
     return parents
 
+_CLASS_NAMES_CACHE = {}
+
+def _class_names(module):
+    if module in _CLASS_NAMES_CACHE:
+        return _CLASS_NAMES_CACHE[module]
+    import glob, re as _re
+    src = ""
+    for f in glob.glob(os.path.join(ROOT, "swift", module, "*.swift")):
+        try:
+            src += open(f).read() + "\n"
+        except Exception:
+            pass
+    names = set(m.group(1) for m in _re.finditer(r"(?:open |public )?(?:final )?class\s+([A-Za-z_][A-Za-z0-9_]*)", src))
+    _CLASS_NAMES_CACHE[module] = names
+    return names
+
 _NSOBJECT_CACHE = {}
 
 def _nsobject_members():
@@ -333,7 +349,8 @@ def _inherited_member(module, om, root, member):
             return om[key]
     # Every class in our modules is an NSObject subclass; NSObject provides the
     # Equatable/Hashable/description members Apple records on each ObjC class.
-    if module in ("AppKit", "CoreGraphics", "CoreText", "QuartzCore", "Metal", "UserNotifications"):
+    # Structs/enums do NOT inherit NSObject members.
+    if module in ("AppKit", "CoreGraphics", "CoreText", "QuartzCore", "Metal", "UserNotifications") and root in _class_names(module):
         ns = _nsobject_members()
         if member in ns:
             return ns[member]
@@ -403,8 +420,6 @@ def main():
             if _k in om or "." not in _k:
                 continue
             _root, _member = _k.split(".", 1)
-            if _member.startswith("init"):
-                continue
             _decls = _inherited_member(m, om, _root, _member)
             if _decls:
                 # Only adopt the inherited declaration when its type shape agrees
@@ -509,6 +524,7 @@ def main():
             # (the RHS of a typealias to a private/underscored type is elided there).
             if na.startswith("typealias ") and "=" not in na:
                 normed = [re.sub(r"^(typealias \w+) = _\w+$", r"\1", n) for n in normed]
+                normed = [re.sub(r"^(typealias \w+) = .*$", r"\1", n) for n in normed]
             # Apple's `-> Self` in a nested-type extension normalizes to `-> Root`;
             # our compiler prints the concrete nested type `-> Root.Sub`.
             if "-> Self" in am[k] and na.endswith("-> " + root):

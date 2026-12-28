@@ -72,10 +72,6 @@ build_mod Observation "$ROOT/swift/Observation"
 build_mod CoreGraphics "$ROOT/swift/CoreGraphics"
 build_mod QuartzCore "$ROOT/swift/QuartzCore"
 LINK_EXTRA="-needed_library $ROOT/swift/CoreGraphics/libCoreGraphics.dylib -needed_library $ROOT/swift/QuartzCore/libQuartzCore.dylib"
-build_mod AppKit "$ROOT/swift/AppKit"
-LINK_EXTRA=""
-build_mod CoreText "$ROOT/swift/CoreText"
-LINK_EXTRA="-needed_library $ROOT/swift/Observation/libObservation.dylib -needed_library $ROOT/swift/Combine/libCombine.dylib -needed_library $ROOT/swift/CoreGraphics/libCoreGraphics.dylib -needed_library $ROOT/swift/AppKit/libAppKit.dylib"
 # P27.3z+22: DeveloperToolsSupport module (ImageResource/ColorResource)
 DTS_DIR="$ROOT/swift/DeveloperToolsSupport"
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
@@ -86,6 +82,10 @@ DTS_DIR="$ROOT/swift/DeveloperToolsSupport"
 /usr/bin/ld64.lld -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
   -dylib -install_name /System/Library/Frameworks/DeveloperToolsSupport.framework/Versions/A/DeveloperToolsSupport -o "$DTS_DIR/libDeveloperToolsSupport.dylib" \
   "$OUT/DeveloperToolsSupport.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" -lSystem -lswiftCore -lObjectiveC -lFoundation
+build_mod AppKit "$ROOT/swift/AppKit"
+LINK_EXTRA=""
+build_mod CoreText "$ROOT/swift/CoreText"
+LINK_EXTRA="-needed_library $ROOT/swift/Observation/libObservation.dylib -needed_library $ROOT/swift/Combine/libCombine.dylib -needed_library $ROOT/swift/CoreGraphics/libCoreGraphics.dylib -needed_library $ROOT/swift/AppKit/libAppKit.dylib"
 # P27.3z+4: minimal CoreTransferable module (object linked into libSwiftUI)
 CT_DIR="$ROOT/swift/CoreTransferable"
 EVO_CT="-enable-library-evolution"

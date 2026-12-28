@@ -832,6 +832,262 @@
             "mangledName": "$ss16SendableMetatypeP"
           }
         ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Preview",
+        "printedName": "Preview",
+        "children": [
+          {
+            "kind": "TypeDecl",
+            "name": "ViewTraits",
+            "printedName": "ViewTraits",
+            "children": [
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ViewTraits",
+                    "printedName": "DeveloperToolsSupport.Preview.ViewTraits",
+                    "usr": "s:21DeveloperToolsSupport7PreviewO10ViewTraitsV"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:21DeveloperToolsSupport7PreviewO10ViewTraitsVAEycfc",
+                "mangledName": "$s21DeveloperToolsSupport7PreviewO10ViewTraitsVAEycfc",
+                "moduleName": "DeveloperToolsSupport",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "init_kind": "Designated"
+              }
+            ],
+            "declKind": "Struct",
+            "usr": "s:21DeveloperToolsSupport7PreviewO10ViewTraitsV",
+            "mangledName": "$s21DeveloperToolsSupport7PreviewO10ViewTraitsV",
+            "moduleName": "DeveloperToolsSupport",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "conformances": [
+              {
+                "kind": "Conformance",
+                "name": "Copyable",
+                "printedName": "Copyable",
+                "usr": "s:s8CopyableP",
+                "mangledName": "$ss8CopyableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Escapable",
+                "printedName": "Escapable",
+                "usr": "s:s9EscapableP",
+                "mangledName": "$ss9EscapableP"
+              }
+            ]
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:21DeveloperToolsSupport7PreviewO",
+        "mangledName": "$s21DeveloperToolsSupport7PreviewO",
+        "moduleName": "DeveloperToolsSupport",
+        "declAttributes": [
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "PreviewTrait",
+        "printedName": "PreviewTrait",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "PreviewTrait",
+                "printedName": "DeveloperToolsSupport.PreviewTrait<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:21DeveloperToolsSupport12PreviewTraitV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:21DeveloperToolsSupport12PreviewTraitVACyxGycfc",
+            "mangledName": "$s21DeveloperToolsSupport12PreviewTraitVACyxGycfc",
+            "moduleName": "DeveloperToolsSupport",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<T>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "PreviewTrait",
+                "printedName": "DeveloperToolsSupport.PreviewTrait<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:21DeveloperToolsSupport12PreviewTraitV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[DeveloperToolsSupport.PreviewTrait<τ_0_0>]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "PreviewTrait",
+                    "printedName": "DeveloperToolsSupport.PreviewTrait<τ_0_0>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "GenericTypeParam",
+                        "printedName": "τ_0_0"
+                      }
+                    ],
+                    "usr": "s:21DeveloperToolsSupport12PreviewTraitV"
+                  }
+                ],
+                "usr": "s:Sa"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:21DeveloperToolsSupport12PreviewTraitVyACyxGADd_tcfc",
+            "mangledName": "$s21DeveloperToolsSupport12PreviewTraitVyACyxGADd_tcfc",
+            "moduleName": "DeveloperToolsSupport",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<T>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:21DeveloperToolsSupport12PreviewTraitV",
+        "mangledName": "$s21DeveloperToolsSupport12PreviewTraitV",
+        "moduleName": "DeveloperToolsSupport",
+        "genericSig": "<τ_0_0>",
+        "sugared_genericSig": "<T>",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "PreviewMacroBodyBuilder",
+        "printedName": "PreviewMacroBodyBuilder",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "buildBlock",
+            "printedName": "buildBlock(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:21DeveloperToolsSupport23PreviewMacroBodyBuilderV10buildBlockyxxFZ",
+            "mangledName": "$s21DeveloperToolsSupport23PreviewMacroBodyBuilderV10buildBlockyxxFZ",
+            "moduleName": "DeveloperToolsSupport",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Content>",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:21DeveloperToolsSupport23PreviewMacroBodyBuilderV",
+        "mangledName": "$s21DeveloperToolsSupport23PreviewMacroBodyBuilderV",
+        "moduleName": "DeveloperToolsSupport",
+        "genericSig": "<τ_0_0>",
+        "sugared_genericSig": "<Content>",
+        "declAttributes": [
+          "AccessControl",
+          "ResultBuilder"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
       }
     ],
     "json_format_version": 8

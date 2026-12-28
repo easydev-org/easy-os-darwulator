@@ -175,7 +175,7 @@ open class NSPasteboard: NSObject {
 open class NSPasteboardItem: NSObject {
     var _values: [NSPasteboardType: NSObject] = [:]
     public override init() { super.init() }
-    public func types() -> [NSPasteboardType] { return Array(_values.keys) }
+    public var types: [NSPasteboardType] { return Array(_values.keys) }
     public func setString(_ string: String, forType type: NSPasteboardType) -> Bool {
         _values[type] = NSString(utf8String: string)
         return true
@@ -330,6 +330,7 @@ open class NSImageRep: NSObject {
     public var colorSpaceName: String = "NSCalibratedRGBColorSpace"
     public var bytesPerRow: Int = 0
     public override init() { super.init() }
+    public init?(coder: NSCoder) { super.init() }
     open func draw(in rect: CGRect) -> Bool { return true }
     open func draw(at point: CGPoint) -> Bool { return true }
     open func draw() -> Bool { return true }
@@ -2068,6 +2069,13 @@ extension NSWindow {
 // NSView additions: tracking areas, layout guides, key view loop
 // =====================================================================
 
+extension NSResponder {
+    public var menu: NSMenu? {
+        get { return _p18AssocStore["menu-\(ObjectIdentifier(self).hashValue)"] as? NSMenu }
+        set { _p18AssocStore["menu-\(ObjectIdentifier(self).hashValue)"] = newValue }
+    }
+}
+
 extension NSView {
     public func _p18RoleRaw() -> String? {
         return _p18AssocStore["axRole-\(ObjectIdentifier(self).hashValue)"] as? String
@@ -2109,10 +2117,6 @@ extension NSView {
         var v: NSView? = superview
         while let cur = v { if let s = cur as? NSScrollView { return s }; v = cur.superview }
         return nil
-    }
-    public var menu: NSMenu? {
-        get { return _p18AssocStore["menu-\(ObjectIdentifier(self).hashValue)"] as? NSMenu }
-        set { _p18AssocStore["menu-\(ObjectIdentifier(self).hashValue)"] = newValue }
     }
     public func setKeyboardFocusRingNeedsDisplay(_ rect: CGRect) {}
     public func setAccessibilityLabel(_ label: String?) {

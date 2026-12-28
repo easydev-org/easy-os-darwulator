@@ -292,7 +292,7 @@ open class NSWorkspace: NSObject {
     public var frontmostApplication: NSRunningApplication? {
         return runningApplications.first { $0.active } ?? runningApplications.last
     }
-    public var activeApplication: NSRunningApplication? { return frontmostApplication }
+    public func activeApplication() -> [AnyHashable : Any]? { return nil }
     public var menuBarOwningApplication: NSRunningApplication? { return frontmostApplication }
     public var menuBarVisible: Bool { return true }
     public var fileLabels: [String] = ["Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Gray"]
