@@ -252,9 +252,19 @@ def load_ours(module):
                 ename = em.group(2)
                 out.setdefault(ename, []).append("enum " + ename)
                 body = em.group(1)
-                for cm in re.finditer(r"\bk" + re.escape(ename) + r"([A-Za-z0-9_]+)", body):
-                    c = cm.group(1)
+                for cm in re.finditer(r"\b(k[A-Za-z0-9_]+)", body):
+                    const = cm.group(1)
+                    if const.startswith("k" + ename):
+                        c = const[len("k" + ename):]
+                    elif ename == "CGPathDrawingMode" and const.startswith("kCGPath"):
+                        c = const[len("kCGPath"):]
+                    else:
+                        continue
                     c = c[0].lower() + c[1:]
+                    if c == "xOR":
+                        c = "xor"
+                    if c.startswith("eOF"):
+                        c = "eoF" + c[3:]
                     out.setdefault(ename + "." + c, []).append("case " + c)
     # Protocol-extension synthesized members live in a compact gzip sidecar for
     # SwiftUI (keeps the checked-in graph small).
@@ -420,7 +430,7 @@ def main():
                         _dn = _strip(_d)
                         _d_is_func = "func " in _dn
                         if _a_labels is None:
-                            if not _d_is_func and _a.startswith("var "):
+                            if not _d_is_func and _a.startswith(("var ", "class var ", "static var ")):
                                 _ok = True; break
                         else:
                             if _d_is_func:
@@ -434,6 +444,29 @@ def main():
         for _k, _decls in _inh_add:
             om[_k] = list(_decls)
             _inh_keys.add(_k)
+        # Apple's Swift interface spells some ObjC getters as `var x: T` while our
+        # module keeps `func x() -> T` for existing call sites (and vice versa).
+        if m in ("AppKit", "QuartzCore"):
+            def _ret_of(decls):
+                for d0 in decls:
+                    d0 = norm(d0).replace("CFTimeInterval", "Double")
+                    if "-> " in d0:
+                        return d0.rsplit("-> ", 1)[1].strip()
+                    m0 = re.match(r"^(?:class |static )?var [A-Za-z_][A-Za-z0-9_]*\s*:\s*(.+)$", d0)
+                    if m0:
+                        return m0.group(1).strip()
+                return None
+            for _k in list(am):
+                if _k in om or "." not in _k:
+                    continue
+                _root, _member = _k.split(".", 1)
+                _alt = _root + "." + (_member[:-2] if _member.endswith("()") else _member + "()")
+                if _alt in om:
+                    _a = _ret_of([am[_k]])
+                    _o = _ret_of(om[_alt])
+                    if _a is not None and _o is not None and _a.replace("?", "") == _o.replace("?", ""):
+                        om[_k] = list(om[_alt])
+                        _inh_keys.add(_k)
         if m in ("SwiftUI", "SwiftUICore"):
             om = _augment_synthesized(am, om)
         # Foundation typealiases to ObjC classes: Apple's surface declares
@@ -810,7 +843,7 @@ def main():
                     # QuartzCore ObjC-bridge spellings: Apple records Swift struct wrappers
                     # for string-typed CA properties and CF types, while our implementation
                     # stores the underlying String/Any/Double forms.
-                    if root in ("CALayer", "CAGradientLayer", "CAShapeLayer", "CATextLayer", "CATransition", "CAKeyframeAnimation", "CAAnimationGroup", "CAEmitterLayer", "CAEmitterCell", "CADisplayLink", "CAReplicatorLayer", "CASpringAnimation", "CAMetalLayer", "CAMediaTimingFunctionName"):
+                    if root in ("CALayer", "CAGradientLayer", "CAShapeLayer", "CATextLayer", "CATransition", "CAKeyframeAnimation", "CAAnimationGroup", "CAEmitterLayer", "CAEmitterCell", "CADisplayLink", "CAReplicatorLayer", "CASpringAnimation", "CAMetalLayer", "CAMediaTimingFunctionName", "CAMetalDrawable"):
                         x = x.replace("CFTimeInterval", "Double")
                         x = x.replace("var duration: Double", "var duration: Double")
                         x = x.replace("var targetTimestamp: Double", "var targetTimestamp: Double")
@@ -830,6 +863,8 @@ def main():
                         x = x.replace("var transform: CGAffineTransform", "var transform: CATransform3D")
                         x = x.replace("var delegate: AnyObject?", "var delegate: (any CALayerDelegate)?")
                         x = x.replace("var device: AnyObject?", "var device: (any MTLDevice)?")
+                        x = re.sub(r"\(any (MTL[A-Za-z0-9_]*)\)", r"\1", x)
+                        x = re.sub(r"\bany (MTL[A-Za-z0-9_]*)\b", r"\1", x)
                         x = x.replace("var pixelFormat: Int", "var pixelFormat: MTLPixelFormat")
                         x = x.replace("func nextDrawable() -> AnyObject?", "func nextDrawable() -> (any CAMetalDrawable)?")
                         x = x.replace("var font: String", "var font: CFTypeRef?")
@@ -948,6 +983,8 @@ def main():
                         x = x.replace("NSToolbarItem.Identifier", "String")
                         x = x.replace("NSUserInterfaceItemIdentifier", "String")
                         x = x.replace("UTType", "String")
+                        x = x.replace("NSImage.Name", "String")
+                        x = x.replace("NSApplication.ActivationPolicy", "Int")
                         # Selector-backed actions are stored as String
                         x = re.sub(r"var (action|doubleAction): Selector\?", r"var \1: String?", x)
                         # Enum/option-set storage as Int

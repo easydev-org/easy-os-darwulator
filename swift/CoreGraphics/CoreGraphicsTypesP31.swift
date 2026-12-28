@@ -56,7 +56,7 @@ public class CGDisplayStream: NSObject {
 public typealias CGEventTapCallBack = (CGEventTapProxy, CGEventType, CGEvent, UnsafeMutableRawPointer?) -> Unmanaged<CGEvent>?
 public struct __CGEventTapInformation { public init() {} }
 public typealias CGEventTapInformation = __CGEventTapInformation
-public enum CGEventTapLocation {
+public enum CGEventTapLocation: UInt32 {
     case cgAnnotatedSessionEventTap
     case cgSessionEventTap
     case cghidEventTap
@@ -71,7 +71,7 @@ public struct CGPDFAccessPermissions: OptionSet, Equatable {
 public typealias CGPDFArrayApplierBlock = (Int, CGPDFObjectRef, UnsafeMutableRawPointer?) -> Bool
 public typealias CGPDFArrayRef = OpaquePointer
 public typealias CGPDFBoolean = UInt8
-public enum CGPDFBox {
+public enum CGPDFBox: UInt32 {
     case artBox
     case bleedBox
     case cropBox
@@ -79,7 +79,7 @@ public enum CGPDFBox {
     case trimBox
 }
 public typealias CGPDFContentStreamRef = OpaquePointer
-public enum CGPDFDataFormat {
+public enum CGPDFDataFormat: UInt32 {
     case JPEG2000
     case jpegEncoded
     case raw

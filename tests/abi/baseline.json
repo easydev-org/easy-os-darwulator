@@ -58455,6 +58455,42 @@
     "constraint(equalToConstant:)"
    ]
   },
+  "s:6AppKit17NSLayoutDimensionC10constraint17lessThanOrEqualTo10multiplier8constantAA0C10ConstraintCAC_12CoreGraphics7CGFloatVALtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(lessThanOrEqualTo anchor: NSLayoutDimension, multiplier m: CGFloat, constant c: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutDimension",
+    "constraint(lessThanOrEqualTo:multiplier:constant:)"
+   ]
+  },
+  "s:6AppKit17NSLayoutDimensionC10constraint17lessThanOrEqualTo10multiplierAA0C10ConstraintCAC_12CoreGraphics7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(lessThanOrEqualTo anchor: NSLayoutDimension, multiplier m: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutDimension",
+    "constraint(lessThanOrEqualTo:multiplier:)"
+   ]
+  },
+  "s:6AppKit17NSLayoutDimensionC10constraint20greaterThanOrEqualTo10multiplier8constantAA0C10ConstraintCAC_12CoreGraphics7CGFloatVALtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(greaterThanOrEqualTo anchor: NSLayoutDimension, multiplier m: CGFloat, constant c: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutDimension",
+    "constraint(greaterThanOrEqualTo:multiplier:constant:)"
+   ]
+  },
+  "s:6AppKit17NSLayoutDimensionC10constraint20greaterThanOrEqualTo10multiplierAA0C10ConstraintCAC_12CoreGraphics7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(greaterThanOrEqualTo anchor: NSLayoutDimension, multiplier m: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutDimension",
+    "constraint(greaterThanOrEqualTo:multiplier:)"
+   ]
+  },
   "s:6AppKit17NSLayoutDimensionC10constraint25lessThanOrEqualToConstantAA0C10ConstraintC12CoreGraphics7CGFloatV_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -58480,6 +58516,15 @@
    "title": [
     "NSLayoutDimension",
     "constraint(equalTo:multiplier:constant:)"
+   ]
+  },
+  "s:6AppKit17NSLayoutDimensionC10constraint7equalTo10multiplierAA0C10ConstraintCAC_12CoreGraphics7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(equalTo anchor: NSLayoutDimension, multiplier m: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutDimension",
+    "constraint(equalTo:multiplier:)"
    ]
   },
   "s:6AppKit17NSMenuFunctionKeySivp": {
@@ -66748,6 +66793,33 @@
     "constraint(greaterThanOrEqualTo:)"
    ]
   },
+  "s:6AppKit19NSLayoutXAxisAnchorC10constraint25equalToSystemSpacingAfter10multiplierAA0C10ConstraintCAC_12CoreGraphics7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(equalToSystemSpacingAfter anchor: NSLayoutXAxisAnchor, multiplier: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutXAxisAnchor",
+    "constraint(equalToSystemSpacingAfter:multiplier:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutXAxisAnchorC10constraint35lessThanOrEqualToSystemSpacingAfter10multiplierAA0C10ConstraintCAC_12CoreGraphics7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(lessThanOrEqualToSystemSpacingAfter anchor: NSLayoutXAxisAnchor, multiplier: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutXAxisAnchor",
+    "constraint(lessThanOrEqualToSystemSpacingAfter:multiplier:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutXAxisAnchorC10constraint38greaterThanOrEqualToSystemSpacingAfter10multiplierAA0C10ConstraintCAC_12CoreGraphics7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(greaterThanOrEqualToSystemSpacingAfter anchor: NSLayoutXAxisAnchor, multiplier: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutXAxisAnchor",
+    "constraint(greaterThanOrEqualToSystemSpacingAfter:multiplier:)"
+   ]
+  },
   "s:6AppKit19NSLayoutXAxisAnchorC10constraint7equalTo8constantAA0C10ConstraintCAC_12CoreGraphics7CGFloatVtF": {
    "access": "public",
    "kind": "swift.method",
@@ -66817,6 +66889,33 @@
    "title": [
     "NSLayoutYAxisAnchor",
     "constraint(greaterThanOrEqualTo:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutYAxisAnchorC10constraint25equalToSystemSpacingBelow10multiplierAA0C10ConstraintCAC_12CoreGraphics7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(equalToSystemSpacingBelow anchor: NSLayoutYAxisAnchor, multiplier: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutYAxisAnchor",
+    "constraint(equalToSystemSpacingBelow:multiplier:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutYAxisAnchorC10constraint35lessThanOrEqualToSystemSpacingBelow10multiplierAA0C10ConstraintCAC_12CoreGraphics7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(lessThanOrEqualToSystemSpacingBelow anchor: NSLayoutYAxisAnchor, multiplier: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutYAxisAnchor",
+    "constraint(lessThanOrEqualToSystemSpacingBelow:multiplier:)"
+   ]
+  },
+  "s:6AppKit19NSLayoutYAxisAnchorC10constraint38greaterThanOrEqualToSystemSpacingBelow10multiplierAA0C10ConstraintCAC_12CoreGraphics7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func constraint(greaterThanOrEqualToSystemSpacingBelow anchor: NSLayoutYAxisAnchor, multiplier: CGFloat) -> NSLayoutConstraint",
+   "title": [
+    "NSLayoutYAxisAnchor",
+    "constraint(greaterThanOrEqualToSystemSpacingBelow:multiplier:)"
    ]
   },
   "s:6AppKit19NSLayoutYAxisAnchorC10constraint7equalTo8constantAA0C10ConstraintCAC_12CoreGraphics7CGFloatVtF": {
@@ -151350,6 +151449,24 @@
     "CGEventErr"
    ]
   },
+  "s:12CoreGraphics10CGFunctionC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGFunction, right: CGFunction) -> Bool",
+   "title": [
+    "CGFunction",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics10CGFunctionC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGFunction, rhs: CGFunction) -> Bool",
+   "title": [
+    "CGFunction",
+    "!=(_:_:)"
+   ]
+  },
   "s:12CoreGraphics10CGFunctionC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -151420,6 +151537,24 @@
    "title": [
     "CGGradient",
     "drawLinearGradient(_:start:end:)"
+   ]
+  },
+  "s:12CoreGraphics10CGGradientC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGGradient, right: CGGradient) -> Bool",
+   "title": [
+    "CGGradient",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics10CGGradientC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGGradient, rhs: CGGradient) -> Bool",
+   "title": [
+    "CGGradient",
+    "!=(_:_:)"
    ]
   },
   "s:12CoreGraphics10CGGradientC4hash4intoys6HasherVz_tF": {
@@ -152068,6 +152203,24 @@
     "isSubset(of:)"
    ]
   },
+  "s:12CoreGraphics12CGBitmapInfoV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGBitmapInfo",
+    "init(rawValue:)"
+   ]
+  },
+  "s:12CoreGraphics12CGBitmapInfoV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CGBitmapInfo",
+    "rawValue"
+   ]
+  },
   "s:12CoreGraphics12CGBitmapInfoV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -152093,6 +152246,15 @@
    "title": [
     "CGBitmapInfo",
     "init()"
+   ]
+  },
+  "s:12CoreGraphics12CGBitmapInfoVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CGBitmapInfo",
+   "title": [
+    "CGBitmapInfo",
+    "init(_:)"
    ]
   },
   "s:12CoreGraphics12CGColorSpaceC011indexedBaseD04last10colorTableACSgAC_SiSPys5UInt8VGtcfc": {
@@ -152543,6 +152705,24 @@
    "title": [
     "CGColorSpace",
     "init(calibratedGrayWhitePoint:blackPoint:gamma:)"
+   ]
+  },
+  "s:12CoreGraphics12CGColorSpaceC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGColorSpace, right: CGColorSpace) -> Bool",
+   "title": [
+    "CGColorSpace",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics12CGColorSpaceC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGColorSpace, rhs: CGColorSpace) -> Bool",
+   "title": [
+    "CGColorSpace",
+    "!=(_:_:)"
    ]
   },
   "s:12CoreGraphics12CGColorSpaceC4hash4intoys6HasherVz_tF": {
@@ -153532,6 +153712,15 @@
     "maskHelp"
    ]
   },
+  "s:12CoreGraphics12CGEventFlagsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGEventFlags",
+    "init(rawValue:)"
+   ]
+  },
   "s:12CoreGraphics12CGEventFlagsV8rawValueACs6UInt64V_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -153539,6 +153728,15 @@
    "title": [
     "CGEventFlags",
     "init(rawValue:)"
+   ]
+  },
+  "s:12CoreGraphics12CGEventFlagsV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CGEventFlags",
+    "rawValue"
    ]
   },
   "s:12CoreGraphics12CGEventFlagsV8subtractyyACF": {
@@ -153575,6 +153773,15 @@
    "title": [
     "CGEventFlags",
     "init()"
+   ]
+  },
+  "s:12CoreGraphics12CGEventFlagsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CGEventFlags",
+   "title": [
+    "CGEventFlags",
+    "init(_:)"
    ]
   },
   "s:12CoreGraphics12CGGammaValuea": {
@@ -154144,6 +154351,24 @@
     "CGWheelCount"
    ]
   },
+  "s:12CoreGraphics12IOSurfaceRefC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: IOSurfaceRef, right: IOSurfaceRef) -> Bool",
+   "title": [
+    "IOSurfaceRef",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics12IOSurfaceRefC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: IOSurfaceRef, rhs: IOSurfaceRef) -> Bool",
+   "title": [
+    "IOSurfaceRef",
+    "!=(_:_:)"
+   ]
+  },
   "s:12CoreGraphics12IOSurfaceRefC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -154426,6 +154651,24 @@
    "title": [
     "CGEventSource",
     "secondsSinceLastEventType(_:eventType:)"
+   ]
+  },
+  "s:12CoreGraphics13CGEventSourceC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGEventSource, right: CGEventSource) -> Bool",
+   "title": [
+    "CGEventSource",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics13CGEventSourceC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGEventSource, rhs: CGEventSource) -> Bool",
+   "title": [
+    "CGEventSource",
+    "!=(_:_:)"
    ]
   },
   "s:12CoreGraphics13CGEventSourceC30localEventsSuppressionIntervalSdvp": {
@@ -155117,6 +155360,24 @@
     "unlockWithPassword(_:)"
    ]
   },
+  "s:12CoreGraphics13CGPDFDocumentC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGPDFDocument, right: CGPDFDocument) -> Bool",
+   "title": [
+    "CGPDFDocument",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics13CGPDFDocumentC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGPDFDocument, rhs: CGPDFDocument) -> Bool",
+   "title": [
+    "CGPDFDocument",
+    "!=(_:_:)"
+   ]
+  },
   "s:12CoreGraphics13CGPDFDocumentC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -155196,6 +155457,24 @@
    "title": [
     "CGPSConverter",
     "isConverting"
+   ]
+  },
+  "s:12CoreGraphics13CGPSConverterC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGPSConverter, right: CGPSConverter) -> Bool",
+   "title": [
+    "CGPSConverter",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics13CGPSConverterC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGPSConverter, rhs: CGPSConverter) -> Bool",
+   "title": [
+    "CGPSConverter",
+    "!=(_:_:)"
    ]
   },
   "s:12CoreGraphics13CGPSConverterC4hash4intoys6HasherVz_tF": {
@@ -155578,6 +155857,24 @@
     "CFTimeInterval"
    ]
   },
+  "s:12CoreGraphics14CGDataConsumerC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGDataConsumer, right: CGDataConsumer) -> Bool",
+   "title": [
+    "CGDataConsumer",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics14CGDataConsumerC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGDataConsumer, rhs: CGDataConsumer) -> Bool",
+   "title": [
+    "CGDataConsumer",
+    "!=(_:_:)"
+   ]
+  },
   "s:12CoreGraphics14CGDataConsumerC3urlACSg10Foundation5NSURLC_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -155639,6 +155936,24 @@
    "title": [
     "CGDataProvider",
     "init(sequentialInfo:callbacks:)"
+   ]
+  },
+  "s:12CoreGraphics14CGDataProviderC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGDataProvider, right: CGDataProvider) -> Bool",
+   "title": [
+    "CGDataProvider",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics14CGDataProviderC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGDataProvider, rhs: CGDataProvider) -> Bool",
+   "title": [
+    "CGDataProvider",
+    "!=(_:_:)"
    ]
   },
   "s:12CoreGraphics14CGDataProviderC3urlACSg10Foundation5NSURLC_tcfc": {
@@ -156031,6 +156346,24 @@
     "yCbCrMatrix_SMPTE_240M_1995"
    ]
   },
+  "s:12CoreGraphics15CGDisplayStreamC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGDisplayStream, right: CGDisplayStream) -> Bool",
+   "title": [
+    "CGDisplayStream",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics15CGDisplayStreamC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGDisplayStream, rhs: CGDisplayStream) -> Bool",
+   "title": [
+    "CGDisplayStream",
+    "!=(_:_:)"
+   ]
+  },
   "s:12CoreGraphics15CGDisplayStreamC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -156115,6 +156448,15 @@
    "title": [
     "CGPDFDataFormat",
     "JPEG2000"
+   ]
+  },
+  "s:12CoreGraphics15CGPDFDataFormatO8rawValueACSgs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: UInt32)",
+   "title": [
+    "CGPDFDataFormat",
+    "init(rawValue:)"
    ]
   },
   "s:12CoreGraphics15CGPDFDataFormatO9hashValueSivp": {
@@ -157078,6 +157420,24 @@
     "hashValue"
    ]
   },
+  "s:12CoreGraphics16ColorSyncProfileC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: ColorSyncProfile, right: ColorSyncProfile) -> Bool",
+   "title": [
+    "ColorSyncProfile",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics16ColorSyncProfileC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: ColorSyncProfile, rhs: ColorSyncProfile) -> Bool",
+   "title": [
+    "ColorSyncProfile",
+    "!=(_:_:)"
+   ]
+  },
   "s:12CoreGraphics16ColorSyncProfileC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -157479,6 +157839,24 @@
     "isSubset(of:)"
    ]
   },
+  "s:12CoreGraphics17CGConfigureOptionV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGConfigureOption",
+    "init(rawValue:)"
+   ]
+  },
+  "s:12CoreGraphics17CGConfigureOptionV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CGConfigureOption",
+    "rawValue"
+   ]
+  },
   "s:12CoreGraphics17CGConfigureOptionV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -157504,6 +157882,15 @@
    "title": [
     "CGConfigureOption",
     "init()"
+   ]
+  },
+  "s:12CoreGraphics17CGConfigureOptionVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CGConfigureOption",
+   "title": [
+    "CGConfigureOption",
+    "init(_:)"
    ]
   },
   "s:12CoreGraphics17CGDirectDisplayIDa": {
@@ -157715,6 +158102,24 @@
     "isSubset(of:)"
    ]
   },
+  "s:12CoreGraphics17CGEventFilterMaskV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGEventFilterMask",
+    "init(rawValue:)"
+   ]
+  },
+  "s:12CoreGraphics17CGEventFilterMaskV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CGEventFilterMask",
+    "rawValue"
+   ]
+  },
   "s:12CoreGraphics17CGEventFilterMaskV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -157740,6 +158145,15 @@
    "title": [
     "CGEventFilterMask",
     "init()"
+   ]
+  },
+  "s:12CoreGraphics17CGEventFilterMaskVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CGEventFilterMask",
+   "title": [
+    "CGEventFilterMask",
+    "init(_:)"
    ]
   },
   "s:12CoreGraphics17CGEventTapOptionsO": {
@@ -158192,6 +158606,15 @@
     "hash(into:)"
    ]
   },
+  "s:12CoreGraphics18CGEventTapLocationO8rawValueACSgs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: UInt32)",
+   "title": [
+    "CGEventTapLocation",
+    "init(rawValue:)"
+   ]
+  },
   "s:12CoreGraphics18CGEventTapLocationO9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -158505,6 +158928,24 @@
     "isSubset(of:)"
    ]
   },
+  "s:12CoreGraphics18CGWindowListOptionV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGWindowListOption",
+    "init(rawValue:)"
+   ]
+  },
+  "s:12CoreGraphics18CGWindowListOptionV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CGWindowListOption",
+    "rawValue"
+   ]
+  },
   "s:12CoreGraphics18CGWindowListOptionV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -158539,6 +158980,15 @@
    "title": [
     "CGWindowListOption",
     "init()"
+   ]
+  },
+  "s:12CoreGraphics18CGWindowListOptionVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CGWindowListOption",
+   "title": [
+    "CGWindowListOption",
+    "init(_:)"
    ]
   },
   "s:12CoreGraphics18kCGDockWindowLevels5Int32Vvp": {
@@ -159193,6 +159643,24 @@
     "isSubset(of:)"
    ]
   },
+  "s:12CoreGraphics19CGWindowImageOptionV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGWindowImageOption",
+    "init(rawValue:)"
+   ]
+  },
+  "s:12CoreGraphics19CGWindowImageOptionV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CGWindowImageOption",
+    "rawValue"
+   ]
+  },
   "s:12CoreGraphics19CGWindowImageOptionV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -159218,6 +159686,15 @@
    "title": [
     "CGWindowImageOption",
     "init()"
+   ]
+  },
+  "s:12CoreGraphics19CGWindowImageOptionVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CGWindowImageOption",
+   "title": [
+    "CGWindowImageOption",
+    "init(_:)"
    ]
   },
   "s:12CoreGraphics19CGWindowLevelForKeyys5Int32VAA0cdF0OF": {
@@ -159701,6 +160178,24 @@
     "init(optionsSrc:dst:options:)"
    ]
   },
+  "s:12CoreGraphics21CGColorConversionInfoC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGColorConversionInfo, right: CGColorConversionInfo) -> Bool",
+   "title": [
+    "CGColorConversionInfo",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics21CGColorConversionInfoC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGColorConversionInfo, rhs: CGColorConversionInfo) -> Bool",
+   "title": [
+    "CGColorConversionInfo",
+    "!=(_:_:)"
+   ]
+  },
   "s:12CoreGraphics21CGColorConversionInfoC3src3dstACSgAA0C5SpaceC_AHtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -159759,6 +160254,24 @@
    "sig": "func CGDisplaySerialNumber(_ display: CGDirectDisplayID) -> UInt32",
    "title": [
     "CGDisplaySerialNumber(_:)"
+   ]
+  },
+  "s:12CoreGraphics21CGDisplayStreamUpdateC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGDisplayStreamUpdate, right: CGDisplayStreamUpdate) -> Bool",
+   "title": [
+    "CGDisplayStreamUpdate",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics21CGDisplayStreamUpdateC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGDisplayStreamUpdate, rhs: CGDisplayStreamUpdate) -> Bool",
+   "title": [
+    "CGDisplayStreamUpdate",
+    "!=(_:_:)"
    ]
   },
   "s:12CoreGraphics21CGDisplayStreamUpdateC4hash4intoys6HasherVz_tF": {
@@ -161394,6 +161907,24 @@
     "isSubset(of:)"
    ]
   },
+  "s:12CoreGraphics23CGScreenUpdateOperationV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGScreenUpdateOperation",
+    "init(rawValue:)"
+   ]
+  },
+  "s:12CoreGraphics23CGScreenUpdateOperationV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CGScreenUpdateOperation",
+    "rawValue"
+   ]
+  },
   "s:12CoreGraphics23CGScreenUpdateOperationV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -161419,6 +161950,15 @@
    "title": [
     "CGScreenUpdateOperation",
     "init()"
+   ]
+  },
+  "s:12CoreGraphics23CGScreenUpdateOperationVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CGScreenUpdateOperation",
+   "title": [
+    "CGScreenUpdateOperation",
+    "init(_:)"
    ]
   },
   "s:12CoreGraphics23kCGDisplayBitsPerSampleSSvp": {
@@ -161629,6 +162169,24 @@
     "isSubset(of:)"
    ]
   },
+  "s:12CoreGraphics24CGGradientDrawingOptionsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGGradientDrawingOptions",
+    "init(rawValue:)"
+   ]
+  },
+  "s:12CoreGraphics24CGGradientDrawingOptionsV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CGGradientDrawingOptions",
+    "rawValue"
+   ]
+  },
   "s:12CoreGraphics24CGGradientDrawingOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -161654,6 +162212,15 @@
    "title": [
     "CGGradientDrawingOptions",
     "init()"
+   ]
+  },
+  "s:12CoreGraphics24CGGradientDrawingOptionsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CGGradientDrawingOptions",
+   "title": [
+    "CGGradientDrawingOptions",
+    "init(_:)"
    ]
   },
   "s:12CoreGraphics24CGPDFContentStreamRetainys13OpaquePointerVADF": {
@@ -164132,6 +164699,24 @@
     "variationAxisDefaultValue"
    ]
   },
+  "s:12CoreGraphics6CGFontC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGFont, right: CGFont) -> Bool",
+   "title": [
+    "CGFont",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics6CGFontC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGFont, rhs: CGFont) -> Bool",
+   "title": [
+    "CGFont",
+    "!=(_:_:)"
+   ]
+  },
   "s:12CoreGraphics6CGFontC4copy14withVariationsACSg10Foundation12NSDictionaryCSg_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -164417,6 +165002,24 @@
    "title": [
     "CGPath",
     "symmetricDifference(_:using:)"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGPath, right: CGPath) -> Bool",
+   "title": [
+    "CGPath",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGPath, rhs: CGPath) -> Bool",
+   "title": [
+    "CGPath",
+    "!=(_:_:)"
    ]
   },
   "s:12CoreGraphics6CGPathC4copy16dashingWithPhase7lengths9transformAcA7CGFloatV_SayAIGSo17CGAffineTransformVtF": {
@@ -164765,6 +165368,24 @@
    "title": [
     "CGColor",
     "numberOfComponents"
+   ]
+  },
+  "s:12CoreGraphics7CGColorC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGColor, right: CGColor) -> Bool",
+   "title": [
+    "CGColor",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics7CGColorC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGColor, rhs: CGColor) -> Bool",
+   "title": [
+    "CGColor",
+    "!=(_:_:)"
    ]
   },
   "s:12CoreGraphics7CGColorC32conversionBlackPointCompensation10Foundation8NSStringCvpZ": {
@@ -165214,6 +165835,24 @@
    "title": [
     "CGEvent",
     "keyboardSetUnicodeString(stringLength:unicodeString:)"
+   ]
+  },
+  "s:12CoreGraphics7CGEventC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGEvent, right: CGEvent) -> Bool",
+   "title": [
+    "CGEvent",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics7CGEventC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGEvent, rhs: CGEvent) -> Bool",
+   "title": [
+    "CGEvent",
+    "!=(_:_:)"
    ]
   },
   "s:12CoreGraphics7CGEventC4copyACSgyF": {
@@ -166006,6 +166645,24 @@
     "init(jpegDataProviderSource:decode:shouldInterpolate:intent:)"
    ]
   },
+  "s:12CoreGraphics7CGImageC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGImage, right: CGImage) -> Bool",
+   "title": [
+    "CGImage",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics7CGImageC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGImage, rhs: CGImage) -> Bool",
+   "title": [
+    "CGImage",
+    "!=(_:_:)"
+   ]
+  },
   "s:12CoreGraphics7CGImageC40containsImageSpecificToneMappingMetadataSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -166213,6 +166870,24 @@
     "init(maskWidth:height:bitsPerComponent:bitsPerPixel:bytesPerRow:provider:decode:shouldInterpolate:)"
    ]
   },
+  "s:12CoreGraphics7CGLayerC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGLayer, right: CGLayer) -> Bool",
+   "title": [
+    "CGLayer",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics7CGLayerC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGLayer, rhs: CGLayer) -> Bool",
+   "title": [
+    "CGLayer",
+    "!=(_:_:)"
+   ]
+  },
   "s:12CoreGraphics7CGLayerC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -166351,6 +167026,15 @@
    "title": [
     "CGPDFBox",
     "mediaBox"
+   ]
+  },
+  "s:12CoreGraphics8CGPDFBoxO8rawValueACSgs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: UInt32)",
+   "title": [
+    "CGPDFBox",
+    "init(rawValue:)"
    ]
   },
   "s:12CoreGraphics8CGPDFBoxO9hashValueSivp": {
@@ -167170,6 +167854,24 @@
     "setAllowsFontSmoothing(_:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGContext, right: CGContext) -> Bool",
+   "title": [
+    "CGContext",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGContext, rhs: CGContext) -> Bool",
+   "title": [
+    "CGContext",
+    "!=(_:_:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC30setShouldSubpixelPositionFontsyySbF": {
    "access": "public",
    "kind": "swift.method",
@@ -167907,6 +168609,24 @@
     "getDrawingTransform(_:rect:rotate:preserveAspectRatio:)"
    ]
   },
+  "s:12CoreGraphics9CGPDFPageC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGPDFPage, right: CGPDFPage) -> Bool",
+   "title": [
+    "CGPDFPage",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics9CGPDFPageC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGPDFPage, rhs: CGPDFPage) -> Bool",
+   "title": [
+    "CGPDFPage",
+    "!=(_:_:)"
+   ]
+  },
   "s:12CoreGraphics9CGPDFPageC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -167949,6 +168669,24 @@
    "sig": "typealias CGPDFReal = CGFloat",
    "title": [
     "CGPDFReal"
+   ]
+  },
+  "s:12CoreGraphics9CGPatternC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGPattern, right: CGPattern) -> Bool",
+   "title": [
+    "CGPattern",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics9CGPatternC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGPattern, rhs: CGPattern) -> Bool",
+   "title": [
+    "CGPattern",
+    "!=(_:_:)"
    ]
   },
   "s:12CoreGraphics9CGPatternC4hash4intoys6HasherVz_tF": {
@@ -168039,6 +168777,24 @@
    "title": [
     "CGShading",
     "startRadius"
+   ]
+  },
+  "s:12CoreGraphics9CGShadingC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CGShading, right: CGShading) -> Bool",
+   "title": [
+    "CGShading",
+    "==(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics9CGShadingC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CGShading, rhs: CGShading) -> Bool",
+   "title": [
+    "CGShading",
+    "!=(_:_:)"
    ]
   },
   "s:12CoreGraphics9CGShadingC3endSo7CGPointVvp": {
@@ -168245,12 +169001,30 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics12CGBitmapInfoV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGBitmapInfo",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics12CGEventFieldO": {
    "access": "public",
    "kind": "swift.func.op",
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "CGEventField",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics12CGEventFlagsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGEventFlags",
     "!=(_:_:)"
    ]
   },
@@ -168371,6 +169145,24 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics17CGConfigureOptionV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGConfigureOption",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics17CGEventFilterMaskV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGEventFilterMask",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics17CGEventTapOptionsO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -168416,6 +169208,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics18CGWindowListOptionV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGWindowListOption",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics19CGEventMouseSubtypeO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -168440,6 +169241,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "CGWindowBackingType",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics19CGWindowImageOptionV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGWindowImageOption",
     "!=(_:_:)"
    ]
   },
@@ -168542,6 +169352,24 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics23CGScreenUpdateOperationV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGScreenUpdateOperation",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics24CGGradientDrawingOptionsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGGradientDrawingOptions",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics26CGDisplayStreamFrameStatusO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -168623,12 +169451,66 @@
     "hash(into:)"
    ]
   },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:12CoreGraphics12CGBitmapInfoV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CGBitmapInfo",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:12CoreGraphics12CGEventFlagsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CGEventFlags",
+    "init(arrayLiteral:)"
+   ]
+  },
   "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(arrayLiteral: Self.Element...)",
    "title": [
     "CGCaptureOptions",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:12CoreGraphics17CGConfigureOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CGConfigureOption",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:12CoreGraphics17CGEventFilterMaskV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CGEventFilterMask",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:12CoreGraphics18CGWindowListOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CGWindowListOption",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:12CoreGraphics19CGWindowImageOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CGWindowImageOption",
     "init(arrayLiteral:)"
    ]
   },
@@ -168641,6 +169523,24 @@
     "init(arrayLiteral:)"
    ]
   },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:12CoreGraphics23CGScreenUpdateOperationV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CGScreenUpdateOperation",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:12CoreGraphics24CGGradientDrawingOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CGGradientDrawingOptions",
+    "init(arrayLiteral:)"
+   ]
+  },
   "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
    "access": "public",
    "kind": "swift.init",
@@ -168650,12 +169550,66 @@
     "init(arrayLiteral:)"
    ]
   },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:12CoreGraphics12CGBitmapInfoV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CGBitmapInfo",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:12CoreGraphics12CGEventFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CGEventFlags",
+    "subtract(_:)"
+   ]
+  },
   "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "mutating func subtract(_ other: Self)",
    "title": [
     "CGCaptureOptions",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:12CoreGraphics17CGConfigureOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CGConfigureOption",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:12CoreGraphics17CGEventFilterMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CGEventFilterMask",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:12CoreGraphics18CGWindowListOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CGWindowListOption",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:12CoreGraphics19CGWindowImageOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CGWindowImageOption",
     "subtract(_:)"
    ]
   },
@@ -168668,6 +169622,24 @@
     "subtract(_:)"
    ]
   },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:12CoreGraphics23CGScreenUpdateOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CGScreenUpdateOperation",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:12CoreGraphics24CGGradientDrawingOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CGGradientDrawingOptions",
+    "subtract(_:)"
+   ]
+  },
   "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -168675,6 +169647,24 @@
    "title": [
     "CGDisplayChangeSummaryFlags",
     "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:12CoreGraphics12CGBitmapInfoV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CGBitmapInfo",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:12CoreGraphics12CGEventFlagsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CGEventFlags",
+    "init(_:)"
    ]
   },
   "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
@@ -168686,12 +169676,66 @@
     "init(_:)"
    ]
   },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:12CoreGraphics17CGConfigureOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CGConfigureOption",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:12CoreGraphics17CGEventFilterMaskV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CGEventFilterMask",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:12CoreGraphics18CGWindowListOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CGWindowListOption",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:12CoreGraphics19CGWindowImageOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CGWindowImageOption",
+    "init(_:)"
+   ]
+  },
   "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
    "title": [
     "CGPDFAccessPermissions",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:12CoreGraphics23CGScreenUpdateOperationV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CGScreenUpdateOperation",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:12CoreGraphics24CGGradientDrawingOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CGGradientDrawingOptions",
     "init(_:)"
    ]
   },
@@ -168758,12 +169802,66 @@
     "zero"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics12CGBitmapInfoV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGBitmapInfo",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics12CGEventFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGEventFlags",
+    "insert(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
    "title": [
     "CGCaptureOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics17CGConfigureOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGConfigureOption",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics17CGEventFilterMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGEventFilterMask",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics18CGWindowListOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGWindowListOption",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics19CGWindowImageOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGWindowImageOption",
     "insert(_:)"
    ]
   },
@@ -168776,6 +169874,24 @@
     "insert(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics23CGScreenUpdateOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGScreenUpdateOperation",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics24CGGradientDrawingOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGGradientDrawingOptions",
+    "insert(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -168785,12 +169901,66 @@
     "insert(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:12CoreGraphics12CGBitmapInfoV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CGBitmapInfo",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:12CoreGraphics12CGEventFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CGEventFlags",
+    "remove(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
    "title": [
     "CGCaptureOptions",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:12CoreGraphics17CGConfigureOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CGConfigureOption",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:12CoreGraphics17CGEventFilterMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CGEventFilterMask",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:12CoreGraphics18CGWindowListOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CGWindowListOption",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:12CoreGraphics19CGWindowImageOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CGWindowImageOption",
     "remove(_:)"
    ]
   },
@@ -168803,6 +169973,24 @@
     "remove(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:12CoreGraphics23CGScreenUpdateOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CGScreenUpdateOperation",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:12CoreGraphics24CGGradientDrawingOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CGGradientDrawingOptions",
+    "remove(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -168812,12 +170000,66 @@
     "remove(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:12CoreGraphics12CGBitmapInfoV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CGBitmapInfo",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:12CoreGraphics12CGEventFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CGEventFlags",
+    "update(with:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
    "title": [
     "CGCaptureOptions",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:12CoreGraphics17CGConfigureOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CGConfigureOption",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:12CoreGraphics17CGEventFilterMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CGEventFilterMask",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:12CoreGraphics18CGWindowListOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CGWindowListOption",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:12CoreGraphics19CGWindowImageOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CGWindowImageOption",
     "update(with:)"
    ]
   },
@@ -168830,6 +170072,24 @@
     "update(with:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:12CoreGraphics23CGScreenUpdateOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CGScreenUpdateOperation",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:12CoreGraphics24CGGradientDrawingOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CGGradientDrawingOptions",
+    "update(with:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -168839,12 +170099,66 @@
     "update(with:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics12CGBitmapInfoV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGBitmapInfo",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics12CGEventFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGEventFlags",
+    "insert(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
    "title": [
     "CGCaptureOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics17CGConfigureOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGConfigureOption",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics17CGEventFilterMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGEventFilterMask",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics18CGWindowListOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGWindowListOption",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics19CGWindowImageOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGWindowImageOption",
     "insert(_:)"
    ]
   },
@@ -168857,6 +170171,24 @@
     "insert(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics23CGScreenUpdateOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGScreenUpdateOperation",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics24CGGradientDrawingOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGGradientDrawingOptions",
+    "insert(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -168866,12 +170198,66 @@
     "insert(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:12CoreGraphics12CGBitmapInfoV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CGBitmapInfo",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:12CoreGraphics12CGEventFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CGEventFlags",
+    "formIntersection(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "mutating func formIntersection(_ other: Self)",
    "title": [
     "CGCaptureOptions",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:12CoreGraphics17CGConfigureOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CGConfigureOption",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:12CoreGraphics17CGEventFilterMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CGEventFilterMask",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:12CoreGraphics18CGWindowListOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CGWindowListOption",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:12CoreGraphics19CGWindowImageOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CGWindowImageOption",
     "formIntersection(_:)"
    ]
   },
@@ -168884,6 +170270,24 @@
     "formIntersection(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:12CoreGraphics23CGScreenUpdateOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CGScreenUpdateOperation",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:12CoreGraphics24CGGradientDrawingOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CGGradientDrawingOptions",
+    "formIntersection(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -168893,12 +170297,66 @@
     "formIntersection(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:12CoreGraphics12CGBitmapInfoV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CGBitmapInfo",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:12CoreGraphics12CGEventFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CGEventFlags",
+    "formSymmetricDifference(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "mutating func formSymmetricDifference(_ other: Self)",
    "title": [
     "CGCaptureOptions",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:12CoreGraphics17CGConfigureOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CGConfigureOption",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:12CoreGraphics17CGEventFilterMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CGEventFilterMask",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:12CoreGraphics18CGWindowListOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CGWindowListOption",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:12CoreGraphics19CGWindowImageOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CGWindowImageOption",
     "formSymmetricDifference(_:)"
    ]
   },
@@ -168911,6 +170369,24 @@
     "formSymmetricDifference(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:12CoreGraphics23CGScreenUpdateOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CGScreenUpdateOperation",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:12CoreGraphics24CGGradientDrawingOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CGGradientDrawingOptions",
+    "formSymmetricDifference(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -168920,12 +170396,66 @@
     "formSymmetricDifference(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:12CoreGraphics12CGBitmapInfoV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CGBitmapInfo",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:12CoreGraphics12CGEventFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CGEventFlags",
+    "formUnion(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "mutating func formUnion(_ other: Self)",
    "title": [
     "CGCaptureOptions",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:12CoreGraphics17CGConfigureOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CGConfigureOption",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:12CoreGraphics17CGEventFilterMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CGEventFilterMask",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:12CoreGraphics18CGWindowListOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CGWindowListOption",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:12CoreGraphics19CGWindowImageOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CGWindowImageOption",
     "formUnion(_:)"
    ]
   },
@@ -168938,6 +170468,24 @@
     "formUnion(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:12CoreGraphics23CGScreenUpdateOperationV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CGScreenUpdateOperation",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:12CoreGraphics24CGGradientDrawingOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CGGradientDrawingOptions",
+    "formUnion(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
    "access": "public",
    "kind": "swift.method",
@@ -168945,6 +170493,24 @@
    "title": [
     "CGDisplayChangeSummaryFlags",
     "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:12CoreGraphics12CGBitmapInfoV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGBitmapInfo",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:12CoreGraphics12CGEventFlagsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGEventFlags",
+    "init()"
    ]
   },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
@@ -168956,12 +170522,66 @@
     "init()"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:12CoreGraphics17CGConfigureOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGConfigureOption",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:12CoreGraphics17CGEventFilterMaskV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGEventFilterMask",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:12CoreGraphics18CGWindowListOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGWindowListOption",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:12CoreGraphics19CGWindowImageOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGWindowImageOption",
+    "init()"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init()",
    "title": [
     "CGPDFAccessPermissions",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:12CoreGraphics23CGScreenUpdateOperationV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGScreenUpdateOperation",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:12CoreGraphics24CGGradientDrawingOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGGradientDrawingOptions",
     "init()"
    ]
   },
@@ -169388,6 +171008,15 @@
     "init(Version:Flags:NMasters:FirstGlyph:LastGlyph:lookup:)"
    ]
   },
+  "s:8CoreText10ALMXHeaderV7Versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var Version: Fixed { get }",
+   "title": [
+    "ALMXHeader",
+    "Version"
+   ]
+  },
   "s:8CoreText10ALMXHeaderV8NMasterss6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -169497,6 +171126,15 @@
    "title": [
     "ROTAHeader",
     "init(Version:Flags:NMasters:FirstGlyph:LastGlyph:lookup:)"
+   ]
+  },
+  "s:8CoreText10ROTAHeaderV7Versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var Version: Fixed { get }",
+   "title": [
+    "ROTAHeader",
+    "Version"
    ]
   },
   "s:8CoreText10ROTAHeaderV8NMasterss6UInt16Vvp": {
@@ -169818,6 +171456,24 @@
     "CTFrameDraw(_:_:)"
    ]
   },
+  "s:8CoreText11CTGlyphInfoC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CTGlyphInfo, right: CTGlyphInfo) -> Bool",
+   "title": [
+    "CTGlyphInfo",
+    "==(_:_:)"
+   ]
+  },
+  "s:8CoreText11CTGlyphInfoC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CTGlyphInfo, rhs: CTGlyphInfo) -> Bool",
+   "title": [
+    "CTGlyphInfo",
+    "!=(_:_:)"
+   ]
+  },
   "s:8CoreText11CTGlyphInfoC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -169842,6 +171498,33 @@
    "sig": "struct CTRunStatus",
    "title": [
     "CTRunStatus"
+   ]
+  },
+  "s:8CoreText11CTRunStatusV11rightToLeftACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var rightToLeft: CTRunStatus { get }",
+   "title": [
+    "CTRunStatus",
+    "rightToLeft"
+   ]
+  },
+  "s:8CoreText11CTRunStatusV12nonMonotonicACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var nonMonotonic: CTRunStatus { get }",
+   "title": [
+    "CTRunStatus",
+    "nonMonotonic"
+   ]
+  },
+  "s:8CoreText11CTRunStatusV20hasNonIdentityMatrixACvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var hasNonIdentityMatrix: CTRunStatus { get }",
+   "title": [
+    "CTRunStatus",
+    "hasNonIdentityMatrix"
    ]
   },
   "s:8CoreText11CTRunStatusV8rawValueACs6UInt32V_tcfc": {
@@ -170131,6 +171814,15 @@
     "openTypePostScript"
    ]
   },
+  "s:8CoreText12CTFontFormatO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "CTFontFormat",
+    "hash(into:)"
+   ]
+  },
   "s:8CoreText12CTFontFormatO6bitmapyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -170140,6 +171832,15 @@
     "bitmap"
    ]
   },
+  "s:8CoreText12CTFontFormatO8rawValueACSgs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: UInt32)",
+   "title": [
+    "CTFontFormat",
+    "init(rawValue:)"
+   ]
+  },
   "s:8CoreText12CTFontFormatO8trueTypeyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -170147,6 +171848,15 @@
    "title": [
     "CTFontFormat",
     "trueType"
+   ]
+  },
+  "s:8CoreText12CTFontFormatO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CTFontFormat",
+    "hashValue"
    ]
   },
   "s:8CoreText12CTTypesetterC10breakLines_4font8maxWidth0D4ModeSaySSGSS_AA6CTFontC0A8Graphics7CGFloatVSitFZ": {
@@ -170174,6 +171884,24 @@
    "title": [
     "CTTypesetter",
     "init(attributedString:font:width:)"
+   ]
+  },
+  "s:8CoreText12CTTypesetterC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CTTypesetter, right: CTTypesetter) -> Bool",
+   "title": [
+    "CTTypesetter",
+    "==(_:_:)"
+   ]
+  },
+  "s:8CoreText12CTTypesetterC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CTTypesetter, rhs: CTTypesetter) -> Bool",
+   "title": [
+    "CTTypesetter",
+    "!=(_:_:)"
    ]
   },
   "s:8CoreText12CTTypesetterC4fontAA6CTFontCvp": {
@@ -170567,6 +172295,15 @@
     "sfntInstance"
    ]
   },
+  "s:8CoreText12sfntInstanceV5coords5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var coord: Fixed { get }",
+   "title": [
+    "sfntInstance",
+    "coord"
+   ]
+  },
   "s:8CoreText12sfntInstanceV5flagss5Int16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -170789,6 +172526,24 @@
     "init(rawValue:)"
    ]
   },
+  "s:8CoreText13CTFontOptionsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CTFontOptions",
+    "init(rawValue:)"
+   ]
+  },
+  "s:8CoreText13CTFontOptionsV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CTFontOptions",
+    "rawValue"
+   ]
+  },
   "s:8CoreText13CTFontOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -170816,6 +172571,15 @@
     "init()"
    ]
   },
+  "s:8CoreText13CTFontOptionsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CTFontOptions",
+   "title": [
+    "CTFontOptions",
+    "init(_:)"
+   ]
+  },
   "s:8CoreText13CTFramesetterC16attributedString10Foundation012NSAttributedE0Cvp": {
    "access": "public",
    "kind": "swift.property",
@@ -170841,6 +172605,24 @@
    "title": [
     "CTFramesetter",
     "suggestFrameSize(withConstrainedSize:paragraphStyle:)"
+   ]
+  },
+  "s:8CoreText13CTFramesetterC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CTFramesetter, right: CTFramesetter) -> Bool",
+   "title": [
+    "CTFramesetter",
+    "==(_:_:)"
+   ]
+  },
+  "s:8CoreText13CTFramesetterC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CTFramesetter, rhs: CTFramesetter) -> Bool",
+   "title": [
+    "CTFramesetter",
+    "!=(_:_:)"
    ]
   },
   "s:8CoreText13CTFramesetterC4fontAA6CTFontCvp": {
@@ -170888,6 +172670,24 @@
     "hashValue"
    ]
   },
+  "s:8CoreText13CTRunDelegateC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CTRunDelegate, right: CTRunDelegate) -> Bool",
+   "title": [
+    "CTRunDelegate",
+    "==(_:_:)"
+   ]
+  },
+  "s:8CoreText13CTRunDelegateC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CTRunDelegate, rhs: CTRunDelegate) -> Bool",
+   "title": [
+    "CTRunDelegate",
+    "!=(_:_:)"
+   ]
+  },
   "s:8CoreText13CTRunDelegateC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -170930,6 +172730,15 @@
    "title": [
     "FontVariation",
     "name"
+   ]
+  },
+  "s:8CoreText13FontVariationV5values5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var value: Fixed { get }",
+   "title": [
+    "FontVariation",
+    "value"
    ]
   },
   "s:8CoreText13FontVariationVACycfc": {
@@ -171616,6 +173425,15 @@
     "init(version:format:lookup:)"
    ]
   },
+  "s:8CoreText14LcarCaretTableV7versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var version: Fixed { get }",
+   "title": [
+    "LcarCaretTable",
+    "version"
+   ]
+  },
   "s:8CoreText14LcarCaretTableVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -171783,6 +173601,15 @@
     "init(track:nameTableIndex:sizesOffset:)"
    ]
   },
+  "s:8CoreText14TrakTableEntryV5tracks5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var track: Fixed { get }",
+   "title": [
+    "TrakTableEntry",
+    "track"
+   ]
+  },
   "s:8CoreText14TrakTableEntryVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -171904,6 +173731,15 @@
    "title": [
     "sfntCMapHeader",
     "version"
+   ]
+  },
+  "s:8CoreText14sfntCMapHeaderV8encodingAA0cD8EncodingVvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var encoding: sfntCMapEncoding { get }",
+   "title": [
+    "sfntCMapHeader",
+    "encoding"
    ]
   },
   "s:8CoreText14sfntCMapHeaderV9numTabless6UInt16Vvp": {
@@ -172083,6 +173919,15 @@
     "init(deltas:)"
    ]
   },
+  "s:8CoreText15BslnFormat0PartV6deltass5Int16V_A31Ftvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var deltas: (Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16) { get }",
+   "title": [
+    "BslnFormat0Part",
+    "deltas"
+   ]
+  },
   "s:8CoreText15BslnFormat0PartVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -172239,6 +174084,15 @@
    "sig": "struct BslnFormatUnion",
    "title": [
     "BslnFormatUnion"
+   ]
+  },
+  "s:8CoreText15BslnFormatUnionV8fmt0PartAA0c7Format0G0Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var fmt0Part: BslnFormat0Part { get set }",
+   "title": [
+    "BslnFormatUnion",
+    "fmt0Part"
    ]
   },
   "s:8CoreText15BslnFormatUnionV8fmt0PartAcA0c7Format0G0V_tcfc": {
@@ -172943,6 +174797,15 @@
     "init(version:nTables:firstSubtable:)"
    ]
   },
+  "s:8CoreText15KernTableHeaderV7versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var version: Fixed { get }",
+   "title": [
+    "KernTableHeader",
+    "version"
+   ]
+  },
   "s:8CoreText15KernTableHeaderVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -173090,6 +174953,15 @@
    "title": [
     "KerxTableHeader",
     "init(version:nTables:firstSubtable:)"
+   ]
+  },
+  "s:8CoreText15KerxTableHeaderV7versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var version: Fixed { get }",
+   "title": [
+    "KerxTableHeader",
+    "version"
    ]
   },
   "s:8CoreText15KerxTableHeaderVACycfc": {
@@ -173544,6 +175416,24 @@
     "init()"
    ]
   },
+  "s:8CoreText16CTFontCollectionC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CTFontCollection, right: CTFontCollection) -> Bool",
+   "title": [
+    "CTFontCollection",
+    "==(_:_:)"
+   ]
+  },
+  "s:8CoreText16CTFontCollectionC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CTFontCollection, rhs: CTFontCollection) -> Bool",
+   "title": [
+    "CTFontCollection",
+    "!=(_:_:)"
+   ]
+  },
   "s:8CoreText16CTFontCollectionC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -173577,6 +175467,24 @@
    "title": [
     "CTFontDescriptor",
     "attributes"
+   ]
+  },
+  "s:8CoreText16CTFontDescriptorC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CTFontDescriptor, right: CTFontDescriptor) -> Bool",
+   "title": [
+    "CTFontDescriptor",
+    "==(_:_:)"
+   ]
+  },
+  "s:8CoreText16CTFontDescriptorC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CTFontDescriptor, rhs: CTFontDescriptor) -> Bool",
+   "title": [
+    "CTFontDescriptor",
+    "!=(_:_:)"
    ]
   },
   "s:8CoreText16CTFontDescriptorC4copy8withName4sizeACSS_0A8Graphics7CGFloatVtF": {
@@ -174293,6 +176201,24 @@
     "firstLineHeadIndent"
    ]
   },
+  "s:8CoreText16CTParagraphStyleC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CTParagraphStyle, right: CTParagraphStyle) -> Bool",
+   "title": [
+    "CTParagraphStyle",
+    "==(_:_:)"
+   ]
+  },
+  "s:8CoreText16CTParagraphStyleC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CTParagraphStyle, rhs: CTParagraphStyle) -> Bool",
+   "title": [
+    "CTParagraphStyle",
+    "!=(_:_:)"
+   ]
+  },
   "s:8CoreText16CTParagraphStyleC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -174327,6 +176253,24 @@
    "title": [
     "CTParagraphStyle",
     "hashValue"
+   ]
+  },
+  "s:8CoreText16CTRubyAnnotationC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CTRubyAnnotation, right: CTRubyAnnotation) -> Bool",
+   "title": [
+    "CTRubyAnnotation",
+    "==(_:_:)"
+   ]
+  },
+  "s:8CoreText16CTRubyAnnotationC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CTRubyAnnotation, rhs: CTRubyAnnotation) -> Bool",
+   "title": [
+    "CTRubyAnnotation",
+    "!=(_:_:)"
    ]
   },
   "s:8CoreText16CTRubyAnnotationC4hash4intoys6HasherVz_tF": {
@@ -174525,6 +176469,24 @@
     "init(rawValue:)"
    ]
   },
+  "s:8CoreText16CTUnderlineStyleV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CTUnderlineStyle",
+    "init(rawValue:)"
+   ]
+  },
+  "s:8CoreText16CTUnderlineStyleV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CTUnderlineStyle",
+    "rawValue"
+   ]
+  },
   "s:8CoreText16CTUnderlineStyleV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -174550,6 +176512,15 @@
    "title": [
     "CTUnderlineStyle",
     "init()"
+   ]
+  },
+  "s:8CoreText16CTUnderlineStyleVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CTUnderlineStyle",
+   "title": [
+    "CTUnderlineStyle",
+    "init(_:)"
    ]
   },
   "s:8CoreText16ConstStr255Parama": {
@@ -175559,6 +177530,33 @@
     "init(platformID:scriptID:offset:)"
    ]
   },
+  "s:8CoreText16sfntCMapEncodingV10platformIDs6UInt16Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var platformID: UInt16 { get }",
+   "title": [
+    "sfntCMapEncoding",
+    "platformID"
+   ]
+  },
+  "s:8CoreText16sfntCMapEncodingV6offsets6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var offset: UInt32 { get set }",
+   "title": [
+    "sfntCMapEncoding",
+    "offset"
+   ]
+  },
+  "s:8CoreText16sfntCMapEncodingV8scriptIDs6UInt16Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var scriptID: UInt16 { get }",
+   "title": [
+    "sfntCMapEncoding",
+    "scriptID"
+   ]
+  },
   "s:8CoreText16sfntCMapEncodingVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -176308,6 +178306,15 @@
     "sfntVariationAxis"
    ]
   },
+  "s:8CoreText17sfntVariationAxisV12defaultValues5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var defaultValue: Fixed { get }",
+   "title": [
+    "sfntVariationAxis",
+    "defaultValue"
+   ]
+  },
   "s:8CoreText17sfntVariationAxisV5flagss5Int16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -176342,6 +178349,24 @@
    "title": [
     "sfntVariationAxis",
     "axisTag"
+   ]
+  },
+  "s:8CoreText17sfntVariationAxisV8maxValues5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var maxValue: Fixed { get }",
+   "title": [
+    "sfntVariationAxis",
+    "maxValue"
+   ]
+  },
+  "s:8CoreText17sfntVariationAxisV8minValues5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var minValue: Fixed { get }",
+   "title": [
+    "sfntVariationAxis",
+    "minValue"
    ]
   },
   "s:8CoreText17sfntVariationAxisVACycfc": {
@@ -176829,6 +178854,24 @@
     "isSubset(of:)"
    ]
   },
+  "s:8CoreText18CTFontTableOptionsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CTFontTableOptions",
+    "init(rawValue:)"
+   ]
+  },
+  "s:8CoreText18CTFontTableOptionsV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CTFontTableOptions",
+    "rawValue"
+   ]
+  },
   "s:8CoreText18CTFontTableOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -176854,6 +178897,15 @@
    "title": [
     "CTFontTableOptions",
     "init()"
+   ]
+  },
+  "s:8CoreText18CTFontTableOptionsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CTFontTableOptions",
+   "title": [
+    "CTFontTableOptions",
+    "init(_:)"
    ]
   },
   "s:8CoreText18CTFrameProgressionO": {
@@ -177813,6 +179865,15 @@
     "name"
    ]
   },
+  "s:8CoreText18sfntFontDescriptorV5values5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var value: Fixed { get }",
+   "title": [
+    "sfntFontDescriptor",
+    "value"
+   ]
+  },
   "s:8CoreText18sfntFontDescriptorVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -178173,6 +180234,24 @@
     "init(rawValue:)"
    ]
   },
+  "s:8CoreText19CTLineBoundsOptionsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CTLineBoundsOptions",
+    "init(rawValue:)"
+   ]
+  },
+  "s:8CoreText19CTLineBoundsOptionsV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CTLineBoundsOptions",
+    "rawValue"
+   ]
+  },
   "s:8CoreText19CTLineBoundsOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -178198,6 +180277,15 @@
    "title": [
     "CTLineBoundsOptions",
     "init()"
+   ]
+  },
+  "s:8CoreText19CTLineBoundsOptionsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CTLineBoundsOptions",
+   "title": [
+    "CTLineBoundsOptions",
+    "init(_:)"
    ]
   },
   "s:8CoreText19CTLineGetGlyphCountySiAA0C0CF": {
@@ -178263,6 +180351,42 @@
    "title": [
     "JustWidthDeltaEntry",
     "shrinkFlags"
+   ]
+  },
+  "s:8CoreText19JustWidthDeltaEntryV14afterGrowLimits5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var afterGrowLimit: Fixed { get }",
+   "title": [
+    "JustWidthDeltaEntry",
+    "afterGrowLimit"
+   ]
+  },
+  "s:8CoreText19JustWidthDeltaEntryV15beforeGrowLimits5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var beforeGrowLimit: Fixed { get }",
+   "title": [
+    "JustWidthDeltaEntry",
+    "beforeGrowLimit"
+   ]
+  },
+  "s:8CoreText19JustWidthDeltaEntryV16afterShrinkLimits5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var afterShrinkLimit: Fixed { get }",
+   "title": [
+    "JustWidthDeltaEntry",
+    "afterShrinkLimit"
+   ]
+  },
+  "s:8CoreText19JustWidthDeltaEntryV17beforeShrinkLimits5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var beforeShrinkLimit: Fixed { get }",
+   "title": [
+    "JustWidthDeltaEntry",
+    "beforeShrinkLimit"
    ]
   },
   "s:8CoreText19JustWidthDeltaEntryV9growFlagss6UInt16Vvp": {
@@ -178979,6 +181103,15 @@
     "init(version:offsetToData:countSizePairs:axisCount:axisSize:instanceCount:instanceSize:axis:instance:)"
    ]
   },
+  "s:8CoreText19sfntVariationHeaderV7versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var version: Fixed { get }",
+   "title": [
+    "sfntVariationHeader",
+    "version"
+   ]
+  },
   "s:8CoreText19sfntVariationHeaderV8axisSizes6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -179369,6 +181502,24 @@
     "isSubset(of:)"
    ]
   },
+  "s:8CoreText20CTFontStylisticClassV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CTFontStylisticClass",
+    "init(rawValue:)"
+   ]
+  },
+  "s:8CoreText20CTFontStylisticClassV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CTFontStylisticClass",
+    "rawValue"
+   ]
+  },
   "s:8CoreText20CTFontStylisticClassV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -179394,6 +181545,15 @@
    "title": [
     "CTFontStylisticClass",
     "init()"
+   ]
+  },
+  "s:8CoreText20CTFontStylisticClassVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CTFontStylisticClass",
+   "title": [
+    "CTFontStylisticClass",
+    "init(_:)"
    ]
   },
   "s:8CoreText20CTFontSymbolicTraitsV": {
@@ -179692,6 +181852,24 @@
     "isSubset(of:)"
    ]
   },
+  "s:8CoreText20CTFontSymbolicTraitsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CTFontSymbolicTraits",
+    "init(rawValue:)"
+   ]
+  },
+  "s:8CoreText20CTFontSymbolicTraitsV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CTFontSymbolicTraits",
+    "rawValue"
+   ]
+  },
   "s:8CoreText20CTFontSymbolicTraitsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -179735,6 +181913,15 @@
    "title": [
     "CTFontSymbolicTraits",
     "init()"
+   ]
+  },
+  "s:8CoreText20CTFontSymbolicTraitsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CTFontSymbolicTraits",
+   "title": [
+    "CTFontSymbolicTraits",
+    "init(_:)"
    ]
   },
   "s:8CoreText20CTGlyphInfoGetTypeIDSuyF": {
@@ -181143,6 +183330,15 @@
     "init(version:descriptorCount:descriptor:)"
    ]
   },
+  "s:8CoreText20sfntDescriptorHeaderV7versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var version: Fixed { get }",
+   "title": [
+    "sfntDescriptorHeader",
+    "version"
+   ]
+  },
   "s:8CoreText20sfntDescriptorHeaderVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -181446,6 +183642,24 @@
     "JustPCDuctilityAction"
    ]
   },
+  "s:8CoreText21JustPCDuctilityActionV12maximumLimits5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var maximumLimit: Fixed { get }",
+   "title": [
+    "JustPCDuctilityAction",
+    "maximumLimit"
+   ]
+  },
+  "s:8CoreText21JustPCDuctilityActionV12minimumLimits5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var minimumLimit: Fixed { get }",
+   "title": [
+    "JustPCDuctilityAction",
+    "minimumLimit"
+   ]
+  },
   "s:8CoreText21JustPCDuctilityActionV13ductilityAxis12minimumLimit14noStretchValue07maximumI0ACs6UInt32V_s5Int32VA2Ktcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -181462,6 +183676,15 @@
    "title": [
     "JustPCDuctilityAction",
     "ductilityAxis"
+   ]
+  },
+  "s:8CoreText21JustPCDuctilityActionV14noStretchValues5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var noStretchValue: Fixed { get }",
+   "title": [
+    "JustPCDuctilityAction",
+    "noStretchValue"
    ]
   },
   "s:8CoreText21JustPCDuctilityActionVACycfc": {
@@ -182624,6 +184847,24 @@
     "CTRunDelegateCallbacks"
    ]
   },
+  "s:8CoreText22CTRunDelegateCallbacksV10getDescenty0A8Graphics7CGFloatVSvcvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var getDescent: CTRunDelegateGetDescentCallback { get }",
+   "title": [
+    "CTRunDelegateCallbacks",
+    "getDescent"
+   ]
+  },
+  "s:8CoreText22CTRunDelegateCallbacksV7deallocyySvcvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var dealloc: CTRunDelegateDeallocateCallback { get }",
+   "title": [
+    "CTRunDelegateCallbacks",
+    "dealloc"
+   ]
+  },
   "s:8CoreText22CTRunDelegateCallbacksV7version7dealloc9getAscent0H7Descent0H5WidthACSi_ySvXE0A8Graphics7CGFloatVSvXEAKSvXEAKSvXEtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -182631,6 +184872,33 @@
    "title": [
     "CTRunDelegateCallbacks",
     "init(version:dealloc:getAscent:getDescent:getWidth:)"
+   ]
+  },
+  "s:8CoreText22CTRunDelegateCallbacksV7versionSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var version: CFIndex { get }",
+   "title": [
+    "CTRunDelegateCallbacks",
+    "version"
+   ]
+  },
+  "s:8CoreText22CTRunDelegateCallbacksV8getWidthy0A8Graphics7CGFloatVSvcvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var getWidth: CTRunDelegateGetWidthCallback { get }",
+   "title": [
+    "CTRunDelegateCallbacks",
+    "getWidth"
+   ]
+  },
+  "s:8CoreText22CTRunDelegateCallbacksV9getAscenty0A8Graphics7CGFloatVSvcvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var getAscent: CTRunDelegateGetAscentCallback { get }",
+   "title": [
+    "CTRunDelegateCallbacks",
+    "getAscent"
    ]
   },
   "s:8CoreText22CTRunDelegateCallbacksVACycfc": {
@@ -184849,6 +187117,24 @@
     "init(rawValue:)"
    ]
   },
+  "s:8CoreText25CTUnderlineStyleModifiersV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "init(rawValue:)"
+   ]
+  },
+  "s:8CoreText25CTUnderlineStyleModifiersV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "rawValue"
+   ]
+  },
   "s:8CoreText25CTUnderlineStyleModifiersV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -184876,6 +187162,15 @@
     "init()"
    ]
   },
+  "s:8CoreText25CTUnderlineStyleModifiersVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CTUnderlineStyleModifiers",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "init(_:)"
+   ]
+  },
   "s:8CoreText25JustPCDecompositionActionV": {
    "access": "public",
    "kind": "swift.struct",
@@ -184891,6 +187186,24 @@
    "title": [
     "JustPCDecompositionAction",
     "init(lowerLimit:upperLimit:order:count:glyphs:)"
+   ]
+  },
+  "s:8CoreText25JustPCDecompositionActionV10lowerLimits5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lowerLimit: Fixed { get }",
+   "title": [
+    "JustPCDecompositionAction",
+    "lowerLimit"
+   ]
+  },
+  "s:8CoreText25JustPCDecompositionActionV10upperLimits5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var upperLimit: Fixed { get }",
+   "title": [
+    "JustPCDecompositionAction",
+    "upperLimit"
    ]
   },
   "s:8CoreText25JustPCDecompositionActionV5counts6UInt16Vvp": {
@@ -185501,6 +187814,15 @@
    "title": [
     "JustPCConditionalAddAction",
     "init(substThreshold:addGlyph:substGlyph:)"
+   ]
+  },
+  "s:8CoreText26JustPCConditionalAddActionV14substThresholds5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var substThreshold: Fixed { get }",
+   "title": [
+    "JustPCConditionalAddAction",
+    "substThreshold"
    ]
   },
   "s:8CoreText26JustPCConditionalAddActionV8addGlyphs6UInt16Vvp": {
@@ -186163,6 +188485,24 @@
     "isSubset(of:)"
    ]
   },
+  "s:8CoreText27CTFontCollectionCopyOptionsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CTFontCollectionCopyOptions",
+    "init(rawValue:)"
+   ]
+  },
+  "s:8CoreText27CTFontCollectionCopyOptionsV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CTFontCollectionCopyOptions",
+    "rawValue"
+   ]
+  },
   "s:8CoreText27CTFontCollectionCopyOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -186188,6 +188528,15 @@
    "title": [
     "CTFontCollectionCopyOptions",
     "init()"
+   ]
+  },
+  "s:8CoreText27CTFontCollectionCopyOptionsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CTFontCollectionCopyOptions",
+   "title": [
+    "CTFontCollectionCopyOptions",
+    "init(_:)"
    ]
   },
   "s:8CoreText27CTFontGetUnderlineThicknessy0A8Graphics7CGFloatVAA0C0CF": {
@@ -187223,6 +189572,15 @@
     "willBeginDownloading"
    ]
   },
+  "s:8CoreText29CTFontDescriptorMatchingStateO4hash4intoys6HasherVz_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func hash(into hasher: inout Hasher)",
+   "title": [
+    "CTFontDescriptorMatchingState",
+    "hash(into:)"
+   ]
+  },
   "s:8CoreText29CTFontDescriptorMatchingStateO7stalledyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -187250,6 +189608,15 @@
     "didMatch"
    ]
   },
+  "s:8CoreText29CTFontDescriptorMatchingStateO8rawValueACSgs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: UInt32)",
+   "title": [
+    "CTFontDescriptorMatchingState",
+    "init(rawValue:)"
+   ]
+  },
   "s:8CoreText29CTFontDescriptorMatchingStateO9didFinishyA2CmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -187257,6 +189624,15 @@
    "title": [
     "CTFontDescriptorMatchingState",
     "didFinish"
+   ]
+  },
+  "s:8CoreText29CTFontDescriptorMatchingStateO9hashValueSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var hashValue: Int { get }",
+   "title": [
+    "CTFontDescriptorMatchingState",
+    "hashValue"
    ]
   },
   "s:8CoreText29CTFontManagerRegisterFontURLsyy10Foundation7NSArrayC_AA0cD5ScopeOS2bAE_SbtcSgtF": {
@@ -189370,6 +191746,24 @@
     "stringIndices"
    ]
   },
+  "s:8CoreText5CTRunC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CTRun, right: CTRun) -> Bool",
+   "title": [
+    "CTRun",
+    "==(_:_:)"
+   ]
+  },
+  "s:8CoreText5CTRunC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CTRun, rhs: CTRun) -> Bool",
+   "title": [
+    "CTRun",
+    "!=(_:_:)"
+   ]
+  },
   "s:8CoreText5CTRunC4font6glyphs9positions8advances13stringIndices10attributes4textAcA6CTFontC_Says6UInt16VGSaySo7CGPointVGSaySo6CGSizeVGSaySiGSDySSypGSStcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -189563,6 +191957,24 @@
    "title": [
     "CTFont",
     "monospacedSystemFont(ofSize:)"
+   ]
+  },
+  "s:8CoreText6CTFontC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CTFont, right: CTFont) -> Bool",
+   "title": [
+    "CTFont",
+    "==(_:_:)"
+   ]
+  },
+  "s:8CoreText6CTFontC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CTFont, rhs: CTFont) -> Bool",
+   "title": [
+    "CTFont",
+    "!=(_:_:)"
    ]
   },
   "s:8CoreText6CTFontC4copy8withNameACSgSS_tF": {
@@ -189835,6 +192247,24 @@
     "typographicBounds"
    ]
   },
+  "s:8CoreText6CTLineC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CTLine, right: CTLine) -> Bool",
+   "title": [
+    "CTLine",
+    "==(_:_:)"
+   ]
+  },
+  "s:8CoreText6CTLineC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CTLine, rhs: CTLine) -> Bool",
+   "title": [
+    "CTLine",
+    "!=(_:_:)"
+   ]
+  },
   "s:8CoreText6CTLineC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -189972,6 +192402,24 @@
    "title": [
     "CTFrame",
     "paragraphStyle"
+   ]
+  },
+  "s:8CoreText7CTFrameC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CTFrame, right: CTFrame) -> Bool",
+   "title": [
+    "CTFrame",
+    "==(_:_:)"
+   ]
+  },
+  "s:8CoreText7CTFrameC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CTFrame, rhs: CTFrame) -> Bool",
+   "title": [
+    "CTFrame",
+    "!=(_:_:)"
    ]
   },
   "s:8CoreText7CTFrameC4hash4intoys6HasherVz_tF": {
@@ -190324,6 +192772,15 @@
     "init(version:format:defaultBaseline:parts:)"
    ]
   },
+  "s:8CoreText9BslnTableV7versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var version: Fixed { get }",
+   "title": [
+    "BslnTable",
+    "version"
+   ]
+  },
   "s:8CoreText9BslnTableVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -190363,6 +192820,24 @@
    "sig": "func CTRunDraw(_ run: CTRun, _ context: CGContext, _ range: CFRange)",
    "title": [
     "CTRunDraw(_:_:_:)"
+   ]
+  },
+  "s:8CoreText9CTTextTabC2eeoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func == (left: CTTextTab, right: CTTextTab) -> Bool",
+   "title": [
+    "CTTextTab",
+    "==(_:_:)"
+   ]
+  },
+  "s:8CoreText9CTTextTabC2neoiySbAC_ACtFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: CTTextTab, rhs: CTTextTab) -> Bool",
+   "title": [
+    "CTTextTab",
+    "!=(_:_:)"
    ]
   },
   "s:8CoreText9CTTextTabC4hash4intoys6HasherVz_tF": {
@@ -190425,6 +192900,15 @@
    "title": [
     "JustTable",
     "init(version:format:horizHeaderOffset:vertHeaderOffset:)"
+   ]
+  },
+  "s:8CoreText9JustTableV7versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var version: Fixed { get }",
+   "title": [
+    "JustTable",
+    "version"
    ]
   },
   "s:8CoreText9JustTableVACycfc": {
@@ -190604,6 +193088,15 @@
     "init(version:nChains:chains:)"
    ]
   },
+  "s:8CoreText9MortTableV7versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var version: Fixed { get }",
+   "title": [
+    "MortTable",
+    "version"
+   ]
+  },
   "s:8CoreText9MortTableVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -190719,6 +193212,15 @@
     "init(version:nChains:chains:)"
    ]
   },
+  "s:8CoreText9MorxTableV7versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var version: Fixed { get }",
+   "title": [
+    "MorxTable",
+    "version"
+   ]
+  },
   "s:8CoreText9MorxTableVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -190761,6 +193263,15 @@
    "title": [
     "OpbdTable",
     "init(version:format:lookupTable:)"
+   ]
+  },
+  "s:8CoreText9OpbdTableV7versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var version: Fixed { get }",
+   "title": [
+    "OpbdTable",
+    "version"
    ]
   },
   "s:8CoreText9OpbdTableVACycfc": {
@@ -190814,6 +193325,15 @@
    "title": [
     "PropTable",
     "init(version:format:defaultProps:lookup:)"
+   ]
+  },
+  "s:8CoreText9PropTableV7versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var version: Fixed { get }",
+   "title": [
+    "PropTable",
+    "version"
    ]
   },
   "s:8CoreText9PropTableVACycfc": {
@@ -190931,6 +193451,15 @@
     "init(version:format:horizOffset:vertOffset:)"
    ]
   },
+  "s:8CoreText9TrakTableV7versions5Int32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var version: Fixed { get }",
+   "title": [
+    "TrakTable",
+    "version"
+   ]
+  },
   "s:8CoreText9TrakTableVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -190982,6 +193511,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText13CTFontOptionsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CTFontOptions",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText14CTRubyOverhangO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -191027,6 +193565,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText16CTUnderlineStyleV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CTUnderlineStyle",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText17CTFontOrientationO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -191051,6 +193598,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "CTFontManagerScope",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText18CTFontTableOptionsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CTFontTableOptions",
     "!=(_:_:)"
    ]
   },
@@ -191081,6 +193637,33 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText19CTLineBoundsOptionsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CTLineBoundsOptions",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText20CTFontStylisticClassV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CTFontStylisticClass",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText20CTFontSymbolicTraitsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CTFontSymbolicTraits",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText20CTLineTruncationTypeO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -191108,6 +193691,24 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText25CTUnderlineStyleModifiersV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText27CTFontCollectionCopyOptionsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CTFontCollectionCopyOptions",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText29CTFontDescriptorMatchingStateO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -191132,6 +193733,78 @@
    "sig": "init(arrayLiteral: Self.Element...)",
    "title": [
     "CTRunStatus",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:8CoreText13CTFontOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CTFontOptions",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:8CoreText16CTUnderlineStyleV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CTUnderlineStyle",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:8CoreText18CTFontTableOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CTFontTableOptions",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:8CoreText19CTLineBoundsOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CTLineBoundsOptions",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:8CoreText20CTFontStylisticClassV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CTFontStylisticClass",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:8CoreText20CTFontSymbolicTraitsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CTFontSymbolicTraits",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:8CoreText25CTUnderlineStyleModifiersV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:8CoreText27CTFontCollectionCopyOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CTFontCollectionCopyOptions",
     "init(arrayLiteral:)"
    ]
   },
@@ -191207,12 +193880,156 @@
     "subtract(_:)"
    ]
   },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:8CoreText13CTFontOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CTFontOptions",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:8CoreText16CTUnderlineStyleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CTUnderlineStyle",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:8CoreText18CTFontTableOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CTFontTableOptions",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:8CoreText19CTLineBoundsOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CTLineBoundsOptions",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:8CoreText20CTFontStylisticClassV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CTFontStylisticClass",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:8CoreText20CTFontSymbolicTraitsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CTFontSymbolicTraits",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:8CoreText25CTUnderlineStyleModifiersV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:8CoreText27CTFontCollectionCopyOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CTFontCollectionCopyOptions",
+    "subtract(_:)"
+   ]
+  },
   "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
    "title": [
     "CTRunStatus",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:8CoreText13CTFontOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CTFontOptions",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:8CoreText16CTUnderlineStyleV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CTUnderlineStyle",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:8CoreText18CTFontTableOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CTFontTableOptions",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:8CoreText19CTLineBoundsOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CTLineBoundsOptions",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:8CoreText20CTFontStylisticClassV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CTFontStylisticClass",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:8CoreText20CTFontSymbolicTraitsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CTFontSymbolicTraits",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:8CoreText25CTUnderlineStyleModifiersV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:8CoreText27CTFontCollectionCopyOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CTFontCollectionCopyOptions",
     "init(_:)"
    ]
   },
@@ -191225,6 +194042,78 @@
     "insert(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText13CTFontOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTFontOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText16CTUnderlineStyleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTUnderlineStyle",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText18CTFontTableOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTFontTableOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText19CTLineBoundsOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTLineBoundsOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText20CTFontStylisticClassV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTFontStylisticClass",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText20CTFontSymbolicTraitsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTFontSymbolicTraits",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText25CTUnderlineStyleModifiersV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText27CTFontCollectionCopyOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTFontCollectionCopyOptions",
+    "insert(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
    "access": "public",
    "kind": "swift.method",
@@ -191234,12 +194123,156 @@
     "remove(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:8CoreText13CTFontOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CTFontOptions",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:8CoreText16CTUnderlineStyleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CTUnderlineStyle",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:8CoreText18CTFontTableOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CTFontTableOptions",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:8CoreText19CTLineBoundsOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CTLineBoundsOptions",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:8CoreText20CTFontStylisticClassV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CTFontStylisticClass",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:8CoreText20CTFontSymbolicTraitsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CTFontSymbolicTraits",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:8CoreText25CTUnderlineStyleModifiersV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:8CoreText27CTFontCollectionCopyOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CTFontCollectionCopyOptions",
+    "remove(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
    "title": [
     "CTRunStatus",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:8CoreText13CTFontOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CTFontOptions",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:8CoreText16CTUnderlineStyleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CTUnderlineStyle",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:8CoreText18CTFontTableOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CTFontTableOptions",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:8CoreText19CTLineBoundsOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CTLineBoundsOptions",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:8CoreText20CTFontStylisticClassV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CTFontStylisticClass",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:8CoreText20CTFontSymbolicTraitsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CTFontSymbolicTraits",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:8CoreText25CTUnderlineStyleModifiersV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:8CoreText27CTFontCollectionCopyOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CTFontCollectionCopyOptions",
     "update(with:)"
    ]
   },
@@ -191258,6 +194291,78 @@
    "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
    "title": [
     "CTRunStatus",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText13CTFontOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTFontOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText16CTUnderlineStyleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTUnderlineStyle",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText18CTFontTableOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTFontTableOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText19CTLineBoundsOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTLineBoundsOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText20CTFontStylisticClassV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTFontStylisticClass",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText20CTFontSymbolicTraitsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTFontSymbolicTraits",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText25CTUnderlineStyleModifiersV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText27CTFontCollectionCopyOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTFontCollectionCopyOptions",
     "insert(_:)"
    ]
   },
@@ -191297,12 +194402,156 @@
     "formIntersection(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:8CoreText13CTFontOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CTFontOptions",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:8CoreText16CTUnderlineStyleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CTUnderlineStyle",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:8CoreText18CTFontTableOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CTFontTableOptions",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:8CoreText19CTLineBoundsOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CTLineBoundsOptions",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:8CoreText20CTFontStylisticClassV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CTFontStylisticClass",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:8CoreText20CTFontSymbolicTraitsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CTFontSymbolicTraits",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:8CoreText25CTUnderlineStyleModifiersV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:8CoreText27CTFontCollectionCopyOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CTFontCollectionCopyOptions",
+    "formIntersection(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "mutating func formSymmetricDifference(_ other: Self)",
    "title": [
     "CTRunStatus",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:8CoreText13CTFontOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CTFontOptions",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:8CoreText16CTUnderlineStyleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CTUnderlineStyle",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:8CoreText18CTFontTableOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CTFontTableOptions",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:8CoreText19CTLineBoundsOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CTLineBoundsOptions",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:8CoreText20CTFontStylisticClassV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CTFontStylisticClass",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:8CoreText20CTFontSymbolicTraitsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CTFontSymbolicTraits",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:8CoreText25CTUnderlineStyleModifiersV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:8CoreText27CTFontCollectionCopyOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CTFontCollectionCopyOptions",
     "formSymmetricDifference(_:)"
    ]
   },
@@ -191315,12 +194564,156 @@
     "formUnion(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:8CoreText13CTFontOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CTFontOptions",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:8CoreText16CTUnderlineStyleV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CTUnderlineStyle",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:8CoreText18CTFontTableOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CTFontTableOptions",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:8CoreText19CTLineBoundsOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CTLineBoundsOptions",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:8CoreText20CTFontStylisticClassV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CTFontStylisticClass",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:8CoreText20CTFontSymbolicTraitsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CTFontSymbolicTraits",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:8CoreText25CTUnderlineStyleModifiersV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:8CoreText27CTFontCollectionCopyOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CTFontCollectionCopyOptions",
+    "formUnion(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init()",
    "title": [
     "CTRunStatus",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:8CoreText13CTFontOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CTFontOptions",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:8CoreText16CTUnderlineStyleV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CTUnderlineStyle",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:8CoreText18CTFontTableOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CTFontTableOptions",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:8CoreText19CTLineBoundsOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CTLineBoundsOptions",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:8CoreText20CTFontStylisticClassV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CTFontStylisticClass",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:8CoreText20CTFontSymbolicTraitsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CTFontSymbolicTraits",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:8CoreText25CTUnderlineStyleModifiersV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:8CoreText27CTFontCollectionCopyOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CTFontCollectionCopyOptions",
     "init()"
    ]
   }
@@ -384225,6 +387618,24 @@
     "installName"
    ]
   },
+  "s:5Metal10MTLLibraryC12makeFunction10descriptor17completionHandleryAA21MTLFunctionDescriptorC_yAA0H0CSg_s5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeFunction(descriptor: MTLFunctionDescriptor, completionHandler: @escaping @Sendable (MTLFunction?, (any Error)?) -> Void)",
+   "title": [
+    "MTLLibrary",
+    "makeFunction(descriptor:completionHandler:)"
+   ]
+  },
+  "s:5Metal10MTLLibraryC12makeFunction10descriptorAA11MTLFunctionCAA0F10DescriptorC_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeFunction(descriptor: MTLFunctionDescriptor) throws -> MTLFunction",
+   "title": [
+    "MTLLibrary",
+    "makeFunction(descriptor:)"
+   ]
+  },
   "s:5Metal10MTLLibraryC12makeFunction4nameAA11MTLFunctionCSgSS_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -384655,6 +388066,15 @@
    "title": [
     "MTLTexture",
     "setPixel(x:y:r:g:b:a:)"
+   ]
+  },
+  "s:5Metal10MTLTextureC9iosurface12CoreGraphics12IOSurfaceRefCSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var iosurface: IOSurfaceRef? { get }",
+   "title": [
+    "MTLTexture",
+    "iosurface"
    ]
   },
   "s:5Metal10MTLWindingO": {
@@ -390515,6 +393935,15 @@
    "title": [
     "MTLCommandQueue",
     "addResidencySets(_:)"
+   ]
+  },
+  "s:5Metal15MTLCommandQueueC17makeCommandBuffer10descriptorAA0bF0CSgAA0bF10DescriptorC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeCommandBuffer(descriptor: MTLCommandBufferDescriptor) -> MTLCommandBuffer?",
+   "title": [
+    "MTLCommandQueue",
+    "makeCommandBuffer(descriptor:)"
    ]
   },
   "s:5Metal15MTLCommandQueueC17makeCommandBufferAA0bF0CyF": {
@@ -397855,6 +401284,15 @@
     "endEncoding()"
    ]
   },
+  "s:5Metal21MTLBlitCommandEncoderC11synchronize7texture5slice5levelyAA10MTLTextureC_S2itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func synchronize(texture: MTLTexture, slice: Int, level: Int)",
+   "title": [
+    "MTLBlitCommandEncoder",
+    "synchronize(texture:slice:level:)"
+   ]
+  },
   "s:5Metal21MTLBlitCommandEncoderC11synchronize8resourceyyXl_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -402503,6 +405941,15 @@
    "title": [
     "MTLComputeCommandEncoder",
     "setImageblockWidth(_:height:)"
+   ]
+  },
+  "s:5Metal24MTLComputeCommandEncoderC20dispatchThreadgroups14indirectBuffer0gH6Offset21threadsPerThreadgroupyAA9MTLBufferC_SiAA7MTLSizeVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dispatchThreadgroups(indirectBuffer: MTLBuffer, indirectBufferOffset: Int, threadsPerThreadgroup: MTLSize)",
+   "title": [
+    "MTLComputeCommandEncoder",
+    "dispatchThreadgroups(indirectBuffer:indirectBufferOffset:threadsPerThreadgroup:)"
    ]
   },
   "s:5Metal24MTLComputeCommandEncoderC20dispatchThreadgroups_21threadsPerThreadgroupyAA7MTLSizeV_AGtF": {
@@ -411398,6 +414845,42 @@
     "isRemovable"
    ]
   },
+  "s:5Metal9MTLDevicePAAE11makeLibrary18stitchedDescriptor17completionHandleryAA011MTLStitcheddF0C_yAA10MTLLibraryCSg_s5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeLibrary(stitchedDescriptor descriptor: MTLStitchedLibraryDescriptor, completionHandler: @escaping @Sendable (MTLLibrary?, (any Error)?) -> Void)",
+   "title": [
+    "MTLDevice",
+    "makeLibrary(stitchedDescriptor:completionHandler:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE11makeLibrary18stitchedDescriptorAA10MTLLibraryCAA011MTLStitcheddF0C_tYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeLibrary(stitchedDescriptor descriptor: MTLStitchedLibraryDescriptor) async throws -> MTLLibrary",
+   "title": [
+    "MTLDevice",
+    "makeLibrary(stitchedDescriptor:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE11makeLibrary3URLAA10MTLLibraryC10FoundationAEV_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeLibrary(URL url: URL) throws -> MTLLibrary",
+   "title": [
+    "MTLDevice",
+    "makeLibrary(URL:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE11makeLibrary8filepathAA10MTLLibraryCSS_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeLibrary(filepath: String) throws -> MTLLibrary",
+   "title": [
+    "MTLDevice",
+    "makeLibrary(filepath:)"
+   ]
+  },
   "s:5Metal9MTLDevicePAAE11peerGroupIDs6UInt64Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -411515,6 +414998,24 @@
     "hasUnifiedMemory"
    ]
   },
+  "s:5Metal9MTLDevicePAAE16makeCommandQueue03maxD11BufferCountAA010MTLCommandE0CSgSi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeCommandQueue(maxCommandBufferCount: Int) -> MTLCommandQueue?",
+   "title": [
+    "MTLDevice",
+    "makeCommandQueue(maxCommandBufferCount:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE16makeCommandQueue10descriptorAA010MTLCommandE0CSgAA0gE10DescriptorC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeCommandQueue(descriptor: MTLCommandQueueDescriptor) -> MTLCommandQueue?",
+   "title": [
+    "MTLDevice",
+    "makeCommandQueue(descriptor:)"
+   ]
+  },
   "s:5Metal9MTLDevicePAAE16makeIOFileHandle3url17compressionMethodAA09MTLIOFileE0_p10Foundation3URLV_AA016MTLIOCompressionH0OtKF": {
    "access": "public",
    "kind": "swift.method",
@@ -411585,6 +415086,15 @@
    "title": [
     "MTLDevice",
     "supports32BitMSAA"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE18makeDefaultLibrary6bundleAA10MTLLibraryCSo8NSBundleC_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeDefaultLibrary(bundle: Bundle) throws -> MTLLibrary",
+   "title": [
+    "MTLDevice",
+    "makeDefaultLibrary(bundle:)"
    ]
   },
   "s:5Metal9MTLDevicePAAE18makeDynamicLibrary3urlAA010MTLDynamicE0_p10Foundation3URLV_tKF": {
@@ -411713,6 +415223,33 @@
     "makeCounterSampleBuffer(descriptor:)"
    ]
   },
+  "s:5Metal9MTLDevicePAAE23makeRenderPipelineState14tileDescriptor7options10reflectionAA09MTLRendereF0CAA07MTLTiledeH0C_AA17MTLPipelineOptionVSAyAA0kE10ReflectionCSgGSgtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeRenderPipelineState(tileDescriptor descriptor: MTLTileRenderPipelineDescriptor, options: MTLPipelineOption, reflection: AutoreleasingUnsafeMutablePointer<MTLAutoreleasedRenderPipelineReflection?>?) throws -> MTLRenderPipelineState",
+   "title": [
+    "MTLDevice",
+    "makeRenderPipelineState(tileDescriptor:options:reflection:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE23makeRenderPipelineState14tileDescriptor7options17completionHandleryAA07MTLTiledeH0C_AA17MTLPipelineOptionVyAA09MTLRendereF0CSg_AA0oE10ReflectionCSgs5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeRenderPipelineState(tileDescriptor descriptor: MTLTileRenderPipelineDescriptor, options: MTLPipelineOption, completionHandler: @escaping @Sendable (MTLRenderPipelineState?, MTLRenderPipelineReflection?, (any Error)?) -> Void)",
+   "title": [
+    "MTLDevice",
+    "makeRenderPipelineState(tileDescriptor:options:completionHandler:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE23makeRenderPipelineState14tileDescriptor7optionsAA09MTLRendereF0C_AA0jE10ReflectionCSgtAA07MTLTiledeH0C_AA17MTLPipelineOptionVtYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeRenderPipelineState(tileDescriptor descriptor: MTLTileRenderPipelineDescriptor, options: MTLPipelineOption) async throws -> (MTLRenderPipelineState, MTLRenderPipelineReflection?)",
+   "title": [
+    "MTLDevice",
+    "makeRenderPipelineState(tileDescriptor:options:)"
+   ]
+  },
   "s:5Metal9MTLDevicePAAE23readWriteTextureSupportAA07MTLReaddE4TierOvp": {
    "access": "public",
    "kind": "swift.property",
@@ -411738,6 +415275,51 @@
    "title": [
     "MTLDevice",
     "supportsQueryTextureLOD"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE24makeComputePipelineState8function17completionHandleryAA11MTLFunctionC_yAA010MTLComputeeF0CSg_s5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeComputePipelineState(function computeFunction: MTLFunction, completionHandler: @escaping @Sendable (MTLComputePipelineState?, (any Error)?) -> Void)",
+   "title": [
+    "MTLDevice",
+    "makeComputePipelineState(function:completionHandler:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE24makeComputePipelineState8function7options10reflectionAA010MTLComputeeF0CAA11MTLFunctionC_AA17MTLPipelineOptionVSAyAA0jE10ReflectionCSgGSgtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeComputePipelineState(function computeFunction: MTLFunction, options: MTLPipelineOption, reflection: AutoreleasingUnsafeMutablePointer<MTLAutoreleasedComputePipelineReflection?>?) throws -> MTLComputePipelineState",
+   "title": [
+    "MTLDevice",
+    "makeComputePipelineState(function:options:reflection:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE24makeComputePipelineState8function7options17completionHandleryAA11MTLFunctionC_AA17MTLPipelineOptionVyAA010MTLComputeeF0CSg_AA0nE10ReflectionCSgs5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeComputePipelineState(function computeFunction: MTLFunction, options: MTLPipelineOption, completionHandler: @escaping @Sendable (MTLComputePipelineState?, MTLComputePipelineReflection?, (any Error)?) -> Void)",
+   "title": [
+    "MTLDevice",
+    "makeComputePipelineState(function:options:completionHandler:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE24makeComputePipelineState8function7optionsAA010MTLComputeeF0C_AA0iE10ReflectionCSgtAA11MTLFunctionC_AA17MTLPipelineOptionVtYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeComputePipelineState(function computeFunction: MTLFunction, options: MTLPipelineOption) async throws -> (MTLComputePipelineState, MTLComputePipelineReflection?)",
+   "title": [
+    "MTLDevice",
+    "makeComputePipelineState(function:options:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE24makeComputePipelineState8functionAA010MTLComputeeF0CAA11MTLFunctionC_tYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeComputePipelineState(function computeFunction: MTLFunction) async throws -> MTLComputePipelineState",
+   "title": [
+    "MTLDevice",
+    "makeComputePipelineState(function:)"
    ]
   },
   "s:5Metal9MTLDevicePAAE24makeRasterizationRateMap10descriptorAA016MTLRasterizationeF0_pSgAA0heF10DescriptorC_tF": {
@@ -416238,6 +419820,15 @@
     "init(CGLContext:options:)"
    ]
   },
+  "s:10QuartzCore10CARendererC10beginFrame6atTime9timeStampySd_SpyAA06CVTimeI0VGSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func beginFrame(atTime t: CFTimeInterval, timeStamp ts: UnsafeMutablePointer<CVTimeStamp>?)",
+   "title": [
+    "CARenderer",
+    "beginFrame(atTime:timeStamp:)"
+   ]
+  },
   "s:10QuartzCore10CARendererC10cglContext7optionsACSv_SDys11AnyHashableVypGSgtcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -416263,6 +419854,15 @@
    "title": [
     "CARenderer",
     "nextFrameTime()"
+   ]
+  },
+  "s:10QuartzCore10CARendererC14setDestinationyyyXlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setDestination(_ tex: MTLTexture)",
+   "title": [
+    "CARenderer",
+    "setDestination(_:)"
    ]
   },
   "s:10QuartzCore10CARendererC5layerAA7CALayerCSgvp": {
@@ -416308,6 +419908,14 @@
    "title": [
     "CARenderer",
     "addUpdate(_:)"
+   ]
+  },
+  "s:10QuartzCore10MTLTexturea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias MTLTexture",
+   "title": [
+    "MTLTexture"
    ]
   },
   "s:10QuartzCore11CAAnimationC10timeOffsetSdvp": {
@@ -416578,6 +420186,31 @@
    "title": [
     "CATextLayer",
     "isWrapped"
+   ]
+  },
+  "s:10QuartzCore11CVTimeStampV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct CVTimeStamp",
+   "title": [
+    "CVTimeStamp"
+   ]
+  },
+  "s:10QuartzCore11CVTimeStampVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CVTimeStamp",
+    "init()"
+   ]
+  },
+  "s:10QuartzCore11mach_port_ta": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias mach_port_t = UInt32",
+   "title": [
+    "mach_port_t"
    ]
   },
   "s:10QuartzCore12CAConstraintC10sourceNameSSvp": {
@@ -416928,6 +420561,15 @@
    "title": [
     "CAMetalLayer",
     "framebufferOnly"
+   ]
+  },
+  "s:10QuartzCore12CAMetalLayerC15preferredDeviceyXlSgvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var preferredDevice: MTLDevice? { get }",
+   "title": [
+    "CAMetalLayer",
+    "preferredDevice"
    ]
   },
   "s:10QuartzCore12CAMetalLayerC18displaySyncEnabledSbvp": {
@@ -417928,6 +421570,15 @@
     "colorspace"
    ]
   },
+  "s:10QuartzCore13CAOpenGLLayerC14copyCGLContext14forPixelFormats13OpaquePointerVAG_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copyCGLContext(forPixelFormat pf: CGLPixelFormatObj) -> CGLContextObj",
+   "title": [
+    "CAOpenGLLayer",
+    "copyCGLContext(forPixelFormat:)"
+   ]
+  },
   "s:10QuartzCore13CAOpenGLLayerC14isAsynchronousSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -417937,6 +421588,33 @@
     "isAsynchronous"
    ]
   },
+  "s:10QuartzCore13CAOpenGLLayerC17releaseCGLContextyys13OpaquePointerVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func releaseCGLContext(_ ctx: CGLContextObj)",
+   "title": [
+    "CAOpenGLLayer",
+    "releaseCGLContext(_:)"
+   ]
+  },
+  "s:10QuartzCore13CAOpenGLLayerC18copyCGLPixelFormat14forDisplayMasks13OpaquePointerVs6UInt32V_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copyCGLPixelFormat(forDisplayMask mask: UInt32) -> CGLPixelFormatObj",
+   "title": [
+    "CAOpenGLLayer",
+    "copyCGLPixelFormat(forDisplayMask:)"
+   ]
+  },
+  "s:10QuartzCore13CAOpenGLLayerC21releaseCGLPixelFormatyys13OpaquePointerVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func releaseCGLPixelFormat(_ pf: CGLPixelFormatObj)",
+   "title": [
+    "CAOpenGLLayer",
+    "releaseCGLPixelFormat(_:)"
+   ]
+  },
   "s:10QuartzCore13CAOpenGLLayerC32wantsExtendedDynamicRangeContentSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -417944,6 +421622,24 @@
    "title": [
     "CAOpenGLLayer",
     "wantsExtendedDynamicRangeContent"
+   ]
+  },
+  "s:10QuartzCore13CAOpenGLLayerC4draw12inCGLContext11pixelFormat12forLayerTime07displayL0ys13OpaquePointerV_AJSdSPyAA11CVTimeStampVGSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draw(inCGLContext ctx: CGLContextObj, pixelFormat pf: CGLPixelFormatObj, forLayerTime t: CFTimeInterval, displayTime ts: UnsafePointer<CVTimeStamp>?)",
+   "title": [
+    "CAOpenGLLayer",
+    "draw(inCGLContext:pixelFormat:forLayerTime:displayTime:)"
+   ]
+  },
+  "s:10QuartzCore13CAOpenGLLayerC7canDraw12inCGLContext11pixelFormat12forLayerTime07displayM0Sbs13OpaquePointerV_AJSdSPyAA11CVTimeStampVGSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func canDraw(inCGLContext ctx: CGLContextObj, pixelFormat pf: CGLPixelFormatObj, forLayerTime t: CFTimeInterval, displayTime ts: UnsafePointer<CVTimeStamp>?) -> Bool",
+   "title": [
+    "CAOpenGLLayer",
+    "canDraw(inCGLContext:pixelFormat:forLayerTime:displayTime:)"
    ]
   },
   "s:10QuartzCore13CAScrollLayerC10scrollModeAA0cd6ScrollF0Vvp": {
@@ -418278,6 +421974,14 @@
     "init()"
    ]
   },
+  "s:10QuartzCore13CGLContextObja": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGLContextObj = OpaquePointer",
+   "title": [
+    "CGLContextObj"
+   ]
+  },
   "s:10QuartzCore13kCAOnOrderOutSSvp": {
    "access": "public",
    "kind": "swift.var",
@@ -418513,6 +422217,15 @@
    "title": [
     "CAMetalDrawable",
     "layer"
+   ]
+  },
+  "s:10QuartzCore15CAMetalDrawablePAAE7textureyXlvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var texture: MTLTexture { get }",
+   "title": [
+    "CAMetalDrawable",
+    "texture"
    ]
   },
   "s:10QuartzCore15CAValueFunctionC4nameAA0cD4NameVvp": {
@@ -418907,6 +422620,14 @@
    "title": [
     "CASpringAnimation",
     "stiffness"
+   ]
+  },
+  "s:10QuartzCore17CGLPixelFormatObja": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CGLPixelFormatObj = OpaquePointer",
+   "title": [
+    "CGLPixelFormatObj"
    ]
   },
   "s:10QuartzCore18CAAutoresizingMaskV": {
@@ -419620,6 +423341,15 @@
    "title": [
     "CARemoteLayerClient",
     "clientId"
+   ]
+  },
+  "s:10QuartzCore19CARemoteLayerServerC10serverPorts6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var serverPort: mach_port_t { get }",
+   "title": [
+    "CARemoteLayerServer",
+    "serverPort"
    ]
   },
   "s:10QuartzCore19CARemoteLayerServerC6sharedACyFZ": {
@@ -422389,6 +426119,15 @@
     "setNeedsDisplay()"
    ]
   },
+  "s:10QuartzCore7CALayerC15setNeedsDisplayyySo6CGRectVF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setNeedsDisplay(_ r: CGRect)",
+   "title": [
+    "CALayer",
+    "setNeedsDisplay(_:)"
+   ]
+  },
   "s:10QuartzCore7CALayerC15shouldRasterizeSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -422970,6 +426709,14 @@
    "sig": "typealias CFString = String",
    "title": [
     "CFString"
+   ]
+  },
+  "s:10QuartzCore9MTLDevicea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias MTLDevice",
+   "title": [
+    "MTLDevice"
    ]
   },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10QuartzCore12CACornerMaskV": {

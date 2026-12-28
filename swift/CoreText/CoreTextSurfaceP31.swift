@@ -50,8 +50,11 @@ public enum CTCharacterCollection: Int, Hashable {
 public class CTFontCollection: NSObject {
     public override init() { super.init() }
 }
-public struct CTFontCollectionCopyOptions {
-    public init() {}
+public struct CTFontCollectionCopyOptions: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public func CTFontCollectionCreateMutableCopy(_ original: CTFontCollection) -> CTMutableFontCollection { fatalError() }
 public func CTFontGetBoundingBox(_ font: CTFont) -> CGRect { fatalError() }
@@ -96,8 +99,11 @@ public enum CTFontManagerScope: Int, Hashable {
     case process
     case session
 }
-public struct CTFontOptions {
-    public init() {}
+public struct CTFontOptions: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public enum CTFontOrientation: Int, Hashable {
     case `default`
@@ -105,14 +111,23 @@ public enum CTFontOrientation: Int, Hashable {
     case vertical
 }
 public typealias CTFontPriority = UInt32
-public struct CTFontStylisticClass {
-    public init() {}
+public struct CTFontStylisticClass: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
-public struct CTFontSymbolicTraits {
-    public init() {}
+public struct CTFontSymbolicTraits: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
-public struct CTFontTableOptions {
-    public init() {}
+public struct CTFontTableOptions: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public typealias CTFontTableTag = FourCharCode
 public enum CTFontUIFontType: Int, Hashable {
@@ -164,8 +179,11 @@ public class CTGlyphInfo: NSObject {
 }
 public func CTGlyphInfoGetCharacterCollection(_ glyphInfo: CTGlyphInfo) -> CTCharacterCollection { fatalError() }
 public func CTGlyphInfoGetGlyph(_ glyphInfo: CTGlyphInfo) -> CGGlyph { fatalError() }
-public struct CTLineBoundsOptions {
-    public init() {}
+public struct CTLineBoundsOptions: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public enum CTLineBreakMode: Int, Hashable {
     case byCharWrapping
@@ -256,11 +274,17 @@ public class CTTextTab: NSObject {
 }
 public func CTTextTabGetAlignment(_ tab: CTTextTab) -> CTTextAlignment { fatalError() }
 public func CTTextTabGetLocation(_ tab: CTTextTab) -> Double { fatalError() }
-public struct CTUnderlineStyle {
-    public init() {}
+public struct CTUnderlineStyle: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
-public struct CTUnderlineStyleModifiers {
-    public init() {}
+public struct CTUnderlineStyleModifiers: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public enum CTWritingDirection: Int, Hashable {
     case leftToRight

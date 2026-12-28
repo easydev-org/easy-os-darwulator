@@ -16,8 +16,11 @@ public func CGAffineTransformRotate(_ t: CGAffineTransform, _ angle: CGFloat) ->
 public func CGAffineTransformScale(_ t: CGAffineTransform, _ sx: CGFloat, _ sy: CGFloat) -> CGAffineTransform { fatalError() }
 public func CGAffineTransformTranslate(_ t: CGAffineTransform, _ tx: CGFloat, _ ty: CGFloat) -> CGAffineTransform { fatalError() }
 public typealias CGBitmapContextReleaseDataCallback = (UnsafeMutableRawPointer?, UnsafeMutableRawPointer?) -> Void
-public struct CGBitmapInfo {
-    public init() {}
+public struct CGBitmapInfo: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public typealias CGCharCode = UInt16
 public class CGColorConversionInfo: NSObject {
@@ -61,8 +64,11 @@ public enum CGColorSpaceModel: Int, Hashable {
 }
 public func CGColorSpaceUsesExtendedRange(_ space: CGColorSpace) -> Bool { fatalError() }
 public func CGColorSpaceUsesITUR_2100TF(_: CGColorSpace) -> Bool { fatalError() }
-public struct CGConfigureOption {
-    public init() {}
+public struct CGConfigureOption: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public func CGContextDrawConicGradient(_ c: CGContext, _ gradient: CGGradient?, _ center: CGPoint, _ angle: CGFloat) { fatalError() }
 public func CGContextGetEDRTargetHeadroom(_ c: CGContext) -> Float { fatalError() }
@@ -182,11 +188,17 @@ public enum CGEventField: Int, Hashable {
     case tabletProximityEventVendorPointerType
     case tabletProximityEventVendorUniqueID
 }
-public struct CGEventFilterMask {
-    public init() {}
+public struct CGEventFilterMask: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
-public struct CGEventFlags {
-    public init() {}
+public struct CGEventFlags: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public typealias CGEventMask = UInt64
 public enum CGEventMouseSubtype: Int, Hashable {
@@ -271,8 +283,11 @@ public enum CGGlyphDeprecatedEnum: Int, Hashable {
     case max
     case min
 }
-public struct CGGradientDrawingOptions {
-    public init() {}
+public struct CGGradientDrawingOptions: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public enum CGImageAlphaInfo: Int, Hashable {
     case alphaOnly
@@ -417,8 +432,11 @@ public func CGPreflightScreenCaptureAccess() -> Bool { fatalError() }
 public func CGRectApplyAffineTransform(_ rect: CGRect, _ t: CGAffineTransform) -> CGRect { fatalError() }
 public func CGRectContainsPoint(_ rect: CGRect, _ point: CGPoint) -> Bool { fatalError() }
 public func CGRectContainsRect(_ rect1: CGRect, _ rect2: CGRect) -> Bool { fatalError() }
-public struct CGScreenUpdateOperation {
-    public init() {}
+public struct CGScreenUpdateOperation: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public enum CGScrollEventUnit: Int, Hashable {
     case line
@@ -463,8 +481,11 @@ public enum CGWindowBackingType: Int, Hashable {
     case backingStoreRetained
 }
 public typealias CGWindowID = UInt32
-public struct CGWindowImageOption {
-    public init() {}
+public struct CGWindowImageOption: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public typealias CGWindowLevel = Int32
 public func CGWindowLevelForKey(_ key: CGWindowLevelKey) -> CGWindowLevel { fatalError() }
@@ -492,8 +513,11 @@ public enum CGWindowLevelKey: Int, Hashable {
     case tornOffMenuWindow
     case utilityWindow
 }
-public struct CGWindowListOption {
-    public init() {}
+public struct CGWindowListOption: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public enum CGWindowSharingType: Int, Hashable {
     case none

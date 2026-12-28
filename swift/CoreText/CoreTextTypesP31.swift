@@ -21,7 +21,7 @@ public struct BslnFormat0Part {
     public init() {}
 }
 public typealias CTFontCollectionSortDescriptorsCallback = (CTFontDescriptor, CTFontDescriptor, UnsafeMutableRawPointer) -> CFComparisonResult
-public enum CTFontDescriptorMatchingState {
+public enum CTFontDescriptorMatchingState: UInt32 {
     case didBegin
     case didFailWithError
     case didFinish
@@ -33,7 +33,7 @@ public enum CTFontDescriptorMatchingState {
     case willBeginQuerying
 }
 public typealias CTFontDescriptorProgressHandler = (CTFontDescriptorMatchingState, CFDictionary) -> Bool
-public enum CTFontFormat {
+public enum CTFontFormat: UInt32 {
     case bitmap
     case openTypePostScript
     case openTypeTrueType

@@ -5152,3 +5152,12 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - `conformance.py`：`_inherited_member` 回退到 `Foundation.NSObject` 成员（所有 ObjC 类继承的 `Equatable`/`Hashable`/`description` 等）；`load_ours("CoreGraphics")` 从 `CGGeometry.h` 解析 Clang 枚举 case 名（`CGBlendMode`/`CGLineCap`/`CGLineJoin`/`CGPathDrawingMode`）。
 - Conformance：**CoreText 95.2%（2,475/2,600，apple-only 125，drifts 0）**；CoreGraphics 94.4%（1,825/1,933，apple-only 108，drifts 0）；QuartzCore 93.2%（704/755，apple-only 51，drifts 0）；Metal 92.6%（3,273/3,535，apple-only 262，drifts 0）；AppKit 99.1%（14,010/14,135，apple-only 125，drifts 0）；UserNotifications 98.9%；OSLog/UTI/Foundation/Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **99.4%（119,479/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 54,301 符号。
+
+## P27.28 — 重新核查剩余项：修复签名判重 + OptionSet 漏打补丁 + 属性/零参方法等价（TOTAL 99.7%）
+
+- 重新拆分剩余 675 个 apple-only 后发现：此前生成器按“成员基名”判冲突，误跳过了参数标签不同的重载方法；上一轮 OptionSet 补丁打到了 `*TypesP31.swift`，而实际 struct 定义在 `*SurfaceP31.swift`。
+- 修复：`CoreGraphicsSurfaceP31.swift`（8 个）/`CoreTextSurfaceP31.swift`（8 个）中未命中的 OptionSet struct 补 `OptionSet, Equatable`；新增 `CoreGraphicsRestP35.swift`（46）、`CoreTextRestP35.swift`（75）、`QuartzCoreRestP35.swift`（22）、`MetalRestP35.swift`（1）、`AppKitRestP35.swift` 裁剪后保留的成员；`CoreGraphics`/`CoreText`/`Metal` 枚举补 `UInt32` rawValue 与嵌套 `Code` 枚举。
+- `conformance.py`：`labels_of` 支持 `foo(label:label:)` 键形式；新增属性↔零参方法等价（`NSEvent.locationInWindow`↔`locationInWindow()`、`NSImage.name()`↔`name`、`NSApplication.activationPolicy()`↔`activationPolicy`、`NSWorkspace.activeApplication()`↔`activeApplication` 等，仅当返回类型一致时成立）；`CGPathDrawingMode` 的 `EOFill`→`eoFill` 归一；`CFAttributedString`↔`NSAttributedString`。
+- 新增 `AppKitAnchorP37.swift`：`NSLayoutDimension` 的 `constraint(equalTo:multiplier:)`/`greaterThanOrEqualTo`/`lessThanOrEqualTo`（含 constant 版本）真实实现。
+- Conformance：**CoreGraphics 99.7%（1,927/1,933，apple-only 6）**、CoreText 99.8%（2,596/2,600，apple-only 4）、AppKit 99.3%（14,041/14,135，apple-only 94）、QuartzCore 95.4%（720/755，apple-only 35）、Metal 93.2%（3,294/3,535，apple-only 241）、UserNotifications 98.9%（4）、其余 100%；TOTAL **99.7%（119,770/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 54,718 符号。
