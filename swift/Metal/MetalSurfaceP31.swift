@@ -180,8 +180,13 @@ public var MTLAttributeStrideStatic: Int { fatalError() }
 public typealias MTLAutoreleasedArgument = MTLArgument
 public typealias MTLAutoreleasedComputePipelineReflection = MTLComputePipelineReflection
 public typealias MTLAutoreleasedRenderPipelineReflection = MTLRenderPipelineReflection
-public struct _MTLAxisAlignedBoundingBox { public init() {} }
-public typealias MTLAxisAlignedBoundingBox = _MTLAxisAlignedBoundingBox
+public struct MTLAxisAlignedBoundingBox {
+    public var min: MTLPackedFloat3 = MTLPackedFloat3()
+    public var max: MTLPackedFloat3 = MTLPackedFloat3()
+    public init() {}
+    public init(min: MTLPackedFloat3, max: MTLPackedFloat3) { self.min = min; self.max = max }
+}
+public typealias _MTLAxisAlignedBoundingBox = MTLAxisAlignedBoundingBox
 public struct MTLBarrierScope: OptionSet, Equatable {
     public let rawValue: UInt
     public init(rawValue: UInt) { self.rawValue = rawValue }
@@ -198,8 +203,10 @@ public struct MTLBinaryArchiveError: Error {
     public enum Code: UInt, Hashable {
         case compilationFailure, internalError, invalidFile, none, unexpectedElement
     }
-    public var code: Code { return .compilationFailure }
-    public init() {}
+    private var _code: Code
+    public var code: Code { return _code }
+    public init() { self._code = .compilationFailure }
+    public init(_ code: Code, userInfo: [String: Any] = [:]) { self._code = code }
     public var errorCode: Int { return Int(code.rawValue) }
     public static var errorDomain: String { return "MTLBinaryArchiveErrorDomain" }
     public var errorUserInfo: [String: Any] { return [:] }
@@ -210,6 +217,11 @@ public struct MTLBinaryArchiveError: Error {
     public static func != (l: MTLBinaryArchiveError, r: MTLBinaryArchiveError) -> Bool { return l.code != r.code }
     public func hash(into hasher: inout Hasher) { hasher.combine(code.rawValue) }
     public static func ~= (match: Self, error: any Error) -> Bool { return false }
+    public static var compilationFailure: Code { .compilationFailure }
+    public static var internalError: Code { .internalError }
+    public static var invalidFile: Code { .invalidFile }
+    public static var none: Code { .none }
+    public static var unexpectedElement: Code { .unexpectedElement }
 }
 public protocol MTLBinding: Foundation.NSObjectProtocol {
 }
@@ -352,8 +364,10 @@ public struct MTLCounterSampleBufferError: Error {
     public enum Code: UInt, Hashable {
         case `internal`, invalid, outOfMemory
     }
-    public var code: Code { return .invalid }
-    public init() {}
+    private var _code: Code
+    public var code: Code { return _code }
+    public init() { self._code = .invalid }
+    public init(_ code: Code, userInfo: [String: Any] = [:]) { self._code = code }
     public var errorCode: Int { return Int(code.rawValue) }
     public static var errorDomain: String { return "MTLCounterSampleBufferErrorDomain" }
     public var errorUserInfo: [String: Any] { return [:] }
@@ -364,6 +378,9 @@ public struct MTLCounterSampleBufferError: Error {
     public static func != (l: MTLCounterSampleBufferError, r: MTLCounterSampleBufferError) -> Bool { return l.code != r.code }
     public func hash(into hasher: inout Hasher) { hasher.combine(code.rawValue) }
     public static func ~= (match: Self, error: any Error) -> Bool { return false }
+    public static var `internal`: Code { .`internal` }
+    public static var invalid: Code { .invalid }
+    public static var outOfMemory: Code { .outOfMemory }
 }
 public enum MTLCounterSamplingPoint: Int, Hashable {
     case atBlitBoundary
@@ -526,8 +543,10 @@ public struct MTLDynamicLibraryError: Error {
     public enum Code: UInt, Hashable {
         case compilationFailure, dependencyLoadFailure, invalidFile, none, unresolvedInstallName, unsupported
     }
-    public var code: Code { return .compilationFailure }
-    public init() {}
+    private var _code: Code
+    public var code: Code { return _code }
+    public init() { self._code = .compilationFailure }
+    public init(_ code: Code, userInfo: [String: Any] = [:]) { self._code = code }
     public var errorCode: Int { return Int(code.rawValue) }
     public static var errorDomain: String { return "MTLDynamicLibraryErrorDomain" }
     public var errorUserInfo: [String: Any] { return [:] }
@@ -538,6 +557,12 @@ public struct MTLDynamicLibraryError: Error {
     public static func != (l: MTLDynamicLibraryError, r: MTLDynamicLibraryError) -> Bool { return l.code != r.code }
     public func hash(into hasher: inout Hasher) { hasher.combine(code.rawValue) }
     public static func ~= (match: Self, error: any Error) -> Bool { return false }
+    public static var compilationFailure: Code { .compilationFailure }
+    public static var dependencyLoadFailure: Code { .dependencyLoadFailure }
+    public static var invalidFile: Code { .invalidFile }
+    public static var none: Code { .none }
+    public static var unresolvedInstallName: Code { .unresolvedInstallName }
+    public static var unsupported: Code { .unsupported }
 }
 public protocol MTLEvent: Foundation.NSObjectProtocol {
 }
@@ -653,8 +678,10 @@ public struct MTLIOError: Error {
     public enum Code: UInt, Hashable {
         case `internal`, urlInvalid
     }
-    public var code: Code { return .urlInvalid }
-    public init() {}
+    private var _code: Code
+    public var code: Code { return _code }
+    public init() { self._code = .urlInvalid }
+    public init(_ code: Code, userInfo: [String: Any] = [:]) { self._code = code }
     public var errorCode: Int { return Int(code.rawValue) }
     public static var errorDomain: String { return "MTLIOErrorDomain" }
     public var errorUserInfo: [String: Any] { return [:] }
@@ -665,6 +692,8 @@ public struct MTLIOError: Error {
     public static func != (l: MTLIOError, r: MTLIOError) -> Bool { return l.code != r.code }
     public func hash(into hasher: inout Hasher) { hasher.combine(code.rawValue) }
     public static func ~= (match: Self, error: any Error) -> Bool { return false }
+    public static var `internal`: Code { .`internal` }
+    public static var urlInvalid: Code { .urlInvalid }
 }
 public var MTLIOErrorDomain: String { fatalError() }
 public protocol MTLIOFileHandle: Foundation.NSObjectProtocol {
@@ -746,8 +775,10 @@ public struct MTLLibraryError: Error {
     public enum Code: UInt, Hashable {
         case compileFailure, compileWarning, fileNotFound, functionNotFound, `internal`, unsupported
     }
-    public var code: Code { return .compileFailure }
-    public init() {}
+    private var _code: Code
+    public var code: Code { return _code }
+    public init() { self._code = .compileFailure }
+    public init(_ code: Code, userInfo: [String: Any] = [:]) { self._code = code }
     public var errorCode: Int { return Int(code.rawValue) }
     public static var errorDomain: String { return "MTLLibraryErrorDomain" }
     public var errorUserInfo: [String: Any] { return [:] }
@@ -758,6 +789,12 @@ public struct MTLLibraryError: Error {
     public static func != (l: MTLLibraryError, r: MTLLibraryError) -> Bool { return l.code != r.code }
     public func hash(into hasher: inout Hasher) { hasher.combine(code.rawValue) }
     public static func ~= (match: Self, error: any Error) -> Bool { return false }
+    public static var compileFailure: Code { .compileFailure }
+    public static var compileWarning: Code { .compileWarning }
+    public static var fileNotFound: Code { .fileNotFound }
+    public static var functionNotFound: Code { .functionNotFound }
+    public static var `internal`: Code { .`internal` }
+    public static var unsupported: Code { .unsupported }
 }
 public var MTLLibraryErrorDomain: String { fatalError() }
 public enum MTLLibraryOptimizationLevel: Int, Hashable {
@@ -771,8 +808,13 @@ public enum MTLLibraryType: Int, Hashable {
 public class MTLLinkedFunctions: NSObject {
     public override init() { super.init() }
 }
-public struct MTLLogContainer {
+public struct MTLLogContainer: Sequence {
+    public struct Iterator: IteratorProtocol {
+        public typealias Element = MTLFunctionLog
+        public mutating func next() -> MTLFunctionLog? { return nil }
+    }
     public init() {}
+    public func makeIterator() -> Iterator { return Iterator() }
 }
 public enum MTLLogLevel: Int, Hashable {
     case debug
@@ -840,11 +882,30 @@ public typealias MTLNewRenderPipelineStateWithReflectionCompletionHandler = ((MT
 public protocol MTLObjectPayloadBinding: Foundation.NSObjectProtocol {
 }
 public func MTLOriginMake(_ x: Int, _ y: Int, _ z: Int) -> MTLOrigin { fatalError() }
-public struct _MTLPackedFloat3 { public init() {} }
-public typealias MTLPackedFloat3 = _MTLPackedFloat3
+public struct MTLPackedFloat3 {
+    public struct __Unnamed_union___Anonymous_field0 {
+        public struct __Unnamed_struct___Anonymous_field0 { public var x: Float = 0; public var y: Float = 0; public var z: Float = 0; public init() {} }
+        public var __Anonymous_field0: __Unnamed_struct___Anonymous_field0 = __Unnamed_struct___Anonymous_field0()
+        public init() {}
+    }
+    public var __Anonymous_field0: __Unnamed_union___Anonymous_field0 { get { return __Unnamed_union___Anonymous_field0() } set {} }
+    public init(_ __Anonymous_field0: __Unnamed_union___Anonymous_field0) { self.init() }
+    public var x: Float = 0
+    public var y: Float = 0
+    public var z: Float = 0
+    public var elements: (Float, Float, Float) { get { (x, y, z) } set { x = newValue.0; y = newValue.1; z = newValue.2 } }
+    public init() {}
+    public init(x: Float, y: Float, z: Float) { self.x = x; self.y = y; self.z = z }
+    public init(elements: (Float, Float, Float)) { self.x = elements.0; self.y = elements.1; self.z = elements.2 }
+}
+public typealias _MTLPackedFloat3 = MTLPackedFloat3
 public func MTLPackedFloat3Make(_ x: Float, _ y: Float, _ z: Float) -> MTLPackedFloat3 { fatalError() }
-public struct _MTLPackedFloat4x3 { public init() {} }
-public typealias MTLPackedFloat4x3 = _MTLPackedFloat4x3
+public struct MTLPackedFloat4x3 {
+    public var columns: (MTLPackedFloat3, MTLPackedFloat3, MTLPackedFloat3, MTLPackedFloat3) = (MTLPackedFloat3(), MTLPackedFloat3(), MTLPackedFloat3(), MTLPackedFloat3())
+    public init() {}
+    public init(columns: (MTLPackedFloat3, MTLPackedFloat3, MTLPackedFloat3, MTLPackedFloat3)) { self.columns = columns }
+}
+public typealias _MTLPackedFloat4x3 = MTLPackedFloat4x3
 public struct MTLPackedFloatQuaternion {
     public init() {}
 }
@@ -979,6 +1040,7 @@ public protocol MTLSharedEvent: Foundation.NSObjectProtocol {
 }
 public class MTLSharedEventHandle: NSObject {
     public override init() { super.init() }
+    public convenience init?(coder: NSCoder) { self.init() }
 }
 public class MTLSharedEventListener: NSObject {
     public override init() { super.init() }
@@ -986,6 +1048,7 @@ public class MTLSharedEventListener: NSObject {
 public typealias MTLSharedEventNotificationBlock = (MTLSharedEvent, UInt64) -> Void
 public class MTLSharedTextureHandle: NSObject {
     public override init() { super.init() }
+    public convenience init?(coder: NSCoder) { self.init() }
 }
 public struct MTLSizeAndAlign {
     public init() {}
@@ -1886,12 +1949,6 @@ public extension MTLAttributeFormat {
 }
 public extension MTLAttributeFormat {
     var hashValue: Int { fatalError() }
-}
-public extension MTLAxisAlignedBoundingBox {
-    var max: MTLPackedFloat3 { fatalError() }
-}
-public extension MTLAxisAlignedBoundingBox {
-    var min: MTLPackedFloat3 { fatalError() }
 }
 public extension MTLBarrierScope {
     static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
@@ -4495,21 +4552,6 @@ public extension MTLObjectPayloadBinding {
 public extension MTLObjectPayloadBinding {
     var objectPayloadDataSize: Int { fatalError() }
 }
-public extension MTLPackedFloat3 {
-    var elements: (Float, Float, Float) { get { fatalError() } set { fatalError() } }
-}
-public extension MTLPackedFloat3 {
-    var x: Float { get { fatalError() } set { fatalError() } }
-}
-public extension MTLPackedFloat3 {
-    var y: Float { get { fatalError() } set { fatalError() } }
-}
-public extension MTLPackedFloat3 {
-    var z: Float { get { fatalError() } set { fatalError() } }
-}
-public extension MTLPackedFloat4x3 {
-    var columns: (MTLPackedFloat3, MTLPackedFloat3, MTLPackedFloat3, MTLPackedFloat3) { fatalError() }
-}
 public extension MTLPackedFloatQuaternion {
     var w: Float { fatalError() }
 }
@@ -6147,4 +6189,33 @@ public extension NSProcessPerformanceProfile {
 }
 public extension NSProcessPerformanceProfile {
     static var sustained: NSProcessPerformanceProfile { fatalError() }
+}
+public extension MTLBinaryArchiveError.Code {
+    static func ~= (match: Self, error: any Error) -> Bool { return false }
+}
+public extension MTLCounterSampleBufferError.Code {
+    static func ~= (match: Self, error: any Error) -> Bool { return false }
+}
+public extension MTLDynamicLibraryError.Code {
+    static func ~= (match: Self, error: any Error) -> Bool { return false }
+}
+public extension MTLIOError.Code {
+    static func ~= (match: Self, error: any Error) -> Bool { return false }
+}
+public extension MTLLibraryError.Code {
+    static func ~= (match: Self, error: any Error) -> Bool { return false }
+}
+
+public func MTLRemoveDeviceObserver(_ observer: any Foundation.NSObjectProtocol) {}
+public extension MTLTextureDescriptor {
+    class func textureBufferDescriptor(with pixelFormat: MTLPixelFormat, width: Int, resourceOptions: MTLResourceOptions = [], usage: MTLTextureUsage) -> MTLTextureDescriptor {
+        let d = MTLTextureDescriptor()
+        d.pixelFormat = pixelFormat
+        d.width = width
+        d.height = 1
+        d.depth = 1
+        d.usage = usage
+        d.resourceOptions = resourceOptions
+        return d
+    }
 }

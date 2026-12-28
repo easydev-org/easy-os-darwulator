@@ -32,16 +32,19 @@ public struct MTLResourceOptionsBox {
 }
 
 public struct MTLSize: Equatable {
+    public init() { self.width = 0; self.height = 0; self.depth = 1 }
     public var width: Int
     public var height: Int
     public var depth: Int
     public init(width: Int, height: Int, depth: Int = 1) { self.width = width; self.height = height; self.depth = depth }
 }
 public struct MTLOrigin: Equatable {
+    public init() { self.x = 0; self.y = 0; self.z = 0 }
     public var x: Int; public var y: Int; public var z: Int
     public init(x: Int = 0, y: Int = 0, z: Int = 0) { self.x = x; self.y = y; self.z = z }
 }
 public struct MTLRegion: Equatable {
+    public init() { self.origin = MTLOrigin(); self.size = MTLSize(width: 0, height: 0, depth: 1) }
     public var origin: MTLOrigin
     public var size: MTLSize
     public init(origin: MTLOrigin, size: MTLSize) { self.origin = origin; self.size = size }
@@ -50,16 +53,19 @@ public struct MTLRegion: Equatable {
     }
 }
 public struct MTLViewport: Equatable {
+    public init() { self.originX = 0; self.originY = 0; self.width = 0; self.height = 0; self.znear = 0; self.zfar = 1 }
     public var originX: Double, originY: Double, width: Double, height: Double, znear: Double, zfar: Double
     public init(originX: Double = 0, originY: Double = 0, width: Double, height: Double, znear: Double = 0, zfar: Double = 1) {
         self.originX = originX; self.originY = originY; self.width = width; self.height = height; self.znear = znear; self.zfar = zfar
     }
 }
 public struct MTLScissorRect: Equatable {
+    public init() { self.x = 0; self.y = 0; self.width = 0; self.height = 0 }
     public var x: Int; public var y: Int; public var width: Int; public var height: Int
     public init(x: Int, y: Int, width: Int, height: Int) { self.x = x; self.y = y; self.width = width; self.height = height }
 }
 public struct MTLClearColor: Equatable {
+    public init() { self.red = 0; self.green = 0; self.blue = 0; self.alpha = 1 }
     public var red: Double, green: Double, blue: Double, alpha: Double
     public init(red: Double, green: Double, blue: Double, alpha: Double) {
         self.red = red; self.green = green; self.blue = blue; self.alpha = alpha
@@ -1071,6 +1077,9 @@ public struct MTLCommandBufferError: Error {
     public static var accessRevoked: Code { .accessRevoked }
     public static var stackOverflow: Code { .stackOverflow }
 }
+public extension MTLCommandBufferError.Code {
+    static func ~= (match: Self, error: any Error) -> Bool { return false }
+}
 
 public final class MTLDeviceInfo {
     public var name: String
@@ -1081,12 +1090,17 @@ public final class MTLDeviceInfo {
     }
 }
 
+public typealias dispatch_data_t = Data
+
 public protocol MTLDevice: AnyObject {
     var name: String { get }
     var eventLog: [String] { get }
     var registryID: UInt64 { get }
     func makeCommandQueue() -> MTLCommandQueue
     func makeBuffer(length: Int, options: MTLResourceOptions) -> MTLBuffer?
+    func makeBuffer(bytes: UnsafeRawPointer, length: Int, options: MTLResourceOptions) -> MTLBuffer?
+    func makeBuffer(bytesNoCopy: UnsafeMutableRawPointer, length: Int, options: MTLResourceOptions, deallocator: ((UnsafeMutableRawPointer, Int) -> Void)?) -> MTLBuffer?
+    func makeLibrary(data: dispatch_data_t) throws -> MTLLibrary
     func makeTexture(descriptor: MTLTextureDescriptor) -> MTLTexture?
     func makeDepthStencilState(descriptor: MTLDepthStencilDescriptor) -> MTLDepthStencilState?
     func makeSamplerState(descriptor: MTLSamplerDescriptor) -> MTLSamplerState?
@@ -1129,6 +1143,16 @@ public final class _DWSoftwareDevice: NSObject, MTLDevice {
     public func makeBuffer(length: Int, options: MTLResourceOptions) -> MTLBuffer? {
         eventLog.append("vkCreateBuffer")
         return MTLBuffer(length: length, options: options)
+    }
+    public func makeBuffer(bytes: UnsafeRawPointer, length: Int, options: MTLResourceOptions) -> MTLBuffer? {
+        return createBuffer(bytes: bytes, length: length, options: options)
+    }
+    public func makeBuffer(bytesNoCopy: UnsafeMutableRawPointer, length: Int, options: MTLResourceOptions, deallocator: ((UnsafeMutableRawPointer, Int) -> Void)?) -> MTLBuffer? {
+        return createBuffer(bytes: UnsafeRawPointer(bytesNoCopy), length: length, options: options)
+    }
+    public func makeLibrary(data: dispatch_data_t) throws -> MTLLibrary {
+        let src = String(data: data, encoding: .utf8) ?? ""
+        return try makeLibrary(source: src, options: nil)
     }
     public func createBuffer(bytes: UnsafeRawPointer, length: Int, options: MTLResourceOptions) -> MTLBuffer? {
         guard let b = makeBuffer(length: length, options: options) else { return nil }

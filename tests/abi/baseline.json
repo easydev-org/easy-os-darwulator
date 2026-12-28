@@ -387542,6 +387542,15 @@
     "MTLIOError"
    ]
   },
+  "s:5Metal10MTLIOErrorV10urlInvalidAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var urlInvalid: MTLIOError.Code { get }",
+   "title": [
+    "MTLIOError",
+    "urlInvalid"
+   ]
+  },
   "s:5Metal10MTLIOErrorV11errorDomainSSvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -387615,6 +387624,16 @@
     "urlInvalid"
    ]
   },
+  "s:5Metal10MTLIOErrorV4CodeO2teoiySbAE_s5Error_ptFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ~= (match: MTLIOError.Code, error: any Error) -> Bool",
+   "title": [
+    "MTLIOError",
+    "Code",
+    "~=(_:_:)"
+   ]
+  },
   "s:5Metal10MTLIOErrorV4CodeO8internalyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -387651,6 +387670,15 @@
    "title": [
     "MTLIOError",
     "hash(into:)"
+   ]
+  },
+  "s:5Metal10MTLIOErrorV8internalAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var `internal`: MTLIOError.Code { get }",
+   "title": [
+    "MTLIOError",
+    "internal"
    ]
   },
   "s:5Metal10MTLIOErrorV8rawValueACSgSi_tcfc": {
@@ -387696,6 +387724,15 @@
    "title": [
     "MTLIOError",
     "init()"
+   ]
+  },
+  "s:5Metal10MTLIOErrorV_8userInfoA2C4CodeO_SDySSypGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ code: MTLIOError.Code, userInfo: [String : Any] = [:])",
+   "title": [
+    "MTLIOError",
+    "init(_:userInfo:)"
    ]
   },
   "s:5Metal10MTLLibraryC11installNameSSSgvp": {
@@ -387950,6 +387987,15 @@
     "makeTextureView(pixelFormat:)"
    ]
   },
+  "s:5Metal10MTLTextureC15tailSizeInBytesSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var tailSizeInBytes: Int { get }",
+   "title": [
+    "MTLTexture",
+    "tailSizeInBytes"
+   ]
+  },
   "s:5Metal10MTLTextureC16mipmapLevelCountSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -387966,6 +388012,15 @@
    "title": [
     "MTLTexture",
     "bufferBytesPerRow"
+   ]
+  },
+  "s:5Metal10MTLTextureC17firstMipmapInTailSivp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var firstMipmapInTail: Int { get }",
+   "title": [
+    "MTLTexture",
+    "firstMipmapInTail"
    ]
   },
   "s:5Metal10MTLTextureC17isFramebufferOnlySbvp": {
@@ -388182,6 +388237,15 @@
    "title": [
     "MTLTexture",
     "getPixel(x:y:)"
+   ]
+  },
+  "s:5Metal10MTLTextureC8isSparseSbvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isSparse: Bool { get }",
+   "title": [
+    "MTLTexture",
+    "isSparse"
    ]
   },
   "s:5Metal10MTLTextureC8setPixel1x1y1r1g1b1aySi_Sis5UInt8VA3LtF": {
@@ -390080,6 +390144,15 @@
     "originY"
    ]
   },
+  "s:5Metal11MTLViewportVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLViewport",
+    "init()"
+   ]
+  },
   "s:5Metal12MTLArrayTypeC013elementStructC0AA09MTLStructC0CSgyF": {
    "access": "public",
    "kind": "swift.method",
@@ -390871,6 +390944,15 @@
    "title": [
     "MTLClearColor",
     "green"
+   ]
+  },
+  "s:5Metal13MTLClearColorVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLClearColor",
+    "init()"
    ]
   },
   "s:5Metal13MTLCounterSetP": {
@@ -393216,6 +393298,15 @@
     "height"
    ]
   },
+  "s:5Metal14MTLScissorRectVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLScissorRect",
+    "init()"
+   ]
+  },
   "s:5Metal14MTLSharedEventP": {
    "access": "public",
    "kind": "swift.protocol",
@@ -394407,6 +394498,24 @@
     "errorDomain"
    ]
   },
+  "s:5Metal15MTLLibraryErrorV11unsupportedAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var unsupported: MTLLibraryError.Code { get }",
+   "title": [
+    "MTLLibraryError",
+    "unsupported"
+   ]
+  },
+  "s:5Metal15MTLLibraryErrorV12fileNotFoundAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var fileNotFound: MTLLibraryError.Code { get }",
+   "title": [
+    "MTLLibraryError",
+    "fileNotFound"
+   ]
+  },
   "s:5Metal15MTLLibraryErrorV13errorUserInfoSDySSypGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -394414,6 +394523,33 @@
    "title": [
     "MTLLibraryError",
     "errorUserInfo"
+   ]
+  },
+  "s:5Metal15MTLLibraryErrorV14compileFailureAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var compileFailure: MTLLibraryError.Code { get }",
+   "title": [
+    "MTLLibraryError",
+    "compileFailure"
+   ]
+  },
+  "s:5Metal15MTLLibraryErrorV14compileWarningAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var compileWarning: MTLLibraryError.Code { get }",
+   "title": [
+    "MTLLibraryError",
+    "compileWarning"
+   ]
+  },
+  "s:5Metal15MTLLibraryErrorV16functionNotFoundAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var functionNotFound: MTLLibraryError.Code { get }",
+   "title": [
+    "MTLLibraryError",
+    "functionNotFound"
    ]
   },
   "s:5Metal15MTLLibraryErrorV20localizedDescriptionSSvp": {
@@ -394511,6 +394647,16 @@
     "functionNotFound"
    ]
   },
+  "s:5Metal15MTLLibraryErrorV4CodeO2teoiySbAE_s0C0_ptFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ~= (match: MTLLibraryError.Code, error: any Error) -> Bool",
+   "title": [
+    "MTLLibraryError",
+    "Code",
+    "~=(_:_:)"
+   ]
+  },
   "s:5Metal15MTLLibraryErrorV4CodeO8internalyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -394547,6 +394693,15 @@
    "title": [
     "MTLLibraryError",
     "hash(into:)"
+   ]
+  },
+  "s:5Metal15MTLLibraryErrorV8internalAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var `internal`: MTLLibraryError.Code { get }",
+   "title": [
+    "MTLLibraryError",
+    "internal"
    ]
   },
   "s:5Metal15MTLLibraryErrorV8rawValueACSgSu_tcfc": {
@@ -394594,6 +394749,15 @@
     "init()"
    ]
   },
+  "s:5Metal15MTLLibraryErrorV_8userInfoA2C4CodeO_SDySSypGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ code: MTLLibraryError.Code, userInfo: [String : Any] = [:])",
+   "title": [
+    "MTLLibraryError",
+    "init(_:userInfo:)"
+   ]
+  },
   "s:5Metal15MTLLogContainerV": {
    "access": "public",
    "kind": "swift.struct",
@@ -394618,6 +394782,15 @@
    "title": [
     "MTLLogContainer",
     "compactMap(_:)"
+   ]
+  },
+  "s:5Metal15MTLLogContainerV12makeIteratorAC0E0VyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeIterator() -> MTLLogContainer.Iterator",
+   "title": [
+    "MTLLogContainer",
+    "makeIterator()"
    ]
   },
   "s:5Metal15MTLLogContainerV13elementsEqual_2bySbx_SbAA14MTLFunctionLog_p_7ElementQztKXEtKSTRzlF": {
@@ -394791,6 +394964,35 @@
     "forEach(_:)"
    ]
   },
+  "s:5Metal15MTLLogContainerV8IteratorV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct Iterator",
+   "title": [
+    "MTLLogContainer",
+    "Iterator"
+   ]
+  },
+  "s:5Metal15MTLLogContainerV8IteratorV4nextAA14MTLFunctionLog_pSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func next() -> (any MTLFunctionLog)?",
+   "title": [
+    "MTLLogContainer",
+    "Iterator",
+    "next()"
+   ]
+  },
+  "s:5Metal15MTLLogContainerV8IteratorV7Elementa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias Element = MTLFunctionLog",
+   "title": [
+    "MTLLogContainer",
+    "Iterator",
+    "Element"
+   ]
+  },
   "s:5Metal15MTLLogContainerV8contains5whereS2bAA14MTLFunctionLog_pKXE_tKF": {
    "access": "public",
    "kind": "swift.method",
@@ -394916,12 +395118,75 @@
     "hashValue"
    ]
   },
-  "s:5Metal15MTLPackedFloat3a": {
+  "s:5Metal15MTLPackedFloat3V": {
    "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias MTLPackedFloat3 = _MTLPackedFloat3",
+   "kind": "swift.struct",
+   "sig": "struct MTLPackedFloat3",
    "title": [
     "MTLPackedFloat3"
+   ]
+  },
+  "s:5Metal15MTLPackedFloat3V1x1y1zACSf_S2ftcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(x: Float, y: Float, z: Float)",
+   "title": [
+    "MTLPackedFloat3",
+    "init(x:y:z:)"
+   ]
+  },
+  "s:5Metal15MTLPackedFloat3V1xSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var x: Float",
+   "title": [
+    "MTLPackedFloat3",
+    "x"
+   ]
+  },
+  "s:5Metal15MTLPackedFloat3V1ySfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var y: Float",
+   "title": [
+    "MTLPackedFloat3",
+    "y"
+   ]
+  },
+  "s:5Metal15MTLPackedFloat3V1zSfvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var z: Float",
+   "title": [
+    "MTLPackedFloat3",
+    "z"
+   ]
+  },
+  "s:5Metal15MTLPackedFloat3V8elementsACSf_S2ft_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(elements: (Float, Float, Float))",
+   "title": [
+    "MTLPackedFloat3",
+    "init(elements:)"
+   ]
+  },
+  "s:5Metal15MTLPackedFloat3V8elementsSf_S2ftvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var elements: (Float, Float, Float) { get set }",
+   "title": [
+    "MTLPackedFloat3",
+    "elements"
+   ]
+  },
+  "s:5Metal15MTLPackedFloat3VACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLPackedFloat3",
+    "init()"
    ]
   },
   "s:5Metal15MTLRegionMake1DyAA0B0VSi_SitF": {
@@ -396191,6 +396456,14 @@
    "title": [
     "MTLVertexFormat",
     "init(rawValue:)"
+   ]
+  },
+  "s:5Metal15dispatch_data_ta": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias dispatch_data_t = Data",
+   "title": [
+    "dispatch_data_t"
    ]
   },
   "s:5Metal16MTLBinaryArchiveP": {
@@ -398224,12 +398497,39 @@
     "label"
    ]
   },
-  "s:5Metal17MTLPackedFloat4x3a": {
+  "s:5Metal17MTLPackedFloat4x3V": {
    "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias MTLPackedFloat4x3 = _MTLPackedFloat4x3",
+   "kind": "swift.struct",
+   "sig": "struct MTLPackedFloat4x3",
    "title": [
     "MTLPackedFloat4x3"
+   ]
+  },
+  "s:5Metal17MTLPackedFloat4x3V7columnsAA0B6Float3V_A3Ftvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var columns: (MTLPackedFloat3, MTLPackedFloat3, MTLPackedFloat3, MTLPackedFloat3)",
+   "title": [
+    "MTLPackedFloat4x3",
+    "columns"
+   ]
+  },
+  "s:5Metal17MTLPackedFloat4x3V7columnsAcA0B6Float3V_A3Ft_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(columns: (MTLPackedFloat3, MTLPackedFloat3, MTLPackedFloat3, MTLPackedFloat3))",
+   "title": [
+    "MTLPackedFloat4x3",
+    "init(columns:)"
+   ]
+  },
+  "s:5Metal17MTLPackedFloat4x3VACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLPackedFloat4x3",
+    "init()"
    ]
   },
   "s:5Metal17MTLPipelineOptionV": {
@@ -400652,7 +400952,7 @@
     "hashValue"
    ]
   },
-  "s:5Metal19MTLPackedFloat3MakeyAA01_bC0VSf_S2ftF": {
+  "s:5Metal19MTLPackedFloat3MakeyAA0bC0VSf_S2ftF": {
    "access": "public",
    "kind": "swift.func",
    "sig": "func MTLPackedFloat3Make(_ x: Float, _ y: Float, _ z: Float) -> MTLPackedFloat3",
@@ -401220,6 +401520,15 @@
     "mipFilter"
    ]
   },
+  "s:5Metal20MTLSharedEventHandleC5coderACSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "MTLSharedEventHandle",
+    "init(coder:)"
+   ]
+  },
   "s:5Metal20MTLSharedEventHandleC5labelSSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -401307,6 +401616,15 @@
    "title": [
     "MTLTextureDescriptor",
     "textureCubeDescriptor(pixelFormat:size:mipmapped:)"
+   ]
+  },
+  "s:5Metal20MTLTextureDescriptorC013textureBufferC04with5width15resourceOptions5usageAcA14MTLPixelFormatO_SiAA011MTLResourceI0VAA0B5UsageVtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func textureBufferDescriptor(with pixelFormat: MTLPixelFormat, width: Int, resourceOptions: MTLResourceOptions = [], usage: MTLTextureUsage) -> MTLTextureDescriptor",
+   "title": [
+    "MTLTextureDescriptor",
+    "textureBufferDescriptor(with:width:resourceOptions:usage:)"
    ]
   },
   "s:5Metal20MTLTextureDescriptorC11arrayLengthSivp": {
@@ -401524,6 +401842,15 @@
     "MTLBinaryArchiveError"
    ]
   },
+  "s:5Metal21MTLBinaryArchiveErrorV08internalD0AC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var internalError: MTLBinaryArchiveError.Code { get }",
+   "title": [
+    "MTLBinaryArchiveError",
+    "internalError"
+   ]
+  },
   "s:5Metal21MTLBinaryArchiveErrorV11errorDomainSSvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -401533,6 +401860,15 @@
     "errorDomain"
    ]
   },
+  "s:5Metal21MTLBinaryArchiveErrorV11invalidFileAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidFile: MTLBinaryArchiveError.Code { get }",
+   "title": [
+    "MTLBinaryArchiveError",
+    "invalidFile"
+   ]
+  },
   "s:5Metal21MTLBinaryArchiveErrorV13errorUserInfoSDySSypGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -401540,6 +401876,24 @@
    "title": [
     "MTLBinaryArchiveError",
     "errorUserInfo"
+   ]
+  },
+  "s:5Metal21MTLBinaryArchiveErrorV17unexpectedElementAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var unexpectedElement: MTLBinaryArchiveError.Code { get }",
+   "title": [
+    "MTLBinaryArchiveError",
+    "unexpectedElement"
+   ]
+  },
+  "s:5Metal21MTLBinaryArchiveErrorV18compilationFailureAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var compilationFailure: MTLBinaryArchiveError.Code { get }",
+   "title": [
+    "MTLBinaryArchiveError",
+    "compilationFailure"
    ]
   },
   "s:5Metal21MTLBinaryArchiveErrorV20localizedDescriptionSSvp": {
@@ -401627,6 +401981,16 @@
     "compilationFailure"
    ]
   },
+  "s:5Metal21MTLBinaryArchiveErrorV4CodeO2teoiySbAE_s0D0_ptFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ~= (match: MTLBinaryArchiveError.Code, error: any Error) -> Bool",
+   "title": [
+    "MTLBinaryArchiveError",
+    "Code",
+    "~=(_:_:)"
+   ]
+  },
   "s:5Metal21MTLBinaryArchiveErrorV4CodeO4noneyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -401663,6 +402027,15 @@
    "title": [
     "MTLBinaryArchiveError",
     "hash(into:)"
+   ]
+  },
+  "s:5Metal21MTLBinaryArchiveErrorV4noneAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var none: MTLBinaryArchiveError.Code { get }",
+   "title": [
+    "MTLBinaryArchiveError",
+    "none"
    ]
   },
   "s:5Metal21MTLBinaryArchiveErrorV8rawValueACSgSu_tcfc": {
@@ -401708,6 +402081,15 @@
    "title": [
     "MTLBinaryArchiveError",
     "init()"
+   ]
+  },
+  "s:5Metal21MTLBinaryArchiveErrorV_8userInfoA2C4CodeO_SDySSypGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ code: MTLBinaryArchiveError.Code, userInfo: [String : Any] = [:])",
+   "title": [
+    "MTLBinaryArchiveError",
+    "init(_:userInfo:)"
    ]
   },
   "s:5Metal21MTLBlitCommandEncoderC012copyIndirectC6Buffer_11sourceRange11destination0J5IndexyAA011MTLIndirectcG0_p_SnySiGAaH_pSitF": {
@@ -401825,6 +402207,24 @@
    "title": [
     "MTLBlitCommandEncoder",
     "resetCommandsInBuffer(_:range:)"
+   ]
+  },
+  "s:5Metal21MTLBlitCommandEncoderC24getTextureAccessCounters_6region8mipLevel5slice05resetH014countersBuffer0nO6OffsetyAA10MTLTextureC_AA9MTLRegionVS2iSbAA9MTLBufferCSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func getTextureAccessCounters(_ texture: MTLTexture, region: MTLRegion, mipLevel: Int, slice: Int, resetCounters: Bool, countersBuffer: MTLBuffer, countersBufferOffset: Int)",
+   "title": [
+    "MTLBlitCommandEncoder",
+    "getTextureAccessCounters(_:region:mipLevel:slice:resetCounters:countersBuffer:countersBufferOffset:)"
+   ]
+  },
+  "s:5Metal21MTLBlitCommandEncoderC26resetTextureAccessCounters_6region8mipLevel5sliceyAA10MTLTextureC_AA9MTLRegionVS2itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func resetTextureAccessCounters(_ texture: MTLTexture, region: MTLRegion, mipLevel: Int, slice: Int)",
+   "title": [
+    "MTLBlitCommandEncoder",
+    "resetTextureAccessCounters(_:region:mipLevel:slice:)"
    ]
   },
   "s:5Metal21MTLBlitCommandEncoderC28optimizeContentsForCPUAccess7texture5slice5levelyAA10MTLTextureC_S2itF": {
@@ -402255,6 +402655,16 @@
     "invalidResource"
    ]
   },
+  "s:5Metal21MTLCommandBufferErrorV4CodeO2teoiySbAE_s0D0_ptFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ~= (match: MTLCommandBufferError.Code, error: any Error) -> Bool",
+   "title": [
+    "MTLCommandBufferError",
+    "Code",
+    "~=(_:_:)"
+   ]
+  },
   "s:5Metal21MTLCommandBufferErrorV4CodeO4noneyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -402403,7 +402813,7 @@
     "MTLComponentTransform"
    ]
   },
-  "s:5Metal21MTLComponentTransformV11translationAA16_MTLPackedFloat3Vvp": {
+  "s:5Metal21MTLComponentTransformV11translationAA15MTLPackedFloat3Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var translation: MTLPackedFloat3 { get }",
@@ -402412,7 +402822,7 @@
     "translation"
    ]
   },
-  "s:5Metal21MTLComponentTransformV5pivotAA16_MTLPackedFloat3Vvp": {
+  "s:5Metal21MTLComponentTransformV5pivotAA15MTLPackedFloat3Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var pivot: MTLPackedFloat3 { get }",
@@ -402421,7 +402831,7 @@
     "pivot"
    ]
   },
-  "s:5Metal21MTLComponentTransformV5scale5shear5pivot8rotation11translationAcA16_MTLPackedFloat3V_A2jA0I15FloatQuaternionVAJtcfc": {
+  "s:5Metal21MTLComponentTransformV5scale5shear5pivot8rotation11translationAcA15MTLPackedFloat3V_A2jA0I15FloatQuaternionVAJtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(scale: MTLPackedFloat3, shear: MTLPackedFloat3, pivot: MTLPackedFloat3, rotation: MTLPackedFloatQuaternion, translation: MTLPackedFloat3)",
@@ -402430,7 +402840,7 @@
     "init(scale:shear:pivot:rotation:translation:)"
    ]
   },
-  "s:5Metal21MTLComponentTransformV5scaleAA16_MTLPackedFloat3Vvp": {
+  "s:5Metal21MTLComponentTransformV5scaleAA15MTLPackedFloat3Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var scale: MTLPackedFloat3 { get }",
@@ -402439,7 +402849,7 @@
     "scale"
    ]
   },
-  "s:5Metal21MTLComponentTransformV5shearAA16_MTLPackedFloat3Vvp": {
+  "s:5Metal21MTLComponentTransformV5shearAA15MTLPackedFloat3Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var shear: MTLPackedFloat3 { get }",
@@ -403475,6 +403885,24 @@
     "errorDomain"
    ]
   },
+  "s:5Metal22MTLDynamicLibraryErrorV11invalidFileAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalidFile: MTLDynamicLibraryError.Code { get }",
+   "title": [
+    "MTLDynamicLibraryError",
+    "invalidFile"
+   ]
+  },
+  "s:5Metal22MTLDynamicLibraryErrorV11unsupportedAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var unsupported: MTLDynamicLibraryError.Code { get }",
+   "title": [
+    "MTLDynamicLibraryError",
+    "unsupported"
+   ]
+  },
   "s:5Metal22MTLDynamicLibraryErrorV13errorUserInfoSDySSypGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -403484,6 +403912,15 @@
     "errorUserInfo"
    ]
   },
+  "s:5Metal22MTLDynamicLibraryErrorV18compilationFailureAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var compilationFailure: MTLDynamicLibraryError.Code { get }",
+   "title": [
+    "MTLDynamicLibraryError",
+    "compilationFailure"
+   ]
+  },
   "s:5Metal22MTLDynamicLibraryErrorV20localizedDescriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -403491,6 +403928,24 @@
    "title": [
     "MTLDynamicLibraryError",
     "localizedDescription"
+   ]
+  },
+  "s:5Metal22MTLDynamicLibraryErrorV21dependencyLoadFailureAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var dependencyLoadFailure: MTLDynamicLibraryError.Code { get }",
+   "title": [
+    "MTLDynamicLibraryError",
+    "dependencyLoadFailure"
+   ]
+  },
+  "s:5Metal22MTLDynamicLibraryErrorV21unresolvedInstallNameAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var unresolvedInstallName: MTLDynamicLibraryError.Code { get }",
+   "title": [
+    "MTLDynamicLibraryError",
+    "unresolvedInstallName"
    ]
   },
   "s:5Metal22MTLDynamicLibraryErrorV2eeoiySbAC_ACtFZ": {
@@ -403579,6 +404034,16 @@
     "unresolvedInstallName"
    ]
   },
+  "s:5Metal22MTLDynamicLibraryErrorV4CodeO2teoiySbAE_s0D0_ptFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ~= (match: MTLDynamicLibraryError.Code, error: any Error) -> Bool",
+   "title": [
+    "MTLDynamicLibraryError",
+    "Code",
+    "~=(_:_:)"
+   ]
+  },
   "s:5Metal22MTLDynamicLibraryErrorV4CodeO4noneyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -403615,6 +404080,15 @@
    "title": [
     "MTLDynamicLibraryError",
     "hash(into:)"
+   ]
+  },
+  "s:5Metal22MTLDynamicLibraryErrorV4noneAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var none: MTLDynamicLibraryError.Code { get }",
+   "title": [
+    "MTLDynamicLibraryError",
+    "none"
    ]
   },
   "s:5Metal22MTLDynamicLibraryErrorV8rawValueACSgSu_tcfc": {
@@ -403660,6 +404134,15 @@
    "title": [
     "MTLDynamicLibraryError",
     "init()"
+   ]
+  },
+  "s:5Metal22MTLDynamicLibraryErrorV_8userInfoA2C4CodeO_SDySSypGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ code: MTLDynamicLibraryError.Code, userInfo: [String : Any] = [:])",
+   "title": [
+    "MTLDynamicLibraryError",
+    "init(_:userInfo:)"
    ]
   },
   "s:5Metal22MTLIOCompressionMethodO": {
@@ -404341,6 +404824,15 @@
     "dispatchQueue"
    ]
   },
+  "s:5Metal22MTLSharedTextureHandleC5coderACSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "MTLSharedTextureHandle",
+    "init(coder:)"
+   ]
+  },
   "s:5Metal22MTLSharedTextureHandleC5labelSSSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -404933,6 +405425,14 @@
    "title": [
     "MTLReadWriteTextureTier",
     "hashValue"
+   ]
+  },
+  "s:5Metal23MTLRemoveDeviceObserveryy10Foundation16NSObjectProtocol_pF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func MTLRemoveDeviceObserver(_ observer: any NSObjectProtocol)",
+   "title": [
+    "MTLRemoveDeviceObserver(_:)"
    ]
   },
   "s:5Metal23MTLRenderCommandEncoderC10blendColorAA08MTLClearF0Vvp": {
@@ -407356,12 +407856,48 @@
     "MTLArgumentEncoderSupport"
    ]
   },
-  "s:5Metal25MTLAxisAlignedBoundingBoxa": {
+  "s:5Metal25MTLAxisAlignedBoundingBoxV": {
    "access": "public",
-   "kind": "swift.typealias",
-   "sig": "typealias MTLAxisAlignedBoundingBox = _MTLAxisAlignedBoundingBox",
+   "kind": "swift.struct",
+   "sig": "struct MTLAxisAlignedBoundingBox",
    "title": [
     "MTLAxisAlignedBoundingBox"
+   ]
+  },
+  "s:5Metal25MTLAxisAlignedBoundingBoxV3maxAA15MTLPackedFloat3Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var max: MTLPackedFloat3",
+   "title": [
+    "MTLAxisAlignedBoundingBox",
+    "max"
+   ]
+  },
+  "s:5Metal25MTLAxisAlignedBoundingBoxV3min3maxAcA15MTLPackedFloat3V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(min: MTLPackedFloat3, max: MTLPackedFloat3)",
+   "title": [
+    "MTLAxisAlignedBoundingBox",
+    "init(min:max:)"
+   ]
+  },
+  "s:5Metal25MTLAxisAlignedBoundingBoxV3minAA15MTLPackedFloat3Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var min: MTLPackedFloat3",
+   "title": [
+    "MTLAxisAlignedBoundingBox",
+    "min"
+   ]
+  },
+  "s:5Metal25MTLAxisAlignedBoundingBoxVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLAxisAlignedBoundingBox",
+    "init()"
    ]
   },
   "s:5Metal25MTLBufferLayoutDescriptorC12stepFunctionAA07MTLStepF0Ovp": {
@@ -408414,6 +408950,15 @@
     "MTLResourceStorageModeMask"
    ]
   },
+  "s:5Metal27MTLAttributeDescriptorArrayCyAA0bC0CSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(index: Int) -> MTLAttributeDescriptor { get set }",
+   "title": [
+    "MTLAttributeDescriptorArray",
+    "subscript(_:)"
+   ]
+  },
   "s:5Metal27MTLCommandBufferEncoderInfoP": {
    "access": "public",
    "kind": "swift.protocol",
@@ -408760,6 +409305,15 @@
     "errorDomain"
    ]
   },
+  "s:5Metal27MTLCounterSampleBufferErrorV11outOfMemoryAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var outOfMemory: MTLCounterSampleBufferError.Code { get }",
+   "title": [
+    "MTLCounterSampleBufferError",
+    "outOfMemory"
+   ]
+  },
   "s:5Metal27MTLCounterSampleBufferErrorV13errorUserInfoSDySSypGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -408824,6 +409378,16 @@
     "outOfMemory"
    ]
   },
+  "s:5Metal27MTLCounterSampleBufferErrorV4CodeO2teoiySbAE_s0E0_ptFZ": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func ~= (match: MTLCounterSampleBufferError.Code, error: any Error) -> Bool",
+   "title": [
+    "MTLCounterSampleBufferError",
+    "Code",
+    "~=(_:_:)"
+   ]
+  },
   "s:5Metal27MTLCounterSampleBufferErrorV4CodeO7invalidyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -408872,6 +409436,24 @@
     "hash(into:)"
    ]
   },
+  "s:5Metal27MTLCounterSampleBufferErrorV7invalidAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var invalid: MTLCounterSampleBufferError.Code { get }",
+   "title": [
+    "MTLCounterSampleBufferError",
+    "invalid"
+   ]
+  },
+  "s:5Metal27MTLCounterSampleBufferErrorV8internalAC4CodeOvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var `internal`: MTLCounterSampleBufferError.Code { get }",
+   "title": [
+    "MTLCounterSampleBufferError",
+    "internal"
+   ]
+  },
   "s:5Metal27MTLCounterSampleBufferErrorV8rawValueACSgSi_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -408915,6 +409497,15 @@
    "title": [
     "MTLCounterSampleBufferError",
     "init()"
+   ]
+  },
+  "s:5Metal27MTLCounterSampleBufferErrorV_8userInfoA2C4CodeO_SDySSypGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(_ code: MTLCounterSampleBufferError.Code, userInfo: [String : Any] = [:])",
+   "title": [
+    "MTLCounterSampleBufferError",
+    "init(_:userInfo:)"
    ]
   },
   "s:5Metal27MTLDrawablePresentedHandlera": {
@@ -410657,6 +411248,15 @@
     "indexType"
    ]
   },
+  "s:5Metal30MTLBufferLayoutDescriptorArrayCyAA0bcD0CSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(index: Int) -> MTLBufferLayoutDescriptor { get set }",
+   "title": [
+    "MTLBufferLayoutDescriptorArray",
+    "subscript(_:)"
+   ]
+  },
   "s:5Metal30MTLNewLibraryCompletionHandlera": {
    "access": "public",
    "kind": "swift.typealias",
@@ -410709,12 +411309,75 @@
     "init()"
    ]
   },
+  "s:5Metal30MTLRasterizationRateLayerArrayCyAA0bcD10DescriptorCSgSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(layerIndex: Int) -> MTLRasterizationRateLayerDescriptor? { get set }",
+   "title": [
+    "MTLRasterizationRateLayerArray",
+    "subscript(_:)"
+   ]
+  },
   "s:5Metal30MTLResourceStateCommandEncoderP": {
    "access": "public",
    "kind": "swift.protocol",
    "sig": "protocol MTLResourceStateCommandEncoder : NSObjectProtocol",
    "title": [
     "MTLResourceStateCommandEncoder"
+   ]
+  },
+  "s:5Metal30MTLResourceStateCommandEncoderPAAE19moveTextureMappings06sourceG00I5Slice0I5Level0I6Origin0I4Size011destinationG00nJ00nK00nL0yAA10MTLTextureC_S2iAA9MTLOriginVAA7MTLSizeVAOS2iAQtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func moveTextureMappings(sourceTexture: MTLTexture, sourceSlice: Int, sourceLevel: Int, sourceOrigin: MTLOrigin, sourceSize: MTLSize, destinationTexture: MTLTexture, destinationSlice: Int, destinationLevel: Int, destinationOrigin: MTLOrigin)",
+   "title": [
+    "MTLResourceStateCommandEncoder",
+    "moveTextureMappings(sourceTexture:sourceSlice:sourceLevel:sourceOrigin:sourceSize:destinationTexture:destinationSlice:destinationLevel:destinationOrigin:)"
+   ]
+  },
+  "s:5Metal30MTLResourceStateCommandEncoderPAAE20updateTextureMapping_4mode14indirectBuffer0jK6OffsetyAA10MTLTextureC_AA09MTLSparsegH4ModeOAA9MTLBufferCSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func updateTextureMapping(_ texture: MTLTexture, mode: MTLSparseTextureMappingMode, indirectBuffer: MTLBuffer, indirectBufferOffset: Int)",
+   "title": [
+    "MTLResourceStateCommandEncoder",
+    "updateTextureMapping(_:mode:indirectBuffer:indirectBufferOffset:)"
+   ]
+  },
+  "s:5Metal30MTLResourceStateCommandEncoderPAAE20updateTextureMapping_4mode6region8mipLevel5sliceyAA10MTLTextureC_AA09MTLSparsegH4ModeOAA9MTLRegionVS2itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func updateTextureMapping(_ texture: MTLTexture, mode: MTLSparseTextureMappingMode, region: MTLRegion, mipLevel: Int, slice: Int)",
+   "title": [
+    "MTLResourceStateCommandEncoder",
+    "updateTextureMapping(_:mode:region:mipLevel:slice:)"
+   ]
+  },
+  "s:5Metal30MTLResourceStateCommandEncoderPAAE21updateTextureMappings_4mode7regions9mipLevels6slices10numRegionsyAA10MTLTextureC_AA09MTLSparseG11MappingModeOSPyAA9MTLRegionVGSPySiGAQSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func updateTextureMappings(_ texture: MTLTexture, mode: MTLSparseTextureMappingMode, regions: UnsafePointer<MTLRegion>, mipLevels: UnsafePointer<Int>, slices: UnsafePointer<Int>, numRegions: Int)",
+   "title": [
+    "MTLResourceStateCommandEncoder",
+    "updateTextureMappings(_:mode:regions:mipLevels:slices:numRegions:)"
+   ]
+  },
+  "s:5Metal30MTLResourceStateCommandEncoderPAAE4wait3foryAA8MTLFence_p_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func wait(for fence: any MTLFence)",
+   "title": [
+    "MTLResourceStateCommandEncoder",
+    "wait(for:)"
+   ]
+  },
+  "s:5Metal30MTLResourceStateCommandEncoderPAAE6updateyyAA8MTLFence_pF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func update(_ fence: any MTLFence)",
+   "title": [
+    "MTLResourceStateCommandEncoder",
+    "update(_:)"
    ]
   },
   "s:5Metal30MTLResourceStatePassDescriptorC23sampleBufferAttachmentsAA0bcd6Sampleg10AttachmentE5ArrayCvp": {
@@ -411047,6 +411710,15 @@
    "title": [
     "MTLParallelRenderCommandEncoder",
     "setStencilStoreActionOptions(_:)"
+   ]
+  },
+  "s:5Metal31MTLRasterizationRateSampleArrayCySfSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(index: Int) -> Float { get set }",
+   "title": [
+    "MTLRasterizationRateSampleArray",
+    "subscript(_:)"
    ]
   },
   "s:5Metal31MTLSharedEventNotificationBlocka": {
@@ -411708,6 +412380,15 @@
    "title": [
     "MTLMultisampleDepthResolveFilter",
     "hashValue"
+   ]
+  },
+  "s:5Metal32MTLPipelineBufferDescriptorArrayCyAA0bcD0CSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(bufferIndex: Int) -> MTLPipelineBufferDescriptor { get set }",
+   "title": [
+    "MTLPipelineBufferDescriptorArray",
+    "subscript(_:)"
    ]
   },
   "s:5Metal33MTLIOCompressionContextAppendDatayySv_SVSitF": {
@@ -413539,7 +414220,7 @@
     "accelerationStructureIndex"
    ]
   },
-  "s:5Metal42MTLAccelerationStructureInstanceDescriptorV20transformationMatrix7options4mask31intersectionFunctionTableOffset012accelerationC5IndexAcA18_MTLPackedFloat4x3V_AA0bcD7OptionsVs6UInt32VA2Ntcfc": {
+  "s:5Metal42MTLAccelerationStructureInstanceDescriptorV20transformationMatrix7options4mask31intersectionFunctionTableOffset012accelerationC5IndexAcA17MTLPackedFloat4x3V_AA0bcD7OptionsVs6UInt32VA2Ntcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(transformationMatrix: MTLPackedFloat4x3, options: MTLAccelerationStructureInstanceOptions, mask: UInt32, intersectionFunctionTableOffset: UInt32, accelerationStructureIndex: UInt32)",
@@ -413548,7 +414229,7 @@
     "init(transformationMatrix:options:mask:intersectionFunctionTableOffset:accelerationStructureIndex:)"
    ]
   },
-  "s:5Metal42MTLAccelerationStructureInstanceDescriptorV20transformationMatrixAA18_MTLPackedFloat4x3Vvp": {
+  "s:5Metal42MTLAccelerationStructureInstanceDescriptorV20transformationMatrixAA17MTLPackedFloat4x3Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var transformationMatrix: MTLPackedFloat4x3 { get }",
@@ -414386,7 +415067,7 @@
     "accelerationStructureIndex"
    ]
   },
-  "s:5Metal48MTLAccelerationStructureUserIDInstanceDescriptorV20transformationMatrix7options4mask31intersectionFunctionTableOffset012accelerationC5Index6userIDAcA18_MTLPackedFloat4x3V_AA0bC15InstanceOptionsVs6UInt32VA3Otcfc": {
+  "s:5Metal48MTLAccelerationStructureUserIDInstanceDescriptorV20transformationMatrix7options4mask31intersectionFunctionTableOffset012accelerationC5Index6userIDAcA17MTLPackedFloat4x3V_AA0bC15InstanceOptionsVs6UInt32VA3Otcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(transformationMatrix: MTLPackedFloat4x3, options: MTLAccelerationStructureInstanceOptions, mask: UInt32, intersectionFunctionTableOffset: UInt32, accelerationStructureIndex: UInt32, userID: UInt32)",
@@ -414395,7 +415076,7 @@
     "init(transformationMatrix:options:mask:intersectionFunctionTableOffset:accelerationStructureIndex:userID:)"
    ]
   },
-  "s:5Metal48MTLAccelerationStructureUserIDInstanceDescriptorV20transformationMatrixAA18_MTLPackedFloat4x3Vvp": {
+  "s:5Metal48MTLAccelerationStructureUserIDInstanceDescriptorV20transformationMatrixAA17MTLPackedFloat4x3Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var transformationMatrix: MTLPackedFloat4x3 { get }",
@@ -414447,6 +415128,15 @@
    "title": [
     "MTLAccelerationStructureUserIDInstanceDescriptor",
     "init()"
+   ]
+  },
+  "s:5Metal48MTLBlitPassSampleBufferAttachmentDescriptorArrayCyAA0bcdefG0CSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(attachmentIndex: Int) -> MTLBlitPassSampleBufferAttachmentDescriptor { get set }",
+   "title": [
+    "MTLBlitPassSampleBufferAttachmentDescriptorArray",
+    "subscript(_:)"
    ]
   },
   "s:5Metal50MTLAccelerationStructureTriangleGeometryDescriptorC11indexBufferAA9MTLBufferCSgvp": {
@@ -414565,7 +415255,7 @@
     "accelerationStructureID"
    ]
   },
-  "s:5Metal50MTLIndirectAccelerationStructureInstanceDescriptorV20transformationMatrix7options4mask31intersectionFunctionTableOffset6userID012accelerationdP0AcA18_MTLPackedFloat4x3V_AA015MTLAccelerationdE7OptionsVs6UInt32VA2oA011MTLResourceP0Vtcfc": {
+  "s:5Metal50MTLIndirectAccelerationStructureInstanceDescriptorV20transformationMatrix7options4mask31intersectionFunctionTableOffset6userID012accelerationdP0AcA17MTLPackedFloat4x3V_AA015MTLAccelerationdE7OptionsVs6UInt32VA2oA011MTLResourceP0Vtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(transformationMatrix: MTLPackedFloat4x3, options: MTLAccelerationStructureInstanceOptions, mask: UInt32, intersectionFunctionTableOffset: UInt32, userID: UInt32, accelerationStructureID: MTLResourceID)",
@@ -414574,7 +415264,7 @@
     "init(transformationMatrix:options:mask:intersectionFunctionTableOffset:userID:accelerationStructureID:)"
    ]
   },
-  "s:5Metal50MTLIndirectAccelerationStructureInstanceDescriptorV20transformationMatrixAA18_MTLPackedFloat4x3Vvp": {
+  "s:5Metal50MTLIndirectAccelerationStructureInstanceDescriptorV20transformationMatrixAA17MTLPackedFloat4x3Vvp": {
    "access": "public",
    "kind": "swift.property",
    "sig": "var transformationMatrix: MTLPackedFloat4x3 { get }",
@@ -414761,6 +415451,33 @@
    "title": [
     "MTLIndirectInstanceAccelerationStructureDescriptor",
     "instanceTransformationMatrixLayout"
+   ]
+  },
+  "s:5Metal50MTLRenderPassSampleBufferAttachmentDescriptorArrayCyAA0bcdefG0CSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(attachmentIndex: Int) -> MTLRenderPassSampleBufferAttachmentDescriptor { get set }",
+   "title": [
+    "MTLRenderPassSampleBufferAttachmentDescriptorArray",
+    "subscript(_:)"
+   ]
+  },
+  "s:5Metal51MTLComputePassSampleBufferAttachmentDescriptorArrayCyAA0bcdefG0CSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(attachmentIndex: Int) -> MTLComputePassSampleBufferAttachmentDescriptor { get set }",
+   "title": [
+    "MTLComputePassSampleBufferAttachmentDescriptorArray",
+    "subscript(_:)"
+   ]
+  },
+  "s:5Metal51MTLTileRenderPipelineColorAttachmentDescriptorArrayCyAA0bcdefG0CSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(attachmentIndex: Int) -> MTLTileRenderPipelineColorAttachmentDescriptor { get set }",
+   "title": [
+    "MTLTileRenderPipelineColorAttachmentDescriptorArray",
+    "subscript(_:)"
    ]
   },
   "s:5Metal52MTLResourceStatePassSampleBufferAttachmentDescriptorC012endOfEncoderE5IndexSivp": {
@@ -415192,6 +415909,15 @@
     "MTLNewComputePipelineStateWithReflectionCompletionHandler"
    ]
   },
+  "s:5Metal57MTLResourceStatePassSampleBufferAttachmentDescriptorArrayCyAA0bcdefgH0CSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(attachmentIndex: Int) -> MTLResourceStatePassSampleBufferAttachmentDescriptor { get set }",
+   "title": [
+    "MTLResourceStatePassSampleBufferAttachmentDescriptorArray",
+    "subscript(_:)"
+   ]
+  },
   "s:5Metal59MTLAccelerationStructureMotionBoundingBoxGeometryDescriptorC08boundingF5CountSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -415244,6 +415970,15 @@
    "title": [
     "MTLAccelerationStructurePassSampleBufferAttachmentDescriptor",
     "sampleBuffer"
+   ]
+  },
+  "s:5Metal65MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArrayCyAA0bcdefgH0CSicip": {
+   "access": "public",
+   "kind": "swift.subscript",
+   "sig": "subscript(attachmentIndex: Int) -> MTLAccelerationStructurePassSampleBufferAttachmentDescriptor { get set }",
+   "title": [
+    "MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray",
+    "subscript(_:)"
    ]
   },
   "s:5Metal7MTLHeapP": {
@@ -415478,6 +416213,15 @@
     "height"
    ]
   },
+  "s:5Metal7MTLSizeVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLSize",
+    "init()"
+   ]
+  },
   "s:5Metal7MTLTypeC8dataTypeAA07MTLDataD0Ovp": {
    "access": "public",
    "kind": "swift.property",
@@ -415691,6 +416435,24 @@
     "MTLDevice"
    ]
   },
+  "s:5Metal9MTLDeviceP10makeBuffer11bytesNoCopy6length7options11deallocatorAA9MTLBufferCSgSv_SiAA18MTLResourceOptionsVySv_SitcSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeBuffer(bytesNoCopy: UnsafeMutableRawPointer, length: Int, options: MTLResourceOptions, deallocator: ((UnsafeMutableRawPointer, Int) -> Void)?) -> MTLBuffer?",
+   "title": [
+    "MTLDevice",
+    "makeBuffer(bytesNoCopy:length:options:deallocator:)"
+   ]
+  },
+  "s:5Metal9MTLDeviceP10makeBuffer5bytes6length7optionsAA9MTLBufferCSgSV_SiAA18MTLResourceOptionsVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeBuffer(bytes: UnsafeRawPointer, length: Int, options: MTLResourceOptions) -> MTLBuffer?",
+   "title": [
+    "MTLDevice",
+    "makeBuffer(bytes:length:options:)"
+   ]
+  },
   "s:5Metal9MTLDeviceP10makeBuffer6length7optionsAA9MTLBufferCSgSi_AA18MTLResourceOptionsVtF": {
    "access": "public",
    "kind": "swift.method",
@@ -415707,6 +416469,15 @@
    "title": [
     "MTLDevice",
     "registryID"
+   ]
+  },
+  "s:5Metal9MTLDeviceP11makeLibrary4dataAA10MTLLibraryC10Foundation4DataV_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeLibrary(data: dispatch_data_t) throws -> MTLLibrary",
+   "title": [
+    "MTLDevice",
+    "makeLibrary(data:)"
    ]
   },
   "s:5Metal9MTLDeviceP11makeLibrary6source7optionsAA10MTLLibraryCSS_AA17MTLCompileOptionsCSgtKF": {
@@ -416339,6 +417110,15 @@
     "supportsQueryTextureLOD"
    ]
   },
+  "s:5Metal9MTLDevicePAAE24convertSparseTileRegions_07toPixelF004withE4Size03numF0ySPyAA9MTLRegionVG_SpyAIGAA7MTLSizeVSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func convertSparseTileRegions(_ tileRegions: UnsafePointer<MTLRegion>, toPixelRegions pixelRegions: UnsafeMutablePointer<MTLRegion>, withTileSize tileSize: MTLSize, numRegions: Int)",
+   "title": [
+    "MTLDevice",
+    "convertSparseTileRegions(_:toPixelRegions:withTileSize:numRegions:)"
+   ]
+  },
   "s:5Metal9MTLDevicePAAE24makeComputePipelineState10descriptor7options10reflectionAA010MTLComputeeF0CAA0jE10DescriptorC_AA17MTLPipelineOptionVSAyAA0jE10ReflectionCSgGSgtKF": {
    "access": "public",
    "kind": "swift.method",
@@ -416445,6 +417225,15 @@
    "title": [
     "MTLDevice",
     "supportsFunctionPointers"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE25convertSparsePixelRegions_06toTileF004withH4Size13alignmentMode03numF0ySPyAA9MTLRegionVG_SpyAJGAA7MTLSizeVAA031MTLSparseTextureRegionAlignmentL0OSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func convertSparsePixelRegions(_ pixelRegions: UnsafePointer<MTLRegion>, toTileRegions tileRegions: UnsafeMutablePointer<MTLRegion>, withTileSize tileSize: MTLSize, alignmentMode mode: MTLSparseTextureRegionAlignmentMode, numRegions: Int)",
+   "title": [
+    "MTLDevice",
+    "convertSparsePixelRegions(_:toTileRegions:withTileSize:alignmentMode:numRegions:)"
    ]
   },
   "s:5Metal9MTLDevicePAAE25getDefaultSamplePositions11sampleCountSayAA17MTLSamplePositionVGSi_tF": {
@@ -416806,6 +417595,15 @@
     "z"
    ]
   },
+  "s:5Metal9MTLOriginVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLOrigin",
+    "init()"
+   ]
+  },
   "s:5Metal9MTLRegionV": {
    "access": "public",
    "kind": "swift.struct",
@@ -416848,6 +417646,15 @@
    "title": [
     "MTLRegion",
     "origin"
+   ]
+  },
+  "s:5Metal9MTLRegionVACycfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLRegion",
+    "init()"
    ]
   },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal10MTLIOErrorV4CodeO": {
@@ -417862,6 +418669,222 @@
    "title": [
     "MTLRegion",
     "!=(_:_:)"
+   ]
+  },
+  "s:ST10FoundationE6sorted5usingSay7ElementQzGqd___tAA14SortComparatorRd__8ComparedQyd__AERSlF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sorted<Comparator>(using comparator: Comparator) -> [Self.Element] where Comparator : SortComparator, Self.Element == Comparator.Compared",
+   "title": [
+    "MTLLogContainer",
+    "sorted(using:)"
+   ]
+  },
+  "s:ST10FoundationE6sorted5usingSay7ElementQzGqd___tSTRd__AA14SortComparatorRd_0_ADQyd__Rsd_0_8ComparedQyd_0_AERSr0_lF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func sorted<S, Comparator>(using comparators: S) -> [Self.Element] where S : Sequence, Comparator : SortComparator, Comparator == S.Element, Self.Element == Comparator.Compared",
+   "title": [
+    "MTLLogContainer",
+    "sorted(using:)"
+   ]
+  },
+  "s:ST10FoundationE7compareyAA16ComparisonResultO8ComparedQyd___AFtAA14SortComparatorRd__7ElementQzRsd__lF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compare<Comparator>(_ lhs: Comparator.Compared, _ rhs: Comparator.Compared) -> ComparisonResult where Comparator : SortComparator, Comparator == Self.Element",
+   "title": [
+    "MTLLogContainer",
+    "compare(_:_:)"
+   ]
+  },
+  "s:ST10FoundationE9formattedy12FormatOutputQyd__qd__0C5InputQyd__RszAA0C5StyleRd__lF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func formatted<S>(_ style: S) -> S.FormatOutput where Self == S.FormatInput, S : FormatStyle",
+   "title": [
+    "MTLLogContainer",
+    "formatted(_:)"
+   ]
+  },
+  "s:ST7CombineE9publisherAA10PublishersO8SequenceVy_xs5NeverOGvp::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var publisher: Publishers.Sequence<Self, Never> { get }",
+   "title": [
+    "MTLLogContainer",
+    "publisher"
+   ]
+  },
+  "s:STsE10compactMapySayqd__Gqd__Sg7ElementQzKXEKlF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func compactMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult]",
+   "title": [
+    "MTLLogContainer",
+    "compactMap(_:)"
+   ]
+  },
+  "s:STsE10enumerateds18EnumeratedSequenceVyxGyF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func enumerated() -> EnumeratedSequence<Self>",
+   "title": [
+    "MTLLogContainer",
+    "enumerated()"
+   ]
+  },
+  "s:STsE13elementsEqual_2bySbqd___Sb7ElementQz_ACQyd__tKXEtKSTRd__lF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func elementsEqual<OtherSequence>(_ other: OtherSequence, by areEquivalent: (Self.Element, OtherSequence.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence",
+   "title": [
+    "MTLLogContainer",
+    "elementsEqual(_:by:)"
+   ]
+  },
+  "s:STsE25lexicographicallyPrecedes_2bySbqd___Sb7ElementQz_ADtKXEtKSTRd__ACQyd__ADRSlF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func lexicographicallyPrecedes<OtherSequence>(_ other: OtherSequence, by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Bool where OtherSequence : Sequence, Self.Element == OtherSequence.Element",
+   "title": [
+    "MTLLogContainer",
+    "lexicographicallyPrecedes(_:by:)"
+   ]
+  },
+  "s:STsE32withContiguousStorageIfAvailableyqd__Sgqd__SRy7ElementQzGKXEKlF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func withContiguousStorageIfAvailable<R>(_ body: (UnsafeBufferPointer<Self.Element>) throws -> R) rethrows -> R?",
+   "title": [
+    "MTLLogContainer",
+    "withContiguousStorageIfAvailable(_:)"
+   ]
+  },
+  "s:STsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func map<T, E>(_ transform: (Self.Element) throws(E) -> T) throws(E) -> [T] where E : Error",
+   "title": [
+    "MTLLogContainer",
+    "map(_:)"
+   ]
+  },
+  "s:STsE3max2by7ElementQzSgSbAD_ADtKXE_tKF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func max(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Self.Element?",
+   "title": [
+    "MTLLogContainer",
+    "max(by:)"
+   ]
+  },
+  "s:STsE3min2by7ElementQzSgSbAD_ADtKXE_tKF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@warn_unqualified_access func min(by areInIncreasingOrder: (Self.Element, Self.Element) throws -> Bool) rethrows -> Self.Element?",
+   "title": [
+    "MTLLogContainer",
+    "min(by:)"
+   ]
+  },
+  "s:STsE4drop5whiles17DropWhileSequenceVyxGSb7ElementQzKXE_tKF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drop(while predicate: (Self.Element) throws -> Bool) rethrows -> DropWhileSequence<Self>",
+   "title": [
+    "MTLLogContainer",
+    "drop(while:)"
+   ]
+  },
+  "s:STsE4lazys12LazySequenceVyxGvp::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var lazy: LazySequence<Self> { get }",
+   "title": [
+    "MTLLogContainer",
+    "lazy"
+   ]
+  },
+  "s:STsE5count5whereSiSb7ElementQzqd__YKXE_tqd__YKs5ErrorRd__lF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func count<E>(where predicate: (Self.Element) throws(E) -> Bool) throws(E) -> Int where E : Error",
+   "title": [
+    "MTLLogContainer",
+    "count(where:)"
+   ]
+  },
+  "s:STsE6prefixys14PrefixSequenceVyxGSiF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func prefix(_ maxLength: Int) -> PrefixSequence<Self>",
+   "title": [
+    "MTLLogContainer",
+    "prefix(_:)"
+   ]
+  },
+  "s:STsE6reduce4into_qd__qd__n_yqd__z_7ElementQztKXEtKlF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(into initialResult: Result, _ updateAccumulatingResult: (inout Result, Self.Element) throws -> ()) rethrows -> Result",
+   "title": [
+    "MTLLogContainer",
+    "reduce(into:_:)"
+   ]
+  },
+  "s:STsE6reduceyqd__qd___qd__qd___7ElementQztKXEtKlF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func reduce<Result>(_ initialResult: Result, _ nextPartialResult: (Result, Self.Element) throws -> Result) rethrows -> Result",
+   "title": [
+    "MTLLogContainer",
+    "reduce(_:_:)"
+   ]
+  },
+  "s:STsE6starts4with2bySbqd___Sb7ElementQz_ADQyd__tKXEtKSTRd__lF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func starts<PossiblePrefix>(with possiblePrefix: PossiblePrefix, by areEquivalent: (Self.Element, PossiblePrefix.Element) throws -> Bool) rethrows -> Bool where PossiblePrefix : Sequence",
+   "title": [
+    "MTLLogContainer",
+    "starts(with:by:)"
+   ]
+  },
+  "s:STsE7flatMapySay7ElementQyd__Gqd__ABQzKXEKSTRd__lF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func flatMap<SegmentOfResult>(_ transform: (Self.Element) throws -> SegmentOfResult) rethrows -> [SegmentOfResult.Element] where SegmentOfResult : Sequence",
+   "title": [
+    "MTLLogContainer",
+    "flatMap(_:)"
+   ]
+  },
+  "s:STsE7flatMapySayqd__Gqd__Sg7ElementQzKXEKlF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func flatMap<ElementOfResult>(_ transform: (Self.Element) throws -> ElementOfResult?) rethrows -> [ElementOfResult]",
+   "title": [
+    "MTLLogContainer",
+    "flatMap(_:)"
+   ]
+  },
+  "s:STsE8shuffled5usingSay7ElementQzGqd__z_tSGRd__lF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func shuffled<T>(using generator: inout T) -> [Self.Element] where T : RandomNumberGenerator",
+   "title": [
+    "MTLLogContainer",
+    "shuffled(using:)"
+   ]
+  },
+  "s:STsE9dropFirstys04DropB8SequenceVyxGSiF::SYNTHESIZED::s:5Metal15MTLLogContainerV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dropFirst(_ k: Int = 1) -> DropFirstSequence<Self>",
+   "title": [
+    "MTLLogContainer",
+    "dropFirst(_:)"
    ]
   },
   "s:SYsSHRzSH8RawValueSYRpzrlE04hashB0Sivp::SYNTHESIZED::s:5Metal10MTLIOErrorV4CodeO": {

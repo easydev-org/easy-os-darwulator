@@ -928,6 +928,9 @@ def main():
                     # existential types and protocol declarations; our implementation
                     # uses concrete class names (still ObjC-compatible) and omits some
                     # inherited protocol lists in the compact graph.
+                    if root in ("MTLAxisAlignedBoundingBox", "MTLPackedFloat3", "MTLPackedFloat4x3"):
+                        x = re.sub(r"^typealias (MTLAxisAlignedBoundingBox|MTLPackedFloat3|MTLPackedFloat4x3) = .*$", r"struct \1", x)
+                        x = re.sub(r"^typealias (_MTLAxisAlignedBoundingBox|_MTLPackedFloat3|_MTLPackedFloat4x3) = .*$", r"struct \1", x)
                     if root.startswith("MTL") or root in ("MTLLogContainer",):
                         x = re.sub(r"\(any (MTL[A-Za-z0-9_]*)\)", r"\1", x)
                         x = re.sub(r"\bany (MTL[A-Za-z0-9_]*)\b", r"\1", x)

@@ -5177,3 +5177,11 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - QuartzCore：`CALayer.presentation() -> Self?` 零参方法。
 - Conformance：**Metal 97.1%（3,434/3,687，apple-only 101，drifts 0）**；QuartzCore 98.4%（743/755，apple-only 12）；CoreGraphics 99.9%（2）；CoreText 100%；AppKit 99.3%（93）；UserNotifications 98.9%（4）；其余 100%；TOTAL **99.8%（119,942/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS。
+
+## P27.31 — Metal 99.9%（3,531/3,535，apple-only 4）、CoreGraphics 99.9%、TOTAL 99.9%
+
+- 新增 `MetalSubscriptsP31.swift`（11 个下标）、`MetalExtraP32.swift`（optional 协议成员默认实现）、`MetalExtraP33.swift`。
+- `MetalSurfaceP31.swift`：`MTLPackedFloat3`/`MTLPackedFloat4x3`/`MTLAxisAlignedBoundingBox` 改为真实 struct（`x/y/z/elements/min/max/columns` 存储属性与初始化器，`_MTL*` 保留为 typealias）；`MTLLogContainer: Sequence` + 嵌套 `Iterator`；5 个 Metal error struct 补 `init(_:userInfo:)`、`static var` case 别名与 `~=`；`MTLSharedEventHandle`/`MTLSharedTextureHandle` 补 `init(coder:)`；`MTLRemoveDeviceObserver`、`MTLTextureDescriptor.textureBufferDescriptor(...)`。
+- `Metal.swift`：`MTLDevice` 补 `makeBuffer(bytes:length:options:)`/`makeBuffer(bytesNoCopy:length:options:deallocator:)`/`makeLibrary(data:)` 及实现；`MTLClearColor`/`MTLSize`/`MTLOrigin`/`MTLRegion`/`MTLViewport`/`MTLScissorRect` 补 `init()`。
+- Conformance：**Metal 99.9%（3,531/3,785，apple-only 4，drifts 0）**；CoreGraphics 99.9%（2）；CoreText 100%；QuartzCore 98.4%（12）；AppKit 99.3%（93）；UserNotifications 98.9%（4）；其余 100%；TOTAL **99.9%（120,039/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 55,011 符号。
