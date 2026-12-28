@@ -387542,15 +387542,6 @@
     "MTLIOError"
    ]
   },
-  "s:5Metal10MTLIOErrorV10urlInvalidAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var urlInvalid: MTLIOError.Code { get }",
-   "title": [
-    "MTLIOError",
-    "urlInvalid"
-   ]
-  },
   "s:5Metal10MTLIOErrorV11errorDomainSSvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -387624,16 +387615,6 @@
     "urlInvalid"
    ]
   },
-  "s:5Metal10MTLIOErrorV4CodeO2teoiySbAE_s5Error_ptFZ": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func ~= (match: MTLIOError.Code, error: any Error) -> Bool",
-   "title": [
-    "MTLIOError",
-    "Code",
-    "~=(_:_:)"
-   ]
-  },
   "s:5Metal10MTLIOErrorV4CodeO8internalyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -387670,15 +387651,6 @@
    "title": [
     "MTLIOError",
     "hash(into:)"
-   ]
-  },
-  "s:5Metal10MTLIOErrorV8internalAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var `internal`: MTLIOError.Code { get }",
-   "title": [
-    "MTLIOError",
-    "internal"
    ]
   },
   "s:5Metal10MTLIOErrorV8rawValueACSgSi_tcfc": {
@@ -387733,6 +387705,42 @@
    "title": [
     "MTLLibrary",
     "installName"
+   ]
+  },
+  "s:5Metal10MTLLibraryC12makeFunction10descriptor17completionHandleryAA21MTLFunctionDescriptorC_yAA0H0CSg_s5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeFunction(descriptor: MTLFunctionDescriptor, completionHandler: @escaping @Sendable (MTLFunction?, (any Error)?) -> Void)",
+   "title": [
+    "MTLLibrary",
+    "makeFunction(descriptor:completionHandler:)"
+   ]
+  },
+  "s:5Metal10MTLLibraryC12makeFunction10descriptorAA11MTLFunctionCAA0F10DescriptorC_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeFunction(descriptor: MTLFunctionDescriptor) throws -> MTLFunction",
+   "title": [
+    "MTLLibrary",
+    "makeFunction(descriptor:)"
+   ]
+  },
+  "s:5Metal10MTLLibraryC12makeFunction4name14constantValues17completionHandlerySS_AA019MTLFunctionConstantG0CyAA0J0CSg_s5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeFunction(name: String, constantValues: MTLFunctionConstantValues, completionHandler: @escaping @Sendable (MTLFunction?, (any Error)?) -> Void)",
+   "title": [
+    "MTLLibrary",
+    "makeFunction(name:constantValues:completionHandler:)"
+   ]
+  },
+  "s:5Metal10MTLLibraryC12makeFunction4name14constantValuesAA11MTLFunctionCSS_AA0h8ConstantG0CtYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeFunction(name: String, constantValues: MTLFunctionConstantValues) async throws -> MTLFunction",
+   "title": [
+    "MTLLibrary",
+    "makeFunction(name:constantValues:)"
    ]
   },
   "s:5Metal10MTLLibraryC12makeFunction4nameAA11MTLFunctionCSgSS_tF": {
@@ -388104,6 +388112,15 @@
     "sample(u:v:linear:)"
    ]
   },
+  "s:5Metal10MTLTextureC7replace6region11mipmapLevel5slice9withBytes11bytesPerRow0jK5ImageyAA9MTLRegionV_S2iSVS2itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func replace(region: MTLRegion, mipmapLevel level: Int, slice: Int, withBytes pixelBytes: UnsafeRawPointer, bytesPerRow: Int, bytesPerImage: Int)",
+   "title": [
+    "MTLTexture",
+    "replace(region:mipmapLevel:slice:withBytes:bytesPerRow:bytesPerImage:)"
+   ]
+  },
   "s:5Metal10MTLTextureC7replace6region11mipmapLevel9withBytes11bytesPerRowyAA9MTLRegionV_SiSVSitF": {
    "access": "public",
    "kind": "swift.method",
@@ -388138,6 +388155,15 @@
    "title": [
     "MTLTexture",
     "swizzle"
+   ]
+  },
+  "s:5Metal10MTLTextureC8getBytes_11bytesPerRow0eF5Image4from11mipmapLevel5sliceySv_S2iAA9MTLRegionVS2itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func getBytes(_ pixelBytes: UnsafeMutableRawPointer, bytesPerRow: Int, bytesPerImage: Int, from region: MTLRegion, mipmapLevel level: Int, slice: Int)",
+   "title": [
+    "MTLTexture",
+    "getBytes(_:bytesPerRow:bytesPerImage:from:mipmapLevel:slice:)"
    ]
   },
   "s:5Metal10MTLTextureC8getBytes_11bytesPerRow4from11mipmapLevelySv_SiAA9MTLRegionVSitF": {
@@ -394036,6 +394062,15 @@
     "addResidencySets(_:)"
    ]
   },
+  "s:5Metal15MTLCommandQueueC17makeCommandBuffer10descriptorAA0bF0CSgAA0bF10DescriptorC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeCommandBuffer(descriptor: MTLCommandBufferDescriptor) -> MTLCommandBuffer?",
+   "title": [
+    "MTLCommandQueue",
+    "makeCommandBuffer(descriptor:)"
+   ]
+  },
   "s:5Metal15MTLCommandQueueC17makeCommandBufferAA0bF0CyF": {
    "access": "public",
    "kind": "swift.method",
@@ -394372,24 +394407,6 @@
     "errorDomain"
    ]
   },
-  "s:5Metal15MTLLibraryErrorV11unsupportedAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var unsupported: MTLLibraryError.Code { get }",
-   "title": [
-    "MTLLibraryError",
-    "unsupported"
-   ]
-  },
-  "s:5Metal15MTLLibraryErrorV12fileNotFoundAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var fileNotFound: MTLLibraryError.Code { get }",
-   "title": [
-    "MTLLibraryError",
-    "fileNotFound"
-   ]
-  },
   "s:5Metal15MTLLibraryErrorV13errorUserInfoSDySSypGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -394397,33 +394414,6 @@
    "title": [
     "MTLLibraryError",
     "errorUserInfo"
-   ]
-  },
-  "s:5Metal15MTLLibraryErrorV14compileFailureAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var compileFailure: MTLLibraryError.Code { get }",
-   "title": [
-    "MTLLibraryError",
-    "compileFailure"
-   ]
-  },
-  "s:5Metal15MTLLibraryErrorV14compileWarningAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var compileWarning: MTLLibraryError.Code { get }",
-   "title": [
-    "MTLLibraryError",
-    "compileWarning"
-   ]
-  },
-  "s:5Metal15MTLLibraryErrorV16functionNotFoundAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var functionNotFound: MTLLibraryError.Code { get }",
-   "title": [
-    "MTLLibraryError",
-    "functionNotFound"
    ]
   },
   "s:5Metal15MTLLibraryErrorV20localizedDescriptionSSvp": {
@@ -394521,16 +394511,6 @@
     "functionNotFound"
    ]
   },
-  "s:5Metal15MTLLibraryErrorV4CodeO2teoiySbAE_s0C0_ptFZ": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func ~= (match: MTLLibraryError.Code, error: any Error) -> Bool",
-   "title": [
-    "MTLLibraryError",
-    "Code",
-    "~=(_:_:)"
-   ]
-  },
   "s:5Metal15MTLLibraryErrorV4CodeO8internalyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -394567,15 +394547,6 @@
    "title": [
     "MTLLibraryError",
     "hash(into:)"
-   ]
-  },
-  "s:5Metal15MTLLibraryErrorV8internalAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var `internal`: MTLLibraryError.Code { get }",
-   "title": [
-    "MTLLibraryError",
-    "internal"
    ]
   },
   "s:5Metal15MTLLibraryErrorV8rawValueACSgSu_tcfc": {
@@ -396820,6 +396791,24 @@
    "title": [
     "MTLCommandBuffer",
     "enqueue()"
+   ]
+  },
+  "s:5Metal16MTLCommandBufferC7present_20afterMinimumDurationyAA11MTLDrawable_p_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func present(_ drawable: any MTLDrawable, afterMinimumDuration duration: CFTimeInterval)",
+   "title": [
+    "MTLCommandBuffer",
+    "present(_:afterMinimumDuration:)"
+   ]
+  },
+  "s:5Metal16MTLCommandBufferC7present_6atTimeyAA11MTLDrawable_p_SdtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func present(_ drawable: any MTLDrawable, atTime presentationTime: CFTimeInterval)",
+   "title": [
+    "MTLCommandBuffer",
+    "present(_:atTime:)"
    ]
   },
   "s:5Metal16MTLCommandBufferC7presentyyyXlSgF": {
@@ -401320,15 +401309,6 @@
     "textureCubeDescriptor(pixelFormat:size:mipmapped:)"
    ]
   },
-  "s:5Metal20MTLTextureDescriptorC013textureBufferC04with5width15resourceOptions5usageAcA14MTLPixelFormatO_SiAA011MTLResourceI0VAA0B5UsageVtFZ": {
-   "access": "public",
-   "kind": "swift.type.method",
-   "sig": "class func textureBufferDescriptor(with pixelFormat: MTLPixelFormat, width: Int, resourceOptions: MTLResourceOptions = [], usage: MTLTextureUsage) -> MTLTextureDescriptor",
-   "title": [
-    "MTLTextureDescriptor",
-    "textureBufferDescriptor(with:width:resourceOptions:usage:)"
-   ]
-  },
   "s:5Metal20MTLTextureDescriptorC11arrayLengthSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -401544,15 +401524,6 @@
     "MTLBinaryArchiveError"
    ]
   },
-  "s:5Metal21MTLBinaryArchiveErrorV08internalD0AC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var internalError: MTLBinaryArchiveError.Code { get }",
-   "title": [
-    "MTLBinaryArchiveError",
-    "internalError"
-   ]
-  },
   "s:5Metal21MTLBinaryArchiveErrorV11errorDomainSSvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -401562,15 +401533,6 @@
     "errorDomain"
    ]
   },
-  "s:5Metal21MTLBinaryArchiveErrorV11invalidFileAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var invalidFile: MTLBinaryArchiveError.Code { get }",
-   "title": [
-    "MTLBinaryArchiveError",
-    "invalidFile"
-   ]
-  },
   "s:5Metal21MTLBinaryArchiveErrorV13errorUserInfoSDySSypGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -401578,24 +401540,6 @@
    "title": [
     "MTLBinaryArchiveError",
     "errorUserInfo"
-   ]
-  },
-  "s:5Metal21MTLBinaryArchiveErrorV17unexpectedElementAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var unexpectedElement: MTLBinaryArchiveError.Code { get }",
-   "title": [
-    "MTLBinaryArchiveError",
-    "unexpectedElement"
-   ]
-  },
-  "s:5Metal21MTLBinaryArchiveErrorV18compilationFailureAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var compilationFailure: MTLBinaryArchiveError.Code { get }",
-   "title": [
-    "MTLBinaryArchiveError",
-    "compilationFailure"
    ]
   },
   "s:5Metal21MTLBinaryArchiveErrorV20localizedDescriptionSSvp": {
@@ -401683,16 +401627,6 @@
     "compilationFailure"
    ]
   },
-  "s:5Metal21MTLBinaryArchiveErrorV4CodeO2teoiySbAE_s0D0_ptFZ": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func ~= (match: MTLBinaryArchiveError.Code, error: any Error) -> Bool",
-   "title": [
-    "MTLBinaryArchiveError",
-    "Code",
-    "~=(_:_:)"
-   ]
-  },
   "s:5Metal21MTLBinaryArchiveErrorV4CodeO4noneyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -401729,15 +401663,6 @@
    "title": [
     "MTLBinaryArchiveError",
     "hash(into:)"
-   ]
-  },
-  "s:5Metal21MTLBinaryArchiveErrorV4noneAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var none: MTLBinaryArchiveError.Code { get }",
-   "title": [
-    "MTLBinaryArchiveError",
-    "none"
    ]
   },
   "s:5Metal21MTLBinaryArchiveErrorV8rawValueACSgSu_tcfc": {
@@ -401810,6 +401735,15 @@
    "title": [
     "MTLBlitCommandEncoder",
     "endEncoding()"
+   ]
+  },
+  "s:5Metal21MTLBlitCommandEncoderC11synchronize7texture5slice5levelyAA10MTLTextureC_S2itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func synchronize(texture: MTLTexture, slice: Int, level: Int)",
+   "title": [
+    "MTLBlitCommandEncoder",
+    "synchronize(texture:slice:level:)"
    ]
   },
   "s:5Metal21MTLBlitCommandEncoderC11synchronize8resourceyyXl_tF": {
@@ -401929,6 +401863,60 @@
     "optimizeContentsForGPUAccess(texture:)"
    ]
   },
+  "s:5Metal21MTLBlitCommandEncoderC4copy4from11sourceSlice0G5Level0G6Origin0G4Size2to011destinationH00mI00mJ0yAA10MTLTextureC_S2iAA9MTLOriginVAA7MTLSizeVAOS2iAQtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(from sourceTexture: MTLTexture, sourceSlice: Int, sourceLevel: Int, sourceOrigin: MTLOrigin, sourceSize: MTLSize, to destinationTexture: MTLTexture, destinationSlice: Int, destinationLevel: Int, destinationOrigin: MTLOrigin)",
+   "title": [
+    "MTLBlitCommandEncoder",
+    "copy(from:sourceSlice:sourceLevel:sourceOrigin:sourceSize:to:destinationSlice:destinationLevel:destinationOrigin:)"
+   ]
+  },
+  "s:5Metal21MTLBlitCommandEncoderC4copy4from11sourceSlice0G5Level0G6Origin0G4Size2to17destinationOffset0M11BytesPerRow0moP5Image7optionsyAA10MTLTextureC_S2iAA9MTLOriginVAA7MTLSizeVAA9MTLBufferCS3iAA0B6OptionVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(from sourceTexture: MTLTexture, sourceSlice: Int, sourceLevel: Int, sourceOrigin: MTLOrigin, sourceSize: MTLSize, to destinationBuffer: MTLBuffer, destinationOffset: Int, destinationBytesPerRow: Int, destinationBytesPerImage: Int, options: MTLBlitOption)",
+   "title": [
+    "MTLBlitCommandEncoder",
+    "copy(from:sourceSlice:sourceLevel:sourceOrigin:sourceSize:to:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:options:)"
+   ]
+  },
+  "s:5Metal21MTLBlitCommandEncoderC4copy4from11sourceSlice0G5Level0G6Origin0G4Size2to17destinationOffset0M11BytesPerRow0moP5ImageyAA10MTLTextureC_S2iAA9MTLOriginVAA7MTLSizeVAA9MTLBufferCS3itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(from sourceTexture: MTLTexture, sourceSlice: Int, sourceLevel: Int, sourceOrigin: MTLOrigin, sourceSize: MTLSize, to destinationBuffer: MTLBuffer, destinationOffset: Int, destinationBytesPerRow: Int, destinationBytesPerImage: Int)",
+   "title": [
+    "MTLBlitCommandEncoder",
+    "copy(from:sourceSlice:sourceLevel:sourceOrigin:sourceSize:to:destinationOffset:destinationBytesPerRow:destinationBytesPerImage:)"
+   ]
+  },
+  "s:5Metal21MTLBlitCommandEncoderC4copy4from11sourceSlice0G5Level2to011destinationH00kI010sliceCount05levelM0yAA10MTLTextureC_S2iANS4itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(from sourceTexture: MTLTexture, sourceSlice: Int, sourceLevel: Int, to destinationTexture: MTLTexture, destinationSlice: Int, destinationLevel: Int, sliceCount: Int, levelCount: Int)",
+   "title": [
+    "MTLBlitCommandEncoder",
+    "copy(from:sourceSlice:sourceLevel:to:destinationSlice:destinationLevel:sliceCount:levelCount:)"
+   ]
+  },
+  "s:5Metal21MTLBlitCommandEncoderC4copy4from12sourceOffset0G11BytesPerRow0giJ5Image0G4Size2to16destinationSlice0O5Level0O6Origin7optionsyAA9MTLBufferC_S3iAA7MTLSizeVAA10MTLTextureCS2iAA9MTLOriginVAA0B6OptionVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(from sourceBuffer: MTLBuffer, sourceOffset: Int, sourceBytesPerRow: Int, sourceBytesPerImage: Int, sourceSize: MTLSize, to destinationTexture: MTLTexture, destinationSlice: Int, destinationLevel: Int, destinationOrigin: MTLOrigin, options: MTLBlitOption)",
+   "title": [
+    "MTLBlitCommandEncoder",
+    "copy(from:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:to:destinationSlice:destinationLevel:destinationOrigin:options:)"
+   ]
+  },
+  "s:5Metal21MTLBlitCommandEncoderC4copy4from12sourceOffset0G11BytesPerRow0giJ5Image0G4Size2to16destinationSlice0O5Level0O6OriginyAA9MTLBufferC_S3iAA7MTLSizeVAA10MTLTextureCS2iAA9MTLOriginVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(from sourceBuffer: MTLBuffer, sourceOffset: Int, sourceBytesPerRow: Int, sourceBytesPerImage: Int, sourceSize: MTLSize, to destinationTexture: MTLTexture, destinationSlice: Int, destinationLevel: Int, destinationOrigin: MTLOrigin)",
+   "title": [
+    "MTLBlitCommandEncoder",
+    "copy(from:sourceOffset:sourceBytesPerRow:sourceBytesPerImage:sourceSize:to:destinationSlice:destinationLevel:destinationOrigin:)"
+   ]
+  },
   "s:5Metal21MTLBlitCommandEncoderC4copy4from12sourceOffset2to011destinationH04sizeyAA9MTLBufferC_SiAKS2itF": {
    "access": "public",
    "kind": "swift.method",
@@ -401936,6 +401924,15 @@
    "title": [
     "MTLBlitCommandEncoder",
     "copy(from:sourceOffset:to:destinationOffset:size:)"
+   ]
+  },
+  "s:5Metal21MTLBlitCommandEncoderC4copy4from2toyAA10MTLTextureC_AHtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(from sourceTexture: MTLTexture, to destinationTexture: MTLTexture)",
+   "title": [
+    "MTLBlitCommandEncoder",
+    "copy(from:to:)"
    ]
   },
   "s:5Metal21MTLBlitCommandEncoderC4fill6buffer5range5valueyAA9MTLBufferC_SnySiGs5UInt8VtF": {
@@ -402256,16 +402253,6 @@
     "MTLCommandBufferError",
     "Code",
     "invalidResource"
-   ]
-  },
-  "s:5Metal21MTLCommandBufferErrorV4CodeO2teoiySbAE_s0D0_ptFZ": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func ~= (match: MTLCommandBufferError.Code, error: any Error) -> Bool",
-   "title": [
-    "MTLCommandBufferError",
-    "Code",
-    "~=(_:_:)"
    ]
   },
   "s:5Metal21MTLCommandBufferErrorV4CodeO4noneyA2EmF": {
@@ -403488,24 +403475,6 @@
     "errorDomain"
    ]
   },
-  "s:5Metal22MTLDynamicLibraryErrorV11invalidFileAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var invalidFile: MTLDynamicLibraryError.Code { get }",
-   "title": [
-    "MTLDynamicLibraryError",
-    "invalidFile"
-   ]
-  },
-  "s:5Metal22MTLDynamicLibraryErrorV11unsupportedAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var unsupported: MTLDynamicLibraryError.Code { get }",
-   "title": [
-    "MTLDynamicLibraryError",
-    "unsupported"
-   ]
-  },
   "s:5Metal22MTLDynamicLibraryErrorV13errorUserInfoSDySSypGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -403515,15 +403484,6 @@
     "errorUserInfo"
    ]
   },
-  "s:5Metal22MTLDynamicLibraryErrorV18compilationFailureAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var compilationFailure: MTLDynamicLibraryError.Code { get }",
-   "title": [
-    "MTLDynamicLibraryError",
-    "compilationFailure"
-   ]
-  },
   "s:5Metal22MTLDynamicLibraryErrorV20localizedDescriptionSSvp": {
    "access": "public",
    "kind": "swift.property",
@@ -403531,24 +403491,6 @@
    "title": [
     "MTLDynamicLibraryError",
     "localizedDescription"
-   ]
-  },
-  "s:5Metal22MTLDynamicLibraryErrorV21dependencyLoadFailureAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var dependencyLoadFailure: MTLDynamicLibraryError.Code { get }",
-   "title": [
-    "MTLDynamicLibraryError",
-    "dependencyLoadFailure"
-   ]
-  },
-  "s:5Metal22MTLDynamicLibraryErrorV21unresolvedInstallNameAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var unresolvedInstallName: MTLDynamicLibraryError.Code { get }",
-   "title": [
-    "MTLDynamicLibraryError",
-    "unresolvedInstallName"
    ]
   },
   "s:5Metal22MTLDynamicLibraryErrorV2eeoiySbAC_ACtFZ": {
@@ -403637,16 +403579,6 @@
     "unresolvedInstallName"
    ]
   },
-  "s:5Metal22MTLDynamicLibraryErrorV4CodeO2teoiySbAE_s0D0_ptFZ": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func ~= (match: MTLDynamicLibraryError.Code, error: any Error) -> Bool",
-   "title": [
-    "MTLDynamicLibraryError",
-    "Code",
-    "~=(_:_:)"
-   ]
-  },
   "s:5Metal22MTLDynamicLibraryErrorV4CodeO4noneyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -403683,15 +403615,6 @@
    "title": [
     "MTLDynamicLibraryError",
     "hash(into:)"
-   ]
-  },
-  "s:5Metal22MTLDynamicLibraryErrorV4noneAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var none: MTLDynamicLibraryError.Code { get }",
-   "title": [
-    "MTLDynamicLibraryError",
-    "none"
    ]
   },
   "s:5Metal22MTLDynamicLibraryErrorV8rawValueACSgSu_tcfc": {
@@ -405291,6 +405214,15 @@
     "drawPrimitives(type:vertexStart:vertexCount:)"
    ]
   },
+  "s:5Metal23MTLRenderCommandEncoderC14drawPrimitives4type14indirectBuffer0hI6OffsetyAA16MTLPrimitiveTypeO_AA9MTLBufferCSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drawPrimitives(type primitiveType: MTLPrimitiveType, indirectBuffer: MTLBuffer, indirectBufferOffset: Int)",
+   "title": [
+    "MTLRenderCommandEncoder",
+    "drawPrimitives(type:indirectBuffer:indirectBufferOffset:)"
+   ]
+  },
   "s:5Metal23MTLRenderCommandEncoderC14sampleCounters0E6Buffer0E5Index7barrieryAA016MTLCounterSampleG0_p_SiSbtF": {
    "access": "public",
    "kind": "swift.method",
@@ -405363,6 +405295,15 @@
     "setTileTexture(_:index:)"
    ]
   },
+  "s:5Metal23MTLRenderCommandEncoderC14setVertexBytes_6length15attributeStride5indexySV_S3itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setVertexBytes(_ bytes: UnsafeRawPointer, length: Int, attributeStride stride: Int, index: Int)",
+   "title": [
+    "MTLRenderCommandEncoder",
+    "setVertexBytes(_:length:attributeStride:index:)"
+   ]
+  },
   "s:5Metal23MTLRenderCommandEncoderC14setVertexBytes_6length5indexySV_S2itF": {
    "access": "public",
    "kind": "swift.method",
@@ -405433,6 +405374,15 @@
    "title": [
     "MTLRenderCommandEncoder",
     "setTileTextures(_:range:)"
+   ]
+  },
+  "s:5Metal23MTLRenderCommandEncoderC15setVertexBuffer_6offset15attributeStride5indexyAA9MTLBufferCSg_S3itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setVertexBuffer(_ buffer: MTLBuffer?, offset: Int, attributeStride stride: Int, index: Int)",
+   "title": [
+    "MTLRenderCommandEncoder",
+    "setVertexBuffer(_:offset:attributeStride:index:)"
    ]
   },
   "s:5Metal23MTLRenderCommandEncoderC15setVertexBuffer_6offset5indexyAA9MTLBufferCSg_S2itF": {
@@ -405759,6 +405709,33 @@
     "drawIndexedPrimitives(type:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:baseVertex:baseInstance:)"
    ]
   },
+  "s:5Metal23MTLRenderCommandEncoderC21drawIndexedPrimitives4type10indexCount0I4Type0I6Buffer0iL6Offset08instanceJ0yAA012MTLPrimitiveK0O_SiAA08MTLIndexK0OAA9MTLBufferCS2itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drawIndexedPrimitives(type primitiveType: MTLPrimitiveType, indexCount: Int, indexType: MTLIndexType, indexBuffer: MTLBuffer, indexBufferOffset: Int, instanceCount: Int)",
+   "title": [
+    "MTLRenderCommandEncoder",
+    "drawIndexedPrimitives(type:indexCount:indexType:indexBuffer:indexBufferOffset:instanceCount:)"
+   ]
+  },
+  "s:5Metal23MTLRenderCommandEncoderC21drawIndexedPrimitives4type10indexCount0I4Type0I6Buffer0iL6OffsetyAA012MTLPrimitiveK0O_SiAA08MTLIndexK0OAA9MTLBufferCSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drawIndexedPrimitives(type primitiveType: MTLPrimitiveType, indexCount: Int, indexType: MTLIndexType, indexBuffer: MTLBuffer, indexBufferOffset: Int)",
+   "title": [
+    "MTLRenderCommandEncoder",
+    "drawIndexedPrimitives(type:indexCount:indexType:indexBuffer:indexBufferOffset:)"
+   ]
+  },
+  "s:5Metal23MTLRenderCommandEncoderC21drawIndexedPrimitives4type9indexType0I6Buffer0iK6Offset08indirectK00mkL0yAA012MTLPrimitiveJ0O_AA08MTLIndexJ0OAA9MTLBufferCSiAPSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drawIndexedPrimitives(type primitiveType: MTLPrimitiveType, indexType: MTLIndexType, indexBuffer: MTLBuffer, indexBufferOffset: Int, indirectBuffer: MTLBuffer, indirectBufferOffset: Int)",
+   "title": [
+    "MTLRenderCommandEncoder",
+    "drawIndexedPrimitives(type:indexType:indexBuffer:indexBufferOffset:indirectBuffer:indirectBufferOffset:)"
+   ]
+  },
   "s:5Metal23MTLRenderCommandEncoderC21setObjectBufferOffset_5indexySi_SitF": {
    "access": "public",
    "kind": "swift.method",
@@ -405910,6 +405887,15 @@
    "title": [
     "MTLRenderCommandEncoder",
     "setFragmentBufferOffset(_:index:)"
+   ]
+  },
+  "s:5Metal23MTLRenderCommandEncoderC23setFragmentSamplerState_11lodMinClamp0i3MaxK05indexyAA010MTLSamplerH0CSg_S2fSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setFragmentSamplerState(_ sampler: MTLSamplerState?, lodMinClamp: Float, lodMaxClamp: Float, index: Int)",
+   "title": [
+    "MTLRenderCommandEncoder",
+    "setFragmentSamplerState(_:lodMinClamp:lodMaxClamp:index:)"
    ]
   },
   "s:5Metal23MTLRenderCommandEncoderC23setFragmentSamplerState_5indexyAA010MTLSamplerH0CSg_SitF": {
@@ -406871,6 +406857,15 @@
     "setImageblockWidth(_:height:)"
    ]
   },
+  "s:5Metal24MTLComputeCommandEncoderC20dispatchThreadgroups14indirectBuffer0gH6Offset21threadsPerThreadgroupyAA9MTLBufferC_SiAA7MTLSizeVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func dispatchThreadgroups(indirectBuffer: MTLBuffer, indirectBufferOffset: Int, threadsPerThreadgroup: MTLSize)",
+   "title": [
+    "MTLComputeCommandEncoder",
+    "dispatchThreadgroups(indirectBuffer:indirectBufferOffset:threadsPerThreadgroup:)"
+   ]
+  },
   "s:5Metal24MTLComputeCommandEncoderC20dispatchThreadgroups_21threadsPerThreadgroupyAA7MTLSizeV_AGtF": {
    "access": "public",
    "kind": "swift.method",
@@ -407015,6 +407010,15 @@
     "recorder"
    ]
   },
+  "s:5Metal24MTLComputeCommandEncoderC8setBytes_6length15attributeStride5indexySV_S3itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setBytes(_ bytes: UnsafeRawPointer, length: Int, attributeStride stride: Int, index: Int)",
+   "title": [
+    "MTLComputeCommandEncoder",
+    "setBytes(_:length:attributeStride:index:)"
+   ]
+  },
   "s:5Metal24MTLComputeCommandEncoderC8setBytes_6length5indexySV_S2itF": {
    "access": "public",
    "kind": "swift.method",
@@ -407031,6 +407035,15 @@
    "title": [
     "MTLComputeCommandEncoder",
     "useHeaps(_:)"
+   ]
+  },
+  "s:5Metal24MTLComputeCommandEncoderC9setBuffer_6offset15attributeStride5indexyAA9MTLBufferC_S3itF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setBuffer(_ buffer: MTLBuffer, offset: Int, attributeStride stride: Int, index: Int)",
+   "title": [
+    "MTLComputeCommandEncoder",
+    "setBuffer(_:offset:attributeStride:index:)"
    ]
   },
   "s:5Metal24MTLComputeCommandEncoderC9setBuffer_6offset5indexyAA9MTLBufferCSg_S2itF": {
@@ -408747,15 +408760,6 @@
     "errorDomain"
    ]
   },
-  "s:5Metal27MTLCounterSampleBufferErrorV11outOfMemoryAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var outOfMemory: MTLCounterSampleBufferError.Code { get }",
-   "title": [
-    "MTLCounterSampleBufferError",
-    "outOfMemory"
-   ]
-  },
   "s:5Metal27MTLCounterSampleBufferErrorV13errorUserInfoSDySSypGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -408820,16 +408824,6 @@
     "outOfMemory"
    ]
   },
-  "s:5Metal27MTLCounterSampleBufferErrorV4CodeO2teoiySbAE_s0E0_ptFZ": {
-   "access": "public",
-   "kind": "swift.func.op",
-   "sig": "static func ~= (match: MTLCounterSampleBufferError.Code, error: any Error) -> Bool",
-   "title": [
-    "MTLCounterSampleBufferError",
-    "Code",
-    "~=(_:_:)"
-   ]
-  },
   "s:5Metal27MTLCounterSampleBufferErrorV4CodeO7invalidyA2EmF": {
    "access": "public",
    "kind": "swift.enum.case",
@@ -408876,24 +408870,6 @@
    "title": [
     "MTLCounterSampleBufferError",
     "hash(into:)"
-   ]
-  },
-  "s:5Metal27MTLCounterSampleBufferErrorV7invalidAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var invalid: MTLCounterSampleBufferError.Code { get }",
-   "title": [
-    "MTLCounterSampleBufferError",
-    "invalid"
-   ]
-  },
-  "s:5Metal27MTLCounterSampleBufferErrorV8internalAC4CodeOvpZ": {
-   "access": "public",
-   "kind": "swift.type.property",
-   "sig": "static var `internal`: MTLCounterSampleBufferError.Code { get }",
-   "title": [
-    "MTLCounterSampleBufferError",
-    "internal"
    ]
   },
   "s:5Metal27MTLCounterSampleBufferErrorV8rawValueACSgSi_tcfc": {
@@ -415278,6 +415254,15 @@
     "MTLHeap"
    ]
   },
+  "s:5Metal7MTLHeapPAAE10makeBuffer6length7options6offsetAA9MTLBufferCSgSi_AA18MTLResourceOptionsVSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeBuffer(length: Int, options: MTLResourceOptions = [], offset: Int) -> MTLBuffer?",
+   "title": [
+    "MTLHeap",
+    "makeBuffer(length:options:offset:)"
+   ]
+  },
   "s:5Metal7MTLHeapPAAE10makeBuffer6length7optionsAA9MTLBufferCSgSi_AA18MTLResourceOptionsVtF": {
    "access": "public",
    "kind": "swift.method",
@@ -415850,24 +415835,6 @@
     "isLowPower"
    ]
   },
-  "s:5Metal9MTLDevicePAAE10makeBuffer11bytesNoCopy6length7options11deallocatorAA9MTLBufferCSgSv_SiAA18MTLResourceOptionsVySv_SitcSgtF": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func makeBuffer(bytesNoCopy pointer: UnsafeMutableRawPointer, length: Int, options: MTLResourceOptions = [], deallocator: ((UnsafeMutableRawPointer, Int) -> Void)? = nil) -> MTLBuffer?",
-   "title": [
-    "MTLDevice",
-    "makeBuffer(bytesNoCopy:length:options:deallocator:)"
-   ]
-  },
-  "s:5Metal9MTLDevicePAAE10makeBuffer5bytes6length7optionsAA9MTLBufferCSgSV_SiAA18MTLResourceOptionsVtF": {
-   "access": "public",
-   "kind": "swift.method",
-   "sig": "func makeBuffer(bytes pointer: UnsafeRawPointer, length: Int, options: MTLResourceOptions = []) -> MTLBuffer?",
-   "title": [
-    "MTLDevice",
-    "makeBuffer(bytes:length:options:)"
-   ]
-  },
   "s:5Metal9MTLDevicePAAE11counterSetsSayAA13MTLCounterSet_pGSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -415884,6 +415851,60 @@
    "title": [
     "MTLDevice",
     "isRemovable"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE11makeLibrary18stitchedDescriptor17completionHandleryAA011MTLStitcheddF0C_yAA10MTLLibraryCSg_s5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeLibrary(stitchedDescriptor descriptor: MTLStitchedLibraryDescriptor, completionHandler: @escaping @Sendable (MTLLibrary?, (any Error)?) -> Void)",
+   "title": [
+    "MTLDevice",
+    "makeLibrary(stitchedDescriptor:completionHandler:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE11makeLibrary18stitchedDescriptorAA10MTLLibraryCAA011MTLStitcheddF0C_tYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeLibrary(stitchedDescriptor descriptor: MTLStitchedLibraryDescriptor) async throws -> MTLLibrary",
+   "title": [
+    "MTLDevice",
+    "makeLibrary(stitchedDescriptor:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE11makeLibrary3URLAA10MTLLibraryC10FoundationAEV_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeLibrary(URL url: URL) throws -> MTLLibrary",
+   "title": [
+    "MTLDevice",
+    "makeLibrary(URL:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE11makeLibrary6source7options17completionHandlerySS_AA17MTLCompileOptionsCSgyAA10MTLLibraryCSg_s5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeLibrary(source: String, options: MTLCompileOptions?, completionHandler: @escaping @Sendable (MTLLibrary?, (any Error)?) -> Void)",
+   "title": [
+    "MTLDevice",
+    "makeLibrary(source:options:completionHandler:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE11makeLibrary8filepathAA10MTLLibraryCSS_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeLibrary(filepath: String) throws -> MTLLibrary",
+   "title": [
+    "MTLDevice",
+    "makeLibrary(filepath:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE11makeTexture10descriptor9iosurface5planeAA10MTLTextureCSgAA0H10DescriptorC_12CoreGraphics12IOSurfaceRefCSitF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeTexture(descriptor: MTLTextureDescriptor, iosurface: IOSurfaceRef, plane: Int) -> MTLTexture?",
+   "title": [
+    "MTLDevice",
+    "makeTexture(descriptor:iosurface:plane:)"
    ]
   },
   "s:5Metal9MTLDevicePAAE11peerGroupIDs6UInt64Vvp": {
@@ -416003,6 +416024,24 @@
     "hasUnifiedMemory"
    ]
   },
+  "s:5Metal9MTLDevicePAAE16makeCommandQueue03maxD11BufferCountAA010MTLCommandE0CSgSi_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeCommandQueue(maxCommandBufferCount: Int) -> MTLCommandQueue?",
+   "title": [
+    "MTLDevice",
+    "makeCommandQueue(maxCommandBufferCount:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE16makeCommandQueue10descriptorAA010MTLCommandE0CSgAA0gE10DescriptorC_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeCommandQueue(descriptor: MTLCommandQueueDescriptor) -> MTLCommandQueue?",
+   "title": [
+    "MTLDevice",
+    "makeCommandQueue(descriptor:)"
+   ]
+  },
   "s:5Metal9MTLDevicePAAE16makeIOFileHandle3url17compressionMethodAA09MTLIOFileE0_p10Foundation3URLV_AA016MTLIOCompressionH0OtKF": {
    "access": "public",
    "kind": "swift.method",
@@ -416073,6 +416112,15 @@
    "title": [
     "MTLDevice",
     "supports32BitMSAA"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE18makeDefaultLibrary6bundleAA10MTLLibraryCSo8NSBundleC_tKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeDefaultLibrary(bundle: Bundle) throws -> MTLLibrary",
+   "title": [
+    "MTLDevice",
+    "makeDefaultLibrary(bundle:)"
    ]
   },
   "s:5Metal9MTLDevicePAAE18makeDynamicLibrary3urlAA010MTLDynamicE0_p10Foundation3URLV_tKF": {
@@ -416201,6 +416249,69 @@
     "makeCounterSampleBuffer(descriptor:)"
    ]
   },
+  "s:5Metal9MTLDevicePAAE23makeRenderPipelineState10descriptor17completionHandleryAA09MTLRenderE10DescriptorC_yAA0jeF0CSg_s5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeRenderPipelineState(descriptor: MTLRenderPipelineDescriptor, completionHandler: @escaping @Sendable (MTLRenderPipelineState?, (any Error)?) -> Void)",
+   "title": [
+    "MTLDevice",
+    "makeRenderPipelineState(descriptor:completionHandler:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE23makeRenderPipelineState10descriptor7options10reflectionAA09MTLRendereF0CAA0jE10DescriptorC_AA17MTLPipelineOptionVSAyAA0jE10ReflectionCSgGSgtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeRenderPipelineState(descriptor: MTLRenderPipelineDescriptor, options: MTLPipelineOption, reflection: AutoreleasingUnsafeMutablePointer<MTLAutoreleasedRenderPipelineReflection?>?) throws -> MTLRenderPipelineState",
+   "title": [
+    "MTLDevice",
+    "makeRenderPipelineState(descriptor:options:reflection:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE23makeRenderPipelineState10descriptor7options17completionHandleryAA07MTLMeshdE10DescriptorC_AA17MTLPipelineOptionVyAA09MTLRendereF0CSg_AA0oE10ReflectionCSgs5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeRenderPipelineState(descriptor: MTLMeshRenderPipelineDescriptor, options: MTLPipelineOption, completionHandler: @escaping @Sendable (MTLRenderPipelineState?, MTLRenderPipelineReflection?, (any Error)?) -> Void)",
+   "title": [
+    "MTLDevice",
+    "makeRenderPipelineState(descriptor:options:completionHandler:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE23makeRenderPipelineState10descriptor7optionsAA09MTLRendereF0C_AA0iE10ReflectionCSgtAA07MTLMeshdE10DescriptorC_AA17MTLPipelineOptionVtYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeRenderPipelineState(descriptor: MTLMeshRenderPipelineDescriptor, options: MTLPipelineOption) async throws -> (MTLRenderPipelineState, MTLRenderPipelineReflection?)",
+   "title": [
+    "MTLDevice",
+    "makeRenderPipelineState(descriptor:options:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE23makeRenderPipelineState14tileDescriptor7options10reflectionAA09MTLRendereF0CAA07MTLTiledeH0C_AA17MTLPipelineOptionVSAyAA0kE10ReflectionCSgGSgtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeRenderPipelineState(tileDescriptor descriptor: MTLTileRenderPipelineDescriptor, options: MTLPipelineOption, reflection: AutoreleasingUnsafeMutablePointer<MTLAutoreleasedRenderPipelineReflection?>?) throws -> MTLRenderPipelineState",
+   "title": [
+    "MTLDevice",
+    "makeRenderPipelineState(tileDescriptor:options:reflection:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE23makeRenderPipelineState14tileDescriptor7options17completionHandleryAA07MTLTiledeH0C_AA17MTLPipelineOptionVyAA09MTLRendereF0CSg_AA0oE10ReflectionCSgs5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeRenderPipelineState(tileDescriptor descriptor: MTLTileRenderPipelineDescriptor, options: MTLPipelineOption, completionHandler: @escaping @Sendable (MTLRenderPipelineState?, MTLRenderPipelineReflection?, (any Error)?) -> Void)",
+   "title": [
+    "MTLDevice",
+    "makeRenderPipelineState(tileDescriptor:options:completionHandler:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE23makeRenderPipelineState14tileDescriptor7optionsAA09MTLRendereF0C_AA0jE10ReflectionCSgtAA07MTLTiledeH0C_AA17MTLPipelineOptionVtYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeRenderPipelineState(tileDescriptor descriptor: MTLTileRenderPipelineDescriptor, options: MTLPipelineOption) async throws -> (MTLRenderPipelineState, MTLRenderPipelineReflection?)",
+   "title": [
+    "MTLDevice",
+    "makeRenderPipelineState(tileDescriptor:options:)"
+   ]
+  },
   "s:5Metal9MTLDevicePAAE23readWriteTextureSupportAA07MTLReaddE4TierOvp": {
    "access": "public",
    "kind": "swift.property",
@@ -416226,6 +416337,78 @@
    "title": [
     "MTLDevice",
     "supportsQueryTextureLOD"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE24makeComputePipelineState10descriptor7options10reflectionAA010MTLComputeeF0CAA0jE10DescriptorC_AA17MTLPipelineOptionVSAyAA0jE10ReflectionCSgGSgtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeComputePipelineState(descriptor: MTLComputePipelineDescriptor, options: MTLPipelineOption, reflection: AutoreleasingUnsafeMutablePointer<MTLAutoreleasedComputePipelineReflection?>?) throws -> MTLComputePipelineState",
+   "title": [
+    "MTLDevice",
+    "makeComputePipelineState(descriptor:options:reflection:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE24makeComputePipelineState10descriptor7options17completionHandleryAA010MTLComputeE10DescriptorC_AA17MTLPipelineOptionVyAA0keF0CSg_AA0kE10ReflectionCSgs5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeComputePipelineState(descriptor: MTLComputePipelineDescriptor, options: MTLPipelineOption, completionHandler: @escaping @Sendable (MTLComputePipelineState?, MTLComputePipelineReflection?, (any Error)?) -> Void)",
+   "title": [
+    "MTLDevice",
+    "makeComputePipelineState(descriptor:options:completionHandler:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE24makeComputePipelineState10descriptor7optionsAA010MTLComputeeF0C_AA0iE10ReflectionCSgtAA0iE10DescriptorC_AA17MTLPipelineOptionVtYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeComputePipelineState(descriptor: MTLComputePipelineDescriptor, options: MTLPipelineOption) async throws -> (MTLComputePipelineState, MTLComputePipelineReflection?)",
+   "title": [
+    "MTLDevice",
+    "makeComputePipelineState(descriptor:options:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE24makeComputePipelineState8function17completionHandleryAA11MTLFunctionC_yAA010MTLComputeeF0CSg_s5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeComputePipelineState(function computeFunction: MTLFunction, completionHandler: @escaping @Sendable (MTLComputePipelineState?, (any Error)?) -> Void)",
+   "title": [
+    "MTLDevice",
+    "makeComputePipelineState(function:completionHandler:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE24makeComputePipelineState8function7options10reflectionAA010MTLComputeeF0CAA11MTLFunctionC_AA17MTLPipelineOptionVSAyAA0jE10ReflectionCSgGSgtKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeComputePipelineState(function computeFunction: MTLFunction, options: MTLPipelineOption, reflection: AutoreleasingUnsafeMutablePointer<MTLAutoreleasedComputePipelineReflection?>?) throws -> MTLComputePipelineState",
+   "title": [
+    "MTLDevice",
+    "makeComputePipelineState(function:options:reflection:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE24makeComputePipelineState8function7options17completionHandleryAA11MTLFunctionC_AA17MTLPipelineOptionVyAA010MTLComputeeF0CSg_AA0nE10ReflectionCSgs5Error_pSgtYbctF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeComputePipelineState(function computeFunction: MTLFunction, options: MTLPipelineOption, completionHandler: @escaping @Sendable (MTLComputePipelineState?, MTLComputePipelineReflection?, (any Error)?) -> Void)",
+   "title": [
+    "MTLDevice",
+    "makeComputePipelineState(function:options:completionHandler:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE24makeComputePipelineState8function7optionsAA010MTLComputeeF0C_AA0iE10ReflectionCSgtAA11MTLFunctionC_AA17MTLPipelineOptionVtYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeComputePipelineState(function computeFunction: MTLFunction, options: MTLPipelineOption) async throws -> (MTLComputePipelineState, MTLComputePipelineReflection?)",
+   "title": [
+    "MTLDevice",
+    "makeComputePipelineState(function:options:)"
+   ]
+  },
+  "s:5Metal9MTLDevicePAAE24makeComputePipelineState8functionAA010MTLComputeeF0CAA11MTLFunctionC_tYaKF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func makeComputePipelineState(function computeFunction: MTLFunction) async throws -> MTLComputePipelineState",
+   "title": [
+    "MTLDevice",
+    "makeComputePipelineState(function:)"
    ]
   },
   "s:5Metal9MTLDevicePAAE24makeRasterizationRateMap10descriptorAA016MTLRasterizationeF0_pSgAA0heF10DescriptorC_tF": {
@@ -427284,6 +427467,15 @@
    "title": [
     "CALayer",
     "needsDisplay()"
+   ]
+  },
+  "s:10QuartzCore7CALayerC12presentationACXDSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func presentation() -> Self?",
+   "title": [
+    "CALayer",
+    "presentation()"
    ]
   },
   "s:10QuartzCore7CALayerC12shadowOffsetSo6CGSizeVvp": {

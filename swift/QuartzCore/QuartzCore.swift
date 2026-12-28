@@ -267,6 +267,7 @@ open class CALayer: NSObject {
     public var animationClock: Double = 0
 
     public override init() { super.init() }
+    public func presentation() -> Self? { return nil }
 
     /// `frame` is derived from position/bounds/anchorPoint (like real
     /// Core Animation) when set via `setFrame`, but a stored frame is kept

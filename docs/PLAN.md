@@ -5169,3 +5169,11 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - Metal：`MTLResourceOptions` 改为 `OptionSet`（含 `ExpressibleByIntegerLiteral` 兼容现有测试的 `options: 0`）；`MTLCommandBufferError` 改为带嵌套 `Code` 枚举的 `Error` 结构体；`MTLBinaryArchiveError`/`MTLCounterSampleBufferError`/`MTLDynamicLibraryError`/`MTLIOError`/`MTLLibraryError` 补嵌套 `Code` + `Error` 一致性；`MetalRestP36.swift` 补齐剩余成员（`MTLAxisAlignedBoundingBox.min/max`、`MTLPackedFloat3.x/y/z/elements`、`MTLPackedFloat4x3.columns`、`MTLTexture.getBytes/replace`、`MTLTextureDescriptor.textureBufferDescriptor`、`MTLDevice.makeLibrary/makeComputePipelineState/...` 重载等）。**Metal 96.5%（3,413/3,666，apple-only 122）**。
 - Conformance：**TOTAL 99.8%（119,920/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`；Foundation/Combine/SwiftUI/SwiftUICore/Observation/OSLog/UTI/CoreText 100%，CoreGraphics 99.9%、AppKit 99.3%、QuartzCore 98.3%、UserNotifications 98.9%、Metal 96.5%。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 54,876 符号。
+
+## P27.30 — 精确标签重载补齐（Metal 97.1%、QuartzCore 98.4%，TOTAL 99.8%）
+
+- 修复生成器 `labels_of` 对 `foo(_:bar:)` 键形式只按逗号切分、丢失后续标签的问题（改为按 `,` 与 `:` 切分）。
+- 重新生成 `MetalRestP36.swift`（`MTLBlitCommandEncoder.copy(...)` 8 个重载、`MTLDevice.makeLibrary/makeComputePipelineState/makeRenderPipelineState/makeCommandQueue/makeTexture`、`MTLLibrary.makeFunction(name:constantValues:)`、`MTLHeap.makeBuffer(length:options:offset:)`、`MTLRenderCommandEncoder.drawIndexedPrimitives(...)`/`drawPrimitives`/`setVertexBuffer`/`setFragmentSamplerState` 等），并让渲染/计算编码器的重载转发到已有实现（修复 `metal/run_p13.sh` SIGILL 回归：精确标签重载抢占带默认参数的原有实现）。
+- QuartzCore：`CALayer.presentation() -> Self?` 零参方法。
+- Conformance：**Metal 97.1%（3,434/3,687，apple-only 101，drifts 0）**；QuartzCore 98.4%（743/755，apple-only 12）；CoreGraphics 99.9%（2）；CoreText 100%；AppKit 99.3%（93）；UserNotifications 98.9%（4）；其余 100%；TOTAL **99.8%（119,942/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS。
