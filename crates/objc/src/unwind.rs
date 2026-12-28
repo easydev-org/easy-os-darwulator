@@ -742,6 +742,37 @@ pub extern "C" fn dw_objc_exception_alloc(obj: *mut u8) -> *mut UnwindException 
 // ---- personality routine -------------------------------------------------
 
 /// ObjC personality routine (Mach-O symbol `___objc_personality_v0`).
+/// C ABI `_Unwind_RaiseException` (Itanium): captures caller register state,
+/// runs phase 1 + phase 2 via the personality routines.
+#[no_mangle]
+pub extern "C" fn _Unwind_RaiseException_c(exception: *mut c_void) -> i32 {
+    unsafe {
+        let mut regs = DwRegs::default();
+        let rbp: u64;
+        core::arch::asm!("mov {}, rbp", out(reg) rbp);
+        regs.rbp = rbp;
+        regs.rsp = (rbp + 16) as u64;
+        regs.rip = *((rbp + 8) as *const u64);
+        let r = dw_unwind_raise(exception, &regs);
+        r
+    }
+}
+
+/// C ABI `_Unwind_Resume`: continue phase 2 from the caller's frame.
+#[no_mangle]
+pub extern "C" fn _Unwind_Resume_c(exception: *mut c_void) -> ! {
+    unsafe {
+        let mut regs = DwRegs::default();
+        let rbp: u64;
+        core::arch::asm!("mov {}, rbp", out(reg) rbp);
+        regs.rbp = rbp;
+        regs.rsp = (rbp + 16) as u64;
+        regs.rip = *((rbp + 8) as *const u64);
+        let _ = dw_unwind_resume_impl(exception, &regs, true);
+        _objc_terminate();
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn ___objc_personality_v0(
     version: i32,
@@ -1522,8 +1553,6 @@ extern "C" fn exc_raise(self_: *mut u8, _sel: *const u8) {
     }
 }
 
-#[no_mangle]
-pub extern "C" fn ___gxx_personality_v0() -> i32 { 8 }
 
 
 // ---- ObjC ABI support objects -------------------------------------------
@@ -1707,10 +1736,9 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         fn _Unwind_RaiseException();
     }
     vec![
-        ("__Unwind_Resume", _Unwind_Resume as *const () as usize),
-        ("__Unwind_RaiseException", _Unwind_RaiseException as *const () as usize),
+        ("__Unwind_Resume", _Unwind_Resume_c as *const () as usize),
+        ("__Unwind_RaiseException", _Unwind_RaiseException_c as *const () as usize),
         ("___objc_personality_v0", ___objc_personality_v0 as *const () as usize),
-        ("___gxx_personality_v0", ___gxx_personality_v0 as *const () as usize),
         ("_objc_exception_throw", dw_objc_throw_addr() as usize),
         ("_objc_exception_rethrow", objc_exception_rethrow_addr() as usize),
         ("_objc_begin_catch", _objc_begin_catch as *const () as usize),

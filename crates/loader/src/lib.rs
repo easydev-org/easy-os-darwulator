@@ -534,10 +534,10 @@ pub fn apply_fixups_no_protect(
                             // bind
                             let ordinal = (raw & 0x00ff_ffff) as usize;
                             let addend = (((raw >> 24) & 0xff) as i64) << 56 >> 56;
-                            let (_lib_ord, weak, name) = imports.get(ordinal).ok_or_else(|| format!("bad import ordinal {ordinal}"))?;
+                            let (lib_ord, weak, name) = imports.get(ordinal).ok_or_else(|| format!("bad import ordinal {ordinal}"))?;
                             let addr = match resolve(name) {
                                 Some(a) => a,
-                                None if *weak => 0,
+                                None if *weak || *lib_ord < 0 => 0,
                                 None => return Err(format!("unresolved symbol {name}")),
                             };
                             unsafe { loc.write((addr as i64 + addend) as u64); }

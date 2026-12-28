@@ -327,7 +327,23 @@ pub struct DwRecMutex {
     }
     dst
 }
-#[no_mangle] pub unsafe extern "C" fn ___cxa_atexit(_f: usize, _a: *mut u8, _d: *mut u8) -> i32 { 0 }
+static ATEXIT: std::sync::Mutex<Vec<(usize, usize)>> = std::sync::Mutex::new(Vec::new());
+#[no_mangle] pub unsafe extern "C" fn ___cxa_atexit(f: usize, a: *mut u8, _d: *mut u8) -> i32 {
+    ATEXIT.lock().unwrap().push((f, a as usize));
+    0
+}
+#[no_mangle] pub extern "C" fn dw_run_atexit() {
+    loop {
+        let item = ATEXIT.lock().unwrap().pop();
+        match item {
+            Some((f, a)) if f != 0 => unsafe {
+                let cb: extern "C" fn(*mut u8) = core::mem::transmute(f);
+                cb(a as *mut u8);
+            },
+            _ => break,
+        }
+    }
+}
 #[no_mangle] pub unsafe extern "C" fn ___cxa_pure_virtual() { loop {} }
 #[no_mangle] pub unsafe extern "C" fn _os_release(_o: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn _qos_class_self() -> u32 { 0 }
@@ -381,7 +397,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_memset_s", _memset_s as *const () as usize),
         ("_strncpy", _strncpy as *const () as usize),
         ("___cxa_atexit", ___cxa_atexit as *const () as usize),
-        ("___cxa_pure_virtual", ___cxa_pure_virtual as *const () as usize),
         ("_os_release", _os_release as *const () as usize),
         ("_qos_class_self", _qos_class_self as *const () as usize),
         ("_os_signpost_id_make_with_pointer", _os_signpost_id_make_with_pointer as *const () as usize),

@@ -19,9 +19,14 @@ pub mod text_shims;
 pub mod winsrv;
 pub mod net_shims;
 mod vulkan_shims;
+mod tlv;
+mod cxx_shims;
 pub mod fs_session;
 pub mod fs_shims;
 pub use libc_extra::{init_args, dw_register_image};
+pub use tlv::dw_tlv_register;
+pub use concurrency_shims::dw_run_atexit;
+pub use tlv::run_tlv_dtors as dw_run_tlv_dtors;
 
 use core::ffi::c_void;
 
@@ -161,11 +166,9 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         libc_extra::_fmod => "_fmod", libc_extra::_fmodf => "_fmodf", libc_extra::_fmodl => "_fmodl", libc_extra::_remainder => "_remainder",
         libc_extra::_remainderf => "_remainderf", libc_extra::_remainderl => "_remainderl",
         libc_extra::__Block_copy => "__Block_copy", libc_extra::__Block_release => "__Block_release",
-        libc_extra::___udivti3 => "___udivti3", libc_extra::___umodti3 => "___umodti3", libc_extra::___divti3 => "___divti3", libc_extra::___modti3 => "___modti3",
-        libc_extra::___cxa_guard_acquire => "___cxa_guard_acquire", libc_extra::___cxa_guard_release => "___cxa_guard_release",
-        libc_extra::___cxa_demangle => "___cxa_demangle",
-        libc_extra::__Znwm => "__Znwm", libc_extra::__Znam => "__Znam", libc_extra::__ZdlPvm => "__ZdlPvm", libc_extra::__ZdlPv => "__ZdlPv", libc_extra::__ZdaPv => "__ZdaPv",
-    );
+        libc_extra::___udivti3 => "___udivti3", libc_extra::___umodti3 => "___umodti3", libc_extra::___divti3 => "___divti3", libc_extra::___modti3 => "___modti3",    );
+    t.push(("__tlv_bootstrap", tlv::bootstrap_addr()));
+    t.push(("__tlv_atexit", tlv::__tlv_atexit as *const () as usize));
     t.extend(pthread_shim::symbol_table());
     t.extend(dl_shim::symbol_table());
     t.extend(text_shims::symbol_table());
@@ -190,9 +193,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("___DefaultRuneLocale", libc_extra::___DefaultRuneLocale.as_ptr() as usize));
     t.push(("_getenv", libc_extra::_getenv as *const () as usize));
     t.push(("_stat$INODE64", libc_extra::_stat_ino64 as *const () as usize));
-    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKc as *const () as usize));
-    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcm", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEPKcm as *const () as usize));
-    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE9push_backEc as *const () as usize));
     t.push(("_malloc_default_zone", libc_extra::_malloc_default_zone as *const () as usize));
     t.push(("_malloc_good_size", libc_extra::_malloc_good_size as *const () as usize));
     t.push(("_malloc_size", libc_extra::_malloc_size as *const () as usize));
@@ -206,22 +206,6 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("__availability_version_check", libc_extra::__availability_version_check as *const () as usize));
     t.push(("__dyld_is_objc_constant", libc_extra::__dyld_is_objc_constant as *const () as usize));
     t.push(("__os_system_version_get_current_version", libc_extra::__os_system_version_get_current_version as *const () as usize));
-    t.push(("_ZNSt3__112__next_primeEm", libc_extra::_ZNSt3__112__next_primeEm as *const () as usize));
-    t.push(("_ZNSt3__16thread20hardware_concurrencyEv", libc_extra::_ZNSt3__16thread20hardware_concurrencyEv as *const () as usize));
-    t.push(("_ZNSt3__19to_stringEi", libc_extra::_ZNSt3__19to_stringEi as *const () as usize));
-    t.push(("_ZNSt3__19to_stringEj", libc_extra::_ZNSt3__19to_stringEj as *const () as usize));
-    t.push(("_ZNSt3__19to_stringEm", libc_extra::_ZNSt3__19to_stringEm as *const () as usize));
-    t.push(("_ZNSt3__19to_stringEy", libc_extra::_ZNSt3__19to_stringEy as *const () as usize));
-    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEmc", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6appendEmc as *const () as usize));
-    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKc as *const () as usize));
-    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEm", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE7reserveEm as *const () as usize));
-    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmPKc", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmPKc as *const () as usize));
-    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmPKcm", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmPKcm as *const () as usize));
-    t.push(("_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_", libc_extra::_ZNSt3__112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEaSERKS5_ as *const () as usize));
-    t.push(("_ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_", libc_extra::_ZNSt3__1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_ as *const () as usize));
-    t.push(("__ZdlPvmSt11align_val_t", libc_extra::__ZdlPvmSt11align_val_t as *const () as usize));
-    t.push(("__ZnwmSt11align_val_t", libc_extra::__ZnwmSt11align_val_t as *const () as usize));
-    t.push(("__ZnamSt11align_val_t", libc_extra::__ZnamSt11align_val_t as *const () as usize));
     t.push(("___truncsfhf2", libc_extra::___truncsfhf2 as *const () as usize));
     t.push(("_os_system_version_get_current_version", &raw const libc_extra::_os_system_version_get_current_version as *const () as usize));
     t.push(("_dispatch_once_f", libc_extra::_dispatch_once_f as *const () as usize));
@@ -236,6 +220,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("__NSConcreteStackBlock", &raw mut libc_extra::__NSConcreteStackBlock as *const () as usize));
     t.push(("__NSConcreteGlobalBlock", &raw mut libc_extra::__NSConcreteGlobalBlock as *const () as usize));
     t.push(("__NSConcreteMallocBlock", &raw mut libc_extra::__NSConcreteMallocBlock as *const () as usize));
+    t.extend(cxx_shims::symbol_table());
     t.extend(fs_shims::symbol_table());
     t.extend(fb_shims::symbol_table());
     t.extend(input_shims::symbol_table());

@@ -50,6 +50,12 @@ pub fn run_macho(file: &[u8]) -> Result<i64, String> {
         img.macho.dylibs
     );
 
+    // Register Darwin thread-local variable descriptors (__thread_vars) so
+    // __tlv_bootstrap can allocate per-thread blocks.
+    for lib in std::iter::once(&img).chain(libs.iter()) {
+        register_tlv(&lib.macho, lib.slide);
+    }
+
     // Register Objective-C / Swift classes from every loaded image's
     // __objc_classlist so objc_getClass/NSClassFromString can find them.
     for (file, macho, slide) in std::iter::once((img.file.clone(), img.macho.clone(), img.slide))
@@ -77,7 +83,22 @@ pub fn run_macho(file: &[u8]) -> Result<i64, String> {
     }
     let entry = img.macho.entry.ok_or("no entry point")?;
     let f: extern "C" fn() -> i64 = unsafe { std::mem::transmute(entry as *const ()) };
-    Ok(f())
+    let rc = f();
+    darwulator_libsystem::dw_run_tlv_dtors();
+    darwulator_libsystem::dw_run_atexit();
+    Ok(rc)
+}
+
+/// Register `__thread_vars` descriptors with libsystem's TLV bootstrap.
+fn register_tlv(m: &darwulator_loader::MachO, slide: u64) {
+    let Some(vars) = m.section("__DATA", "__thread_vars") else { return; };
+    if vars.size == 0 { return; }
+    let data = m.section("__DATA", "__thread_data");
+    let bss = m.section("__DATA", "__thread_bss");
+    let init = data.map(|s| (s.addr + slide) as usize).unwrap_or(0);
+    let size = data.map(|s| s.size).unwrap_or(0) + bss.map(|s| s.size).unwrap_or(0);
+    let count = (vars.size / 24) as usize;
+    darwulator_libsystem::dw_tlv_register((vars.addr + slide) as usize, count, init, size as usize);
 }
 
 /// Publish loaded images (install name -> exports) to libsystem's dlopen/dlsym.
@@ -210,6 +231,12 @@ fn register_objc_classes(file: &[u8], macho: &darwulator_loader::MachO, slide: u
 
 fn main() {
     let args: Vec<String> = std::env::args().collect();
+    if args.len() >= 2 && args[1] == "--dump-symbols" {
+        let mut names: Vec<String> = host_symbols().keys().cloned().collect();
+        names.sort();
+        for n in names { println!("{n}"); }
+        return;
+    }
     if args.len() < 2 {
         eprintln!("usage: darwulator-rt <macho>");
         std::process::exit(2);

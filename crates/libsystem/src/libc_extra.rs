@@ -35,9 +35,9 @@ extern "C" {
     fn clock_gettime(clk: i32, ts: *mut c_void) -> i32;
 }
 
-extern "C" { fn open(path: *const u8, flags: i32, ...) -> i32; fn close(fd: i32) -> i32; fn read(fd: i32, buf: *mut u8, len: usize) -> isize; }
+extern "C" { fn open(path: *const u8, flags: i32, ...) -> i32; fn close(fd: i32) -> i32; fn read(fd: i32, buf: *mut u8, len: usize) -> isize; fn lseek(fd: i32, off: i64, whence: i32) -> i64; }
 
-#[no_mangle] pub unsafe extern "C" fn _open(path: *const u8, flags: i32, mode: i32) -> i32 { open(path, flags, mode) }
+#[no_mangle] pub unsafe extern "C" fn _open(path: *const u8, flags: i32, mode: i32) -> i32 { open(path, crate::cxx_shims::darwin_open_flags(flags), mode) }
 #[no_mangle] pub unsafe extern "C" fn _close(fd: i32) -> i32 { close(fd) }
 #[no_mangle] pub unsafe extern "C" fn _read(fd: i32, buf: *mut u8, len: usize) -> isize { read(fd, buf, len) }
 
@@ -59,16 +59,52 @@ extern "C" { fn open(path: *const u8, flags: i32, ...) -> i32; fn close(fd: i32)
     }
     if size == 0 { 0 } else { off / size }
 }
-#[no_mangle] pub unsafe extern "C" fn _fread(ptr: *mut u8, size: usize, nmemb: usize, _stream: *mut u8) -> usize { let _ = (ptr, size, nmemb); 0 }
+#[no_mangle] pub unsafe extern "C" fn _fread(ptr: *mut u8, size: usize, nmemb: usize, stream: *mut u8) -> usize {
+    let total = size * nmemb;
+    if total == 0 { return nmemb; }
+    let fd = stream as isize as i32;
+    let mut off = 0usize;
+    while off < total {
+        let n = read(fd, ptr.add(off), total - off);
+        if n <= 0 { break; }
+        off += n as usize;
+    }
+    if size == 0 { 0 } else { off / size }
+}
 #[no_mangle] pub extern "C" fn _fflush(_stream: *mut u8) -> i32 { 0 }
 #[no_mangle] pub extern "C" fn _flockfile(_stream: *mut u8) {}
 #[no_mangle] pub extern "C" fn _funlockfile(_stream: *mut u8) {}
-#[no_mangle] pub extern "C" fn _fclose(_stream: *mut u8) -> i32 { 0 }
-#[no_mangle] pub extern "C" fn _fseek(_s: *mut u8, _off: i64, _whence: i32) -> i32 { -1 }
-#[no_mangle] pub extern "C" fn _ftell(_s: *mut u8) -> i64 { -1 }
-#[no_mangle] pub extern "C" fn _rewind(_s: *mut u8) {}
-#[no_mangle] pub extern "C" fn _fopen(_path: *const u8, _mode: *const u8) -> *mut u8 { core::ptr::null_mut() }
-#[no_mangle] pub extern "C" fn _fputs(_s: *const u8, _stream: *mut u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _fclose(stream: *mut u8) -> i32 {
+    let fd = stream as isize as i32;
+    if fd > 2 { close(fd); }
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn _fseek(s: *mut u8, off: i64, whence: i32) -> i32 {
+    if lseek(s as isize as i32, off, whence) < 0 { -1 } else { 0 }
+}
+#[no_mangle] pub unsafe extern "C" fn _ftell(s: *mut u8) -> i64 { lseek(s as isize as i32, 0, 1) }
+#[no_mangle] pub unsafe extern "C" fn _rewind(s: *mut u8) { lseek(s as isize as i32, 0, 0); }
+#[no_mangle] pub unsafe extern "C" fn _fopen(path: *const u8, mode: *const u8) -> *mut u8 {
+    let mut m = *mode;
+    let mut plus = false;
+    let mut i = 0usize;
+    while *mode.add(i) != 0 { if *mode.add(i) == b'+' { plus = true; } i += 1; }
+    let mut flags = 0i32;
+    match m {
+        br => flags = 0,
+        bw => flags = 0x602,
+        ba => flags = 0x209,
+        _ => flags = 0,
+    }
+    let _ = &mut m;
+    if plus { flags = (flags & !3) | 2; }
+    let fd = open(path, crate::cxx_shims::darwin_open_flags(flags), 0o666);
+    if fd < 0 { core::ptr::null_mut() } else { fd as isize as *mut u8 }
+}
+#[no_mangle] pub unsafe extern "C" fn _fputs(s: *const u8, stream: *mut u8) -> i32 {
+    let n = strlen(s);
+    if write(stream as isize as i32, s, n) == n as isize { 0 } else { -1 }
+}
 #[no_mangle] pub unsafe extern "C" fn _putc(c: i32, stream: *mut u8) -> i32 {
     let b = c as u8;
     write(stream as isize as i32, &b, 1);

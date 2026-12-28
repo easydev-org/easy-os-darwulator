@@ -82,9 +82,38 @@ core::arch::global_asm!(
     "mov rsi, rsp",
     "call dw_printf_impl",
     "DW_VA_EPILOGUE",
+
+    ".globl dw_snprintf_l_tramp",
+    "dw_snprintf_l_tramp:",
+    "DW_VA_PROLOGUE 5",
+    "mov r9, rsp",
+    "call dw_snprintf_l_impl",
+    "DW_VA_EPILOGUE",
+
+    ".globl dw_sscanf_l_tramp",
+    "dw_sscanf_l_tramp:",
+    "DW_VA_PROLOGUE 3",
+    "mov rcx, rsp",
+    "call dw_sscanf_l_impl",
+    "DW_VA_EPILOGUE",
+
+    ".globl dw_asprintf_l_tramp",
+    "dw_asprintf_l_tramp:",
+    "DW_VA_PROLOGUE 3",
+    "mov rcx, rsp",
+    "call dw_asprintf_l_impl",
+    "DW_VA_EPILOGUE",
+
+    ".globl dw_swprintf_tramp",
+    "dw_swprintf_tramp:",
+    "DW_VA_PROLOGUE 4",
+    "mov rcx, rsp",
+    "call dw_swprintf_impl",
+    "DW_VA_EPILOGUE",
 );
 
 extern "C" {
+    fn vswprintf(buf: *mut i32, n: usize, fmt: *const i32, ap: *mut c_void) -> i32;
     pub fn dw_snprintf_tramp();
     pub fn dw_fprintf_tramp();
     pub fn dw_asprintf_tramp();
@@ -172,4 +201,29 @@ pub unsafe extern "C" fn dw_vsnprintf_impl(buf: *mut u8, n: usize, fmt: *const u
 pub unsafe extern "C" fn dw_vfprintf_impl(stream: *mut u8, fmt: *const u8, va: *mut c_void) -> i32 {
     if va.is_null() { return -1; }
     dw_fprintf_impl(stream, fmt, va)
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn dw_snprintf_l_impl(buf: *mut u8, n: usize, fmt: *const u8, _loc: *mut u8, va: *mut c_void) -> i32 {
+    let mut copy = [0u8; 24];
+    core::ptr::copy_nonoverlapping(va as *const u8, copy.as_mut_ptr(), 24);
+    vsnprintf(buf, n, fmt, copy.as_mut_ptr() as *mut c_void)
+}
+#[no_mangle]
+pub unsafe extern "C" fn dw_sscanf_l_impl(s: *const u8, fmt: *const u8, _loc: *mut u8, va: *mut c_void) -> i32 {
+    let mut copy = [0u8; 24];
+    core::ptr::copy_nonoverlapping(va as *const u8, copy.as_mut_ptr(), 24);
+    vsscanf(s, fmt, copy.as_mut_ptr() as *mut c_void)
+}
+#[no_mangle]
+pub unsafe extern "C" fn dw_asprintf_l_impl(out: *mut *mut u8, fmt: *const u8, _loc: *mut u8, va: *mut c_void) -> i32 {
+    let mut copy = [0u8; 24];
+    core::ptr::copy_nonoverlapping(va as *const u8, copy.as_mut_ptr(), 24);
+    dw_asprintf_impl(out, fmt, copy.as_mut_ptr() as *mut c_void)
+}
+#[no_mangle]
+pub unsafe extern "C" fn dw_swprintf_impl(buf: *mut u8, n: usize, fmt: *const i32, va: *mut c_void) -> i32 {
+    let mut copy = [0u8; 24];
+    core::ptr::copy_nonoverlapping(va as *const u8, copy.as_mut_ptr(), 24);
+    vswprintf(buf as *mut i32, n, fmt, copy.as_mut_ptr() as *mut c_void)
 }

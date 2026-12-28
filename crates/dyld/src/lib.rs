@@ -208,6 +208,7 @@ impl VmmHost {
             dirs.extend(v.split(':').filter(|s| !s.is_empty()).map(PathBuf::from));
         } else {
             dirs.push(PathBuf::from("tests/swiftlibs"));
+            dirs.push(PathBuf::from("tests/cxx"));
             dirs.push(PathBuf::from("/root/work/swiftlibs"));
         }
         VmmHost { vmm, host_syms, lib_dirs: dirs }
@@ -231,7 +232,7 @@ impl Host for VmmHost {
     fn is_host_lib(&self, name: &str) -> bool {
         if name.contains("CoreFoundation.framework") { return true; }
         let b = base_name(name);
-        matches!(b.as_str(), "libSystem.B.dylib" | "libsystem.B.dylib" | "libobjc.A.dylib" | "libc++.1.dylib" | "libc++abi.dylib")
+        matches!(b.as_str(), "libSystem.B.dylib" | "libsystem.B.dylib" | "libobjc.A.dylib")
     }
     fn find_lib(&self, name: &str) -> Option<String> {
         if let Some(mapped) = framework_alias(name) {
@@ -281,6 +282,7 @@ impl LinuxHost {
                 }
             }
             dirs.push(PathBuf::from("tests/swiftlibs"));
+            dirs.push(PathBuf::from("tests/cxx"));
             dirs.push(PathBuf::from("/root/work/swiftlibs"));
         }
         LinuxHost { host_syms, lib_dirs: dirs }
@@ -324,7 +326,7 @@ impl Host for LinuxHost {
     fn is_host_lib(&self, name: &str) -> bool {
         if name.contains("CoreFoundation.framework") { return true; }
         let b = base_name(name);
-        matches!(b.as_str(), "libSystem.B.dylib" | "libsystem.B.dylib" | "libobjc.A.dylib" | "libc++.1.dylib" | "libc++abi.dylib")
+        matches!(b.as_str(), "libSystem.B.dylib" | "libsystem.B.dylib" | "libobjc.A.dylib")
     }
     fn find_lib(&self, name: &str) -> Option<String> {
         if let Some(mapped) = framework_alias(name) {
@@ -598,6 +600,14 @@ fn load_exec_inner(h: &mut dyn Host, file: &[u8], libs: &[Lib]) -> Result<Lib, S
     let mapped = map_segments(h, file, &m, slide)?;
     let mut combined: HashMap<String, u64> = HashMap::new();
     for lib in libs { for (k, v) in &lib.exports { combined.insert(k.clone(), *v); } }
+    // Flat namespace: the executable's own exports are visible to its binds
+    // (e.g. weak ABI-tagged inline definitions emitted by libc++ headers).
+    for (name, addr) in darwulator_loader::parse_exports(file, &m)? {
+        combined.insert(name, m.base + slide + addr);
+    }
+    for (name, value) in darwulator_loader::take_absolute_exports() {
+        combined.insert(name, value);
+    }
     let host_syms = collect_host_symbols(h, file, &m)?;
     let res = |name: &str| -> Option<u64> {
         if let Some(&a) = host_syms.get(name) { return Some(a); }
