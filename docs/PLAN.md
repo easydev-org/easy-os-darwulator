@@ -5139,3 +5139,9 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - `Metal.swift`：按 Metal 头文件（`MTLPixelFormat.h`/`MTLVertexDescriptor.h`/`MTLRenderPipeline.h`/`MTLLibrary.h`/`MTLSampler.h`/`MTLRenderPass.h`）补齐 7 个枚举的 166 个缺失 case：`MTLPixelFormat`（123，含 ASTC/BC/EAC/PVRTC 压缩格式）、`MTLVertexFormat`（33）、`MTLBlendFactor`（2）、`MTLFunctionType`（2：`mesh`/`object`）、`MTLSamplerAddressMode`（2）、`MTLStoreAction`（2）、`MTLVertexStepFunction`（2：`perPatch`/`perPatchControlPoint`）。
 - Conformance：**Metal 89.1%（3,151/3,535，apple-only 384，drifts 0）**；CoreGraphics 88.5%、CoreText 88.5%、QuartzCore 87.4%、AppKit 99.1%、UserNotifications 98.9%、OSLog/UTI/Foundation/Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **99.1%（119,024/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 53,696 符号。
+
+## P27.26 — 剩余初始化器补齐（CoreGraphics 92.3%、QuartzCore 91.9%、Metal 90.6%、CoreText 94.5%，TOTAL 99.3%）
+
+- 新增 `CoreGraphicsInitsP34.swift`（73 个）、`CoreTextInitsP34.swift`（157 个）、`QuartzCoreInitsP34.swift`（35 个）、`MetalInitsP34.swift`（57 个）、`AppKitSurfaceP33.swift`（`NSImage.init(imageLiteralResourceName:)`）：补齐各模块剩余的非 `init(coder:)`/`init(frame:)` 初始化器（struct 成员初始化器、class 便利初始化器）。
+- Conformance：**CoreText 94.5%（2,458/2,600，apple-only 142，drifts 0）**；CoreGraphics 92.3%（1,784/1,933，apple-only 149，drifts 0）；QuartzCore 91.9%（694/755，apple-only 61，drifts 0）；Metal 90.6%（3,203/3,535，apple-only 332，drifts 0）；AppKit 99.1%（14,010/14,135，apple-only 125，drifts 0）；UserNotifications 98.9%；OSLog/UTI/Foundation/Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **99.3%（119,341/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 54,019 符号。

@@ -114493,6 +114493,15 @@
     "iChatTheaterTemplateName"
    ]
   },
+  "s:6AppKit7NSImageC24imageLiteralResourceNameACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(imageLiteralResourceName name: String)",
+   "title": [
+    "NSImage",
+    "init(imageLiteralResourceName:)"
+   ]
+  },
   "s:6AppKit7NSImageC24imageUnfilteredFileTypesSaySSGyFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -151350,6 +151359,15 @@
     "hash(into:)"
    ]
   },
+  "s:12CoreGraphics10CGFunctionC4info15domainDimension0E005rangeF00G09callbacksACSgSvSg_SiSPyAA7CGFloatVGSgSiAOSPyAA0C9CallbacksVGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(info: UnsafeMutableRawPointer?, domainDimension: Int, domain: UnsafePointer<CGFloat>?, rangeDimension: Int, range: UnsafePointer<CGFloat>?, callbacks: UnsafePointer<CGFunctionCallbacks>)",
+   "title": [
+    "CGFunction",
+    "init(info:domainDimension:domain:rangeDimension:range:callbacks:)"
+   ]
+  },
   "s:12CoreGraphics10CGFunctionC6typeIDSuvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -151366,6 +151384,15 @@
    "title": [
     "CGFunction",
     "hashValue"
+   ]
+  },
+  "s:12CoreGraphics10CGGradientC10colorSpace0D10Components9locations5countACSgAA07CGColorE0C_SPyAA7CGFloatVGAMSgSitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(colorSpace space: CGColorSpace, colorComponents components: UnsafePointer<CGFloat>, locations: UnsafePointer<CGFloat>?, count: Int)",
+   "title": [
+    "CGGradient",
+    "init(colorSpace:colorComponents:locations:count:)"
    ]
   },
   "s:12CoreGraphics10CGGradientC10colorSpaceAA07CGColorE0CSgvp": {
@@ -152041,6 +152068,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:12CoreGraphics12CGBitmapInfoV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGBitmapInfo",
+    "init(rawValue:)"
+   ]
+  },
   "s:12CoreGraphics12CGBitmapInfoV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -152066,6 +152102,33 @@
    "title": [
     "CGBitmapInfo",
     "init()"
+   ]
+  },
+  "s:12CoreGraphics12CGColorSpaceC011indexedBaseD04last10colorTableACSgAC_SiSPys5UInt8VGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(indexedBaseSpace baseSpace: CGColorSpace, last lastIndex: Int, colorTable: UnsafePointer<UInt8>)",
+   "title": [
+    "CGColorSpace",
+    "init(indexedBaseSpace:last:colorTable:)"
+   ]
+  },
+  "s:12CoreGraphics12CGColorSpaceC011patternBaseD0ACSgAE_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(patternBaseSpace baseSpace: CGColorSpace?)",
+   "title": [
+    "CGColorSpace",
+    "init(patternBaseSpace:)"
+   ]
+  },
+  "s:12CoreGraphics12CGColorSpaceC013platformColorD3RefACSgSV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(platformColorSpaceRef ref: UnsafeRawPointer)",
+   "title": [
+    "CGColorSpace",
+    "init(platformColorSpaceRef:)"
    ]
   },
   "s:12CoreGraphics12CGColorSpaceC09baseColorD0ACSgvp": {
@@ -152284,6 +152347,24 @@
     "itur_2100_HLG"
    ]
   },
+  "s:12CoreGraphics12CGColorSpaceC13labWhitePoint05blackG05rangeACSgSPyAA7CGFloatVG_AJSgAKtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(labWhitePoint whitePoint: UnsafePointer<CGFloat>, blackPoint: UnsafePointer<CGFloat>?, range: UnsafePointer<CGFloat>?)",
+   "title": [
+    "CGColorSpace",
+    "init(labWhitePoint:blackPoint:range:)"
+   ]
+  },
+  "s:12CoreGraphics12CGColorSpaceC14iccProfileDataACSg10Foundation6NSDataC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(iccProfileData data: CFData)",
+   "title": [
+    "CGColorSpace",
+    "init(iccProfileData:)"
+   ]
+  },
   "s:12CoreGraphics12CGColorSpaceC14isWideGamutRGBSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -152374,6 +152455,15 @@
     "itur_2020_PQ_EOTF"
    ]
   },
+  "s:12CoreGraphics12CGColorSpaceC17propertyListPlistACSgyXl_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(propertyListPlist plist: CFPropertyList)",
+   "title": [
+    "CGColorSpace",
+    "init(propertyListPlist:)"
+   ]
+  },
   "s:12CoreGraphics12CGColorSpaceC18extendedLinearGray10Foundation8NSStringCvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -152410,6 +152500,15 @@
     "genericGrayGamma2_2"
    ]
   },
+  "s:12CoreGraphics12CGColorSpaceC19iccBasedNComponents5range7profile9alternateACSgSi_SPyAA7CGFloatVGSgAA14CGDataProviderCAHtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(iccBasedNComponents nComponents: Int, range: UnsafePointer<CGFloat>?, profile: CGDataProvider, alternate: CGColorSpace?)",
+   "title": [
+    "CGColorSpace",
+    "init(iccBasedNComponents:range:profile:alternate:)"
+   ]
+  },
   "s:12CoreGraphics12CGColorSpaceC19itur_2020_sRGBGamma10Foundation8NSStringCvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -152417,6 +152516,15 @@
    "title": [
     "CGColorSpace",
     "itur_2020_sRGBGamma"
+   ]
+  },
+  "s:12CoreGraphics12CGColorSpaceC23calibratedRGBWhitePoint05blackG05gamma6matrixACSgSPyAA7CGFloatVG_AKSgA2Ltcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(calibratedRGBWhitePoint whitePoint: UnsafePointer<CGFloat>, blackPoint: UnsafePointer<CGFloat>?, gamma: UnsafePointer<CGFloat>?, matrix: UnsafePointer<CGFloat>?)",
+   "title": [
+    "CGColorSpace",
+    "init(calibratedRGBWhitePoint:blackPoint:gamma:matrix:)"
    ]
   },
   "s:12CoreGraphics12CGColorSpaceC23extendedLinearDisplayP310Foundation8NSStringCvpZ": {
@@ -152435,6 +152543,15 @@
    "title": [
     "CGColorSpace",
     "extendedLinearITUR_2020"
+   ]
+  },
+  "s:12CoreGraphics12CGColorSpaceC24calibratedGrayWhitePoint05blackH05gammaACSgSPyAA7CGFloatVG_AJSgAItcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(calibratedGrayWhitePoint whitePoint: UnsafePointer<CGFloat>, blackPoint: UnsafePointer<CGFloat>?, gamma: CGFloat)",
+   "title": [
+    "CGColorSpace",
+    "init(calibratedGrayWhitePoint:blackPoint:gamma:)"
    ]
   },
   "s:12CoreGraphics12CGColorSpaceC4hash4intoys6HasherVz_tF": {
@@ -152516,6 +152633,15 @@
    "title": [
     "CGColorSpace",
     "iccData"
+   ]
+  },
+  "s:12CoreGraphics12CGColorSpaceC7iccDataACSgyXl_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(iccData data: CFTypeRef)",
+   "title": [
+    "CGColorSpace",
+    "init(iccData:)"
    ]
   },
   "s:12CoreGraphics12CGColorSpaceC7rommrgb10Foundation8NSStringCvpZ": {
@@ -153415,6 +153541,15 @@
     "maskHelp"
    ]
   },
+  "s:12CoreGraphics12CGEventFlagsV8rawValueACs6UInt64V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt64)",
+   "title": [
+    "CGEventFlags",
+    "init(rawValue:)"
+   ]
+  },
   "s:12CoreGraphics12CGEventFlagsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -154052,6 +154187,15 @@
     "CGDeviceColor"
    ]
   },
+  "s:12CoreGraphics13CGDeviceColorV3red5green4blueACSf_S2ftcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(red: Float, green: Float, blue: Float)",
+   "title": [
+    "CGDeviceColor",
+    "init(red:green:blue:)"
+   ]
+  },
   "s:12CoreGraphics13CGDeviceColorV3redSfvp": {
    "access": "public",
    "kind": "swift.property",
@@ -154329,6 +154473,15 @@
     "hash(into:)"
    ]
   },
+  "s:12CoreGraphics13CGEventSourceC5eventACSgAA0C0CSg_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(event: CGEvent?)",
+   "title": [
+    "CGEventSource",
+    "init(event:)"
+   ]
+  },
   "s:12CoreGraphics13CGEventSourceC6typeIDSuvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -154336,6 +154489,15 @@
    "title": [
     "CGEventSource",
     "typeID"
+   ]
+  },
+  "s:12CoreGraphics13CGEventSourceC7stateIDACSgAA0cd5StateF0O_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(stateID: CGEventSourceStateID)",
+   "title": [
+    "CGEventSource",
+    "init(stateID:)"
    ]
   },
   "s:12CoreGraphics13CGEventSourceC8keyState_0E0SbAA0cdF2IDO_s6UInt16VtFZ": {
@@ -155027,6 +155189,15 @@
     "hashValue"
    ]
   },
+  "s:12CoreGraphics13CGPDFDocumentCyACSg10Foundation5NSURLCcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(_ url: CFURL)",
+   "title": [
+    "CGPDFDocument",
+    "init(_:)"
+   ]
+  },
   "s:12CoreGraphics13CGPSConverterC12isConvertingSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -155043,6 +155214,15 @@
    "title": [
     "CGPSConverter",
     "hash(into:)"
+   ]
+  },
+  "s:12CoreGraphics13CGPSConverterC4info9callbacks7optionsACSgSvSg_SPyAA0C9CallbacksVG10Foundation12NSDictionaryCSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(info: UnsafeMutableRawPointer?, callbacks: UnsafePointer<CGPSConverterCallbacks>, options: CFDictionary?)",
+   "title": [
+    "CGPSConverter",
+    "init(info:callbacks:options:)"
    ]
   },
   "s:12CoreGraphics13CGPSConverterC5abortSbyF": {
@@ -155407,6 +155587,15 @@
     "CFTimeInterval"
    ]
   },
+  "s:12CoreGraphics14CGDataConsumerC3urlACSg10Foundation5NSURLC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(url: CFURL)",
+   "title": [
+    "CGDataConsumer",
+    "init(url:)"
+   ]
+  },
   "s:12CoreGraphics14CGDataConsumerC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -155414,6 +155603,15 @@
    "title": [
     "CGDataConsumer",
     "hash(into:)"
+   ]
+  },
+  "s:12CoreGraphics14CGDataConsumerC4info4cbksACSgSvSg_SPyAA0cD9CallbacksVGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(info: UnsafeMutableRawPointer?, cbks: UnsafePointer<CGDataConsumerCallbacks>)",
+   "title": [
+    "CGDataConsumer",
+    "init(info:cbks:)"
    ]
   },
   "s:12CoreGraphics14CGDataConsumerC6typeIDSuvpZ": {
@@ -155434,6 +155632,33 @@
     "hashValue"
    ]
   },
+  "s:12CoreGraphics14CGDataProviderC10directInfo4size9callbacksACSgSvSg_s5Int64VSPyAA0cD15DirectCallbacksVGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(directInfo info: UnsafeMutableRawPointer?, size: off_t, callbacks: UnsafePointer<CGDataProviderDirectCallbacks>)",
+   "title": [
+    "CGDataProvider",
+    "init(directInfo:size:callbacks:)"
+   ]
+  },
+  "s:12CoreGraphics14CGDataProviderC14sequentialInfo9callbacksACSgSvSg_SPyAA0cD19SequentialCallbacksVGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(sequentialInfo info: UnsafeMutableRawPointer?, callbacks: UnsafePointer<CGDataProviderSequentialCallbacks>)",
+   "title": [
+    "CGDataProvider",
+    "init(sequentialInfo:callbacks:)"
+   ]
+  },
+  "s:12CoreGraphics14CGDataProviderC3urlACSg10Foundation5NSURLC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(url: CFURL)",
+   "title": [
+    "CGDataProvider",
+    "init(url:)"
+   ]
+  },
   "s:12CoreGraphics14CGDataProviderC4data10Foundation6NSDataCSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -155441,6 +155666,15 @@
    "title": [
     "CGDataProvider",
     "data"
+   ]
+  },
+  "s:12CoreGraphics14CGDataProviderC4dataACSg10Foundation6NSDataC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(data: CFData)",
+   "title": [
+    "CGDataProvider",
+    "init(data:)"
    ]
   },
   "s:12CoreGraphics14CGDataProviderC4hash4intoys6HasherVz_tF": {
@@ -155468,6 +155702,24 @@
    "title": [
     "CGDataProvider",
     "typeID"
+   ]
+  },
+  "s:12CoreGraphics14CGDataProviderC8dataInfo0E04size11releaseDataACSgSvSg_SVSiyAI_SVSitXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(dataInfo info: UnsafeMutableRawPointer?, data: UnsafeRawPointer, size: Int, releaseData: (UnsafeMutableRawPointer?, UnsafeRawPointer, Int) -> Void)",
+   "title": [
+    "CGDataProvider",
+    "init(dataInfo:data:size:releaseData:)"
+   ]
+  },
+  "s:12CoreGraphics14CGDataProviderC8filenameACSgSPys4Int8VG_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(filename: UnsafePointer<CChar>)",
+   "title": [
+    "CGDataProvider",
+    "init(filename:)"
    ]
   },
   "s:12CoreGraphics14CGDataProviderC9hashValueSivp": {
@@ -156278,6 +156530,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:12CoreGraphics16CGCaptureOptionsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGCaptureOptions",
+    "init(rawValue:)"
+   ]
+  },
   "s:12CoreGraphics16CGCaptureOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -156512,6 +156773,15 @@
    "title": [
     "CGPDFTagProperty",
     "hash(into:)"
+   ]
+  },
+  "s:12CoreGraphics16CGPDFTagPropertyV8rawValueAC10Foundation8NSStringC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: CFString)",
+   "title": [
+    "CGPDFTagProperty",
+    "init(rawValue:)"
    ]
   },
   "s:12CoreGraphics16CGPDFTagPropertyV9hashValueSivp": {
@@ -156887,6 +157157,15 @@
     "intent"
    ]
   },
+  "s:12CoreGraphics17CGColorDataFormatV7version15colorspace_info07bitmap_H018bits_per_component06bytes_K4_row6intent6decodeACs6UInt32V_s9UnmanagedVyyXlGSgAA12CGBitmapInfoVS2iAA0C15RenderingIntentOSpyAA7CGFloatVGSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: UInt32, colorspace_info: Unmanaged<CFTypeRef>!, bitmap_info: CGBitmapInfo, bits_per_component: Int, bytes_per_row: Int, intent: CGColorRenderingIntent, decode: UnsafeMutablePointer<CGFloat>!)",
+   "title": [
+    "CGColorDataFormat",
+    "init(version:colorspace_info:bitmap_info:bits_per_component:bytes_per_row:intent:decode:)"
+   ]
+  },
   "s:12CoreGraphics17CGColorDataFormatV7versions6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -157191,6 +157470,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:12CoreGraphics17CGConfigureOptionV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGConfigureOption",
+    "init(rawValue:)"
+   ]
+  },
   "s:12CoreGraphics17CGConfigureOptionV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -157425,6 +157713,15 @@
    "title": [
     "CGEventFilterMask",
     "isSubset(of:)"
+   ]
+  },
+  "s:12CoreGraphics17CGEventFilterMaskV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGEventFilterMask",
+    "init(rawValue:)"
    ]
   },
   "s:12CoreGraphics17CGEventFilterMaskV8subtractyyACF": {
@@ -157995,6 +158292,15 @@
     "releaseInfo"
    ]
   },
+  "s:12CoreGraphics18CGPatternCallbacksV7version11drawPattern11releaseInfoACs6UInt32V_ySvSg_AA9CGContextCtcSgyAIcSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: UInt32, drawPattern: CGPatternDrawPatternCallback?, releaseInfo: CGPatternReleaseInfoCallback?)",
+   "title": [
+    "CGPatternCallbacks",
+    "init(version:drawPattern:releaseInfo:)"
+   ]
+  },
   "s:12CoreGraphics18CGPatternCallbacksV7versions6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -158206,6 +158512,15 @@
    "title": [
     "CGWindowListOption",
     "isSubset(of:)"
+   ]
+  },
+  "s:12CoreGraphics18CGWindowListOptionV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGWindowListOption",
+    "init(rawValue:)"
    ]
   },
   "s:12CoreGraphics18CGWindowListOptionV8subtractyyACF": {
@@ -158496,6 +158811,15 @@
    "title": [
     "CGFunctionCallbacks",
     "releaseInfo"
+   ]
+  },
+  "s:12CoreGraphics19CGFunctionCallbacksV7version8evaluate11releaseInfoACs6UInt32V_ySvSg_SPyAA7CGFloatVGSpyAKGtcSgyAIcSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: UInt32, evaluate: CGFunctionEvaluateCallback?, releaseInfo: CGFunctionReleaseInfoCallback?)",
+   "title": [
+    "CGFunctionCallbacks",
+    "init(version:evaluate:releaseInfo:)"
    ]
   },
   "s:12CoreGraphics19CGFunctionCallbacksV7versions6UInt32Vvp": {
@@ -158885,6 +159209,15 @@
    "title": [
     "CGWindowImageOption",
     "isSubset(of:)"
+   ]
+  },
+  "s:12CoreGraphics19CGWindowImageOptionV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGWindowImageOption",
+    "init(rawValue:)"
    ]
   },
   "s:12CoreGraphics19CGWindowImageOptionV8subtractyyACF": {
@@ -159384,6 +159717,24 @@
    "sig": "func CGBitmapContextCreate(_ data: UnsafeMutableRawPointer?, _ width: Int, _ height: Int, _ bitsPerComponent: Int, _ bytesPerRow: Int, _ space: CGColorSpace?, _ bitmapInfo: UInt32) -> CGContext?",
    "title": [
     "CGBitmapContextCreate(_:_:_:_:_:_:_:)"
+   ]
+  },
+  "s:12CoreGraphics21CGColorConversionInfoC10optionsSrc3dst0F0ACSgAA0C5SpaceC_AI10Foundation12NSDictionaryCSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(optionsSrc src: CGColorSpace, dst: CGColorSpace, options: CFDictionary?)",
+   "title": [
+    "CGColorConversionInfo",
+    "init(optionsSrc:dst:options:)"
+   ]
+  },
+  "s:12CoreGraphics21CGColorConversionInfoC3src3dstACSgAA0C5SpaceC_AHtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(src: CGColorSpace, dst: CGColorSpace)",
+   "title": [
+    "CGColorConversionInfo",
+    "init(src:dst:)"
    ]
   },
   "s:12CoreGraphics21CGColorConversionInfoC4hash4intoys6HasherVz_tF": {
@@ -160398,6 +160749,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:12CoreGraphics22CGPDFAccessPermissionsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGPDFAccessPermissions",
+    "init(rawValue:)"
+   ]
+  },
   "s:12CoreGraphics22CGPDFAccessPermissionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -160525,6 +160885,15 @@
    "title": [
     "CGPSConverterCallbacks",
     "endPage"
+   ]
+  },
+  "s:12CoreGraphics22CGPSConverterCallbacksV7version13beginDocument03endG00F4Page0hI012noteProgress0J7Message11releaseInfoACs6UInt32V_ySvSgcSgyAN_SbtcSgyAN_Si10Foundation12NSDictionaryCtcSgAtOyAN_AQ8NSStringCtcSgAOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: UInt32, beginDocument: CGPSConverterBeginDocumentCallback?, endDocument: CGPSConverterEndDocumentCallback?, beginPage: CGPSConverterBeginPageCallback?, endPage: CGPSConverterEndPageCallback?, noteProgress: CGPSConverterProgressCallback?, noteMessage: CGPSConverterMessageCallback?, releaseInfo: CGPSConverterReleaseInfoCallback?)",
+   "title": [
+    "CGPSConverterCallbacks",
+    "init(version:beginDocument:endDocument:beginPage:endPage:noteProgress:noteMessage:releaseInfo:)"
    ]
   },
   "s:12CoreGraphics22CGPSConverterCallbacksV7versions6UInt32Vvp": {
@@ -160665,6 +161034,15 @@
    "title": [
     "CGDataConsumerCallbacks",
     "releaseConsumer"
+   ]
+  },
+  "s:12CoreGraphics23CGDataConsumerCallbacksV8putBytes07releaseD0ACSiSvSg_SVSitcSg_yAFcSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(putBytes: CGDataConsumerPutBytesCallback?, releaseConsumer: CGDataConsumerReleaseInfoCallback?)",
+   "title": [
+    "CGDataConsumerCallbacks",
+    "init(putBytes:releaseConsumer:)"
    ]
   },
   "s:12CoreGraphics23CGDataConsumerCallbacksV8putBytesSiSvSg_SVSitcSgvp": {
@@ -160826,6 +161204,15 @@
    "sig": "struct CGScreenUpdateMoveDelta",
    "title": [
     "CGScreenUpdateMoveDelta"
+   ]
+  },
+  "s:12CoreGraphics23CGScreenUpdateMoveDeltaV2dX2dYACs5Int32V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(dX: Int32, dY: Int32)",
+   "title": [
+    "CGScreenUpdateMoveDelta",
+    "init(dX:dY:)"
    ]
   },
   "s:12CoreGraphics23CGScreenUpdateMoveDeltaV2dXs5Int32Vvp": {
@@ -161014,6 +161401,15 @@
    "title": [
     "CGScreenUpdateOperation",
     "isSubset(of:)"
+   ]
+  },
+  "s:12CoreGraphics23CGScreenUpdateOperationV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGScreenUpdateOperation",
+    "init(rawValue:)"
    ]
   },
   "s:12CoreGraphics23CGScreenUpdateOperationV8subtractyyACF": {
@@ -161249,6 +161645,15 @@
    "title": [
     "CGGradientDrawingOptions",
     "isSubset(of:)"
+   ]
+  },
+  "s:12CoreGraphics24CGGradientDrawingOptionsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGGradientDrawingOptions",
+    "init(rawValue:)"
    ]
   },
   "s:12CoreGraphics24CGGradientDrawingOptionsV8subtractyyACF": {
@@ -162046,6 +162451,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:12CoreGraphics27CGDisplayChangeSummaryFlagsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "init(rawValue:)"
+   ]
+  },
   "s:12CoreGraphics27CGDisplayChangeSummaryFlagsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -162380,6 +162794,15 @@
    "title": [
     "CGDataProviderDirectCallbacks",
     "releaseBytePointer"
+   ]
+  },
+  "s:12CoreGraphics29CGDataProviderDirectCallbacksV7version14getBytePointer07releaseiJ00H15BytesAtPosition0K4InfoACs6UInt32V_SVSgSvSgcSgyAL_SVtcSgSiAL_Svs5Int64VSitcSgyALcSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: UInt32, getBytePointer: CGDataProviderGetBytePointerCallback?, releaseBytePointer: CGDataProviderReleaseBytePointerCallback?, getBytesAtPosition: CGDataProviderGetBytesAtPositionCallback?, releaseInfo: CGDataProviderReleaseInfoCallback?)",
+   "title": [
+    "CGDataProviderDirectCallbacks",
+    "init(version:getBytePointer:releaseBytePointer:getBytesAtPosition:releaseInfo:)"
    ]
   },
   "s:12CoreGraphics29CGDataProviderDirectCallbacksV7versions6UInt32Vvp": {
@@ -162905,6 +163328,15 @@
    "title": [
     "CGDataProviderSequentialCallbacks",
     "rewind"
+   ]
+  },
+  "s:12CoreGraphics33CGDataProviderSequentialCallbacksV7version8getBytes11skipForward6rewind11releaseInfoACs6UInt32V_SiSvSg_SvSitcSgs5Int64VAK_ANtcSgyAKcSgAPtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: UInt32, getBytes: CGDataProviderGetBytesCallback?, skipForward: CGDataProviderSkipForwardCallback?, rewind: CGDataProviderRewindCallback?, releaseInfo: CGDataProviderReleaseInfoCallback?)",
+   "title": [
+    "CGDataProviderSequentialCallbacks",
+    "init(version:getBytes:skipForward:rewind:releaseInfo:)"
    ]
   },
   "s:12CoreGraphics33CGDataProviderSequentialCallbacksV7versions6UInt32Vvp": {
@@ -163844,6 +164276,15 @@
     "tableTags"
    ]
   },
+  "s:12CoreGraphics6CGFontCyACSg10Foundation8NSStringCcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(_ name: CFString)",
+   "title": [
+    "CGFont",
+    "init(_:)"
+   ]
+  },
   "s:12CoreGraphics6CGPathC": {
    "access": "public",
    "kind": "swift.class",
@@ -163895,6 +164336,15 @@
    "title": [
     "CGPath",
     "mutableCopy()"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC11roundedRect11cornerWidth0F6Height9transformACSo6CGRectV_AA7CGFloatVAKSPySo17CGAffineTransformVGSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(roundedRect rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat, transform: UnsafePointer<CGAffineTransform>?)",
+   "title": [
+    "CGPath",
+    "init(roundedRect:cornerWidth:cornerHeight:transform:)"
    ]
   },
   "s:12CoreGraphics6CGPathC11subtracting_5usingA2C_AA0C8FillRuleOtF": {
@@ -164041,6 +164491,15 @@
     "hash(into:)"
    ]
   },
+  "s:12CoreGraphics6CGPathC4rect9transformACSo6CGRectV_SPySo17CGAffineTransformVGSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(rect: CGRect, transform: UnsafePointer<CGAffineTransform>?)",
+   "title": [
+    "CGPath",
+    "init(rect:transform:)"
+   ]
+  },
   "s:12CoreGraphics6CGPathC5apply4info8functionySvSg_yAG_SPyAA0C7ElementVGtXEtF": {
    "access": "public",
    "kind": "swift.method",
@@ -164142,6 +164601,15 @@
     "elements"
    ]
   },
+  "s:12CoreGraphics6CGPathC9ellipseIn9transformACSo6CGRectV_SPySo17CGAffineTransformVGSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(ellipseIn rect: CGRect, transform: UnsafePointer<CGAffineTransform>?)",
+   "title": [
+    "CGPath",
+    "init(ellipseIn:transform:)"
+   ]
+  },
   "s:12CoreGraphics6CGPathC9flattened9thresholdAcA7CGFloatV_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -164218,6 +164686,24 @@
     "CFIndex"
    ]
   },
+  "s:12CoreGraphics7CGColorC019genericGrayGamma2_2E05alphaAcA7CGFloatV_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(genericGrayGamma2_2Gray gray: CGFloat, alpha: CGFloat)",
+   "title": [
+    "CGColor",
+    "init(genericGrayGamma2_2Gray:alpha:)"
+   ]
+  },
+  "s:12CoreGraphics7CGColorC10colorSpace10componentsACSgAA0cE0C_SPyAA7CGFloatVGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(colorSpace space: CGColorSpace, components: UnsafePointer<CGFloat>)",
+   "title": [
+    "CGColor",
+    "init(colorSpace:components:)"
+   ]
+  },
   "s:12CoreGraphics7CGColorC10colorSpaceAA0cE0CSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -164243,6 +164729,24 @@
    "title": [
     "CGColor",
     "components"
+   ]
+  },
+  "s:12CoreGraphics7CGColorC12patternSpace0D010componentsACSgAA0cE0C_AA9CGPatternCSPyAA7CGFloatVGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(patternSpace space: CGColorSpace, pattern: CGPattern, components: UnsafePointer<CGFloat>)",
+   "title": [
+    "CGColor",
+    "init(patternSpace:pattern:components:)"
+   ]
+  },
+  "s:12CoreGraphics7CGColorC15genericCMYKCyan7magenta6yellow5black5alphaAcA7CGFloatV_A4Jtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(genericCMYKCyan cyan: CGFloat, magenta: CGFloat, yellow: CGFloat, black: CGFloat, alpha: CGFloat)",
+   "title": [
+    "CGColor",
+    "init(genericCMYKCyan:magenta:yellow:black:alpha:)"
    ]
   },
   "s:12CoreGraphics7CGColorC16componentsString10Foundation8NSStringCyF": {
@@ -164414,6 +164918,15 @@
    "title": [
     "CGColor",
     "pattern"
+   ]
+  },
+  "s:12CoreGraphics7CGColorC7srgbRed5green4blue5alphaAcA7CGFloatV_A3Itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(srgbRed red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat)",
+   "title": [
+    "CGColor",
+    "init(srgbRed:green:blue:alpha:)"
    ]
   },
   "s:12CoreGraphics7CGColorC9converted2to6intent7optionsACSgAA0C5SpaceC_AA0C15RenderingIntentO10Foundation12NSDictionaryCSgtF": {
@@ -164622,6 +165135,15 @@
     "tapCreateForPid(pid:place:options:eventsOfInterest:callback:userInfo:)"
    ]
   },
+  "s:12CoreGraphics7CGEventC16mouseEventSource0D4Type0D14CursorPosition0D6ButtonACSgAA0cF0CSg_AA0cG0OSo7CGPointVAA07CGMouseJ0Otcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(mouseEventSource source: CGEventSource?, mouseType: CGEventType, mouseCursorPosition: CGPoint, mouseButton: CGMouseButton)",
+   "title": [
+    "CGEvent",
+    "init(mouseEventSource:mouseType:mouseCursorPosition:mouseButton:)"
+   ]
+  },
   "s:12CoreGraphics7CGEventC17unflippedLocationSo7CGPointVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -164638,6 +165160,15 @@
    "title": [
     "CGEvent",
     "getDoubleValueField(_:)"
+   ]
+  },
+  "s:12CoreGraphics7CGEventC19keyboardEventSource10virtualKey7keyDownACSgAA0cF0CSg_s6UInt16VSbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(keyboardEventSource source: CGEventSource?, virtualKey: CGKeyCode, keyDown: Bool)",
+   "title": [
+    "CGEvent",
+    "init(keyboardEventSource:virtualKey:keyDown:)"
    ]
   },
   "s:12CoreGraphics7CGEventC19setDoubleValueField_5valueyAA0cG0O_SdtF": {
@@ -164665,6 +165196,15 @@
    "title": [
     "CGEvent",
     "setIntegerValueField(_:value:)"
+   ]
+  },
+  "s:12CoreGraphics7CGEventC23scrollWheelEvent2Source5units10wheelCount6wheel16wheel26wheel3ACSgAA0cG0CSg_AA17CGScrollEventUnitOs6UInt32Vs5Int32VA2Stcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(scrollWheelEvent2Source source: CGEventSource?, units: CGScrollEventUnit, wheelCount: UInt32, wheel1: Int32, wheel2: Int32, wheel3: Int32)",
+   "title": [
+    "CGEvent",
+    "init(scrollWheelEvent2Source:units:wheelCount:wheel1:wheel2:wheel3:)"
    ]
   },
   "s:12CoreGraphics7CGEventC24keyboardGetUnicodeString03maxG6Length06actualgI007unicodeG0ySi_SpySiGSgSpys6UInt16VGSgtF": {
@@ -164737,6 +165277,15 @@
    "title": [
     "CGEvent",
     "flags"
+   ]
+  },
+  "s:12CoreGraphics7CGEventC6sourceACSgAA0C6SourceCSg_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(source: CGEventSource?)",
+   "title": [
+    "CGEvent",
+    "init(source:)"
    ]
   },
   "s:12CoreGraphics7CGEventC6typeIDSuvpZ": {
@@ -165448,6 +165997,24 @@
     "shouldInterpolate"
    ]
   },
+  "s:12CoreGraphics7CGImageC21pngDataProviderSource6decode17shouldInterpolate6intentACSgAA06CGDataF0C_SPyAA7CGFloatVGSgSbAA22CGColorRenderingIntentOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(pngDataProviderSource source: CGDataProvider, decode: UnsafePointer<CGFloat>?, shouldInterpolate: Bool, intent: CGColorRenderingIntent)",
+   "title": [
+    "CGImage",
+    "init(pngDataProviderSource:decode:shouldInterpolate:intent:)"
+   ]
+  },
+  "s:12CoreGraphics7CGImageC22jpegDataProviderSource6decode17shouldInterpolate6intentACSgAA06CGDataF0C_SPyAA7CGFloatVGSgSbAA22CGColorRenderingIntentOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(jpegDataProviderSource source: CGDataProvider, decode: UnsafePointer<CGFloat>?, shouldInterpolate: Bool, intent: CGColorRenderingIntent)",
+   "title": [
+    "CGImage",
+    "init(jpegDataProviderSource:decode:shouldInterpolate:intent:)"
+   ]
+  },
   "s:12CoreGraphics7CGImageC40containsImageSpecificToneMappingMetadataSbvp": {
    "access": "public",
    "kind": "swift.property",
@@ -165509,6 +166076,15 @@
    "title": [
     "CGImage",
     "label"
+   ]
+  },
+  "s:12CoreGraphics7CGImageC5width6height16bitsPerComponent0fG5Pixel05bytesG3Row5space10bitmapInfo8provider6decode17shouldInterpolate6intentACSgSi_S4iAA12CGColorSpaceCAA08CGBitmapN0VAA14CGDataProviderCSPyAA7CGFloatVGSgSbAA0T15RenderingIntentOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(width: Int, height: Int, bitsPerComponent: Int, bitsPerPixel: Int, bytesPerRow: Int, space: CGColorSpace, bitmapInfo: CGBitmapInfo, provider: CGDataProvider, decode: UnsafePointer<CGFloat>?, shouldInterpolate: Bool, intent: CGColorRenderingIntent)",
+   "title": [
+    "CGImage",
+    "init(width:height:bitsPerComponent:bitsPerPixel:bytesPerRow:space:bitmapInfo:provider:decode:shouldInterpolate:intent:)"
    ]
   },
   "s:12CoreGraphics7CGImageC5width6height4rgba5labelACSi_SiSays5UInt8VGSStcfc": {
@@ -165610,6 +166186,15 @@
     "cropping(to:)"
    ]
   },
+  "s:12CoreGraphics7CGImageC8headroom5width6height16bitsPerComponent0gH5Pixel05bytesH3Row5space10bitmapInfo8provider6decode17shouldInterpolate6intentACSgSf_S5iAA12CGColorSpaceCAA08CGBitmapO0VAA14CGDataProviderCSPyAA7CGFloatVGSgSbAA0U15RenderingIntentOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(headroom: Float, width: Int, height: Int, bitsPerComponent: Int, bitsPerPixel: Int, bytesPerRow: Int, space: CGColorSpace, bitmapInfo: CGBitmapInfo, provider: CGDataProvider, decode: UnsafePointer<CGFloat>?, shouldInterpolate: Bool, intent: CGColorRenderingIntent)",
+   "title": [
+    "CGImage",
+    "init(headroom:width:height:bitsPerComponent:bitsPerPixel:bytesPerRow:space:bitmapInfo:provider:decode:shouldInterpolate:intent:)"
+   ]
+  },
   "s:12CoreGraphics7CGImageC9alphaInfoAA0c5AlphaE0Ovp": {
    "access": "public",
    "kind": "swift.property",
@@ -165626,6 +166211,15 @@
    "title": [
     "CGImage",
     "hashValue"
+   ]
+  },
+  "s:12CoreGraphics7CGImageC9maskWidth6height16bitsPerComponent0gH5Pixel05bytesH3Row8provider6decode17shouldInterpolateACSgSi_S4iAA14CGDataProviderCSPyAA7CGFloatVGSgSbtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(maskWidth width: Int, height: Int, bitsPerComponent: Int, bitsPerPixel: Int, bytesPerRow: Int, provider: CGDataProvider, decode: UnsafePointer<CGFloat>?, shouldInterpolate: Bool)",
+   "title": [
+    "CGImage",
+    "init(maskWidth:height:bitsPerComponent:bitsPerPixel:bytesPerRow:provider:decode:shouldInterpolate:)"
    ]
   },
   "s:12CoreGraphics7CGLayerC4hash4intoys6HasherVz_tF": {
@@ -165671,6 +166265,15 @@
    "title": [
     "CGLayer",
     "hashValue"
+   ]
+  },
+  "s:12CoreGraphics7CGLayerC_4size13auxiliaryInfoACSgAA9CGContextC_So6CGSizeV10Foundation12NSDictionaryCSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(_ context: CGContext, size: CGSize, auxiliaryInfo: CFDictionary?)",
+   "title": [
+    "CGLayer",
+    "init(_:size:auxiliaryInfo:)"
    ]
   },
   "s:12CoreGraphics7UniChara": {
@@ -166666,6 +167269,24 @@
     "clip(using:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC4data5width6height16bitsPerComponent05bytesH3Row5space10bitmapInfo15releaseCallback0oN0ACSgSvSg_S4iAA12CGColorSpaceCs6UInt32VyAN_ANtcSgANtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(data: UnsafeMutableRawPointer?, width: Int, height: Int, bitsPerComponent: Int, bytesPerRow: Int, space: CGColorSpace, bitmapInfo: UInt32, releaseCallback: CGBitmapContextReleaseDataCallback?, releaseInfo: UnsafeMutableRawPointer?)",
+   "title": [
+    "CGContext",
+    "init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:releaseCallback:releaseInfo:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC4data5width6height16bitsPerComponent05bytesH3Row5space10bitmapInfoACSgSvSg_S4iAA12CGColorSpaceCs6UInt32Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(data: UnsafeMutableRawPointer?, width: Int, height: Int, bitsPerComponent: Int, bytesPerRow: Int, space: CGColorSpace, bitmapInfo: UInt32)",
+   "title": [
+    "CGContext",
+    "init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC4dataSvSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -167044,6 +167665,15 @@
     "closePDF()"
    ]
   },
+  "s:12CoreGraphics9CGContextC8consumer8mediaBox_ACSgAA14CGDataConsumerC_SPySo6CGRectVGSg10Foundation12NSDictionaryCSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(consumer: CGDataConsumer, mediaBox: UnsafePointer<CGRect>?, _ auxiliaryInfo: CFDictionary?)",
+   "title": [
+    "CGContext",
+    "init(consumer:mediaBox:_:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC8drawPath5usingySo17CGPathDrawingModeV_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -167224,6 +167854,15 @@
     "setShadow(offset:blur:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC_8mediaBox_ACSg10Foundation5NSURLC_SPySo6CGRectVGSgAF12NSDictionaryCSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(_ url: CFURL, mediaBox: UnsafePointer<CGRect>?, _ auxiliaryInfo: CFDictionary?)",
+   "title": [
+    "CGContext",
+    "init(_:mediaBox:_:)"
+   ]
+  },
   "s:12CoreGraphics9CGKeyCodea": {
    "access": "public",
    "kind": "swift.typealias",
@@ -167330,6 +167969,15 @@
     "hash(into:)"
    ]
   },
+  "s:12CoreGraphics9CGPatternC4info6bounds6matrix5xStep01yG06tiling9isColored9callbacksACSgSvSg_So6CGRectVSo17CGAffineTransformVAA7CGFloatVAsA0C6TilingOSbSPyAA0C9CallbacksVGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(info: UnsafeMutableRawPointer?, bounds: CGRect, matrix: CGAffineTransform, xStep: CGFloat, yStep: CGFloat, tiling: CGPatternTiling, isColored: Bool, callbacks: UnsafePointer<CGPatternCallbacks>)",
+   "title": [
+    "CGPattern",
+    "init(info:bounds:matrix:xStep:yStep:tiling:isColored:callbacks:)"
+   ]
+  },
   "s:12CoreGraphics9CGPatternC4tileAA7CGImageCSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -167373,6 +168021,24 @@
    "title": [
     "CGPattern",
     "hashValue"
+   ]
+  },
+  "s:12CoreGraphics9CGShadingC10axialSpace5start3end8function11extendStart0I3EndACSgAA07CGColorE0C_So7CGPointVAnA10CGFunctionCS2btcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(axialSpace space: CGColorSpace, start: CGPoint, end: CGPoint, function: CGFunction, extendStart: Bool, extendEnd: Bool)",
+   "title": [
+    "CGShading",
+    "init(axialSpace:start:end:function:extendStart:extendEnd:)"
+   ]
+  },
+  "s:12CoreGraphics9CGShadingC11radialSpace5start0F6Radius3end0hG08function11extendStart0J3EndACSgAA07CGColorE0C_So7CGPointVAA7CGFloatVAprA10CGFunctionCS2btcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(radialSpace space: CGColorSpace, start: CGPoint, startRadius: CGFloat, end: CGPoint, endRadius: CGFloat, function: CGFunction, extendStart: Bool, extendEnd: Bool)",
+   "title": [
+    "CGShading",
+    "init(radialSpace:start:startRadius:end:endRadius:function:extendStart:extendEnd:)"
    ]
   },
   "s:12CoreGraphics9CGShadingC11startRadiusAA7CGFloatVvp": {
@@ -168398,6 +169064,15 @@
     "lookup"
    ]
   },
+  "s:8CoreText10ALMXHeaderV7Version5Flags8NMasters10FirstGlyph04LastH06lookupACs5Int32V_s6UInt16VA3mA15SFNTLookupTableVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(Version: Fixed, Flags: UInt16, NMasters: UInt16, FirstGlyph: UInt16, LastGlyph: UInt16, lookup: SFNTLookupTable)",
+   "title": [
+    "ALMXHeader",
+    "init(Version:Flags:NMasters:FirstGlyph:LastGlyph:lookup:)"
+   ]
+  },
   "s:8CoreText10ALMXHeaderV8NMasterss6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -168500,6 +169175,15 @@
     "lookup"
    ]
   },
+  "s:8CoreText10ROTAHeaderV7Version5Flags8NMasters10FirstGlyph04LastH06lookupACs5Int32V_s6UInt16VA3mA15SFNTLookupTableVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(Version: Fixed, Flags: UInt16, NMasters: UInt16, FirstGlyph: UInt16, LastGlyph: UInt16, lookup: SFNTLookupTable)",
+   "title": [
+    "ROTAHeader",
+    "init(Version:Flags:NMasters:FirstGlyph:LastGlyph:lookup:)"
+   ]
+  },
   "s:8CoreText10ROTAHeaderV8NMasterss6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -168553,6 +169237,15 @@
     "offset1"
    ]
   },
+  "s:8CoreText10STEntryOneV8newState5flags7offset1ACs6UInt16V_A2Htcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(newState: UInt16, flags: UInt16, offset1: UInt16)",
+   "title": [
+    "STEntryOne",
+    "init(newState:flags:offset1:)"
+   ]
+  },
   "s:8CoreText10STEntryOneV8newStates6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -168604,6 +169297,15 @@
    "title": [
     "STEntryTwo",
     "offset2"
+   ]
+  },
+  "s:8CoreText10STEntryTwoV8newState5flags7offset17offset2ACs6UInt16V_A3Itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(newState: UInt16, flags: UInt16, offset1: UInt16, offset2: UInt16)",
+   "title": [
+    "STEntryTwo",
+    "init(newState:flags:offset1:offset2:)"
    ]
   },
   "s:8CoreText10STEntryTwoV8newStates6UInt16Vvp": {
@@ -168694,6 +169396,15 @@
    "sig": "struct AnchorPoint",
    "title": [
     "AnchorPoint"
+   ]
+  },
+  "s:8CoreText11AnchorPointV1x1yACs5Int16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(x: Int16, y: Int16)",
+   "title": [
+    "AnchorPoint",
+    "init(x:y:)"
    ]
   },
   "s:8CoreText11AnchorPointV1xs5Int16Vvp": {
@@ -168818,6 +169529,15 @@
     "CTRunStatus"
    ]
   },
+  "s:8CoreText11CTRunStatusV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CTRunStatus",
+    "init(rawValue:)"
+   ]
+  },
   "s:8CoreText11CTRunStatusVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -168842,6 +169562,15 @@
    "title": [
     "STEntryZero",
     "flags"
+   ]
+  },
+  "s:8CoreText11STEntryZeroV8newState5flagsACs6UInt16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(newState: UInt16, flags: UInt16)",
+   "title": [
+    "STEntryZero",
+    "init(newState:flags:)"
    ]
   },
   "s:8CoreText11STEntryZeroV8newStates6UInt16Vvp": {
@@ -168886,6 +169615,15 @@
    "title": [
     "STXEntryOne",
     "index1"
+   ]
+  },
+  "s:8CoreText11STXEntryOneV8newState5flags6index1ACs6UInt16V_A2Htcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(newState: STXStateIndex, flags: UInt16, index1: UInt16)",
+   "title": [
+    "STXEntryOne",
+    "init(newState:flags:index1:)"
    ]
   },
   "s:8CoreText11STXEntryOneV8newStates6UInt16Vvp": {
@@ -168939,6 +169677,15 @@
    "title": [
     "STXEntryTwo",
     "index2"
+   ]
+  },
+  "s:8CoreText11STXEntryTwoV8newState5flags6index16index2ACs6UInt16V_A3Itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(newState: STXStateIndex, flags: UInt16, index1: UInt16, index2: UInt16)",
+   "title": [
+    "STXEntryTwo",
+    "init(newState:flags:index1:index2:)"
    ]
   },
   "s:8CoreText11STXEntryTwoV8newStates6UInt16Vvp": {
@@ -169166,6 +169913,15 @@
     "JustPCAction"
    ]
   },
+  "s:8CoreText12JustPCActionV11actionCount7actionsACs6UInt32V_AA0cD9SubrecordVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(actionCount: UInt32, actions: JustPCActionSubrecord)",
+   "title": [
+    "JustPCAction",
+    "init(actionCount:actions:)"
+   ]
+  },
   "s:8CoreText12JustPCActionV11actionCounts6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -169217,6 +169973,15 @@
    "title": [
     "MortSubtable",
     "flags"
+   ]
+  },
+  "s:8CoreText12MortSubtableV6length8coverage5flags1uACs6UInt16V_AIs6UInt32VAA0c8SpecificD0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(length: UInt16, coverage: UInt16, flags: MortSubtableMaskFlags, u: MortSpecificSubtable)",
+   "title": [
+    "MortSubtable",
+    "init(length:coverage:flags:u:)"
    ]
   },
   "s:8CoreText12MortSubtableV6lengths6UInt16Vvp": {
@@ -169272,6 +170037,15 @@
     "flags"
    ]
   },
+  "s:8CoreText12MorxSubtableV6length8coverage5flags1uACs6UInt32V_A2iA0c8SpecificD0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(length: UInt32, coverage: UInt32, flags: MortSubtableMaskFlags, u: MorxSpecificSubtable)",
+   "title": [
+    "MorxSubtable",
+    "init(length:coverage:flags:u:)"
+   ]
+  },
   "s:8CoreText12MorxSubtableV6lengths6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -169305,6 +170079,15 @@
    "sig": "struct STClassTable",
    "title": [
     "STClassTable"
+   ]
+  },
+  "s:8CoreText12STClassTableV10firstGlyph7nGlyphs7classesACs6UInt16V_AHs5UInt8Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(firstGlyph: UInt16, nGlyphs: UInt16, classes: STClass)",
+   "title": [
+    "STClassTable",
+    "init(firstGlyph:nGlyphs:classes:)"
    ]
   },
   "s:8CoreText12STClassTableV10firstGlyphs6UInt16Vvp": {
@@ -169366,6 +170149,15 @@
    "title": [
     "STXEntryZero",
     "flags"
+   ]
+  },
+  "s:8CoreText12STXEntryZeroV8newState5flagsACs6UInt16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(newState: STXStateIndex, flags: UInt16)",
+   "title": [
+    "STXEntryZero",
+    "init(newState:flags:)"
    ]
   },
   "s:8CoreText12STXEntryZeroV8newStates6UInt16Vvp": {
@@ -169449,6 +170241,15 @@
    "title": [
     "sfntInstance",
     "flags"
+   ]
+  },
+  "s:8CoreText12sfntInstanceV6nameID5flags5coordACs5Int16V_AHs5Int32Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(nameID: Int16, flags: Int16, coord: Fixed)",
+   "title": [
+    "sfntInstance",
+    "init(nameID:flags:coord:)"
    ]
   },
   "s:8CoreText12sfntInstanceV6nameIDs5Int16Vvp": {
@@ -169646,6 +170447,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:8CoreText13CTFontOptionsV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: CFOptionFlags)",
+   "title": [
+    "CTFontOptions",
+    "init(rawValue:)"
+   ]
+  },
   "s:8CoreText13CTFontOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -169771,6 +170581,15 @@
     "FontVariation"
    ]
   },
+  "s:8CoreText13FontVariationV4name5valueACs6UInt32V_s5Int32Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(name: FourCharCode, value: Fixed)",
+   "title": [
+    "FontVariation",
+    "init(name:value:)"
+   ]
+  },
   "s:8CoreText13FontVariationV4names6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -169846,6 +170665,15 @@
    "title": [
     "TrakTableData",
     "nSizes"
+   ]
+  },
+  "s:8CoreText13TrakTableDataV7nTracks6nSizes04sizeD6Offset04trakD0ACs6UInt16V_AIs6UInt32VAA0cD5EntryVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(nTracks: UInt16, nSizes: UInt16, sizeTableOffset: UInt32, trakTable: TrakTableEntry)",
+   "title": [
+    "TrakTableData",
+    "init(nTracks:nSizes:sizeTableOffset:trakTable:)"
    ]
   },
   "s:8CoreText13TrakTableDataV7nTrackss6UInt16Vvp": {
@@ -169951,6 +170779,15 @@
     "table"
    ]
   },
+  "s:8CoreText13sfntDirectoryV6format10numOffsets11searchRange13entrySelector10rangeShift5tableACs6UInt32V_s6UInt16VA3mA0cD5EntryVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(format: FourCharCode, numOffsets: UInt16, searchRange: UInt16, entrySelector: UInt16, rangeShift: UInt16, table: sfntDirectoryEntry)",
+   "title": [
+    "sfntDirectory",
+    "init(format:numOffsets:searchRange:entrySelector:rangeShift:table:)"
+   ]
+  },
   "s:8CoreText13sfntDirectoryV6formats6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -169984,6 +170821,15 @@
    "title": [
     "ALMXGlyphEntry",
     "VerticalAdvance"
+   ]
+  },
+  "s:8CoreText14ALMXGlyphEntryV16GlyphIndexOffset17HorizontalAdvance16XOffsetToHOrigin08VerticalI007YOffsetK7VOriginACs5Int16V_A4Jtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(GlyphIndexOffset: Int16, HorizontalAdvance: Int16, XOffsetToHOrigin: Int16, VerticalAdvance: Int16, YOffsetToVOrigin: Int16)",
+   "title": [
+    "ALMXGlyphEntry",
+    "init(GlyphIndexOffset:HorizontalAdvance:XOffsetToHOrigin:VerticalAdvance:YOffsetToVOrigin:)"
    ]
   },
   "s:8CoreText14ALMXGlyphEntryV16GlyphIndexOffsets5Int16Vvp": {
@@ -170313,6 +171159,15 @@
     "KernStateEntry"
    ]
   },
+  "s:8CoreText14KernStateEntryV03newD05flagsACs6UInt16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(newState: UInt16, flags: UInt16)",
+   "title": [
+    "KernStateEntry",
+    "init(newState:flags:)"
+   ]
+  },
   "s:8CoreText14KernStateEntryV03newD0s6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -170346,6 +171201,15 @@
    "sig": "struct KerxStateEntry",
    "title": [
     "KerxStateEntry"
+   ]
+  },
+  "s:8CoreText14KerxStateEntryV03newD05flags10valueIndexACs6UInt16V_A2Htcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(newState: UInt16, flags: UInt16, valueIndex: UInt16)",
+   "title": [
+    "KerxStateEntry",
+    "init(newState:flags:valueIndex:)"
    ]
   },
   "s:8CoreText14KerxStateEntryV03newD0s6UInt16Vvp": {
@@ -170410,6 +171274,15 @@
     "lookup"
    ]
   },
+  "s:8CoreText14LcarCaretTableV7version6format6lookupACs5Int32V_s6UInt16VAA010SFNTLookupE0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: Fixed, format: UInt16, lookup: SFNTLookupTable)",
+   "title": [
+    "LcarCaretTable",
+    "init(version:format:lookup:)"
+   ]
+  },
   "s:8CoreText14LcarCaretTableVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -170434,6 +171307,15 @@
    "title": [
     "OpbdSideValues",
     "topSideShift"
+   ]
+  },
+  "s:8CoreText14OpbdSideValuesV04leftD5Shift03topdG005rightdG006bottomdG0ACs5Int16V_A3Itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(leftSideShift: Int16, topSideShift: Int16, rightSideShift: Int16, bottomSideShift: Int16)",
+   "title": [
+    "OpbdSideValues",
+    "init(leftSideShift:topSideShift:rightSideShift:bottomSideShift:)"
    ]
   },
   "s:8CoreText14OpbdSideValuesV04leftD5Shifts5Int16Vvp": {
@@ -170498,6 +171380,15 @@
     "VBaselineOffset"
    ]
   },
+  "s:8CoreText14ROTAGlyphEntryV16GlyphIndexOffset09HBaselineG009VBaselineG0ACs5Int16V_A2Htcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(GlyphIndexOffset: Int16, HBaselineOffset: Int16, VBaselineOffset: Int16)",
+   "title": [
+    "ROTAGlyphEntry",
+    "init(GlyphIndexOffset:HBaselineOffset:VBaselineOffset:)"
+   ]
+  },
   "s:8CoreText14ROTAGlyphEntryV16GlyphIndexOffsets5Int16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -170548,6 +171439,15 @@
    "title": [
     "TrakTableEntry",
     "sizesOffset"
+   ]
+  },
+  "s:8CoreText14TrakTableEntryV5track04nameD5Index11sizesOffsetACs5Int32V_s6UInt16VAJtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(track: Fixed, nameTableIndex: UInt16, sizesOffset: UInt16)",
+   "title": [
+    "TrakTableEntry",
+    "init(track:nameTableIndex:sizesOffset:)"
    ]
   },
   "s:8CoreText14TrakTableEntryVACycfc": {
@@ -170655,6 +171555,15 @@
     "sfntCMapHeader"
    ]
   },
+  "s:8CoreText14sfntCMapHeaderV7version9numTables8encodingACs6UInt16V_AhA0cD8EncodingVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: UInt16, numTables: UInt16, encoding: sfntCMapEncoding)",
+   "title": [
+    "sfntCMapHeader",
+    "init(version:numTables:encoding:)"
+   ]
+  },
   "s:8CoreText14sfntCMapHeaderV7versions6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -170717,6 +171626,15 @@
     "count"
    ]
   },
+  "s:8CoreText14sfntNameHeaderV6format5count12stringOffset3recACs6UInt16V_A2iA0cD6RecordVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(format: UInt16, count: UInt16, stringOffset: UInt16, rec: sfntNameRecord)",
+   "title": [
+    "sfntNameHeader",
+    "init(format:count:stringOffset:rec:)"
+   ]
+  },
   "s:8CoreText14sfntNameHeaderV6formats6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -170750,6 +171668,15 @@
    "title": [
     "sfntNameRecord",
     "languageID"
+   ]
+  },
+  "s:8CoreText14sfntNameRecordV10platformID06scriptG008languageG004nameG06length6offsetACs6UInt16V_A5Ktcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(platformID: UInt16, scriptID: UInt16, languageID: UInt16, nameID: UInt16, length: UInt16, offset: UInt16)",
+   "title": [
+    "sfntNameRecord",
+    "init(platformID:scriptID:languageID:nameID:length:offset:)"
    ]
   },
   "s:8CoreText14sfntNameRecordV10platformIDs6UInt16Vvp": {
@@ -170814,6 +171741,15 @@
     "BslnFormat0Part"
    ]
   },
+  "s:8CoreText15BslnFormat0PartV6deltasACs5Int16V_A31Ft_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(deltas: (Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16))",
+   "title": [
+    "BslnFormat0Part",
+    "init(deltas:)"
+   ]
+  },
   "s:8CoreText15BslnFormat0PartVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -170840,6 +171776,15 @@
     "mappingData"
    ]
   },
+  "s:8CoreText15BslnFormat1PartV6deltas11mappingDataACs5Int16V_A31Gt_AA15SFNTLookupTableVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(deltas: (Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16), mappingData: SFNTLookupTable)",
+   "title": [
+    "BslnFormat1Part",
+    "init(deltas:mappingData:)"
+   ]
+  },
   "s:8CoreText15BslnFormat1PartV6deltass5Int16V_A31Ftvp": {
    "access": "public",
    "kind": "swift.property",
@@ -170864,6 +171809,15 @@
    "sig": "struct BslnFormat2Part",
    "title": [
     "BslnFormat2Part"
+   ]
+  },
+  "s:8CoreText15BslnFormat2PartV8stdGlyph9ctlPointsACs6UInt16V_s5Int16V_A31Ittcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stdGlyph: UInt16, ctlPoints: (Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16))",
+   "title": [
+    "BslnFormat2Part",
+    "init(stdGlyph:ctlPoints:)"
    ]
   },
   "s:8CoreText15BslnFormat2PartV8stdGlyphs6UInt16Vvp": {
@@ -170910,6 +171864,15 @@
     "mappingData"
    ]
   },
+  "s:8CoreText15BslnFormat3PartV8stdGlyph9ctlPoints11mappingDataACs6UInt16V_s5Int16V_A31JtAA15SFNTLookupTableVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stdGlyph: UInt16, ctlPoints: (Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16, Int16), mappingData: SFNTLookupTable)",
+   "title": [
+    "BslnFormat3Part",
+    "init(stdGlyph:ctlPoints:mappingData:)"
+   ]
+  },
   "s:8CoreText15BslnFormat3PartV8stdGlyphs6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -170945,6 +171908,15 @@
     "BslnFormatUnion"
    ]
   },
+  "s:8CoreText15BslnFormatUnionV8fmt0PartAcA0c7Format0G0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(fmt0Part: BslnFormat0Part)",
+   "title": [
+    "BslnFormatUnion",
+    "init(fmt0Part:)"
+   ]
+  },
   "s:8CoreText15BslnFormatUnionV8fmt1PartAA0c7Format1G0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -170952,6 +171924,15 @@
    "title": [
     "BslnFormatUnion",
     "fmt1Part"
+   ]
+  },
+  "s:8CoreText15BslnFormatUnionV8fmt1PartAcA0c7Format1G0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(fmt1Part: BslnFormat1Part)",
+   "title": [
+    "BslnFormatUnion",
+    "init(fmt1Part:)"
    ]
   },
   "s:8CoreText15BslnFormatUnionV8fmt2PartAA0c7Format2G0Vvp": {
@@ -170963,6 +171944,15 @@
     "fmt2Part"
    ]
   },
+  "s:8CoreText15BslnFormatUnionV8fmt2PartAcA0c7Format2G0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(fmt2Part: BslnFormat2Part)",
+   "title": [
+    "BslnFormatUnion",
+    "init(fmt2Part:)"
+   ]
+  },
   "s:8CoreText15BslnFormatUnionV8fmt3PartAA0c7Format3G0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -170970,6 +171960,15 @@
    "title": [
     "BslnFormatUnion",
     "fmt3Part"
+   ]
+  },
+  "s:8CoreText15BslnFormatUnionV8fmt3PartAcA0c7Format3G0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(fmt3Part: BslnFormat3Part)",
+   "title": [
+    "BslnFormatUnion",
+    "init(fmt3Part:)"
    ]
   },
   "s:8CoreText15BslnFormatUnionVACycfc": {
@@ -171426,6 +172425,15 @@
     "KernKerningPair"
    ]
   },
+  "s:8CoreText15KernKerningPairV4left5rightACs6UInt16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(left: UInt16, right: UInt16)",
+   "title": [
+    "KernKerningPair",
+    "init(left:right:)"
+   ]
+  },
   "s:8CoreText15KernKerningPairV4lefts6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -171468,6 +172476,15 @@
    "title": [
     "KernOffsetTable",
     "offsetTable"
+   ]
+  },
+  "s:8CoreText15KernOffsetTableV10firstGlyph7nGlyphs06offsetE0ACs6UInt16V_A2Htcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(firstGlyph: UInt16, nGlyphs: UInt16, offsetTable: KernArrayOffset)",
+   "title": [
+    "KernOffsetTable",
+    "init(firstGlyph:nGlyphs:offsetTable:)"
    ]
   },
   "s:8CoreText15KernOffsetTableV10firstGlyphs6UInt16Vvp": {
@@ -171523,6 +172540,15 @@
     "valueTable"
    ]
   },
+  "s:8CoreText15KernStateHeaderV6header10valueTable05firstH0AcA8STHeaderV_s6UInt16Vs5UInt8Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: STHeader, valueTable: UInt16, firstTable: UInt8)",
+   "title": [
+    "KernStateHeader",
+    "init(header:valueTable:firstTable:)"
+   ]
+  },
   "s:8CoreText15KernStateHeaderV6headerAA8STHeaderVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -171575,6 +172601,15 @@
     "nTables"
    ]
   },
+  "s:8CoreText15KernTableHeaderV7version7nTables13firstSubtableACs5Int32V_AHs6UInt16Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: Fixed, nTables: Int32, firstSubtable: UInt16)",
+   "title": [
+    "KernTableHeader",
+    "init(version:nTables:firstSubtable:)"
+   ]
+  },
   "s:8CoreText15KernTableHeaderVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -171598,6 +172633,15 @@
    "sig": "struct KerxKerningPair",
    "title": [
     "KerxKerningPair"
+   ]
+  },
+  "s:8CoreText15KerxKerningPairV4left5rightACs6UInt16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(left: UInt16, right: UInt16)",
+   "title": [
+    "KerxKerningPair",
+    "init(left:right:)"
    ]
   },
   "s:8CoreText15KerxKerningPairV4lefts6UInt16Vvp": {
@@ -171653,6 +172697,15 @@
     "valueTable"
    ]
   },
+  "s:8CoreText15KerxStateHeaderV6header10valueTable05firstH0AcA9STXHeaderV_s6UInt32Vs5UInt8Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: STXHeader, valueTable: UInt32, firstTable: UInt8)",
+   "title": [
+    "KerxStateHeader",
+    "init(header:valueTable:firstTable:)"
+   ]
+  },
   "s:8CoreText15KerxStateHeaderV6headerAA9STXHeaderVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -171697,6 +172750,15 @@
     "nTables"
    ]
   },
+  "s:8CoreText15KerxTableHeaderV7version7nTables13firstSubtableACs5Int32V_s6UInt32VAJtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: Fixed, nTables: UInt32, firstSubtable: UInt32)",
+   "title": [
+    "KerxTableHeader",
+    "init(version:nTables:firstSubtable:)"
+   ]
+  },
   "s:8CoreText15KerxTableHeaderVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -171721,6 +172783,15 @@
    "title": [
     "LtagStringRange",
     "length"
+   ]
+  },
+  "s:8CoreText15LtagStringRangeV6offset6lengthACs6UInt16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(offset: UInt16, length: UInt16)",
+   "title": [
+    "LtagStringRange",
+    "init(offset:length:)"
    ]
   },
   "s:8CoreText15LtagStringRangeV6offsets6UInt16Vvp": {
@@ -171755,6 +172826,15 @@
    "sig": "struct SFNTLookupTable",
    "title": [
     "SFNTLookupTable"
+   ]
+  },
+  "s:8CoreText15SFNTLookupTableV6format8fsHeaderACs6UInt16V_AA0c14FormatSpecificG0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(format: SFNTLookupTableFormat, fsHeader: SFNTLookupFormatSpecificHeader)",
+   "title": [
+    "SFNTLookupTable",
+    "init(format:fsHeader:)"
    ]
   },
   "s:8CoreText15SFNTLookupTableV6formats6UInt16Vvp": {
@@ -172024,6 +173104,15 @@
     "sfntFeatureName"
    ]
   },
+  "s:8CoreText15sfntFeatureNameV11featureType12settingCount16offsetToSettings0F5Flags6nameIDACs6UInt16V_AJs5Int32VAJs5Int16Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(featureType: UInt16, settingCount: UInt16, offsetToSettings: Int32, featureFlags: UInt16, nameID: Int16)",
+   "title": [
+    "sfntFeatureName",
+    "init(featureType:settingCount:offsetToSettings:featureFlags:nameID:)"
+   ]
+  },
   "s:8CoreText15sfntFeatureNameV11featureTypes6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -172093,6 +173182,15 @@
    "title": [
     "AnchorPointTable",
     "points"
+   ]
+  },
+  "s:8CoreText16AnchorPointTableV7nPoints6pointsACs6UInt32V_AA0cD0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(nPoints: UInt32, points: AnchorPoint)",
+   "title": [
+    "AnchorPointTable",
+    "init(nPoints:points:)"
    ]
   },
   "s:8CoreText16AnchorPointTableV7nPointss6UInt32Vvp": {
@@ -173085,6 +174183,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:8CoreText16CTUnderlineStyleV8rawValueACs5Int32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int32)",
+   "title": [
+    "CTUnderlineStyle",
+    "init(rawValue:)"
+   ]
+  },
   "s:8CoreText16CTUnderlineStyleV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -173177,6 +174284,15 @@
     "enableFlags"
    ]
   },
+  "s:8CoreText16MortFeatureEntryV11featureType0F8Selector11enableFlags07disableJ0ACs6UInt16V_AIs6UInt32VAKtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(featureType: UInt16, featureSelector: UInt16, enableFlags: MortSubtableMaskFlags, disableFlags: MortSubtableMaskFlags)",
+   "title": [
+    "MortFeatureEntry",
+    "init(featureType:featureSelector:enableFlags:disableFlags:)"
+   ]
+  },
   "s:8CoreText16MortFeatureEntryV11featureTypes6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -173221,6 +174337,15 @@
     "PropLookupSingle"
    ]
   },
+  "s:8CoreText16PropLookupSingleV5glyph5propsACs6UInt16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(glyph: UInt16, props: PropCharProperties)",
+   "title": [
+    "PropLookupSingle",
+    "init(glyph:props:)"
+   ]
+  },
   "s:8CoreText16PropLookupSingleV5glyphs6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -173262,6 +174387,15 @@
    "sig": "struct SFNTLookupSingle",
    "title": [
     "SFNTLookupSingle"
+   ]
+  },
+  "s:8CoreText16SFNTLookupSingleV5glyph5valueACs6UInt16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(glyph: UInt16, value: UInt16)",
+   "title": [
+    "SFNTLookupSingle",
+    "init(glyph:value:)"
    ]
   },
   "s:8CoreText16SFNTLookupSingleV5glyphs6UInt16Vvp": {
@@ -174083,6 +175217,15 @@
     "sfntCMapEncoding"
    ]
   },
+  "s:8CoreText16sfntCMapEncodingV10platformID06scriptG06offsetACs6UInt16V_AHs6UInt32Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(platformID: UInt16, scriptID: UInt16, offset: UInt32)",
+   "title": [
+    "sfntCMapEncoding",
+    "init(platformID:scriptID:offset:)"
+   ]
+  },
   "s:8CoreText16sfntCMapEncodingVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -174275,6 +175418,15 @@
     "lookupTable"
    ]
   },
+  "s:8CoreText17JustPostcompTableV06lookupE0AcA010SFNTLookupE0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lookupTable: SFNTLookupTable)",
+   "title": [
+    "JustPostcompTable",
+    "init(lookupTable:)"
+   ]
+  },
   "s:8CoreText17JustPostcompTableVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -174307,6 +175459,15 @@
    "title": [
     "MortSwashSubtable",
     "lookup"
+   ]
+  },
+  "s:8CoreText17MortSwashSubtableV6lookupAcA15SFNTLookupTableV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lookup: SFNTLookupTable)",
+   "title": [
+    "MortSwashSubtable",
+    "init(lookup:)"
    ]
   },
   "s:8CoreText17MortSwashSubtableVACycfc": {
@@ -174342,6 +175503,15 @@
    "title": [
     "PropLookupSegment",
     "value"
+   ]
+  },
+  "s:8CoreText17PropLookupSegmentV9lastGlyph05firstG05valueACs6UInt16V_A2Htcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lastGlyph: UInt16, firstGlyph: UInt16, value: UInt16)",
+   "title": [
+    "PropLookupSegment",
+    "init(lastGlyph:firstGlyph:value:)"
    ]
   },
   "s:8CoreText17PropLookupSegmentV9lastGlyphs6UInt16Vvp": {
@@ -174386,6 +175556,15 @@
    "title": [
     "SFNTLookupSegment",
     "value"
+   ]
+  },
+  "s:8CoreText17SFNTLookupSegmentV9lastGlyph05firstF05valueACs6UInt16V_A2Htcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lastGlyph: UInt16, firstGlyph: UInt16, value: UInt16)",
+   "title": [
+    "SFNTLookupSegment",
+    "init(lastGlyph:firstGlyph:value:)"
    ]
   },
   "s:8CoreText17SFNTLookupSegmentV9lastGlyphs6UInt16Vvp": {
@@ -174663,6 +175842,15 @@
     "languageID"
    ]
   },
+  "s:8CoreText17sfntCMapSubHeaderV6format6length10languageIDACs6UInt16V_A2Htcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(format: UInt16, length: UInt16, languageID: UInt16)",
+   "title": [
+    "sfntCMapSubHeader",
+    "init(format:length:languageID:)"
+   ]
+  },
   "s:8CoreText17sfntCMapSubHeaderV6formats6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -174734,6 +175922,15 @@
     "names"
    ]
   },
+  "s:8CoreText17sfntFeatureHeaderV7version16featureNameCount0g3SetI08reserved5names8settings4runsACs5Int32V_s6UInt16VAnlA0cdH0VAA0c4FontD7SettingVAA0cq3RunD0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: Int32, featureNameCount: UInt16, featureSetCount: UInt16, reserved: Int32, names: sfntFeatureName, settings: sfntFontFeatureSetting, runs: sfntFontRunFeature)",
+   "title": [
+    "sfntFeatureHeader",
+    "init(version:featureNameCount:featureSetCount:reserved:names:settings:runs:)"
+   ]
+  },
   "s:8CoreText17sfntFeatureHeaderV7versions5Int32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -174794,6 +175991,15 @@
    "title": [
     "sfntVariationAxis",
     "nameID"
+   ]
+  },
+  "s:8CoreText17sfntVariationAxisV7axisTag8minValue07defaultI003maxI05flags6nameIDACs6UInt32V_s5Int32VA2Ms5Int16VAOtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(axisTag: FourCharCode, minValue: Fixed, defaultValue: Fixed, maxValue: Fixed, flags: Int16, nameID: Int16)",
+   "title": [
+    "sfntVariationAxis",
+    "init(axisTag:minValue:defaultValue:maxValue:flags:nameID:)"
    ]
   },
   "s:8CoreText17sfntVariationAxisV7axisTags6UInt32Vvp": {
@@ -175290,6 +176496,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:8CoreText18CTFontTableOptionsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CTFontTableOptions",
+    "init(rawValue:)"
+   ]
+  },
   "s:8CoreText18CTFontTableOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -175526,6 +176741,15 @@
     "postcomp"
    ]
   },
+  "s:8CoreText18JustDirectionTableV9justClass18widthDeltaClusters8postcomp6lookupACs6UInt16V_A2iA010SFNTLookupE0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(justClass: UInt16, widthDeltaClusters: UInt16, postcomp: UInt16, lookup: SFNTLookupTable)",
+   "title": [
+    "JustDirectionTable",
+    "init(justClass:widthDeltaClusters:postcomp:lookup:)"
+   ]
+  },
   "s:8CoreText18JustDirectionTableV9justClasss6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -175584,6 +176808,15 @@
    "title": [
     "KernSubtableHeader",
     "tupleIndex"
+   ]
+  },
+  "s:8CoreText18KernSubtableHeaderV6length6stInfo10tupleIndex02fsE0ACs5Int32V_s6UInt16Vs5Int16VAA0c14FormatSpecificE0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(length: Int32, stInfo: KernSubtableInfo, tupleIndex: Int16, fsHeader: KernFormatSpecificHeader)",
+   "title": [
+    "KernSubtableHeader",
+    "init(length:stInfo:tupleIndex:fsHeader:)"
    ]
   },
   "s:8CoreText18KernSubtableHeaderV6lengths5Int32Vvp": {
@@ -175647,6 +176880,15 @@
     "nTables"
    ]
   },
+  "s:8CoreText18KernVersion0HeaderV7version7nTables13firstSubtableACs6UInt16V_A2Htcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: UInt16, nTables: UInt16, firstSubtable: UInt16)",
+   "title": [
+    "KernVersion0Header",
+    "init(version:nTables:firstSubtable:)"
+   ]
+  },
   "s:8CoreText18KernVersion0HeaderV7versions6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -175689,6 +176931,15 @@
    "title": [
     "KerxSubtableHeader",
     "tupleCount"
+   ]
+  },
+  "s:8CoreText18KerxSubtableHeaderV6length6stInfo10tupleCount02fsE0ACs6UInt32V_A2iA0c14FormatSpecificE0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(length: UInt32, stInfo: KerxSubtableCoverage, tupleCount: UInt32, fsHeader: KerxFormatSpecificHeader)",
+   "title": [
+    "KerxSubtableHeader",
+    "init(length:stInfo:tupleCount:fsHeader:)"
    ]
   },
   "s:8CoreText18KerxSubtableHeaderV6lengths6UInt32Vvp": {
@@ -176185,6 +177436,15 @@
     "checkSum"
    ]
   },
+  "s:8CoreText18sfntDirectoryEntryV8tableTag8checkSum6offset6lengthACs6UInt32V_A3Itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(tableTag: FourCharCode, checkSum: UInt32, offset: UInt32, length: UInt32)",
+   "title": [
+    "sfntDirectoryEntry",
+    "init(tableTag:checkSum:offset:length:)"
+   ]
+  },
   "s:8CoreText18sfntDirectoryEntryV8tableTags6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -176211,6 +177471,15 @@
     "sfntFontDescriptor"
    ]
   },
+  "s:8CoreText18sfntFontDescriptorV4name5valueACs6UInt32V_s5Int32Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(name: FourCharCode, value: Fixed)",
+   "title": [
+    "sfntFontDescriptor",
+    "init(name:value:)"
+   ]
+  },
   "s:8CoreText18sfntFontDescriptorV4names6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -176235,6 +177504,15 @@
    "sig": "struct sfntFontRunFeature",
    "title": [
     "sfntFontRunFeature"
+   ]
+  },
+  "s:8CoreText18sfntFontRunFeatureV11featureType7settingACs6UInt16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(featureType: UInt16, setting: UInt16)",
+   "title": [
+    "sfntFontRunFeature",
+    "init(featureType:setting:)"
    ]
   },
   "s:8CoreText18sfntFontRunFeatureV11featureTypes6UInt16Vvp": {
@@ -176562,6 +177840,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:8CoreText19CTLineBoundsOptionsV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: CFOptionFlags)",
+   "title": [
+    "CTLineBoundsOptions",
+    "init(rawValue:)"
+   ]
+  },
   "s:8CoreText19CTLineBoundsOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -176663,6 +177950,15 @@
     "growFlags"
    ]
   },
+  "s:8CoreText19JustWidthDeltaEntryV9justClass15beforeGrowLimit0i6ShrinkK005afterjK00mlK09growFlags06shrinkO0ACs6UInt32V_s5Int32VA3Ns6UInt16VAPtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(justClass: UInt32, beforeGrowLimit: Fixed, beforeShrinkLimit: Fixed, afterGrowLimit: Fixed, afterShrinkLimit: Fixed, growFlags: JustificationFlags, shrinkFlags: JustificationFlags)",
+   "title": [
+    "JustWidthDeltaEntry",
+    "init(justClass:beforeGrowLimit:beforeShrinkLimit:afterGrowLimit:afterShrinkLimit:growFlags:shrinkFlags:)"
+   ]
+  },
   "s:8CoreText19JustWidthDeltaEntryV9justClasss6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -176687,6 +177983,15 @@
    "sig": "struct JustWidthDeltaGroup",
    "title": [
     "JustWidthDeltaGroup"
+   ]
+  },
+  "s:8CoreText19JustWidthDeltaGroupV5count7entriesACs6UInt32V_AA0cdE5EntryVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(count: UInt32, entries: JustWidthDeltaEntry)",
+   "title": [
+    "JustWidthDeltaGroup",
+    "init(count:entries:)"
    ]
   },
   "s:8CoreText19JustWidthDeltaGroupV5counts6UInt32Vvp": {
@@ -176722,6 +178027,15 @@
    "sig": "struct LcarCaretClassEntry",
    "title": [
     "LcarCaretClassEntry"
+   ]
+  },
+  "s:8CoreText19LcarCaretClassEntryV5count8partialsACs6UInt16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(count: UInt16, partials: UInt16)",
+   "title": [
+    "LcarCaretClassEntry",
+    "init(count:partials:)"
    ]
   },
   "s:8CoreText19LcarCaretClassEntryV5counts6UInt16Vvp": {
@@ -177332,6 +178646,15 @@
     "axis"
    ]
   },
+  "s:8CoreText19sfntVariationHeaderV7version12offsetToData14countSizePairs9axisCount0mK008instanceN00oK00M00O0ACs5Int32V_s6UInt16VA5pA0cD4AxisVAA0C8InstanceVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: Fixed, offsetToData: UInt16, countSizePairs: UInt16, axisCount: UInt16, axisSize: UInt16, instanceCount: UInt16, instanceSize: UInt16, axis: sfntVariationAxis, instance: sfntInstance)",
+   "title": [
+    "sfntVariationHeader",
+    "init(version:offsetToData:countSizePairs:axisCount:axisSize:instanceCount:instanceSize:axis:instance:)"
+   ]
+  },
   "s:8CoreText19sfntVariationHeaderV8axisSizes6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -177722,6 +179045,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:8CoreText20CTFontStylisticClassV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CTFontStylisticClass",
+    "init(rawValue:)"
+   ]
+  },
   "s:8CoreText20CTFontStylisticClassV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -178045,6 +179377,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:8CoreText20CTFontSymbolicTraitsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CTFontSymbolicTraits",
+    "init(rawValue:)"
+   ]
+  },
   "s:8CoreText20CTFontSymbolicTraitsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -178218,6 +179559,15 @@
     "kernIndex"
    ]
   },
+  "s:8CoreText20KernIndexArrayHeaderV10glyphCount09kernValueH009leftClassH005rightlH05flags0iJ00kL00mL00iD0ACs6UInt16V_s5UInt8VA3Ps5Int16VA3Ptcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(glyphCount: UInt16, kernValueCount: UInt8, leftClassCount: UInt8, rightClassCount: UInt8, flags: UInt8, kernValue: Int16, leftClass: UInt8, rightClass: UInt8, kernIndex: UInt8)",
+   "title": [
+    "KernIndexArrayHeader",
+    "init(glyphCount:kernValueCount:leftClassCount:rightClassCount:flags:kernValue:leftClass:rightClass:kernIndex:)"
+   ]
+  },
   "s:8CoreText20KernIndexArrayHeaderV10glyphCounts6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -178307,6 +179657,15 @@
     "KernOrderedListEntry"
    ]
   },
+  "s:8CoreText20KernOrderedListEntryV4pair5valueAcA0C11KerningPairV_s5Int16Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(pair: KernKerningPair, value: KernKerningValue)",
+   "title": [
+    "KernOrderedListEntry",
+    "init(pair:value:)"
+   ]
+  },
   "s:8CoreText20KernOrderedListEntryV4pairAA0C11KerningPairVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -178358,6 +179717,15 @@
    "title": [
     "KerxCoordinateAction",
     "currY"
+   ]
+  },
+  "s:8CoreText20KerxCoordinateActionV5markX0F1Y5currX0G1YACs6UInt16V_A3Itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(markX: UInt16, markY: UInt16, currX: UInt16, currY: UInt16)",
+   "title": [
+    "KerxCoordinateAction",
+    "init(markX:markY:currX:currY:)"
    ]
   },
   "s:8CoreText20KerxCoordinateActionV5markXs6UInt16Vvp": {
@@ -178440,6 +179808,15 @@
     "kerningVectorOffset"
    ]
   },
+  "s:8CoreText20KerxIndexArrayHeaderV5flags8rowCount06columnI00hD11TableOffset0jdkL007kerningeL00m6VectorL0ACs6UInt32V_s6UInt16VAn4Ltcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(flags: UInt32, rowCount: UInt16, columnCount: UInt16, rowIndexTableOffset: UInt32, columnIndexTableOffset: UInt32, kerningArrayOffset: UInt32, kerningVectorOffset: UInt32)",
+   "title": [
+    "KerxIndexArrayHeader",
+    "init(flags:rowCount:columnCount:rowIndexTableOffset:columnIndexTableOffset:kerningArrayOffset:kerningVectorOffset:)"
+   ]
+  },
   "s:8CoreText20KerxIndexArrayHeaderV5flagss6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -178473,6 +179850,15 @@
    "sig": "struct KerxOrderedListEntry",
    "title": [
     "KerxOrderedListEntry"
+   ]
+  },
+  "s:8CoreText20KerxOrderedListEntryV4pair5valueAcA0C11KerningPairV_s5Int16Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(pair: KerxKerningPair, value: KernKerningValue)",
+   "title": [
+    "KerxOrderedListEntry",
+    "init(pair:value:)"
    ]
   },
   "s:8CoreText20KerxOrderedListEntryV4pairAA0C11KerningPairVvp": {
@@ -178545,6 +179931,15 @@
     "ligatureActionTableOffset"
    ]
   },
+  "s:8CoreText20MortLigatureSubtableV6header25ligatureActionTableOffset09componentiJ00giJ0AcA8STHeaderV_s6UInt16VA2Ktcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: STHeader, ligatureActionTableOffset: UInt16, componentTableOffset: UInt16, ligatureTableOffset: UInt16)",
+   "title": [
+    "MortLigatureSubtable",
+    "init(header:ligatureActionTableOffset:componentTableOffset:ligatureTableOffset:)"
+   ]
+  },
   "s:8CoreText20MortLigatureSubtableV6headerAA8STHeaderVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -178580,6 +179975,15 @@
     "contextual"
    ]
   },
+  "s:8CoreText20MortSpecificSubtableV10contextualAcA0c10ContextualE0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(contextual: MortContextualSubtable)",
+   "title": [
+    "MortSpecificSubtable",
+    "init(contextual:)"
+   ]
+  },
   "s:8CoreText20MortSpecificSubtableV13rearrangementAA0c13RearrangementE0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -178587,6 +179991,15 @@
    "title": [
     "MortSpecificSubtable",
     "rearrangement"
+   ]
+  },
+  "s:8CoreText20MortSpecificSubtableV13rearrangementAcA0c13RearrangementE0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rearrangement: MortRearrangementSubtable)",
+   "title": [
+    "MortSpecificSubtable",
+    "init(rearrangement:)"
    ]
   },
   "s:8CoreText20MortSpecificSubtableV5swashAA0c5SwashE0Vvp": {
@@ -178598,6 +180011,15 @@
     "swash"
    ]
   },
+  "s:8CoreText20MortSpecificSubtableV5swashAcA0c5SwashE0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(swash: MortSwashSubtable)",
+   "title": [
+    "MortSpecificSubtable",
+    "init(swash:)"
+   ]
+  },
   "s:8CoreText20MortSpecificSubtableV8ligatureAA0c8LigatureE0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -178607,6 +180029,15 @@
     "ligature"
    ]
   },
+  "s:8CoreText20MortSpecificSubtableV8ligatureAcA0c8LigatureE0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(ligature: MortLigatureSubtable)",
+   "title": [
+    "MortSpecificSubtable",
+    "init(ligature:)"
+   ]
+  },
   "s:8CoreText20MortSpecificSubtableV9insertionAA0c9InsertionE0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -178614,6 +180045,15 @@
    "title": [
     "MortSpecificSubtable",
     "insertion"
+   ]
+  },
+  "s:8CoreText20MortSpecificSubtableV9insertionAcA0c9InsertionE0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(insertion: MortInsertionSubtable)",
+   "title": [
+    "MortSpecificSubtable",
+    "init(insertion:)"
    ]
   },
   "s:8CoreText20MortSpecificSubtableVACycfc": {
@@ -178660,6 +180100,15 @@
     "ligatureActionTableOffset"
    ]
   },
+  "s:8CoreText20MorxLigatureSubtableV6header25ligatureActionTableOffset09componentiJ00giJ0AcA9STXHeaderV_s6UInt32VA2Ktcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: STXHeader, ligatureActionTableOffset: UInt32, componentTableOffset: UInt32, ligatureTableOffset: UInt32)",
+   "title": [
+    "MorxLigatureSubtable",
+    "init(header:ligatureActionTableOffset:componentTableOffset:ligatureTableOffset:)"
+   ]
+  },
   "s:8CoreText20MorxLigatureSubtableV6headerAA9STXHeaderVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -178695,6 +180144,15 @@
     "contextual"
    ]
   },
+  "s:8CoreText20MorxSpecificSubtableV10contextualAcA0c10ContextualE0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(contextual: MorxContextualSubtable)",
+   "title": [
+    "MorxSpecificSubtable",
+    "init(contextual:)"
+   ]
+  },
   "s:8CoreText20MorxSpecificSubtableV13rearrangementAA0c13RearrangementE0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -178702,6 +180160,15 @@
    "title": [
     "MorxSpecificSubtable",
     "rearrangement"
+   ]
+  },
+  "s:8CoreText20MorxSpecificSubtableV13rearrangementAcA0c13RearrangementE0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rearrangement: MorxRearrangementSubtable)",
+   "title": [
+    "MorxSpecificSubtable",
+    "init(rearrangement:)"
    ]
   },
   "s:8CoreText20MorxSpecificSubtableV5swashAA09MortSwashE0Vvp": {
@@ -178713,6 +180180,15 @@
     "swash"
    ]
   },
+  "s:8CoreText20MorxSpecificSubtableV5swashAcA09MortSwashE0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(swash: MortSwashSubtable)",
+   "title": [
+    "MorxSpecificSubtable",
+    "init(swash:)"
+   ]
+  },
   "s:8CoreText20MorxSpecificSubtableV8ligatureAA0c8LigatureE0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -178722,6 +180198,15 @@
     "ligature"
    ]
   },
+  "s:8CoreText20MorxSpecificSubtableV8ligatureAcA0c8LigatureE0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(ligature: MorxLigatureSubtable)",
+   "title": [
+    "MorxSpecificSubtable",
+    "init(ligature:)"
+   ]
+  },
   "s:8CoreText20MorxSpecificSubtableV9insertionAA0c9InsertionE0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -178729,6 +180214,15 @@
    "title": [
     "MorxSpecificSubtable",
     "insertion"
+   ]
+  },
+  "s:8CoreText20MorxSpecificSubtableV9insertionAcA0c9InsertionE0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(insertion: MorxInsertionSubtable)",
+   "title": [
+    "MorxSpecificSubtable",
+    "init(insertion:)"
    ]
   },
   "s:8CoreText20MorxSpecificSubtableVACycfc": {
@@ -179334,6 +180828,15 @@
     "descriptorCount"
    ]
   },
+  "s:8CoreText20sfntDescriptorHeaderV7version15descriptorCount0G0ACs5Int32V_AhA0c4FontD0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: Fixed, descriptorCount: Int32, descriptor: sfntFontDescriptor)",
+   "title": [
+    "sfntDescriptorHeader",
+    "init(version:descriptorCount:descriptor:)"
+   ]
+  },
   "s:8CoreText20sfntDescriptorHeaderVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -179602,6 +181105,15 @@
     "theType"
    ]
   },
+  "s:8CoreText21JustPCActionSubrecordV8theClass0F4Type6length4dataACs6UInt16V_AIs6UInt32VAKtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(theClass: UInt16, theType: JustPCActionType, length: UInt32, data: UInt32)",
+   "title": [
+    "JustPCActionSubrecord",
+    "init(theClass:theType:length:data:)"
+   ]
+  },
   "s:8CoreText21JustPCActionSubrecordV8theClasss6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -179626,6 +181138,15 @@
    "sig": "struct JustPCDuctilityAction",
    "title": [
     "JustPCDuctilityAction"
+   ]
+  },
+  "s:8CoreText21JustPCDuctilityActionV13ductilityAxis12minimumLimit14noStretchValue07maximumI0ACs6UInt32V_s5Int32VA2Ktcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(ductilityAxis: UInt32, minimumLimit: Fixed, noStretchValue: Fixed, maximumLimit: Fixed)",
+   "title": [
+    "JustPCDuctilityAction",
+    "init(ductilityAxis:minimumLimit:noStretchValue:maximumLimit:)"
    ]
   },
   "s:8CoreText21JustPCDuctilityActionV13ductilityAxiss6UInt32Vvp": {
@@ -179690,6 +181211,15 @@
     "table"
    ]
   },
+  "s:8CoreText21KernOrderedListHeaderV6nPairs11searchRange13entrySelector10rangeShift5tableACs6UInt16V_A4Jtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(nPairs: UInt16, searchRange: UInt16, entrySelector: UInt16, rangeShift: UInt16, table: UInt16)",
+   "title": [
+    "KernOrderedListHeader",
+    "init(nPairs:searchRange:entrySelector:rangeShift:table:)"
+   ]
+  },
   "s:8CoreText21KernOrderedListHeaderV6nPairss6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -179752,6 +181282,15 @@
     "rightOffsetTable"
    ]
   },
+  "s:8CoreText21KernSimpleArrayHeaderV8rowWidth15leftOffsetTable05rightjK003theE005firstK0ACs6UInt16V_A4Jtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rowWidth: UInt16, leftOffsetTable: UInt16, rightOffsetTable: UInt16, theArray: KernArrayOffset, firstTable: UInt16)",
+   "title": [
+    "KernSimpleArrayHeader",
+    "init(rowWidth:leftOffsetTable:rightOffsetTable:theArray:firstTable:)"
+   ]
+  },
   "s:8CoreText21KernSimpleArrayHeaderV8rowWidths6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -179803,6 +181342,15 @@
     "currAnchorPoint"
    ]
   },
+  "s:8CoreText21KerxAnchorPointActionV04markdE004currdE0ACs6UInt16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(markAnchorPoint: UInt16, currAnchorPoint: UInt16)",
+   "title": [
+    "KerxAnchorPointAction",
+    "init(markAnchorPoint:currAnchorPoint:)"
+   ]
+  },
   "s:8CoreText21KerxAnchorPointActionV04markdE0s6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -179845,6 +181393,15 @@
    "title": [
     "KerxControlPointEntry",
     "flags"
+   ]
+  },
+  "s:8CoreText21KerxControlPointEntryV8newState5flags11actionIndexACs6UInt16V_A2Htcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(newState: UInt16, flags: UInt16, actionIndex: UInt16)",
+   "title": [
+    "KerxControlPointEntry",
+    "init(newState:flags:actionIndex:)"
    ]
   },
   "s:8CoreText21KerxControlPointEntryV8newStates6UInt16Vvp": {
@@ -179909,6 +181466,15 @@
     "table"
    ]
   },
+  "s:8CoreText21KerxOrderedListHeaderV6nPairs11searchRange13entrySelector10rangeShift5tableACs6UInt32V_A4Jtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(nPairs: UInt32, searchRange: UInt32, entrySelector: UInt32, rangeShift: UInt32, table: UInt32)",
+   "title": [
+    "KerxOrderedListHeader",
+    "init(nPairs:searchRange:entrySelector:rangeShift:table:)"
+   ]
+  },
   "s:8CoreText21KerxOrderedListHeaderV6nPairss6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -179971,6 +181537,15 @@
     "rightOffsetTable"
    ]
   },
+  "s:8CoreText21KerxSimpleArrayHeaderV8rowWidth15leftOffsetTable05rightjK003theE005firstK0ACs6UInt32V_A4Jtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rowWidth: UInt32, leftOffsetTable: UInt32, rightOffsetTable: UInt32, theArray: KerxArrayOffset, firstTable: UInt32)",
+   "title": [
+    "KerxSimpleArrayHeader",
+    "init(rowWidth:leftOffsetTable:rightOffsetTable:theArray:firstTable:)"
+   ]
+  },
   "s:8CoreText21KerxSimpleArrayHeaderV8rowWidths6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -180022,6 +181597,15 @@
     "header"
    ]
   },
+  "s:8CoreText21MortInsertionSubtableV6headerAcA8STHeaderV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: STHeader)",
+   "title": [
+    "MortInsertionSubtable",
+    "init(header:)"
+   ]
+  },
   "s:8CoreText21MortInsertionSubtableVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -180056,6 +181640,15 @@
     "insertionGlyphTableOffset"
    ]
   },
+  "s:8CoreText21MorxInsertionSubtableV6header25insertionGlyphTableOffsetAcA9STXHeaderV_s6UInt32Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: STXHeader, insertionGlyphTableOffset: UInt32)",
+   "title": [
+    "MorxInsertionSubtable",
+    "init(header:insertionGlyphTableOffset:)"
+   ]
+  },
   "s:8CoreText21MorxInsertionSubtableV6headerAA9STXHeaderVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -180080,6 +181673,15 @@
    "sig": "struct SFNTLookupArrayHeader",
    "title": [
     "SFNTLookupArrayHeader"
+   ]
+  },
+  "s:8CoreText21SFNTLookupArrayHeaderV12lookupValuesACs6UInt16V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lookupValues: SFNTLookupValue)",
+   "title": [
+    "SFNTLookupArrayHeader",
+    "init(lookupValues:)"
    ]
   },
   "s:8CoreText21SFNTLookupArrayHeaderV12lookupValuess6UInt16Vvp": {
@@ -180716,6 +182318,15 @@
     "CTRunDelegateCallbacks"
    ]
   },
+  "s:8CoreText22CTRunDelegateCallbacksV7version7dealloc9getAscent0H7Descent0H5WidthACSi_ySvXE0A8Graphics7CGFloatVSvXEAKSvXEAKSvXEtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: CFIndex, dealloc: (UnsafeMutableRawPointer) -> Void, getAscent: (UnsafeMutableRawPointer) -> CGFloat, getDescent: (UnsafeMutableRawPointer) -> CGFloat, getWidth: (UnsafeMutableRawPointer) -> CGFloat)",
+   "title": [
+    "CTRunDelegateCallbacks",
+    "init(version:dealloc:getAscent:getDescent:getWidth:)"
+   ]
+  },
   "s:8CoreText22CTRunDelegateCallbacksVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -180766,6 +182377,15 @@
     "currControlPoint"
    ]
   },
+  "s:8CoreText22KerxControlPointActionV04markdE004currdE0ACs6UInt16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(markControlPoint: UInt16, currControlPoint: UInt16)",
+   "title": [
+    "KerxControlPointAction",
+    "init(markControlPoint:currControlPoint:)"
+   ]
+  },
   "s:8CoreText22KerxControlPointActionV04markdE0s6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -180810,6 +182430,15 @@
     "flags"
    ]
   },
+  "s:8CoreText22KerxControlPointHeaderV6header5flags10firstTableAcA9STXHeaderV_s6UInt32Vs5UInt8Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: STXHeader, flags: UInt32, firstTable: UInt8)",
+   "title": [
+    "KerxControlPointHeader",
+    "init(header:flags:firstTable:)"
+   ]
+  },
   "s:8CoreText22KerxControlPointHeaderV6headerAA9STXHeaderVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -180843,6 +182472,15 @@
    "title": [
     "MortContextualSubtable",
     "substitutionTableOffset"
+   ]
+  },
+  "s:8CoreText22MortContextualSubtableV6header23substitutionTableOffsetAcA8STHeaderV_s6UInt16Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: STHeader, substitutionTableOffset: UInt16)",
+   "title": [
+    "MortContextualSubtable",
+    "init(header:substitutionTableOffset:)"
    ]
   },
   "s:8CoreText22MortContextualSubtableV6headerAA8STHeaderVvp": {
@@ -180880,6 +182518,15 @@
     "substitutionTableOffset"
    ]
   },
+  "s:8CoreText22MorxContextualSubtableV6header23substitutionTableOffsetAcA9STXHeaderV_s6UInt32Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: STXHeader, substitutionTableOffset: UInt32)",
+   "title": [
+    "MorxContextualSubtable",
+    "init(header:substitutionTableOffset:)"
+   ]
+  },
   "s:8CoreText22MorxContextualSubtableV6headerAA9STXHeaderVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -180913,6 +182560,15 @@
    "title": [
     "SFNTLookupSingleHeader",
     "entries"
+   ]
+  },
+  "s:8CoreText22SFNTLookupSingleHeaderV9binSearch7entriesAcA0c6BinarygE0V_AA0cD0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(binSearch: SFNTLookupBinarySearchHeader, entries: SFNTLookupSingle)",
+   "title": [
+    "SFNTLookupSingleHeader",
+    "init(binSearch:entries:)"
    ]
   },
   "s:8CoreText22SFNTLookupSingleHeaderV9binSearchAA0c6BinarygE0Vvp": {
@@ -180966,6 +182622,15 @@
    "title": [
     "SFNTLookupVectorHeader",
     "values"
+   ]
+  },
+  "s:8CoreText22SFNTLookupVectorHeaderV9valueSize10firstGlyph5count6valuesACs6UInt16V_A2Is5UInt8Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(valueSize: UInt16, firstGlyph: UInt16, count: UInt16, values: UInt8)",
+   "title": [
+    "SFNTLookupVectorHeader",
+    "init(valueSize:firstGlyph:count:values:)"
    ]
   },
   "s:8CoreText22SFNTLookupVectorHeaderV9valueSizes6UInt16Vvp": {
@@ -181403,6 +183068,15 @@
     "nameID"
    ]
   },
+  "s:8CoreText22sfntFontFeatureSettingV7setting6nameIDACs6UInt16V_s5Int16Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(setting: UInt16, nameID: Int16)",
+   "title": [
+    "sfntFontFeatureSetting",
+    "init(setting:nameID:)"
+   ]
+  },
   "s:8CoreText22sfntFontFeatureSettingV7settings6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -181478,6 +183152,15 @@
     "init(spec:value:)"
    ]
   },
+  "s:8CoreText23CTParagraphStyleSettingV4spec9valueSize0G0AcA0cD9SpecifierO_SiSVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(spec: CTParagraphStyleSpecifier, valueSize: Int, value: UnsafeRawPointer)",
+   "title": [
+    "CTParagraphStyleSetting",
+    "init(spec:valueSize:value:)"
+   ]
+  },
   "s:8CoreText23CTParagraphStyleSettingV4specSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -181544,6 +183227,15 @@
    "title": [
     "SFNTLookupSegmentHeader",
     "segments"
+   ]
+  },
+  "s:8CoreText23SFNTLookupSegmentHeaderV9binSearch8segmentsAcA0c6BinarygE0V_AA0cD0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(binSearch: SFNTLookupBinarySearchHeader, segments: SFNTLookupSegment)",
+   "title": [
+    "SFNTLookupSegmentHeader",
+    "init(binSearch:segments:)"
    ]
   },
   "s:8CoreText23SFNTLookupSegmentHeaderV9binSearchAA0c6BinarygE0Vvp": {
@@ -181910,6 +183602,15 @@
     "indexArray"
    ]
   },
+  "s:8CoreText24KernFormatSpecificHeaderV10indexArrayAcA0c5IndexhF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(indexArray: KernIndexArrayHeader)",
+   "title": [
+    "KernFormatSpecificHeader",
+    "init(indexArray:)"
+   ]
+  },
   "s:8CoreText24KernFormatSpecificHeaderV10stateTableAA0c5StateF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -181917,6 +183618,15 @@
    "title": [
     "KernFormatSpecificHeader",
     "stateTable"
+   ]
+  },
+  "s:8CoreText24KernFormatSpecificHeaderV10stateTableAcA0c5StateF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stateTable: KernStateHeader)",
+   "title": [
+    "KernFormatSpecificHeader",
+    "init(stateTable:)"
    ]
   },
   "s:8CoreText24KernFormatSpecificHeaderV11orderedListAA0c7OrderedhF0Vvp": {
@@ -181928,6 +183638,15 @@
     "orderedList"
    ]
   },
+  "s:8CoreText24KernFormatSpecificHeaderV11orderedListAcA0c7OrderedhF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(orderedList: KernOrderedListHeader)",
+   "title": [
+    "KernFormatSpecificHeader",
+    "init(orderedList:)"
+   ]
+  },
   "s:8CoreText24KernFormatSpecificHeaderV11simpleArrayAA0c6SimplehF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -181935,6 +183654,15 @@
    "title": [
     "KernFormatSpecificHeader",
     "simpleArray"
+   ]
+  },
+  "s:8CoreText24KernFormatSpecificHeaderV11simpleArrayAcA0c6SimplehF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(simpleArray: KernSimpleArrayHeader)",
+   "title": [
+    "KernFormatSpecificHeader",
+    "init(simpleArray:)"
    ]
   },
   "s:8CoreText24KernFormatSpecificHeaderVACycfc": {
@@ -181963,6 +183691,15 @@
     "indexArray"
    ]
   },
+  "s:8CoreText24KerxFormatSpecificHeaderV10indexArrayAcA0c5IndexhF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(indexArray: KerxIndexArrayHeader)",
+   "title": [
+    "KerxFormatSpecificHeader",
+    "init(indexArray:)"
+   ]
+  },
   "s:8CoreText24KerxFormatSpecificHeaderV10stateTableAA0c5StateF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -181970,6 +183707,15 @@
    "title": [
     "KerxFormatSpecificHeader",
     "stateTable"
+   ]
+  },
+  "s:8CoreText24KerxFormatSpecificHeaderV10stateTableAcA0c5StateF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stateTable: KerxStateHeader)",
+   "title": [
+    "KerxFormatSpecificHeader",
+    "init(stateTable:)"
    ]
   },
   "s:8CoreText24KerxFormatSpecificHeaderV11orderedListAA0c7OrderedhF0Vvp": {
@@ -181981,6 +183727,15 @@
     "orderedList"
    ]
   },
+  "s:8CoreText24KerxFormatSpecificHeaderV11orderedListAcA0c7OrderedhF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(orderedList: KerxOrderedListHeader)",
+   "title": [
+    "KerxFormatSpecificHeader",
+    "init(orderedList:)"
+   ]
+  },
   "s:8CoreText24KerxFormatSpecificHeaderV11simpleArrayAA0c6SimplehF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -181990,6 +183745,15 @@
     "simpleArray"
    ]
   },
+  "s:8CoreText24KerxFormatSpecificHeaderV11simpleArrayAcA0c6SimplehF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(simpleArray: KerxSimpleArrayHeader)",
+   "title": [
+    "KerxFormatSpecificHeader",
+    "init(simpleArray:)"
+   ]
+  },
   "s:8CoreText24KerxFormatSpecificHeaderV12controlPointAA0c7ControlhF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -181997,6 +183761,15 @@
    "title": [
     "KerxFormatSpecificHeader",
     "controlPoint"
+   ]
+  },
+  "s:8CoreText24KerxFormatSpecificHeaderV12controlPointAcA0c7ControlhF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(controlPoint: KerxControlPointHeader)",
+   "title": [
+    "KerxFormatSpecificHeader",
+    "init(controlPoint:)"
    ]
   },
   "s:8CoreText24KerxFormatSpecificHeaderVACycfc": {
@@ -182761,6 +184534,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:8CoreText25CTUnderlineStyleModifiersV8rawValueACs5Int32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int32)",
+   "title": [
+    "CTUnderlineStyleModifiers",
+    "init(rawValue:)"
+   ]
+  },
   "s:8CoreText25CTUnderlineStyleModifiersV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -182794,6 +184576,15 @@
    "sig": "struct JustPCDecompositionAction",
    "title": [
     "JustPCDecompositionAction"
+   ]
+  },
+  "s:8CoreText25JustPCDecompositionActionV10lowerLimit05upperG05order5count6glyphsACs5Int32V_AJs6UInt16VA2Ltcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(lowerLimit: Fixed, upperLimit: Fixed, order: UInt16, count: UInt16, glyphs: UInt16)",
+   "title": [
+    "JustPCDecompositionAction",
+    "init(lowerLimit:upperLimit:order:count:glyphs:)"
    ]
   },
   "s:8CoreText25JustPCDecompositionActionV5counts6UInt16Vvp": {
@@ -182849,6 +184640,15 @@
     "header"
    ]
   },
+  "s:8CoreText25MortRearrangementSubtableV6headerAcA8STHeaderV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: STHeader)",
+   "title": [
+    "MortRearrangementSubtable",
+    "init(header:)"
+   ]
+  },
   "s:8CoreText25MortRearrangementSubtableVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -182873,6 +184673,15 @@
    "title": [
     "MorxRearrangementSubtable",
     "header"
+   ]
+  },
+  "s:8CoreText25MorxRearrangementSubtableV6headerAcA9STXHeaderV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(header: STXHeader)",
+   "title": [
+    "MorxRearrangementSubtable",
+    "init(header:)"
    ]
   },
   "s:8CoreText25MorxRearrangementSubtableVACycfc": {
@@ -183220,6 +185029,15 @@
     "sfntCMapExtendedSubHeader"
    ]
   },
+  "s:8CoreText25sfntCMapExtendedSubHeaderV6format8reserved6length8languageACs6UInt16V_AIs6UInt32VAKtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(format: UInt16, reserved: UInt16, length: UInt32, language: UInt32)",
+   "title": [
+    "sfntCMapExtendedSubHeader",
+    "init(format:reserved:length:language:)"
+   ]
+  },
   "s:8CoreText25sfntCMapExtendedSubHeaderV6formats6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -183370,6 +185188,15 @@
     "substGlyph"
    ]
   },
+  "s:8CoreText26JustPCConditionalAddActionV14substThreshold8addGlyph0gJ0ACs5Int32V_s6UInt16VAJtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(substThreshold: Fixed, addGlyph: UInt16, substGlyph: UInt16)",
+   "title": [
+    "JustPCConditionalAddAction",
+    "init(substThreshold:addGlyph:substGlyph:)"
+   ]
+  },
   "s:8CoreText26JustPCConditionalAddActionV8addGlyphs6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -183394,6 +185221,15 @@
    "sig": "struct JustPCGlyphRepeatAddAction",
    "title": [
     "JustPCGlyphRepeatAddAction"
+   ]
+  },
+  "s:8CoreText26JustPCGlyphRepeatAddActionV5flags5glyphACs6UInt16V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(flags: UInt16, glyph: UInt16)",
+   "title": [
+    "JustPCGlyphRepeatAddAction",
+    "init(flags:glyph:)"
    ]
   },
   "s:8CoreText26JustPCGlyphRepeatAddActionV5flagss6UInt16Vvp": {
@@ -183456,6 +185292,15 @@
    "title": [
     "KernVersion0SubtableHeader",
     "stInfo"
+   ]
+  },
+  "s:8CoreText26KernVersion0SubtableHeaderV7version6length6stInfo02fsF0ACs6UInt16V_A2iA0c14FormatSpecificF0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: UInt16, length: UInt16, stInfo: KernSubtableInfo, fsHeader: KernFormatSpecificHeader)",
+   "title": [
+    "KernVersion0SubtableHeader",
+    "init(version:length:stInfo:fsHeader:)"
    ]
   },
   "s:8CoreText26KernVersion0SubtableHeaderV7versions6UInt16Vvp": {
@@ -184010,6 +185855,15 @@
    "title": [
     "CTFontCollectionCopyOptions",
     "isSubset(of:)"
+   ]
+  },
+  "s:8CoreText27CTFontCollectionCopyOptionsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CTFontCollectionCopyOptions",
+    "init(rawValue:)"
    ]
   },
   "s:8CoreText27CTFontCollectionCopyOptionsV8subtractyyACF": {
@@ -184595,6 +186449,15 @@
     "nUnits"
    ]
   },
+  "s:8CoreText28SFNTLookupBinarySearchHeaderV8unitSize6nUnits11searchRange13entrySelector10rangeShiftACs6UInt16V_A4Jtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(unitSize: UInt16, nUnits: UInt16, searchRange: UInt16, entrySelector: UInt16, rangeShift: UInt16)",
+   "title": [
+    "SFNTLookupBinarySearchHeader",
+    "init(unitSize:nUnits:searchRange:entrySelector:rangeShift:)"
+   ]
+  },
   "s:8CoreText28SFNTLookupBinarySearchHeaderV8unitSizes6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -184628,6 +186491,15 @@
    "title": [
     "SFNTLookupTrimmedArrayHeader",
     "valueArray"
+   ]
+  },
+  "s:8CoreText28SFNTLookupTrimmedArrayHeaderV10firstGlyph5count05valueE0ACs6UInt16V_A2Htcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(firstGlyph: UInt16, count: UInt16, valueArray: SFNTLookupValue)",
+   "title": [
+    "SFNTLookupTrimmedArrayHeader",
+    "init(firstGlyph:count:valueArray:)"
    ]
   },
   "s:8CoreText28SFNTLookupTrimmedArrayHeaderV10firstGlyphs6UInt16Vvp": {
@@ -185403,6 +187275,15 @@
     "trimmedArray"
    ]
   },
+  "s:8CoreText30SFNTLookupFormatSpecificHeaderV12trimmedArrayAcA0c7TrimmedhF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(trimmedArray: SFNTLookupTrimmedArrayHeader)",
+   "title": [
+    "SFNTLookupFormatSpecificHeader",
+    "init(trimmedArray:)"
+   ]
+  },
   "s:8CoreText30SFNTLookupFormatSpecificHeaderV6singleAA0c6SingleF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -185410,6 +187291,15 @@
    "title": [
     "SFNTLookupFormatSpecificHeader",
     "single"
+   ]
+  },
+  "s:8CoreText30SFNTLookupFormatSpecificHeaderV6singleAcA0c6SingleF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(single: SFNTLookupSingleHeader)",
+   "title": [
+    "SFNTLookupFormatSpecificHeader",
+    "init(single:)"
    ]
   },
   "s:8CoreText30SFNTLookupFormatSpecificHeaderV6vectorAA0c6VectorF0Vvp": {
@@ -185421,6 +187311,15 @@
     "vector"
    ]
   },
+  "s:8CoreText30SFNTLookupFormatSpecificHeaderV6vectorAcA0c6VectorF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(vector: SFNTLookupVectorHeader)",
+   "title": [
+    "SFNTLookupFormatSpecificHeader",
+    "init(vector:)"
+   ]
+  },
   "s:8CoreText30SFNTLookupFormatSpecificHeaderV7segmentAA0c7SegmentF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -185430,6 +187329,15 @@
     "segment"
    ]
   },
+  "s:8CoreText30SFNTLookupFormatSpecificHeaderV7segmentAcA0c7SegmentF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(segment: SFNTLookupSegmentHeader)",
+   "title": [
+    "SFNTLookupFormatSpecificHeader",
+    "init(segment:)"
+   ]
+  },
   "s:8CoreText30SFNTLookupFormatSpecificHeaderV8theArrayAA0chF0Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -185437,6 +187345,15 @@
    "title": [
     "SFNTLookupFormatSpecificHeader",
     "theArray"
+   ]
+  },
+  "s:8CoreText30SFNTLookupFormatSpecificHeaderV8theArrayAcA0chF0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(theArray: SFNTLookupArrayHeader)",
+   "title": [
+    "SFNTLookupFormatSpecificHeader",
+    "init(theArray:)"
    ]
   },
   "s:8CoreText30SFNTLookupFormatSpecificHeaderVACycfc": {
@@ -187378,6 +189295,24 @@
     "font(name:size:)"
    ]
   },
+  "s:8CoreText6CTFontC4font6string5range8languageA2C_10Foundation8NSStringCAH7NSRangeVAJSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(font currentFont: CTFont, string: CFString, range: CFRange, language: CFString?)",
+   "title": [
+    "CTFont",
+    "init(font:string:range:language:)"
+   ]
+  },
+  "s:8CoreText6CTFontC4font6string5rangeA2C_10Foundation8NSStringCAG7NSRangeVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(font currentFont: CTFont, string: CFString, range: CFRange)",
+   "title": [
+    "CTFont",
+    "init(font:string:range:)"
+   ]
+  },
   "s:8CoreText6CTFontC4hash4intoys6HasherVz_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -187547,6 +189482,33 @@
    "title": [
     "CTFont",
     "pointSize"
+   ]
+  },
+  "s:8CoreText6CTFontC_4size8languageAcA0C10UIFontTypeO_0A8Graphics7CGFloatV10Foundation8NSStringCSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(_ uiType: CTFontUIFontType, size: CGFloat, language: CFString?)",
+   "title": [
+    "CTFont",
+    "init(_:size:language:)"
+   ]
+  },
+  "s:8CoreText6CTFontC_4sizeAcA0C10UIFontTypeO_0A8Graphics7CGFloatVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(_ uiType: CTFontUIFontType, size: CGFloat)",
+   "title": [
+    "CTFont",
+    "init(_:size:)"
+   ]
+  },
+  "s:8CoreText6CTFontC_9transformAcA0C10DescriptorC_So17CGAffineTransformVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(_ descriptor: CTFontDescriptor, transform matrix: CGAffineTransform)",
+   "title": [
+    "CTFont",
+    "init(_:transform:)"
    ]
   },
   "s:8CoreText6CTLineC10glyphCountSivp": {
@@ -187835,6 +189797,15 @@
     "stateArrayOffset"
    ]
   },
+  "s:8CoreText8STHeaderV6filler8nClasses16classTableOffset010stateArrayH005entrygH0ACs5UInt8V_AJs6UInt16VA2Ltcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(filler: UInt8, nClasses: STClass, classTableOffset: UInt16, stateArrayOffset: UInt16, entryTableOffset: UInt16)",
+   "title": [
+    "STHeader",
+    "init(filler:nClasses:classTableOffset:stateArrayOffset:entryTableOffset:)"
+   ]
+  },
   "s:8CoreText8STHeaderV6fillers5UInt8Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -187985,6 +189956,15 @@
     "flags"
    ]
   },
+  "s:8CoreText9AnkrTableV7version5flags06lookupD6Offset011anchorPointdH0ACs6UInt16V_AIs6UInt32VAKtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: UInt16, flags: UInt16, lookupTableOffset: UInt32, anchorPointTableOffset: UInt32)",
+   "title": [
+    "AnkrTable",
+    "init(version:flags:lookupTableOffset:anchorPointTableOffset:)"
+   ]
+  },
   "s:8CoreText9AnkrTableV7versions6UInt16Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -188036,6 +190016,15 @@
    "title": [
     "BslnTable",
     "format"
+   ]
+  },
+  "s:8CoreText9BslnTableV7version6format15defaultBaseline5partsACs5Int32V_s6UInt16VAkA0C11FormatUnionVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: Fixed, format: BslnTableFormat, defaultBaseline: UInt16, parts: BslnFormatUnion)",
+   "title": [
+    "BslnTable",
+    "init(version:format:defaultBaseline:parts:)"
    ]
   },
   "s:8CoreText9BslnTableVACycfc": {
@@ -188132,6 +190121,15 @@
     "format"
    ]
   },
+  "s:8CoreText9JustTableV7version6format17horizHeaderOffset04verthI0ACs5Int32V_s6UInt16VA2Ktcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: Fixed, format: UInt16, horizHeaderOffset: UInt16, vertHeaderOffset: UInt16)",
+   "title": [
+    "JustTable",
+    "init(version:format:horizHeaderOffset:vertHeaderOffset:)"
+   ]
+  },
   "s:8CoreText9JustTableVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -188165,6 +190163,15 @@
    "title": [
     "LtagTable",
     "numTags"
+   ]
+  },
+  "s:8CoreText9LtagTableV7version5flags7numTags8tagRangeACs6UInt32V_A2iA0c6StringJ0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: UInt32, flags: UInt32, numTags: UInt32, tagRange: LtagStringRange)",
+   "title": [
+    "LtagTable",
+    "init(version:flags:numTags:tagRange:)"
    ]
   },
   "s:8CoreText9LtagTableV7versions6UInt32Vvp": {
@@ -188209,6 +190216,15 @@
    "title": [
     "MortChain",
     "nSubtables"
+   ]
+  },
+  "s:8CoreText9MortChainV12defaultFlags6length9nFeatures10nSubtables14featureEntriesACs6UInt32V_AJs6UInt16VAlA0C12FeatureEntryVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(defaultFlags: MortSubtableMaskFlags, length: UInt32, nFeatures: UInt16, nSubtables: UInt16, featureEntries: MortFeatureEntry)",
+   "title": [
+    "MortChain",
+    "init(defaultFlags:length:nFeatures:nSubtables:featureEntries:)"
    ]
   },
   "s:8CoreText9MortChainV12defaultFlagss6UInt32Vvp": {
@@ -188282,6 +190298,15 @@
     "nChains"
    ]
   },
+  "s:8CoreText9MortTableV7version7nChains6chainsACs5Int32V_s6UInt32VAA0C5ChainVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: Fixed, nChains: UInt32, chains: MortChain)",
+   "title": [
+    "MortTable",
+    "init(version:nChains:chains:)"
+   ]
+  },
   "s:8CoreText9MortTableVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -188306,6 +190331,15 @@
    "title": [
     "MorxChain",
     "nSubtables"
+   ]
+  },
+  "s:8CoreText9MorxChainV12defaultFlags6length9nFeatures10nSubtables14featureEntriesACs6UInt32V_A3jA16MortFeatureEntryVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(defaultFlags: MortSubtableMaskFlags, length: UInt32, nFeatures: UInt32, nSubtables: UInt32, featureEntries: MortFeatureEntry)",
+   "title": [
+    "MorxChain",
+    "init(defaultFlags:length:nFeatures:nSubtables:featureEntries:)"
    ]
   },
   "s:8CoreText9MorxChainV12defaultFlagss6UInt32Vvp": {
@@ -188379,6 +190413,15 @@
     "nChains"
    ]
   },
+  "s:8CoreText9MorxTableV7version7nChains6chainsACs5Int32V_s6UInt32VAA0C5ChainVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: Fixed, nChains: UInt32, chains: MorxChain)",
+   "title": [
+    "MorxTable",
+    "init(version:nChains:chains:)"
+   ]
+  },
   "s:8CoreText9MorxTableVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -188412,6 +190455,15 @@
    "title": [
     "OpbdTable",
     "format"
+   ]
+  },
+  "s:8CoreText9OpbdTableV7version6format06lookupD0ACs5Int32V_s6UInt16VAA010SFNTLookupD0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: Fixed, format: OpbdTableFormat, lookupTable: SFNTLookupTable)",
+   "title": [
+    "OpbdTable",
+    "init(version:format:lookupTable:)"
    ]
   },
   "s:8CoreText9OpbdTableVACycfc": {
@@ -188458,6 +190510,15 @@
     "lookup"
    ]
   },
+  "s:8CoreText9PropTableV7version6format12defaultProps6lookupACs5Int32V_s6UInt16VAkA010SFNTLookupD0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: Fixed, format: UInt16, defaultProps: PropCharProperties, lookup: SFNTLookupTable)",
+   "title": [
+    "PropTable",
+    "init(version:format:defaultProps:lookup:)"
+   ]
+  },
   "s:8CoreText9PropTableVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -188500,6 +190561,15 @@
    "title": [
     "STXHeader",
     "stateArrayOffset"
+   ]
+  },
+  "s:8CoreText9STXHeaderV8nClasses16classTableOffset010stateArrayG005entryfG0ACs6UInt32V_A3Itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(nClasses: UInt32, classTableOffset: UInt32, stateArrayOffset: UInt32, entryTableOffset: UInt32)",
+   "title": [
+    "STXHeader",
+    "init(nClasses:classTableOffset:stateArrayOffset:entryTableOffset:)"
    ]
   },
   "s:8CoreText9STXHeaderV8nClassess6UInt32Vvp": {
@@ -188553,6 +190623,15 @@
    "title": [
     "TrakTable",
     "format"
+   ]
+  },
+  "s:8CoreText9TrakTableV7version6format11horizOffset04vertH0ACs5Int32V_s6UInt16VA2Ktcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(version: Fixed, format: UInt16, horizOffset: UInt16, vertOffset: UInt16)",
+   "title": [
+    "TrakTable",
+    "init(version:format:horizOffset:vertOffset:)"
    ]
   },
   "s:8CoreText9TrakTableVACycfc": {
@@ -381588,6 +383667,15 @@
     "hash(into:)"
    ]
   },
+  "s:5Metal10MTLIOErrorV8rawValueACSgSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int)",
+   "title": [
+    "MTLIOError",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal10MTLIOErrorV8userInfoSDySSypGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -384620,6 +386708,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:5Metal13MTLBlitOptionV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLBlitOption",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal13MTLBlitOptionV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -387622,6 +389719,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:5Metal15MTLBarrierScopeV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLBarrierScope",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal15MTLBarrierScopeV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -388252,6 +390358,15 @@
     "hash(into:)"
    ]
   },
+  "s:5Metal15MTLLibraryErrorV8rawValueACSgSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: UInt)",
+   "title": [
+    "MTLLibraryError",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal15MTLLibraryErrorV8userInfoSDySSypGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -388821,6 +390936,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:5Metal15MTLRenderStagesV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLRenderStages",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal15MTLRenderStagesV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -389033,6 +391157,15 @@
    "sig": "struct MTLSizeAndAlign",
    "title": [
     "MTLSizeAndAlign"
+   ]
+  },
+  "s:5Metal15MTLSizeAndAlignV4size5alignACSi_Sitcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(size: Int, align: Int)",
+   "title": [
+    "MTLSizeAndAlign",
+    "init(size:align:)"
    ]
   },
   "s:5Metal15MTLSizeAndAlignV4sizeSivp": {
@@ -390621,6 +392754,15 @@
     "hash(into:)"
    ]
   },
+  "s:5Metal16MTLCommonCounterV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "MTLCommonCounter",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal16MTLCommonCounterV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -391027,6 +393169,15 @@
    "title": [
     "MTLResourceUsage",
     "isSubset(of:)"
+   ]
+  },
+  "s:5Metal16MTLResourceUsageV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLResourceUsage",
+    "init(rawValue:)"
    ]
   },
   "s:5Metal16MTLResourceUsageV8subtractyyACF": {
@@ -392006,6 +394157,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:5Metal17MTLPipelineOptionV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLPipelineOption",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal17MTLPipelineOptionV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -392119,6 +394279,15 @@
    "sig": "struct MTLSamplePosition",
    "title": [
     "MTLSamplePosition"
+   ]
+  },
+  "s:5Metal17MTLSamplePositionV1x1yACSf_Sftcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(x: Float, y: Float)",
+   "title": [
+    "MTLSamplePosition",
+    "init(x:y:)"
    ]
   },
   "s:5Metal17MTLSamplePositionV1xSfvp": {
@@ -393436,6 +395605,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:5Metal18MTLFunctionOptionsV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLFunctionOptions",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal18MTLFunctionOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -393906,6 +396084,15 @@
    "title": [
     "MTLCommonCounterSet",
     "hash(into:)"
+   ]
+  },
+  "s:5Metal19MTLCommonCounterSetV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "MTLCommonCounterSet",
+    "init(rawValue:)"
    ]
   },
   "s:5Metal19MTLCommonCounterSetV9hashValueSivp": {
@@ -394984,6 +397171,15 @@
     "hash(into:)"
    ]
   },
+  "s:5Metal21MTLBinaryArchiveErrorV8rawValueACSgSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: UInt)",
+   "title": [
+    "MTLBinaryArchiveError",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal21MTLBinaryArchiveErrorV8userInfoSDySSypGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -395419,6 +397615,15 @@
    "title": [
     "MTLComponentTransform",
     "pivot"
+   ]
+  },
+  "s:5Metal21MTLComponentTransformV5scale5shear5pivot8rotation11translationAcA16_MTLPackedFloat3V_A2jA0I15FloatQuaternionVAJtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(scale: MTLPackedFloat3, shear: MTLPackedFloat3, pivot: MTLPackedFloat3, rotation: MTLPackedFloatQuaternion, translation: MTLPackedFloat3)",
+   "title": [
+    "MTLComponentTransform",
+    "init(scale:shear:pivot:rotation:translation:)"
    ]
   },
   "s:5Metal21MTLComponentTransformV5scaleAA16_MTLPackedFloat3Vvp": {
@@ -396033,6 +398238,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:5Metal21MTLStoreActionOptionsV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLStoreActionOptions",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal21MTLStoreActionOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -396181,6 +398395,15 @@
    "title": [
     "NSDeviceCertification",
     "hash(into:)"
+   ]
+  },
+  "s:5Metal21NSDeviceCertificationV8rawValueACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int)",
+   "title": [
+    "NSDeviceCertification",
+    "init(rawValue:)"
    ]
   },
   "s:5Metal21NSDeviceCertificationV9hashValueSivp": {
@@ -396473,6 +398696,15 @@
    "title": [
     "MTLDynamicLibraryError",
     "hash(into:)"
+   ]
+  },
+  "s:5Metal22MTLDynamicLibraryErrorV8rawValueACSgSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: UInt)",
+   "title": [
+    "MTLDynamicLibraryError",
+    "init(rawValue:)"
    ]
   },
   "s:5Metal22MTLDynamicLibraryErrorV8userInfoSDySSypGvp": {
@@ -396868,6 +399100,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:5Metal22MTLIndirectCommandTypeV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLIndirectCommandType",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal22MTLIndirectCommandTypeV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -397143,6 +399384,15 @@
    "title": [
     "MTLSamplerMinMagFilter",
     "init(rawValue:)"
+   ]
+  },
+  "s:5Metal22MTLSharedEventListenerC13dispatchQueueACs13OpaquePointerV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(dispatchQueue: dispatch_queue_t)",
+   "title": [
+    "MTLSharedEventListener",
+    "init(dispatchQueue:)"
    ]
   },
   "s:5Metal22MTLSharedEventListenerC13dispatchQueues13OpaquePointerVvp": {
@@ -397470,6 +399720,15 @@
    "title": [
     "MTLMapIndirectArguments",
     "mipMapLevel"
+   ]
+  },
+  "s:5Metal23MTLMapIndirectArgumentsV13regionOriginX0eF1Y0eF1Z0E9SizeWidth0eG6Height0eG5Depth11mipMapLevel7sliceIdACs6UInt32V_A7Mtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(regionOriginX: UInt32, regionOriginY: UInt32, regionOriginZ: UInt32, regionSizeWidth: UInt32, regionSizeHeight: UInt32, regionSizeDepth: UInt32, mipMapLevel: UInt32, sliceId: UInt32)",
+   "title": [
+    "MTLMapIndirectArguments",
+    "init(regionOriginX:regionOriginY:regionOriginZ:regionSizeWidth:regionSizeHeight:regionSizeDepth:mipMapLevel:sliceId:)"
    ]
   },
   "s:5Metal23MTLMapIndirectArgumentsV13regionOriginXs6UInt32Vvp": {
@@ -400017,6 +402276,15 @@
     "w"
    ]
   },
+  "s:5Metal24MTLPackedFloatQuaternionV1x1y1z1wACSf_S3ftcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(x: Float, y: Float, z: Float, w: Float)",
+   "title": [
+    "MTLPackedFloatQuaternion",
+    "init(x:y:z:w:)"
+   ]
+  },
   "s:5Metal24MTLPackedFloatQuaternionV1xSfvp": {
    "access": "public",
    "kind": "swift.property",
@@ -400176,6 +402444,15 @@
     "computeKernelInvocations"
    ]
   },
+  "s:5Metal25MTLCounterResultStatisticV24tessellationInputPatches17vertexInvocations022postTessellationVertexI007clipperI00M13PrimitivesOut08fragmentI015fragmentsPassed013computeKernelI0ACs6UInt64V_A7Mtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(tessellationInputPatches: UInt64, vertexInvocations: UInt64, postTessellationVertexInvocations: UInt64, clipperInvocations: UInt64, clipperPrimitivesOut: UInt64, fragmentInvocations: UInt64, fragmentsPassed: UInt64, computeKernelInvocations: UInt64)",
+   "title": [
+    "MTLCounterResultStatistic",
+    "init(tessellationInputPatches:vertexInvocations:postTessellationVertexInvocations:clipperInvocations:clipperPrimitivesOut:fragmentInvocations:fragmentsPassed:computeKernelInvocations:)"
+   ]
+  },
   "s:5Metal25MTLCounterResultStatisticV24tessellationInputPatchess6UInt64Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -400209,6 +402486,15 @@
    "sig": "struct MTLCounterResultTimestamp",
    "title": [
     "MTLCounterResultTimestamp"
+   ]
+  },
+  "s:5Metal25MTLCounterResultTimestampV9timestampACs6UInt64V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(timestamp: UInt64)",
+   "title": [
+    "MTLCounterResultTimestamp",
+    "init(timestamp:)"
    ]
   },
   "s:5Metal25MTLCounterResultTimestampV9timestamps6UInt64Vvp": {
@@ -400335,6 +402621,15 @@
     "hash(into:)"
    ]
   },
+  "s:5Metal25MTLDeviceNotificationNameV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "MTLDeviceNotificationName",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal25MTLDeviceNotificationNameV8wasAddedACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -400414,6 +402709,15 @@
    "title": [
     "MTLFunctionStitchingGraph",
     "outputNode"
+   ]
+  },
+  "s:5Metal25MTLFunctionStitchingGraphC12functionName5nodes10outputNode10attributesACSS_SayAA0bc8FunctionI0CGAISgSayAA0bC9Attribute_pGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(functionName: String, nodes: [MTLFunctionStitchingFunctionNode], outputNode: MTLFunctionStitchingFunctionNode?, attributes: [any MTLFunctionStitchingAttribute])",
+   "title": [
+    "MTLFunctionStitchingGraph",
+    "init(functionName:nodes:outputNode:attributes:)"
    ]
   },
   "s:5Metal25MTLFunctionStitchingGraphC12functionNameSSvp": {
@@ -400799,6 +403103,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:5Metal25MTLStitchedLibraryOptionsV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal25MTLStitchedLibraryOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -400894,6 +403207,15 @@
    "sig": "struct MTLTextureSwizzleChannels",
    "title": [
     "MTLTextureSwizzleChannels"
+   ]
+  },
+  "s:5Metal25MTLTextureSwizzleChannelsV3red5green4blue5alphaAcA0bC0O_A3Itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(red: MTLTextureSwizzle, green: MTLTextureSwizzle, blue: MTLTextureSwizzle, alpha: MTLTextureSwizzle)",
+   "title": [
+    "MTLTextureSwizzleChannels",
+    "init(red:green:blue:alpha:)"
    ]
   },
   "s:5Metal25MTLTextureSwizzleChannelsV3redAA0bC0Ovp": {
@@ -401233,6 +403555,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:5Metal27MTLCommandBufferErrorOptionV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal27MTLCommandBufferErrorOptionV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -401409,6 +403740,15 @@
    "title": [
     "MTLCounterSampleBufferError",
     "hash(into:)"
+   ]
+  },
+  "s:5Metal27MTLCounterSampleBufferErrorV8rawValueACSgSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init?(rawValue: Int)",
+   "title": [
+    "MTLCounterSampleBufferError",
+    "init(rawValue:)"
    ]
   },
   "s:5Metal27MTLCounterSampleBufferErrorV8userInfoSDySSypGvp": {
@@ -402185,6 +404525,15 @@
     "default"
    ]
   },
+  "s:5Metal27NSProcessPerformanceProfileV8rawValueACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: Int)",
+   "title": [
+    "NSProcessPerformanceProfile",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal27NSProcessPerformanceProfileV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -402672,6 +405021,15 @@
     "MTLAccelerationStructureSizes"
    ]
   },
+  "s:5Metal29MTLAccelerationStructureSizesV012accelerationC4Size018buildScratchBufferF005refithiF0ACSi_S2itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(accelerationStructureSize: Int, buildScratchBufferSize: Int, refitScratchBufferSize: Int)",
+   "title": [
+    "MTLAccelerationStructureSizes",
+    "init(accelerationStructureSize:buildScratchBufferSize:refitScratchBufferSize:)"
+   ]
+  },
   "s:5Metal29MTLAccelerationStructureSizesV012accelerationC4SizeSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -402869,6 +405227,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:5Metal29MTLAccelerationStructureUsageV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal29MTLAccelerationStructureUsageV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -402910,6 +405277,15 @@
    "sig": "struct MTLDrawPatchIndirectArguments",
    "title": [
     "MTLDrawPatchIndirectArguments"
+   ]
+  },
+  "s:5Metal29MTLDrawPatchIndirectArgumentsV10patchCount08instanceG00F5Start12baseInstanceACs6UInt32V_A3Itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(patchCount: UInt32, instanceCount: UInt32, patchStart: UInt32, baseInstance: UInt32)",
+   "title": [
+    "MTLDrawPatchIndirectArguments",
+    "init(patchCount:instanceCount:patchStart:baseInstance:)"
    ]
   },
   "s:5Metal29MTLDrawPatchIndirectArgumentsV10patchCounts6UInt32Vvp": {
@@ -402963,6 +405339,15 @@
    "sig": "protocol MTLFunctionStitchingAttribute : NSObjectProtocol",
    "title": [
     "MTLFunctionStitchingAttribute"
+   ]
+  },
+  "s:5Metal29MTLFunctionStitchingInputNodeC13argumentIndexACSi_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(argumentIndex argument: Int)",
+   "title": [
+    "MTLFunctionStitchingInputNode",
+    "init(argumentIndex:)"
    ]
   },
   "s:5Metal29MTLFunctionStitchingInputNodeC13argumentIndexSivp": {
@@ -403138,6 +405523,15 @@
    "sig": "struct MTLQuadTessellationFactorsHalf",
    "title": [
     "MTLQuadTessellationFactorsHalf"
+   ]
+  },
+  "s:5Metal30MTLQuadTessellationFactorsHalfV04edgeC6Factor06insidecG0ACs6UInt16V_A3Gt_AG_AGttcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(edgeTessellationFactor: (UInt16, UInt16, UInt16, UInt16), insideTessellationFactor: (UInt16, UInt16))",
+   "title": [
+    "MTLQuadTessellationFactorsHalf",
+    "init(edgeTessellationFactor:insideTessellationFactor:)"
    ]
   },
   "s:5Metal30MTLQuadTessellationFactorsHalfV04edgeC6Factors6UInt16V_A3Ftvp": {
@@ -403693,6 +406087,15 @@
     "MTLCounterResultStageUtilization"
    ]
   },
+  "s:5Metal32MTLCounterResultStageUtilizationV11totalCycles06vertexG0012tessellationG0022postTessellationVertexG008fragmentG0012renderTargetG0ACs6UInt64V_A5Ktcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(totalCycles: UInt64, vertexCycles: UInt64, tessellationCycles: UInt64, postTessellationVertexCycles: UInt64, fragmentCycles: UInt64, renderTargetCycles: UInt64)",
+   "title": [
+    "MTLCounterResultStageUtilization",
+    "init(totalCycles:vertexCycles:tessellationCycles:postTessellationVertexCycles:fragmentCycles:renderTargetCycles:)"
+   ]
+  },
   "s:5Metal32MTLCounterResultStageUtilizationV11totalCycless6UInt64Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -403799,6 +406202,15 @@
    "title": [
     "MTLFunctionStitchingFunctionNode",
     "controlDependencies"
+   ]
+  },
+  "s:5Metal32MTLFunctionStitchingFunctionNodeC4name9arguments19controlDependenciesACSS_SayAA0bcE0_pGSayACGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(name: String, arguments: [any MTLFunctionStitchingNode], controlDependencies: [MTLFunctionStitchingFunctionNode])",
+   "title": [
+    "MTLFunctionStitchingFunctionNode",
+    "init(name:arguments:controlDependencies:)"
    ]
   },
   "s:5Metal32MTLFunctionStitchingFunctionNodeC4nameSSvp": {
@@ -404007,6 +406419,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:5Metal32MTLIntersectionFunctionSignatureV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal32MTLIntersectionFunctionSignatureV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -404138,6 +406559,33 @@
    "title": [
     "MTLRasterizationRateMapDescriptor",
     "layerCount"
+   ]
+  },
+  "s:5Metal33MTLRasterizationRateMapDescriptorC10screenSize5labelAcA7MTLSizeV_SSSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(screenSize: MTLSize, label: String? = nil)",
+   "title": [
+    "MTLRasterizationRateMapDescriptor",
+    "init(screenSize:label:)"
+   ]
+  },
+  "s:5Metal33MTLRasterizationRateMapDescriptorC10screenSize5layer5labelAcA7MTLSizeV_AA0bc5LayerE0CSSSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(screenSize: MTLSize, layer: MTLRasterizationRateLayerDescriptor, label: String? = nil)",
+   "title": [
+    "MTLRasterizationRateMapDescriptor",
+    "init(screenSize:layer:label:)"
+   ]
+  },
+  "s:5Metal33MTLRasterizationRateMapDescriptorC10screenSize6layers5labelAcA7MTLSizeV_SayAA0bc5LayerE0CGSSSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(screenSize: MTLSize, layers: [MTLRasterizationRateLayerDescriptor], label: String? = nil)",
+   "title": [
+    "MTLRasterizationRateMapDescriptor",
+    "init(screenSize:layers:label:)"
    ]
   },
   "s:5Metal33MTLRasterizationRateMapDescriptorC10screenSizeAA7MTLSizeVvp": {
@@ -404309,6 +406757,15 @@
     "stageInSize"
    ]
   },
+  "s:5Metal33MTLStageInRegionIndirectArgumentsV05stageC6Origin0gC4SizeACs6UInt32V_A2Gt_AG_A2Gttcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stageInOrigin: (UInt32, UInt32, UInt32), stageInSize: (UInt32, UInt32, UInt32))",
+   "title": [
+    "MTLStageInRegionIndirectArguments",
+    "init(stageInOrigin:stageInSize:)"
+   ]
+  },
   "s:5Metal33MTLStageInRegionIndirectArgumentsV05stageC6Origins6UInt32V_A2Ftvp": {
    "access": "public",
    "kind": "swift.property",
@@ -404415,6 +406872,15 @@
     "MTLVertexAmplificationViewMapping"
    ]
   },
+  "s:5Metal33MTLVertexAmplificationViewMappingV24viewportArrayIndexOffset012renderTargetghI0ACs6UInt32V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(viewportArrayIndexOffset: UInt32, renderTargetArrayIndexOffset: UInt32)",
+   "title": [
+    "MTLVertexAmplificationViewMapping",
+    "init(viewportArrayIndexOffset:renderTargetArrayIndexOffset:)"
+   ]
+  },
   "s:5Metal33MTLVertexAmplificationViewMappingV24viewportArrayIndexOffsets6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -404483,6 +406949,15 @@
    "sig": "struct MTLDrawPrimitivesIndirectArguments",
    "title": [
     "MTLDrawPrimitivesIndirectArguments"
+   ]
+  },
+  "s:5Metal34MTLDrawPrimitivesIndirectArgumentsV11vertexCount08instanceG00F5Start12baseInstanceACs6UInt32V_A3Itcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(vertexCount: UInt32, instanceCount: UInt32, vertexStart: UInt32, baseInstance: UInt32)",
+   "title": [
+    "MTLDrawPrimitivesIndirectArguments",
+    "init(vertexCount:instanceCount:vertexStart:baseInstance:)"
    ]
   },
   "s:5Metal34MTLDrawPrimitivesIndirectArgumentsV11vertexCounts6UInt32Vvp": {
@@ -404716,6 +407191,15 @@
     "MTLTriangleTessellationFactorsHalf"
    ]
   },
+  "s:5Metal34MTLTriangleTessellationFactorsHalfV04edgeC6Factor06insidecG0ACs6UInt16V_A2Gt_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(edgeTessellationFactor: (UInt16, UInt16, UInt16), insideTessellationFactor: UInt16)",
+   "title": [
+    "MTLTriangleTessellationFactorsHalf",
+    "init(edgeTessellationFactor:insideTessellationFactor:)"
+   ]
+  },
   "s:5Metal34MTLTriangleTessellationFactorsHalfV04edgeC6Factors6UInt16V_A2Ftvp": {
    "access": "public",
    "kind": "swift.property",
@@ -404751,6 +407235,15 @@
     "MTLCommandBufferEncoderInfoErrorKey"
    ]
   },
+  "s:5Metal35MTLRasterizationRateLayerDescriptorC10horizontal8verticalACSaySfG_AFtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(horizontal: [Float], vertical: [Float])",
+   "title": [
+    "MTLRasterizationRateLayerDescriptor",
+    "init(horizontal:vertical:)"
+   ]
+  },
   "s:5Metal35MTLRasterizationRateLayerDescriptorC10horizontalAA0bC11SampleArrayCvp": {
    "access": "public",
    "kind": "swift.property",
@@ -404767,6 +407260,15 @@
    "title": [
     "MTLRasterizationRateLayerDescriptor",
     "sampleCount"
+   ]
+  },
+  "s:5Metal35MTLRasterizationRateLayerDescriptorC11sampleCountAcA7MTLSizeV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(sampleCount: MTLSize)",
+   "title": [
+    "MTLRasterizationRateLayerDescriptor",
+    "init(sampleCount:)"
    ]
   },
   "s:5Metal35MTLRasterizationRateLayerDescriptorC14maxSampleCountAA7MTLSizeVvp": {
@@ -404999,6 +407501,15 @@
    "title": [
     "MTLAccelerationStructureRefitOptions",
     "isSubset(of:)"
+   ]
+  },
+  "s:5Metal36MTLAccelerationStructureRefitOptionsV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "init(rawValue:)"
    ]
   },
   "s:5Metal36MTLAccelerationStructureRefitOptionsV8subtractyyACF": {
@@ -405311,6 +407822,15 @@
     "length"
    ]
   },
+  "s:5Metal38MTLIndirectCommandBufferExecutionRangeV8location6lengthACs6UInt32V_AGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(location: UInt32, length: UInt32)",
+   "title": [
+    "MTLIndirectCommandBufferExecutionRange",
+    "init(location:length:)"
+   ]
+  },
   "s:5Metal38MTLIndirectCommandBufferExecutionRangeV8locations6UInt32Vvp": {
    "access": "public",
    "kind": "swift.property",
@@ -405526,6 +408046,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:5Metal39MTLAccelerationStructureInstanceOptionsV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal39MTLAccelerationStructureInstanceOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -405594,6 +408123,15 @@
     "MTLDispatchThreadgroupsIndirectArguments"
    ]
   },
+  "s:5Metal40MTLDispatchThreadgroupsIndirectArgumentsV19threadgroupsPerGridACs6UInt32V_A2Ft_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(threadgroupsPerGrid: (UInt32, UInt32, UInt32))",
+   "title": [
+    "MTLDispatchThreadgroupsIndirectArguments",
+    "init(threadgroupsPerGrid:)"
+   ]
+  },
   "s:5Metal40MTLDispatchThreadgroupsIndirectArgumentsV19threadgroupsPerGrids6UInt32V_A2Ftvp": {
    "access": "public",
    "kind": "swift.property",
@@ -405645,6 +408183,15 @@
    "title": [
     "MTLDrawIndexedPrimitivesIndirectArguments",
     "baseVertex"
+   ]
+  },
+  "s:5Metal41MTLDrawIndexedPrimitivesIndirectArgumentsV10indexCount08instanceH00G5Start10baseVertex0K8InstanceACs6UInt32V_A2Js5Int32VAJtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(indexCount: UInt32, instanceCount: UInt32, indexStart: UInt32, baseVertex: Int32, baseInstance: UInt32)",
+   "title": [
+    "MTLDrawIndexedPrimitivesIndirectArguments",
+    "init(indexCount:instanceCount:indexStart:baseVertex:baseInstance:)"
    ]
   },
   "s:5Metal41MTLDrawIndexedPrimitivesIndirectArgumentsV10indexCounts6UInt32Vvp": {
@@ -405779,6 +408326,15 @@
    "title": [
     "MTLAccelerationStructureInstanceDescriptor",
     "accelerationStructureIndex"
+   ]
+  },
+  "s:5Metal42MTLAccelerationStructureInstanceDescriptorV20transformationMatrix7options4mask31intersectionFunctionTableOffset012accelerationC5IndexAcA18_MTLPackedFloat4x3V_AA0bcD7OptionsVs6UInt32VA2Ntcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(transformationMatrix: MTLPackedFloat4x3, options: MTLAccelerationStructureInstanceOptions, mask: UInt32, intersectionFunctionTableOffset: UInt32, accelerationStructureIndex: UInt32)",
+   "title": [
+    "MTLAccelerationStructureInstanceDescriptor",
+    "init(transformationMatrix:options:mask:intersectionFunctionTableOffset:accelerationStructureIndex:)"
    ]
   },
   "s:5Metal42MTLAccelerationStructureInstanceDescriptorV20transformationMatrixAA18_MTLPackedFloat4x3Vvp": {
@@ -406575,6 +409131,15 @@
     "userID"
    ]
   },
+  "s:5Metal48MTLAccelerationStructureMotionInstanceDescriptorV7options4mask31intersectionFunctionTableOffset012accelerationC5Index6userID021motionTransformsStartN00qR5Count0qS10BorderMode0q3EnduV00qS4Time0qwX0AcA0bcE7OptionsV_s6UInt32VA5rA09MTLMotionuV0OATS2ftcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(options: MTLAccelerationStructureInstanceOptions, mask: UInt32, intersectionFunctionTableOffset: UInt32, accelerationStructureIndex: UInt32, userID: UInt32, motionTransformsStartIndex: UInt32, motionTransformsCount: UInt32, motionStartBorderMode: MTLMotionBorderMode, motionEndBorderMode: MTLMotionBorderMode, motionStartTime: Float, motionEndTime: Float)",
+   "title": [
+    "MTLAccelerationStructureMotionInstanceDescriptor",
+    "init(options:mask:intersectionFunctionTableOffset:accelerationStructureIndex:userID:motionTransformsStartIndex:motionTransformsCount:motionStartBorderMode:motionEndBorderMode:motionStartTime:motionEndTime:)"
+   ]
+  },
   "s:5Metal48MTLAccelerationStructureMotionInstanceDescriptorV7optionsAA0bcE7OptionsVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -406608,6 +409173,15 @@
    "title": [
     "MTLAccelerationStructureUserIDInstanceDescriptor",
     "accelerationStructureIndex"
+   ]
+  },
+  "s:5Metal48MTLAccelerationStructureUserIDInstanceDescriptorV20transformationMatrix7options4mask31intersectionFunctionTableOffset012accelerationC5Index6userIDAcA18_MTLPackedFloat4x3V_AA0bC15InstanceOptionsVs6UInt32VA3Otcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(transformationMatrix: MTLPackedFloat4x3, options: MTLAccelerationStructureInstanceOptions, mask: UInt32, intersectionFunctionTableOffset: UInt32, accelerationStructureIndex: UInt32, userID: UInt32)",
+   "title": [
+    "MTLAccelerationStructureUserIDInstanceDescriptor",
+    "init(transformationMatrix:options:mask:intersectionFunctionTableOffset:accelerationStructureIndex:userID:)"
    ]
   },
   "s:5Metal48MTLAccelerationStructureUserIDInstanceDescriptorV20transformationMatrixAA18_MTLPackedFloat4x3Vvp": {
@@ -406778,6 +409352,15 @@
    "title": [
     "MTLIndirectAccelerationStructureInstanceDescriptor",
     "accelerationStructureID"
+   ]
+  },
+  "s:5Metal50MTLIndirectAccelerationStructureInstanceDescriptorV20transformationMatrix7options4mask31intersectionFunctionTableOffset6userID012accelerationdP0AcA18_MTLPackedFloat4x3V_AA015MTLAccelerationdE7OptionsVs6UInt32VA2oA011MTLResourceP0Vtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(transformationMatrix: MTLPackedFloat4x3, options: MTLAccelerationStructureInstanceOptions, mask: UInt32, intersectionFunctionTableOffset: UInt32, userID: UInt32, accelerationStructureID: MTLResourceID)",
+   "title": [
+    "MTLIndirectAccelerationStructureInstanceDescriptor",
+    "init(transformationMatrix:options:mask:intersectionFunctionTableOffset:userID:accelerationStructureID:)"
    ]
   },
   "s:5Metal50MTLIndirectAccelerationStructureInstanceDescriptorV20transformationMatrixAA18_MTLPackedFloat4x3Vvp": {
@@ -407353,6 +409936,15 @@
    "title": [
     "MTLIndirectAccelerationStructureMotionInstanceDescriptor",
     "userID"
+   ]
+  },
+  "s:5Metal56MTLIndirectAccelerationStructureMotionInstanceDescriptorV7options4mask31intersectionFunctionTableOffset6userID012accelerationdO026motionTransformsStartIndex0qR5Count0qS10BorderMode0q3EndvW00qS4Time0qxY0AcA015MTLAccelerationdF7OptionsV_s6UInt32VA2rA011MTLResourceO0VA2rA09MTLMotionvW0OAVS2ftcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(options: MTLAccelerationStructureInstanceOptions, mask: UInt32, intersectionFunctionTableOffset: UInt32, userID: UInt32, accelerationStructureID: MTLResourceID, motionTransformsStartIndex: UInt32, motionTransformsCount: UInt32, motionStartBorderMode: MTLMotionBorderMode, motionEndBorderMode: MTLMotionBorderMode, motionStartTime: Float, motionEndTime: Float)",
+   "title": [
+    "MTLIndirectAccelerationStructureMotionInstanceDescriptor",
+    "init(options:mask:intersectionFunctionTableOffset:userID:accelerationStructureID:motionTransformsStartIndex:motionTransformsCount:motionStartBorderMode:motionEndBorderMode:motionStartTime:motionEndTime:)"
    ]
   },
   "s:5Metal56MTLIndirectAccelerationStructureMotionInstanceDescriptorV7optionsAA015MTLAccelerationdF7OptionsVvp": {
@@ -411360,6 +413952,24 @@
     "init()"
    ]
   },
+  "s:10QuartzCore10CARendererC10CGLContext7optionsACSv_SDys11AnyHashableVypGSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(CGLContext ctx: UnsafeMutableRawPointer, options dict: [AnyHashable : Any]? = nil)",
+   "title": [
+    "CARenderer",
+    "init(CGLContext:options:)"
+   ]
+  },
+  "s:10QuartzCore10CARendererC10cglContext7optionsACSv_SDys11AnyHashableVypGSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(cglContext ctx: UnsafeMutableRawPointer, options dict: [AnyHashable : Any]? = nil)",
+   "title": [
+    "CARenderer",
+    "init(cglContext:options:)"
+   ]
+  },
   "s:10QuartzCore10CARendererC12updateBoundsSo6CGRectVyF": {
    "access": "public",
    "kind": "swift.method",
@@ -411729,6 +414339,33 @@
     "offset"
    ]
   },
+  "s:10QuartzCore12CAConstraintC9attribute10relativeToAD5scale6offsetAcA0C9AttributeO_SSAI0B8Graphics7CGFloatVALtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(attribute attr: CAConstraintAttribute, relativeTo srcId: String, attribute srcAttr: CAConstraintAttribute, scale m: CGFloat, offset c: CGFloat)",
+   "title": [
+    "CAConstraint",
+    "init(attribute:relativeTo:attribute:scale:offset:)"
+   ]
+  },
+  "s:10QuartzCore12CAConstraintC9attribute10relativeToAD6offsetAcA0C9AttributeO_SSAH0B8Graphics7CGFloatVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(attribute attr: CAConstraintAttribute, relativeTo srcId: String, attribute srcAttr: CAConstraintAttribute, offset c: CGFloat)",
+   "title": [
+    "CAConstraint",
+    "init(attribute:relativeTo:attribute:offset:)"
+   ]
+  },
+  "s:10QuartzCore12CAConstraintC9attribute10relativeToAdcA0C9AttributeO_SSAGtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(attribute attr: CAConstraintAttribute, relativeTo srcId: String, attribute srcAttr: CAConstraintAttribute)",
+   "title": [
+    "CAConstraint",
+    "init(attribute:relativeTo:attribute:)"
+   ]
+  },
   "s:10QuartzCore12CAConstraintC9attributeAA0C9AttributeOvp": {
    "access": "public",
    "kind": "swift.property",
@@ -411906,6 +414543,15 @@
    "title": [
     "CACornerMask",
     "isSubset(of:)"
+   ]
+  },
+  "s:10QuartzCore12CACornerMaskV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "CACornerMask",
+    "init(rawValue:)"
    ]
   },
   "s:10QuartzCore12CACornerMaskV8subtractyyACF": {
@@ -413583,6 +416229,15 @@
     "name"
    ]
   },
+  "s:10QuartzCore15CAValueFunctionC4nameACSgAA0cD4NameV_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(name: CAValueFunctionName)",
+   "title": [
+    "CAValueFunction",
+    "init(name:)"
+   ]
+  },
   "s:10QuartzCore16CAAnimationGroupC10animationsSayAA0C0CGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -413661,6 +416316,15 @@
    "title": [
     "CAFrameRateRange",
     "maximum"
+   ]
+  },
+  "s:10QuartzCore16CAFrameRateRangeV7minimum7maximum9preferredACSf_S2fSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(minimum: Float, maximum: Float, preferred: Float? = nil)",
+   "title": [
+    "CAFrameRateRange",
+    "init(minimum:maximum:preferred:)"
    ]
   },
   "s:10QuartzCore16CAFrameRateRangeV7minimumSfvp": {
@@ -413750,6 +416414,15 @@
    "title": [
     "CATransitionType",
     "reveal"
+   ]
+  },
+  "s:10QuartzCore16CATransitionTypeV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CATransitionType",
+    "init(rawValue:)"
    ]
   },
   "s:10QuartzCore16CATransitionTypeV9hashValueSivp": {
@@ -413876,6 +416549,15 @@
    "title": [
     "CASpringAnimation",
     "allowsOverdamping"
+   ]
+  },
+  "s:10QuartzCore17CASpringAnimationC18perceptualDuration6bounceACSd_0B8Graphics7CGFloatVtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(perceptualDuration: CFTimeInterval, bounce: CGFloat)",
+   "title": [
+    "CASpringAnimation",
+    "init(perceptualDuration:bounce:)"
    ]
   },
   "s:10QuartzCore17CASpringAnimationC18perceptualDurationSdvp": {
@@ -414244,6 +416926,15 @@
     "circular"
    ]
   },
+  "s:10QuartzCore18CALayerCornerCurveV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CALayerCornerCurve",
+    "init(rawValue:)"
+   ]
+  },
   "s:10QuartzCore18CALayerCornerCurveV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -414269,6 +416960,15 @@
    "title": [
     "CAMetalDisplayLink",
     "invalidate()"
+   ]
+  },
+  "s:10QuartzCore18CAMetalDisplayLinkC10metalLayerAcA0cG0C_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(metalLayer layer: CAMetalLayer)",
+   "title": [
+    "CAMetalDisplayLink",
+    "init(metalLayer:)"
    ]
   },
   "s:10QuartzCore18CAMetalDisplayLinkC21preferredFrameLatencySfvp": {
@@ -414418,6 +417118,15 @@
    "title": [
     "CAGradientLayerType",
     "radial"
+   ]
+  },
+  "s:10QuartzCore19CAGradientLayerTypeV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CAGradientLayerType",
+    "init(rawValue:)"
    ]
   },
   "s:10QuartzCore19CAGradientLayerTypeV9hashValueSivp": {
@@ -414573,6 +417282,15 @@
     "valueFunction"
    ]
   },
+  "s:10QuartzCore19CAPropertyAnimationC7keyPathACSSSg_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(keyPath path: String?)",
+   "title": [
+    "CAPropertyAnimation",
+    "init(keyPath:)"
+   ]
+  },
   "s:10QuartzCore19CAPropertyAnimationC9animation11withKeyPathACSS_tFZ": {
    "access": "public",
    "kind": "swift.type.method",
@@ -414671,6 +417389,15 @@
     "square"
    ]
   },
+  "s:10QuartzCore19CAShapeLayerLineCapV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CAShapeLayerLineCap",
+    "init(rawValue:)"
+   ]
+  },
   "s:10QuartzCore19CAShapeLayerLineCapV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -414764,6 +417491,15 @@
    "title": [
     "CATransitionSubtype",
     "fromLeft"
+   ]
+  },
+  "s:10QuartzCore19CATransitionSubtypeV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CATransitionSubtype",
+    "init(rawValue:)"
    ]
   },
   "s:10QuartzCore19CATransitionSubtypeV9fromRightACvpZ": {
@@ -414909,6 +417645,15 @@
     "rotateZ"
    ]
   },
+  "s:10QuartzCore19CAValueFunctionNameV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CAValueFunctionName",
+    "init(rawValue:)"
+   ]
+  },
   "s:10QuartzCore19CAValueFunctionNameV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -414980,6 +417725,15 @@
     "nonZero"
    ]
   },
+  "s:10QuartzCore20CAShapeLayerFillRuleV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CAShapeLayerFillRule",
+    "init(rawValue:)"
+   ]
+  },
   "s:10QuartzCore20CAShapeLayerFillRuleV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -415049,6 +417803,15 @@
    "title": [
     "CAShapeLayerLineJoin",
     "round"
+   ]
+  },
+  "s:10QuartzCore20CAShapeLayerLineJoinV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CAShapeLayerLineJoin",
+    "init(rawValue:)"
    ]
   },
   "s:10QuartzCore20CAShapeLayerLineJoinV9hashValueSivp": {
@@ -415229,6 +417992,15 @@
     "nearest"
    ]
   },
+  "s:10QuartzCore21CALayerContentsFilterV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CALayerContentsFilter",
+    "init(rawValue:)"
+   ]
+  },
   "s:10QuartzCore21CALayerContentsFilterV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -415289,6 +418061,15 @@
    "title": [
     "CALayerContentsFormat",
     "hash(into:)"
+   ]
+  },
+  "s:10QuartzCore21CALayerContentsFormatV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CALayerContentsFormat",
+    "init(rawValue:)"
    ]
   },
   "s:10QuartzCore21CALayerContentsFormatV9RGBA8UintACvpZ": {
@@ -415378,6 +418159,15 @@
    "title": [
     "CAMediaTimingFillMode",
     "forwards"
+   ]
+  },
+  "s:10QuartzCore21CAMediaTimingFillModeV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CAMediaTimingFillMode",
+    "init(rawValue:)"
    ]
   },
   "s:10QuartzCore21CAMediaTimingFillModeV9backwardsACvpZ": {
@@ -415673,6 +418463,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:10QuartzCore22CAEdgeAntialiasingMaskV8rawValueACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt32)",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "init(rawValue:)"
+   ]
+  },
   "s:10QuartzCore22CAEdgeAntialiasingMaskV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -415825,6 +418624,15 @@
     "topLeft"
    ]
   },
+  "s:10QuartzCore22CALayerContentsGravityV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CALayerContentsGravity",
+    "init(rawValue:)"
+   ]
+  },
   "s:10QuartzCore22CALayerContentsGravityV8topRightACvpZ": {
    "access": "public",
    "kind": "swift.type.property",
@@ -415912,6 +418720,15 @@
     "hash(into:)"
    ]
   },
+  "s:10QuartzCore23CAAnimationRotationModeV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CAAnimationRotationMode",
+    "init(rawValue:)"
+   ]
+  },
   "s:10QuartzCore23CAAnimationRotationModeV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -415990,6 +418807,15 @@
    "title": [
     "CAScrollLayerScrollMode",
     "none"
+   ]
+  },
+  "s:10QuartzCore23CAScrollLayerScrollModeV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CAScrollLayerScrollMode",
+    "init(rawValue:)"
    ]
   },
   "s:10QuartzCore23CAScrollLayerScrollModeV9hashValueSivp": {
@@ -416078,6 +418904,15 @@
    "title": [
     "CAEmitterLayerRenderMode",
     "additive"
+   ]
+  },
+  "s:10QuartzCore24CAEmitterLayerRenderModeV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CAEmitterLayerRenderMode",
+    "init(rawValue:)"
    ]
   },
   "s:10QuartzCore24CAEmitterLayerRenderModeV9hashValueSivp": {
@@ -416195,6 +419030,15 @@
     "natural"
    ]
   },
+  "s:10QuartzCore24CATextLayerAlignmentModeV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CATextLayerAlignmentMode",
+    "init(rawValue:)"
+   ]
+  },
   "s:10QuartzCore24CATextLayerAlignmentModeV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -416282,6 +419126,15 @@
    "title": [
     "CAEmitterLayerEmitterMode",
     "surface"
+   ]
+  },
+  "s:10QuartzCore25CAEmitterLayerEmitterModeV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CAEmitterLayerEmitterMode",
+    "init(rawValue:)"
    ]
   },
   "s:10QuartzCore25CAEmitterLayerEmitterModeV9hashValueSivp": {
@@ -416426,6 +419279,15 @@
     "middle"
    ]
   },
+  "s:10QuartzCore25CATextLayerTruncationModeV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CATextLayerTruncationMode",
+    "init(rawValue:)"
+   ]
+  },
   "s:10QuartzCore25CATextLayerTruncationModeV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -416523,6 +419385,15 @@
     "discrete"
    ]
   },
+  "s:10QuartzCore26CAAnimationCalculationModeV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CAAnimationCalculationMode",
+    "init(rawValue:)"
+   ]
+  },
   "s:10QuartzCore26CAAnimationCalculationModeV9hashValueSivp": {
    "access": "public",
    "kind": "swift.property",
@@ -416610,6 +419481,15 @@
    "title": [
     "CAEmitterLayerEmitterShape",
     "sphere"
+   ]
+  },
+  "s:10QuartzCore26CAEmitterLayerEmitterShapeV8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: String)",
+   "title": [
+    "CAEmitterLayerEmitterShape",
+    "init(rawValue:)"
    ]
   },
   "s:10QuartzCore26CAEmitterLayerEmitterShapeV9hashValueSivp": {
@@ -417088,6 +419968,15 @@
     "layoutIfNeeded()"
    ]
   },
+  "s:10QuartzCore7CALayerC14remoteClientIdACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(remoteClientId client_id: UInt32)",
+   "title": [
+    "CALayer",
+    "init(remoteClientId:)"
+   ]
+  },
   "s:10QuartzCore7CALayerC14setNeedsLayoutyyF": {
    "access": "public",
    "kind": "swift.method",
@@ -417466,6 +420355,15 @@
     "frame"
    ]
   },
+  "s:10QuartzCore7CALayerC5layerACyp_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(layer: Any)",
+   "title": [
+    "CALayer",
+    "init(layer:)"
+   ]
+  },
   "s:10QuartzCore7CALayerC5modelACXDyF": {
    "access": "public",
    "kind": "swift.method",
@@ -417671,6 +420569,15 @@
    "title": [
     "CALayer",
     "position"
+   ]
+  },
+  "s:10QuartzCore7CALayerC8rawValueACSS_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(rawValue: String)",
+   "title": [
+    "CALayer",
+    "init(rawValue:)"
    ]
   },
   "s:10QuartzCore7CALayerC9animation6forKeyAA11CAAnimationCSgSS_tF": {
