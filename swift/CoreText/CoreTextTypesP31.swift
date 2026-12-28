@@ -3,15 +3,15 @@
 import Foundation
 import CoreGraphics
 
-public typealias CFString = String
+public typealias CFString = NSString
 public typealias CFIndex = Int
-public typealias CFArray = [Any]
-public typealias CFDictionary = [AnyHashable: Any]
-public typealias CFData = Data
+public typealias CFArray = NSArray
+public typealias CFDictionary = NSDictionary
+public typealias CFData = NSData
 public typealias CFTypeRef = AnyObject
 public typealias CFTypeID = UInt
 public typealias CFTimeInterval = Double
-public typealias CFURL = URL
+public typealias CFURL = NSURL
 
 public typealias BslnBaselineClass = UInt32
 public typealias Fixed = Int32

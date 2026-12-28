@@ -5105,3 +5105,10 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - 同步全部模块 `lib*.dylib`/`*.swiftmodule` 到 5 个测试目录（此前只同步部分模块导致 `UserNotifications` 符号旧版，p22b/p27g/p27h 失败）。
 - Conformance：**CoreGraphics 85.9%（1,660/1,933，apple-only 273，drifts 0）**；CoreText 48.0%（drifts 0）；Metal 84.4%（drifts 0）；QuartzCore 87.4%（drifts 0）；AppKit 98.7%（drifts 0）；Foundation 100.0%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **97.9%（117,652/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 52,412 符号。
+
+## P27.21 — CoreText 全局函数/常量补齐（48.0% → 83.1%，drifts 0，TOTAL 98.7%）
+
+- 新增 `CoreTextGlobalsP32.swift`（913 条）：补齐 CoreText 全部缺失顶层全局函数（`CTFontCollection*`/`CTFontManager*`/`CTLine*`/`CTRun*`/`CTFrame*`/`CTTypesetter*`/`CTParagraphStyle*` 等）与全局常量（`kAbbrevSquaredLigaturesOffSelector`/`kAllCapsSelector`/`cmapFontTableTag`/`kANKRCurrentVersion` 等 AAT/OpenType 常量）。
+- `CoreTextTypesP31.swift` / `CoreGraphicsTypesP31.swift`：`CFString`/`CFArray`/`CFDictionary`/`CFData`/`CFURL` 改为 ObjC 类类型（`NSString`/`NSArray`/...）以支持 `Unmanaged<CFString>` 等签名；`CoreTextTypesP31` 补充 `Fixed`/`CFComparisonResult`。
+- Conformance：**CoreText 83.1%（2,161/2,600，apple-only 439，drifts 0）**；CoreGraphics 85.9%（drifts 0）；Metal 84.4%（drifts 0）；QuartzCore 87.4%（drifts 0）；AppKit 98.7%（drifts 0）；Foundation 100.0%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **98.7%（118,565/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 53,334 符号。
