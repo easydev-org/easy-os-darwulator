@@ -6,6 +6,8 @@ import CoreGraphics
 public typealias boolean_t = Bool
 public typealias CFPropertyList = AnyObject
 public typealias UniChar = UInt16
+public typealias CFMutableData = NSMutableData
+public typealias CFAllocator = AnyObject
 public typealias CFMachPort = OpaquePointer
 public typealias CFDate = Date
 
@@ -128,3 +130,10 @@ public extension CGPath {
     func mutableCopy(using transform: UnsafePointer<CGAffineTransform>?) -> CGMutablePath? { fatalError() }
 }
 public func CGWindowServerCreateServerPort() -> CFMachPort? { fatalError() }
+
+public extension CGDataConsumer {
+    public convenience init?(data: CFMutableData) { self.init() }
+}
+public extension CGEvent {
+    public convenience init?(withDataAllocator allocator: CFAllocator?, data: CFData?) { self.init() }
+}

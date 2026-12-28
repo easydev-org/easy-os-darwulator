@@ -114,3 +114,14 @@ public extension UNUserNotificationCenter {
     public func requestAuthorization(options: UNAuthorizationOptions = []) async throws -> Bool { fatalError() }
     public func setBadgeCount(_ newBadgeCount: Int) async throws { fatalError() }
 }
+
+public class INSendMessageIntent: NSObject {
+    public override init() { super.init() }
+}
+public extension UNNotificationAttributedMessageContext {
+    public convenience init(sendMessageIntent: INSendMessageIntent, attributedContent: NSAttributedString) { self.init() }
+}
+public extension UNUserNotificationCenterDelegate {
+    func userNotificationCenter(_ center: UNUserNotificationCenter, didReceive response: UNNotificationResponse) async {}
+    func userNotificationCenter(_ center: UNUserNotificationCenter, willPresent notification: UNNotification) async -> UNNotificationPresentationOptions { return [] }
+}

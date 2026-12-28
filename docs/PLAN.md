@@ -5185,3 +5185,11 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - `Metal.swift`：`MTLDevice` 补 `makeBuffer(bytes:length:options:)`/`makeBuffer(bytesNoCopy:length:options:deallocator:)`/`makeLibrary(data:)` 及实现；`MTLClearColor`/`MTLSize`/`MTLOrigin`/`MTLRegion`/`MTLViewport`/`MTLScissorRect` 补 `init()`。
 - Conformance：**Metal 99.9%（3,531/3,785，apple-only 4，drifts 0）**；CoreGraphics 99.9%（2）；CoreText 100%；QuartzCore 98.4%（12）；AppKit 99.3%（93）；UserNotifications 98.9%（4）；其余 100%；TOTAL **99.9%（120,039/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 55,011 符号。
+
+## P27.32 — CoreGraphics / QuartzCore / UserNotifications 100%、Metal 99.9%、TOTAL 99.9%
+
+- `QuartzCoreInitsP34b.swift`：`init?(coder:)`（CAAnimation/CAConstraint/CAEDRMetadata/CAEmitterCell/CALayer/CAMediaTimingFunction/CAValueFunction）、`CADisplayLink.add(to:forMode:)`/`remove(from:forMode:)`、`CARemoteLayerClient.init(serverPort:)`、`CARenderer.init(MTLTexture:options:)`/`init(mtlTexture:options:)`。**QuartzCore 100.0%（755/755，apple-only 0）**。
+- `CoreGraphicsExtraP33.swift`：`CGDataConsumer.init?(data:)`、`CGEvent.init?(withDataAllocator:data:)`、`CFMutableData`/`CFAllocator` typealias。**CoreGraphics 100.0%（1,933/1,933，apple-only 0）**。
+- `UserNotificationsSurfaceP31.swift`：`INSendMessageIntent`、`UNNotificationAttributedMessageContext.init(sendMessageIntent:attributedContent:)`、`UNUserNotificationCenterDelegate` async 方法；conformance 属性↔零参方法等价扩展到 UserNotifications。**UserNotifications 100.0%（368/368，apple-only 0）**。
+- Conformance：**TOTAL 99.9%（120,057/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`；Foundation/Combine/SwiftUI/SwiftUICore/Observation/OSLog/UTI/CoreText/CoreGraphics/QuartzCore/UserNotifications 100%，Metal 99.9%（4，apple-only 匿名嵌套类型）、AppKit 99.3%（93）。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 55,027 符号。

@@ -151650,6 +151650,14 @@
     "CGWindowID"
    ]
   },
+  "s:12CoreGraphics11CFAllocatora": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFAllocator",
+   "title": [
+    "CFAllocator"
+   ]
+  },
   "s:12CoreGraphics11CGContextOpV": {
    "access": "public",
    "kind": "swift.struct",
@@ -154387,6 +154395,14 @@
     "hashValue"
    ]
   },
+  "s:12CoreGraphics13CFMutableDataa": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFMutableData = NSMutableData",
+   "title": [
+    "CFMutableData"
+   ]
+  },
   "s:12CoreGraphics13CGButtonCounta": {
    "access": "public",
    "kind": "swift.typealias",
@@ -155882,6 +155898,15 @@
    "title": [
     "CGDataConsumer",
     "init(url:)"
+   ]
+  },
+  "s:12CoreGraphics14CGDataConsumerC4dataACSg10Foundation13NSMutableDataC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(data: CFMutableData)",
+   "title": [
+    "CGDataConsumer",
+    "init(data:)"
    ]
   },
   "s:12CoreGraphics14CGDataConsumerC4hash4intoys6HasherVz_tF": {
@@ -165763,6 +165788,15 @@
    "title": [
     "CGEvent",
     "unflippedLocation"
+   ]
+  },
+  "s:12CoreGraphics7CGEventC17withDataAllocator4dataACSgyXlSg_10Foundation6NSDataCSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(withDataAllocator allocator: CFAllocator?, data: CFData?)",
+   "title": [
+    "CGEvent",
+    "init(withDataAllocator:data:)"
    ]
   },
   "s:12CoreGraphics7CGEventC19getDoubleValueFieldySdAA0cG0OF": {
@@ -422292,6 +422326,15 @@
     "init(CGLContext:options:)"
    ]
   },
+  "s:10QuartzCore10CARendererC10MTLTexture7optionsACyXl_SDys11AnyHashableVypGSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(MTLTexture tex: AnyObject, options dict: [AnyHashable : Any]? = nil)",
+   "title": [
+    "CARenderer",
+    "init(MTLTexture:options:)"
+   ]
+  },
   "s:10QuartzCore10CARendererC10beginFrame6atTime9timeStampySd_SpyAA06CVTimeI0VGSgtF": {
    "access": "public",
    "kind": "swift.method",
@@ -422308,6 +422351,15 @@
    "title": [
     "CARenderer",
     "init(cglContext:options:)"
+   ]
+  },
+  "s:10QuartzCore10CARendererC10mtlTexture7optionsACyXl_SDys11AnyHashableVypGSgtcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(mtlTexture tex: AnyObject, options dict: [AnyHashable : Any]? = nil)",
+   "title": [
+    "CARenderer",
+    "init(mtlTexture:options:)"
    ]
   },
   "s:10QuartzCore10CARendererC12updateBoundsSo6CGRectVyF": {
@@ -422469,6 +422521,15 @@
    "title": [
     "CAAnimation",
     "preferredFrameRateRange"
+   ]
+  },
+  "s:10QuartzCore11CAAnimationC5coderACSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "CAAnimation",
+    "init(coder:)"
    ]
   },
   "s:10QuartzCore11CAAnimationC5speedSdvp": {
@@ -422701,6 +422762,15 @@
    "title": [
     "CAConstraint",
     "sourceAttribute"
+   ]
+  },
+  "s:10QuartzCore12CAConstraintC5coderACSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "CAConstraint",
+    "init(coder:)"
    ]
   },
   "s:10QuartzCore12CAConstraintC5scale0B8Graphics7CGFloatVvp": {
@@ -423503,6 +423573,15 @@
     "preferredFramesPerSecond"
    ]
   },
+  "s:10QuartzCore13CADisplayLinkC3add2to7forModey10Foundation7RunLoopC_AI0H0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func add(to runloop: RunLoop, forMode mode: RunLoop.Mode)",
+   "title": [
+    "CADisplayLink",
+    "add(to:forMode:)"
+   ]
+  },
   "s:10QuartzCore13CADisplayLinkC3add2toySS_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -423528,6 +423607,15 @@
    "title": [
     "CADisplayLink",
     "mode"
+   ]
+  },
+  "s:10QuartzCore13CADisplayLinkC6remove4from7forModey10Foundation7RunLoopC_AI0H0VtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func remove(from runloop: RunLoop, forMode mode: RunLoop.Mode)",
+   "title": [
+    "CADisplayLink",
+    "remove(from:forMode:)"
    ]
   },
   "s:10QuartzCore13CADisplayLinkC6remove4fromySS_tF": {
@@ -423591,6 +423679,15 @@
    "title": [
     "CAEDRMetadata",
     "hlg"
+   ]
+  },
+  "s:10QuartzCore13CAEDRMetadataC5coderACSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "CAEDRMetadata",
+    "init(coder:)"
    ]
   },
   "s:10QuartzCore13CAEDRMetadataC5hdr1011displayInfo07contentF018opticalOutputScaleAC10Foundation4DataVSg_AKSftFZ": {
@@ -423834,6 +423931,15 @@
    "title": [
     "CAEmitterCell",
     "spin"
+   ]
+  },
+  "s:10QuartzCore13CAEmitterCellC5coderACSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "CAEmitterCell",
+    "init(coder:)"
    ]
   },
   "s:10QuartzCore13CAEmitterCellC5color0B8Graphics7CGColorCSgvp": {
@@ -424788,6 +424894,15 @@
    "title": [
     "CAValueFunction",
     "init(name:)"
+   ]
+  },
+  "s:10QuartzCore15CAValueFunctionC5coderACSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "CAValueFunction",
+    "init(coder:)"
    ]
   },
   "s:10QuartzCore16CAAnimationGroupC10animationsSayAA0C0CGvp": {
@@ -425918,6 +426033,15 @@
     "invalidate()"
    ]
   },
+  "s:10QuartzCore19CARemoteLayerClientC10serverPortACs6UInt32V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init(serverPort port: mach_port_t)",
+   "title": [
+    "CARemoteLayerClient",
+    "init(serverPort:)"
+   ]
+  },
   "s:10QuartzCore19CARemoteLayerClientC5layerAA7CALayerCSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -426858,6 +426982,15 @@
    "title": [
     "CAMediaTimingFunction",
     "init(name:)"
+   ]
+  },
+  "s:10QuartzCore21CAMediaTimingFunctionC5coderACSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "CAMediaTimingFunction",
+    "init(coder:)"
    ]
   },
   "s:10QuartzCore21CAMediaTimingFunctionC5value2atS2d_tF": {
@@ -429084,6 +429217,15 @@
    "title": [
     "CALayer",
     "name"
+   ]
+  },
+  "s:10QuartzCore7CALayerC5coderACSg10Foundation7NSCoderC_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(coder: NSCoder)",
+   "title": [
+    "CALayer",
+    "init(coder:)"
    ]
   },
   "s:10QuartzCore7CALayerC5frameSo6CGRectVvp": {

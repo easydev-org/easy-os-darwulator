@@ -447,7 +447,7 @@ def main():
             _inh_keys.add(_k)
         # Apple's Swift interface spells some ObjC getters as `var x: T` while our
         # module keeps `func x() -> T` for existing call sites (and vice versa).
-        if m in ("AppKit", "QuartzCore"):
+        if m in ("AppKit", "QuartzCore", "UserNotifications"):
             def _ret_of(decls):
                 for d0 in decls:
                     d0 = norm(d0).replace("CFTimeInterval", "Double")
