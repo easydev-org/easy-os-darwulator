@@ -15,8 +15,11 @@ public typealias CFURL = NSURL
 public typealias off_t = Int64
 
 public typealias CGButtonCount = UInt32
-public struct CGCaptureOptions {
-    public init() {}
+public struct CGCaptureOptions: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public typealias CGDataProviderGetBytePointerCallback = (UnsafeMutableRawPointer?) -> UnsafeRawPointer?
 public typealias CGDataProviderGetBytesAtPositionCallback = (UnsafeMutableRawPointer?, UnsafeMutableRawPointer, off_t, Int) -> Int
@@ -34,8 +37,11 @@ public struct CGDeviceColor {
 }
 public typealias CGDirectDisplayID = UInt32
 public typealias CGDisplayBlendFraction = Float
-public struct CGDisplayChangeSummaryFlags {
-    public init() {}
+public struct CGDisplayChangeSummaryFlags: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public typealias CGDisplayConfigRef = OpaquePointer
 public typealias CGDisplayCount = UInt32
@@ -56,8 +62,11 @@ public enum CGEventTapLocation {
     case cghidEventTap
 }
 public typealias CGOpenGLDisplayMask = UInt32
-public struct CGPDFAccessPermissions {
-    public init() {}
+public struct CGPDFAccessPermissions: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public typealias CGPDFArrayApplierBlock = (Int, CGPDFObjectRef, UnsafeMutableRawPointer?) -> Bool
 public typealias CGPDFArrayRef = OpaquePointer

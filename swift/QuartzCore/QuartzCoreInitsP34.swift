@@ -19,9 +19,6 @@ public extension CAConstraint {
 public extension CAConstraint {
     public convenience init(attribute attr: CAConstraintAttribute, relativeTo srcId: String, attribute srcAttr: CAConstraintAttribute, scale m: CGFloat, offset c: CGFloat) { fatalError() }
 }
-public extension CACornerMask {
-    public init(rawValue: UInt) { fatalError() }
-}
 public extension CAEdgeAntialiasingMask {
     public init(rawValue: UInt32) { fatalError() }
 }

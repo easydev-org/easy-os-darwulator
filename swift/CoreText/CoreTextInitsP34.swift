@@ -60,20 +60,8 @@ public extension CTFont {
 public extension CTFont {
     public convenience init(font currentFont: CTFont, string: CFString, range: CFRange, language: CFString?) { fatalError() }
 }
-public extension CTFontCollectionCopyOptions {
-    public init(rawValue: UInt32) { fatalError() }
-}
 public extension CTFontOptions {
     public init(rawValue: CFOptionFlags) { fatalError() }
-}
-public extension CTFontStylisticClass {
-    public init(rawValue: UInt32) { fatalError() }
-}
-public extension CTFontSymbolicTraits {
-    public init(rawValue: UInt32) { fatalError() }
-}
-public extension CTFontTableOptions {
-    public init(rawValue: UInt32) { fatalError() }
 }
 public extension CTLineBoundsOptions {
     public init(rawValue: CFOptionFlags) { fatalError() }
@@ -83,9 +71,6 @@ public extension CTParagraphStyleSetting {
 }
 public extension CTRunDelegateCallbacks {
     public init(version: CFIndex, dealloc: CTRunDelegateDeallocateCallback, getAscent: CTRunDelegateGetAscentCallback, getDescent: CTRunDelegateGetDescentCallback, getWidth: CTRunDelegateGetWidthCallback) { fatalError() }
-}
-public extension CTRunStatus {
-    public init(rawValue: UInt32) { fatalError() }
 }
 public extension CTUnderlineStyle {
     public init(rawValue: Int32) { fatalError() }

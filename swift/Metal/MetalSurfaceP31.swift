@@ -30,8 +30,11 @@ public enum MTLAccelerationStructureInstanceDescriptorType: Int, Hashable {
     case motion
     case userID
 }
-public struct MTLAccelerationStructureInstanceOptions {
-    public init() {}
+public struct MTLAccelerationStructureInstanceOptions: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public class MTLAccelerationStructureMotionBoundingBoxGeometryDescriptor: NSObject {
     public override init() { super.init() }
@@ -54,8 +57,11 @@ public class MTLAccelerationStructurePassSampleBufferAttachmentDescriptor: NSObj
 public class MTLAccelerationStructurePassSampleBufferAttachmentDescriptorArray: NSObject {
     public override init() { super.init() }
 }
-public struct MTLAccelerationStructureRefitOptions {
-    public init() {}
+public struct MTLAccelerationStructureRefitOptions: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public struct MTLAccelerationStructureSizes {
     public init() {}
@@ -63,8 +69,11 @@ public struct MTLAccelerationStructureSizes {
 public class MTLAccelerationStructureTriangleGeometryDescriptor: NSObject {
     public override init() { super.init() }
 }
-public struct MTLAccelerationStructureUsage {
-    public init() {}
+public struct MTLAccelerationStructureUsage: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public struct MTLAccelerationStructureUserIDInstanceDescriptor {
     public init() {}
@@ -173,8 +182,11 @@ public typealias MTLAutoreleasedComputePipelineReflection = MTLComputePipelineRe
 public typealias MTLAutoreleasedRenderPipelineReflection = MTLRenderPipelineReflection
 public struct _MTLAxisAlignedBoundingBox { public init() {} }
 public typealias MTLAxisAlignedBoundingBox = _MTLAxisAlignedBoundingBox
-public struct MTLBarrierScope {
-    public init() {}
+public struct MTLBarrierScope: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public protocol MTLBinaryArchive: Foundation.NSObjectProtocol {
 }
@@ -205,8 +217,11 @@ public enum MTLBindingType: Int, Hashable {
     case threadgroupMemory
     case visibleFunctionTable
 }
-public struct MTLBlitOption {
-    public init() {}
+public struct MTLBlitOption: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public class MTLBlitPassDescriptor: NSObject {
     public override init() { super.init() }
@@ -253,8 +268,11 @@ public protocol MTLCommandBufferEncoderInfo: Foundation.NSObjectProtocol {
 }
 public var MTLCommandBufferEncoderInfoErrorKey: String { fatalError() }
 public var MTLCommandBufferErrorDomain: String { fatalError() }
-public struct MTLCommandBufferErrorOption {
-    public init() {}
+public struct MTLCommandBufferErrorOption: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public typealias MTLCommandBufferHandler = (MTLCommandBuffer) -> Void
 public protocol MTLCommandEncoder: Foundation.NSObjectProtocol {
@@ -506,8 +524,11 @@ public protocol MTLFunctionLogDebugLocation: Foundation.NSObjectProtocol {
 public enum MTLFunctionLogType: Int, Hashable {
     case validation
 }
-public struct MTLFunctionOptions {
-    public init() {}
+public struct MTLFunctionOptions: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public protocol MTLFunctionStitchingAttribute: Foundation.NSObjectProtocol {
 }
@@ -623,8 +644,11 @@ public struct MTLIndirectCommandBufferExecutionRange {
     public init() {}
 }
 public func MTLIndirectCommandBufferExecutionRangeMake(_ location: UInt32, _ length: UInt32) -> MTLIndirectCommandBufferExecutionRange { fatalError() }
-public struct MTLIndirectCommandType {
-    public init() {}
+public struct MTLIndirectCommandType: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public protocol MTLIndirectComputeCommand: Foundation.NSObjectProtocol {
 }
@@ -639,8 +663,11 @@ public class MTLInstanceAccelerationStructureDescriptor: NSObject {
 public class MTLIntersectionFunctionDescriptor: NSObject {
     public override init() { super.init() }
 }
-public struct MTLIntersectionFunctionSignature {
-    public init() {}
+public struct MTLIntersectionFunctionSignature: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public protocol MTLIntersectionFunctionTable: Foundation.NSObjectProtocol {
 }
@@ -764,8 +791,11 @@ public class MTLPipelineBufferDescriptor: NSObject {
 public class MTLPipelineBufferDescriptorArray: NSObject {
     public override init() { super.init() }
 }
-public struct MTLPipelineOption {
-    public init() {}
+public struct MTLPipelineOption: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public class MTLPointerType: NSObject {
     public override init() { super.init() }
@@ -822,8 +852,11 @@ public class MTLRenderPipelineFunctionsDescriptor: NSObject {
 public class MTLRenderPipelineReflection: NSObject {
     public override init() { super.init() }
 }
-public struct MTLRenderStages {
-    public init() {}
+public struct MTLRenderStages: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public protocol MTLResidencySet: Foundation.NSObjectProtocol {
 }
@@ -852,8 +885,11 @@ public class MTLResourceStatePassSampleBufferAttachmentDescriptorArray: NSObject
 }
 public var MTLResourceStorageModeMask: UInt { fatalError() }
 public var MTLResourceStorageModeShift: Int32 { fatalError() }
-public struct MTLResourceUsage {
-    public init() {}
+public struct MTLResourceUsage: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public struct MTLSamplePosition {
     public init() {}
@@ -928,11 +964,17 @@ public enum MTLStepFunction: Int, Hashable {
 public class MTLStitchedLibraryDescriptor: NSObject {
     public override init() { super.init() }
 }
-public struct MTLStitchedLibraryOptions {
-    public init() {}
+public struct MTLStitchedLibraryOptions: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
-public struct MTLStoreActionOptions {
-    public init() {}
+public struct MTLStoreActionOptions: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public class MTLStructMember: NSObject {
     public override init() { super.init() }

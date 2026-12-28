@@ -45,8 +45,11 @@ public typealias CTRunDelegateDeallocateCallback = (UnsafeMutableRawPointer) -> 
 public typealias CTRunDelegateGetAscentCallback = (UnsafeMutableRawPointer) -> CGFloat
 public typealias CTRunDelegateGetDescentCallback = (UnsafeMutableRawPointer) -> CGFloat
 public typealias CTRunDelegateGetWidthCallback = (UnsafeMutableRawPointer) -> CGFloat
-public struct CTRunStatus {
-    public init() {}
+public struct CTRunStatus: OptionSet, Equatable {
+    public let rawValue: UInt32
+    public init(rawValue: UInt32) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public typealias TrakValue = Int16
 public struct sfntCMapEncoding {

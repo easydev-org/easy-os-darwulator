@@ -32,15 +32,21 @@ public enum CAConstraintAttribute: Int, Hashable {
 public class CAConstraintLayoutManager: NSObject {
     public override init() { super.init() }
 }
-public struct CACornerMask {
-    public init() {}
+public struct CACornerMask: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public func CACurrentMediaTime() -> CFTimeInterval { fatalError() }
 public class CAEDRMetadata: NSObject {
     public override init() { super.init() }
 }
-public struct CAEdgeAntialiasingMask {
-    public init() {}
+public struct CAEdgeAntialiasingMask: OptionSet, Equatable {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public struct CAEmitterLayerEmitterMode {
     public init() {}

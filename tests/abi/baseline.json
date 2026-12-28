@@ -152068,15 +152068,6 @@
     "isSubset(of:)"
    ]
   },
-  "s:12CoreGraphics12CGBitmapInfoV8rawValueACs6UInt32V_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: UInt32)",
-   "title": [
-    "CGBitmapInfo",
-    "init(rawValue:)"
-   ]
-  },
   "s:12CoreGraphics12CGBitmapInfoV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -156539,6 +156530,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:12CoreGraphics16CGCaptureOptionsV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CGCaptureOptions",
+    "rawValue"
+   ]
+  },
   "s:12CoreGraphics16CGCaptureOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -156564,6 +156564,15 @@
    "title": [
     "CGCaptureOptions",
     "init()"
+   ]
+  },
+  "s:12CoreGraphics16CGCaptureOptionsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CGCaptureOptions",
+   "title": [
+    "CGCaptureOptions",
+    "init(_:)"
    ]
   },
   "s:12CoreGraphics16CGDisplayCaptureyAA7CGErrorOs6UInt32VF": {
@@ -157470,15 +157479,6 @@
     "isSubset(of:)"
    ]
   },
-  "s:12CoreGraphics17CGConfigureOptionV8rawValueACs6UInt32V_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: UInt32)",
-   "title": [
-    "CGConfigureOption",
-    "init(rawValue:)"
-   ]
-  },
   "s:12CoreGraphics17CGConfigureOptionV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -157713,15 +157713,6 @@
    "title": [
     "CGEventFilterMask",
     "isSubset(of:)"
-   ]
-  },
-  "s:12CoreGraphics17CGEventFilterMaskV8rawValueACs6UInt32V_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: UInt32)",
-   "title": [
-    "CGEventFilterMask",
-    "init(rawValue:)"
    ]
   },
   "s:12CoreGraphics17CGEventFilterMaskV8subtractyyACF": {
@@ -158514,15 +158505,6 @@
     "isSubset(of:)"
    ]
   },
-  "s:12CoreGraphics18CGWindowListOptionV8rawValueACs6UInt32V_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: UInt32)",
-   "title": [
-    "CGWindowListOption",
-    "init(rawValue:)"
-   ]
-  },
   "s:12CoreGraphics18CGWindowListOptionV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -159209,15 +159191,6 @@
    "title": [
     "CGWindowImageOption",
     "isSubset(of:)"
-   ]
-  },
-  "s:12CoreGraphics19CGWindowImageOptionV8rawValueACs6UInt32V_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: UInt32)",
-   "title": [
-    "CGWindowImageOption",
-    "init(rawValue:)"
    ]
   },
   "s:12CoreGraphics19CGWindowImageOptionV8subtractyyACF": {
@@ -160758,6 +160731,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:12CoreGraphics22CGPDFAccessPermissionsV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CGPDFAccessPermissions",
+    "rawValue"
+   ]
+  },
   "s:12CoreGraphics22CGPDFAccessPermissionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -160783,6 +160765,15 @@
    "title": [
     "CGPDFAccessPermissions",
     "init()"
+   ]
+  },
+  "s:12CoreGraphics22CGPDFAccessPermissionsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CGPDFAccessPermissions",
+   "title": [
+    "CGPDFAccessPermissions",
+    "init(_:)"
    ]
   },
   "s:12CoreGraphics22CGPDFArrayApplierBlocka": {
@@ -161403,15 +161394,6 @@
     "isSubset(of:)"
    ]
   },
-  "s:12CoreGraphics23CGScreenUpdateOperationV8rawValueACs6UInt32V_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: UInt32)",
-   "title": [
-    "CGScreenUpdateOperation",
-    "init(rawValue:)"
-   ]
-  },
   "s:12CoreGraphics23CGScreenUpdateOperationV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -161645,15 +161627,6 @@
    "title": [
     "CGGradientDrawingOptions",
     "isSubset(of:)"
-   ]
-  },
-  "s:12CoreGraphics24CGGradientDrawingOptionsV8rawValueACs6UInt32V_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: UInt32)",
-   "title": [
-    "CGGradientDrawingOptions",
-    "init(rawValue:)"
    ]
   },
   "s:12CoreGraphics24CGGradientDrawingOptionsV8subtractyyACF": {
@@ -162460,6 +162433,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:12CoreGraphics27CGDisplayChangeSummaryFlagsV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "rawValue"
+   ]
+  },
   "s:12CoreGraphics27CGDisplayChangeSummaryFlagsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -162494,6 +162476,15 @@
    "title": [
     "CGDisplayChangeSummaryFlags",
     "init()"
+   ]
+  },
+  "s:12CoreGraphics27CGDisplayChangeSummaryFlagsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CGDisplayChangeSummaryFlags",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "init(_:)"
    ]
   },
   "s:12CoreGraphics27CGDisplayGammaTableCapacityys6UInt32VADF": {
@@ -168344,6 +168335,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGCaptureOptions",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics16CGImageAlphaInfoO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -168524,6 +168524,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGPDFAccessPermissions",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics23CGEventSuppressionStateO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -168539,6 +168548,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "CGDisplayStreamFrameStatus",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
     "!=(_:_:)"
    ]
   },
@@ -168605,6 +168623,87 @@
     "hash(into:)"
    ]
   },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CGCaptureOptions",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CGPDFAccessPermissions",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CGCaptureOptions",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CGPDFAccessPermissions",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CGCaptureOptions",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CGPDFAccessPermissions",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "init(_:)"
+   ]
+  },
   "s:s13SignedNumericPsE1sopyxxFZ::SYNTHESIZED::s:12CoreGraphics7CGFloatV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -168657,6 +168756,222 @@
    "title": [
     "CGFloat",
     "zero"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGCaptureOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGPDFAccessPermissions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CGCaptureOptions",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CGPDFAccessPermissions",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CGCaptureOptions",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CGPDFAccessPermissions",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGCaptureOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGPDFAccessPermissions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CGCaptureOptions",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CGPDFAccessPermissions",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CGCaptureOptions",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CGPDFAccessPermissions",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CGCaptureOptions",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CGPDFAccessPermissions",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:12CoreGraphics16CGCaptureOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGCaptureOptions",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:12CoreGraphics22CGPDFAccessPermissionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGPDFAccessPermissions",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:12CoreGraphics27CGDisplayChangeSummaryFlagsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CGDisplayChangeSummaryFlags",
+    "init()"
    ]
   }
  },
@@ -169538,6 +169853,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:8CoreText11CTRunStatusV8rawValues6UInt32Vvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt32",
+   "title": [
+    "CTRunStatus",
+    "rawValue"
+   ]
+  },
   "s:8CoreText11CTRunStatusVACycfc": {
    "access": "public",
    "kind": "swift.init",
@@ -169545,6 +169869,15 @@
    "title": [
     "CTRunStatus",
     "init()"
+   ]
+  },
+  "s:8CoreText11CTRunStatusVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CTRunStatus",
+   "title": [
+    "CTRunStatus",
+    "init(_:)"
    ]
   },
   "s:8CoreText11STEntryZeroV": {
@@ -176496,15 +176829,6 @@
     "isSubset(of:)"
    ]
   },
-  "s:8CoreText18CTFontTableOptionsV8rawValueACs6UInt32V_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: UInt32)",
-   "title": [
-    "CTFontTableOptions",
-    "init(rawValue:)"
-   ]
-  },
   "s:8CoreText18CTFontTableOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -179045,15 +179369,6 @@
     "isSubset(of:)"
    ]
   },
-  "s:8CoreText20CTFontStylisticClassV8rawValueACs6UInt32V_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: UInt32)",
-   "title": [
-    "CTFontStylisticClass",
-    "init(rawValue:)"
-   ]
-  },
   "s:8CoreText20CTFontStylisticClassV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -179375,15 +179690,6 @@
    "title": [
     "CTFontSymbolicTraits",
     "isSubset(of:)"
-   ]
-  },
-  "s:8CoreText20CTFontSymbolicTraitsV8rawValueACs6UInt32V_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: UInt32)",
-   "title": [
-    "CTFontSymbolicTraits",
-    "init(rawValue:)"
    ]
   },
   "s:8CoreText20CTFontSymbolicTraitsV8subtractyyACF": {
@@ -185857,15 +186163,6 @@
     "isSubset(of:)"
    ]
   },
-  "s:8CoreText27CTFontCollectionCopyOptionsV8rawValueACs6UInt32V_tcfc": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(rawValue: UInt32)",
-   "title": [
-    "CTFontCollectionCopyOptions",
-    "init(rawValue:)"
-   ]
-  },
   "s:8CoreText27CTFontCollectionCopyOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -190667,6 +190964,15 @@
     "kMORTraxA"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CTRunStatus",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:8CoreText12CTFontFormatO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -190818,6 +191124,204 @@
    "title": [
     "CTFontManagerAutoActivationSetting",
     "!=(_:_:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CTRunStatus",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE10isDisjoint4withSbx_tF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isDisjoint(with other: Self) -> Bool",
+   "title": [
+    "CTRunStatus",
+    "isDisjoint(with:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE10isSuperset2ofSbx_tF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isSuperset(of other: Self) -> Bool",
+   "title": [
+    "CTRunStatus",
+    "isSuperset(of:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE11subtractingyxxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func subtracting(_ other: Self) -> Self",
+   "title": [
+    "CTRunStatus",
+    "subtracting(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE14isStrictSubset2ofSbx_tF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isStrictSubset(of other: Self) -> Bool",
+   "title": [
+    "CTRunStatus",
+    "isStrictSubset(of:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE16isStrictSuperset2ofSbx_tF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isStrictSuperset(of other: Self) -> Bool",
+   "title": [
+    "CTRunStatus",
+    "isStrictSuperset(of:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE7isEmptySbvp::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var isEmpty: Bool { get }",
+   "title": [
+    "CTRunStatus",
+    "isEmpty"
+   ]
+  },
+  "s:s10SetAlgebraPsE8isSubset2ofSbx_tF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func isSubset(of other: Self) -> Bool",
+   "title": [
+    "CTRunStatus",
+    "isSubset(of:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CTRunStatus",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CTRunStatus",
+    "init(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTRunStatus",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CTRunStatus",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CTRunStatus",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE8containsySbxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func contains(_ member: Self) -> Bool",
+   "title": [
+    "CTRunStatus",
+    "contains(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CTRunStatus",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPsE12intersectionyxxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func intersection(_ other: Self) -> Self",
+   "title": [
+    "CTRunStatus",
+    "intersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPsE19symmetricDifferenceyxxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func symmetricDifference(_ other: Self) -> Self",
+   "title": [
+    "CTRunStatus",
+    "symmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPsE5unionyxxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func union(_ other: Self) -> Self",
+   "title": [
+    "CTRunStatus",
+    "union(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CTRunStatus",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CTRunStatus",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CTRunStatus",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:8CoreText11CTRunStatusV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CTRunStatus",
+    "init()"
    ]
   }
  },
@@ -386717,6 +387221,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal13MTLBlitOptionV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLBlitOption",
+    "rawValue"
+   ]
+  },
   "s:5Metal13MTLBlitOptionV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -386742,6 +387255,15 @@
    "title": [
     "MTLBlitOption",
     "init()"
+   ]
+  },
+  "s:5Metal13MTLBlitOptionVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLBlitOption",
+   "title": [
+    "MTLBlitOption",
+    "init(_:)"
    ]
   },
   "s:5Metal13MTLClearColorV": {
@@ -389728,6 +390250,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal15MTLBarrierScopeV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLBarrierScope",
+    "rawValue"
+   ]
+  },
   "s:5Metal15MTLBarrierScopeV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -389762,6 +390293,15 @@
    "title": [
     "MTLBarrierScope",
     "init()"
+   ]
+  },
+  "s:5Metal15MTLBarrierScopeVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLBarrierScope",
+   "title": [
+    "MTLBarrierScope",
+    "init(_:)"
    ]
   },
   "s:5Metal15MTLCPUCacheModeO": {
@@ -390945,6 +391485,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal15MTLRenderStagesV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLRenderStages",
+    "rawValue"
+   ]
+  },
   "s:5Metal15MTLRenderStagesV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -390970,6 +391519,15 @@
    "title": [
     "MTLRenderStages",
     "init()"
+   ]
+  },
+  "s:5Metal15MTLRenderStagesVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLRenderStages",
+   "title": [
+    "MTLRenderStages",
+    "init(_:)"
    ]
   },
   "s:5Metal15MTLResidencySetP": {
@@ -393180,6 +393738,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal16MTLResourceUsageV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLResourceUsage",
+    "rawValue"
+   ]
+  },
   "s:5Metal16MTLResourceUsageV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -393205,6 +393772,15 @@
    "title": [
     "MTLResourceUsage",
     "init()"
+   ]
+  },
+  "s:5Metal16MTLResourceUsageVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLResourceUsage",
+   "title": [
+    "MTLResourceUsage",
+    "init(_:)"
    ]
   },
   "s:5Metal16MTLTransformTypeO": {
@@ -394166,6 +394742,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal17MTLPipelineOptionV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLPipelineOption",
+    "rawValue"
+   ]
+  },
   "s:5Metal17MTLPipelineOptionV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -394191,6 +394776,15 @@
    "title": [
     "MTLPipelineOption",
     "init()"
+   ]
+  },
+  "s:5Metal17MTLPipelineOptionVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLPipelineOption",
+   "title": [
+    "MTLPipelineOption",
+    "init(_:)"
    ]
   },
   "s:5Metal17MTLPurgeableStateO": {
@@ -395614,6 +396208,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal18MTLFunctionOptionsV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLFunctionOptions",
+    "rawValue"
+   ]
+  },
   "s:5Metal18MTLFunctionOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -395639,6 +396242,15 @@
    "title": [
     "MTLFunctionOptions",
     "init()"
+   ]
+  },
+  "s:5Metal18MTLFunctionOptionsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLFunctionOptions",
+   "title": [
+    "MTLFunctionOptions",
+    "init(_:)"
    ]
   },
   "s:5Metal18MTLIOCommandBufferP": {
@@ -398247,6 +398859,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal21MTLStoreActionOptionsV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLStoreActionOptions",
+    "rawValue"
+   ]
+  },
   "s:5Metal21MTLStoreActionOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -398272,6 +398893,15 @@
    "title": [
     "MTLStoreActionOptions",
     "init()"
+   ]
+  },
+  "s:5Metal21MTLStoreActionOptionsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLStoreActionOptions",
+   "title": [
+    "MTLStoreActionOptions",
+    "init(_:)"
    ]
   },
   "s:5Metal21MTLThreadgroupBindingP": {
@@ -399109,6 +399739,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal22MTLIndirectCommandTypeV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLIndirectCommandType",
+    "rawValue"
+   ]
+  },
   "s:5Metal22MTLIndirectCommandTypeV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -399134,6 +399773,15 @@
    "title": [
     "MTLIndirectCommandType",
     "init()"
+   ]
+  },
+  "s:5Metal22MTLIndirectCommandTypeVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLIndirectCommandType",
+   "title": [
+    "MTLIndirectCommandType",
+    "init(_:)"
    ]
   },
   "s:5Metal22MTLLogStateErrorDomainSSvp": {
@@ -403112,6 +403760,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal25MTLStitchedLibraryOptionsV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "rawValue"
+   ]
+  },
   "s:5Metal25MTLStitchedLibraryOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -403137,6 +403794,15 @@
    "title": [
     "MTLStitchedLibraryOptions",
     "init()"
+   ]
+  },
+  "s:5Metal25MTLStitchedLibraryOptionsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLStitchedLibraryOptions",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "init(_:)"
    ]
   },
   "s:5Metal25MTLTextureCompressionTypeO": {
@@ -403564,6 +404230,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal27MTLCommandBufferErrorOptionV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "rawValue"
+   ]
+  },
   "s:5Metal27MTLCommandBufferErrorOptionV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -403589,6 +404264,15 @@
    "title": [
     "MTLCommandBufferErrorOption",
     "init()"
+   ]
+  },
+  "s:5Metal27MTLCommandBufferErrorOptionVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLCommandBufferErrorOption",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "init(_:)"
    ]
   },
   "s:5Metal27MTLCommandEncoderErrorStateO": {
@@ -405236,6 +405920,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal29MTLAccelerationStructureUsageV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "rawValue"
+   ]
+  },
   "s:5Metal29MTLAccelerationStructureUsageV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -405261,6 +405954,15 @@
    "title": [
     "MTLAccelerationStructureUsage",
     "init()"
+   ]
+  },
+  "s:5Metal29MTLAccelerationStructureUsageVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLAccelerationStructureUsage",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "init(_:)"
    ]
   },
   "s:5Metal29MTLCopyAllDevicesWithObserver7handlerSayAA9MTLDevice_pG7devices_So8NSObjectC8observertyAaD_p_AA0H16NotificationNameVtc_tF": {
@@ -406428,6 +407130,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal32MTLIntersectionFunctionSignatureV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "rawValue"
+   ]
+  },
   "s:5Metal32MTLIntersectionFunctionSignatureV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -406471,6 +407182,15 @@
    "title": [
     "MTLIntersectionFunctionSignature",
     "init()"
+   ]
+  },
+  "s:5Metal32MTLIntersectionFunctionSignatureVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLIntersectionFunctionSignature",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "init(_:)"
    ]
   },
   "s:5Metal32MTLMultisampleDepthResolveFilterO": {
@@ -407512,6 +408232,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:5Metal36MTLAccelerationStructureRefitOptionsV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "rawValue"
+   ]
+  },
   "s:5Metal36MTLAccelerationStructureRefitOptionsV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -407537,6 +408266,15 @@
    "title": [
     "MTLAccelerationStructureRefitOptions",
     "init()"
+   ]
+  },
+  "s:5Metal36MTLAccelerationStructureRefitOptionsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLAccelerationStructureRefitOptions",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "init(_:)"
    ]
   },
   "s:5Metal36MTLRenderPipelineFunctionsDescriptorC020tileAdditionalBinaryD0SayAA11MTLFunctionCGSgvp": {
@@ -408046,6 +408784,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:5Metal39MTLAccelerationStructureInstanceOptionsV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
+    "init(rawValue:)"
+   ]
+  },
   "s:5Metal39MTLAccelerationStructureInstanceOptionsV8rawValueACs6UInt32V_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -408053,6 +408800,15 @@
    "title": [
     "MTLAccelerationStructureInstanceOptions",
     "init(rawValue:)"
+   ]
+  },
+  "s:5Metal39MTLAccelerationStructureInstanceOptionsV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
+    "rawValue"
    ]
   },
   "s:5Metal39MTLAccelerationStructureInstanceOptionsV8subtractyyACF": {
@@ -408089,6 +408845,15 @@
    "title": [
     "MTLAccelerationStructureInstanceOptions",
     "init()"
+   ]
+  },
+  "s:5Metal39MTLAccelerationStructureInstanceOptionsVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == MTLAccelerationStructureInstanceOptions",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
+    "init(_:)"
    ]
   },
   "s:5Metal39MTLAutoreleasedRenderPipelineReflectiona": {
@@ -411522,6 +412287,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal13MTLBlitOptionV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLBlitOption",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal13MTLClearColorV": {
    "access": "public",
    "kind": "swift.func.op",
@@ -411657,6 +412431,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal15MTLBarrierScopeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLBarrierScope",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal15MTLCPUCacheModeO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -411708,6 +412491,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "MTLMatrixLayout",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal15MTLRenderStagesV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLRenderStages",
     "!=(_:_:)"
    ]
   },
@@ -411774,6 +412566,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal16MTLResourceUsageV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLResourceUsage",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal16MTLTransformTypeO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -411807,6 +412608,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "MTLDeviceLocation",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal17MTLPipelineOptionV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLPipelineOption",
     "!=(_:_:)"
    ]
   },
@@ -411861,6 +412671,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "MTLFunctionLogType",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal18MTLFunctionOptionsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLFunctionOptions",
     "!=(_:_:)"
    ]
   },
@@ -411972,6 +412791,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal21MTLStoreActionOptionsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLStoreActionOptions",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal21MTLVertexStepFunctionO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -412014,6 +412842,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "MTLIOCompressionStatus",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal22MTLIndirectCommandTypeV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLIndirectCommandType",
     "!=(_:_:)"
    ]
   },
@@ -412062,6 +412899,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal25MTLStitchedLibraryOptionsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal25MTLTextureCompressionTypeO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -412077,6 +412923,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "MTLCompileSymbolVisibility",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal27MTLCommandBufferErrorOptionV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLCommandBufferErrorOption",
     "!=(_:_:)"
    ]
   },
@@ -412134,6 +412989,15 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal29MTLAccelerationStructureUsageV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal29MTLMathFloatingPointFunctionsO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -412158,6 +413022,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "MTLVertexBufferLayoutDescriptor",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal32MTLIntersectionFunctionSignatureV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLIntersectionFunctionSignature",
     "!=(_:_:)"
    ]
   },
@@ -412197,12 +413070,30 @@
     "!=(_:_:)"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal36MTLAccelerationStructureRefitOptionsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal36MTLTessellationControlPointIndexTypeO": {
    "access": "public",
    "kind": "swift.func.op",
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "MTLTessellationControlPointIndexType",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:5Metal39MTLAccelerationStructureInstanceOptionsV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
     "!=(_:_:)"
    ]
   },
@@ -412602,6 +413493,33 @@
     "hash(into:)"
    ]
   },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal13MTLBlitOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLBlitOption",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal15MTLBarrierScopeV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLBarrierScope",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal15MTLRenderStagesV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLRenderStages",
+    "init(arrayLiteral:)"
+   ]
+  },
   "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal15MTLTextureUsageV": {
    "access": "public",
    "kind": "swift.init",
@@ -412611,12 +413529,111 @@
     "init(arrayLiteral:)"
    ]
   },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal16MTLResourceUsageV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLResourceUsage",
+    "init(arrayLiteral:)"
+   ]
+  },
   "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal17MTLColorWriteMaskV": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(arrayLiteral: Self.Element...)",
    "title": [
     "MTLColorWriteMask",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal17MTLPipelineOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLPipelineOption",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal18MTLFunctionOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLFunctionOptions",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal21MTLStoreActionOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLStoreActionOptions",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal22MTLIndirectCommandTypeV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLIndirectCommandType",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal25MTLStitchedLibraryOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal27MTLCommandBufferErrorOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal29MTLAccelerationStructureUsageV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal32MTLIntersectionFunctionSignatureV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal36MTLAccelerationStructureRefitOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:5Metal39MTLAccelerationStructureInstanceOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
     "init(arrayLiteral:)"
    ]
   },
@@ -412746,12 +413763,48 @@
     "isSubset(of:)"
    ]
   },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal13MTLBlitOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLBlitOption",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal15MTLBarrierScopeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLBarrierScope",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal15MTLRenderStagesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLRenderStages",
+    "subtract(_:)"
+   ]
+  },
   "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal15MTLTextureUsageV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "mutating func subtract(_ other: Self)",
    "title": [
     "MTLTextureUsage",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal16MTLResourceUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLResourceUsage",
     "subtract(_:)"
    ]
   },
@@ -412764,12 +413817,138 @@
     "subtract(_:)"
    ]
   },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal17MTLPipelineOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLPipelineOption",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal18MTLFunctionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLFunctionOptions",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal21MTLStoreActionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLStoreActionOptions",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal22MTLIndirectCommandTypeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLIndirectCommandType",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal25MTLStitchedLibraryOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal27MTLCommandBufferErrorOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal29MTLAccelerationStructureUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal32MTLIntersectionFunctionSignatureV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal36MTLAccelerationStructureRefitOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:5Metal39MTLAccelerationStructureInstanceOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal13MTLBlitOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLBlitOption",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal15MTLBarrierScopeV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLBarrierScope",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal15MTLRenderStagesV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLRenderStages",
+    "init(_:)"
+   ]
+  },
   "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal15MTLTextureUsageV": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
    "title": [
     "MTLTextureUsage",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal16MTLResourceUsageV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLResourceUsage",
     "init(_:)"
    ]
   },
@@ -412782,12 +413961,138 @@
     "init(_:)"
    ]
   },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal17MTLPipelineOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLPipelineOption",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal18MTLFunctionOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLFunctionOptions",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal21MTLStoreActionOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLStoreActionOptions",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal22MTLIndirectCommandTypeV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLIndirectCommandType",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal25MTLStitchedLibraryOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal27MTLCommandBufferErrorOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal29MTLAccelerationStructureUsageV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal32MTLIntersectionFunctionSignatureV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal36MTLAccelerationStructureRefitOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:5Metal39MTLAccelerationStructureInstanceOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
+    "init(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal13MTLBlitOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLBlitOption",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal15MTLBarrierScopeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLBarrierScope",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal15MTLRenderStagesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLRenderStages",
+    "insert(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal15MTLTextureUsageV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
    "title": [
     "MTLTextureUsage",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal16MTLResourceUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLResourceUsage",
     "insert(_:)"
    ]
   },
@@ -412800,12 +414105,138 @@
     "insert(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal17MTLPipelineOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLPipelineOption",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal18MTLFunctionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLFunctionOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal21MTLStoreActionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLStoreActionOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal22MTLIndirectCommandTypeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLIndirectCommandType",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal25MTLStitchedLibraryOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal27MTLCommandBufferErrorOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal29MTLAccelerationStructureUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal32MTLIntersectionFunctionSignatureV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal36MTLAccelerationStructureRefitOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal39MTLAccelerationStructureInstanceOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal13MTLBlitOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLBlitOption",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal15MTLBarrierScopeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLBarrierScope",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal15MTLRenderStagesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLRenderStages",
+    "remove(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal15MTLTextureUsageV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
    "title": [
     "MTLTextureUsage",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal16MTLResourceUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLResourceUsage",
     "remove(_:)"
    ]
   },
@@ -412818,6 +414249,123 @@
     "remove(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal17MTLPipelineOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLPipelineOption",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal18MTLFunctionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLFunctionOptions",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal21MTLStoreActionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLStoreActionOptions",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal22MTLIndirectCommandTypeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLIndirectCommandType",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal25MTLStitchedLibraryOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal27MTLCommandBufferErrorOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal29MTLAccelerationStructureUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal32MTLIntersectionFunctionSignatureV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal36MTLAccelerationStructureRefitOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:5Metal39MTLAccelerationStructureInstanceOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal13MTLBlitOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLBlitOption",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal15MTLBarrierScopeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLBarrierScope",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal15MTLRenderStagesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLRenderStages",
+    "update(with:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal15MTLTextureUsageV": {
    "access": "public",
    "kind": "swift.method",
@@ -412827,12 +414375,111 @@
     "update(with:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal16MTLResourceUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLResourceUsage",
+    "update(with:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal17MTLColorWriteMaskV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
    "title": [
     "MTLColorWriteMask",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal17MTLPipelineOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLPipelineOption",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal18MTLFunctionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLFunctionOptions",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal21MTLStoreActionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLStoreActionOptions",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal22MTLIndirectCommandTypeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLIndirectCommandType",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal25MTLStitchedLibraryOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal27MTLCommandBufferErrorOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal29MTLAccelerationStructureUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal32MTLIntersectionFunctionSignatureV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal36MTLAccelerationStructureRefitOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:5Metal39MTLAccelerationStructureInstanceOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
     "update(with:)"
    ]
   },
@@ -412854,6 +414501,33 @@
     "contains(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal13MTLBlitOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLBlitOption",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal15MTLBarrierScopeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLBarrierScope",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal15MTLRenderStagesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLRenderStages",
+    "insert(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal15MTLTextureUsageV": {
    "access": "public",
    "kind": "swift.method",
@@ -412863,12 +414537,111 @@
     "insert(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal16MTLResourceUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLResourceUsage",
+    "insert(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal17MTLColorWriteMaskV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
    "title": [
     "MTLColorWriteMask",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal17MTLPipelineOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLPipelineOption",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal18MTLFunctionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLFunctionOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal21MTLStoreActionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLStoreActionOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal22MTLIndirectCommandTypeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLIndirectCommandType",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal25MTLStitchedLibraryOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal27MTLCommandBufferErrorOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal29MTLAccelerationStructureUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal32MTLIntersectionFunctionSignatureV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal36MTLAccelerationStructureRefitOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal39MTLAccelerationStructureInstanceOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
     "insert(_:)"
    ]
   },
@@ -412926,12 +414699,48 @@
     "union(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal13MTLBlitOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLBlitOption",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal15MTLBarrierScopeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLBarrierScope",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal15MTLRenderStagesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLRenderStages",
+    "formIntersection(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal15MTLTextureUsageV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "mutating func formIntersection(_ other: Self)",
    "title": [
     "MTLTextureUsage",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal16MTLResourceUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLResourceUsage",
     "formIntersection(_:)"
    ]
   },
@@ -412944,12 +414753,138 @@
     "formIntersection(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal17MTLPipelineOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLPipelineOption",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal18MTLFunctionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLFunctionOptions",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal21MTLStoreActionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLStoreActionOptions",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal22MTLIndirectCommandTypeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLIndirectCommandType",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal25MTLStitchedLibraryOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal27MTLCommandBufferErrorOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal29MTLAccelerationStructureUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal32MTLIntersectionFunctionSignatureV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal36MTLAccelerationStructureRefitOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:5Metal39MTLAccelerationStructureInstanceOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal13MTLBlitOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLBlitOption",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal15MTLBarrierScopeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLBarrierScope",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal15MTLRenderStagesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLRenderStages",
+    "formSymmetricDifference(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal15MTLTextureUsageV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "mutating func formSymmetricDifference(_ other: Self)",
    "title": [
     "MTLTextureUsage",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal16MTLResourceUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLResourceUsage",
     "formSymmetricDifference(_:)"
    ]
   },
@@ -412962,12 +414897,138 @@
     "formSymmetricDifference(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal17MTLPipelineOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLPipelineOption",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal18MTLFunctionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLFunctionOptions",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal21MTLStoreActionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLStoreActionOptions",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal22MTLIndirectCommandTypeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLIndirectCommandType",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal25MTLStitchedLibraryOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal27MTLCommandBufferErrorOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal29MTLAccelerationStructureUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal32MTLIntersectionFunctionSignatureV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal36MTLAccelerationStructureRefitOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:5Metal39MTLAccelerationStructureInstanceOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal13MTLBlitOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLBlitOption",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal15MTLBarrierScopeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLBarrierScope",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal15MTLRenderStagesV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLRenderStages",
+    "formUnion(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal15MTLTextureUsageV": {
    "access": "public",
    "kind": "swift.method",
    "sig": "mutating func formUnion(_ other: Self)",
    "title": [
     "MTLTextureUsage",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal16MTLResourceUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLResourceUsage",
     "formUnion(_:)"
    ]
   },
@@ -412980,6 +415041,123 @@
     "formUnion(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal17MTLPipelineOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLPipelineOption",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal18MTLFunctionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLFunctionOptions",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal21MTLStoreActionOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLStoreActionOptions",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal22MTLIndirectCommandTypeV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLIndirectCommandType",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal25MTLStitchedLibraryOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal27MTLCommandBufferErrorOptionV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal29MTLAccelerationStructureUsageV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal32MTLIntersectionFunctionSignatureV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal36MTLAccelerationStructureRefitOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:5Metal39MTLAccelerationStructureInstanceOptionsV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal13MTLBlitOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLBlitOption",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal15MTLBarrierScopeV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLBarrierScope",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal15MTLRenderStagesV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLRenderStages",
+    "init()"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal15MTLTextureUsageV": {
    "access": "public",
    "kind": "swift.init",
@@ -412989,12 +415167,111 @@
     "init()"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal16MTLResourceUsageV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLResourceUsage",
+    "init()"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal17MTLColorWriteMaskV": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init()",
    "title": [
     "MTLColorWriteMask",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal17MTLPipelineOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLPipelineOption",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal18MTLFunctionOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLFunctionOptions",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal21MTLStoreActionOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLStoreActionOptions",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal22MTLIndirectCommandTypeV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLIndirectCommandType",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal25MTLStitchedLibraryOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLStitchedLibraryOptions",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal27MTLCommandBufferErrorOptionV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLCommandBufferErrorOption",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal29MTLAccelerationStructureUsageV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLAccelerationStructureUsage",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal32MTLIntersectionFunctionSignatureV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLIntersectionFunctionSignature",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal36MTLAccelerationStructureRefitOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLAccelerationStructureRefitOptions",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:5Metal39MTLAccelerationStructureInstanceOptionsV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "MTLAccelerationStructureInstanceOptions",
     "init()"
    ]
   }
@@ -414554,6 +416831,15 @@
     "init(rawValue:)"
    ]
   },
+  "s:10QuartzCore12CACornerMaskV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "CACornerMask",
+    "rawValue"
+   ]
+  },
   "s:10QuartzCore12CACornerMaskV8subtractyyACF": {
    "access": "public",
    "kind": "swift.method",
@@ -414579,6 +416865,15 @@
    "title": [
     "CACornerMask",
     "init()"
+   ]
+  },
+  "s:10QuartzCore12CACornerMaskVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CACornerMask",
+   "title": [
+    "CACornerMask",
+    "init(_:)"
    ]
   },
   "s:10QuartzCore12CAMetalLayerC10colorspace0B8Graphics12CGColorSpaceCSgvp": {
@@ -418463,6 +420758,15 @@
     "isSubset(of:)"
    ]
   },
+  "s:10QuartzCore22CAEdgeAntialiasingMaskV8rawValueACSu_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(rawValue: UInt)",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "init(rawValue:)"
+   ]
+  },
   "s:10QuartzCore22CAEdgeAntialiasingMaskV8rawValueACs6UInt32V_tcfc": {
    "access": "public",
    "kind": "swift.init",
@@ -418470,6 +420774,15 @@
    "title": [
     "CAEdgeAntialiasingMask",
     "init(rawValue:)"
+   ]
+  },
+  "s:10QuartzCore22CAEdgeAntialiasingMaskV8rawValueSuvp": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "let rawValue: UInt",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "rawValue"
    ]
   },
   "s:10QuartzCore22CAEdgeAntialiasingMaskV8subtractyyACF": {
@@ -418497,6 +420810,15 @@
    "title": [
     "CAEdgeAntialiasingMask",
     "init()"
+   ]
+  },
+  "s:10QuartzCore22CAEdgeAntialiasingMaskVyACxcSTRzAC7ElementRtzlufc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, S.Element == CAEdgeAntialiasingMask",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "init(_:)"
    ]
   },
   "s:10QuartzCore22CALayerContentsGravityV": {
@@ -420650,6 +422972,15 @@
     "CFString"
    ]
   },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10QuartzCore12CACornerMaskV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CACornerMask",
+    "!=(_:_:)"
+   ]
+  },
   "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10QuartzCore12CATransitionC14TransitionTypeO": {
    "access": "public",
    "kind": "swift.func.op",
@@ -420684,6 +423015,15 @@
    "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
    "title": [
     "CAConstraintAttribute",
+    "!=(_:_:)"
+   ]
+  },
+  "s:SQsE2neoiySbx_xtFZ::SYNTHESIZED::s:10QuartzCore22CAEdgeAntialiasingMaskV": {
+   "access": "public",
+   "kind": "swift.func.op",
+   "sig": "static func != (lhs: Self, rhs: Self) -> Bool",
+   "title": [
+    "CAEdgeAntialiasingMask",
     "!=(_:_:)"
    ]
   },
@@ -420734,6 +423074,15 @@
     "hash(into:)"
    ]
   },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:10QuartzCore12CACornerMaskV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CACornerMask",
+    "init(arrayLiteral:)"
+   ]
+  },
   "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:10QuartzCore18CAAutoresizingMaskV": {
    "access": "public",
    "kind": "swift.init",
@@ -420741,6 +423090,24 @@
    "title": [
     "CAAutoresizingMask",
     "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPs7ElementQz012ArrayLiteralC0RtzrlE05arrayE0xAFd_tcfc::SYNTHESIZED::s:10QuartzCore22CAEdgeAntialiasingMaskV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(arrayLiteral: Self.Element...)",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "init(arrayLiteral:)"
+   ]
+  },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:10QuartzCore12CACornerMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CACornerMask",
+    "subtract(_:)"
    ]
   },
   "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:10QuartzCore18CAAutoresizingMaskV": {
@@ -420752,6 +423119,24 @@
     "subtract(_:)"
    ]
   },
+  "s:s10SetAlgebraPsE8subtractyyxF::SYNTHESIZED::s:10QuartzCore22CAEdgeAntialiasingMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func subtract(_ other: Self)",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "subtract(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:10QuartzCore12CACornerMaskV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CACornerMask",
+    "init(_:)"
+   ]
+  },
   "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:10QuartzCore18CAAutoresizingMaskV": {
    "access": "public",
    "kind": "swift.init",
@@ -420759,6 +423144,24 @@
    "title": [
     "CAAutoresizingMask",
     "init(_:)"
+   ]
+  },
+  "s:s10SetAlgebraPsEyxqd__ncSTRd__7ElementQyd__ACRtzlufc::SYNTHESIZED::s:10QuartzCore22CAEdgeAntialiasingMaskV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init<S>(_ sequence: S) where S : Sequence, Self.Element == S.Element",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "init(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:10QuartzCore12CACornerMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CACornerMask",
+    "insert(_:)"
    ]
   },
   "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:10QuartzCore18CAAutoresizingMaskV": {
@@ -420770,6 +423173,24 @@
     "insert(_:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:10QuartzCore22CAEdgeAntialiasingMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:10QuartzCore12CACornerMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CACornerMask",
+    "remove(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:10QuartzCore18CAAutoresizingMaskV": {
    "access": "public",
    "kind": "swift.method",
@@ -420777,6 +423198,24 @@
    "title": [
     "CAAutoresizingMask",
     "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6removeyxSgxF::SYNTHESIZED::s:10QuartzCore22CAEdgeAntialiasingMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func remove(_ member: Self.Element) -> Self.Element?",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "remove(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:10QuartzCore12CACornerMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CACornerMask",
+    "update(with:)"
    ]
   },
   "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:10QuartzCore18CAAutoresizingMaskV": {
@@ -420788,6 +423227,24 @@
     "update(with:)"
    ]
   },
+  "s:s9OptionSetPs7ElementQzRszrlE6update4withxSgx_tF::SYNTHESIZED::s:10QuartzCore22CAEdgeAntialiasingMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func update(with newMember: Self.Element) -> Self.Element?",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "update(with:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:10QuartzCore12CACornerMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CACornerMask",
+    "insert(_:)"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:10QuartzCore18CAAutoresizingMaskV": {
    "access": "public",
    "kind": "swift.method",
@@ -420795,6 +423252,24 @@
    "title": [
     "CAAutoresizingMask",
     "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPs7ElementQzRszs17FixedWidthInteger8RawValueRpzrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:10QuartzCore22CAEdgeAntialiasingMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@discardableResult mutating func insert(_ newMember: Self.Element) -> (inserted: Bool, memberAfterInsert: Self.Element)",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "insert(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:10QuartzCore12CACornerMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CACornerMask",
+    "formIntersection(_:)"
    ]
   },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:10QuartzCore18CAAutoresizingMaskV": {
@@ -420806,6 +423281,24 @@
     "formIntersection(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE16formIntersectionyyxF::SYNTHESIZED::s:10QuartzCore22CAEdgeAntialiasingMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formIntersection(_ other: Self)",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "formIntersection(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:10QuartzCore12CACornerMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CACornerMask",
+    "formSymmetricDifference(_:)"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:10QuartzCore18CAAutoresizingMaskV": {
    "access": "public",
    "kind": "swift.method",
@@ -420813,6 +423306,24 @@
    "title": [
     "CAAutoresizingMask",
     "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE23formSymmetricDifferenceyyxF::SYNTHESIZED::s:10QuartzCore22CAEdgeAntialiasingMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formSymmetricDifference(_ other: Self)",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "formSymmetricDifference(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:10QuartzCore12CACornerMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CACornerMask",
+    "formUnion(_:)"
    ]
   },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:10QuartzCore18CAAutoresizingMaskV": {
@@ -420824,12 +423335,39 @@
     "formUnion(_:)"
    ]
   },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlE9formUnionyyxF::SYNTHESIZED::s:10QuartzCore22CAEdgeAntialiasingMaskV": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func formUnion(_ other: Self)",
+   "title": [
+    "CAEdgeAntialiasingMask",
+    "formUnion(_:)"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:10QuartzCore12CACornerMaskV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CACornerMask",
+    "init()"
+   ]
+  },
   "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:10QuartzCore18CAAutoresizingMaskV": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init()",
    "title": [
     "CAAutoresizingMask",
+    "init()"
+   ]
+  },
+  "s:s9OptionSetPss17FixedWidthInteger8RawValueRpzrlExycfc::SYNTHESIZED::s:10QuartzCore22CAEdgeAntialiasingMaskV": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init()",
+   "title": [
+    "CAEdgeAntialiasingMask",
     "init()"
    ]
   }

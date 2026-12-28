@@ -3,12 +3,6 @@
 import Foundation
 import CoreGraphics
 
-public extension CGBitmapInfo {
-    public init(rawValue: UInt32) { fatalError() }
-}
-public extension CGCaptureOptions {
-    public init(rawValue: UInt32) { fatalError() }
-}
 public extension CGColor {
     public convenience init?(colorSpace space: CGColorSpace, components: UnsafePointer<CGFloat>) { fatalError() }
 }
@@ -63,9 +57,6 @@ public extension CGColorSpace {
 public extension CGColorSpace {
     public convenience init?(propertyListPlist plist: CFPropertyList) { fatalError() }
 }
-public extension CGConfigureOption {
-    public init(rawValue: UInt32) { fatalError() }
-}
 public extension CGContext {
     public convenience init?(_ url: CFURL, mediaBox: UnsafePointer<CGRect>?, _ auxiliaryInfo: CFDictionary?) { fatalError() }
 }
@@ -114,9 +105,6 @@ public extension CGDataProviderSequentialCallbacks {
 public extension CGDeviceColor {
     public init(red: Float, green: Float, blue: Float) { fatalError() }
 }
-public extension CGDisplayChangeSummaryFlags {
-    public init(rawValue: UInt32) { fatalError() }
-}
 public extension CGEvent {
     public convenience init?(keyboardEventSource source: CGEventSource?, virtualKey: CGKeyCode, keyDown: Bool) { fatalError() }
 }
@@ -128,9 +116,6 @@ public extension CGEvent {
 }
 public extension CGEvent {
     public convenience init?(source: CGEventSource?) { fatalError() }
-}
-public extension CGEventFilterMask {
-    public init(rawValue: UInt32) { fatalError() }
 }
 public extension CGEventFlags {
     public init(rawValue: UInt64) { fatalError() }
@@ -153,9 +138,6 @@ public extension CGFunctionCallbacks {
 public extension CGGradient {
     public convenience init?(colorSpace space: CGColorSpace, colorComponents components: UnsafePointer<CGFloat>, locations: UnsafePointer<CGFloat>?, count: Int) { fatalError() }
 }
-public extension CGGradientDrawingOptions {
-    public init(rawValue: UInt32) { fatalError() }
-}
 public extension CGImage {
     public convenience init?(headroom: Float, width: Int, height: Int, bitsPerComponent: Int, bitsPerPixel: Int, bytesPerRow: Int, space: CGColorSpace, bitmapInfo: CGBitmapInfo, provider: CGDataProvider, decode: UnsafePointer<CGFloat>?, shouldInterpolate: Bool, intent: CGColorRenderingIntent) { fatalError() }
 }
@@ -173,9 +155,6 @@ public extension CGImage {
 }
 public extension CGLayer {
     public convenience init?(_ context: CGContext, size: CGSize, auxiliaryInfo: CFDictionary?) { fatalError() }
-}
-public extension CGPDFAccessPermissions {
-    public init(rawValue: UInt32) { fatalError() }
 }
 public extension CGPDFDocument {
     public convenience init?(_ url: CFURL) { fatalError() }
@@ -207,18 +186,9 @@ public extension CGPatternCallbacks {
 public extension CGScreenUpdateMoveDelta {
     public init(dX: Int32, dY: Int32) { fatalError() }
 }
-public extension CGScreenUpdateOperation {
-    public init(rawValue: UInt32) { fatalError() }
-}
 public extension CGShading {
     public convenience init?(axialSpace space: CGColorSpace, start: CGPoint, end: CGPoint, function: CGFunction, extendStart: Bool, extendEnd: Bool) { fatalError() }
 }
 public extension CGShading {
     public convenience init?(radialSpace space: CGColorSpace, start: CGPoint, startRadius: CGFloat, end: CGPoint, endRadius: CGFloat, function: CGFunction, extendStart: Bool, extendEnd: Bool) { fatalError() }
-}
-public extension CGWindowImageOption {
-    public init(rawValue: UInt32) { fatalError() }
-}
-public extension CGWindowListOption {
-    public init(rawValue: UInt32) { fatalError() }
 }

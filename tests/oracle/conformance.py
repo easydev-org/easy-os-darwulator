@@ -248,8 +248,14 @@ def load_ours(module):
         h = os.path.join(ROOT, "swift", "CoreGraphics", "CGGeometry", "CGGeometry.h")
         if os.path.isfile(h):
             hsrc = open(h).read()
-            for em in re.finditer(r"typedef\s+enum[^{]*\{.*?\}\s*([A-Za-z_][A-Za-z0-9_]*)\s*;", hsrc, re.S):
-                out.setdefault(em.group(1), []).append("enum " + em.group(1))
+            for em in re.finditer(r"typedef\s+enum[^{]*\{(.*?)\}\s*([A-Za-z_][A-Za-z0-9_]*)\s*;", hsrc, re.S):
+                ename = em.group(2)
+                out.setdefault(ename, []).append("enum " + ename)
+                body = em.group(1)
+                for cm in re.finditer(r"\bk" + re.escape(ename) + r"([A-Za-z0-9_]+)", body):
+                    c = cm.group(1)
+                    c = c[0].lower() + c[1:]
+                    out.setdefault(ename + "." + c, []).append("case " + c)
     # Protocol-extension synthesized members live in a compact gzip sidecar for
     # SwiftUI (keeps the checked-in graph small).
     sp = os.path.join(SYM_DIR, module + ".synthesized.json.gz")
@@ -282,6 +288,26 @@ def _class_parents(module):
     _INHERIT_CACHE[module] = parents
     return parents
 
+_NSOBJECT_CACHE = {}
+
+def _nsobject_members():
+    """Members declared on Foundation.NSObject (Equatable/Hashable/CustomStringConvertible
+    etc. synthesized or implemented there), inherited by every NSObject subclass."""
+    if "m" in _NSOBJECT_CACHE:
+        return _NSOBJECT_CACHE["m"]
+    m = {}
+    try:
+        d = json.load(open(os.path.join(SYM_DIR, "Foundation.symbols.json")))
+        for s in d.get("symbols", []):
+            pc = s.get("pathComponents", [])
+            if len(pc) == 2 and pc[0] == "NSObject":
+                decl = "".join(f.get("spelling", "") for f in s.get("declarationFragments", []))
+                m.setdefault(pc[1], []).append(decl)
+    except Exception:
+        pass
+    _NSOBJECT_CACHE["m"] = m
+    return m
+
 def _inherited_member(module, om, root, member):
     """If `root.member` is not declared directly but an ancestor class declares it,
     return the ancestor's declarations (member is inherited and available)."""
@@ -294,6 +320,12 @@ def _inherited_member(module, om, root, member):
         key = cur + "." + member
         if key in om:
             return om[key]
+    # Every class in our modules is an NSObject subclass; NSObject provides the
+    # Equatable/Hashable/description members Apple records on each ObjC class.
+    if module in ("AppKit", "CoreGraphics", "CoreText", "QuartzCore", "Metal", "UserNotifications"):
+        ns = _nsobject_members()
+        if member in ns:
+            return ns[member]
     return None
 
 def _augment_synthesized(am, om):

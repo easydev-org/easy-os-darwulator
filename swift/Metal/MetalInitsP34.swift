@@ -12,29 +12,14 @@ public extension MTLAccelerationStructureInstanceOptions {
 public extension MTLAccelerationStructureMotionInstanceDescriptor {
     public init(options: MTLAccelerationStructureInstanceOptions, mask: UInt32, intersectionFunctionTableOffset: UInt32, accelerationStructureIndex: UInt32, userID: UInt32, motionTransformsStartIndex: UInt32, motionTransformsCount: UInt32, motionStartBorderMode: MTLMotionBorderMode, motionEndBorderMode: MTLMotionBorderMode, motionStartTime: Float, motionEndTime: Float) { fatalError() }
 }
-public extension MTLAccelerationStructureRefitOptions {
-    public init(rawValue: UInt) { fatalError() }
-}
 public extension MTLAccelerationStructureSizes {
     public init(accelerationStructureSize: Int, buildScratchBufferSize: Int, refitScratchBufferSize: Int) { fatalError() }
-}
-public extension MTLAccelerationStructureUsage {
-    public init(rawValue: UInt) { fatalError() }
 }
 public extension MTLAccelerationStructureUserIDInstanceDescriptor {
     public init(transformationMatrix: MTLPackedFloat4x3, options: MTLAccelerationStructureInstanceOptions, mask: UInt32, intersectionFunctionTableOffset: UInt32, accelerationStructureIndex: UInt32, userID: UInt32) { fatalError() }
 }
-public extension MTLBarrierScope {
-    public init(rawValue: UInt) { fatalError() }
-}
 public extension MTLBinaryArchiveError {
     public init?(rawValue: UInt) { fatalError() }
-}
-public extension MTLBlitOption {
-    public init(rawValue: UInt) { fatalError() }
-}
-public extension MTLCommandBufferErrorOption {
-    public init(rawValue: UInt) { fatalError() }
 }
 public extension MTLCommonCounter {
     public init(rawValue: String) { fatalError() }
@@ -75,9 +60,6 @@ public extension MTLDrawPrimitivesIndirectArguments {
 public extension MTLDynamicLibraryError {
     public init?(rawValue: UInt) { fatalError() }
 }
-public extension MTLFunctionOptions {
-    public init(rawValue: UInt) { fatalError() }
-}
 public extension MTLFunctionStitchingFunctionNode {
     public convenience init(name: String, arguments: [any MTLFunctionStitchingNode], controlDependencies: [MTLFunctionStitchingFunctionNode]) { fatalError() }
 }
@@ -99,12 +81,6 @@ public extension MTLIndirectAccelerationStructureMotionInstanceDescriptor {
 public extension MTLIndirectCommandBufferExecutionRange {
     public init(location: UInt32, length: UInt32) { fatalError() }
 }
-public extension MTLIndirectCommandType {
-    public init(rawValue: UInt) { fatalError() }
-}
-public extension MTLIntersectionFunctionSignature {
-    public init(rawValue: UInt) { fatalError() }
-}
 public extension MTLLibraryError {
     public init?(rawValue: UInt) { fatalError() }
 }
@@ -113,9 +89,6 @@ public extension MTLMapIndirectArguments {
 }
 public extension MTLPackedFloatQuaternion {
     public init(x: Float, y: Float, z: Float, w: Float) { fatalError() }
-}
-public extension MTLPipelineOption {
-    public init(rawValue: UInt) { fatalError() }
 }
 public extension MTLQuadTessellationFactorsHalf {
     public init(edgeTessellationFactor: (UInt16, UInt16, UInt16, UInt16), insideTessellationFactor: (UInt16, UInt16)) { fatalError() }
@@ -135,12 +108,6 @@ public extension MTLRasterizationRateMapDescriptor {
 public extension MTLRasterizationRateMapDescriptor {
     public convenience init(screenSize: MTLSize, layers: [MTLRasterizationRateLayerDescriptor], label: String? = nil) { fatalError() }
 }
-public extension MTLRenderStages {
-    public init(rawValue: UInt) { fatalError() }
-}
-public extension MTLResourceUsage {
-    public init(rawValue: UInt) { fatalError() }
-}
 public extension MTLSamplePosition {
     public init(x: Float, y: Float) { fatalError() }
 }
@@ -152,12 +119,6 @@ public extension MTLSizeAndAlign {
 }
 public extension MTLStageInRegionIndirectArguments {
     public init(stageInOrigin: (UInt32, UInt32, UInt32), stageInSize: (UInt32, UInt32, UInt32)) { fatalError() }
-}
-public extension MTLStitchedLibraryOptions {
-    public init(rawValue: UInt) { fatalError() }
-}
-public extension MTLStoreActionOptions {
-    public init(rawValue: UInt) { fatalError() }
 }
 public extension MTLTextureSwizzleChannels {
     public init(red: MTLTextureSwizzle, green: MTLTextureSwizzle, blue: MTLTextureSwizzle, alpha: MTLTextureSwizzle) { fatalError() }
