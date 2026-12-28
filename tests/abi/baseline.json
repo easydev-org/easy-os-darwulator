@@ -151261,6 +151261,22 @@
     "kCGUseBT1886ForCoreVideoGamma"
    ]
   },
+  "s:12CoreGraphics019CGAssociateMouseAndD14CursorPositionyAA7CGErrorOSbF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGAssociateMouseAndMouseCursorPosition(_ connected: boolean_t) -> CGError",
+   "title": [
+    "CGAssociateMouseAndMouseCursorPosition(_:)"
+   ]
+  },
+  "s:12CoreGraphics020CGWindowServerCreateD4Ports13OpaquePointerVSgyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGWindowServerCreateServerPort() -> CFMachPort?",
+   "title": [
+    "CGWindowServerCreateServerPort()"
+   ]
+  },
   "s:12CoreGraphics022CGConfigureDisplayWithD4ModeyAA7CGErrorOs13OpaquePointerVSg_s6UInt32VAA09CGDisplayF0VSg10Foundation12NSDictionaryCSgtF": {
    "access": "public",
    "kind": "swift.func",
@@ -151299,6 +151315,14 @@
    "sig": "func CGPDFContentStreamCreateWithStream(_ stream: CGPDFStreamRef, _ streamResources: CGPDFDictionaryRef, _ parent: CGPDFContentStreamRef) -> CGPDFContentStreamRef",
    "title": [
     "CGPDFContentStreamCreateWithStream(_:_:_:)"
+   ]
+  },
+  "s:12CoreGraphics10CFMachPorta": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFMachPort = OpaquePointer",
+   "title": [
+    "CFMachPort"
    ]
   },
   "s:12CoreGraphics10CGCharCodea": {
@@ -152294,6 +152318,15 @@
    "title": [
     "CGColorSpace",
     "linearITUR_2020"
+   ]
+  },
+  "s:12CoreGraphics12CGColorSpaceC16copyPropertyListyXlSgyF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copyPropertyList() -> CFPropertyList?",
+   "title": [
+    "CGColorSpace",
+    "copyPropertyList()"
    ]
   },
   "s:12CoreGraphics12CGColorSpaceC16genericRGBLinear10Foundation8NSStringCvpZ": {
@@ -154055,6 +154088,14 @@
     "init()"
    ]
   },
+  "s:12CoreGraphics13CGDisplayFadeyAA7CGErrorOs6UInt32V_S6fSbtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGDisplayFade(_ token: CGDisplayFadeReservationToken, _ duration: CGDisplayFadeInterval, _ startBlend: CGDisplayBlendFraction, _ endBlend: CGDisplayBlendFraction, _ redBlend: Float, _ greenBlend: Float, _ blueBlend: Float, _ synchronous: boolean_t) -> CGError",
+   "title": [
+    "CGDisplayFade(_:_:_:_:_:_:_:_:)"
+   ]
+  },
   "s:12CoreGraphics13CGDisplayModeV": {
    "access": "public",
    "kind": "swift.struct",
@@ -154160,6 +154201,15 @@
    "title": [
     "CGDisplayMode",
     "height"
+   ]
+  },
+  "s:12CoreGraphics13CGDisplayModeV6typeIDSuvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var typeID: CFTypeID { get }",
+   "title": [
+    "CGDisplayMode",
+    "typeID"
    ]
   },
   "s:12CoreGraphics13CGDisplayModeV7ioFlagss6UInt32Vvp": {
@@ -154618,6 +154668,15 @@
     "addEllipse(in:)"
    ]
   },
+  "s:12CoreGraphics13CGMutablePathC12addQuadCurve2to7control9transformySo7CGPointV_AISo17CGAffineTransformVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addQuadCurve(to end: CGPoint, control: CGPoint, transform: CGAffineTransform = .identity)",
+   "title": [
+    "CGMutablePath",
+    "addQuadCurve(to:control:transform:)"
+   ]
+  },
   "s:12CoreGraphics13CGMutablePathC12addQuadCurve2to7controlySo7CGPointV_AHtF": {
    "access": "public",
    "kind": "swift.method",
@@ -154645,6 +154704,15 @@
     "addRelativeArc(center:radius:startAngle:delta:transform:)"
    ]
   },
+  "s:12CoreGraphics13CGMutablePathC14addRoundedRect2in11cornerWidth0I6Height9transformySo6CGRectV_AA7CGFloatVALSo17CGAffineTransformVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addRoundedRect(in rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat, transform: CGAffineTransform = .identity)",
+   "title": [
+    "CGMutablePath",
+    "addRoundedRect(in:cornerWidth:cornerHeight:transform:)"
+   ]
+  },
   "s:12CoreGraphics13CGMutablePathC14addRoundedRect2in11cornerWidth0I6HeightySo6CGRectV_AA7CGFloatVAKtF": {
    "access": "public",
    "kind": "swift.method",
@@ -154652,6 +154720,15 @@
    "title": [
     "CGMutablePath",
     "addRoundedRect(in:cornerWidth:cornerHeight:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC4move2to9transformySo7CGPointV_So17CGAffineTransformVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func move(to point: CGPoint, transform: CGAffineTransform = .identity)",
+   "title": [
+    "CGMutablePath",
+    "move(to:transform:)"
    ]
   },
   "s:12CoreGraphics13CGMutablePathC4move2toySo7CGPointV_tF": {
@@ -154672,6 +154749,24 @@
     "move(toX:y:)"
    ]
   },
+  "s:12CoreGraphics13CGMutablePathC6addArc11tangent1End08tangent2H06radius9transformySo7CGPointV_AjA7CGFloatVSo17CGAffineTransformVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addArc(tangent1End: CGPoint, tangent2End: CGPoint, radius: CGFloat, transform: CGAffineTransform = .identity)",
+   "title": [
+    "CGMutablePath",
+    "addArc(tangent1End:tangent2End:radius:transform:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC6addArc6center6radius10startAngle03endJ09clockwise9transformySo7CGPointV_AA7CGFloatVA2NSbSo17CGAffineTransformVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addArc(center: CGPoint, radius: CGFloat, startAngle: CGFloat, endAngle: CGFloat, clockwise: Bool, transform: CGAffineTransform = .identity)",
+   "title": [
+    "CGMutablePath",
+    "addArc(center:radius:startAngle:endAngle:clockwise:transform:)"
+   ]
+  },
   "s:12CoreGraphics13CGMutablePathC6addArc6center6radius10startAngle03endJ09clockwiseySo7CGPointV_AA7CGFloatVA2MSbtF": {
    "access": "public",
    "kind": "swift.method",
@@ -154679,6 +154774,15 @@
    "title": [
     "CGMutablePath",
     "addArc(center:radius:startAngle:endAngle:clockwise:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC7addLine2to9transformySo7CGPointV_So17CGAffineTransformVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addLine(to point: CGPoint, transform: CGAffineTransform = .identity)",
+   "title": [
+    "CGMutablePath",
+    "addLine(to:transform:)"
    ]
   },
   "s:12CoreGraphics13CGMutablePathC7addLine2toySo7CGPointV_tF": {
@@ -154699,6 +154803,15 @@
     "addLine(toX:y:)"
    ]
   },
+  "s:12CoreGraphics13CGMutablePathC7addRect_9transformySo6CGRectV_So17CGAffineTransformVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addRect(_ rect: CGRect, transform: CGAffineTransform = .identity)",
+   "title": [
+    "CGMutablePath",
+    "addRect(_:transform:)"
+   ]
+  },
   "s:12CoreGraphics13CGMutablePathC7addRectyySo6CGRectVF": {
    "access": "public",
    "kind": "swift.method",
@@ -154708,6 +154821,15 @@
     "addRect(_:)"
    ]
   },
+  "s:12CoreGraphics13CGMutablePathC8addCurve2to8control18control29transformySo7CGPointV_A2JSo17CGAffineTransformVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addCurve(to end: CGPoint, control1: CGPoint, control2: CGPoint, transform: CGAffineTransform = .identity)",
+   "title": [
+    "CGMutablePath",
+    "addCurve(to:control1:control2:transform:)"
+   ]
+  },
   "s:12CoreGraphics13CGMutablePathC8addCurve2to8control18control2ySo7CGPointV_A2ItF": {
    "access": "public",
    "kind": "swift.method",
@@ -154715,6 +154837,15 @@
    "title": [
     "CGMutablePath",
     "addCurve(to:control1:control2:)"
+   ]
+  },
+  "s:12CoreGraphics13CGMutablePathC8addLines7between9transformySaySo7CGPointVG_So17CGAffineTransformVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addLines(between points: [CGPoint], transform: CGAffineTransform = .identity)",
+   "title": [
+    "CGMutablePath",
+    "addLines(between:transform:)"
    ]
   },
   "s:12CoreGraphics13CGMutablePathC8addLines7betweenySaySo7CGPointVG_tF": {
@@ -155260,6 +155391,14 @@
     "kCGWindowName"
    ]
   },
+  "s:12CoreGraphics14CFPropertyLista": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFPropertyList",
+   "title": [
+    "CFPropertyList"
+   ]
+  },
   "s:12CoreGraphics14CFTimeIntervala": {
    "access": "public",
    "kind": "swift.typealias",
@@ -155612,6 +155751,14 @@
    "sig": "func CGDisplayBounds(_ display: CGDirectDisplayID) -> CGRect",
    "title": [
     "CGDisplayBounds(_:)"
+   ]
+  },
+  "s:12CoreGraphics15CGDisplayIsMainySbs6UInt32VF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGDisplayIsMain(_ display: CGDirectDisplayID) -> boolean_t",
+   "title": [
+    "CGDisplayIsMain(_:)"
    ]
   },
   "s:12CoreGraphics15CGDisplayStreamC23yCbCrMatrix_ITU_R_601_410Foundation8NSStringCvpZ": {
@@ -157079,6 +157226,38 @@
     "CGDirectDisplayID"
    ]
   },
+  "s:12CoreGraphics17CGDisplayIsActiveySbs6UInt32VF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGDisplayIsActive(_ display: CGDirectDisplayID) -> boolean_t",
+   "title": [
+    "CGDisplayIsActive(_:)"
+   ]
+  },
+  "s:12CoreGraphics17CGDisplayIsAsleepySbs6UInt32VF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGDisplayIsAsleep(_ display: CGDirectDisplayID) -> boolean_t",
+   "title": [
+    "CGDisplayIsAsleep(_:)"
+   ]
+  },
+  "s:12CoreGraphics17CGDisplayIsOnlineySbs6UInt32VF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGDisplayIsOnline(_ display: CGDirectDisplayID) -> boolean_t",
+   "title": [
+    "CGDisplayIsOnline(_:)"
+   ]
+  },
+  "s:12CoreGraphics17CGDisplayIsStereoySbs6UInt32VF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGDisplayIsStereo(_ display: CGDirectDisplayID) -> boolean_t",
+   "title": [
+    "CGDisplayIsStereo(_:)"
+   ]
+  },
   "s:12CoreGraphics17CGDisplayRotationySds6UInt32VF": {
    "access": "public",
    "kind": "swift.func",
@@ -157655,6 +157834,14 @@
    "sig": "typealias CGDisplayConfigRef = OpaquePointer",
    "title": [
     "CGDisplayConfigRef"
+   ]
+  },
+  "s:12CoreGraphics18CGDisplayIsBuiltinySbs6UInt32VF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGDisplayIsBuiltin(_ display: CGDirectDisplayID) -> boolean_t",
+   "title": [
+    "CGDisplayIsBuiltin(_:)"
    ]
   },
   "s:12CoreGraphics18CGErrorSetCallbackyyyycSgF": {
@@ -158416,6 +158603,14 @@
    "sig": "func CGPDFStreamCopyData(_ stream: CGPDFStreamRef, _ format: UnsafeMutablePointer<CGPDFDataFormat>) -> CFData?",
    "title": [
     "CGPDFStreamCopyData(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics19CGPDFStringCopyDatey10Foundation0E0VSgs13OpaquePointerVF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGPDFStringCopyDate(_ string: CGPDFStringRef) -> CFDate?",
+   "title": [
+    "CGPDFStringCopyDate(_:)"
    ]
   },
   "s:12CoreGraphics19CGPointEqualToPointySbSo0C0V_ADtF": {
@@ -159707,6 +159902,14 @@
     "CGDisplayBlendFraction"
    ]
   },
+  "s:12CoreGraphics22CGDisplayIsInMirrorSetySbs6UInt32VF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGDisplayIsInMirrorSet(_ display: CGDirectDisplayID) -> boolean_t",
+   "title": [
+    "CGDisplayIsInMirrorSet(_:)"
+   ]
+  },
   "s:12CoreGraphics22CGFontPostScriptFormatO": {
    "access": "public",
    "kind": "swift.enum",
@@ -160888,6 +161091,14 @@
     "CGDisplayCopyDisplayMode(_:)"
    ]
   },
+  "s:12CoreGraphics24CGDisplayIsInHWMirrorSetySbs6UInt32VF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGDisplayIsInHWMirrorSet(_ display: CGDirectDisplayID) -> boolean_t",
+   "title": [
+    "CGDisplayIsInHWMirrorSet(_:)"
+   ]
+  },
   "s:12CoreGraphics24CGGradientDrawingOptionsV": {
    "access": "public",
    "kind": "swift.struct",
@@ -161879,6 +162090,14 @@
     "CGDisplayGammaTableCapacity(_:)"
    ]
   },
+  "s:12CoreGraphics27CGDisplaySetStereoOperationyAA7CGErrorOs6UInt32V_S2bAA17CGConfigureOptionVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGDisplaySetStereoOperation(_ display: CGDirectDisplayID, _ stereo: boolean_t, _ forceBlueLine: boolean_t, _ option: CGConfigureOption) -> CGError",
+   "title": [
+    "CGDisplaySetStereoOperation(_:_:_:_:)"
+   ]
+  },
   "s:12CoreGraphics27CGGetDisplayTransferByTableyAA7CGErrorOs6UInt32V_AFSpySfGSgA2HSpyAFGSgtF": {
    "access": "public",
    "kind": "swift.func",
@@ -161989,6 +162208,14 @@
    "sig": "func CGDisplayCopyAllDisplayModes(_ display: CGDirectDisplayID, _ options: CFDictionary?) -> CFArray?",
    "title": [
     "CGDisplayCopyAllDisplayModes(_:_:)"
+   ]
+  },
+  "s:12CoreGraphics28CGDisplayIsAlwaysInMirrorSetySbs6UInt32VF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGDisplayIsAlwaysInMirrorSet(_ display: CGDirectDisplayID) -> boolean_t",
+   "title": [
+    "CGDisplayIsAlwaysInMirrorSet(_:)"
    ]
   },
   "s:12CoreGraphics28CGDisplayReservationIntervala": {
@@ -162493,6 +162720,14 @@
     "CGCaptureAllDisplaysWithOptions(_:)"
    ]
   },
+  "s:12CoreGraphics31CGDisplayUsesOpenGLAccelerationySbs6UInt32VF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGDisplayUsesOpenGLAcceleration(_ display: CGDirectDisplayID) -> boolean_t",
+   "title": [
+    "CGDisplayUsesOpenGLAcceleration(_:)"
+   ]
+  },
   "s:12CoreGraphics31CGReleaseDisplayFadeReservationyAA7CGErrorOs6UInt32VF": {
    "access": "public",
    "kind": "swift.func",
@@ -162603,6 +162838,14 @@
    "sig": "var kCGPDFXOutputConditionIdentifier: CFString { get }",
    "title": [
     "kCGPDFXOutputConditionIdentifier"
+   ]
+  },
+  "s:12CoreGraphics33CGConfigureDisplayStereoOperationyAA7CGErrorOs13OpaquePointerVSg_s6UInt32VS2btF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGConfigureDisplayStereoOperation(_ config: CGDisplayConfigRef?, _ display: CGDirectDisplayID, _ stereo: boolean_t, _ forceBlueLine: boolean_t) -> CGError",
+   "title": [
+    "CGConfigureDisplayStereoOperation(_:_:_:_:)"
    ]
   },
   "s:12CoreGraphics33CGDataConsumerReleaseInfoCallbacka": {
@@ -162896,6 +163139,14 @@
    "sig": "func CGSizeCreateDictionaryRepresentation(_ size: CGSize) -> CFDictionary",
    "title": [
     "CGSizeCreateDictionaryRepresentation(_:)"
+   ]
+  },
+  "s:12CoreGraphics37CGDirectDisplayCopyCurrentMetalDeviceyyXlSgs6UInt32VF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGDirectDisplayCopyCurrentMetalDevice(_ display: CGDirectDisplayID) -> AnyObject?",
+   "title": [
+    "CGDirectDisplayCopyCurrentMetalDevice(_:)"
    ]
   },
   "s:12CoreGraphics37CGPointCreateDictionaryRepresentationy10Foundation12NSDictionaryCSo0C0VF": {
@@ -163306,6 +163557,14 @@
     "CFData"
    ]
   },
+  "s:12CoreGraphics6CFDatea": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias CFDate = Date",
+   "title": [
+    "CFDate"
+   ]
+  },
   "s:12CoreGraphics6CGFontC012getGlyphWithE4Name4names6UInt16V10Foundation8NSStringC_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -163620,6 +163879,15 @@
     "boundingBox"
    ]
   },
+  "s:12CoreGraphics6CGPathC11mutableCopy5usingAA13CGMutablePathCSgSPySo17CGAffineTransformVGSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func mutableCopy(using transform: UnsafePointer<CGAffineTransform>?) -> CGMutablePath?",
+   "title": [
+    "CGPath",
+    "mutableCopy(using:)"
+   ]
+  },
   "s:12CoreGraphics6CGPathC11mutableCopyAA13CGMutablePathCyF": {
    "access": "public",
    "kind": "swift.method",
@@ -163710,6 +163978,15 @@
     "symmetricDifference(_:using:)"
    ]
   },
+  "s:12CoreGraphics6CGPathC4copy16dashingWithPhase7lengths9transformAcA7CGFloatV_SayAIGSo17CGAffineTransformVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(dashingWithPhase phase: CGFloat, lengths: [CGFloat], transform: CGAffineTransform = .identity) -> CGPath",
+   "title": [
+    "CGPath",
+    "copy(dashingWithPhase:lengths:transform:)"
+   ]
+  },
   "s:12CoreGraphics6CGPathC4copy16dashingWithPhase7lengthsAcA7CGFloatV_SayAHGtF": {
    "access": "public",
    "kind": "swift.method",
@@ -163719,6 +163996,15 @@
     "copy(dashingWithPhase:lengths:)"
    ]
   },
+  "s:12CoreGraphics6CGPathC4copy17strokingWithWidth7lineCap0H4Join10miterLimit9transformAcA7CGFloatV_So06CGLineI0VSo0oJ0VAKSo17CGAffineTransformVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(strokingWithWidth lineWidth: CGFloat, lineCap: CGLineCap, lineJoin: CGLineJoin, miterLimit: CGFloat, transform: CGAffineTransform = .identity) -> CGPath",
+   "title": [
+    "CGPath",
+    "copy(strokingWithWidth:lineCap:lineJoin:miterLimit:transform:)"
+   ]
+  },
   "s:12CoreGraphics6CGPathC4copy17strokingWithWidth7lineCap0H4Join10miterLimitAcA7CGFloatV_S2iAJtF": {
    "access": "public",
    "kind": "swift.method",
@@ -163726,6 +164012,15 @@
    "title": [
     "CGPath",
     "copy(strokingWithWidth:lineCap:lineJoin:miterLimit:)"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC4copy5usingACSgSPySo17CGAffineTransformVGSg_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func copy(using transform: UnsafePointer<CGAffineTransform>?) -> CGPath?",
+   "title": [
+    "CGPath",
+    "copy(using:)"
    ]
   },
   "s:12CoreGraphics6CGPathC4copyACyF": {
@@ -163744,6 +164039,15 @@
    "title": [
     "CGPath",
     "hash(into:)"
+   ]
+  },
+  "s:12CoreGraphics6CGPathC5apply4info8functionySvSg_yAG_SPyAA0C7ElementVGtXEtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func apply(info: UnsafeMutableRawPointer?, function: (UnsafeMutableRawPointer?, UnsafePointer<CGPathElement>) -> Void)",
+   "title": [
+    "CGPath",
+    "apply(info:function:)"
    ]
   },
   "s:12CoreGraphics6CGPathC5applyyyyAA0C7ElementVXEF": {
@@ -164282,6 +164586,15 @@
     "typeCheck"
    ]
   },
+  "s:12CoreGraphics7CGEventC12tapIsEnabled0D0Sbs13OpaquePointerV_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func tapIsEnabled(tap: CFMachPort) -> Bool",
+   "title": [
+    "CGEvent",
+    "tapIsEnabled(tap:)"
+   ]
+  },
   "s:12CoreGraphics7CGEventC12tapPostEventyys13OpaquePointerVSgF": {
    "access": "public",
    "kind": "swift.method",
@@ -164289,6 +164602,24 @@
    "title": [
     "CGEvent",
     "tapPostEvent(_:)"
+   ]
+  },
+  "s:12CoreGraphics7CGEventC15tapCreateForPSN19processSerialNumber5place7options16eventsOfInterest8callback8userInfos13OpaquePointerVSgSv_AA0C12TapPlacementOAA0cU7OptionsOs6UInt64Vs9UnmanagedVyACGSgAL_AA0C4TypeOACSvSgtXEAZtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func tapCreateForPSN(processSerialNumber: UnsafeMutableRawPointer, place: CGEventTapPlacement, options: CGEventTapOptions, eventsOfInterest: CGEventMask, callback: (CGEventTapProxy, CGEventType, CGEvent, UnsafeMutableRawPointer?) -> Unmanaged<CGEvent>?, userInfo: UnsafeMutableRawPointer?) -> CFMachPort?",
+   "title": [
+    "CGEvent",
+    "tapCreateForPSN(processSerialNumber:place:options:eventsOfInterest:callback:userInfo:)"
+   ]
+  },
+  "s:12CoreGraphics7CGEventC15tapCreateForPid3pid5place7options16eventsOfInterest8callback8userInfos13OpaquePointerVSgs5Int32V_AA0C12TapPlacementOAA0cT7OptionsOs6UInt64Vs9UnmanagedVyACGSgAL_AA0C4TypeOACSvSgtXEA0_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func tapCreateForPid(pid: pid_t, place: CGEventTapPlacement, options: CGEventTapOptions, eventsOfInterest: CGEventMask, callback: (CGEventTapProxy, CGEventType, CGEvent, UnsafeMutableRawPointer?) -> Unmanaged<CGEvent>?, userInfo: UnsafeMutableRawPointer?) -> CFMachPort?",
+   "title": [
+    "CGEvent",
+    "tapCreateForPid(pid:place:options:eventsOfInterest:callback:userInfo:)"
    ]
   },
   "s:12CoreGraphics7CGEventC17unflippedLocationSo7CGPointVvp": {
@@ -164334,6 +164665,24 @@
    "title": [
     "CGEvent",
     "setIntegerValueField(_:value:)"
+   ]
+  },
+  "s:12CoreGraphics7CGEventC24keyboardGetUnicodeString03maxG6Length06actualgI007unicodeG0ySi_SpySiGSgSpys6UInt16VGSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func keyboardGetUnicodeString(maxStringLength: Int, actualStringLength: UnsafeMutablePointer<Int>?, unicodeString: UnsafeMutablePointer<UniChar>?)",
+   "title": [
+    "CGEvent",
+    "keyboardGetUnicodeString(maxStringLength:actualStringLength:unicodeString:)"
+   ]
+  },
+  "s:12CoreGraphics7CGEventC24keyboardSetUnicodeString12stringLength07unicodeG0ySi_SPys6UInt16VGSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func keyboardSetUnicodeString(stringLength: Int, unicodeString: UnsafePointer<UniChar>?)",
+   "title": [
+    "CGEvent",
+    "keyboardSetUnicodeString(stringLength:unicodeString:)"
    ]
   },
   "s:12CoreGraphics7CGEventC4copyACSgyF": {
@@ -164442,6 +164791,24 @@
    "title": [
     "CGEvent",
     "setSource(_:)"
+   ]
+  },
+  "s:12CoreGraphics7CGEventC9tapCreate0D05place7options16eventsOfInterest8callback8userInfos13OpaquePointerVSgAA0C11TapLocationO_AA0cP9PlacementOAA0cP7OptionsOs6UInt64Vs9UnmanagedVyACGSgAL_AA0C4TypeOACSvSgtXEA0_tFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func tapCreate(tap: CGEventTapLocation, place: CGEventTapPlacement, options: CGEventTapOptions, eventsOfInterest: CGEventMask, callback: (CGEventTapProxy, CGEventType, CGEvent, UnsafeMutableRawPointer?) -> Unmanaged<CGEvent>?, userInfo: UnsafeMutableRawPointer?) -> CFMachPort?",
+   "title": [
+    "CGEvent",
+    "tapCreate(tap:place:options:eventsOfInterest:callback:userInfo:)"
+   ]
+  },
+  "s:12CoreGraphics7CGEventC9tapEnable0D06enableys13OpaquePointerV_SbtFZ": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "class func tapEnable(tap: CFMachPort, enable: Bool)",
+   "title": [
+    "CGEvent",
+    "tapEnable(tap:enable:)"
    ]
   },
   "s:12CoreGraphics7CGEventC9timestamps6UInt64Vvp": {
@@ -165306,6 +165673,14 @@
     "hashValue"
    ]
   },
+  "s:12CoreGraphics7UniChara": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias UniChar = UInt16",
+   "title": [
+    "UniChar"
+   ]
+  },
   "s:12CoreGraphics8CFStringa": {
    "access": "public",
    "kind": "swift.typealias",
@@ -165724,6 +166099,15 @@
     "setFillColor(red:green:blue:alpha:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC12setFillColor4cyan7magenta6yellow5black5alphayAA7CGFloatV_A4KtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setFillColor(cyan: CGFloat, magenta: CGFloat, yellow: CGFloat, black: CGFloat, alpha: CGFloat)",
+   "title": [
+    "CGContext",
+    "setFillColor(cyan:magenta:yellow:black:alpha:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC12setFillColor4gray5alphayAA7CGFloatV_AHtF": {
    "access": "public",
    "kind": "swift.method",
@@ -165848,6 +166232,15 @@
    "title": [
     "CGContext",
     "setStrokeColor(red:green:blue:alpha:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC14setStrokeColor4cyan7magenta6yellow5black5alphayAA7CGFloatV_A4KtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setStrokeColor(cyan: CGFloat, magenta: CGFloat, yellow: CGFloat, black: CGFloat, alpha: CGFloat)",
+   "title": [
+    "CGContext",
+    "setStrokeColor(cyan:magenta:yellow:black:alpha:)"
    ]
   },
   "s:12CoreGraphics9CGContextC14setStrokeColor4gray5alphayAA7CGFloatV_AHtF": {
@@ -166165,6 +166558,15 @@
     "beginTransparencyLayer(auxiliaryInfo:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC22beginTransparencyLayer2in13auxiliaryInfoySo6CGRectV_10Foundation12NSDictionaryCSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func beginTransparencyLayer(in rect: CGRect, auxiliaryInfo auxInfo: CFDictionary?)",
+   "title": [
+    "CGContext",
+    "beginTransparencyLayer(in:auxiliaryInfo:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC22setAllowsFontSmoothingyySbF": {
    "access": "public",
    "kind": "swift.method",
@@ -166255,6 +166657,15 @@
     "clip(to:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC4clip5usingyAA14CGPathFillRuleO_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func clip(using rule: CGPathFillRule = .winding)",
+   "title": [
+    "CGContext",
+    "clip(using:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC4dataSvSgvp": {
    "access": "public",
    "kind": "swift.property",
@@ -166262,6 +166673,24 @@
    "title": [
     "CGContext",
     "data"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC4draw_2atyAA7CGLayerC_So7CGPointVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draw(_ layer: CGLayer, at point: CGPoint)",
+   "title": [
+    "CGContext",
+    "draw(_:at:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC4draw_2in2by7optionsSbAA7CGImageC_So6CGRectVAA13CGToneMappingO10Foundation12NSDictionaryCSgtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func draw(_ image: CGImage, in rect: CGRect, by toneMapping: CGToneMapping = .default, options: CFDictionary?) -> Bool",
+   "title": [
+    "CGContext",
+    "draw(_:in:by:options:)"
    ]
   },
   "s:12CoreGraphics9CGContextC4draw_2in8byTilingyAA7CGImageC_So6CGRectVSbtF": {
@@ -166453,6 +166882,15 @@
     "setURL(_:for:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC6stroke_5widthySo6CGRectV_AA7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func stroke(_ rect: CGRect, width: CGFloat)",
+   "title": [
+    "CGContext",
+    "stroke(_:width:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC6strokeyySo6CGRectVF": {
    "access": "public",
    "kind": "swift.method",
@@ -166561,6 +166999,15 @@
     "addCurve(to:controlPoint1:controlPoint2:)"
    ]
   },
+  "s:12CoreGraphics9CGContextC8addCurve2to8control18control2ySo7CGPointV_A2ItF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func addCurve(to end: CGPoint, control1: CGPoint, control2: CGPoint)",
+   "title": [
+    "CGContext",
+    "addCurve(to:control1:control2:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC8addLines7betweenySaySo7CGPointVG_tF": {
    "access": "public",
    "kind": "swift.method",
@@ -166597,6 +167044,15 @@
     "closePDF()"
    ]
   },
+  "s:12CoreGraphics9CGContextC8drawPath5usingySo17CGPathDrawingModeV_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drawPath(using mode: CGPathDrawingMode)",
+   "title": [
+    "CGContext",
+    "drawPath(using:)"
+   ]
+  },
   "s:12CoreGraphics9CGContextC8drawPath_4modeyAA6CGPathC_SitF": {
    "access": "public",
    "kind": "swift.method",
@@ -166622,6 +167078,15 @@
    "title": [
     "CGContext",
     "drawText(_:in:fontSize:color:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC8fillPath5usingyAA14CGPathFillRuleO_tF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func fillPath(using rule: CGPathFillRule = .winding)",
+   "title": [
+    "CGContext",
+    "fillPath(using:)"
    ]
   },
   "s:12CoreGraphics9CGContextC8fillPathyyAA6CGPathCF": {
@@ -166748,6 +167213,15 @@
    "title": [
     "CGContext",
     "setShadow(offset:blur:color:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC9setShadow6offset4blurySo6CGSizeV_AA7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func setShadow(offset: CGSize, blur: CGFloat)",
+   "title": [
+    "CGContext",
+    "setShadow(offset:blur:)"
    ]
   },
   "s:12CoreGraphics9CGKeyCodea": {
@@ -166998,6 +167472,14 @@
    "title": [
     "CGShading",
     "hashValue"
+   ]
+  },
+  "s:12CoreGraphics9boolean_ta": {
+   "access": "public",
+   "kind": "swift.typealias",
+   "sig": "typealias boolean_t = Bool",
+   "title": [
+    "boolean_t"
    ]
   },
   "s:12CoreGraphics9nearbyintyAA7CGFloatVADF": {
@@ -167777,6 +168259,14 @@
     "kAltProportionalTextSelector"
    ]
   },
+  "s:8CoreText019CTRubyAnnotationGetB11ForPositiony10Foundation8NSStringCSgAA0cD0C_AA0cG0OtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRubyAnnotationGetTextForPosition(_ rubyAnnotation: CTRubyAnnotation, _ position: CTRubyPosition) -> CFString?",
+   "title": [
+    "CTRubyAnnotationGetTextForPosition(_:_:)"
+   ]
+  },
   "s:8CoreText01kB11SpacingTypeSivp": {
    "access": "public",
    "kind": "swift.var",
@@ -167817,6 +168307,14 @@
     "kCTFontFeatureTooltipTextKey"
    ]
   },
+  "s:8CoreText027CTFontDrawImageFromAdaptiveE15ProviderAtPointyyAA0C0C_AA010CTAdaptiveE9Providing_pSo7CGPointV0A8Graphics9CGContextCtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDrawImageFromAdaptiveImageProviderAtPoint(_ font: CTFont, _ provider: any CTAdaptiveImageProviding, _ point: CGPoint, _ context: CGContext)",
+   "title": [
+    "CTFontDrawImageFromAdaptiveImageProviderAtPoint(_:_:_:_:)"
+   ]
+  },
   "s:8CoreText031kCTFontDescriptorMatchingSourceD010Foundation8NSStringCvp": {
    "access": "public",
    "kind": "swift.var",
@@ -167825,12 +168323,28 @@
     "kCTFontDescriptorMatchingSourceDescriptor"
    ]
   },
+  "s:8CoreText034CTFontDescriptorCreateMatchingFontD0yAA0cD0CSgAD_Shys11AnyHashableVGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorCreateMatchingFontDescriptor(_ descriptor: CTFontDescriptor, _ mandatoryAttributes: CFSet?) -> CTFontDescriptor?",
+   "title": [
+    "CTFontDescriptorCreateMatchingFontDescriptor(_:_:)"
+   ]
+  },
   "s:8CoreText05CTGetaB7Versions6UInt32VyF": {
    "access": "public",
    "kind": "swift.func",
    "sig": "func CTGetCoreTextVersion() -> UInt32",
    "title": [
     "CTGetCoreTextVersion()"
+   ]
+  },
+  "s:8CoreText08CTRunGetB6MatrixySo17CGAffineTransformVAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetTextMatrix(_ run: CTRun) -> CGAffineTransform",
+   "title": [
+    "CTRunGetTextMatrix(_:)"
    ]
   },
   "s:8CoreText08kDisplayB8SelectorSivp": {
@@ -169533,6 +170047,14 @@
     "CFTimeInterval"
    ]
   },
+  "s:8CoreText14CTFontCopyNamey10Foundation8NSStringCSgAA0C0C_AEtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyName(_ font: CTFont, _ nameKey: CFString) -> CFString?",
+   "title": [
+    "CTFontCopyName(_:_:)"
+   ]
+  },
   "s:8CoreText14CTFontHasTableySbAA0C0C_s6UInt32VtF": {
    "access": "public",
    "kind": "swift.func",
@@ -169749,6 +170271,30 @@
    "title": [
     "CTRubyPosition",
     "hashValue"
+   ]
+  },
+  "s:8CoreText14CTRunGetGlyphsyyAA0C0C_10Foundation7NSRangeVSpys6UInt16VGtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetGlyphs(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGGlyph>)",
+   "title": [
+    "CTRunGetGlyphs(_:_:_:)"
+   ]
+  },
+  "s:8CoreText14CTRunGetStatusyAA0cE0VAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetStatus(_ run: CTRun) -> CTRunStatus",
+   "title": [
+    "CTRunGetStatus(_:)"
+   ]
+  },
+  "s:8CoreText14CTRunGetTypeIDSuyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetTypeID() -> CFTypeID",
+   "title": [
+    "CTRunGetTypeID()"
    ]
   },
   "s:8CoreText14FontScriptCodea": {
@@ -170451,6 +170997,14 @@
     "CFRunLoopSource"
    ]
   },
+  "s:8CoreText15CTFontCopyTabley10Foundation6NSDataCSgAA0C0C_s6UInt32VAA0cE7OptionsVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyTable(_ font: CTFont, _ table: CTFontTableTag, _ options: CTFontTableOptions) -> CFData?",
+   "title": [
+    "CTFontCopyTable(_:_:_:)"
+   ]
+  },
   "s:8CoreText15CTFontGetAscenty0A8Graphics7CGFloatVAA0C0CF": {
    "access": "public",
    "kind": "swift.func",
@@ -170465,6 +171019,14 @@
    "sig": "func CTFontGetMatrix(_ font: CTFont) -> CGAffineTransform",
    "title": [
     "CTFontGetMatrix(_:)"
+   ]
+  },
+  "s:8CoreText15CTFontGetTypeIDSuyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetTypeID() -> CFTypeID",
+   "title": [
+    "CTFontGetTypeID()"
    ]
   },
   "s:8CoreText15CTFrameGetLinesySayAA6CTLineCGAA0C0CF": {
@@ -170571,6 +171133,14 @@
    "title": [
     "CTLineBreakMode",
     "hashValue"
+   ]
+  },
+  "s:8CoreText15CTLineGetTypeIDSuyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineGetTypeID() -> CFTypeID",
+   "title": [
+    "CTLineGetTypeID()"
    ]
   },
   "s:8CoreText15CTRubyAlignmentO": {
@@ -170830,6 +171400,14 @@
    "title": [
     "CTTextAlignment",
     "justified"
+   ]
+  },
+  "s:8CoreText15CTTextTabCreateyAA0cD0CAA0C9AlignmentV_Sd10Foundation12NSDictionaryCSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTTextTabCreate(_ alignment: CTTextAlignment, _ location: Double, _ options: CFDictionary?) -> CTTextTab",
+   "title": [
+    "CTTextTabCreate(_:_:_:)"
    ]
   },
   "s:8CoreText15KernArrayOffseta": {
@@ -171553,6 +172131,14 @@
     "hashValue"
    ]
   },
+  "s:8CoreText16CTFontCopyTraitsy10Foundation12NSDictionaryCAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyTraits(_ font: CTFont) -> CFDictionary",
+   "title": [
+    "CTFontCopyTraits(_:)"
+   ]
+  },
   "s:8CoreText16CTFontDescriptorC10attributesSDySSypGvp": {
    "access": "public",
    "kind": "swift.property",
@@ -171614,6 +172200,14 @@
    "title": [
     "CTFontDescriptor",
     "hashValue"
+   ]
+  },
+  "s:8CoreText16CTFontDrawGlyphsyyAA0C0C_SPys6UInt16VGSPySo7CGPointVGSi0A8Graphics9CGContextCtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDrawGlyphs(_ font: CTFont, _ glyphs: UnsafePointer<CGGlyph>, _ positions: UnsafePointer<CGPoint>, _ count: Int, _ context: CGContext)",
+   "title": [
+    "CTFontDrawGlyphs(_:_:_:_:_:)"
    ]
   },
   "s:8CoreText16CTFontGetDescenty0A8Graphics7CGFloatVAA0C0CF": {
@@ -172188,6 +172782,14 @@
     "menuTitle"
    ]
   },
+  "s:8CoreText16CTFrameGetTypeIDSuyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFrameGetTypeID() -> CFTypeID",
+   "title": [
+    "CTFrameGetTypeID()"
+   ]
+  },
   "s:8CoreText16CTParagraphStyleC10headIndent0A8Graphics7CGFloatVvp": {
    "access": "public",
    "kind": "swift.property",
@@ -172312,6 +172914,14 @@
    "title": [
     "CTRubyAnnotation",
     "hashValue"
+   ]
+  },
+  "s:8CoreText16CTRunGetAdvancesyyAA0C0C_10Foundation7NSRangeVSpySo6CGSizeVGtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetAdvances(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGSize>)",
+   "title": [
+    "CTRunGetAdvances(_:_:_:)"
    ]
   },
   "s:8CoreText16CTUnderlineStyleV": {
@@ -173632,6 +174242,22 @@
     "init(color:alpha:clip:)"
    ]
   },
+  "s:8CoreText17CTRunGetGlyphsPtrySPys6UInt16VGSgAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetGlyphsPtr(_ run: CTRun) -> UnsafePointer<CGGlyph>?",
+   "title": [
+    "CTRunGetGlyphsPtr(_:)"
+   ]
+  },
+  "s:8CoreText17CTRunGetPositionsyyAA0C0C_10Foundation7NSRangeVSpySo7CGPointVGtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetPositions(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGPoint>)",
+   "title": [
+    "CTRunGetPositions(_:_:_:)"
+   ]
+  },
   "s:8CoreText17JustPostcompTableV": {
    "access": "public",
    "kind": "swift.struct",
@@ -174220,6 +174846,14 @@
     "CFComparisonResult"
    ]
   },
+  "s:8CoreText18CTFontCopyFeaturesy10Foundation7NSArrayCSgAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyFeatures(_ font: CTFont) -> CFArray?",
+   "title": [
+    "CTFontCopyFeatures(_:)"
+   ]
+  },
   "s:8CoreText18CTFontCopyFullNameySSAA0C0CF": {
    "access": "public",
    "kind": "swift.func",
@@ -174760,6 +175394,30 @@
    "sig": "func CTLineGetGlyphRuns(_ line: CTLine) -> [CTRun]",
    "title": [
     "CTLineGetGlyphRuns(_:)"
+   ]
+  },
+  "s:8CoreText18CTRunGetAttributesy10Foundation12NSDictionaryCAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetAttributes(_ run: CTRun) -> CFDictionary",
+   "title": [
+    "CTRunGetAttributes(_:)"
+   ]
+  },
+  "s:8CoreText18CTRunGetGlyphCountySiAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetGlyphCount(_ run: CTRun) -> CFIndex",
+   "title": [
+    "CTRunGetGlyphCount(_:)"
+   ]
+  },
+  "s:8CoreText18CTTextTabGetTypeIDSuyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTTextTabGetTypeID() -> CFTypeID",
+   "title": [
+    "CTTextTabGetTypeID()"
    ]
   },
   "s:8CoreText18CTWritingDirectionO": {
@@ -175606,6 +176264,22 @@
     "init()"
    ]
   },
+  "s:8CoreText19CTFontCopyAttributeyyXlSgAA0C0C_10Foundation8NSStringCtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyAttribute(_ font: CTFont, _ attribute: CFString) -> CFTypeRef?",
+   "title": [
+    "CTFontCopyAttribute(_:_:)"
+   ]
+  },
+  "s:8CoreText19CTFontCopyVariationy10Foundation12NSDictionaryCSgAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyVariation(_ font: CTFont) -> CFDictionary?",
+   "title": [
+    "CTFontCopyVariation(_:)"
+   ]
+  },
   "s:8CoreText19CTFontGetGlyphCountySiAA0C0CF": {
    "access": "public",
    "kind": "swift.func",
@@ -175929,6 +176603,38 @@
    "sig": "func CTRunDelegateCreate(_ callbacks: UnsafePointer<CTRunDelegateCallbacks>, _ refCon: UnsafeMutableRawPointer?) -> CTRunDelegate?",
    "title": [
     "CTRunDelegateCreate(_:_:)"
+   ]
+  },
+  "s:8CoreText19CTRunGetAdvancesPtrySPySo6CGSizeVGSgAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetAdvancesPtr(_ run: CTRun) -> UnsafePointer<CGSize>?",
+   "title": [
+    "CTRunGetAdvancesPtr(_:)"
+   ]
+  },
+  "s:8CoreText19CTRunGetImageBoundsySo6CGRectVAA0C0C_0A8Graphics9CGContextCSg10Foundation7NSRangeVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetImageBounds(_ run: CTRun, _ context: CGContext?, _ range: CFRange) -> CGRect",
+   "title": [
+    "CTRunGetImageBounds(_:_:_:)"
+   ]
+  },
+  "s:8CoreText19CTRunGetStringRangey10Foundation7NSRangeVAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetStringRange(_ run: CTRun) -> CFRange",
+   "title": [
+    "CTRunGetStringRange(_:)"
+   ]
+  },
+  "s:8CoreText19CTTextTabGetOptionsy10Foundation12NSDictionaryCSgAA0cD0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTTextTabGetOptions(_ tab: CTTextTab) -> CFDictionary?",
+   "title": [
+    "CTTextTabGetOptions(_:)"
    ]
   },
   "s:8CoreText19JustWidthDeltaEntryV": {
@@ -177384,12 +178090,28 @@
     "init()"
    ]
   },
+  "s:8CoreText20CTGlyphInfoGetTypeIDSuyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTGlyphInfoGetTypeID() -> CFTypeID",
+   "title": [
+    "CTGlyphInfoGetTypeID()"
+   ]
+  },
   "s:8CoreText20CTLineGetImageBoundsySo6CGRectVAA0C0C_0A8Graphics9CGContextCSgtF": {
    "access": "public",
    "kind": "swift.func",
    "sig": "func CTLineGetImageBounds(_ line: CTLine, _ context: CGContext?) -> CGRect",
    "title": [
     "CTLineGetImageBounds(_:_:)"
+   ]
+  },
+  "s:8CoreText20CTLineGetStringRangey10Foundation7NSRangeVAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineGetStringRange(_ line: CTLine) -> CFRange",
+   "title": [
+    "CTLineGetStringRange(_:)"
    ]
   },
   "s:8CoreText20CTLineTruncationTypeO": {
@@ -177461,6 +178183,14 @@
    "title": [
     "CTLineTruncationType",
     "hashValue"
+   ]
+  },
+  "s:8CoreText20CTRunGetPositionsPtrySPySo7CGPointVGSgAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetPositionsPtr(_ run: CTRun) -> UnsafePointer<CGPoint>?",
+   "title": [
+    "CTRunGetPositionsPtr(_:)"
    ]
   },
   "s:8CoreText20CTTextTabGetLocationySdAA0cD0CF": {
@@ -178773,6 +179503,22 @@
     "hashValue"
    ]
   },
+  "s:8CoreText21CTFontCopyDisplayNamey10Foundation8NSStringCAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyDisplayName(_ font: CTFont) -> CFString",
+   "title": [
+    "CTFontCopyDisplayName(_:)"
+   ]
+  },
+  "s:8CoreText21CTFontCreateForStringyAA0C0CAD_10Foundation8NSStringCAE7NSRangeVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateForString(_ currentFont: CTFont, _ string: CFString, _ range: CFRange) -> CTFont",
+   "title": [
+    "CTFontCreateForString(_:_:_:)"
+   ]
+  },
   "s:8CoreText21CTFontGetPlatformFontys6UInt32VAA0C0C_Spys9UnmanagedVyAA0C10DescriptorCGSgGSgtF": {
    "access": "public",
    "kind": "swift.func",
@@ -178789,12 +179535,36 @@
     "CTFrameGetLineOrigins(_:)"
    ]
   },
+  "s:8CoreText21CTFrameGetStringRangey10Foundation7NSRangeVAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFrameGetStringRange(_ frame: CTFrame) -> CFRange",
+   "title": [
+    "CTFrameGetStringRange(_:)"
+   ]
+  },
+  "s:8CoreText21CTRunGetStringIndicesyyAA0C0C_10Foundation7NSRangeVSpySiGtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetStringIndices(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CFIndex>)",
+   "title": [
+    "CTRunGetStringIndices(_:_:_:)"
+   ]
+  },
   "s:8CoreText21CTTextTabGetAlignmentyAA0cF0VAA0cD0CF": {
    "access": "public",
    "kind": "swift.func",
    "sig": "func CTTextTabGetAlignment(_ tab: CTTextTab) -> CTTextAlignment",
    "title": [
     "CTTextTabGetAlignment(_:)"
+   ]
+  },
+  "s:8CoreText21CTTypesetterGetTypeIDSuyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTTypesetterGetTypeID() -> CFTypeID",
+   "title": [
+    "CTTypesetterGetTypeID()"
    ]
   },
   "s:8CoreText21JustPCActionSubrecordV": {
@@ -179874,6 +180644,46 @@
     "variationFontTableTag"
    ]
   },
+  "s:8CoreText22CTFontCopyCharacterSety10Foundation011NSCharacterF0CAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyCharacterSet(_ font: CTFont) -> CFCharacterSet",
+   "title": [
+    "CTFontCopyCharacterSet(_:)"
+   ]
+  },
+  "s:8CoreText22CTFontCopyGraphicsFonty0aE06CGFontCAA0C0C_Spys9UnmanagedVyAA0C10DescriptorCGSgGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyGraphicsFont(_ font: CTFont, _ attributes: UnsafeMutablePointer<Unmanaged<CTFontDescriptor>?>?) -> CGFont",
+   "title": [
+    "CTFontCopyGraphicsFont(_:_:)"
+   ]
+  },
+  "s:8CoreText22CTFontCopyNameForGlyphy10Foundation8NSStringCSgAA0C0C_s6UInt16VtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyNameForGlyph(_ font: CTFont, _ glyph: CGGlyph) -> CFString?",
+   "title": [
+    "CTFontCopyNameForGlyph(_:_:)"
+   ]
+  },
+  "s:8CoreText22CTFontGetGlyphWithNameys6UInt16VAA0C0C_10Foundation8NSStringCtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetGlyphWithName(_ font: CTFont, _ glyphName: CFString) -> CGGlyph",
+   "title": [
+    "CTFontGetGlyphWithName(_:_:)"
+   ]
+  },
+  "s:8CoreText22CTFramesetterGetTypeIDSuyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFramesetterGetTypeID() -> CFTypeID",
+   "title": [
+    "CTFramesetterGetTypeID()"
+   ]
+  },
   "s:8CoreText22CTLineCreateWithString__5colorAA0C0CSS_AA6CTFontC0A8Graphics7CGFloatV_A3JttF": {
    "access": "public",
    "kind": "swift.func",
@@ -179888,6 +180698,14 @@
    "sig": "func CTParagraphStyleCreate(_ settings: [CTParagraphStyleSetting], _ count: Int) -> CTParagraphStyle",
    "title": [
     "CTParagraphStyleCreate(_:_:)"
+   ]
+  },
+  "s:8CoreText22CTRubyAnnotationCreateyAA0cD0CAA0C9AlignmentO_AA0C8OverhangO0A8Graphics7CGFloatVSpys9UnmanagedVy10Foundation8NSStringCGSgGtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRubyAnnotationCreate(_ alignment: CTRubyAlignment, _ overhang: CTRubyOverhang, _ sizeFactor: CGFloat, _ text: UnsafeMutablePointer<Unmanaged<CFString>?>) -> CTRubyAnnotation",
+   "title": [
+    "CTRubyAnnotationCreate(_:_:_:_:)"
    ]
   },
   "s:8CoreText22CTRunDelegateCallbacksV": {
@@ -179905,6 +180723,30 @@
    "title": [
     "CTRunDelegateCallbacks",
     "init()"
+   ]
+  },
+  "s:8CoreText22CTRunDelegateGetRefConySvAA0cD0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunDelegateGetRefCon(_ runDelegate: CTRunDelegate) -> UnsafeMutableRawPointer",
+   "title": [
+    "CTRunDelegateGetRefCon(_:)"
+   ]
+  },
+  "s:8CoreText22CTRunDelegateGetTypeIDSuyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunDelegateGetTypeID() -> CFTypeID",
+   "title": [
+    "CTRunDelegateGetTypeID()"
+   ]
+  },
+  "s:8CoreText22CTTypesetterCreateLineyAA6CTLineCAA0C0C_10Foundation7NSRangeVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTTypesetterCreateLine(_ typesetter: CTTypesetter, _ stringRange: CFRange) -> CTLine",
+   "title": [
+    "CTTypesetterCreateLine(_:_:)"
    ]
   },
   "s:8CoreText22KerxControlPointActionV": {
@@ -180579,6 +181421,22 @@
     "init()"
    ]
   },
+  "s:8CoreText23CTFontCopyLocalizedNamey10Foundation8NSStringCSgAA0C0C_AESpys9UnmanagedVyAEGSgGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyLocalizedName(_ font: CTFont, _ nameKey: CFString, _ actualLanguage: UnsafeMutablePointer<Unmanaged<CFString>?>?) -> CFString?",
+   "title": [
+    "CTFontCopyLocalizedName(_:_:_:)"
+   ]
+  },
+  "s:8CoreText23CTFontCopyVariationAxesy10Foundation7NSArrayCSgAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyVariationAxes(_ font: CTFont) -> CFArray?",
+   "title": [
+    "CTFontCopyVariationAxes(_:)"
+   ]
+  },
   "s:8CoreText23CTFontGetStringEncodingys6UInt32VAA0C0CF": {
    "access": "public",
    "kind": "swift.func",
@@ -180593,6 +181451,14 @@
    "sig": "func CTFontGetSymbolicTraits(_ font: CTFont) -> CTFontSymbolicTraits",
    "title": [
     "CTFontGetSymbolicTraits(_:)"
+   ]
+  },
+  "s:8CoreText23CTGlyphInfoGetGlyphNamey10Foundation8NSStringCSgAA0cD0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTGlyphInfoGetGlyphName(_ glyphInfo: CTGlyphInfo) -> CFString?",
+   "title": [
+    "CTGlyphInfoGetGlyphName(_:)"
    ]
   },
   "s:8CoreText23CTParagraphStyleSettingV": {
@@ -180987,6 +181853,14 @@
     "image(forProposedSize:scaleFactor:imageOffset:imageSize:)"
    ]
   },
+  "s:8CoreText24CTFontCopyFontDescriptoryAA0cF0CAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyFontDescriptor(_ font: CTFont) -> CTFontDescriptor",
+   "title": [
+    "CTFontCopyFontDescriptor(_:)"
+   ]
+  },
   "s:8CoreText24CTFontCopyPostScriptNameySSAA0C0CF": {
    "access": "public",
    "kind": "swift.func",
@@ -180995,12 +181869,28 @@
     "CTFontCopyPostScriptName(_:)"
    ]
   },
+  "s:8CoreText24CTFontCreatePathForGlyphy0A8Graphics6CGPathCSgAA0C0C_s6UInt16VSPySo17CGAffineTransformVGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreatePathForGlyph(_ font: CTFont, _ glyph: CGGlyph, _ matrix: UnsafePointer<CGAffineTransform>?) -> CGPath?",
+   "title": [
+    "CTFontCreatePathForGlyph(_:_:_:)"
+   ]
+  },
   "s:8CoreText24CTFramesetterCreateFrameyAA7CTFrameCAA0C0C_10Foundation7NSRangeVSo6CGRectVAA16CTParagraphStyleCSgtF": {
    "access": "public",
    "kind": "swift.func",
    "sig": "func CTFramesetterCreateFrame(_ fs: CTFramesetter, _ range: NSRange, _ rect: CGRect, _ style: CTParagraphStyle?) -> CTFrame",
    "title": [
     "CTFramesetterCreateFrame(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText24CTRunGetStringIndicesPtrySPySiGSgAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetStringIndicesPtr(_ run: CTRun) -> UnsafePointer<CFIndex>?",
+   "title": [
+    "CTRunGetStringIndicesPtr(_:)"
    ]
   },
   "s:8CoreText24KernFormatSpecificHeaderV": {
@@ -181406,6 +182296,46 @@
     "sizeof_sfntVariationAxis"
    ]
   },
+  "s:8CoreText25CTFontCollectionGetTypeIDSuyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionGetTypeID() -> CFTypeID",
+   "title": [
+    "CTFontCollectionGetTypeID()"
+   ]
+  },
+  "s:8CoreText25CTFontCopyAvailableTablesy10Foundation7NSArrayCSgAA0C0C_AA0C12TableOptionsVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyAvailableTables(_ font: CTFont, _ options: CTFontTableOptions) -> CFArray?",
+   "title": [
+    "CTFontCopyAvailableTables(_:_:)"
+   ]
+  },
+  "s:8CoreText25CTFontCopyFeatureSettingsy10Foundation7NSArrayCSgAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyFeatureSettings(_ font: CTFont) -> CFArray?",
+   "title": [
+    "CTFontCopyFeatureSettings(_:)"
+   ]
+  },
+  "s:8CoreText25CTFontDescriptorGetTypeIDSuyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorGetTypeID() -> CFTypeID",
+   "title": [
+    "CTFontDescriptorGetTypeID()"
+   ]
+  },
+  "s:8CoreText25CTFrameGetFrameAttributesy10Foundation12NSDictionaryCSgAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFrameGetFrameAttributes(_ frame: CTFrame) -> CFDictionary?",
+   "title": [
+    "CTFrameGetFrameAttributes(_:)"
+   ]
+  },
   "s:8CoreText25CTLineCreateJustifiedLineyAA0C0CSgAD_0A8Graphics7CGFloatVSdtF": {
    "access": "public",
    "kind": "swift.func",
@@ -181420,6 +182350,14 @@
    "sig": "func CTLineCreateTruncatedLine(_ line: CTLine, _ width: Double, _ truncationType: CTLineTruncationType, _ truncationToken: CTLine?) -> CTLine?",
    "title": [
     "CTLineCreateTruncatedLine(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText25CTParagraphStyleGetTypeIDSuyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTParagraphStyleGetTypeID() -> CFTypeID",
+   "title": [
+    "CTParagraphStyleGetTypeID()"
    ]
   },
   "s:8CoreText25CTParagraphStyleSpecifierO": {
@@ -181626,6 +182564,22 @@
    "title": [
     "CTParagraphStyleSpecifier",
     "hashValue"
+   ]
+  },
+  "s:8CoreText25CTRubyAnnotationGetTypeIDSuyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRubyAnnotationGetTypeID() -> CFTypeID",
+   "title": [
+    "CTRubyAnnotationGetTypeID()"
+   ]
+  },
+  "s:8CoreText25CTRunGetTypographicBoundsySdAA0C0C_10Foundation7NSRangeVSpy0A8Graphics7CGFloatVGSgA2LtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetTypographicBounds(_ run: CTRun, _ range: CFRange, _ ascent: UnsafeMutablePointer<CGFloat>?, _ descent: UnsafeMutablePointer<CGFloat>?, _ leading: UnsafeMutablePointer<CGFloat>?) -> Double",
+   "title": [
+    "CTRunGetTypographicBounds(_:_:_:_:_:)"
    ]
   },
   "s:8CoreText25CTUnderlineStyleModifiersV": {
@@ -182311,6 +183265,14 @@
     "init()"
    ]
   },
+  "s:8CoreText26CTFontCreateCopyWithFamilyyAA0C0CSgAD_0A8Graphics7CGFloatVSPySo17CGAffineTransformVGSg10Foundation8NSStringCtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateCopyWithFamily(_ font: CTFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ family: CFString) -> CTFont?",
+   "title": [
+    "CTFontCreateCopyWithFamily(_:_:_:_:)"
+   ]
+  },
   "s:8CoreText26CTFontGetAdvancesForGlyphsySdAA0C0C_SiSays6UInt16VGSaySo6CGSizeVGzSitF": {
    "access": "public",
    "kind": "swift.func",
@@ -182333,6 +183295,14 @@
    "sig": "func CTFramesetterGetTypesetter(_ framesetter: CTFramesetter) -> CTTypesetter",
    "title": [
     "CTFramesetterGetTypesetter(_:)"
+   ]
+  },
+  "s:8CoreText26CTGlyphInfoCreateWithGlyphyAA0cD0CSgs6UInt16V_AA6CTFontC10Foundation8NSStringCtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTGlyphInfoCreateWithGlyph(_ glyph: CGGlyph, _ font: CTFont, _ baseString: CFString) -> CTGlyphInfo?",
+   "title": [
+    "CTGlyphInfoCreateWithGlyph(_:_:_:)"
    ]
   },
   "s:8CoreText26CTLineGetBoundsWithOptionsySo6CGRectVAA0C0C_AA0ceG0VtF": {
@@ -183077,6 +184047,22 @@
     "CTFontGetUnderlineThickness(_:)"
    ]
   },
+  "s:8CoreText27CTFontManagerGetScopeForURLyAA0cdF0O10Foundation5NSURLCF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerGetScopeForURL(_ fontURL: CFURL) -> CTFontManagerScope",
+   "title": [
+    "CTFontManagerGetScopeForURL(_:)"
+   ]
+  },
+  "s:8CoreText27CTLineEnumerateCaretOffsetsyyAA0C0C_ySd_SiSbSpySbGtctF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineEnumerateCaretOffsets(_ line: CTLine, _ block: @escaping (Double, CFIndex, Bool, UnsafeMutablePointer<Bool>) -> Void)",
+   "title": [
+    "CTLineEnumerateCaretOffsets(_:_:)"
+   ]
+  },
   "s:8CoreText27CTRubyAnnotationGetOverhangyAA0cF0OAA0cD0CF": {
    "access": "public",
    "kind": "swift.func",
@@ -183493,6 +184479,30 @@
     "sizeof_sfntDescriptorHeader"
    ]
   },
+  "s:8CoreText28CTFontCopySupportedLanguagesy10Foundation7NSArrayCAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopySupportedLanguages(_ font: CTFont) -> CFArray",
+   "title": [
+    "CTFontCopySupportedLanguages(_:)"
+   ]
+  },
+  "s:8CoreText28CTFontCreateWithGraphicsFontyAA0C0C0aF06CGFontC_AE7CGFloatVSPySo17CGAffineTransformVGSgAA0C10DescriptorCSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateWithGraphicsFont(_ graphicsFont: CGFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ attributes: CTFontDescriptor?) -> CTFont",
+   "title": [
+    "CTFontCreateWithGraphicsFont(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText28CTFontCreateWithPlatformFontyAA0C0CSgs6UInt32V_0A8Graphics7CGFloatVSPySo17CGAffineTransformVGSgAA0C10DescriptorCSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateWithPlatformFont(_ platformFont: ATSFontRef, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ attributes: CTFontDescriptor?) -> CTFont?",
+   "title": [
+    "CTFontCreateWithPlatformFont(_:_:_:_:)"
+   ]
+  },
   "s:8CoreText28CTFontGetGlyphsForCharactersySbAA0C0C_Says6UInt16VGAGzSitF": {
    "access": "public",
    "kind": "swift.func",
@@ -183501,12 +184511,36 @@
     "CTFontGetGlyphsForCharacters(_:_:_:_:)"
    ]
   },
+  "s:8CoreText28CTFontManagerIsSupportedFontySb10Foundation5NSURLCF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerIsSupportedFont(_ fontURL: CFURL) -> Bool",
+   "title": [
+    "CTFontManagerIsSupportedFont(_:)"
+   ]
+  },
+  "s:8CoreText28CTFrameGetVisibleStringRangey10Foundation7NSRangeVAA0C0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFrameGetVisibleStringRange(_ frame: CTFrame) -> CFRange",
+   "title": [
+    "CTFrameGetVisibleStringRange(_:)"
+   ]
+  },
   "s:8CoreText28CTRubyAnnotationGetAlignmentyAA0cF0OAA0cD0CF": {
    "access": "public",
    "kind": "swift.func",
    "sig": "func CTRubyAnnotationGetAlignment(_ rubyAnnotation: CTRubyAnnotation) -> CTRubyAlignment",
    "title": [
     "CTRubyAnnotationGetAlignment(_:)"
+   ]
+  },
+  "s:8CoreText28CTTypesetterSuggestLineBreakySiAA0C0C_SiSdtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTTypesetterSuggestLineBreak(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double) -> CFIndex",
+   "title": [
+    "CTTypesetterSuggestLineBreak(_:_:_:)"
    ]
   },
   "s:8CoreText28JustPCUnconditionalAddActiona": {
@@ -183959,6 +184993,14 @@
     "CTFontCreateUIFontForLanguage(_:_:_:)"
    ]
   },
+  "s:8CoreText29CTFontDescriptorCopyAttributeyyXlSgAA0cD0C_10Foundation8NSStringCtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorCopyAttribute(_ descriptor: CTFontDescriptor, _ attribute: CFString) -> CFTypeRef?",
+   "title": [
+    "CTFontDescriptorCopyAttribute(_:_:)"
+   ]
+  },
   "s:8CoreText29CTFontDescriptorMatchingStateO": {
    "access": "public",
    "kind": "swift.enum",
@@ -184046,6 +185088,22 @@
    "title": [
     "CTFontDescriptorMatchingState",
     "didFinish"
+   ]
+  },
+  "s:8CoreText29CTFontManagerRegisterFontURLsyy10Foundation7NSArrayC_AA0cD5ScopeOS2bAE_SbtcSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerRegisterFontURLs(_ fontURLs: CFArray, _ scope: CTFontManagerScope, _ enabled: Bool, _ registrationHandler: ((CFArray, Bool) -> Bool)?)",
+   "title": [
+    "CTFontManagerRegisterFontURLs(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText29CTLineGetOffsetForStringIndexy0A8Graphics7CGFloatVAA0C0C_SiSpyAEGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineGetOffsetForStringIndex(_ line: CTLine, _ charIndex: CFIndex, _ secondaryOffset: UnsafeMutablePointer<CGFloat>?) -> CGFloat",
+   "title": [
+    "CTLineGetOffsetForStringIndex(_:_:_:)"
    ]
   },
   "s:8CoreText29CTRubyAnnotationGetSizeFactory0A8Graphics7CGFloatVAA0cD0CF": {
@@ -184272,6 +185330,14 @@
     "kWordInitialSwashesOnSelector"
    ]
   },
+  "s:8CoreText30CTFontCreateCopyWithAttributesyAA0C0CAD_0A8Graphics7CGFloatVSPySo17CGAffineTransformVGSgAA0C10DescriptorCSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateCopyWithAttributes(_ font: CTFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ attributes: CTFontDescriptor?) -> CTFont",
+   "title": [
+    "CTFontCreateCopyWithAttributes(_:_:_:_:)"
+   ]
+  },
   "s:8CoreText30CTFontCreateWithFontDescriptoryAA0C0CAA0cG0C_0A8Graphics7CGFloatVSPySo17CGAffineTransformVGSgtF": {
    "access": "public",
    "kind": "swift.func",
@@ -184280,12 +185346,44 @@
     "CTFontCreateWithFontDescriptor(_:_:_:)"
    ]
   },
+  "s:8CoreText30CTFontCreateWithNameAndOptionsyAA0C0C10Foundation8NSStringC_0A8Graphics7CGFloatVSPySo17CGAffineTransformVGSgAA0cH0VtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateWithNameAndOptions(_ name: CFString, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ options: CTFontOptions) -> CTFont",
+   "title": [
+    "CTFontCreateWithNameAndOptions(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText30CTFontDescriptorCopyAttributesy10Foundation12NSDictionaryCAA0cD0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorCopyAttributes(_ descriptor: CTFontDescriptor) -> CFDictionary",
+   "title": [
+    "CTFontDescriptorCopyAttributes(_:)"
+   ]
+  },
+  "s:8CoreText30CTGlyphInfoCreateWithGlyphNameyAA0cD0CSg10Foundation8NSStringC_AA6CTFontCAHtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTGlyphInfoCreateWithGlyphName(_ glyphName: CFString, _ font: CTFont, _ baseString: CFString) -> CTGlyphInfo?",
+   "title": [
+    "CTGlyphInfoCreateWithGlyphName(_:_:_:)"
+   ]
+  },
   "s:8CoreText30CTRunDelegateGetAscentCallbacka": {
    "access": "public",
    "kind": "swift.typealias",
    "sig": "typealias CTRunDelegateGetAscentCallback = (UnsafeMutableRawPointer) -> CGFloat",
    "title": [
     "CTRunDelegateGetAscentCallback"
+   ]
+  },
+  "s:8CoreText30CTRunGetBaseAdvancesAndOriginsyyAA0C0C_10Foundation7NSRangeVSpySo6CGSizeVGSgSpySo7CGPointVGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunGetBaseAdvancesAndOrigins(_ runRef: CTRun, _ range: CFRange, _ advancesBuffer: UnsafeMutablePointer<CGSize>?, _ originsBuffer: UnsafeMutablePointer<CGPoint>?)",
+   "title": [
+    "CTRunGetBaseAdvancesAndOrigins(_:_:_:_:)"
    ]
   },
   "s:8CoreText30SFNTLookupFormatSpecificHeaderV": {
@@ -184646,6 +185744,46 @@
     "CTFontDescriptorProgressHandler"
    ]
   },
+  "s:8CoreText31CTFontGetBoundingRectsForGlyphsySo6CGRectVAA0C0C_AA0C11OrientationOSPys6UInt16VGSpyADGSgSitF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetBoundingRectsForGlyphs(_ font: CTFont, _ orientation: CTFontOrientation, _ glyphs: UnsafePointer<CGGlyph>, _ boundingRects: UnsafeMutablePointer<CGRect>?, _ count: CFIndex) -> CGRect",
+   "title": [
+    "CTFontGetBoundingRectsForGlyphs(_:_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText31CTFontGetLigatureCaretPositionsySiAA0C0C_s6UInt16VSpy0A8Graphics7CGFloatVGSgSitF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetLigatureCaretPositions(_ font: CTFont, _ glyph: CGGlyph, _ positions: UnsafeMutablePointer<CGFloat>?, _ maxPositions: CFIndex) -> CFIndex",
+   "title": [
+    "CTFontGetLigatureCaretPositions(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText31CTFontGetOpticalBoundsForGlyphsySo6CGRectVAA0C0C_SPys6UInt16VGSpyADGSgSiSutF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetOpticalBoundsForGlyphs(_ font: CTFont, _ glyphs: UnsafePointer<CGGlyph>, _ boundingRects: UnsafeMutablePointer<CGRect>?, _ count: CFIndex, _ options: CFOptionFlags) -> CGRect",
+   "title": [
+    "CTFontGetOpticalBoundsForGlyphs(_:_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText31CTFontManagerUnregisterFontURLsyy10Foundation7NSArrayC_AA0cD5ScopeOSbAE_SbtcSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerUnregisterFontURLs(_ fontURLs: CFArray, _ scope: CTFontManagerScope, _ registrationHandler: ((CFArray, Bool) -> Bool)?)",
+   "title": [
+    "CTFontManagerUnregisterFontURLs(_:_:_:)"
+   ]
+  },
+  "s:8CoreText31CTLineGetStringIndexForPositionySiAA0C0C_So7CGPointVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTLineGetStringIndexForPosition(_ line: CTLine, _ position: CGPoint) -> CFIndex",
+   "title": [
+    "CTLineGetStringIndexForPosition(_:_:)"
+   ]
+  },
   "s:8CoreText31CTRunDelegateDeallocateCallbacka": {
    "access": "public",
    "kind": "swift.typealias",
@@ -184660,6 +185798,14 @@
    "sig": "typealias CTRunDelegateGetDescentCallback = (UnsafeMutableRawPointer) -> CGFloat",
    "title": [
     "CTRunDelegateGetDescentCallback"
+   ]
+  },
+  "s:8CoreText31CTTypesetterSuggestClusterBreakySiAA0C0C_SiSdtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTTypesetterSuggestClusterBreak(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double) -> CFIndex",
+   "title": [
+    "CTTypesetterSuggestClusterBreak(_:_:_:)"
    ]
   },
   "s:8CoreText31kCTBackgroundColorAttributeName10Foundation8NSStringCvp": {
@@ -184846,6 +185992,14 @@
     "kStylisticAltThirteenOnSelector"
    ]
   },
+  "s:8CoreText32CTFontManagerRegisterFontsForURLySb10Foundation5NSURLC_AA0cD5ScopeOSpys9UnmanagedVyAC7NSErrorCGSgGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerRegisterFontsForURL(_ fontURL: CFURL, _ scope: CTFontManagerScope, _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?) -> Bool",
+   "title": [
+    "CTFontManagerRegisterFontsForURL(_:_:_:)"
+   ]
+  },
   "s:8CoreText32CTLineCreateWithAttributedString_11defaultFont0H5ColorAA0C0C10Foundation012NSAttributedG0C_AA6CTFontCSg0A8Graphics7CGFloatV_A3OttF": {
    "access": "public",
    "kind": "swift.func",
@@ -184860,6 +186014,14 @@
    "sig": "func CTLineGetTrailingWhitespaceWidth(_ line: CTLine) -> Double",
    "title": [
     "CTLineGetTrailingWhitespaceWidth(_:)"
+   ]
+  },
+  "s:8CoreText32CTTypesetterCreateLineWithOffsetyAA6CTLineCAA0C0C_10Foundation7NSRangeVSdtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTTypesetterCreateLineWithOffset(_ typesetter: CTTypesetter, _ stringRange: CFRange, _ offset: Double) -> CTLine",
+   "title": [
+    "CTTypesetterCreateLineWithOffset(_:_:_:)"
    ]
   },
   "s:8CoreText32kCTFontFeatureSelectorDefaultKey10Foundation8NSStringCvp": {
@@ -184982,12 +186144,52 @@
     "sizeof_sfntCMapExtendedSubHeader"
    ]
   },
+  "s:8CoreText33CTFontCollectionCopyFontAttributey10Foundation7NSArrayCAA0cD0C_AC8NSStringCAA0cdE7OptionsVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionCopyFontAttribute(_ collection: CTFontCollection, _ attributeName: CFString, _ options: CTFontCollectionCopyOptions) -> CFArray",
+   "title": [
+    "CTFontCollectionCopyFontAttribute(_:_:_:)"
+   ]
+  },
   "s:8CoreText33CTFontCollectionCreateMutableCopyyAA013CTMutableFontD0CAA0cD0CF": {
    "access": "public",
    "kind": "swift.func",
    "sig": "func CTFontCollectionCreateMutableCopy(_ original: CTFontCollection) -> CTMutableFontCollection",
    "title": [
     "CTFontCollectionCreateMutableCopy(_:)"
+   ]
+  },
+  "s:8CoreText33CTFontCreateForStringWithLanguageyAA0C0CAD_10Foundation8NSStringCAE7NSRangeVAGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateForStringWithLanguage(_ currentFont: CTFont, _ string: CFString, _ range: CFRange, _ language: CFString?) -> CTFont",
+   "title": [
+    "CTFontCreateForStringWithLanguage(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText33CTFontCreateWithQuickdrawInstanceyAA0C0CSPys5UInt8VGSg_s5Int16VAF0A8Graphics7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateWithQuickdrawInstance(_ name: ConstStr255Param?, _ identifier: Int16, _ style: UInt8, _ size: CGFloat) -> CTFont",
+   "title": [
+    "CTFontCreateWithQuickdrawInstance(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText33CTFontManagerRegisterFontsForURLsySb10Foundation7NSArrayC_AA0cD5ScopeOSpys9UnmanagedVyAEGSgGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerRegisterFontsForURLs(_ fontURLs: CFArray, _ scope: CTFontManagerScope, _ errors: UnsafeMutablePointer<Unmanaged<CFArray>?>?) -> Bool",
+   "title": [
+    "CTFontManagerRegisterFontsForURLs(_:_:_:)"
+   ]
+  },
+  "s:8CoreText33CTFontManagerRegisterGraphicsFontySb0aF06CGFontC_Spys9UnmanagedVy10Foundation7NSErrorCGSgGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerRegisterGraphicsFont(_ font: CGFont, _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?) -> Bool",
+   "title": [
+    "CTFontManagerRegisterGraphicsFont(_:_:)"
    ]
   },
   "s:8CoreText33CTFramesetterCreateWithTypesetteryAA0C0CAA12CTTypesetterCF": {
@@ -185004,6 +186206,14 @@
    "sig": "func CTGlyphInfoGetCharacterCollection(_ glyphInfo: CTGlyphInfo) -> CTCharacterCollection",
    "title": [
     "CTGlyphInfoGetCharacterCollection(_:)"
+   ]
+  },
+  "s:8CoreText33CTGlyphInfoGetCharacterIdentifierys6UInt16VAA0cD0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTGlyphInfoGetCharacterIdentifier(_ glyphInfo: CTGlyphInfo) -> CGFontIndex",
+   "title": [
+    "CTGlyphInfoGetCharacterIdentifier(_:)"
    ]
   },
   "s:8CoreText33kAbbrevSquaredLigaturesOnSelectorSivp": {
@@ -185068,6 +186278,22 @@
    "sig": "var kTranscodingCompositionOnSelector: Int { get }",
    "title": [
     "kTranscodingCompositionOnSelector"
+   ]
+  },
+  "s:8CoreText34CTFontCollectionCopyFontAttributesy10Foundation7NSArrayCAA0cD0C_Shys11AnyHashableVGAA0cdE7OptionsVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionCopyFontAttributes(_ collection: CTFontCollection, _ attributeNames: CFSet, _ options: CTFontCollectionCopyOptions) -> CFArray",
+   "title": [
+    "CTFontCollectionCopyFontAttributes(_:_:_:)"
+   ]
+  },
+  "s:8CoreText34CTFontCreateCopyWithSymbolicTraitsyAA0C0CSgAD_0A8Graphics7CGFloatVSPySo17CGAffineTransformVGSgAA0cgH0VANtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateCopyWithSymbolicTraits(_ font: CTFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ symTraitValue: CTFontSymbolicTraits, _ symTraitMask: CTFontSymbolicTraits) -> CTFont?",
+   "title": [
+    "CTFontCreateCopyWithSymbolicTraits(_:_:_:_:_:)"
    ]
   },
   "s:8CoreText34CTFontManagerAutoActivationSettingO": {
@@ -185150,6 +186376,30 @@
     "hashValue"
    ]
   },
+  "s:8CoreText34CTFontManagerCopyAvailableFontURLs10Foundation7NSArrayCyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerCopyAvailableFontURLs() -> CFArray",
+   "title": [
+    "CTFontManagerCopyAvailableFontURLs()"
+   ]
+  },
+  "s:8CoreText34CTFontManagerEnableFontDescriptorsyy10Foundation7NSArrayC_SbtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerEnableFontDescriptors(_ descriptors: CFArray, _ enable: Bool)",
+   "title": [
+    "CTFontManagerEnableFontDescriptors(_:_:)"
+   ]
+  },
+  "s:8CoreText34CTFontManagerUnregisterFontsForURLySb10Foundation5NSURLC_AA0cD5ScopeOSpys9UnmanagedVyAC7NSErrorCGSgGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerUnregisterFontsForURL(_ fontURL: CFURL, _ scope: CTFontManagerScope, _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?) -> Bool",
+   "title": [
+    "CTFontManagerUnregisterFontsForURL(_:_:_:)"
+   ]
+  },
   "s:8CoreText34kAbbrevSquaredLigaturesOffSelectorSivp": {
    "access": "public",
    "kind": "swift.var",
@@ -185212,6 +186462,38 @@
    "sig": "var kTranscodingCompositionOffSelector: Int { get }",
    "title": [
     "kTranscodingCompositionOffSelector"
+   ]
+  },
+  "s:8CoreText35CTFontCollectionSetQueryDescriptorsyyAA013CTMutableFontD0C_10Foundation7NSArrayCSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionSetQueryDescriptors(_ collection: CTMutableFontCollection, _ descriptors: CFArray?)",
+   "title": [
+    "CTFontCollectionSetQueryDescriptors(_:_:)"
+   ]
+  },
+  "s:8CoreText35CTFontManagerCompareFontFamilyNamesys5Int32VSV_SVSvSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerCompareFontFamilyNames(_ family1: UnsafeRawPointer, _ family2: UnsafeRawPointer, _ context: UnsafeMutableRawPointer?) -> CFComparisonResult",
+   "title": [
+    "CTFontManagerCompareFontFamilyNames(_:_:_:)"
+   ]
+  },
+  "s:8CoreText35CTFontManagerUnregisterFontsForURLsySb10Foundation7NSArrayC_AA0cD5ScopeOSpys9UnmanagedVyAEGSgGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerUnregisterFontsForURLs(_ fontURLs: CFArray, _ scope: CTFontManagerScope, _ errors: UnsafeMutablePointer<Unmanaged<CFArray>?>?) -> Bool",
+   "title": [
+    "CTFontManagerUnregisterFontsForURLs(_:_:_:)"
+   ]
+  },
+  "s:8CoreText35CTFontManagerUnregisterGraphicsFontySb0aF06CGFontC_Spys9UnmanagedVy10Foundation7NSErrorCGSgGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerUnregisterGraphicsFont(_ font: CGFont, _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?) -> Bool",
+   "title": [
+    "CTFontManagerUnregisterGraphicsFont(_:_:)"
    ]
   },
   "s:8CoreText35kCTBaselineClassIdeographicCentered10Foundation8NSStringCvp": {
@@ -185294,12 +186576,52 @@
     "kTraditionalNamesCharactersSelector"
    ]
   },
+  "s:8CoreText36CTFontCollectionCopyQueryDescriptorsy10Foundation7NSArrayCSgAA0cD0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionCopyQueryDescriptors(_ collection: CTFontCollection) -> CFArray?",
+   "title": [
+    "CTFontCollectionCopyQueryDescriptors(_:)"
+   ]
+  },
+  "s:8CoreText36CTFontDescriptorCreateCopyWithFamilyyAA0cD0CSgAD_10Foundation8NSStringCtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorCreateCopyWithFamily(_ original: CTFontDescriptor, _ family: CFString) -> CTFontDescriptor?",
+   "title": [
+    "CTFontDescriptorCreateCopyWithFamily(_:_:)"
+   ]
+  },
+  "s:8CoreText36CTFontDescriptorCreateWithAttributesyAA0cD0C10Foundation12NSDictionaryCF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorCreateWithAttributes(_ attributes: CFDictionary) -> CTFontDescriptor",
+   "title": [
+    "CTFontDescriptorCreateWithAttributes(_:)"
+   ]
+  },
+  "s:8CoreText36CTFontManagerRegisterFontDescriptorsyy10Foundation7NSArrayC_AA0cD5ScopeOS2bAE_SbtcSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerRegisterFontDescriptors(_ fontDescriptors: CFArray, _ scope: CTFontManagerScope, _ enabled: Bool, _ registrationHandler: ((CFArray, Bool) -> Bool)?)",
+   "title": [
+    "CTFontManagerRegisterFontDescriptors(_:_:_:_:)"
+   ]
+  },
   "s:8CoreText36CTParagraphStyleGetValueForSpecifierySbAA0cD0C_AA0cdH0OSiSvtF": {
    "access": "public",
    "kind": "swift.func",
    "sig": "func CTParagraphStyleGetValueForSpecifier(_ paragraphStyle: CTParagraphStyle, _ spec: CTParagraphStyleSpecifier, _ valueBufferSize: Int, _ valueBuffer: UnsafeMutableRawPointer) -> Bool",
    "title": [
     "CTParagraphStyleGetValueForSpecifier(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText36CTRubyAnnotationCreateWithAttributesyAA0cD0CAA0C9AlignmentO_AA0C8OverhangOAA0C8PositionO10Foundation8NSStringCAK12NSDictionaryCtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRubyAnnotationCreateWithAttributes(_ alignment: CTRubyAlignment, _ overhang: CTRubyOverhang, _ position: CTRubyPosition, _ string: CFString, _ attributes: CFDictionary) -> CTRubyAnnotation",
+   "title": [
+    "CTRubyAnnotationCreateWithAttributes(_:_:_:_:_:)"
    ]
   },
   "s:8CoreText36kCTFontDescriptorMatchingDescriptors10Foundation8NSStringCvp": {
@@ -185332,6 +186654,38 @@
    "sig": "var kContextualSwashAlternatesOnSelector: Int { get }",
    "title": [
     "kContextualSwashAlternatesOnSelector"
+   ]
+  },
+  "s:8CoreText37CTFontDescriptorCreateCopyWithFeatureyAA0cD0CAD_10Foundation8NSNumberCAGtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorCreateCopyWithFeature(_ original: CTFontDescriptor, _ featureTypeIdentifier: CFNumber, _ featureSelectorIdentifier: CFNumber) -> CTFontDescriptor",
+   "title": [
+    "CTFontDescriptorCreateCopyWithFeature(_:_:_:)"
+   ]
+  },
+  "s:8CoreText37CTFontDescriptorCreateWithNameAndSizeyAA0cD0C10Foundation8NSStringC_0A8Graphics7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorCreateWithNameAndSize(_ name: CFString, _ size: CGFloat) -> CTFontDescriptor",
+   "title": [
+    "CTFontDescriptorCreateWithNameAndSize(_:_:)"
+   ]
+  },
+  "s:8CoreText37CTFontManagerGetAutoActivationSettingyAA0cdfgH0O10Foundation8NSStringCSgF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerGetAutoActivationSetting(_ bundleIdentifier: CFString?) -> CTFontManagerAutoActivationSetting",
+   "title": [
+    "CTFontManagerGetAutoActivationSetting(_:)"
+   ]
+  },
+  "s:8CoreText37CTFontManagerSetAutoActivationSettingyy10Foundation8NSStringCSg_AA0cdfgH0OtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerSetAutoActivationSetting(_ bundleIdentifier: CFString?, _ setting: CTFontManagerAutoActivationSetting)",
+   "title": [
+    "CTFontManagerSetAutoActivationSetting(_:_:)"
    ]
   },
   "s:8CoreText37kCTAdaptiveImageProviderAttributeName10Foundation8NSStringCvp": {
@@ -185374,12 +186728,68 @@
     "kInvertedRoundedBoxAnnotationSelector"
    ]
   },
+  "s:8CoreText38CTFontDescriptorCopyLocalizedAttributeyyXlSgAA0cD0C_10Foundation8NSStringCSpys9UnmanagedVyAHGSgGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorCopyLocalizedAttribute(_ descriptor: CTFontDescriptor, _ attribute: CFString, _ language: UnsafeMutablePointer<Unmanaged<CFString>?>?) -> CFTypeRef?",
+   "title": [
+    "CTFontDescriptorCopyLocalizedAttribute(_:_:_:)"
+   ]
+  },
+  "s:8CoreText38CTFontGetVerticalTranslationsForGlyphsyyAA0C0C_SPys6UInt16VGSpySo6CGSizeVGSitF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontGetVerticalTranslationsForGlyphs(_ font: CTFont, _ glyphs: UnsafePointer<CGGlyph>, _ translations: UnsafeMutablePointer<CGSize>, _ count: CFIndex)",
+   "title": [
+    "CTFontGetVerticalTranslationsForGlyphs(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText38CTFontManagerUnregisterFontDescriptorsyy10Foundation7NSArrayC_AA0cD5ScopeOSbAE_SbtcSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerUnregisterFontDescriptors(_ fontDescriptors: CFArray, _ scope: CTFontManagerScope, _ registrationHandler: ((CFArray, Bool) -> Bool)?)",
+   "title": [
+    "CTFontManagerUnregisterFontDescriptors(_:_:_:)"
+   ]
+  },
+  "s:8CoreText38CTTypesetterCreateWithAttributedStringyAA0C0C10Foundation012NSAttributedG0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTTypesetterCreateWithAttributedString(_ string: CFAttributedString) -> CTTypesetter",
+   "title": [
+    "CTTypesetterCreateWithAttributedString(_:)"
+   ]
+  },
+  "s:8CoreText38CTTypesetterSuggestLineBreakWithOffsetySiAA0C0C_SiS2dtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTTypesetterSuggestLineBreakWithOffset(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double, _ offset: Double) -> CFIndex",
+   "title": [
+    "CTTypesetterSuggestLineBreakWithOffset(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText39CTFontCollectionSetExclusionDescriptorsyyAA013CTMutableFontD0C_10Foundation7NSArrayCSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionSetExclusionDescriptors(_ collection: CTMutableFontCollection, _ descriptors: CFArray?)",
+   "title": [
+    "CTFontCollectionSetExclusionDescriptors(_:_:)"
+   ]
+  },
   "s:8CoreText39CTFontCollectionSortDescriptorsCallbacka": {
    "access": "public",
    "kind": "swift.typealias",
    "sig": "typealias CTFontCollectionSortDescriptorsCallback = (CTFontDescriptor, CTFontDescriptor, UnsafeMutableRawPointer) -> CFComparisonResult",
    "title": [
     "CTFontCollectionSortDescriptorsCallback"
+   ]
+  },
+  "s:8CoreText39CTFontDescriptorCreateCopyWithVariationyAA0cD0CAD_10Foundation8NSNumberC0A8Graphics7CGFloatVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorCreateCopyWithVariation(_ original: CTFontDescriptor, _ variationIdentifier: CFNumber, _ variationValue: CGFloat) -> CTFontDescriptor",
+   "title": [
+    "CTFontDescriptorCreateCopyWithVariation(_:_:_:)"
    ]
   },
   "s:8CoreText39CTFramesetterCreateWithAttributedString_4fontAA0C0C10Foundation012NSAttributedG0C_AA6CTFontCSgtF": {
@@ -185422,6 +186832,54 @@
     "kCTTypesetterOptionForcedEmbeddingLevel"
    ]
   },
+  "s:8CoreText40CTFontCollectionCopyExclusionDescriptorsy10Foundation7NSArrayCSgAA0cD0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionCopyExclusionDescriptors(_ collection: CTFontCollection) -> CFArray?",
+   "title": [
+    "CTFontCollectionCopyExclusionDescriptors(_:)"
+   ]
+  },
+  "s:8CoreText40CTFontCollectionCreateFromAvailableFontsyAA0cD0C10Foundation12NSDictionaryCSgF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionCreateFromAvailableFonts(_ options: CFDictionary?) -> CTFontCollection",
+   "title": [
+    "CTFontCollectionCreateFromAvailableFonts(_:)"
+   ]
+  },
+  "s:8CoreText40CTFontCopyDefaultCascadeListForLanguagesy10Foundation7NSArrayCSgAA0C0C_AFtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCopyDefaultCascadeListForLanguages(_ font: CTFont, _ languagePrefList: CFArray?) -> CFArray?",
+   "title": [
+    "CTFontCopyDefaultCascadeListForLanguages(_:_:)"
+   ]
+  },
+  "s:8CoreText40CTFontCreateWithFontDescriptorAndOptionsyAA0C0CAA0cG0C_0A8Graphics7CGFloatVSPySo17CGAffineTransformVGSgAA0cI0VtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCreateWithFontDescriptorAndOptions(_ descriptor: CTFontDescriptor, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ options: CTFontOptions) -> CTFont",
+   "title": [
+    "CTFontCreateWithFontDescriptorAndOptions(_:_:_:_:)"
+   ]
+  },
+  "s:8CoreText40CTFontDescriptorCreateCopyWithAttributesyAA0cD0CAD_10Foundation12NSDictionaryCtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorCreateCopyWithAttributes(_ original: CTFontDescriptor, _ attributes: CFDictionary) -> CTFontDescriptor",
+   "title": [
+    "CTFontDescriptorCreateCopyWithAttributes(_:_:)"
+   ]
+  },
+  "s:8CoreText40CTGlyphInfoCreateWithCharacterIdentifieryAA0cD0CSgs6UInt16V_AA21CTCharacterCollectionO10Foundation8NSStringCtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTGlyphInfoCreateWithCharacterIdentifier(_ cid: CGFontIndex, _ collection: CTCharacterCollection, _ baseString: CFString) -> CTGlyphInfo?",
+   "title": [
+    "CTGlyphInfoCreateWithCharacterIdentifier(_:_:_:)"
+   ]
+  },
   "s:8CoreText40kCTRubyAnnotationScaleToFitAttributeName10Foundation8NSStringCvp": {
    "access": "public",
    "kind": "swift.var",
@@ -185436,6 +186894,54 @@
    "sig": "var kCTRubyAnnotationSizeFactorAttributeName: CFString { get }",
    "title": [
     "kCTRubyAnnotationSizeFactorAttributeName"
+   ]
+  },
+  "s:8CoreText41CTFontCollectionCreateWithFontDescriptorsyAA0cD0C10Foundation7NSArrayCSg_AE12NSDictionaryCSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionCreateWithFontDescriptors(_ queryDescriptors: CFArray?, _ options: CFDictionary?) -> CTFontCollection",
+   "title": [
+    "CTFontCollectionCreateWithFontDescriptors(_:_:)"
+   ]
+  },
+  "s:8CoreText41CTFontManagerCopyAvailableFontFamilyNames10Foundation7NSArrayCyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerCopyAvailableFontFamilyNames() -> CFArray",
+   "title": [
+    "CTFontManagerCopyAvailableFontFamilyNames()"
+   ]
+  },
+  "s:8CoreText41CTFontManagerCopyAvailablePostScriptNames10Foundation7NSArrayCyF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerCopyAvailablePostScriptNames() -> CFArray",
+   "title": [
+    "CTFontManagerCopyAvailablePostScriptNames()"
+   ]
+  },
+  "s:8CoreText41CTFontManagerCreateFontDescriptorFromDatayAA0cG0CSg10Foundation6NSDataCF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerCreateFontDescriptorFromData(_ data: CFData) -> CTFontDescriptor?",
+   "title": [
+    "CTFontManagerCreateFontDescriptorFromData(_:)"
+   ]
+  },
+  "s:8CoreText41CTFontManagerCreateFontDescriptorsFromURLy10Foundation7NSArrayCSgAC5NSURLCF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerCreateFontDescriptorsFromURL(_ fileURL: CFURL) -> CFArray?",
+   "title": [
+    "CTFontManagerCreateFontDescriptorsFromURL(_:)"
+   ]
+  },
+  "s:8CoreText41CTTypesetterSuggestClusterBreakWithOffsetySiAA0C0C_SiS2dtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTTypesetterSuggestClusterBreakWithOffset(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double, _ offset: Double) -> CFIndex",
+   "title": [
+    "CTTypesetterSuggestClusterBreakWithOffset(_:_:_:_:)"
    ]
   },
   "s:8CoreText41kCTFontDescriptorMatchingCurrentAssetSize10Foundation8NSStringCvp": {
@@ -185454,6 +186960,14 @@
     "kCTHorizontalInVerticalFormsAttributeName"
    ]
   },
+  "s:8CoreText42CTFontManagerCreateFontDescriptorsFromDatay10Foundation7NSArrayCAC6NSDataCF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerCreateFontDescriptorsFromData(_ data: CFData) -> CFArray",
+   "title": [
+    "CTFontManagerCreateFontDescriptorsFromData(_:)"
+   ]
+  },
   "s:8CoreText42kCTForegroundColorFromContextAttributeName10Foundation8NSStringCvp": {
    "access": "public",
    "kind": "swift.var",
@@ -185470,12 +186984,28 @@
     "kFontUnicodeV4_0VariationSequenceSemantics"
    ]
   },
+  "s:8CoreText43CTFontManagerCreateFontRequestRunLoopSourceys13OpaquePointerVSgSi_s9UnmanagedVy10Foundation7NSArrayCGAH12NSDictionaryC_s5Int32VtctF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontManagerCreateFontRequestRunLoopSource(_ sourceOrder: CFIndex, _ createMatchesCallback: @escaping (CFDictionary, pid_t) -> Unmanaged<CFArray>) -> CFRunLoopSource?",
+   "title": [
+    "CTFontManagerCreateFontRequestRunLoopSource(_:_:)"
+   ]
+  },
   "s:8CoreText43kCTFontCollectionIncludeDisabledFontsOption10Foundation8NSStringCvp": {
    "access": "public",
    "kind": "swift.var",
    "sig": "var kCTFontCollectionIncludeDisabledFontsOption: CFString { get }",
    "title": [
     "kCTFontCollectionIncludeDisabledFontsOption"
+   ]
+  },
+  "s:8CoreText44CTFontDescriptorCreateCopyWithSymbolicTraitsyAA0cD0CSgAD_AA0chI0VAGtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorCreateCopyWithSymbolicTraits(_ original: CTFontDescriptor, _ symTraitValue: CTFontSymbolicTraits, _ symTraitMask: CTFontSymbolicTraits) -> CTFontDescriptor?",
+   "title": [
+    "CTFontDescriptorCreateCopyWithSymbolicTraits(_:_:_:)"
    ]
   },
   "s:8CoreText44CTFramesetterSuggestFrameSizeWithConstraintsySo6CGSizeVAA0C0C_10Foundation7NSRangeVAA16CTParagraphStyleCSgADtF": {
@@ -185494,12 +187024,44 @@
     "kCTFontDescriptorMatchingTotalDownloadedSize"
    ]
   },
+  "s:8CoreText45CTFontCollectionCreateCopyWithFontDescriptorsyAA0cD0CAD_10Foundation7NSArrayCSgAE12NSDictionaryCSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionCreateCopyWithFontDescriptors(_ original: CTFontCollection, _ queryDescriptors: CFArray?, _ options: CFDictionary?) -> CTFontCollection",
+   "title": [
+    "CTFontCollectionCreateCopyWithFontDescriptors(_:_:_:)"
+   ]
+  },
+  "s:8CoreText45CTFontCollectionCreateMatchingFontDescriptorsy10Foundation7NSArrayCSgAA0cD0CF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionCreateMatchingFontDescriptors(_ collection: CTFontCollection) -> CFArray?",
+   "title": [
+    "CTFontCollectionCreateMatchingFontDescriptors(_:)"
+   ]
+  },
+  "s:8CoreText45CTFontDescriptorCreateMatchingFontDescriptorsy10Foundation7NSArrayCSgAA0cD0C_Shys11AnyHashableVGSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorCreateMatchingFontDescriptors(_ descriptor: CTFontDescriptor, _ mandatoryAttributes: CFSet?) -> CFArray?",
+   "title": [
+    "CTFontDescriptorCreateMatchingFontDescriptors(_:_:)"
+   ]
+  },
   "s:8CoreText45kCTFontCollectionDisallowAutoActivationOption10Foundation8NSStringCvp": {
    "access": "public",
    "kind": "swift.var",
    "sig": "var kCTFontCollectionDisallowAutoActivationOption: CFString { get }",
    "title": [
     "kCTFontCollectionDisallowAutoActivationOption"
+   ]
+  },
+  "s:8CoreText48CTTypesetterCreateWithAttributedStringAndOptionsyAA0C0CSg10Foundation012NSAttributedG0C_AF12NSDictionaryCSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTTypesetterCreateWithAttributedStringAndOptions(_ string: CFAttributedString, _ options: CFDictionary?) -> CTTypesetter?",
+   "title": [
+    "CTTypesetterCreateWithAttributedStringAndOptions(_:_:)"
    ]
   },
   "s:8CoreText48kCTFontManagerRegisteredFontsChangedNotification10Foundation8NSStringCvp": {
@@ -185516,6 +187078,30 @@
    "sig": "func CTFontGetTypographicBoundsForAdaptiveImageProvider(_ font: CTFont, _ provider: (any CTAdaptiveImageProviding)?) -> CGRect",
    "title": [
     "CTFontGetTypographicBoundsForAdaptiveImageProvider(_:_:)"
+   ]
+  },
+  "s:8CoreText54CTFontCollectionCreateMatchingFontDescriptorsForFamilyy10Foundation7NSArrayCSgAA0cD0C_AC8NSStringCAC12NSDictionaryCSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionCreateMatchingFontDescriptorsForFamily(_ collection: CTFontCollection, _ familyName: CFString, _ options: CFDictionary?) -> CFArray?",
+   "title": [
+    "CTFontCollectionCreateMatchingFontDescriptorsForFamily(_:_:_:)"
+   ]
+  },
+  "s:8CoreText55CTFontDescriptorMatchFontDescriptorsWithProgressHandlerySb10Foundation7NSArrayC_Shys11AnyHashableVGSgSbAA0cD13MatchingStateO_AC12NSDictionaryCtctF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontDescriptorMatchFontDescriptorsWithProgressHandler(_ descriptors: CFArray, _ mandatoryAttributes: CFSet?, _ progressBlock: @escaping CTFontDescriptorProgressHandler) -> Bool",
+   "title": [
+    "CTFontDescriptorMatchFontDescriptorsWithProgressHandler(_:_:_:)"
+   ]
+  },
+  "s:8CoreText56CTFontCollectionCreateMatchingFontDescriptorsWithOptionsy10Foundation7NSArrayCSgAA0cD0C_AC12NSDictionaryCSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionCreateMatchingFontDescriptorsWithOptions(_ collection: CTFontCollection, _ options: CFDictionary?) -> CFArray?",
+   "title": [
+    "CTFontCollectionCreateMatchingFontDescriptorsWithOptions(_:_:)"
    ]
   },
   "s:8CoreText5CFSeta": {
@@ -185657,6 +187243,14 @@
    "sig": "typealias Fixed = Int32",
    "title": [
     "Fixed"
+   ]
+  },
+  "s:8CoreText63CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallbacky10Foundation7NSArrayCSgAA0cD0C_s5Int32VAA0C10DescriptorC_ALSvtcSgSvSgtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback(_ collection: CTFontCollection, _ sortCallback: CTFontCollectionSortDescriptorsCallback?, _ refCon: UnsafeMutableRawPointer?) -> CFArray?",
+   "title": [
+    "CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback(_:_:_:)"
    ]
   },
   "s:8CoreText6CFDataa": {
@@ -186475,6 +188069,14 @@
    "sig": "typealias CTLineRef = CTLine",
    "title": [
     "CTLineRef"
+   ]
+  },
+  "s:8CoreText9CTRunDrawyyAA0C0C_0A8Graphics9CGContextC10Foundation7NSRangeVtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CTRunDraw(_ run: CTRun, _ context: CGContext, _ range: CFRange)",
+   "title": [
+    "CTRunDraw(_:_:_:)"
    ]
   },
   "s:8CoreText9CTTextTabC4hash4intoys6HasherVz_tF": {

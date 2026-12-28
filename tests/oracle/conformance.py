@@ -823,6 +823,7 @@ def main():
                         x = x.replace("CFString", "String")
                         x = x.replace("CFIndex", "Int")
                         x = x.replace("CGDirectDisplayID", "UInt32")
+                        x = re.sub(r"-> \(any (MTL[A-Za-z0-9_]*)\)\?", r"-> AnyObject?", x)
                         x = x.replace("var components: [CGFloat]?", "var components: [CGFloat]")
                         x = x.replace("var name: String?", "var name: String")
                         x = re.sub(r"^class (CGDisplayMode)$", r"struct \1", x)

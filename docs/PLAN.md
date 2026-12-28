@@ -5126,3 +5126,10 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - `tests/oracle/conformance.py`：继承成员等价不再跳过函数成员（`NSTextView.rulerView(_:...)`、`NSATSTypesetter.*` 等父类/协议默认实现成员），仅跳过 `init`。当父类声明与 Apple 子类记录签名一致或可协变匹配时视为已覆盖且不计 drift。
 - Conformance：**AppKit 99.1%（14,009/14,135，apple-only 126，drifts 0）**；OSLog 100%、UTI 100%、UserNotifications 98.9%、QuartzCore 87.4%、Metal 84.4%、CoreGraphics 85.9%、CoreText 83.1%；Foundation/Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **98.8%（118,667/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS。
+
+## P27.24 — CoreGraphics 88.5%、CoreText 88.5%（TOTAL 98.9%）
+
+- `CoreTextGlobalsP32.swift` 重新生成（1053 条）：补齐上一轮遗漏的 `CTFontCollection*`/`CTFontCopy*`/`CTFontCreate*` 等全局函数与常量。**CoreText 88.5%（2,301/2,600，apple-only 299，drifts 0）**。
+- 新增 `CoreGraphicsExtraP33.swift`（51 条）：补齐 `CGAssociateMouseAndMouseCursorPosition`/`CGDisplayIs*`/`CGDisplayFade`/`CGEvent.tap*`/`CGPath.copy(...)`/`CGMutablePath.add*`/`CGContext.drawPath`/`CGWindowServerCreateServerPort` 等全局函数与成员。**CoreGraphics 88.5%（1,711/1,933，apple-only 222，drifts 0）**。
+- Conformance：Foundation/Combine/SwiftUI/SwiftUICore/Observation/OSLog/UTI 100%、UserNotifications 98.9%、AppKit 99.1%、QuartzCore 87.4%、Metal 84.4%、CoreGraphics 88.5%、CoreText 88.5%；TOTAL **98.9%（118,858/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 53,530 符号。
