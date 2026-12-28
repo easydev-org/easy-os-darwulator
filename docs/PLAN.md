@@ -5161,3 +5161,11 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - 新增 `AppKitAnchorP37.swift`：`NSLayoutDimension` 的 `constraint(equalTo:multiplier:)`/`greaterThanOrEqualTo`/`lessThanOrEqualTo`（含 constant 版本）真实实现。
 - Conformance：**CoreGraphics 99.7%（1,927/1,933，apple-only 6）**、CoreText 99.8%（2,596/2,600，apple-only 4）、AppKit 99.3%（14,041/14,135，apple-only 94）、QuartzCore 95.4%（720/755，apple-only 35）、Metal 93.2%（3,294/3,535，apple-only 241）、UserNotifications 98.9%（4）、其余 100%；TOTAL **99.7%（119,770/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 54,718 符号。
+
+## P27.29 — CoreText 100%、QuartzCore 98.3%、Metal 96.5%（TOTAL 99.8%）
+
+- `CoreTextExtraP38.swift`：补齐 4 个 C 风格重载（`CTLineCreateWithAttributedString(_:)`、`CTFramesetterCreateWithAttributedString(_:)`、`CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:_:)`、`CTFrameGetLineOrigins(_:_:_:)`），**CoreText 100.0%（2,600/2,600，apple-only 0）**。
+- QuartzCore：`CALayer.presentation()` 零参方法（原存储属性改名 `presentationLayer`）、`CALayer.ToneMapMode` 嵌套类型 + `toneMapMode`、`CAMetalDisplayLink.Update` 嵌套类型、`CALayerDelegate`/`CALayoutManager`/`CAMetalDisplayLinkDelegate` 协议要求成员。**QuartzCore 98.3%（742/755，apple-only 13）**。
+- Metal：`MTLResourceOptions` 改为 `OptionSet`（含 `ExpressibleByIntegerLiteral` 兼容现有测试的 `options: 0`）；`MTLCommandBufferError` 改为带嵌套 `Code` 枚举的 `Error` 结构体；`MTLBinaryArchiveError`/`MTLCounterSampleBufferError`/`MTLDynamicLibraryError`/`MTLIOError`/`MTLLibraryError` 补嵌套 `Code` + `Error` 一致性；`MetalRestP36.swift` 补齐剩余成员（`MTLAxisAlignedBoundingBox.min/max`、`MTLPackedFloat3.x/y/z/elements`、`MTLPackedFloat4x3.columns`、`MTLTexture.getBytes/replace`、`MTLTextureDescriptor.textureBufferDescriptor`、`MTLDevice.makeLibrary/makeComputePipelineState/...` 重载等）。**Metal 96.5%（3,413/3,666，apple-only 122）**。
+- Conformance：**TOTAL 99.8%（119,920/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`；Foundation/Combine/SwiftUI/SwiftUICore/Observation/OSLog/UTI/CoreText 100%，CoreGraphics 99.9%、AppKit 99.3%、QuartzCore 98.3%、UserNotifications 98.9%、Metal 96.5%。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 54,876 符号。

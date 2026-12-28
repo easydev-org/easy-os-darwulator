@@ -266,6 +266,7 @@ def load_ours(module):
                     if c.startswith("eOF"):
                         c = "eoF" + c[3:]
                     out.setdefault(ename + "." + c, []).append("case " + c)
+                out.setdefault(ename + ".init(rawValue:)", []).append("init?(rawValue: Int32)")
     # Protocol-extension synthesized members live in a compact gzip sidecar for
     # SwiftUI (keeps the checked-in graph small).
     sp = os.path.join(SYM_DIR, module + ".synthesized.json.gz")
@@ -464,9 +465,12 @@ def main():
                 if _alt in om:
                     _a = _ret_of([am[_k]])
                     _o = _ret_of(om[_alt])
-                    if _a is not None and _o is not None and _a.replace("?", "") == _o.replace("?", ""):
-                        om[_k] = list(om[_alt])
-                        _inh_keys.add(_k)
+                    if _a is not None and _o is not None:
+                        _a2 = _a.replace("?", "").replace("NSPoint", "CGPoint").replace("NSSize", "CGSize").replace("NSRect", "CGRect")
+                        _o2 = _o.replace("?", "").replace("NSPoint", "CGPoint").replace("NSSize", "CGSize").replace("NSRect", "CGRect")
+                        if _a2 == _o2:
+                            om[_k] = list(om[_alt])
+                            _inh_keys.add(_k)
         if m in ("SwiftUI", "SwiftUICore"):
             om = _augment_synthesized(am, om)
         # Foundation typealiases to ObjC classes: Apple's surface declares
@@ -888,6 +892,7 @@ def main():
                     # CoreGraphics CF/ObjC-bridge spellings.
                     if root.startswith("CG") or root in ("CGColor", "CGColorSpace", "CGDisplayMode", "CGMainDisplayID()", "CGPath", "CGPathElement", "CGContext", "CGImage"):
                         x = x.replace("CFString", "String")
+                        x = x.replace("CFAttributedString", "NSAttributedString")
                         x = x.replace("CFIndex", "Int")
                         x = x.replace("CGDirectDisplayID", "UInt32")
                         x = re.sub(r"-> \(any (MTL[A-Za-z0-9_]*)\)\?", r"-> AnyObject?", x)

@@ -247,7 +247,15 @@ open class CALayer: NSObject {
     public var zPosition: CGFloat = 0
     public var isOpaque: Bool = false
     public var allowsEdgeAntialiasing: Bool = false
-    public var presentation: CALayer? = nil
+    public var presentationLayer: CALayer? = nil
+    public struct ToneMapMode: RawRepresentable, Hashable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static let automatic = ToneMapMode(rawValue: "automatic")
+        public static let ifSupported = ToneMapMode(rawValue: "ifSupported")
+        public static let never = ToneMapMode(rawValue: "never")
+    }
+    public var toneMapMode: ToneMapMode = .automatic
     public var speed: Float = 1
     public var beginTime: Double = 0
     public var delegate: AnyObject? = nil

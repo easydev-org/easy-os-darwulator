@@ -194,8 +194,22 @@ public class MTLBinaryArchiveDescriptor: NSObject {
     public override init() { super.init() }
 }
 public var MTLBinaryArchiveDomain: String { fatalError() }
-public struct MTLBinaryArchiveError {
+public struct MTLBinaryArchiveError: Error {
+    public enum Code: UInt, Hashable {
+        case compilationFailure, internalError, invalidFile, none, unexpectedElement
+    }
+    public var code: Code { return .compilationFailure }
     public init() {}
+    public var errorCode: Int { return Int(code.rawValue) }
+    public static var errorDomain: String { return "MTLBinaryArchiveErrorDomain" }
+    public var errorUserInfo: [String: Any] { return [:] }
+    public var localizedDescription: String { return "MTLBinaryArchiveError" }
+    public var userInfo: [String: Any] { return [:] }
+    public var hashValue: Int { return Int(code.rawValue) }
+    public static func == (l: MTLBinaryArchiveError, r: MTLBinaryArchiveError) -> Bool { return l.code == r.code }
+    public static func != (l: MTLBinaryArchiveError, r: MTLBinaryArchiveError) -> Bool { return l.code != r.code }
+    public func hash(into hasher: inout Hasher) { hasher.combine(code.rawValue) }
+    public static func ~= (match: Self, error: any Error) -> Bool { return false }
 }
 public protocol MTLBinding: Foundation.NSObjectProtocol {
 }
@@ -334,8 +348,22 @@ public protocol MTLCounterSampleBuffer: Foundation.NSObjectProtocol {
 public class MTLCounterSampleBufferDescriptor: NSObject {
     public override init() { super.init() }
 }
-public struct MTLCounterSampleBufferError {
+public struct MTLCounterSampleBufferError: Error {
+    public enum Code: UInt, Hashable {
+        case `internal`, invalid, outOfMemory
+    }
+    public var code: Code { return .invalid }
     public init() {}
+    public var errorCode: Int { return Int(code.rawValue) }
+    public static var errorDomain: String { return "MTLCounterSampleBufferErrorDomain" }
+    public var errorUserInfo: [String: Any] { return [:] }
+    public var localizedDescription: String { return "MTLCounterSampleBufferError" }
+    public var userInfo: [String: Any] { return [:] }
+    public var hashValue: Int { return Int(code.rawValue) }
+    public static func == (l: MTLCounterSampleBufferError, r: MTLCounterSampleBufferError) -> Bool { return l.code == r.code }
+    public static func != (l: MTLCounterSampleBufferError, r: MTLCounterSampleBufferError) -> Bool { return l.code != r.code }
+    public func hash(into hasher: inout Hasher) { hasher.combine(code.rawValue) }
+    public static func ~= (match: Self, error: any Error) -> Bool { return false }
 }
 public enum MTLCounterSamplingPoint: Int, Hashable {
     case atBlitBoundary
@@ -494,8 +522,22 @@ public typealias MTLDrawablePresentedHandler = (MTLDrawable) -> Void
 public protocol MTLDynamicLibrary: Foundation.NSObjectProtocol {
 }
 public var MTLDynamicLibraryDomain: String { fatalError() }
-public struct MTLDynamicLibraryError {
+public struct MTLDynamicLibraryError: Error {
+    public enum Code: UInt, Hashable {
+        case compilationFailure, dependencyLoadFailure, invalidFile, none, unresolvedInstallName, unsupported
+    }
+    public var code: Code { return .compilationFailure }
     public init() {}
+    public var errorCode: Int { return Int(code.rawValue) }
+    public static var errorDomain: String { return "MTLDynamicLibraryErrorDomain" }
+    public var errorUserInfo: [String: Any] { return [:] }
+    public var localizedDescription: String { return "MTLDynamicLibraryError" }
+    public var userInfo: [String: Any] { return [:] }
+    public var hashValue: Int { return Int(code.rawValue) }
+    public static func == (l: MTLDynamicLibraryError, r: MTLDynamicLibraryError) -> Bool { return l.code == r.code }
+    public static func != (l: MTLDynamicLibraryError, r: MTLDynamicLibraryError) -> Bool { return l.code != r.code }
+    public func hash(into hasher: inout Hasher) { hasher.combine(code.rawValue) }
+    public static func ~= (match: Self, error: any Error) -> Bool { return false }
 }
 public protocol MTLEvent: Foundation.NSObjectProtocol {
 }
@@ -607,8 +649,22 @@ public enum MTLIOCompressionStatus: Int, Hashable {
     case error
 }
 public func MTLIOCreateCompressionContext(_ path: String, _ type: MTLIOCompressionMethod, _ chunkSize: Int) -> MTLIOCompressionContext? { fatalError() }
-public struct MTLIOError {
+public struct MTLIOError: Error {
+    public enum Code: UInt, Hashable {
+        case `internal`, urlInvalid
+    }
+    public var code: Code { return .urlInvalid }
     public init() {}
+    public var errorCode: Int { return Int(code.rawValue) }
+    public static var errorDomain: String { return "MTLIOErrorDomain" }
+    public var errorUserInfo: [String: Any] { return [:] }
+    public var localizedDescription: String { return "MTLIOError" }
+    public var userInfo: [String: Any] { return [:] }
+    public var hashValue: Int { return Int(code.rawValue) }
+    public static func == (l: MTLIOError, r: MTLIOError) -> Bool { return l.code == r.code }
+    public static func != (l: MTLIOError, r: MTLIOError) -> Bool { return l.code != r.code }
+    public func hash(into hasher: inout Hasher) { hasher.combine(code.rawValue) }
+    public static func ~= (match: Self, error: any Error) -> Bool { return false }
 }
 public var MTLIOErrorDomain: String { fatalError() }
 public protocol MTLIOFileHandle: Foundation.NSObjectProtocol {
@@ -686,8 +742,22 @@ public enum MTLLanguageVersion: Int, Hashable {
     case version3_1
     case version3_2
 }
-public struct MTLLibraryError {
+public struct MTLLibraryError: Error {
+    public enum Code: UInt, Hashable {
+        case compileFailure, compileWarning, fileNotFound, functionNotFound, `internal`, unsupported
+    }
+    public var code: Code { return .compileFailure }
     public init() {}
+    public var errorCode: Int { return Int(code.rawValue) }
+    public static var errorDomain: String { return "MTLLibraryErrorDomain" }
+    public var errorUserInfo: [String: Any] { return [:] }
+    public var localizedDescription: String { return "MTLLibraryError" }
+    public var userInfo: [String: Any] { return [:] }
+    public var hashValue: Int { return Int(code.rawValue) }
+    public static func == (l: MTLLibraryError, r: MTLLibraryError) -> Bool { return l.code == r.code }
+    public static func != (l: MTLLibraryError, r: MTLLibraryError) -> Bool { return l.code != r.code }
+    public func hash(into hasher: inout Hasher) { hasher.combine(code.rawValue) }
+    public static func ~= (match: Self, error: any Error) -> Bool { return false }
 }
 public var MTLLibraryErrorDomain: String { fatalError() }
 public enum MTLLibraryOptimizationLevel: Int, Hashable {
@@ -1910,33 +1980,6 @@ public extension MTLBinaryArchive {
 public extension MTLBinaryArchiveDescriptor {
     var url: URL? { get { fatalError() } set { fatalError() } }
 }
-public extension MTLBinaryArchiveError {
-    static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension MTLBinaryArchiveError {
-    static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension MTLBinaryArchiveError {
-    var errorCode: Int { fatalError() }
-}
-public extension MTLBinaryArchiveError {
-    static var errorDomain: String { fatalError() }
-}
-public extension MTLBinaryArchiveError {
-    var errorUserInfo: [String : Any] { fatalError() }
-}
-public extension MTLBinaryArchiveError {
-    func hash(into hasher: inout Hasher) { fatalError() }
-}
-public extension MTLBinaryArchiveError {
-    var hashValue: Int { fatalError() }
-}
-public extension MTLBinaryArchiveError {
-    var localizedDescription: String { fatalError() }
-}
-public extension MTLBinaryArchiveError {
-    var userInfo: [String : Any] { fatalError() }
-}
 public extension MTLBinding {
     var access: MTLBindingAccess { fatalError() }
 }
@@ -2296,24 +2339,6 @@ public extension MTLCommandBufferEncoderInfo {
 }
 public extension MTLCommandBufferEncoderInfo {
     var label: String { fatalError() }
-}
-public extension MTLCommandBufferError {
-    static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension MTLCommandBufferError {
-    var errorCode: Int { fatalError() }
-}
-public extension MTLCommandBufferError {
-    static var errorDomain: String { fatalError() }
-}
-public extension MTLCommandBufferError {
-    var errorUserInfo: [String : Any] { fatalError() }
-}
-public extension MTLCommandBufferError {
-    var localizedDescription: String { fatalError() }
-}
-public extension MTLCommandBufferError {
-    var userInfo: [String : Any] { fatalError() }
 }
 public extension MTLCommandBufferErrorOption {
     static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
@@ -2810,33 +2835,6 @@ public extension MTLCounterSampleBufferDescriptor {
 public extension MTLCounterSampleBufferDescriptor {
     var storageMode: MTLStorageMode { get { fatalError() } set { fatalError() } }
 }
-public extension MTLCounterSampleBufferError {
-    static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension MTLCounterSampleBufferError {
-    static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension MTLCounterSampleBufferError {
-    var errorCode: Int { fatalError() }
-}
-public extension MTLCounterSampleBufferError {
-    static var errorDomain: String { fatalError() }
-}
-public extension MTLCounterSampleBufferError {
-    var errorUserInfo: [String : Any] { fatalError() }
-}
-public extension MTLCounterSampleBufferError {
-    func hash(into hasher: inout Hasher) { fatalError() }
-}
-public extension MTLCounterSampleBufferError {
-    var hashValue: Int { fatalError() }
-}
-public extension MTLCounterSampleBufferError {
-    var localizedDescription: String { fatalError() }
-}
-public extension MTLCounterSampleBufferError {
-    var userInfo: [String : Any] { fatalError() }
-}
 public extension MTLCounterSamplingPoint {
     static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
 }
@@ -3253,33 +3251,6 @@ public extension MTLDynamicLibrary {
 }
 public extension MTLDynamicLibrary {
     func serialize(to url: URL) throws { fatalError() }
-}
-public extension MTLDynamicLibraryError {
-    static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension MTLDynamicLibraryError {
-    static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension MTLDynamicLibraryError {
-    var errorCode: Int { fatalError() }
-}
-public extension MTLDynamicLibraryError {
-    static var errorDomain: String { fatalError() }
-}
-public extension MTLDynamicLibraryError {
-    var errorUserInfo: [String : Any] { fatalError() }
-}
-public extension MTLDynamicLibraryError {
-    func hash(into hasher: inout Hasher) { fatalError() }
-}
-public extension MTLDynamicLibraryError {
-    var hashValue: Int { fatalError() }
-}
-public extension MTLDynamicLibraryError {
-    var localizedDescription: String { fatalError() }
-}
-public extension MTLDynamicLibraryError {
-    var userInfo: [String : Any] { fatalError() }
 }
 public extension MTLEvent {
     var device: (MTLDevice)? { fatalError() }
@@ -3700,33 +3671,6 @@ public extension MTLIOCompressionStatus {
 }
 public extension MTLIOCompressionStatus {
     var hashValue: Int { fatalError() }
-}
-public extension MTLIOError {
-    static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension MTLIOError {
-    static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension MTLIOError {
-    var errorCode: Int { fatalError() }
-}
-public extension MTLIOError {
-    static var errorDomain: String { fatalError() }
-}
-public extension MTLIOError {
-    var errorUserInfo: [String : Any] { fatalError() }
-}
-public extension MTLIOError {
-    func hash(into hasher: inout Hasher) { fatalError() }
-}
-public extension MTLIOError {
-    var hashValue: Int { fatalError() }
-}
-public extension MTLIOError {
-    var localizedDescription: String { fatalError() }
-}
-public extension MTLIOError {
-    var userInfo: [String : Any] { fatalError() }
 }
 public extension MTLIOFileHandle {
     var label: String? { get { fatalError() } set { fatalError() } }
@@ -4231,33 +4175,6 @@ public extension MTLLibrary {
 }
 public extension MTLLibrary {
     var type: MTLLibraryType { fatalError() }
-}
-public extension MTLLibraryError {
-    static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension MTLLibraryError {
-    static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension MTLLibraryError {
-    var errorCode: Int { fatalError() }
-}
-public extension MTLLibraryError {
-    static var errorDomain: String { fatalError() }
-}
-public extension MTLLibraryError {
-    var errorUserInfo: [String : Any] { fatalError() }
-}
-public extension MTLLibraryError {
-    func hash(into hasher: inout Hasher) { fatalError() }
-}
-public extension MTLLibraryError {
-    var hashValue: Int { fatalError() }
-}
-public extension MTLLibraryError {
-    var localizedDescription: String { fatalError() }
-}
-public extension MTLLibraryError {
-    var userInfo: [String : Any] { fatalError() }
 }
 public extension MTLLibraryOptimizationLevel {
     static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
@@ -5528,78 +5445,6 @@ public extension MTLResource {
 }
 public extension MTLResource {
     var storageMode: MTLStorageMode { fatalError() }
-}
-public extension MTLResourceOptions {
-    static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
-}
-public extension MTLResourceOptions {
-    func contains(_ member: Self) -> Bool { fatalError() }
-}
-public extension MTLResourceOptions {
-    static var cpuCacheModeWriteCombined: MTLResourceOptions { fatalError() }
-}
-public extension MTLResourceOptions {
-    mutating func formIntersection(_ other: Self) { fatalError() }
-}
-public extension MTLResourceOptions {
-    mutating func formSymmetricDifference(_ other: Self) { fatalError() }
-}
-public extension MTLResourceOptions {
-    mutating func formUnion(_ other: Self) { fatalError() }
-}
-public extension MTLResourceOptions {
-    static var hazardTrackingModeTracked: MTLResourceOptions { fatalError() }
-}
-public extension MTLResourceOptions {
-    static var hazardTrackingModeUntracked: MTLResourceOptions { fatalError() }
-}
-public extension MTLResourceOptions {
-    func intersection(_ other: Self) -> Self { fatalError() }
-}
-public extension MTLResourceOptions {
-    func isDisjoint(with other: Self) -> Bool { fatalError() }
-}
-public extension MTLResourceOptions {
-    var isEmpty: Bool { fatalError() }
-}
-public extension MTLResourceOptions {
-    func isStrictSubset(of other: Self) -> Bool { fatalError() }
-}
-public extension MTLResourceOptions {
-    func isStrictSuperset(of other: Self) -> Bool { fatalError() }
-}
-public extension MTLResourceOptions {
-    func isSubset(of other: Self) -> Bool { fatalError() }
-}
-public extension MTLResourceOptions {
-    func isSuperset(of other: Self) -> Bool { fatalError() }
-}
-public extension MTLResourceOptions {
-    static var optionCPUCacheModeWriteCombined: MTLResourceOptions { fatalError() }
-}
-public extension MTLResourceOptions {
-    static var storageModeManaged: MTLResourceOptions { fatalError() }
-}
-public extension MTLResourceOptions {
-    static var storageModeMemoryless: MTLResourceOptions { fatalError() }
-}
-public extension MTLResourceOptions {
-    static var storageModePrivate: MTLResourceOptions { fatalError() }
-}
-public extension MTLResourceOptions {
-    static var storageModeShared: MTLResourceOptions { fatalError() }
-}
-public extension MTLResourceOptions {
-    mutating func subtract(_ other: Self) { fatalError() }
-}
-public extension MTLResourceOptions {
-    func subtracting(_ other: Self) -> Self { fatalError() }
-}
-public extension MTLResourceOptions {
-    func symmetricDifference(_ other: Self) -> Self { fatalError() }
-}
-public extension MTLResourceOptions {
-    func union(_ other: Self) -> Self { fatalError() }
 }
 public extension MTLResourceStatePassDescriptor {
     var sampleBufferAttachments: MTLResourceStatePassSampleBufferAttachmentDescriptorArray { fatalError() }

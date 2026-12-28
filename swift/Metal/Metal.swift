@@ -8,12 +8,27 @@
 // callers compile unchanged.
 // =====================================================================
 
-public typealias MTLResourceOptions = UInt
+public struct MTLResourceOptions: OptionSet, Equatable, ExpressibleByIntegerLiteral {
+    public let rawValue: UInt
+    public init(rawValue: UInt) { self.rawValue = rawValue }
+    public init(integerLiteral value: UInt) { self.rawValue = value }
+    public init() { self.rawValue = 0 }
+    public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
+    public static let storageModeShared = MTLResourceOptions(rawValue: 0)
+    public static let storageModePrivate = MTLResourceOptions(rawValue: 1 << 1)
+    public static let storageModeManaged = MTLResourceOptions(rawValue: 1 << 2)
+    public static let storageModeMemoryless = MTLResourceOptions(rawValue: 1 << 4)
+    public static let cpuCacheModeWriteCombined = MTLResourceOptions(rawValue: 1 << 0)
+    public static let hazardTrackingModeTracked = MTLResourceOptions(rawValue: 1 << 3)
+    public static let hazardTrackingModeUntracked = MTLResourceOptions(rawValue: 1 << 4)
+    public static let optionCPUCacheModeWriteCombined = MTLResourceOptions(rawValue: 1 << 0)
+    public static let `default` = MTLResourceOptions(rawValue: 0)
+}
 public struct MTLResourceOptionsBox {
-    public static let storageModeShared: MTLResourceOptions = 0
-    public static let storageModePrivate: MTLResourceOptions = 1 << 1
-    public static let storageModeManaged: MTLResourceOptions = 1 << 2
-    public static let cpuCacheModeWriteCombined: MTLResourceOptions = 1 << 0
+    public static let storageModeShared: MTLResourceOptions = MTLResourceOptions(rawValue: 0)
+    public static let storageModePrivate: MTLResourceOptions = MTLResourceOptions(rawValue: 1 << 1)
+    public static let storageModeManaged: MTLResourceOptions = MTLResourceOptions(rawValue: 1 << 2)
+    public static let cpuCacheModeWriteCombined: MTLResourceOptions = MTLResourceOptions(rawValue: 1 << 0)
 }
 
 public struct MTLSize: Equatable {
@@ -1026,7 +1041,36 @@ public final class MTLCommandBufferDescriptor: NSObject {
 }
 
 public enum MTLCommandBufferStatus: UInt { case notEnqueued = 0, enqueued = 1, committed = 2, scheduled = 3, completed = 4, error = 5 }
-public enum MTLCommandBufferError: UInt { case none = 0, timeout = 1, pageFault = 2, outOfMemory = 3, deviceRemoved = 4, `internal` = 5 }
+public struct MTLCommandBufferError: Error {
+    public enum Code: UInt, Hashable {
+        case none = 0, timeout = 1, pageFault = 2, outOfMemory = 3, deviceRemoved = 4, `internal` = 5
+        case blacklisted = 6, notPermitted = 7, invalidResource = 8, memoryless = 9, accessRevoked = 10, stackOverflow = 11
+    }
+    public var code: Code
+    public init(_ code: Code, userInfo: [String: Any] = [:]) { self.code = code }
+    public var errorCode: Int { return Int(code.rawValue) }
+    public static var errorDomain: String { return "MTLCommandBufferErrorDomain" }
+    public var errorUserInfo: [String: Any] { return [:] }
+    public var localizedDescription: String { return "MTLCommandBufferError" }
+    public var userInfo: [String: Any] { return [:] }
+    public var hashValue: Int { return Int(code.rawValue) }
+    public static func == (l: MTLCommandBufferError, r: MTLCommandBufferError) -> Bool { return l.code == r.code }
+    public static func != (l: MTLCommandBufferError, r: MTLCommandBufferError) -> Bool { return l.code != r.code }
+    public func hash(into hasher: inout Hasher) { hasher.combine(code.rawValue) }
+    public static func ~= (match: MTLCommandBufferError, error: any Error) -> Bool { return false }
+    public static var none: Code { .none }
+    public static var timeout: Code { .timeout }
+    public static var pageFault: Code { .pageFault }
+    public static var outOfMemory: Code { .outOfMemory }
+    public static var deviceRemoved: Code { .deviceRemoved }
+    public static var `internal`: Code { .internal }
+    public static var blacklisted: Code { .blacklisted }
+    public static var notPermitted: Code { .notPermitted }
+    public static var invalidResource: Code { .invalidResource }
+    public static var memoryless: Code { .memoryless }
+    public static var accessRevoked: Code { .accessRevoked }
+    public static var stackOverflow: Code { .stackOverflow }
+}
 
 public final class MTLDeviceInfo {
     public var name: String

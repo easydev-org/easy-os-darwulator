@@ -76,8 +76,16 @@ public struct CALayerCornerCurve {
     public init() {}
 }
 public protocol CALayerDelegate: NSObjectProtocol {
+    func action(for layer: CALayer, forKey event: String) -> (any CAAction)?
+    func display(_ layer: CALayer)
+    func draw(_ layer: CALayer, in ctx: CGContext)
+    func layerWillDraw(_ layer: CALayer)
+    func layoutSublayers(of layer: CALayer)
 }
 public protocol CALayoutManager: NSObjectProtocol {
+    func invalidateLayout(of layer: CALayer)
+    func layoutSublayers(of layer: CALayer)
+    func preferredSize(of layer: CALayer) -> CGSize
 }
 public protocol CAMediaTiming: NSObjectProtocol {
 }
@@ -85,9 +93,16 @@ public struct CAMediaTimingFillMode {
     public init() {}
 }
 public class CAMetalDisplayLink: NSObject {
+    public class Update {
+        public var drawable: any CAMetalDrawable { fatalError() }
+        public var targetPresentationTimestamp: CFTimeInterval { fatalError() }
+        public var targetTimestamp: CFTimeInterval { fatalError() }
+        public init() {}
+    }
     public override init() { super.init() }
 }
 public protocol CAMetalDisplayLinkDelegate: NSObjectProtocol {
+    func metalDisplayLink(_ link: CAMetalDisplayLink, needsUpdate update: CAMetalDisplayLink.Update)
 }
 public protocol CAMetalDrawable: NSObjectProtocol {
 }
