@@ -187,16 +187,24 @@ fn register_dl_images(img: &darwulator_dyld::Lib, libs: &[darwulator_dyld::Lib])
 /// ObjC code allocates and initializes those classes (e.g. NSString.cf).
 fn init_swift_class_metadata(libs: &[darwulator_dyld::Lib]) {
     for lib in libs {
-        if !lib.path.ends_with("libFoundation.dylib") { continue; }
+        let is_fnd = lib.path.ends_with("libFoundation.dylib");
+        let is_appkit = lib.path.ends_with("libAppKit.dylib");
+        if !is_fnd && !is_appkit { continue; }
         let mut names: Vec<&String> = lib.exports.keys()
-            .filter(|n| n.ends_with("CMa"))
+            .filter(|n| {
+                if !n.ends_with("CMa") { return false; }
+                if is_fnd {
+                    return n.contains("NSString") || n.contains("NSData") || n.contains("NSArray")
+                        || n.contains("NSDictionary") || n.contains("NSURL");
+                }
+                // AppKit: only classes our ObjC clients allocate directly.
+                n.contains("NSImageCMa") || n.contains("NSImageRepCMa")
+                    || n.contains("NSBitmapImageRepCMa") || n.contains("NSApplicationCMa")
+                    || n.contains("NSWindowCMa") || n.contains("NSViewCMa")
+            })
             .collect();
         names.sort();
         for n in names {
-            // Only initialize classes whose stored properties our ObjC code
-            // actually relies on; other Foundation Swift classes may have
-            // complex metadata that needs the full Swift runtime.
-            if !n.contains("NSString") && !n.contains("NSData") && !n.contains("NSArray") && !n.contains("NSDictionary") && !n.contains("NSURL") { continue; }
             if let Some(&addr) = lib.exports.get(n) {
                 if std::env::var("DW_CMA_DEBUG").is_ok() { eprintln!("[cma] {}", n); }
                 let f: extern "C" fn(usize) -> usize = unsafe { std::mem::transmute(addr as *const ()) };

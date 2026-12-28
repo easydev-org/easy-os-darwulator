@@ -597,6 +597,12 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("_lstat", _lstat as *const () as usize));
     t.push(("_memset_pattern16", _memset_pattern16 as *const () as usize));
     t.push(("_strstr", _strstr as *const () as usize));
+    t.push(("___memcpy_chk", ___memcpy_chk as *const () as usize));
+    t.push(("___memmove_chk", ___memmove_chk as *const () as usize));
+    t.push(("___memset_chk", ___memset_chk as *const () as usize));
+    t.push(("___strcpy_chk", ___strcpy_chk as *const () as usize));
+    t.push(("___strcat_chk", ___strcat_chk as *const () as usize));
+    t.push(("___sprintf_chk", ___sprintf_chk as *const () as usize));
     t.push(("_dw_http_simple_get", dw_http_simple_get as *const () as usize));
     t.push(("_dw_free", dw_free as *const () as usize));
     t
@@ -658,3 +664,34 @@ pub unsafe extern "C" fn _strstr(hay: *const u8, needle: *const u8) -> *mut u8 {
     }
     core::ptr::null_mut()
 }
+
+#[no_mangle]
+pub unsafe extern "C" fn ___memcpy_chk(dst: *mut u8, src: *const u8, len: usize, _dstlen: usize) -> *mut u8 {
+    core::ptr::copy_nonoverlapping(src, dst, len);
+    dst
+}
+#[no_mangle]
+pub unsafe extern "C" fn ___memmove_chk(dst: *mut u8, src: *const u8, len: usize, _dstlen: usize) -> *mut u8 {
+    core::ptr::copy(src, dst, len);
+    dst
+}
+#[no_mangle]
+pub unsafe extern "C" fn ___memset_chk(dst: *mut u8, c: i32, len: usize, _dstlen: usize) -> *mut u8 {
+    core::ptr::write_bytes(dst, c as u8, len);
+    dst
+}
+#[no_mangle]
+pub unsafe extern "C" fn ___strcpy_chk(dst: *mut u8, src: *const u8, _dstlen: usize) -> *mut u8 {
+    let n = core::ffi::CStr::from_ptr(src as *const i8).to_bytes().len();
+    core::ptr::copy_nonoverlapping(src, dst, n + 1);
+    dst
+}
+#[no_mangle]
+pub unsafe extern "C" fn ___strcat_chk(dst: *mut u8, src: *const u8, _dstlen: usize) -> *mut u8 {
+    let dl = core::ffi::CStr::from_ptr(dst as *const i8).to_bytes().len();
+    let sl = core::ffi::CStr::from_ptr(src as *const i8).to_bytes().len();
+    core::ptr::copy_nonoverlapping(src, dst.add(dl), sl + 1);
+    dst
+}
+#[no_mangle]
+pub unsafe extern "C" fn ___sprintf_chk(_dst: *mut u8, _flag: i32, _dstlen: usize, _fmt: *const u8) -> i32 { 0 }

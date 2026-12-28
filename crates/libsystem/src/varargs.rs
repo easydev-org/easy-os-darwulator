@@ -36,7 +36,7 @@ core::arch::global_asm!(
     "movaps [rsp+192], xmm7",
     "9:",
     "mov dword ptr [rsp], 8*\\named",
-    "mov dword ptr [rsp+4], 176",
+    "mov dword ptr [rsp+4], 48",
     "lea rax, [rbp+16]",
     "mov [rsp+8], rax",
     "lea rax, [rsp+32]",

@@ -166,6 +166,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         libc_extra::_fmod => "_fmod", libc_extra::_fmodf => "_fmodf", libc_extra::_fmodl => "_fmodl", libc_extra::_remainder => "_remainder",
         libc_extra::_remainderf => "_remainderf", libc_extra::_remainderl => "_remainderl",
         libc_extra::__Block_copy => "__Block_copy", libc_extra::__Block_release => "__Block_release",
+        libc_extra::__Block_object_assign => "__Block_object_assign", libc_extra::__Block_object_dispose => "__Block_object_dispose",
         libc_extra::___udivti3 => "___udivti3", libc_extra::___umodti3 => "___umodti3", libc_extra::___divti3 => "___divti3", libc_extra::___modti3 => "___modti3",    );
     t.push(("__tlv_bootstrap", tlv::bootstrap_addr()));
     t.push(("__tlv_atexit", tlv::__tlv_atexit as *const () as usize));
@@ -193,6 +194,11 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("___DefaultRuneLocale", libc_extra::___DefaultRuneLocale.as_ptr() as usize));
     t.push(("_getenv", libc_extra::_getenv as *const () as usize));
     t.push(("_stat$INODE64", libc_extra::_stat_ino64 as *const () as usize));
+    t.push(("___NSDictionary0__", &raw const libc_extra::___NSDictionary0__ as *const () as usize));
+    t.push(("_NSDeviceRGBColorSpace", &raw const libc_extra::_NSDeviceRGBColorSpace as *const () as usize));
+    t.push(("_NSDeviceWhiteColorSpace", &raw const libc_extra::_NSDeviceWhiteColorSpace as *const () as usize));
+    t.push(("_NSCalibratedRGBColorSpace", &raw const libc_extra::_NSCalibratedRGBColorSpace as *const () as usize));
+    t.push(("___NSArray0__", &raw const libc_extra::___NSArray0__ as *const () as usize));
     t.push(("_malloc_default_zone", libc_extra::_malloc_default_zone as *const () as usize));
     t.push(("_malloc_good_size", libc_extra::_malloc_good_size as *const () as usize));
     t.push(("_malloc_size", libc_extra::_malloc_size as *const () as usize));

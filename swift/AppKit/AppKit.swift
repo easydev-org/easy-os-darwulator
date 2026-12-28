@@ -755,7 +755,7 @@ open class NSApplication: NSResponder {
         _shared = s
         return s
     }
-    public func activationPolicy() -> NSApplication.ActivationPolicy { return NSApplication.ActivationPolicy(rawValue: _activationPolicy) ?? .regular }
+    public func activationPolicy() -> NSApplication.ActivationPolicy { switch _activationPolicy { case 1: return .accessory; case 2: return .prohibited; default: return .regular } }
     public func setActivationPolicy(_ p: Int) -> Int32 { _activationPolicy = p; return 1 }
     public func activateIgnoringOtherApps(_ flag: Int32) { _ = flag }
     public func finishLaunching() {

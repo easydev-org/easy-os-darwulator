@@ -6,6 +6,9 @@
 #   - AVFoundation AVURLAsset/AVPlayerItem/AVPlayer state machine
 #   - WebKit WKWebView HTML loading + title/progress
 #   - CoreData managed object graph (insert/save/fetch/delete)
+#   - Mixed ObjC/C++ AppKit app: NSApplication + libc++ + HTTP fetch + ImageIO
+#     decode/encode + NSImage/NSBitmapImageRep + Keychain round trip
+#   - Network (real TCP nw_connection) + CoreVideo CVPixelBuffer + IOSurface
 set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
@@ -14,31 +17,42 @@ export PATH="/root/work/swift-toolchain/usr/bin:/disks/work/rust/bin:$PATH"
 export CARGO_NET_OFFLINE=true
 SDK="${MACOSX_SDK:-/root/work/sdk/MacOSX.sdk}"
 CLANG="${CLANG:-/usr/bin/clang}"
+CLANGXX="${CLANGXX:-/usr/bin/clang++}"
 LD="${LD64_LLD:-/usr/bin/ld64.lld}"
 
 build_c() {
   src="$1"; out="$2"; shift 2
-  "$CLANG" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -F"$SDK/System/Library/Frameworks" -c "$src" -o "$out.o" 2>/dev/null
+  "$CLANG" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -F"$SDK/System/Library/Frameworks" -fblocks -c "$src" -o "$out.o" 2>/dev/null
   "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -o "$out" "$out.o" \
     -L "$SDK/usr/lib" -F"$SDK/System/Library/Frameworks" "$@" -lSystem 2>/dev/null
 }
 build_m() {
   src="$1"; out="$2"; shift 2
   "$CLANG" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -F"$SDK/System/Library/Frameworks" \
-    -fobjc-arc -fobjc-exceptions -c "$src" -o "$out.o" 2>/dev/null
+    -fobjc-arc -fobjc-exceptions -fblocks -c "$src" -o "$out.o" 2>/dev/null
   "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -o "$out" "$out.o" \
     -L "$SDK/usr/lib" -F"$SDK/System/Library/Frameworks" "$@" -lSystem 2>/dev/null
 }
+build_mm() {
+  src="$1"; out="$2"; shift 2
+  "$CLANGXX" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -F"$SDK/System/Library/Frameworks" \
+    -fobjc-arc -fobjc-exceptions -fblocks -stdlib=libc++ -c "$src" -o "$out.o" 2>/dev/null
+  "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -o "$out" "$out.o" \
+    -L "$SDK/usr/lib" -F"$SDK/System/Library/Frameworks" "$@" -lc++ -lc++abi -lSystem 2>/dev/null
+}
+
 build_c "$HERE/clients/keychain.c" "$HERE/keychain.macho" -framework Security -framework Foundation
 build_c "$HERE/clients/imageio.c" "$HERE/imageio.macho" -framework ImageIO -framework CoreGraphics -framework Foundation
 build_c "$HERE/clients/cfnetwork.c" "$HERE/cfnetwork.macho" -framework CFNetwork -framework Foundation
 build_m "$HERE/clients/avfoundation.m" "$HERE/avfoundation.macho" -framework Foundation -framework AVFoundation
 build_m "$HERE/clients/webkit.m" "$HERE/webkit.macho" -framework Foundation -framework WebKit
 build_m "$HERE/clients/coredata.m" "$HERE/coredata.macho" -framework Foundation -framework CoreData
+build_mm "$HERE/clients/mixed.mm" "$HERE/mixed.macho" -framework Foundation -framework AppKit -framework Security -framework ImageIO -framework CoreGraphics
+build_c "$HERE/clients/network_media.c" "$HERE/network_media.macho" -framework Network -framework CoreVideo -framework IOSurface -framework Foundation
 
+LIBDIRS="$HERE:$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/cxx"
 run() {
-  DARWULATOR_LIBDIRS="$HERE:$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs" \
-    timeout 30 ./target/release/darwulator-rt "$1" 2>/dev/null
+  DARWULATOR_LIBDIRS="$LIBDIRS" timeout 30 ./target/release/darwulator-rt "$1" 2>/dev/null
 }
 expect() {  # name output pattern
   printf '%s\n' "$2" | grep -q "$3" || { echo "$1: $2"; exit 1; }
@@ -60,15 +74,53 @@ expect cfnetwork "$out" "status=200"
 
 out="$(run "$HERE/avfoundation.macho")"
 expect avfoundation "$out" "asset=1 item=1 player=1 playable=1"
-expect avfoundation "$out" "rate=0 tcs=1"
+expect avfoundation "$out" "rate=1 tcs=2"
 expect avfoundation "$out" "rate2=0 tcs2=0"
 
 out="$(run "$HERE/webkit.macho")"
-expect webkit "$out" "webview=1 title=Hello WebKit loading=0 progress=0 persistent=0"
+expect webkit "$out" "webview=1 title=Hello WebKit loading=0 progress=1 persistent=0"
 
 out="$(run "$HERE/coredata.macho")"
 expect coredata "$out" "inserted=2 changes=1"
 expect coredata "$out" "fetched=1 name=Alice age=30"
 expect coredata "$out" "afterdel=1"
 
+# Local HTTP server serving a 1x1 PNG for the networking clients.
+SRV="/tmp/dw_tier2_srv"
+mkdir -p "$SRV"
+python3 - "$SRV/pixel.png" <<'PY'
+import sys, zlib, struct
+def chunk(t, d):
+    c = struct.pack(">I", len(d)) + t + d
+    return c + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+raw = bytes([0, 255, 0, 0, 255])
+png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+open(sys.argv[1], "wb").write(png)
+PY
+python3 -m http.server 18080 --bind 127.0.0.1 --directory "$SRV" >/dev/null 2>&1 &
+SRVPID=$!
+trap 'kill $SRVPID 2>/dev/null || true' EXIT
+sleep 0.6
+
+out="$(DW_TEST_URL=http://127.0.0.1:18080/pixel.png run "$HERE/mixed.macho")"
+expect mixed "$out" "app=1 policy=0"
+expect mixed "$out" "cxx=appkit+cxx+mixed:2"
+expect mixed "$out" "http done=1 status=200 bytes=70"
+expect mixed "$out" "decode=1 1x1"
+expect mixed "$out" "nsimage=1 size=1x1"
+expect mixed "$out" "encode=1 bytes=73"
+expect mixed "$out" "bitmaprep=1 1x1 png=73"
+expect mixed "$out" "keychain add=0 get=0 match=1 len=70"
+expect mixed "$out" "keychain del=0"
+expect mixed "$out" "MIXED_DONE"
+
+out="$(run "$HERE/network_media.macho")"
+expect network "$out" "nw endpoint=1 conn=1 state=1"
+expect network "$out" "nw send=0"
+expect network "$out" "nw recv done=1 bytes=70 png=1"
+expect network "$out" "cv create=0 w=4 h=3 bpr=16 lock=0 unlock=0 px=20"
+expect network "$out" "io surf=1 8x6 bpr=32 id=4096 lock=0 unlock=0 data=abcd"
+
+kill $SRVPID 2>/dev/null || true
+trap - EXIT
 echo PHASE28_TIER2_PASS

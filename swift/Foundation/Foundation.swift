@@ -604,6 +604,14 @@ public class NSURL: NSObject {
         guard let stringC else { return nil }
         self.init(string: String(cString: stringC))
     }
+    @objc public class func URLWithString(_ s: NSString?) -> NSURL? {
+        guard let s, let p = s.utf8String else { return nil }
+        return NSURL(string: String(cString: p))
+    }
+    @objc public class func URLWithStringRelative(_ s: NSString?, relativeTo base: NSURL?) -> NSURL? {
+        guard let s, let p = s.utf8String else { return nil }
+        return NSURL(string: String(cString: p), relativeTo: base)
+    }
     @objc(urlWithString:)
     public class func urlWithString(_ s: UnsafePointer<CChar>?) -> NSURL? {
         guard let s else { return nil }

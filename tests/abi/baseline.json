@@ -204538,6 +204538,15 @@
     "NSURL"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSURL(cm)URLWithString:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc class func URLWithString(_ s: NSString?) -> NSURL?",
+   "title": [
+    "NSURL",
+    "URLWithString(_:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSURL(cm)URLWithString:relativeTo:": {
    "access": "public",
    "kind": "swift.type.method",
@@ -204545,6 +204554,15 @@
    "title": [
     "NSURL",
     "URLWithString(_:relativeTo:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURL(cm)URLWithStringRelative:relativeTo:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc class func URLWithStringRelative(_ s: NSString?, relativeTo base: NSURL?) -> NSURL?",
+   "title": [
+    "NSURL",
+    "URLWithStringRelative(_:relativeTo:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSURL(cm)fileURLWithPath:": {

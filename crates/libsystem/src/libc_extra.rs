@@ -288,6 +288,28 @@ unsafe fn block_is_heap(b: *const BlockHeader) -> bool {
     ((*b).flags & BLOCK_NEEDS_FREE) != 0
 }
 
+#[no_mangle] pub unsafe extern "C" fn __Block_object_assign(dest: *mut *mut u8, obj: *mut u8, flags: i32) {
+    if dest.is_null() { return; }
+    let is_byref = (flags & 8) != 0;
+    let is_obj = (flags & 3) != 0 || (flags & 16) != 0;
+    let is_block = (flags & 7) == 7 || (flags & 32) != 0;
+    let _ = is_byref;
+    if !obj.is_null() && (is_obj || is_block) {
+        // objc_retain is a no-op for non-ObjC pointers in our runtime.
+        extern "C" { fn objc_retain(o: *mut u8) -> *mut u8; }
+        objc_retain(obj);
+    }
+    *dest = obj;
+}
+#[no_mangle] pub unsafe extern "C" fn __Block_object_dispose(obj: *mut u8, flags: i32) {
+    let is_obj = (flags & 3) != 0 || (flags & 16) != 0;
+    let is_block = (flags & 7) == 7 || (flags & 32) != 0;
+    if !obj.is_null() && (is_obj || is_block) {
+        extern "C" { fn objc_release(o: *mut u8); }
+        objc_release(obj);
+    }
+}
+
 #[no_mangle] pub unsafe extern "C" fn __Block_copy(block: *mut BlockHeader) -> *mut BlockHeader {
     if block.is_null() { return block; }
     let flags = (*block).flags;
@@ -667,3 +689,10 @@ static mut IMG_FUNC_COUNT: usize = 0;
         cb(IMAGES[i].base as *const u8);
     }
 }
+
+#[no_mangle] pub static ___NSDictionary0__: [u8; 64] = [0; 64];
+#[no_mangle] pub static ___NSArray0__: [u8; 64] = [0; 64];
+
+#[no_mangle] pub static _NSDeviceRGBColorSpace: [u8; 40] = [0; 40];
+#[no_mangle] pub static _NSDeviceWhiteColorSpace: [u8; 40] = [0; 40];
+#[no_mangle] pub static _NSCalibratedRGBColorSpace: [u8; 40] = [0; 40];

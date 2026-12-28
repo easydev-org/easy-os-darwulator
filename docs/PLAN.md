@@ -5272,10 +5272,13 @@ Contacts/EventKit、StoreKit、PassKit、HealthKit、MusicKit、SceneKit/SpriteK
 | Security | `SecItemAdd/CopyMatching/Update/Delete`（`/tmp/darwulator-keychain` 行式存储）、`kSec*` CFString 常量（`__attribute__((constructor))` 初始化） | `keychain.macho`：add=0 / find=0 / secret=s3cr3t / del=0 |
 | ImageIO | 自包含 DEFLATE/PNG 编解码 + `CGImageSourceCreateWithData/CreateImageAtIndex/GetCount` + `CGImageDestinationCreateWithData/AddImage/Finalize`（C 实现，输出回写 CFMutableData） | `imageio.macho`：decode=1 1x1 / encode=1 bytes=73 |
 | CFNetwork | `CFHTTPMessage` 请求/响应对象、`CFReadStream`（`dw_http_simple_get` 真实 TCP HTTP GET） | `cfnetwork.macho`：req=1 complete=1 / status=200 |
-| AVFoundation | `AVURLAsset` / `AVPlayerItem` / `AVPlayer` 状态机（play/pause/timeControlStatus），状态用 side table | `avfoundation.macho`：asset/item/player=1 playable=1 / rate 切换 |
+| AVFoundation | `AVURLAsset` / `AVPlayerItem` / `AVPlayer`（纯 Objective-C 实现 `AVFoundationImpl.m`，真实 ivar + `setRate:`/`play`/`pause`/`timeControlStatus`） | `avfoundation.macho`：asset/item/player=1 playable=1 / rate=1 tcs=2 / rate2=0 tcs2=0 |
 | WebKit | `WKWebView` / `WKWebViewConfiguration` / `WKWebsiteDataStore`（ObjC 实现）：`loadHTMLString:baseURL:` 解析 `<title>`、loading/progress 状态 | `webkit.macho`：title=Hello WebKit / loading=0 / progress=0 |
 | CoreData | `NSManagedObjectModel` / `NSEntityDescription` / `NSManagedObjectContext` / `NSManagedObject` / `NSFetchRequest`（ObjC 实现）：insert/save/fetch（NSPredicate 求值）/delete | `coredata.macho`：inserted=2 changes=1 / fetched=1 name=Alice age=30 / afterdel=1 |
-| 其余 30 个 | `.tbd` 弱符号桩 + 少量 C shim（CoreVideo/IOSurface/SystemConfiguration/IOKit/CoreServices/Network/AVFAudio/CoreImage/PDFKit/MapKit/CoreLocation/CoreAudio/AudioToolbox/MediaPlayer/SpriteKit/SceneKit/MetalKit/GameKit/StoreKit/HealthKit/MusicKit/Contacts/EventKit/PassKit/CoreBluetooth/CoreML/Vision/CoreMotion/AuthenticationServices） | 无（按需补真实行为） |
+| Network | 真实 POSIX socket：`nw_endpoint_create_host` / `nw_parameters_create_secure_tcp` / `nw_connection_create/start/send/receive/cancel`，`dispatch_data_*`（含 `dispatch_data_create_map/concat/apply`），块回调按 `{isa,flags,reserved,invoke}` 布局调用并传 block 自身首参 | `network_media.macho`：nw endpoint=1 conn=1 state=1 / send=0 / recv done=1 bytes=70 png=1 |
+| CoreVideo | 真实 malloc-backed `CVPixelBufferCreate/CreateWithBytes`、refcount、lock/unlock、bytesPerRow 与 `kCVPixelBuffer*Key` 常量 | `network_media.macho`：cv create=0 w=4 h=3 bpr=16 lock=0 unlock=0 px=20 |
+| IOSurface | 真实 CPU 缓冲 + CFDictionary 属性（width/height/bytesPerRow/bytesPerElement/allocSize）、唯一 ID、lock/unlock seed 与 `kIOSurface*` 常量 | `network_media.macho`：io surf=1 8x6 bpr=32 id=4096 lock=0 unlock=0 data=abcd |
+| 其余 27 个 | `.tbd` 弱符号桩 + 少量 C shim（SystemConfiguration/IOKit/CoreServices/AVFAudio/CoreImage/PDFKit/MapKit/CoreLocation/CoreAudio/AudioToolbox/MediaPlayer/SpriteKit/SceneKit/MetalKit/GameKit/StoreKit/HealthKit/MusicKit/Contacts/EventKit/PassKit/CoreBluetooth/CoreML/Vision/CoreMotion/AuthenticationServices） | 无（按需补真实行为） |
 
 **运行时修复（为让真实 ObjC/Swift 应用代码跑通）**：
 - loader：`__DATA,__mod_init_func` C 构造器执行；chained fixups 只对 weak 导入（`weak_import` / ordinal -3/-4）绑 0，flat-namespace（-2）未解析必须报错。
@@ -5284,14 +5287,18 @@ Contacts/EventKit、StoreKit、PassKit、HealthKit、MusicKit、SceneKit/SpriteK
 - libsystem：`__tlv_bootstrap`（保存 caller-saved 寄存器）、`__tlv_atexit`、Darwin libc/ctype/locale/fs/stdio shim、`_memset_pattern16`、`_strstr`、`dw_free`、`dw_http_simple_get`、`_snprintf_l/_sscanf_l/_asprintf_l/_swprintf` 变参跳板。
 - CoreFoundation：`kCFTypeDictionaryKeyCallBacks/ValueCallBacks/ArrayCallBacks`、`CFDataCreateMutable/AppendBytes/DeleteBytes`、dict 查找仅对 CF 对象做字符串比较。
 
+**混合 AppKit/C++ 客户端**（`tests/tier2/clients/mixed.mm` → `mixed.macho`）：ObjC 与 libc++ 同一次运行：`NSApplication` 启动（`sharedApplication`/`setActivationPolicy:`/`finishLaunching`/`activationPolicy`）、C++ `vector/string/map/sort`、`NSURLSession` 经本地 HTTP 服务器拉取 PNG、ImageIO `CGImageSource` 解码 + `CGImageDestination` 编码、`NSImage`/`NSBitmapImageRep` 往返、Keychain 存取 PNG；输出 `app=1 policy=0 / cxx=appkit+cxx+mixed:2 / http done=1 status=200 bytes=70 / decode=1 1x1 / nsimage=1 size=1x1 / encode=1 bytes=73 / bitmaprep=1 1x1 png=73 / keychain add=0 get=0 match=1 len=70 / keychain del=0 / MIXED_DONE`。
+
+**新增运行时/AppKit 桥接**：`objc_msgSend`/`Super2` 保存/恢复 XMM0–XMM7（`CGSize`/`CGRect`/float 参数与返回）；AppKit ObjC 入口全部放在 `AppKitObjCExt.swift` extension（`NSApplication`、`NSImage`、`NSImageRep`、`NSBitmapImageRep`），不改类体/vtable；`NSApplication.activationPolicy()` 改为 switch 避免 `ActivationPolicy(rawValue:)` 的 fatalError stub；`libsystem` 增加 `__Block_object_assign/dispose`、`___memcpy_chk/___memmove_chk/___memset_chk/___strcpy_chk/___strcat_chk/___sprintf_chk`、`___NSDictionary0__/___NSArray0__`、`_NSDeviceRGBColorSpace/_NSDeviceWhiteColorSpace/_NSCalibratedRGBColorSpace`；`varargs.rs` `gp_offset` 改回 48 修复 `printf("%f")` 浮点参数错位；Foundation 增加 `NSURL URLWithString:`/`URLWithString:relativeTo:`、`NSArray arrayWithObjects:count:`/`containsObject:`/`firstObject`/`lastObject`/`countByEnumeratingWithState:objects:count:`、`NSString isEqualToString:`、`NSPredicate predicateWithFormat:`/`argumentArray:`（NSString* 兼容）、KVC 键解析（`valueForKey:` 优先）、常量字符串 `NSConstantString` 支持。
+
 **门禁**：host 84/84、oracle 12/12、ABI/symbol/dual-run/layout/symleak/conformance 全 PASS（conformance TOTAL 100.0%，120,150/120,154）。
 
-**限制**：除上表 6 个框架外其余 Tier-2 为符号桩；AVFoundation/WebKit/CoreData 是状态机/对象模型，不含真实媒体解码、网页渲染与 SQLite 持久化；`NSConstantString` 的 `cfValue()` 每次新建 CFString。
+**限制**：除上表 9 个框架（Security/ImageIO/CFNetwork/AVFoundation/WebKit/CoreData/Network/CoreVideo/IOSurface）外其余 27 个 Tier-2 为符号桩；AVFoundation/WebKit/CoreData 是状态机/对象模型，不含真实媒体解码、网页渲染与 SQLite 持久化；Network 仅支持同步 TCP（无 TLS/异步队列）；`NSConstantString` 的 `cfValue()` 每次新建 CFString。
 
 ### P28.5 执行顺序与验收
 
 1. P28.1（C++ 运行时 + TLS + loader + C++ 门禁）→ 纯 C++ 命令行工具跑通
-2. P28.2（Security/CFNetwork/Network/ImageIO/CoreVideo/IOSurface）→ 一个 ObjC/C++ 混合的 AppKit 应用跑通（联网 + Keychain + 图片）
+2. P28.2（Security/CFNetwork/Network/ImageIO/CoreVideo/IOSurface）→ 一个 ObjC/C++ 混合的 AppKit 应用跑通（联网 + Keychain + 图片）——已完成：`tests/tier2/mixed.macho`（`tests/tier2/run.sh` 断言 `MIXED_DONE`）
 3. P28.3（AVFoundation 核心、CoreData、WebKit 按需）
 4. 用真实目标 App 的 `otool -L` / `nm -u` 依赖清单驱动后续，按频次补
 5. 每步都更新本文件、跑全部门禁（host 82/82、oracle 12/12、ABI/symbol/dual-run/layout/symleak/conformance）、commit + push
