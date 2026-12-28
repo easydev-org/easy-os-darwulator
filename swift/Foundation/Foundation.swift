@@ -154,6 +154,8 @@ func dw_objc_isKindOf(_ obj: UnsafeRawPointer?, _ name: String) -> Bool {
 }
 
 /// `NSString` — Swift `@objc` reference-type string backed by Rust CFString.
+@_silgen_name("strlen") private func _dwStrlen(_ p: UnsafePointer<CChar>) -> Int
+@_silgen_name("strcmp") private func _dwStrcmp(_ a: UnsafePointer<CChar>, _ b: UnsafePointer<CChar>) -> Int32
 @objc(NSString)
 public class NSString: NSObject {
     var cf: UnsafeRawPointer?
@@ -176,9 +178,34 @@ public class NSString: NSObject {
         cf = CFStringCreateWithCString(nil, utf8String, 0x08000100)
     }
 
-    @objc public var length: Int { CFStringGetLength(cf) }
-    @objc(UTF8String) public var utf8String: UnsafePointer<CChar>? { CFStringGetCStringPtr(cf, 0x08000100) }
-    @objc public func isEqual(_ other: UnsafeRawPointer?) -> Int32 { CFEqual(cf, other) ? 1 : 0 }
+    /// Constant string literals (`@"..."`, NSConstantString) have a different
+    /// layout: { isa, flags, char* data, uint32 length }.
+    var isConstantString: Bool {
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque())
+        return dw_objc_isKindOf(raw, "NSConstantString")
+    }
+    @objc public var length: Int {
+        if isConstantString { return utf8String.map { Int(_dwStrlen($0)) } ?? 0 }
+        return CFStringGetLength(cf)
+    }
+    @objc(UTF8String) public var utf8String: UnsafePointer<CChar>? {
+        if isConstantString {
+            let p = UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque()).assumingMemoryBound(to: UInt8.self)
+            return p.advanced(by: 16).withMemoryRebound(to: UnsafePointer<CChar>?.self, capacity: 1) { $0.pointee }
+        }
+        return CFStringGetCStringPtr(cf, 0x08000100)
+    }
+    @objc public func isEqual(_ other: UnsafeRawPointer?) -> Int32 {
+        if isConstantString {
+            guard let other else { return 0 }
+            let o = Unmanaged<NSObject>.fromOpaque(other).takeUnretainedValue()
+            if let s = o as? NSString, let a = utf8String, let b = s.utf8String {
+                return _dwStrcmp(a, b) == 0 ? 1 : 0
+            }
+            return 0
+        }
+        return CFEqual(cf, other) ? 1 : 0
+    }
     @objc public func copy() -> NSString {
         let o = NSString()
         if let c = cf { o.setCF(CFStringCreateCopy(nil, c)) }
@@ -202,6 +229,12 @@ public class NSString: NSObject {
         guard let s = utf8String else { return 0 }
         return dw_fs_write_file(path, s, dw_strlen_c(s)) == 0 ? 1 : 0
     }
+    @objc(stringWithFormat:) public class func stringWithFormatC(_ fmt: UnsafePointer<CChar>?) -> NSString {
+        return NSString(utf8String: fmt)
+    }
+    @objc(stringWithCString:encoding:) public class func stringWithCStringC(_ s: UnsafePointer<CChar>?, _ enc: UInt) -> NSString? {
+        return NSString(utf8String: s)
+    }
     @objc public class func stringWithUTF8String(_ p: UnsafePointer<CChar>?) -> NSString {
         return NSString(utf8String: p)
     }
@@ -209,7 +242,10 @@ public class NSString: NSObject {
         if let old = cf { CFRelease(old) }
         cf = p
     }
-    func cfValue() -> UnsafeRawPointer? { cf }
+    func cfValue() -> UnsafeRawPointer? {
+        if isConstantString { return CFStringCreateWithCString(nil, utf8String, 0x08000100) }
+        return cf
+    }
     deinit { if let c = cf { CFRelease(c) } }
 }
 
@@ -218,6 +254,15 @@ public class NSString: NSObject {
 public class NSNumber: NSObject {
     var cf: UnsafeRawPointer?
 
+    @objc(numberWithBool:) public class func numberWithBoolC(_ v: Bool) -> NSNumber { return NSNumber(int64: v ? 1 : 0) }
+    @objc(numberWithInt:) public class func numberWithIntC(_ v: Int32) -> NSNumber { return NSNumber(int64: Int64(v)) }
+    @objc(numberWithInteger:) public class func numberWithIntegerC(_ v: Int) -> NSNumber { return NSNumber(int64: Int64(v)) }
+    @objc(numberWithLong:) public class func numberWithLongC(_ v: Int) -> NSNumber { return NSNumber(int64: Int64(v)) }
+    @objc(numberWithLongLong:) public class func numberWithLongLongC(_ v: Int64) -> NSNumber { return NSNumber(int64: v) }
+    @objc(numberWithFloat:) public class func numberWithFloatC(_ v: Float) -> NSNumber { return NSNumber(double: Double(v)) }
+    @objc(numberWithDouble:) public class func numberWithDoubleC(_ v: Double) -> NSNumber { return NSNumber(double: v) }
+    @objc(numberWithUnsignedInt:) public class func numberWithUnsignedIntC(_ v: UInt32) -> NSNumber { return NSNumber(int64: Int64(v)) }
+    @objc(numberWithUnsignedInteger:) public class func numberWithUnsignedIntegerC(_ v: UInt) -> NSNumber { return NSNumber(int64: Int64(v)) }
     @objc public init(int64 value: Int64) {
         super.init()
         var v = value
@@ -293,6 +338,26 @@ public class NSArray: NSObject {
         cf = CFArrayCreateMutable(nil, 0, nil)
     }
 
+    @objc(array) public class func arrayC() -> NSArray { return NSArray() }
+    @objc(arrayWithCapacity:) public class func arrayWithCapacityC(_ n: Int) -> NSArray { return NSArray() }
+    @objc(arrayWithArray:) public class func arrayWithArrayC(_ a: NSArray) -> NSArray {
+        let out = NSArray()
+        for i in 0..<a.count() { if let o = a.objectAt(i) { out.addObject(o) } }
+        return out
+    }
+    @objc(arrayWithObject:) public class func arrayWithObjectC(_ o: NSObject) -> NSArray { let a = NSArray(); a.addObject(o); return a }
+    @objc(arrayWithObjects:count:) public class func arrayWithObjectsC(_ objs: UnsafeMutablePointer<UnsafeMutableRawPointer?>?, _ count: Int) -> NSArray {
+        let a = NSArray()
+        if let objs {
+            for i in 0..<count {
+                if let p = objs[i] {
+                    let o = Unmanaged<NSObject>.fromOpaque(p).takeUnretainedValue()
+                    a.addObject(o)
+                }
+            }
+        }
+        return a
+    }
     @objc public func count() -> Int { CFArrayGetCount(cf) + extras.count }
     @objc public func addString(_ s: NSString) {
         registerCFWrapper(s.cfValue(), s)
@@ -322,6 +387,7 @@ public class NSArray: NSObject {
         }
         else { extras.append(obj) }
     }
+    @objc public func objectAtIndexedSubscript(_ i: Int) -> NSObject? { return objectAt(i) }
     @objc public func objectAt(_ i: Int) -> NSObject? {
         let cfCount = CFArrayGetCount(cf)
         if i >= cfCount {
@@ -393,6 +459,10 @@ public class NSDictionary: NSObject {
             let v = obj as! NSData; registerCFWrapper(v.cfValue(), v); CFDictionarySetValue(cf, key.cfValue(), v.cfValue())
         }
         else if let k = key.utf8String { extras[String(cString: k)] = obj }
+    }
+    @objc public func objectForKeyedSubscript(_ key: NSString) -> NSObject? { return objectForKey(key) }
+    @objc public func setObject(_ obj: NSObject?, forKeyedSubscript key: NSString) {
+        if let obj { setObject(obj, forKey: key) }
     }
     @objc public func objectForKey(_ key: NSString) -> NSObject? {
         if let p = CFDictionaryGetValue(cf, key.cfValue()) { return wrapCF(p) }
@@ -516,6 +586,23 @@ public class NSURL: NSObject {
     init(rawCF: UnsafeRawPointer?) {
         super.init()
         cf = rawCF
+    }
+    @objc(fileURLWithPath:)
+    public class func fileURLWithPath(_ s: UnsafePointer<CChar>?) -> NSURL {
+        return NSURL(filePath: s)
+    }
+    @objc(fileURLWithPath:isDirectory:)
+    public class func fileURLWithPath(_ s: UnsafePointer<CChar>?, isDirectory: Bool) -> NSURL {
+        return NSURL(filePath: s)
+    }
+    @objc(initWithFileURL:)
+    public convenience init(fileURL: NSURL) {
+        self.init(rawCF: fileURL.cf)
+    }
+    @objc(initWithString:)
+    public convenience init?(stringC: UnsafePointer<CChar>?) {
+        guard let stringC else { return nil }
+        self.init(string: String(cString: stringC))
     }
     @objc(urlWithString:)
     public class func urlWithString(_ s: UnsafePointer<CChar>?) -> NSURL? {
@@ -2468,6 +2555,8 @@ public func dw_foundation_json_dict_strfield(_ d: UnsafeRawPointer?, _ key: Unsa
 @objc(NSMutableArray)
 public class NSMutableArray: NSArray {
     @objc public override init() { super.init() }
+    @objc public override class func arrayC() -> NSArray { return NSMutableArray() }
+    @objc public override class func arrayWithCapacityC(_ n: Int) -> NSArray { return NSMutableArray() }
     @objc public override init?(coder: NSCoder) { super.init(coder: coder) }
     public override subscript(idx: Int) -> Any {
         get { return objectAt(idx) as Any }
@@ -2480,6 +2569,8 @@ public class NSMutableArray: NSArray {
 @objc(NSMutableDictionary)
 public class NSMutableDictionary: NSDictionary {
     @objc public override init() { super.init() }
+    @objc(dictionary) public class func dictionaryC() -> NSMutableDictionary { return NSMutableDictionary() }
+    @objc(dictionaryWithCapacity:) public class func dictionaryWithCapacityC(_ n: Int) -> NSMutableDictionary { return NSMutableDictionary() }
     @objc public override init?(coder: NSCoder) { super.init(coder: coder) }
     public convenience init?(contentsOfURL url: URL) { self.init(coder: NSCoder()) }
 }
@@ -4842,14 +4933,39 @@ func _pResolveKey(_ path: [String], _ obj: AnyObject?) -> _PVal {
         let key = path[0]
         let sel = key + "\0"
         let p = Unmanaged.passUnretained(obj).toOpaque()
-        let r = sel.withCString { s in dw_objc_msg0(UnsafeRawPointer(p), s) }
-        if r != nil { return _pFromObj(Unmanaged<AnyObject>.fromOpaque(UnsafeRawPointer(r)!).takeUnretainedValue()) }
+        // Try the KVC `valueForKey:` first (covers NSManagedObject attributes
+        // and declared properties); fall back to a zero-arg getter.
+        if _responds(obj, "valueForKey:") {
+            let keyObj = NSString(utf8String: key + "\0")
+            if let v = _sendSelector(obj, "valueForKey:", keyObj) {
+                let val = Unmanaged<AnyObject>.fromOpaque(v).takeUnretainedValue()
+                let pv = _pFromObj(val)
+                if case .null = pv {} else { return pv }
+            }
+        }
+        if _responds(obj, key) {
+            let r = sel.withCString { s in dw_objc_msg0(UnsafeRawPointer(p), s) }
+            if r != nil { return _pFromObj(Unmanaged<AnyObject>.fromOpaque(UnsafeRawPointer(r)!).takeUnretainedValue()) }
+        }
+        if _responds(obj, "valueForKey:") {
+            let keyObj = NSString(utf8String: key + "\0")
+            if let v = _sendSelector(obj, "valueForKey:", keyObj) {
+                return _pFromObj(Unmanaged<AnyObject>.fromOpaque(v).takeUnretainedValue())
+            }
+        }
     }
     return .null
 }
 
 func _pFromObj(_ o: AnyObject?) -> _PVal {
     guard let o else { return .null }
+    let rawO = UnsafeRawPointer(Unmanaged.passUnretained(o).toOpaque())
+    if dw_objc_isKindOf(rawO, "NSConstantString") {
+        let p = rawO.assumingMemoryBound(to: UInt8.self).advanced(by: 16)
+        let cstr = p.withMemoryRebound(to: UnsafePointer<CChar>?.self, capacity: 1) { $0.pointee }
+        if let cstr { return .string(String(cString: cstr)) }
+        return .null
+    }
     if let s = o as? NSString { return .string(String(cString: s.utf8String!)) }
     if let n = o as? NSNumber {
         if n.isFloat() != 0 { return .double(n.doubleValue) }
@@ -5104,10 +5220,78 @@ public class NSPredicate: NSObject {
         return p
     }
 
-    /// `predicateWithFormat:` with a C format string and no arguments.
+    /// `predicateWithFormat:` with an NSString format and no arguments.
     @objc(predicateWithFormat:)
     public class func predicateWithFormatC(_ fmt: UnsafePointer<CChar>?) -> NSPredicate {
-        return predicateWithFormat(fmt == nil ? "TRUEPREDICATE" : String(cString: fmt!), args: [])
+        // ObjC callers pass an NSString*; constant strings have a different
+        // layout, so read the UTF8 pointer out of the object directly.
+        if let fmt {
+            let raw = UnsafeRawPointer(fmt)
+            if dw_objc_isKindOf(raw, "NSConstantString") {
+                let cstr = raw.advanced(by: 16).assumingMemoryBound(to: UnsafePointer<CChar>?.self).pointee
+                return predicateWithFormat(cstr.map { String(cString: $0) } ?? "TRUEPREDICATE", args: [])
+            }
+            if dw_objc_isKindOf(raw, "NSString") {
+                let o = Unmanaged<NSObject>.fromOpaque(raw).takeUnretainedValue()
+                if let s = o as? NSString, let c = s.utf8String {
+                    return predicateWithFormat(String(cString: c), args: [])
+                }
+            }
+            return predicateWithFormat(String(cString: fmt), args: [])
+        }
+        return predicateWithFormat("TRUEPREDICATE", args: [])
+    }
+
+    /// `predicateWithFormat:argumentArray:` — ObjC callers pass varargs as an array.
+    @objc(predicateWithFormat:argumentArray:)
+    public class func predicateWithFormatArgs(_ fmt: UnsafePointer<CChar>?, _ args: NSArray?) -> NSPredicate {
+        var fmtStr = "TRUEPREDICATE"
+        if let fmt {
+            let raw = UnsafeRawPointer(fmt)
+            if dw_objc_isKindOf(raw, "NSConstantString") {
+                let cstr = raw.advanced(by: 16).assumingMemoryBound(to: UnsafePointer<CChar>?.self).pointee
+                fmtStr = cstr.map { String(cString: $0) } ?? fmtStr
+            } else if dw_objc_isKindOf(raw, "NSString") {
+                let o = Unmanaged<NSObject>.fromOpaque(raw).takeUnretainedValue()
+                if let os = o as? NSString, let c = os.utf8String { fmtStr = String(cString: c) }
+            } else {
+                fmtStr = String(cString: fmt)
+            }
+        }
+        let s = fmtStr
+        var vals: [_PVal] = []
+        if let args {
+            for i in 0..<args.count() {
+                if let o = args.objectAt(i) { vals.append(_pFromObj(o)) }
+            }
+        }
+        var out = ""
+        var vi = 0
+        var idx = s.startIndex
+        while idx < s.endIndex {
+            if s[idx] == "%" {
+                let next = s.index(after: idx)
+                if next < s.endIndex {
+                    let c = s[next]
+                    if c == "@" || c == "d" || c == "i" || c == "f" || c == "s" {
+                        if vi < vals.count {
+                            switch vals[vi] {
+                            case .string(let x): out += "\"\(x)\""
+                            case .double(let x): out += "\(x)"
+                            case .int(let x): out += "\(x)"
+                            default: out += "nil"
+                            }
+                        } else { out += "nil" }
+                        vi += 1
+                        idx = s.index(after: next)
+                        continue
+                    }
+                }
+            }
+            out.append(s[idx])
+            idx = s.index(after: idx)
+        }
+        return predicateWithFormat(out, args: vals)
     }
 
     @objc public func evaluateWithObject(_ obj: NSObject?) -> Int32 {
@@ -8983,6 +9167,58 @@ extension Data {
     public func write(toFile path: String) throws {
         try write(to: URL(fileURLWithPath: path))
     }
+}
+
+extension NSArray {
+    @objc public func containsObject(_ o: NSObject) -> Int32 {
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(o).toOpaque())
+        for i in 0..<count() {
+            guard let x = objectAt(i) else { continue }
+            if x === o { return 1 }
+            if dw_objc_isKindOf(UnsafeRawPointer(Unmanaged.passUnretained(x).toOpaque()), "NSString") && dw_objc_isKindOf(raw, "NSString") {
+                if (x as! NSString).isEqual(raw) != 0 { return 1 }
+            }
+        }
+        return 0
+    }
+}
+
+private var _dwEnumMutations: UInt = 0
+extension NSArray {
+    @objc(countByEnumeratingWithState:objects:count:)
+    public func countByEnumeratingWithState(_ state: UnsafeMutablePointer<UInt>, objects buffer: UnsafeMutablePointer<UnsafeMutableRawPointer?>, count len: Int) -> Int {
+        let n = count()
+        var off = Int(state.pointee)
+        if off >= n { return 0 }
+        var k = 0
+        while off < n && k < len {
+            if let o = objectAt(off) {
+                buffer[k] = Unmanaged.passUnretained(o).toOpaque()
+            } else {
+                buffer[k] = nil
+            }
+            k += 1; off += 1
+        }
+        state.pointee = UInt(off)
+        let raw = UnsafeMutableRawPointer(state).assumingMemoryBound(to: UInt.self)
+        raw[1] = UInt(bitPattern: UnsafeMutableRawPointer(buffer))
+        raw[2] = UInt(bitPattern: UnsafeMutableRawPointer(&_dwEnumMutations))
+        return k
+    }
+}
+
+extension NSDictionary {
+    @objc(countByEnumeratingWithState:objects:count:)
+    public func countByEnumeratingWithState(_ state: UnsafeMutablePointer<UInt>, objects buffer: UnsafeMutablePointer<UnsafeMutableRawPointer?>, count len: Int) -> Int {
+        let keys = allKeysArray()
+        return keys.countByEnumeratingWithState(state, objects: buffer, count: len)
+    }
+}
+
+extension NSArray {
+    @objc(firstObject) public func firstObjectC() -> NSObject? { return objectAt(0) }
+    @objc(lastObject) public func lastObjectC() -> NSObject? { let n = count(); return n > 0 ? objectAt(n - 1) : nil }
+    @objc public func objectAtIndexC(_ i: Int) -> NSObject? { return objectAt(i) }
 }
 
 extension NSArray {

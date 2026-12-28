@@ -1,0 +1,314 @@
+// P28.2: PNG decode/encode helpers for ImageIO (self-contained inflate/deflate).
+#include <stdint.h>
+#include <stddef.h>
+#include <string.h>
+#include <stdlib.h>
+
+void dw_free(void *p) { free(p); }
+
+// ---- inflate (RFC 1951) ----
+typedef struct { const uint8_t *in; size_t len, bitpos; } BS;
+static int bs_bit(BS *b) { if (b->bitpos >= b->len * 8) return 0; int v = (b->in[b->bitpos >> 3] >> (b->bitpos & 7)) & 1; b->bitpos++; return v; }
+static int bs_bits(BS *b, int n) { int v = 0; for (int i = 0; i < n; i++) v |= bs_bit(b) << i; return v; }
+typedef struct { int sym, len; } Huff;
+static int huff_build(const int *lengths, int n, Huff *tab, int *maxlen) {
+    int count[16] = {0}, ml = 0;
+    for (int i = 0; i < n; i++) { if (lengths[i] > 15) return -1; if (lengths[i]) { count[lengths[i]]++; if (lengths[i] > ml) ml = lengths[i]; } }
+    int code[16] = {0}, next[16] = {0};
+    for (int l = 1; l <= ml; l++) { code[l] = (code[l-1] + count[l-1]) << 1; next[l] = code[l]; }
+    int t = 0;
+    for (int i = 0; i < n; i++) if (lengths[i]) { tab[t].sym = i; tab[t].len = lengths[i]; t++; }
+    // store codes in sorted-by-length order; decode via canonical codes
+    int idx = 0;
+    for (int l = 1; l <= ml; l++) for (int i = 0; i < n; i++) if (lengths[i] == l) { tab[idx].sym = i; tab[idx].len = l; idx++; }
+    *maxlen = ml;
+    return 0;
+}
+static int huff_decode(BS *b, Huff *tab, int n, int *lengths, int maxlen) {
+    int code = 0;
+    int count[16] = {0}, first[16] = {0}, index[16] = {0}, offs[16] = {0};
+    for (int i = 0; i < n; i++) if (lengths[i]) count[lengths[i]]++;
+    int c = 0, idx = 0;
+    for (int l = 1; l <= maxlen; l++) { c = (c + count[l-1]) << 1; first[l] = c; offs[l] = idx; idx += count[l]; }
+    for (int l = 1; l <= maxlen; l++) {
+        code = (code << 1) | bs_bit(b);
+        if (code - first[l] < count[l] && code >= first[l]) {
+            int i = offs[l] + (code - first[l]);
+            return tab[i].sym;
+        }
+    }
+    return -1;
+}
+static uint8_t *inflate_raw(const uint8_t *in, size_t inlen, size_t *outlen) {
+    BS b = { in, inlen, 0 };
+    size_t cap = 65536, len = 0;
+    uint8_t *out = (uint8_t*)malloc(cap);
+    if (!out) return NULL;
+    int final = 0;
+    while (!final) {
+        final = bs_bit(&b);
+        int type = bs_bits(&b, 2);
+        if (type == 0) {
+            b.bitpos = (b.bitpos + 7) & ~7u;
+            size_t p = b.bitpos >> 3;
+            if (p + 4 > inlen) break;
+            uint16_t l = in[p] | (in[p+1] << 8);
+            p += 4;
+            if (len + l > cap) { cap = (len + l) * 2; out = (uint8_t*)realloc(out, cap); }
+            if (p + l > inlen) l = inlen - p;
+            memcpy(out + len, in + p, l); len += l; b.bitpos = (p + l) * 8;
+        } else {
+            int nlit = type == 1 ? 288 : 0, ndist = type == 1 ? 32 : 0;
+            int ll[288], dl[32], maxll = 0, maxdl = 0;
+            Huff ltab[288], dtab[32];
+            if (type == 1) {
+                for (int i = 0; i < 144; i++) ll[i] = 8;
+                for (int i = 144; i < 256; i++) ll[i] = 9;
+                for (int i = 256; i < 280; i++) ll[i] = 7;
+                for (int i = 280; i < 288; i++) ll[i] = 8;
+                for (int i = 0; i < 32; i++) dl[i] = 5;
+            } else {
+                int hlit = bs_bits(&b, 5) + 257, hdist = bs_bits(&b, 5) + 1, hclen = bs_bits(&b, 4) + 4;
+                static const int order[19] = {16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15};
+                int cl[19] = {0};
+                for (int i = 0; i < hclen; i++) cl[order[i]] = bs_bits(&b, 3);
+                int maxcl = 0; for (int i = 0; i < 19; i++) if (cl[i] > maxcl) maxcl = cl[i];
+                Huff cltab[19];
+                huff_build(cl, 19, cltab, &maxcl);
+                int lengths[320] = {0};
+                int idx = 0, total = hlit + hdist;
+                while (idx < total) {
+                    int s = huff_decode(&b, cltab, 19, cl, maxcl);
+                    if (s < 0) break;
+                    if (s < 16) lengths[idx++] = s;
+                    else if (s == 16) { int rep = bs_bits(&b, 2) + 3; int prev = idx ? lengths[idx-1] : 0; while (rep-- > 0 && idx < total) lengths[idx++] = prev; }
+                    else if (s == 17) { int rep = bs_bits(&b, 3) + 3; while (rep-- > 0 && idx < total) lengths[idx++] = 0; }
+                    else { int rep = bs_bits(&b, 7) + 11; while (rep-- > 0 && idx < total) lengths[idx++] = 0; }
+                }
+                nlit = hlit; ndist = hdist;
+                for (int i = 0; i < nlit; i++) ll[i] = lengths[i];
+                for (int i = 0; i < ndist; i++) dl[i] = lengths[nlit + i];
+                huff_build(ll, nlit, ltab, &maxll);
+                huff_build(dl, ndist, dtab, &maxdl);
+            }
+            if (type == 1) { huff_build(ll, 288, ltab, &maxll); huff_build(dl, 32, dtab, &maxdl); }
+            static const int lbase[29] = {3,4,5,6,7,8,9,10,11,13,15,17,19,23,27,31,35,43,51,59,67,83,99,115,131,163,195,227,258};
+            static const int lext[29] = {0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0};
+            static const int dbase[30] = {1,2,3,4,5,7,9,13,17,25,33,49,65,97,129,193,257,385,513,769,1025,1537,2049,3073,4097,6145,8193,12289,16385,24577};
+            static const int dext[30] = {0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13};
+            for (;;) {
+                int s = huff_decode(&b, ltab, nlit, ll, maxll);
+                if (s < 0) break;
+                if (s < 256) {
+                    if (len + 1 > cap) { cap *= 2; out = (uint8_t*)realloc(out, cap); }
+                    out[len++] = (uint8_t)s;
+                } else if (s == 256) break;
+                else {
+                    int li = s - 257; if (li >= 29) break;
+                    int l = lbase[li] + bs_bits(&b, lext[li]);
+                    int ds = huff_decode(&b, dtab, ndist, dl, maxdl);
+                    if (ds < 0 || ds >= 30) break;
+                    int dist = dbase[ds] + bs_bits(&b, dext[ds]);
+                    if (dist > (int)len) break;
+                    if (len + l > cap) { cap = (len + l) * 2; out = (uint8_t*)realloc(out, cap); }
+                    for (int i = 0; i < l; i++) { out[len] = out[len - dist]; len++; }
+                }
+            }
+        }
+    }
+    *outlen = len;
+    return out;
+}
+
+// ---- PNG decode to RGBA8 ----
+uint8_t *dw_png_decode_rgba(const uint8_t *data, int len, int *outW, int *outH, int *outLen) {
+    if (len < 33) return NULL;
+    int w = 0, h = 0, bitdepth = 0, ctype = 0;
+    size_t idat_cap = 65536, idat_len = 0;
+    uint8_t *idat = (uint8_t*)malloc(idat_cap);
+    if (!idat) return NULL;
+    size_t p = 8;
+    while (p + 8 <= (size_t)len) {
+        uint32_t clen = ((uint32_t)data[p] << 24) | ((uint32_t)data[p+1] << 16) | ((uint32_t)data[p+2] << 8) | data[p+3];
+        const uint8_t *type = data + p + 4;
+        if (p + 12 + clen > (size_t)len) break;
+        const uint8_t *cd = data + p + 8;
+        if (!memcmp(type, "IHDR", 4)) {
+            w = ((int)cd[0] << 24) | ((int)cd[1] << 16) | ((int)cd[2] << 8) | cd[3];
+            h = ((int)cd[4] << 24) | ((int)cd[5] << 16) | ((int)cd[6] << 8) | cd[7];
+            bitdepth = cd[8]; ctype = cd[9];
+        } else if (!memcmp(type, "IDAT", 4)) {
+            if (idat_len + clen > idat_cap) { idat_cap = (idat_len + clen) * 2; idat = (uint8_t*)realloc(idat, idat_cap); }
+            memcpy(idat + idat_len, cd, clen); idat_len += clen;
+        } else if (!memcmp(type, "IEND", 4)) break;
+        p += 12 + clen;
+    }
+    if (w <= 0 || h <= 0 || bitdepth != 8) { free(idat); return NULL; }
+    int ch = ctype == 6 ? 4 : ctype == 2 ? 3 : ctype == 0 ? 1 : ctype == 4 ? 2 : 0;
+    if (!ch) { free(idat); return NULL; }
+    size_t rawlen = 0;
+    uint8_t *raw = inflate_raw(idat, idat_len, &rawlen);
+    free(idat);
+    if (!raw) return NULL;
+    int stride = w * ch;
+    if (rawlen < (size_t)(stride + 1) * h) { free(raw); return NULL; }
+    uint8_t *rgba = (uint8_t*)malloc((size_t)w * h * 4);
+    uint8_t *prev = (uint8_t*)calloc(stride, 1), *cur = (uint8_t*)malloc(stride);
+    for (int y = 0; y < h; y++) {
+        const uint8_t *row = raw + (size_t)y * (stride + 1);
+        int f = row[0];
+        const uint8_t *src = row + 1;
+        for (int x = 0; x < stride; x++) {
+            int a = x >= ch ? cur[x - ch] : 0, b = prev[x], c = x >= ch ? prev[x - ch] : 0;
+            int v = src[x];
+            if (f == 1) v += a;
+            else if (f == 2) v += b;
+            else if (f == 3) v += (a + b) / 2;
+            else if (f == 4) { int pp = a + b - c, pa = abs(pp - a), pb = abs(pp - b), pc = abs(pp - c); v += (pa <= pb && pa <= pc) ? a : (pb <= pc ? b : c); }
+            cur[x] = (uint8_t)v;
+        }
+        for (int x = 0; x < w; x++) {
+            uint8_t *o = rgba + ((size_t)y * w + x) * 4;
+            if (ch == 4) { memcpy(o, cur + x * 4, 4); }
+            else if (ch == 3) { o[0] = cur[x*3]; o[1] = cur[x*3+1]; o[2] = cur[x*3+2]; o[3] = 255; }
+            else if (ch == 2) { o[0] = o[1] = o[2] = cur[x*2]; o[3] = cur[x*2+1]; }
+            else { o[0] = o[1] = o[2] = cur[x]; o[3] = 255; }
+        }
+        uint8_t *t = prev; prev = cur; cur = t;
+    }
+    free(prev); free(cur); free(raw);
+    *outW = w; *outH = h; *outLen = w * h * 4;
+    return rgba;
+}
+
+// ---- PNG encode RGBA8 (stored deflate blocks) ----
+static uint32_t crc32_buf(const uint8_t *d, size_t n) {
+    uint32_t c = 0xFFFFFFFFu;
+    for (size_t i = 0; i < n; i++) { c ^= d[i]; for (int k = 0; k < 8; k++) c = (c & 1) ? (c >> 1) ^ 0xEDB88320u : c >> 1; }
+    return c ^ 0xFFFFFFFFu;
+}
+static void put32(uint8_t *p, uint32_t v) { p[0] = v >> 24; p[1] = v >> 16; p[2] = v >> 8; p[3] = v; }
+static void chunk(uint8_t *out, size_t *pos, const char *type, const uint8_t *data, size_t n) {
+    put32(out + *pos, (uint32_t)n); memcpy(out + *pos + 4, type, 4);
+    if (n) memcpy(out + *pos + 8, data, n);
+    uint32_t c = crc32_buf(out + *pos + 4, n + 4); put32(out + *pos + 8 + n, c);
+    *pos += 12 + n;
+}
+uint8_t *dw_png_encode_rgba(const uint8_t *rgba, int w, int h, int *outLen) {
+    if (w <= 0 || h <= 0) return NULL;
+    size_t stride = (size_t)w * 4 + 1;
+    size_t rawlen = stride * h;
+    uint8_t *raw = (uint8_t*)malloc(rawlen);
+    for (int y = 0; y < h; y++) { raw[(size_t)y * stride] = 0; memcpy(raw + (size_t)y * stride + 1, rgba + (size_t)y * w * 4, (size_t)w * 4); }
+    size_t nblocks = (rawlen + 65534) / 65535;
+    size_t zlen = 2 + rawlen + nblocks * 5 + 4;
+    uint8_t *z = (uint8_t*)malloc(zlen);
+    size_t zp = 0; z[zp++] = 0x78; z[zp++] = 0x01;
+    size_t off = 0;
+    while (off < rawlen) {
+        size_t n = rawlen - off; if (n > 65535) n = 65535;
+        z[zp++] = (off + n >= rawlen) ? 1 : 0;
+        z[zp++] = (uint8_t)(n & 0xff); z[zp++] = (uint8_t)(n >> 8);
+        z[zp++] = (uint8_t)(~n & 0xff); z[zp++] = (uint8_t)((~n >> 8) & 0xff);
+        memcpy(z + zp, raw + off, n); zp += n; off += n;
+    }
+    uint32_t a = 1, b = 0;
+    for (size_t i = 0; i < rawlen; i++) { a = (a + raw[i]) % 65521; b = (b + a) % 65521; }
+    put32(z + zp, (b << 16) | a); zp += 4;
+    free(raw);
+    uint8_t *out = (uint8_t*)malloc(zp + 64 + 13 + 25);
+    size_t pos = 0;
+    static const uint8_t sig[8] = {0x89,'P','N','G',0x0d,0x0a,0x1a,0x0a};
+    memcpy(out, sig, 8); pos = 8;
+    uint8_t ihdr[13];
+    put32(ihdr, w); put32(ihdr + 4, h); ihdr[8] = 8; ihdr[9] = 6; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
+    chunk(out, &pos, "IHDR", ihdr, 13);
+    chunk(out, &pos, "IDAT", z, zp);
+    chunk(out, &pos, "IEND", NULL, 0);
+    free(z);
+    *outLen = (int)pos;
+    return out;
+}
+
+
+// ---- CGImage handle + C ABI surface ----
+typedef struct DWImage { int w, h; uint8_t *rgba; } DWImage;
+typedef struct DWImageSource { uint8_t *data; size_t len; } DWImageSource;
+typedef struct DWImageDest { uint8_t *data; size_t len, cap; int count; const void *out; } DWImageDest;
+
+typedef const void *CFTypeRef;
+typedef const void *CFDataRef;
+typedef const void *CFStringRef;
+typedef const void *CFURLRef;
+extern CFTypeRef CFRetain(CFTypeRef);
+extern void CFRelease(CFTypeRef);
+extern long CFDataGetLength(CFDataRef);
+extern const uint8_t *CFDataGetBytePtr(CFDataRef);
+extern void *CFDataCreateMutable(void *alloc, long cap);
+extern void CFDataAppendBytes(void *d, const uint8_t *b, long n);
+extern void *CFStringCreateWithCString(void *alloc, const char *s, uint32_t enc);
+extern int CFStringGetCString(CFStringRef s, char *buf, long n, uint32_t enc);
+
+void *CGImageSourceCreateWithData(CFDataRef data, void *options) {
+    if (!data) return NULL;
+    DWImageSource *s = (DWImageSource*)calloc(1, sizeof(DWImageSource));
+    long n = CFDataGetLength(data);
+    const uint8_t *b = CFDataGetBytePtr(data);
+    s->data = (uint8_t*)malloc(n > 0 ? n : 1);
+    if (n > 0 && b) memcpy(s->data, b, n);
+    s->len = (size_t)(n > 0 ? n : 0);
+    return s;
+}
+void *CGImageSourceCreateWithURL(CFURLRef url, void *options) { return NULL; }
+long CGImageSourceGetCount(void *src) { return src ? 1 : 0; }
+void *CGImageSourceGetType(void *src) { return NULL; }
+int CGImageSourceGetStatus(void *src) { return src ? 0 : 4; }
+int CGImageSourceGetStatusAtIndex(void *src, long idx) { return src ? 0 : 4; }
+void *CGImageSourceCopyPropertiesAtIndex(void *src, long idx, void *options) { return NULL; }
+void *CGImageSourceCopyProperties(void *src, void *options) { return NULL; }
+void *CGImageSourceCreateImageAtIndex(void *src, long idx, void *options) {
+    DWImageSource *s = (DWImageSource*)src;
+    if (!s) return NULL;
+    int w = 0, h = 0, n = 0;
+    uint8_t *rgba = dw_png_decode_rgba(s->data, (int)s->len, &w, &h, &n);
+    if (!rgba) return NULL;
+    DWImage *img = (DWImage*)calloc(1, sizeof(DWImage));
+    img->w = w; img->h = h; img->rgba = rgba;
+    return img;
+}
+unsigned long CGImageSourceGetTypeID(void) { return 0x49494F53; }
+
+void *CGImageDestinationCreateWithData(CFDataRef data, CFStringRef type, long count, void *options) {
+    DWImageDest *d = (DWImageDest*)calloc(1, sizeof(DWImageDest));
+    d->count = (int)count; d->out = data;
+    return d;
+}
+void *CGImageDestinationCreateWithURL(CFURLRef url, CFStringRef type, long count, void *options) { return NULL; }
+void CGImageDestinationAddImage(void *dst, void *image, void *props) {
+    DWImageDest *d = (DWImageDest*)dst; DWImage *img = (DWImage*)image;
+    if (!d || !img) return;
+    int n = 0;
+    uint8_t *png = dw_png_encode_rgba(img->rgba, img->w, img->h, &n);
+    if (!png) return;
+    d->data = png; d->len = (size_t)n;
+}
+int CGImageDestinationFinalize(void *dst) {
+    DWImageDest *d = (DWImageDest*)dst;
+    if (!d || !d->data) return 0;
+    if (d->out) CFDataAppendBytes((void*)d->out, d->data, (long)d->len);
+    return 1;
+}
+unsigned long CGImageDestinationGetTypeID(void) { return 0x49494F44; }
+
+size_t CGImageGetWidth(void *img) { return img ? (size_t)((DWImage*)img)->w : 0; }
+size_t CGImageGetHeight(void *img) { return img ? (size_t)((DWImage*)img)->h : 0; }
+size_t CGImageGetBitsPerComponent(void *img) { return 8; }
+size_t CGImageGetBitsPerPixel(void *img) { return 32; }
+size_t CGImageGetBytesPerRow(void *img) { return img ? (size_t)((DWImage*)img)->w * 4 : 0; }
+void CGImageRelease(void *img) { if (img) { DWImage *i = (DWImage*)img; free(i->rgba); free(i); } }
+void *CGImageRetain(void *img) { return img; }
+
+void *dw_cfdata_create_mutable_empty(void) { return CFDataCreateMutable(NULL, 0); }
+void dw_cfdata_append_bytes(void *d, const uint8_t *b, long n) { CFDataAppendBytes(d, b, n); }
+long dw_cfdata_length(CFDataRef d) { return CFDataGetLength(d); }
+void *dw_cfstr_create(const char *s) { return CFStringCreateWithCString(NULL, s, 0x08000100); }

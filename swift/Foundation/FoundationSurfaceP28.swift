@@ -9437,12 +9437,21 @@ public extension Data {
     public func copyBytes<DestinationType>(to buffer: UnsafeMutableBufferPointer<DestinationType>, from range: Range<Data.Index>?) -> Int { fatalError() }
     public func enumerateBytes(_ block: (UnsafeBufferPointer<UInt8>, Data.Index, inout Bool) -> Void) { fatalError() }
     public init<SourceType>(buffer: UnsafeMutableBufferPointer<SourceType>) { fatalError() }
-    public init(bytes: ArraySlice<UInt8>) { fatalError() }
-    public init(bytes: UnsafeRawPointer, count: Int) { fatalError() }
-    public init(bytesNoCopy bytes: UnsafeMutableRawPointer, count: Int, deallocator: Data.Deallocator) { fatalError() }
-    public init(capacity: Int) { fatalError() }
-    public init(contentsOf url: URL, options: Data.ReadingOptions) throws { fatalError() }
-    public init(referencing reference: NSData) { fatalError() }
+    public init(bytes: ArraySlice<UInt8>) { self.init(Array(bytes)) }
+    public init(bytes: UnsafeRawPointer, count: Int) {
+        let b = [UInt8](UnsafeBufferPointer(start: bytes.assumingMemoryBound(to: UInt8.self), count: count))
+        self.init(b)
+    }
+    public init(bytesNoCopy bytes: UnsafeMutableRawPointer, count: Int, deallocator: Data.Deallocator) {
+        let b = [UInt8](UnsafeBufferPointer(start: bytes.assumingMemoryBound(to: UInt8.self), count: count))
+        self.init(b)
+    }
+    public init(capacity: Int) { self.init() }
+    public init(contentsOf url: URL, options: Data.ReadingOptions) throws {
+        guard let d = NSData(contentsOf: url) else { throw NSError(domain: "NSCocoaErrorDomain", code: 260, userInfo: nil) }
+        self.init(d)
+    }
+    public init(referencing reference: NSData) { self.init(reference) }
     public mutating func popFirst() -> Self.Element? { fatalError() }
     public func range(of dataToFind: Data, options: Data.SearchOptions, in range: Range<Data.Index>?) -> Range<Data.Index>? { fatalError() }
     public mutating func replaceSubrange(_ subrange: Range<Data.Index>, with bytes: UnsafeRawPointer, count cnt: Int) { fatalError() }

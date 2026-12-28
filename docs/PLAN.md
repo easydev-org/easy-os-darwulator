@@ -5262,6 +5262,32 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 
 Contacts/EventKit、StoreKit、PassKit、HealthKit、MusicKit、SceneKit/SpriteKit/MetalKit、CoreML/Vision、CoreBluetooth/IOBluetooth、GameKit、Matter、RealityFoundation、CreateML 等。
 
+
+### P28.2/P28.3 已完成（Tier-2 系统框架）
+
+**产物**：`swift/build_tier2.sh` 构建 36 个 Tier-2 框架 dylib（C/ObjC/Swift + 由 Apple SDK `.tbd` 生成的弱符号桩），全部复制到 `tests/tier2/`。`tests/tier2/run.sh` 作为门禁接入 `tests/run_all.sh`。
+
+| 框架 | 实现 | 门禁客户端 |
+|---|---|---|
+| Security | `SecItemAdd/CopyMatching/Update/Delete`（`/tmp/darwulator-keychain` 行式存储）、`kSec*` CFString 常量（`__attribute__((constructor))` 初始化） | `keychain.macho`：add=0 / find=0 / secret=s3cr3t / del=0 |
+| ImageIO | 自包含 DEFLATE/PNG 编解码 + `CGImageSourceCreateWithData/CreateImageAtIndex/GetCount` + `CGImageDestinationCreateWithData/AddImage/Finalize`（C 实现，输出回写 CFMutableData） | `imageio.macho`：decode=1 1x1 / encode=1 bytes=73 |
+| CFNetwork | `CFHTTPMessage` 请求/响应对象、`CFReadStream`（`dw_http_simple_get` 真实 TCP HTTP GET） | `cfnetwork.macho`：req=1 complete=1 / status=200 |
+| AVFoundation | `AVURLAsset` / `AVPlayerItem` / `AVPlayer` 状态机（play/pause/timeControlStatus），状态用 side table | `avfoundation.macho`：asset/item/player=1 playable=1 / rate 切换 |
+| WebKit | `WKWebView` / `WKWebViewConfiguration` / `WKWebsiteDataStore`（ObjC 实现）：`loadHTMLString:baseURL:` 解析 `<title>`、loading/progress 状态 | `webkit.macho`：title=Hello WebKit / loading=0 / progress=0 |
+| CoreData | `NSManagedObjectModel` / `NSEntityDescription` / `NSManagedObjectContext` / `NSManagedObject` / `NSFetchRequest`（ObjC 实现）：insert/save/fetch（NSPredicate 求值）/delete | `coredata.macho`：inserted=2 changes=1 / fetched=1 name=Alice age=30 / afterdel=1 |
+| 其余 30 个 | `.tbd` 弱符号桩 + 少量 C shim（CoreVideo/IOSurface/SystemConfiguration/IOKit/CoreServices/Network/AVFAudio/CoreImage/PDFKit/MapKit/CoreLocation/CoreAudio/AudioToolbox/MediaPlayer/SpriteKit/SceneKit/MetalKit/GameKit/StoreKit/HealthKit/MusicKit/Contacts/EventKit/PassKit/CoreBluetooth/CoreML/Vision/CoreMotion/AuthenticationServices） | 无（按需补真实行为） |
+
+**运行时修复（为让真实 ObjC/Swift 应用代码跑通）**：
+- loader：`__DATA,__mod_init_func` C 构造器执行；chained fixups 只对 weak 导入（`weak_import` / ordinal -3/-4）绑 0，flat-namespace（-2）未解析必须报错。
+- objc：`objc_msgSend` nil 接收者返回 0；`objc_msgSend`/`Super2` 恢复为 tail-jump（保留调用者栈帧，`@try/@catch` 栈展开可用）；`NSObject` 增加 `self`/`copy`/`mutableCopy`；新增 `_objc_setProperty_*`、`_objc_getProperty`、`_objc_copyStruct`、`_objc_enumerationMutation`、`_objc_retainAutoreleaseReturnValue`、`_objc_unsafeClaimAutoreleasedReturnValue`；`NSConstantString` 增加 `isEqualToString:`。
+- Foundation：`Data.init(bytes: UnsafeRawPointer, count:)` / `init(contentsOf:)` / `init(referencing:)`；`NSNumber numberWith*`、`NSArray array/arrayWithObjects:count:/arrayWithCapacity:`、`NSDictionary dictionary/objectForKeyedSubscript:/setObject:forKeyedSubscript:`、`NSString stringWithFormat:/stringWithCString:encoding:/isEqualToString:`、`NSArray containsObject:/firstObject/lastObject/countByEnumeratingWithState:`、`NSPredicate predicateWithFormat:argumentArray:`（NSString* 兼容）、KVC 键解析；常量字符串（NSConstantString）支持 `length/UTF8String/isEqual:/cfValue`。
+- libsystem：`__tlv_bootstrap`（保存 caller-saved 寄存器）、`__tlv_atexit`、Darwin libc/ctype/locale/fs/stdio shim、`_memset_pattern16`、`_strstr`、`dw_free`、`dw_http_simple_get`、`_snprintf_l/_sscanf_l/_asprintf_l/_swprintf` 变参跳板。
+- CoreFoundation：`kCFTypeDictionaryKeyCallBacks/ValueCallBacks/ArrayCallBacks`、`CFDataCreateMutable/AppendBytes/DeleteBytes`、dict 查找仅对 CF 对象做字符串比较。
+
+**门禁**：host 84/84、oracle 12/12、ABI/symbol/dual-run/layout/symleak/conformance 全 PASS（conformance TOTAL 100.0%，120,150/120,154）。
+
+**限制**：除上表 6 个框架外其余 Tier-2 为符号桩；AVFoundation/WebKit/CoreData 是状态机/对象模型，不含真实媒体解码、网页渲染与 SQLite 持久化；`NSConstantString` 的 `cfValue()` 每次新建 CFString。
+
 ### P28.5 执行顺序与验收
 
 1. P28.1（C++ 运行时 + TLS + loader + C++ 门禁）→ 纯 C++ 命令行工具跑通

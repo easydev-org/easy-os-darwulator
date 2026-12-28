@@ -535,9 +535,13 @@ pub fn apply_fixups_no_protect(
                             let ordinal = (raw & 0x00ff_ffff) as usize;
                             let addend = (((raw >> 24) & 0xff) as i64) << 56 >> 56;
                             let (lib_ord, weak, name) = imports.get(ordinal).ok_or_else(|| format!("bad import ordinal {ordinal}"))?;
+                            // Only weak imports (and weak/weak-lookup ordinals)
+                            // may bind to 0; flat-namespace (-2) / main-executable
+                            // (-1) ordinal bindings are NOT weak and must resolve.
+                            let is_weak_bind = *weak || *lib_ord == -3 || *lib_ord == -4;
                             let addr = match resolve(name) {
                                 Some(a) => a,
-                                None if *weak || *lib_ord < 0 => 0,
+                                None if is_weak_bind => 0,
                                 None => return Err(format!("unresolved symbol {name}")),
                             };
                             unsafe { loc.write((addr as i64 + addend) as u64); }
@@ -597,14 +601,30 @@ pub fn run_init_offsets(file: &[u8], m: &MachO, slide: u64) -> Result<usize, Str
     let _ = file;
     let mut count = 0usize;
     if let Some(sec) = m.section("__TEXT", "__init_offsets") {
-        if sec.size == 0 { return Ok(0); }
-        let n = (sec.size / 4) as usize;
-        for i in 0..n {
-            let off = unsafe { *((sec.addr + slide + (i as u64) * 4) as *const u32) } as u64;
-            if off == 0 { continue; }
-            let f: extern "C" fn() = unsafe { std::mem::transmute((m.base + slide + off) as *const ()) };
-            f();
-            count += 1;
+        if sec.size > 0 {
+            let n = (sec.size / 4) as usize;
+            for i in 0..n {
+                let off = unsafe { *((sec.addr + slide + (i as u64) * 4) as *const u32) } as u64;
+                if off == 0 { continue; }
+                let f: extern "C" fn() = unsafe { std::mem::transmute((m.base + slide + off) as *const ()) };
+                f();
+                count += 1;
+            }
+        }
+    }
+    // C/C++ static constructors live in __DATA,__mod_init_func (array of
+    // function pointers). Darwin's dyld runs them before dylib initializers.
+    for seg in ["__DATA", "__DATA_CONST"] {
+        if let Some(sec) = m.section(seg, "__mod_init_func") {
+            if sec.size == 0 { continue; }
+            let n = (sec.size / 8) as usize;
+            for i in 0..n {
+                let fp = unsafe { *((sec.addr + slide + (i as u64) * 8) as *const u64) };
+                if fp == 0 { continue; }
+                let f: extern "C" fn() = unsafe { std::mem::transmute(fp as *const ()) };
+                f();
+                count += 1;
+            }
         }
     }
     Ok(count)

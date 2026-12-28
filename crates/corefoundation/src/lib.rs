@@ -327,6 +327,7 @@ fn dict_find(o: &CfObj, key: *const c_void) -> Option<usize> {
     if let Obj::Dict { keys, .. } = &o.obj {
         for (i, &k) in keys.iter().enumerate() {
             if k == key { return Some(i); }
+            if !is_cfobject(k) || !is_cfobject(key) { continue; }
             if let (Some(a), Some(b)) = (cstr_key(k), cstr_key(key)) {
                 if a == b { return Some(i); }
             }
@@ -368,6 +369,7 @@ fn cstr_key(p: *const c_void) -> Option<Vec<u8>> { str_bytes(p) }
 fn dict_find_val(keys: &[*const c_void], key: *const c_void) -> Option<usize> {
     for (i, &k) in keys.iter().enumerate() {
         if k == key { return Some(i); }
+        if !is_cfobject(k) || !is_cfobject(key) { continue; }
         if let (Some(a), Some(b)) = (cstr_key(k), cstr_key(key)) { if a == b { return Some(i); } }
     }
     None
@@ -504,6 +506,9 @@ fn bool_obj(v: bool) -> *mut c_void { alloc_obj(CF_TYPE_BOOLEAN, Obj::Boolean(v)
 /// table points CFBooleanTrue at a pointer-to-pointer global.
 #[no_mangle] pub static mut kCFBooleanTrue: *const c_void = std::ptr::null();
 #[no_mangle] pub static mut kCFBooleanFalse: *const c_void = std::ptr::null();
+#[no_mangle] pub static kCFTypeDictionaryKeyCallBacks: [u64; 5] = [0; 5];
+#[no_mangle] pub static kCFTypeDictionaryValueCallBacks: [u64; 5] = [0; 5];
+#[no_mangle] pub static kCFTypeArrayCallBacks: [u64; 5] = [0; 5];
 
 #[no_mangle] pub extern "C" fn CFBooleanInit() {
     unsafe {
@@ -528,6 +533,28 @@ pub fn init() { CFBooleanInit(); CFNullInit(); runloop::init(); }
     alloc_obj(CF_TYPE_DATA, Obj::Data(v))
 }
 
+#[no_mangle] pub extern "C" fn CFDataCreateMutable(_alloc: *const c_void, _cap: isize) -> *mut c_void {
+    alloc_obj(CF_TYPE_DATA, Obj::Data(Vec::new()))
+}
+#[no_mangle] pub extern "C" fn CFDataAppendBytes(d: *const c_void, bytes: *const u8, len: isize) {
+    let Some(m) = (unsafe { (d as *mut CfObj).as_mut() }) else { return; };
+    if let Obj::Data(v) = &mut m.obj {
+        if !bytes.is_null() && len > 0 {
+            v.extend_from_slice(unsafe { std::slice::from_raw_parts(bytes, len as usize) });
+        }
+    }
+}
+#[no_mangle] pub extern "C" fn CFDataDeleteBytes(d: *const c_void, range: [isize; 2]) {
+    let Some(m) = (unsafe { (d as *mut CfObj).as_mut() }) else { return; };
+    if let Obj::Data(v) = &mut m.obj {
+        let start = range[0].max(0) as usize;
+        let len = range[1].max(0) as usize;
+        if start < v.len() {
+            let end = (start + len).min(v.len());
+            v.drain(start..end);
+        }
+    }
+}
 #[no_mangle] pub extern "C" fn CFDataGetLength(d: *const c_void) -> isize {
     match unsafe { obj_of(d) } { Some(o) => match &o.obj { Obj::Data(v) => v.len() as isize, _ => 0 }, None => 0 }
 }
@@ -720,11 +747,15 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         CFDictionaryRemoveAllValues, CFDictionaryGetKeysAndValues,
         CFNumberCreate, CFNumberGetValue, CFNumberGetByteSize, CFNumberIsFloatType,
         CFBooleanInit, CFBooleanGetValue, CFNullInit,
-        CFDataCreate, CFDataGetLength, CFDataGetBytePtr, CFDataGetBytes,
+        CFDataCreate, CFDataCreateMutable, CFDataAppendBytes, CFDataDeleteBytes, CFDataGetLength, CFDataGetBytePtr, CFDataGetBytes,
         CFEqual, CFHash, CFShow, CFShowStr, dw_cfstring_cstr,
         dw_cf_retain_cb, dw_cf_release_cb,
     );
     t.push(("_kCFBooleanTrue", &raw const kCFBooleanTrue as *const () as usize));
+    t.push(("_kCFBooleanFalse", &raw const kCFBooleanFalse as *const () as usize));
+    t.push(("_kCFTypeDictionaryKeyCallBacks", &raw const kCFTypeDictionaryKeyCallBacks as *const () as usize));
+    t.push(("_kCFTypeDictionaryValueCallBacks", &raw const kCFTypeDictionaryValueCallBacks as *const () as usize));
+    t.push(("_kCFTypeArrayCallBacks", &raw const kCFTypeArrayCallBacks as *const () as usize));
     t.push(("_kCFBooleanFalse", &raw const kCFBooleanFalse as *const () as usize));
     t.push(("_kCFNull", &raw const kCFNull as *const () as usize));
     t.extend(runloop::symbol_table());

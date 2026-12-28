@@ -595,5 +595,66 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("_stat", _stat as *const () as usize));
     t.push(("_fstat", _fstat as *const () as usize));
     t.push(("_lstat", _lstat as *const () as usize));
+    t.push(("_memset_pattern16", _memset_pattern16 as *const () as usize));
+    t.push(("_strstr", _strstr as *const () as usize));
+    t.push(("_dw_http_simple_get", dw_http_simple_get as *const () as usize));
+    t.push(("_dw_free", dw_free as *const () as usize));
     t
+}
+
+
+/// Minimal blocking HTTP GET used by CFNetwork's CFReadStream (host sockets).
+#[no_mangle]
+pub unsafe extern "C" fn dw_http_simple_get(url: *const u8, out_len: *mut usize) -> *mut u8 {
+    let Ok(u) = core::ffi::CStr::from_ptr(url as *const i8).to_str() else { return core::ptr::null_mut(); };
+    let u = u.strip_prefix("http://").unwrap_or(u);
+    let (hostport, path) = match u.find('/') { Some(i) => (&u[..i], &u[i..]), None => (u, "/") };
+    let (host, port) = match hostport.find(':') {
+        Some(i) => (&hostport[..i], hostport[i+1..].parse::<u16>().unwrap_or(80)),
+        None => (hostport, 80u16),
+    };
+    use std::io::{Read, Write};
+    let addr = format!("{host}:{port}");
+    let Ok(mut s) = std::net::TcpStream::connect(&addr) else { return core::ptr::null_mut(); };
+    let req = format!("GET {path} HTTP/1.0\r\nHost: {host}\r\nUser-Agent: darwulator\r\nConnection: close\r\n\r\n");
+    if s.write_all(req.as_bytes()).is_err() { return core::ptr::null_mut(); }
+    let mut buf = Vec::new();
+    if s.read_to_end(&mut buf).is_err() { return core::ptr::null_mut(); }
+    let body = match buf.windows(4).position(|w| w == b"\r\n\r\n") { Some(i) => &buf[i+4..], None => &buf[..] };
+    let p = malloc(body.len().max(1));
+    if p.is_null() { return core::ptr::null_mut(); }
+    core::ptr::copy_nonoverlapping(body.as_ptr(), p, body.len());
+    if !out_len.is_null() { *out_len = body.len(); }
+    p
+}
+
+
+/// Darwin `memset_pattern16(dst, pattern, len)` — repeat a 16-byte pattern.
+#[no_mangle]
+pub unsafe extern "C" fn _memset_pattern16(dst: *mut u8, pattern: *const u8, len: usize) {
+    if dst.is_null() || pattern.is_null() { return; }
+    let pat = core::slice::from_raw_parts(pattern, 16);
+    let mut i = 0usize;
+    while i < len {
+        let n = (len - i).min(16);
+        core::ptr::copy_nonoverlapping(pat.as_ptr(), dst.add(i), n);
+        i += 16;
+    }
+}
+
+/// Public free() for Swift/C shims that allocate via dw_fs_read_file etc.
+#[no_mangle]
+pub unsafe extern "C" fn dw_free(p: *mut u8) { if !p.is_null() { free(p); } }
+
+#[no_mangle]
+pub unsafe extern "C" fn _strstr(hay: *const u8, needle: *const u8) -> *mut u8 {
+    if hay.is_null() || needle.is_null() { return core::ptr::null_mut(); }
+    let h = core::ffi::CStr::from_ptr(hay as *const i8).to_bytes();
+    let n = core::ffi::CStr::from_ptr(needle as *const i8).to_bytes();
+    if n.is_empty() { return hay as *mut u8; }
+    if n.len() > h.len() { return core::ptr::null_mut(); }
+    for i in 0..=(h.len() - n.len()) {
+        if &h[i..i + n.len()] == n { return hay.add(i) as *mut u8; }
+    }
+    core::ptr::null_mut()
 }

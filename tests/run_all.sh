@@ -7,7 +7,7 @@ set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
 pass=0; fail=0
 for t in \
-  cxx/run.sh hello/run.sh hello/run_objc.sh hello/run_objc2.sh hello/run_objc3.sh \
+  cxx/run.sh tier2/run.sh hello/run.sh hello/run_objc.sh hello/run_objc2.sh hello/run_objc3.sh \
   hello/run_print.sh hello/run_rich.sh \
   hello/run_cf.sh hello/run_cf2.sh hello/run_cf3.sh hello/run_cf4.sh \
   hello/run_fmt.sh hello/run_plist.sh hello/run_objcmap.sh hello/run_objcdispatch.sh \

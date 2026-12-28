@@ -1668,6 +1668,33 @@ extern "C" fn cs_isEqual(self_: *mut u8, _sel: *const u8, other: *mut u8) -> i8 
         }
     }
 }
+extern "C" fn cs_isEqualToString(self_: *mut u8, _sel: *const u8, other: *mut u8) -> i8 {
+    if other.is_null() { return 0; }
+    unsafe {
+        let a = *(self_.add(16) as *const *const u8);
+        if a.is_null() { return 0; }
+        // other may be an NSConstantString or an NSString (whose UTF8String
+        // accessor is dispatched via the selector).
+        let isa = *(other as *const *const u8);
+        let _ = isa;
+        // Try other's UTF8String via direct call of its class's method.
+        let sel = b"UTF8String\0".as_ptr();
+        let imp = crate::dw_objc_lookup(*(other as *const *const crate::Class), sel);
+        if imp == 0 { return 0; }
+        let f: extern "C" fn(*mut u8, *const u8) -> *const u8 = core::mem::transmute(imp);
+        let b = f(other, sel);
+        if b.is_null() { return 0; }
+        let mut i = 0usize;
+        loop {
+            let x = *a.add(i);
+            let y = *b.add(i);
+            if x != y { return 0; }
+            if x == 0 { return 1; }
+            i += 1;
+            if i > 1 << 20 { return 0; }
+        }
+    }
+}
 extern "C" fn cs_new(_self: *const u8, _sel: *const u8) -> *mut u8 { core::ptr::null_mut() }
 
 fn cs_write_method(list: &mut [u8; CS_LIST_SIZE], i: usize, name: *const u8, types: *const u8, imp: usize) {
@@ -1692,7 +1719,7 @@ pub fn init_constant_string() {
         (*cs).meta_ro.instance_size = 40;
         (*cs).meta_ro.instance_start = 40;
         (*cs).meta_ro.name = (*cs).name.as_ptr();
-        let methods: [(&[u8], &[u8], usize); 9] = [
+        let methods: [(&[u8], &[u8], usize); 10] = [
             (b"length\0", b"Q16@0:8\0", cs_length as *const () as usize),
             (b"UTF8String\0", b"*16@0:8\0", cs_utf8 as *const () as usize),
             (b"class\0", b"#16@0:8\0", cs_class as *const () as usize),
@@ -1702,6 +1729,7 @@ pub fn init_constant_string() {
             (b"description\0", b"@16@0:8\0", cs_description as *const () as usize),
             (b"copy\0", b"@16@0:8\0", cs_copy as *const () as usize),
             (b"isEqual:\0", b"c24@0:8@16\0", cs_isEqual as *const () as usize),
+            (b"isEqualToString:\0", b"c24@0:8@16\0", cs_isEqualToString as *const () as usize),
         ];
         for (i, (n, t, imp)) in methods.iter().enumerate() {
             let dst = &mut (*cs).sel_names[i];

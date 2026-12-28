@@ -106,7 +106,7 @@ struct Method {
 
 // Methods: selector name, types, imp. Built at runtime in `objc_init` so the
 // static can be zero-initialized (no relocations in Rust statics).
-const NS_METHOD_CAP: usize = 16;
+const NS_METHOD_CAP: usize = 20;
 /// Raw method list: 8-byte header followed by `Method` entries (method_list_t
 /// requires the entries to be contiguous with the header).
 const NS_LIST_SIZE: usize = 8 + NS_METHOD_CAP * 24;
@@ -232,6 +232,9 @@ extern "C" fn ns_dealloc(self_: *mut u8, _sel: *const u8) {
 extern "C" fn ns_class(self_: *mut u8, _sel: *const u8) -> *const Class {
     unsafe { *(self_ as *const *const Class) }
 }
+extern "C" fn ns_self(self_: *mut u8, _sel: *const u8) -> *mut u8 { self_ }
+extern "C" fn ns_copy(self_: *mut u8, _sel: *const u8) -> *mut u8 { objc_retain(self_) }
+extern "C" fn ns_mutableCopy(self_: *mut u8, _sel: *const u8) -> *mut u8 { objc_retain(self_) }
 extern "C" fn ns_retain(self_: *mut u8, _sel: *const u8) -> *mut u8 {
     objc_retain(self_)
 }
@@ -286,7 +289,7 @@ pub fn objc_init() {
         (*ns).meta_ro.instance_start = 40;
         (*ns).meta_ro.name = (*ns).name.as_ptr();
 
-        let inst: [(&[u8], &[u8], usize); 9] = [
+        let inst: [(&[u8], &[u8], usize); 12] = [
             (b"init\0", b"@16@0:8\0", ns_init as *const () as usize),
             (b"dealloc\0", b"v16@0:8\0", ns_dealloc as *const () as usize),
             (b"class\0", b"#16@0:8\0", ns_class as *const () as usize),
@@ -296,10 +299,14 @@ pub fn objc_init() {
             (b"respondsToSelector:\0", b"c24@0:8:16\0", ns_responds as *const () as usize),
             (b"isKindOfClass:\0", b"c24@0:8#16\0", ns_isKindOf as *const () as usize),
             (b"alloc\0", b"@16@0:8\0", ns_alloc as *const () as usize),
+            (b"self\0", b"@16@0:8\0", ns_self as *const () as usize),
+            (b"copy\0", b"@16@0:8\0", ns_copy as *const () as usize),
+            (b"mutableCopy\0", b"@16@0:8\0", ns_mutableCopy as *const () as usize),
         ];
         // static type strings
-        static TYPES: [&[u8]; 9] = [b"@16@0:8\0", b"v16@0:8\0", b"#16@0:8\0", b"@16@0:8\0",
-            b"v16@0:8\0", b"@16@0:8\0", b"c24@0:8:16\0", b"c24@0:8#16\0", b"@16@0:8\0"];
+        static TYPES: [&[u8]; 12] = [b"@16@0:8\0", b"v16@0:8\0", b"#16@0:8\0", b"@16@0:8\0",
+            b"v16@0:8\0", b"@16@0:8\0", b"c24@0:8:16\0", b"c24@0:8#16\0", b"@16@0:8\0", b"@16@0:8\0",
+            b"@16@0:8\0", b"@16@0:8\0"];
         for i in 0..inst.len() {
             set_sel(&mut (*ns).sel_names[i], inst[i].0);
             let name_ptr = (*ns).sel_names[i].as_ptr();
@@ -308,13 +315,15 @@ pub fn objc_init() {
         set_method_count(&mut (*ns).method_list, inst.len() as u32);
         (*ns).ro.base_methods = (*ns).method_list.as_ptr() as *const MethodList;
 
-        // metaclass methods: class-level alloc/class
-        static MTYPES: [&[u8]; 2] = [b"@16@0:8\0", b"#16@0:8\0"];
-        set_sel(&mut (*ns).sel_names[9], b"alloc\0");
-        set_sel(&mut (*ns).sel_names[10], b"class\0");
-        write_method(&mut (*ns).meta_method_list, 0, (*ns).sel_names[9].as_ptr(), MTYPES[0].as_ptr(), ns_class_alloc as *const () as usize);
-        write_method(&mut (*ns).meta_method_list, 1, (*ns).sel_names[10].as_ptr(), MTYPES[1].as_ptr(), ns_class as *const () as usize);
-        set_method_count(&mut (*ns).meta_method_list, 2);
+        // metaclass methods: class-level alloc/class/self
+        static MTYPES: [&[u8]; 3] = [b"@16@0:8\0", b"#16@0:8\0", b"@16@0:8\0"];
+        set_sel(&mut (*ns).sel_names[12], b"alloc\0");
+        set_sel(&mut (*ns).sel_names[13], b"class\0");
+        set_sel(&mut (*ns).sel_names[14], b"self\0");
+        write_method(&mut (*ns).meta_method_list, 0, (*ns).sel_names[12].as_ptr(), MTYPES[0].as_ptr(), ns_class_alloc as *const () as usize);
+        write_method(&mut (*ns).meta_method_list, 1, (*ns).sel_names[13].as_ptr(), MTYPES[1].as_ptr(), ns_class as *const () as usize);
+        write_method(&mut (*ns).meta_method_list, 2, (*ns).sel_names[14].as_ptr(), MTYPES[2].as_ptr(), ns_self as *const () as usize);
+        set_method_count(&mut (*ns).meta_method_list, 3);
         (*ns).meta_ro.base_methods = (*ns).meta_method_list.as_ptr() as *const MethodList;
 
         (*cls).isa = meta;
@@ -413,6 +422,114 @@ unsafe fn cstr_eq(a: *const u8, b: *const u8) -> bool {
 }
 
 /// Look up `sel` starting at class `start` walking the superclass chain.
+static SWIFT_CLASS_INIT: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+
+/// Register libswiftCore's `swift_getInitializedObjCClass` so Swift @objc
+/// classes get their runtime metadata (field offsets) initialized.
+#[no_mangle]
+pub extern "C" fn dw_objc_set_swift_initializer(f: usize) {
+    SWIFT_CLASS_INIT.store(f, core::sync::atomic::Ordering::Relaxed);
+}
+
+core::arch::global_asm!(
+    ".text",
+    ".globl dw_objc_call_swift_meta",
+    "dw_objc_call_swift_meta:",
+    "push rbx",
+    "push rbp",
+    "push r12",
+    "push r13",
+    "push r14",
+    "push r15",
+    "sub rsp, 8",
+    "mov rax, rsi",           // function pointer
+    "mov r13, rdi",           // swiftself = metadata pointer
+    "call rax",
+    "add rsp, 8",
+    "pop r15",
+    "pop r14",
+    "pop r13",
+    "pop r12",
+    "pop rbp",
+    "pop rbx",
+    "ret",
+);
+
+extern "C" {
+    fn dw_objc_call_swift_meta(meta: *const Class, f: usize);
+}
+
+fn init_swift_class(cls: *const Class) {
+    let f = SWIFT_CLASS_INIT.load(core::sync::atomic::Ordering::Relaxed);
+    if f != 0 && !cls.is_null() {
+        unsafe { dw_objc_call_swift_meta(cls, f); }
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn dw_objc_init_swift_classes() {
+    unsafe {
+        if std::env::var("DW_OBJC_DEBUG").is_ok() { eprintln!("[objc] init_swift_classes f={:#x} count={}", SWIFT_CLASS_INIT.load(core::sync::atomic::Ordering::Relaxed), CLASS_COUNT); }
+        for i in 0..CLASS_COUNT {
+            let c = CLASS_PTRS[i];
+            if !c.is_null() && ((*c).data as usize & 2) != 0 {
+                init_swift_class(c);
+            }
+        }
+    }
+}
+
+
+// ---- property accessors (objc_setProperty / objc_getProperty) ------------
+// These are the runtime helpers clang emits for @property setters/getters
+// with custom behaviours (copy/retain/atomic). They live at an offset inside
+// the object; our object header is 8 bytes and ivar offsets are positive.
+#[no_mangle]
+pub unsafe extern "C" fn _objc_setProperty_nonatomic_copy(obj: *mut u8, _sel: *const u8, value: *mut u8, offset: isize) {
+    let slot = obj.offset(offset) as *mut *mut u8;
+    if !value.is_null() { objc_retain(value); }
+    let old = *slot;
+    *slot = value;
+    if !old.is_null() && old != value { objc_release(old); }
+}
+#[no_mangle]
+pub unsafe extern "C" fn _objc_setProperty_atomic_copy(obj: *mut u8, _sel: *const u8, value: *mut u8, offset: isize) {
+    _objc_setProperty_nonatomic_copy(obj, _sel, value, offset);
+}
+#[no_mangle]
+pub unsafe extern "C" fn _objc_setProperty_nonatomic(obj: *mut u8, _sel: *const u8, value: *mut u8, offset: isize) {
+    let slot = obj.offset(offset) as *mut *mut u8;
+    if !value.is_null() { objc_retain(value); }
+    let old = *slot;
+    *slot = value;
+    if !old.is_null() && old != value { objc_release(old); }
+}
+#[no_mangle]
+pub unsafe extern "C" fn _objc_setProperty_atomic(obj: *mut u8, _sel: *const u8, value: *mut u8, offset: isize) {
+    _objc_setProperty_nonatomic(obj, _sel, value, offset);
+}
+#[no_mangle]
+pub unsafe extern "C" fn _objc_setProperty(obj: *mut u8, sel: *const u8, value: *mut u8, offset: isize, _atomic: i8, _copy: i8) {
+    _objc_setProperty_nonatomic(obj, sel, value, offset);
+}
+#[no_mangle]
+pub unsafe extern "C" fn _objc_getProperty(obj: *mut u8, _sel: *const u8, offset: isize, _atomic: i8) -> *mut u8 {
+    *(obj.offset(offset) as *const *mut u8)
+}
+#[no_mangle]
+pub unsafe extern "C" fn _objc_copyStruct(dst: *mut c_void, src: *const c_void, size: isize, _atomic: i8, _hasStrong: i8) {
+    if !dst.is_null() && !src.is_null() && size > 0 {
+        core::ptr::copy_nonoverlapping(src as *const u8, dst as *mut u8, size as usize);
+    }
+}
+
+#[no_mangle]
+pub extern "C" fn _objc_enumerationMutation(_obj: *mut u8, _state: *mut c_void) {}
+#[no_mangle]
+pub extern "C" fn _objc_enumerationMutationWithState(_obj: *mut u8, _state: *mut c_void) {}
+#[no_mangle]
+pub extern "C" fn _objc_enumerationMutationWithStateFast(_obj: *mut u8, _state: *mut c_void) {}
+
 pub unsafe fn lookup_method(start: *const Class, sel: *const u8) -> Option<usize> {
     // Swift class objects carry flag bits in the low 3 bits of the isa.
     let mut cls = (start as usize & !7usize) as *const Class;
@@ -531,6 +648,7 @@ pub extern "C" fn objc_allocWithZone(cls0: *const Class) -> *mut u8 {
         let cls = (cls0 as usize & !7usize) as *const Class;
         let data = ((*cls).data as usize & !7) as *const ClassRO;
         let is_swift = ((*cls).data as usize & 2) != 0;
+        if is_swift { init_swift_class(cls); }
         let mut size = if is_swift {
             // Swift class metadata: InstanceSize at class + 0x48
             *(cls as *const u8).add(0x30).cast::<u32>() as usize
@@ -1165,6 +1283,8 @@ core::arch::global_asm!(
     ".text",
     ".globl objc_msgSend",
     "objc_msgSend:",
+    "test rdi, rdi",             // messaging nil returns 0
+    "jz 1f",
     "push rdi",
     "push rsi",
     "push rdx",
@@ -1182,7 +1302,11 @@ core::arch::global_asm!(
     "pop rdx",
     "pop rsi",
     "pop rdi",
-    "jmp r11",
+    "jmp r11",                   // tail call: preserves caller regs + unwind frame
+    "1:",
+    "xor eax, eax",
+    "xor edx, edx",
+    "ret",
 
     // x86_64 uses objc_msgSend for all argument/return classes; the
     // _stret/_fpret symbols are exported for ABI completeness and alias the
@@ -1562,9 +1686,28 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_objc_alloc", objc_alloc as *const () as usize),
         ("_objc_allocWithZone", objc_allocWithZone as *const () as usize),
         ("_objc_opt_self", objc_opt_self as *const () as usize),
+        ("_objc_enumerationMutation", _objc_enumerationMutation as *const () as usize),
+        ("_objc_enumerationMutationWithState", _objc_enumerationMutationWithState as *const () as usize),
+        ("_objc_enumerationMutationWithStateFast", _objc_enumerationMutationWithStateFast as *const () as usize),
+        ("_objc_setProperty_nonatomic_copy", _objc_setProperty_nonatomic_copy as *const () as usize),
+        ("_objc_setProperty_atomic_copy", _objc_setProperty_atomic_copy as *const () as usize),
+        ("_objc_setProperty_nonatomic", _objc_setProperty_nonatomic as *const () as usize),
+        ("_objc_setProperty_atomic", _objc_setProperty_atomic as *const () as usize),
+        ("_objc_setProperty", _objc_setProperty as *const () as usize),
+        ("_objc_getProperty", _objc_getProperty as *const () as usize),
+        ("_objc_copyStruct", _objc_copyStruct as *const () as usize),
+        ("_objc_copyWeak", _objc_copyWeak as *const () as usize),
+        ("_objc_initWeak", _objc_initWeak as *const () as usize),
+        ("_objc_destroyWeak", _objc_destroyWeak as *const () as usize),
+        ("_objc_loadWeakRetained", _objc_loadWeakRetained as *const () as usize),
+        ("_objc_storeWeak", _objc_storeWeak as *const () as usize),
+        ("dw_objc_set_swift_initializer", dw_objc_set_swift_initializer as *const () as usize),
+        ("dw_objc_init_swift_classes", dw_objc_init_swift_classes as *const () as usize),
         ("_objc_retain", objc_retain as *const () as usize),
         ("_objc_release", objc_release as *const () as usize),
         ("_objc_retainAutoreleasedReturnValue", objc_retainAutoreleasedReturnValue as *const () as usize),
+        ("_objc_unsafeClaimAutoreleasedReturnValue", objc_retainAutoreleasedReturnValue as *const () as usize),
+        ("_objc_retainAutoreleaseReturnValue", objc_retainAutoreleasedReturnValue as *const () as usize),
         ("_objc_autoreleaseReturnValue", objc_autoreleaseReturnValue as *const () as usize),
         ("_objc_autorelease", objc_autorelease as *const () as usize),
         ("_objc_autoreleasePoolPush", objc_autoreleasePoolPush as *const () as usize),

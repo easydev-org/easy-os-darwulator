@@ -195490,6 +195490,24 @@
     "componentsJoinedByString(_:)"
    ]
   },
+  "c:@CM@Foundation@objc(cs)NSArray(im)containsObject:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func containsObject(_ o: NSObject) -> Int32",
+   "title": [
+    "NSArray",
+    "containsObject(_:)"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSArray(im)countByEnumeratingWithState:objects:count:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(countByEnumeratingWithState:objects:count:) func countByEnumeratingWithState(_ state: UnsafeMutablePointer<UInt>, objects buffer: UnsafeMutablePointer<UnsafeMutableRawPointer?>, count len: Int) -> Int",
+   "title": [
+    "NSArray",
+    "countByEnumeratingWithState(_:objects:count:)"
+   ]
+  },
   "c:@CM@Foundation@objc(cs)NSArray(im)enumerateObjectsUsingBlock:": {
    "access": "public",
    "kind": "swift.method",
@@ -195506,6 +195524,15 @@
    "title": [
     "NSArray",
     "filteredArrayUsingPredicate(_:)"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSArray(im)firstObject": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(firstObject) func firstObjectC() -> NSObject?",
+   "title": [
+    "NSArray",
+    "firstObjectC()"
    ]
   },
   "c:@CM@Foundation@objc(cs)NSArray(im)firstObjectCommonWithArray:": {
@@ -195533,6 +195560,24 @@
    "title": [
     "NSArray",
     "isEqualToArray(_:)"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSArray(im)lastObject": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(lastObject) func lastObjectC() -> NSObject?",
+   "title": [
+    "NSArray",
+    "lastObjectC()"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSArray(im)objectAtIndexC:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func objectAtIndexC(_ i: Int) -> NSObject?",
+   "title": [
+    "NSArray",
+    "objectAtIndexC(_:)"
    ]
   },
   "c:@CM@Foundation@objc(cs)NSArray(im)objectEnumerator": {
@@ -195722,6 +195767,15 @@
    "title": [
     "NSDictionary",
     "allValuesArray()"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSDictionary(im)countByEnumeratingWithState:objects:count:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(countByEnumeratingWithState:objects:count:) func countByEnumeratingWithState(_ state: UnsafeMutablePointer<UInt>, objects buffer: UnsafeMutablePointer<UnsafeMutableRawPointer?>, count len: Int) -> Int",
+   "title": [
+    "NSDictionary",
+    "countByEnumeratingWithState(_:objects:count:)"
    ]
   },
   "c:@CM@Foundation@objc(cs)NSDictionary(im)enumerateKeysAndObjectsUsingBlock:": {
@@ -197188,6 +197242,51 @@
     "NSArray"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSArray(cm)array": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(array) class func arrayC() -> NSArray",
+   "title": [
+    "NSArray",
+    "arrayC()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSArray(cm)arrayWithArray:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(arrayWithArray:) class func arrayWithArrayC(_ a: NSArray) -> NSArray",
+   "title": [
+    "NSArray",
+    "arrayWithArrayC(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSArray(cm)arrayWithCapacity:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(arrayWithCapacity:) class func arrayWithCapacityC(_ n: Int) -> NSArray",
+   "title": [
+    "NSArray",
+    "arrayWithCapacityC(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSArray(cm)arrayWithObject:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(arrayWithObject:) class func arrayWithObjectC(_ o: NSObject) -> NSArray",
+   "title": [
+    "NSArray",
+    "arrayWithObjectC(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSArray(cm)arrayWithObjects:count:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(arrayWithObjects:count:) class func arrayWithObjectsC(_ objs: UnsafeMutablePointer<UnsafeMutableRawPointer?>?, _ count: Int) -> NSArray",
+   "title": [
+    "NSArray",
+    "arrayWithObjectsC(_:_:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSArray(im)addNumber:": {
    "access": "public",
    "kind": "swift.method",
@@ -197258,6 +197357,15 @@
    "title": [
     "NSArray",
     "objectAt(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSArray(im)objectAtIndexedSubscript:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func objectAtIndexedSubscript(_ i: Int) -> NSObject?",
+   "title": [
+    "NSArray",
+    "objectAtIndexedSubscript(_:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSArray(im)stringAt:": {
@@ -198904,6 +199012,15 @@
     "objectForKey(_:)"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSDictionary(im)objectForKeyedSubscript:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func objectForKeyedSubscript(_ key: NSString) -> NSObject?",
+   "title": [
+    "NSDictionary",
+    "objectForKeyedSubscript(_:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSDictionary(im)setNumber::": {
    "access": "public",
    "kind": "swift.method",
@@ -198920,6 +199037,15 @@
    "title": [
     "NSDictionary",
     "setObject(_:forKey:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSDictionary(im)setObject:forKeyedSubscript:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc func setObject(_ obj: NSObject?, forKeyedSubscript key: NSString)",
+   "title": [
+    "NSDictionary",
+    "setObject(_:forKeyedSubscript:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSDictionary(im)setString::": {
@@ -200934,6 +201060,24 @@
     "NSMutableArray"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSMutableArray(cm)array": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "override class func arrayC() -> NSArray",
+   "title": [
+    "NSMutableArray",
+    "arrayC()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableArray(cm)arrayWithCapacity:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "override class func arrayWithCapacityC(_ n: Int) -> NSArray",
+   "title": [
+    "NSMutableArray",
+    "arrayWithCapacityC(_:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSMutableArray(im)init": {
    "access": "public",
    "kind": "swift.init",
@@ -201045,6 +201189,24 @@
    "sig": "@objc(NSMutableDictionary) class NSMutableDictionary",
    "title": [
     "NSMutableDictionary"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableDictionary(cm)dictionary": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(dictionary) class func dictionaryC() -> NSMutableDictionary",
+   "title": [
+    "NSMutableDictionary",
+    "dictionaryC()"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSMutableDictionary(cm)dictionaryWithCapacity:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(dictionaryWithCapacity:) class func dictionaryWithCapacityC(_ n: Int) -> NSMutableDictionary",
+   "title": [
+    "NSMutableDictionary",
+    "dictionaryWithCapacityC(_:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSMutableDictionary(im)init": {
@@ -201700,6 +201862,87 @@
    "sig": "@objc(NSNumber) class NSNumber",
    "title": [
     "NSNumber"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(cm)numberWithBool:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(numberWithBool:) class func numberWithBoolC(_ v: Bool) -> NSNumber",
+   "title": [
+    "NSNumber",
+    "numberWithBoolC(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(cm)numberWithDouble:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(numberWithDouble:) class func numberWithDoubleC(_ v: Double) -> NSNumber",
+   "title": [
+    "NSNumber",
+    "numberWithDoubleC(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(cm)numberWithFloat:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(numberWithFloat:) class func numberWithFloatC(_ v: Float) -> NSNumber",
+   "title": [
+    "NSNumber",
+    "numberWithFloatC(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(cm)numberWithInt:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(numberWithInt:) class func numberWithIntC(_ v: Int32) -> NSNumber",
+   "title": [
+    "NSNumber",
+    "numberWithIntC(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(cm)numberWithInteger:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(numberWithInteger:) class func numberWithIntegerC(_ v: Int) -> NSNumber",
+   "title": [
+    "NSNumber",
+    "numberWithIntegerC(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(cm)numberWithLong:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(numberWithLong:) class func numberWithLongC(_ v: Int) -> NSNumber",
+   "title": [
+    "NSNumber",
+    "numberWithLongC(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(cm)numberWithLongLong:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(numberWithLongLong:) class func numberWithLongLongC(_ v: Int64) -> NSNumber",
+   "title": [
+    "NSNumber",
+    "numberWithLongLongC(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(cm)numberWithUnsignedInt:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(numberWithUnsignedInt:) class func numberWithUnsignedIntC(_ v: UInt32) -> NSNumber",
+   "title": [
+    "NSNumber",
+    "numberWithUnsignedIntC(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(cm)numberWithUnsignedInteger:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(numberWithUnsignedInteger:) class func numberWithUnsignedIntegerC(_ v: UInt) -> NSNumber",
+   "title": [
+    "NSNumber",
+    "numberWithUnsignedIntegerC(_:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSNumber(im)initWithBool:": {
@@ -202585,6 +202828,15 @@
    "title": [
     "NSPredicate",
     "predicateWithFormatC(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSPredicate(cm)predicateWithFormat:argumentArray:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(predicateWithFormat:argumentArray:) class func predicateWithFormatArgs(_ fmt: UnsafePointer<CChar>?, _ args: NSArray?) -> NSPredicate",
+   "title": [
+    "NSPredicate",
+    "predicateWithFormatArgs(_:_:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSPredicate(cm)predicateWithValue:": {
@@ -203663,6 +203915,24 @@
     "NSString"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSString(cm)stringWithCString:encoding:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(stringWithCString:encoding:) class func stringWithCStringC(_ s: UnsafePointer<CChar>?, _ enc: UInt) -> NSString?",
+   "title": [
+    "NSString",
+    "stringWithCStringC(_:_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSString(cm)stringWithFormat:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(stringWithFormat:) class func stringWithFormatC(_ fmt: UnsafePointer<CChar>?) -> NSString",
+   "title": [
+    "NSString",
+    "stringWithFormatC(_:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSString(cm)stringWithUTF8String:": {
    "access": "public",
    "kind": "swift.type.method",
@@ -204277,6 +204547,24 @@
     "URLWithString(_:relativeTo:)"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSURL(cm)fileURLWithPath:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(fileURLWithPath:) class func fileURLWithPath(_ s: UnsafePointer<CChar>?) -> NSURL",
+   "title": [
+    "NSURL",
+    "fileURLWithPath(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURL(cm)fileURLWithPath:isDirectory:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(fileURLWithPath:isDirectory:) class func fileURLWithPath(_ s: UnsafePointer<CChar>?, isDirectory: Bool) -> NSURL",
+   "title": [
+    "NSURL",
+    "fileURLWithPath(_:isDirectory:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSURL(cm)urlWithString:": {
    "access": "public",
    "kind": "swift.type.method",
@@ -204356,6 +204644,24 @@
    "title": [
     "NSURL",
     "init(filePath:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURL(im)initWithFileURL:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "@objc(initWithFileURL:) convenience init(fileURL: NSURL)",
+   "title": [
+    "NSURL",
+    "init(fileURL:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSURL(im)initWithString:": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "@objc(initWithString:) convenience init?(stringC: UnsafePointer<CChar>?)",
+   "title": [
+    "NSURL",
+    "init(stringC:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSURL(im)lastPathComponentCString": {

@@ -56,6 +56,22 @@ pub fn run_macho(file: &[u8]) -> Result<i64, String> {
         register_tlv(&lib.macho, lib.slide);
     }
 
+    // Wire libswiftCore's Swift class initializer so Swift @objc class
+    // metadata (field offsets) is completed before ObjC alloc/message sends.
+    {
+        let mut init_fn = 0usize;
+        for lib in libs.iter() {
+            if lib.path.contains("libswiftCore.dylib") {
+                if let Some(&a) = lib.exports.get("_swift_getInitializedObjCClass") {
+                    init_fn = a as usize;
+                }
+            }
+        }
+        if init_fn != 0 {
+            darwulator_objc::dw_objc_set_swift_initializer(init_fn);
+        }
+    }
+
     // Register Objective-C / Swift classes from every loaded image's
     // __objc_classlist so objc_getClass/NSClassFromString can find them.
     for (file, macho, slide) in std::iter::once((img.file.clone(), img.macho.clone(), img.slide))
@@ -81,6 +97,10 @@ pub fn run_macho(file: &[u8]) -> Result<i64, String> {
         let n = darwulator_loader::run_init_offsets(&lib.file, &lib.macho, lib.slide)?;
         if n > 0 { eprintln!("[darwulator] {}: {} initializer(s)", lib.path, n); }
     }
+    // Initialize Swift class metadata (field offsets / vpWvd symbols) for
+    // Tier-2 Swift modules by invoking each class metadata accessor (`...CMa`)
+    // with a null "requested metadata" argument, exactly as Swift callers do.
+    init_swift_class_metadata(&libs);
     let entry = img.macho.entry.ok_or("no entry point")?;
     let f: extern "C" fn() -> i64 = unsafe { std::mem::transmute(entry as *const ()) };
     let rc = f();
@@ -162,6 +182,30 @@ fn register_dl_images(img: &darwulator_dyld::Lib, libs: &[darwulator_dyld::Lib])
 }
 
 /// Register an image's compact-unwind / eh_frame sections with the unwinder.
+/// Call every Swift class metadata accessor (`...CMa`) exported by
+/// libFoundation so stored-property offsets (`vpWvd`) are populated before
+/// ObjC code allocates and initializes those classes (e.g. NSString.cf).
+fn init_swift_class_metadata(libs: &[darwulator_dyld::Lib]) {
+    for lib in libs {
+        if !lib.path.ends_with("libFoundation.dylib") { continue; }
+        let mut names: Vec<&String> = lib.exports.keys()
+            .filter(|n| n.ends_with("CMa"))
+            .collect();
+        names.sort();
+        for n in names {
+            // Only initialize classes whose stored properties our ObjC code
+            // actually relies on; other Foundation Swift classes may have
+            // complex metadata that needs the full Swift runtime.
+            if !n.contains("NSString") && !n.contains("NSData") && !n.contains("NSArray") && !n.contains("NSDictionary") && !n.contains("NSURL") { continue; }
+            if let Some(&addr) = lib.exports.get(n) {
+                if std::env::var("DW_CMA_DEBUG").is_ok() { eprintln!("[cma] {}", n); }
+                let f: extern "C" fn(usize) -> usize = unsafe { std::mem::transmute(addr as *const ()) };
+                let _ = f(0);
+            }
+        }
+    }
+}
+
 fn register_unwind_image(macho: &darwulator_loader::MachO, slide: u64) {
     let ui = macho.section("__TEXT", "__unwind_info");
     let eh = macho.section("__TEXT", "__eh_frame");

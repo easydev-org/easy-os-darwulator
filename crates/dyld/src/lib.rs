@@ -130,6 +130,42 @@ pub fn framework_alias(name: &str) -> Option<&'static str> {
         ("OSLog.framework", "libOSLog.dylib"),
         ("UniformTypeIdentifiers.framework", "libUniformTypeIdentifiers.dylib"),
         ("UserNotifications.framework", "libUserNotifications.dylib"),
+        ("Security.framework", "libSecurity.dylib"),
+        ("CFNetwork.framework", "libCFNetwork.dylib"),
+        ("ImageIO.framework", "libImageIO.dylib"),
+        ("CoreVideo.framework", "libCoreVideo.dylib"),
+        ("IOSurface.framework", "libIOSurface.dylib"),
+        ("SystemConfiguration.framework", "libSystemConfiguration.dylib"),
+        ("IOKit.framework", "libIOKit.dylib"),
+        ("CoreServices.framework", "libCoreServices.dylib"),
+        ("Network.framework", "libNetwork.dylib"),
+        ("AVFoundation.framework", "libAVFoundation.dylib"),
+        ("AVFAudio.framework", "libAVFAudio.dylib"),
+        ("CoreImage.framework", "libCoreImage.dylib"),
+        ("CoreData.framework", "libCoreData.dylib"),
+        ("WebKit.framework", "libWebKit.dylib"),
+        ("PDFKit.framework", "libPDFKit.dylib"),
+        ("Charts.framework", "libCharts.dylib"),
+        ("MapKit.framework", "libMapKit.dylib"),
+        ("CoreLocation.framework", "libCoreLocation.dylib"),
+        ("CoreAudio.framework", "libCoreAudio.dylib"),
+        ("AudioToolbox.framework", "libAudioToolbox.dylib"),
+        ("MediaPlayer.framework", "libMediaPlayer.dylib"),
+        ("SpriteKit.framework", "libSpriteKit.dylib"),
+        ("SceneKit.framework", "libSceneKit.dylib"),
+        ("MetalKit.framework", "libMetalKit.dylib"),
+        ("GameKit.framework", "libGameKit.dylib"),
+        ("StoreKit.framework", "libStoreKit.dylib"),
+        ("HealthKit.framework", "libHealthKit.dylib"),
+        ("MusicKit.framework", "libMusicKit.dylib"),
+        ("Contacts.framework", "libContacts.dylib"),
+        ("EventKit.framework", "libEventKit.dylib"),
+        ("PassKit.framework", "libPassKit.dylib"),
+        ("CoreBluetooth.framework", "libCoreBluetooth.dylib"),
+        ("CoreML.framework", "libCoreML.dylib"),
+        ("Vision.framework", "libVision.dylib"),
+        ("CoreMotion.framework", "libCoreMotion.dylib"),
+        ("AuthenticationServices.framework", "libAuthenticationServices.dylib"),
     ];
     for (fw, lib) in ALIASES {
         if name.starts_with(&format!("/System/Library/Frameworks/{}/", fw)) { return Some(lib); }
@@ -209,6 +245,7 @@ impl VmmHost {
         } else {
             dirs.push(PathBuf::from("tests/swiftlibs"));
             dirs.push(PathBuf::from("tests/cxx"));
+            dirs.push(PathBuf::from("tests/tier2"));
             dirs.push(PathBuf::from("/root/work/swiftlibs"));
         }
         VmmHost { vmm, host_syms, lib_dirs: dirs }
@@ -283,6 +320,7 @@ impl LinuxHost {
             }
             dirs.push(PathBuf::from("tests/swiftlibs"));
             dirs.push(PathBuf::from("tests/cxx"));
+            dirs.push(PathBuf::from("tests/tier2"));
             dirs.push(PathBuf::from("/root/work/swiftlibs"));
         }
         LinuxHost { host_syms, lib_dirs: dirs }
