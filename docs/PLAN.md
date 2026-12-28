@@ -5205,3 +5205,67 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - `DeveloperToolsSupport.swift`：补 `Preview`、`PreviewTrait<T>`、`PreviewMacroBodyBuilder<Content>`；`build_ui.sh` 将 DeveloperToolsSupport 构建提前到 AppKit 之前（供 AppKit 的 `Preview` 宏使用）。
 - Conformance：**AppKit 100.0%（14,135/14,135，apple-only 0）**；Metal 99.9%（3,531/3,535，仅剩 4 个匿名嵌套类型）；其余模块 100%；TOTAL **100.0%（120,150/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 55,061 符号。
+
+## P28 — 面向真实第三方 macOS 应用的路线图（C++ 运行时 → Tier 2 系统框架）
+
+> 目标：从“SwiftUI/AppKit 样例能跑”升级为“真实第三方 macOS 应用能跑”。
+> 原则：**不追求整个 macOS SDK 全量符号**（267 个 framework、约 23 万公共符号）；13 个核心模块的 public ABI 已 100%（Metal 99.9%，剩 4 个提取器不输出的匿名 union 成员）。后续按“目标应用的 `otool -L` / `nm -u` 依赖清单”驱动，先补运行时，再补高频系统框架。
+
+### P28.0 现状与判定口径
+
+- 已完成：Foundation、AppKit、SwiftUI、SwiftUICore、Combine、CoreGraphics、QuartzCore、CoreText、Metal、Observation、OSLog、UniformTypeIdentifiers、UserNotifications 共 13 个模块 public ABI 100%（Metal 3,531/3,535）；host 82/82、oracle 12/12、21/21 Apple-SDK 客户端 100%。
+- 缺口：非 SwiftUI 应用（含 Flutter）依赖的 **C++ 运行时（libc++/libc++abi）**、**TLS**、**真实 libc++ dylib 加载**，以及 Security/CFNetwork/Network/ImageIO/CoreVideo/IOSurface 等高频系统框架。
+- 度量：不以“SDK 符号百分比”为 KPI；以“目标应用能否启动、联网、读文件、显示图片、播放音视频、持久化数据”为验收。每个新增框架配一个 C/C++/ObjC 客户端门禁（仿 `tests/abi/apple_clients`）。
+
+### P28.1 P0 — C++ 运行时（最高优先级，所有非 Swift 应用的前置条件）
+
+1. **Itanium C++ ABI（`libc++abi`，43 个符号）**，当前 `darwulator-rt` 只有 6 个：
+   - 异常核心：`__cxa_throw`、`__cxa_begin_catch`、`__cxa_end_catch`、`__cxa_rethrow`、`__cxa_allocate_exception`、`__cxa_free_exception`、`__cxa_get_exception_ptr`、`__cxa_current_exception_type`、`__cxa_uncaught_exceptions`、`__cxa_uncaught_exception`、`__cxa_get_globals(_fast)`、`__cxa_current_primary_exception`、`__cxa_init_primary_exception`、`__cxa_rethrow_primary_exception`、`__cxa_increment/decrement_exception_refcount`、`__cxa_allocate/free_dependent_exception`
+   - guard：`__cxa_guard_acquire/release/abort`（当前 `acquire` 直接 `return 1`，需改真原子）
+   - handler/错误：`__cxa_pure_virtual`、`__cxa_deleted_virtual`、`__cxa_bad_cast`、`__cxa_bad_typeid`、`__cxa_call_unexpected`、`__cxa_throw_bad_array_new_length`、`__cxa_new_handler`、`__cxa_terminate_handler`、`__cxa_unexpected_handler`、`__cxa_atexit`（当前空实现）、`__cxa_demangle`（当前返回 null）
+   - 数组构造：`__cxa_vec_new/new2/new3/ctor/cctor/dtor/cleanup/delete/delete2/delete3`
+   - `__gxx_personality_v0`：当前 `return 8` 空桩，需真实读 LSDA 做 catch 类型匹配（复用 `crates/objc/src/unwind.rs` 的 LSDA 框架）
+2. **operator new/delete 补 7 个**：`__ZdaPvm`、`__ZdlPvSt11align_val_t`、`__ZdaPvSt11align_val_t`、`__ZnwmRKSt9nothrow_t`、`__ZnamRKSt9nothrow_t`、`__ZdlPvRKSt9nothrow_t`、`__ZdaPvRKSt9nothrow_t`
+3. **`_Unwind_*` 补 16 个**（libSystem 共 18，现有 2）：`GetCFA`、`GetGR`/`SetGR`、`GetIP`/`SetIP`、`GetIPInfo`、`GetLanguageSpecificData`、`GetRegionStart`、`GetDataRelBase`、`GetTextRelBase`、`Resume_or_Rethrow`、`ForcedUnwind`、`Backtrace`、`DeleteException`、`FindEnclosingFunction`、`Find_FDE`
+4. **交叉编译上游 libc++/libc++abi** 成 `x86_64-apple-macosx26.0` dylib（`libc++.1.dylib` 2,219 符号 + `libc++abi.dylib` 376 符号），不要手写模板实例；源码来自 `llvm-project`（网络可达）或 Swift 工具链源码包，用 `clang++-21 -target x86_64-apple-macosx26.0 -stdlib=libc++` 编译
+5. **loader 真加载 libc++**：`crates/dyld/src/lib.rs` 的 `is_host_lib` 目前把 `libc++.1.dylib`/`libc++abi.dylib` 当空 host lib 跳过；改为从 `tests/swiftlibs` 加载真实 dylib（或把符号注册进 host 表），并处理 `libSystem.B.tbd` 对 libc++ 的重导出
+6. **TLS/TLV**：Mach-O `__thread_vars`/`__thread_data`、`__tls_get_addr` 的加载与每线程初始化（目前完全没有）
+7. **C++ 门禁**：新增 `tests/abi/cxx_clients/`（`std::string`/`vector`/`map`/`thread`/`mutex`/`exception`/`filesystem`），`clang++ -target x86_64-apple-macosx26.0 -stdlib=libc++` 编译后跑 `darwulator-rt`
+
+### P28.2 P1 — 高频系统框架（普通 App 能联网、存密码、显示图片的最小集合）
+
+| 框架 | 用途 | 现状 | 计划 |
+|---|---|---|---|
+| Security | Keychain（`SecItem*`）、`SecTrust`/`SecCertificate`、代码签名、Sparkle 更新 | 未做（83 头文件，C API） | 先符号桩，再实现 `SecItem*` + 基本证书/信任 |
+| CFNetwork | `URLSession`/`CFHTTP`/`CFSocket`/代理/ATS 底层 | 未做（Foundation 的 URLSession 是桩） | 基于 libSystem socket 实现 HTTP/HTTPS 子集 |
+| Network | `NWConnection`、`NWListener`、Bonjour | 未做 | 按需（多数 App 先用 CFNetwork/URLSession） |
+| CoreFoundation | 真实 App 大量直接调 `CF*` | 部分（Rust：format/json/plist/runloop） | 补齐常用 `CFString/CFArray/CFDictionary/CFURL/CFRunLoop` |
+| CoreServices / LaunchServices | 文件关联、`LSOpenURL`、metadata | 未做 | 符号桩 + 基本 `LSOpenURL`/UTType |
+| SystemConfiguration | 网络可达性、代理设置 | 未做 | 最小实现 |
+| IOKit | 设备/电源/显示信息 | 未做 | 最小实现（`IOPSCopyPowerSourcesInfo` 等常用） |
+| ImageIO | PNG/JPEG/HEIC 编解码（`CGImageSource`/`CGImageDestination`） | 未做（C API） | 优先：接现有 PNG 解码器，补 JPEG |
+| CoreVideo / IOSurface | 视频帧、GPU 共享纹理 | IOSurface 34 符号，CoreVideo 未做 | 符号桩 + 基本 `IOSurface`/`CVPixelBuffer` |
+
+### P28.3 P2 — 高频功能框架（按应用类型选）
+
+| 框架 | 典型应用 | 计划 |
+|---|---|---|
+| AVFoundation / AVFAudio / CoreMedia / VideoToolbox / AudioToolbox | 播放器、录屏、会议、剪辑、浏览器 | 先符号桩；核心路径 `AVAudioPlayer`、`AVPlayer`、`AVCaptureSession` |
+| CoreImage | 滤镜、图片处理 | 1,371 符号先桩；常用滤镜接 CPU 实现 |
+| CoreData / SwiftData | 有数据持久化的 App | 878+405 符号，基于 SQLite |
+| WebKit | 内嵌网页 | 1,993 符号，工作量大，按需 |
+| PDFKit / QuickLook | 文档查看/预览 | 406 符号 |
+| Charts / MapKit / CoreLocation | 图表、地图、定位 | 按应用 |
+| CoreText / CoreGraphics | 已有 100% 符号 | 补真实渲染行为 |
+
+### P28.4 P3 — 领域专用（按目标应用再补，默认不做）
+
+Contacts/EventKit、StoreKit、PassKit、HealthKit、MusicKit、SceneKit/SpriteKit/MetalKit、CoreML/Vision、CoreBluetooth/IOBluetooth、GameKit、Matter、RealityFoundation、CreateML 等。
+
+### P28.5 执行顺序与验收
+
+1. P28.1（C++ 运行时 + TLS + loader + C++ 门禁）→ 纯 C++ 命令行工具跑通
+2. P28.2（Security/CFNetwork/Network/ImageIO/CoreVideo/IOSurface）→ 一个 ObjC/C++ 混合的 AppKit 应用跑通（联网 + Keychain + 图片）
+3. P28.3（AVFoundation 核心、CoreData、WebKit 按需）
+4. 用真实目标 App 的 `otool -L` / `nm -u` 依赖清单驱动后续，按频次补
+5. 每步都更新本文件、跑全部门禁（host 82/82、oracle 12/12、ABI/symbol/dual-run/layout/symleak/conformance）、commit + push
