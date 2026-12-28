@@ -5096,3 +5096,12 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - 新增 `CoreTextTypesP31.swift`：补齐 14 个缺失顶层类型（`BslnBaselineClass`/`BslnBaselineRecord`/`BslnFormat0Part`/`CTFontCollectionSortDescriptorsCallback`/`CTFontDescriptorMatchingState`/`CTFontDescriptorProgressHandler`/`CTFontFormat`/`CTRunDelegate*Callback`/`CTRunStatus`/`TrakValue`/`sfntCMapEncoding`）。
 - Conformance：**CoreGraphics 63.4%（1,225/1,933，apple-only 708，drifts 0）**；CoreText 48.0%（1,248/2,600，apple-only 1,352，drifts 0）；Metal 84.4%（drifts 0）；QuartzCore 87.4%（drifts 0）；AppKit 98.7%（drifts 0）；Foundation 100.0%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **97.6%（117,217/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 51,993 符号。
+
+## P27.20 — CoreGraphics surface 成员补齐（63.4% → 85.9%，drifts 0，TOTAL 97.9%）
+
+- 新增 `CoreGraphicsSurfaceP32.swift`（540 条声明，裁剪冲突/重定义后保留 435 条）：补齐 `CGColorSpace` 41 个成员、`CGDisplayChangeSummaryFlags`/`CGPDFAccessPermissions`/`CGCaptureOptions` OptionSet 成员、`CGContext`/`CGFont`/`CGPDFDocument`/`CGPDFPage`/`CGEvent`/`CGMutablePath`/`CGPath` 方法、全局 C 函数（`CGAcquireDisplayFadeReservation`/`CGConfigureDisplay*` 等）与 `typeID`/`==`/`hash` 等。
+- 移除 `CoreGraphicsSurfaceP32.swift` 中与 Clang `CGGeometry` 重复的 `CGBlendMode`/`CGLineCap`/`CGLineJoin`/`CGPathDrawingMode` 定义（修复 `ui/run_p17.sh` blend multiply 回归）。
+- `conformance.py`：`load_ours("CoreGraphics")` 合并 `CoreGraphics@CGGeometry.symbols.json` 及 `CGGeometry.h` 中的 Clang 枚举顶层类型，顶层类型缺失 0。
+- 同步全部模块 `lib*.dylib`/`*.swiftmodule` 到 5 个测试目录（此前只同步部分模块导致 `UserNotifications` 符号旧版，p22b/p27g/p27h 失败）。
+- Conformance：**CoreGraphics 85.9%（1,660/1,933，apple-only 273，drifts 0）**；CoreText 48.0%（drifts 0）；Metal 84.4%（drifts 0）；QuartzCore 87.4%（drifts 0）；AppKit 98.7%（drifts 0）；Foundation 100.0%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **97.9%（117,652/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 52,412 符号。

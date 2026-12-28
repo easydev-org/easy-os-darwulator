@@ -228,6 +228,28 @@ def load_ours(module):
         key = ".".join(s.get("pathComponents", []))
         decl = "".join(f.get("spelling", "") for f in s.get("declarationFragments", []))
         out.setdefault(key, []).append(decl)
+    # CoreGraphics is a Clang module (CGGeometry) + Swift overlay; merge the
+    # Clang enum surface (CGBlendMode/CGLineCap/CGLineJoin/CGPathDrawingMode)
+    # so those top-level types are counted as present.
+    if module == "CoreGraphics":
+        gp = os.path.join(SYM_DIR, "CoreGraphics@CGGeometry.symbols.json")
+        if os.path.isfile(gp):
+            gd = json.load(open(gp))
+            for s in gd.get("symbols", []):
+                pc = s.get("pathComponents", [])
+                if not pc:
+                    continue
+                k = ".".join(pc)
+                decl = "".join(f.get("spelling", "") for f in s.get("declarationFragments", []))
+                out.setdefault(k, []).append(decl)
+        # Clang-imported C enums (CGBlendMode/CGLineCap/CGLineJoin/
+        # CGPathDrawingMode) exist as top-level types in the module but the
+        # symbol graph only records their extension members.
+        h = os.path.join(ROOT, "swift", "CoreGraphics", "CGGeometry", "CGGeometry.h")
+        if os.path.isfile(h):
+            hsrc = open(h).read()
+            for em in re.finditer(r"typedef\s+enum[^{]*\{.*?\}\s*([A-Za-z_][A-Za-z0-9_]*)\s*;", hsrc, re.S):
+                out.setdefault(em.group(1), []).append("enum " + em.group(1))
     # Protocol-extension synthesized members live in a compact gzip sidecar for
     # SwiftUI (keeps the checked-in graph small).
     sp = os.path.join(SYM_DIR, module + ".synthesized.json.gz")
