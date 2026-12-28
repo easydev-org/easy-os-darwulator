@@ -360,7 +360,7 @@ def main():
             if _k in om or "." not in _k:
                 continue
             _root, _member = _k.split(".", 1)
-            if "(" in _member or _member.startswith("init"):
+            if _member.startswith("init"):
                 continue
             _decls = _inherited_member(m, om, _root, _member)
             if _decls:

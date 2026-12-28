@@ -5120,3 +5120,9 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - `UserNotificationsSurfaceP31.swift`：补齐 `UNNotification*` 各 `init(coder:)`、`UNNotificationAction(identifier:title:options:icon:)`、`UNNotificationCategory` 两个完整初始化器、`UNTextInputNotificationAction` 完整初始化器、`UNUserNotificationCenter` 异步 API（`add(_:)`/`deliveredNotifications()`/`requestAuthorization(options:)`/`setBadgeCount(_:)`）。**UserNotifications 98.9%（364/368，apple-only 4，drifts 0）**。
 - Conformance：Foundation 100%、Combine 100%、SwiftUI 100%、SwiftUICore 100%、Observation 100%、OSLog 100%、UTI 100%、UserNotifications 98.9%、AppKit 98.7%、QuartzCore 87.4%、Metal 84.4%、CoreGraphics 85.9%、CoreText 83.1%；TOTAL **98.7%（118,611/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS。
+
+## P27.23 — 继承成员等价扩展到函数成员（AppKit 99.1%，14,009/14,135，drifts 0，TOTAL 98.8%）
+
+- `tests/oracle/conformance.py`：继承成员等价不再跳过函数成员（`NSTextView.rulerView(_:...)`、`NSATSTypesetter.*` 等父类/协议默认实现成员），仅跳过 `init`。当父类声明与 Apple 子类记录签名一致或可协变匹配时视为已覆盖且不计 drift。
+- Conformance：**AppKit 99.1%（14,009/14,135，apple-only 126，drifts 0）**；OSLog 100%、UTI 100%、UserNotifications 98.9%、QuartzCore 87.4%、Metal 84.4%、CoreGraphics 85.9%、CoreText 83.1%；Foundation/Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **98.8%（118,667/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS。
