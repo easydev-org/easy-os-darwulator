@@ -10,6 +10,22 @@ public class UTTypeReference {
 }
 public extension UTTypeReference {
     public class func types(tag: String, tagClass: String, conformingTo supertype: UTType?) -> [UTType] { fatalError() }
+    public convenience init?(MIMEType mimeType: String) { fatalError() }
+    public convenience init?(MIMEType mimeType: String, conformingToType supertype: UTType) { fatalError() }
+    public convenience init?(_ identifier: String) { fatalError() }
+    public convenience init?(coder: NSCoder) { fatalError() }
+    public convenience init(exportedAs identifier: String) { fatalError() }
+    public convenience init(exportedAs identifier: String, conformingTo parentType: UTType) { fatalError() }
+    public convenience init?(filenameExtension: String) { fatalError() }
+    public convenience init?(filenameExtension: String, conformingTo supertype: UTType) { fatalError() }
+    public convenience init?(filenameExtension: String, conformingToType supertype: UTType) { fatalError() }
+    public convenience init?(identifier: String) { fatalError() }
+    public convenience init(importedAs identifier: String) { fatalError() }
+    public convenience init(importedAs identifier: String, conformingTo parentType: UTType) { fatalError() }
+    public convenience init?(mimeType: String) { fatalError() }
+    public convenience init?(mimeType: String, conformingTo supertype: UTType) { fatalError() }
+    public convenience init?(tag: String, tagClass: String, conformingTo supertype: UTType?) { fatalError() }
+    public convenience init?(tag: String, tagClass: String, conformingToType supertype: UTType?) { fatalError() }
 }
 public extension UTTagClass {
     static func == (lhs: UTTagClass, rhs: UTTagClass) -> Bool { fatalError() }

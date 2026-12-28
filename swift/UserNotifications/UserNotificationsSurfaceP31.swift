@@ -64,3 +64,53 @@ public extension UNUserNotificationCenter {
 public extension UNUserNotificationCenter {
     func pendingNotificationRequests() async -> [UNNotificationRequest] { fatalError() }
 }
+
+
+// P27.22: remaining UserNotifications inits / async APIs.
+public extension UNNotification {
+    public convenience init?(coder: NSCoder) { fatalError() }
+}
+public extension UNNotificationAction {
+    public convenience init?(coder: NSCoder) { fatalError() }
+    public convenience init(identifier: String, title: String, options: UNNotificationActionOptions = [], icon: UNNotificationActionIcon?) { fatalError() }
+}
+public extension UNNotificationActionIcon {
+    public convenience init?(coder: NSCoder) { fatalError() }
+    public convenience init(templateImageName: String) { fatalError() }
+}
+public extension UNNotificationAttachment {
+    public convenience init?(coder: NSCoder) { fatalError() }
+}
+public extension UNNotificationCategory {
+    public convenience init?(coder: NSCoder) { fatalError() }
+    public convenience init(identifier: String, actions: [UNNotificationAction], intentIdentifiers: [String], hiddenPreviewsBodyPlaceholder: String, options: UNNotificationCategoryOptions) { fatalError() }
+    public convenience init(identifier: String, actions: [UNNotificationAction], intentIdentifiers: [String], hiddenPreviewsBodyPlaceholder: String, categorySummaryFormat: String, options: UNNotificationCategoryOptions) { fatalError() }
+}
+public extension UNNotificationContent {
+    public convenience init?(coder: NSCoder) { fatalError() }
+}
+public extension UNNotificationRequest {
+    public convenience init?(coder: NSCoder) { fatalError() }
+}
+public extension UNNotificationResponse {
+    public convenience init?(coder: NSCoder) { fatalError() }
+}
+public extension UNNotificationSettings {
+    public convenience init?(coder: NSCoder) { fatalError() }
+}
+public extension UNNotificationSound {
+    public convenience init?(coder: NSCoder) { fatalError() }
+    public convenience init(named name: UNNotificationSoundName) { fatalError() }
+}
+public extension UNNotificationTrigger {
+    public convenience init?(coder: NSCoder) { fatalError() }
+}
+public extension UNTextInputNotificationAction {
+    public convenience init(identifier: String, title: String, options: UNNotificationActionOptions = [], icon: UNNotificationActionIcon?, textInputButtonTitle: String, textInputPlaceholder: String) { fatalError() }
+}
+public extension UNUserNotificationCenter {
+    public func add(_ request: UNNotificationRequest) async throws { fatalError() }
+    public func deliveredNotifications() async -> [UNNotification] { fatalError() }
+    public func requestAuthorization(options: UNAuthorizationOptions = []) async throws -> Bool { fatalError() }
+    public func setBadgeCount(_ newBadgeCount: Int) async throws { fatalError() }
+}

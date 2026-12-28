@@ -5112,3 +5112,11 @@ host 82/82、oracle 12/12、symgate/dual/dual3/layout/symleak/ABI 全 PASS；ABI
 - `CoreTextTypesP31.swift` / `CoreGraphicsTypesP31.swift`：`CFString`/`CFArray`/`CFDictionary`/`CFData`/`CFURL` 改为 ObjC 类类型（`NSString`/`NSArray`/...）以支持 `Unmanaged<CFString>` 等签名；`CoreTextTypesP31` 补充 `Fixed`/`CFComparisonResult`。
 - Conformance：**CoreText 83.1%（2,161/2,600，apple-only 439，drifts 0）**；CoreGraphics 85.9%（drifts 0）；Metal 84.4%（drifts 0）；QuartzCore 87.4%（drifts 0）；AppKit 98.7%（drifts 0）；Foundation 100.0%（drifts 0）；Combine/SwiftUI/SwiftUICore/Observation 100%；TOTAL **98.7%（118,565/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
 - 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS；ABI 基线 53,334 符号。
+
+## P27.22 — OSLog/UTI/UserNotifications 收尾（OSLog 100%、UTI 100%、UN 98.9%）
+
+- `OSLog.swift`：`OSLogEntry.StoreCategory` 补齐 7 个 case（`shortTerm`/`longTermAuto`/`longTerm1`/`longTerm3`/`longTerm7`/`longTerm14`/`longTerm30`）；`OSLogEntrySignpost.SignpostType`、`OSLogMessageComponent.ArgumentCategory` 改为 `Int` raw value 枚举。**OSLog 100.0%（131/131，apple-only 0，drifts 0）**。
+- `UniformTypeIdentifiersSurfaceP31.swift`：`UTTypeReference` 补齐 16 个初始化器（`MIMEType:`/`filenameExtension:`/`mimeType:`/`tag:tagClass:`/`identifier:`/`exportedAs:`/`importedAs:` 等）。**UTI 100.0%（216/216，apple-only 0，drifts 0）**。
+- `UserNotificationsSurfaceP31.swift`：补齐 `UNNotification*` 各 `init(coder:)`、`UNNotificationAction(identifier:title:options:icon:)`、`UNNotificationCategory` 两个完整初始化器、`UNTextInputNotificationAction` 完整初始化器、`UNUserNotificationCenter` 异步 API（`add(_:)`/`deliveredNotifications()`/`requestAuthorization(options:)`/`setBadgeCount(_:)`）。**UserNotifications 98.9%（364/368，apple-only 4，drifts 0）**。
+- Conformance：Foundation 100%、Combine 100%、SwiftUI 100%、SwiftUICore 100%、Observation 100%、OSLog 100%、UTI 100%、UserNotifications 98.9%、AppKit 98.7%、QuartzCore 87.4%、Metal 84.4%、CoreGraphics 85.9%、CoreText 83.1%；TOTAL **98.7%（118,611/120,154）**；`baseline-drifts=1729 new=0 fixed=1729`。
+- 门禁：host 82/82、oracle 12/12、apple_symbol_gate、dual_run_gate、run_dual_our、apple_layout_gate、symleak、ABI 全 PASS。

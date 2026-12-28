@@ -74,6 +74,13 @@ public class OSLogEntry: NSObject {
         case metadata = 1
         case loss = 2
         case formation = 3
+        case shortTerm = 4
+        case longTermAuto = 5
+        case longTerm1 = 6
+        case longTerm3 = 7
+        case longTerm7 = 8
+        case longTerm14 = 9
+        case longTerm30 = 10
     }
     public var timestamp: Double
     public var subsystem: String

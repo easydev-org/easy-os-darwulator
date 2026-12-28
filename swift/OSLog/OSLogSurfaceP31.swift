@@ -15,7 +15,7 @@ public protocol OSLogEntryFromProcess {
 public class OSLogEntrySignpost {
 }
 public extension OSLogEntrySignpost {
-    public enum SignpostType {
+    public enum SignpostType: Int {
         case event
         case intervalBegin
         case intervalEnd
@@ -37,7 +37,7 @@ public extension OSLogMessageComponent {
     }
 }
 public extension OSLogMessageComponent {
-    public enum ArgumentCategory {
+    public enum ArgumentCategory: Int {
         case data
         case double
         case int64
