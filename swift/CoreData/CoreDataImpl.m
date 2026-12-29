@@ -8,11 +8,11 @@ typedef struct { id obj; NSString *name; NSString *ename; NSMutableDictionary *v
 static MORec gMO[MAXOBJ]; static int gMON;
 static MORec *morec(id o) { for (int i = 0; i < gMON; i++) if (gMO[i].obj == o) return &gMO[i]; if (gMON < MAXOBJ) { MORec *r = &gMO[gMON++]; memset(r, 0, sizeof(*r)); r->obj = o; r->opt = YES; return r; } return &gMO[0]; }
 
-typedef struct { id obj; NSMutableArray *reg; NSMutableArray *ins; NSMutableArray *del; BOOL dirty; } CTXRec;
+typedef struct { id obj; NSMutableArray *reg; NSMutableArray *ins; NSMutableArray *del; BOOL dirty; id coord; } CTXRec;
 static CTXRec gCTX[MAXOBJ]; static int gCTXN;
 static CTXRec *ctxrec(id o) { for (int i = 0; i < gCTXN; i++) if (gCTX[i].obj == o) return &gCTX[i]; if (gCTXN < MAXOBJ) { CTXRec *r = &gCTX[gCTXN++]; memset(r, 0, sizeof(*r)); r->obj = o; r->reg = [NSMutableArray array]; r->ins = [NSMutableArray array]; r->del = [NSMutableArray array]; return r; } return &gCTX[0]; }
 
-typedef struct { id obj; id model; NSMutableArray *stores; } PSCRec;
+typedef struct { id obj; id model; NSMutableArray *stores; NSString *url; } PSCRec;
 static PSCRec gPSC[MAXOBJ]; static int gPSCN;
 static PSCRec *pscrec(id o) { for (int i = 0; i < gPSCN; i++) if (gPSC[i].obj == o) return &gPSC[i]; if (gPSCN < MAXOBJ) { PSCRec *r = &gPSC[gPSCN++]; memset(r, 0, sizeof(*r)); r->obj = o; r->stores = [NSMutableArray array]; return r; } return &gPSC[0]; }
 
@@ -30,6 +30,49 @@ static IDRec *idrec(id o) { for (int i = 0; i < gIDN; i++) if (gID[i].obj == o) 
 
 @interface NSManagedObject (DWInit)
 - (instancetype)initWithEntityName:(NSString *)name;
+@end
+
+
+
+@interface NSDictionary (DWCoreData)
+- (NSArray *)allKeysArray;
+- (id)objectForKey:(id)key;
+- (void)setObject:(id)obj forKey:(id)key;
+@end
+@interface NSMutableDictionary (DWCoreData)
+- (void)removeObjectForKey:(id)key;
+@end
+@interface NSMutableArray (DWCoreData)
+- (void)addObject:(id)o;
+- (void)removeAllObjects;
+- (int)count;
+- (id)objectAt:(int)i;
+@end
+@interface NSArray (DWCoreData)
+- (int)count;
+- (id)objectAt:(int)i;
+@end
+@interface NSEnumerator (DWCoreData)
+- (id)nextObject;
+@end
+@interface NSMutableString (DWCoreData)
+- (void)appendString:(id)s;
+@end
+@interface NSString (DWCoreDataAdd)
+- (BOOL)isEqualToString:(NSString *)s;
+@end
+@interface NSURL (DWCoreData)
+- (const char *)pathCString;
+@end
+@interface NSData (DWCoreData)
+- (int)writeToFile:(const char *)path;
+@end
+@interface NSString (DWCoreData)
+- (const char *)UTF8String;
+@end
+@interface NSJSONSerialization (DWCoreData)
++ (NSData *)dataWithJSONObject:(id)obj options:(NSJSONReadingOptions)opt;
++ (id)JSONObjectWithData:(NSData *)data options:(NSJSONReadingOptions)opt;
 @end
 
 @implementation NSPersistentStoreRequest
@@ -117,7 +160,13 @@ static IDRec *idrec(id o) { for (int i = 0; i < gIDN; i++) if (gID[i].obj == o) 
 - (NSArray *)persistentStores { return [pscrec(self)->stores copy]; }
 - (id)addPersistentStoreWithType:(NSString *)storeType configuration:(NSString *)configuration URL:(NSURL *)storeURL options:(NSDictionary *)options error:(NSError **)error {
     NSObject *s = [[NSObject alloc] init];
-    [pscrec(self)->stores addObject:s];
+    PSCRec *r = pscrec(self);
+    [r->stores addObject:s];
+    if (storeURL) {
+        const char *pc = [storeURL pathCString];
+        fprintf(stderr, "[cd] storeURL pc=%s\n", pc ? pc : "(nil)");
+        if (pc) r->url = [NSString stringWithUTF8String:pc];
+    }
     return s;
 }
 - (BOOL)destroyPersistentStoreAtURL:(NSURL *)url ofType:(NSString *)type options:(NSDictionary *)opts error:(NSError **)error { return YES; }
@@ -139,12 +188,25 @@ static IDRec *idrec(id o) { for (int i = 0; i < gIDN; i++) if (gID[i].obj == o) 
 - (void)setFetchLimit:(NSUInteger)n { frrec(self)->limit = n; }
 @end
 
+@interface NSManagedObjectContext (DWPriv)
+- (void)_dwLoadFromStore;
+@end
 @implementation NSManagedObjectContext
 - (instancetype)init { return [self initWithConcurrencyType:0]; }
 - (instancetype)initWithConcurrencyType:(NSManagedObjectContextConcurrencyType)ct {
     self = [super init];
     if (self) ctxrec(self);
     return self;
+}
+- (NSPersistentStoreCoordinator *)persistentStoreCoordinator { return ctxrec(self)->coord; }
+- (void)setPersistentStoreCoordinator:(NSPersistentStoreCoordinator *)coord {
+    ctxrec(self)->coord = coord;
+    if (coord) [self _dwLoadFromStore];
+}
+- (NSString *)_dwStoreURL {
+    id coord = ctxrec(self)->coord;
+    if (coord) return pscrec(coord)->url;
+    return nil;
 }
 - (NSArray *)registeredObjects { return [ctxrec(self)->reg copy]; }
 - (NSSet *)insertedObjects { return [NSSet setWithArray:ctxrec(self)->ins]; }
@@ -166,8 +228,58 @@ static IDRec *idrec(id o) { for (int i = 0; i < gIDN; i++) if (gID[i].obj == o) 
 }
 - (BOOL)save:(NSError **)error {
     CTXRec *c = ctxrec(self);
+    // Persist registered objects as JSON (entity -> [ {key: value} ]) when the
+    // coordinator has a file URL.
+    NSString *path = [self _dwStoreURL];
+    if (path && path.length > 0) {
+        NSMutableDictionary *root = [NSMutableDictionary dictionary];
+        for (NSManagedObject *o in [c->reg copy]) {
+            NSString *en = [o entityName] ?: @"";
+            NSMutableArray *arr = [root objectForKey:en];
+            if (!arr) { arr = [NSMutableArray array]; [root setObject:arr forKey:en]; }
+            NSMutableDictionary *d = [NSMutableDictionary dictionary];
+            MORec *m = morec(o);
+            if (m->vals) {
+                NSArray *keys = [m->vals allKeysArray];
+                for (int i = 0; i < [keys count]; i++) {
+                    id k = [keys objectAt:i];
+                    id v = [m->vals objectForKey:k];
+                    if ([v isKindOfClass:[NSString class]] || [v isKindOfClass:[NSNumber class]]) [d setObject:v forKey:k];
+                }
+            }
+            [arr addObject:d];
+        }
+        NSData *json = [NSJSONSerialization dataWithJSONObject:root options:0];
+        if (json) [json writeToFile:[path UTF8String]];
+    }
     [c->ins removeAllObjects]; [c->del removeAllObjects]; c->dirty = NO;
     return YES;
+}
+- (void)_dwLoadFromStore {
+    NSString *path = [self _dwStoreURL];
+    if (!path || path.length == 0) return;
+    NSData *json = [[NSData alloc] initWithContentsOfFile:path];
+    if (!json) return;
+    id root = [NSJSONSerialization JSONObjectWithData:json options:0];
+    if (!root) return;
+    CTXRec *c = ctxrec(self);
+    NSArray *ents = [root allKeysArray];
+    for (int ei = 0; ei < [ents count]; ei++) {
+        id en = [ents objectAt:ei];
+        NSArray *arr = [root objectForKey:en];
+        for (int ai = 0; ai < [arr count]; ai++) {
+            NSDictionary *d = [arr objectAt:ai];
+            NSManagedObject *o = [[NSManagedObject alloc] initWithEntityName:en];
+            NSArray *keys = [d allKeysArray];
+            for (int ki = 0; ki < [keys count]; ki++) {
+                id k = [keys objectAt:ki];
+                [o setValue:[d objectForKey:k] forKey:k];
+            }
+            morec(o)->ctx = self;
+            [c->reg addObject:o];
+        }
+    }
+    c->dirty = NO;
 }
 - (void)rollback {
     CTXRec *c = ctxrec(self);

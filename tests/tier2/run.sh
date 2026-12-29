@@ -80,10 +80,15 @@ expect avfoundation "$out" "rate2=0 tcs2=0"
 out="$(run "$HERE/webkit.macho")"
 expect webkit "$out" "webview=1 title=Hello WebKit loading=0 progress=1 persistent=0"
 
-out="$(run "$HERE/coredata.macho")"
+CD_STORE="${TMPDIR:-/tmp}/dw_tier2_coredata_store.json"
+rm -f "$CD_STORE"
+out="$(DW_CD_STORE="$CD_STORE" run "$HERE/coredata.macho")"
 expect coredata "$out" "inserted=2 changes=1"
 expect coredata "$out" "fetched=1 name=Alice age=30"
 expect coredata "$out" "afterdel=1"
+expect coredata "$out" "saved=1"
+expect coredata "$out" "reloaded=1"
+expect coredata "$out" "persisted name=Carol age=41"
 
 # Local HTTP server serving a 1x1 PNG for the networking clients.
 SRV="${TMPDIR:-/tmp}/dw_tier2_srv"

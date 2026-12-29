@@ -153,6 +153,24 @@ func dw_objc_isKindOf(_ obj: UnsafeRawPointer?, _ name: String) -> Bool {
     return name.withCString { n in dw_objc_isKindOf_c(obj, n) != 0 }
 }
 
+/// Extract a C string from an ObjC argument that may be an NSString, an
+/// NSConstantString literal (@"..."), or a raw C-string pointer.  ObjC callers
+/// pass NSString* for APIs whose SDK signature is (NSString *), while our
+/// Swift-side shims often pass UnsafePointer<CChar>.
+func dwCStringFromAnyObject(_ obj: AnyObject?) -> UnsafePointer<CChar>? {
+    guard let obj else { return nil }
+    let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj).toOpaque())
+    if dw_objc_isKindOf(raw, "NSConstantString") {
+        let p = raw.assumingMemoryBound(to: UInt8.self).advanced(by: 16)
+        return p.withMemoryRebound(to: UnsafePointer<CChar>?.self, capacity: 1) { $0.pointee }
+    }
+    if dw_objc_isKindOf(raw, "NSString") {
+        if let ns = obj as? NSString { return ns.utf8String }
+        return nil
+    }
+    return UnsafePointer<CChar>(bitPattern: UInt(bitPattern: raw))
+}
+
 /// `NSString` — Swift `@objc` reference-type string backed by Rust CFString.
 @_silgen_name("strlen") private func _dwStrlen(_ p: UnsafePointer<CChar>) -> Int
 @_silgen_name("strcmp") private func _dwStrcmp(_ a: UnsafePointer<CChar>, _ b: UnsafePointer<CChar>) -> Int32
@@ -213,7 +231,10 @@ public class NSString: NSObject {
     }
 
     /// `NSString(contentsOfFile:)` — nil when the file cannot be read.
-    @objc(initWithContentsOfFile:) public convenience init?(contentsOfFile path: UnsafePointer<CChar>?) {
+    @objc(initWithContentsOfFile:) public convenience init?(contentsOfFileObj obj: AnyObject?) {
+        self.init(contentsOfFile: dwCStringFromAnyObject(obj))
+    }
+    public convenience init?(contentsOfFile path: UnsafePointer<CChar>?) {
         var len = 0
         guard let p = dw_fs_read_file(path, &len) else { return nil }
         let buf = p.assumingMemoryBound(to: CChar.self)
@@ -223,6 +244,14 @@ public class NSString: NSObject {
         self.init(utf8String: tmp)
         dw_free_raw(UnsafeMutableRawPointer(tmp))
         dw_fs_free(p)
+    }
+    @objc(stringWithContentsOfFile:)
+    public class func stringWithContentsOfFile(_ obj: AnyObject?) -> NSString? {
+        return NSString(contentsOfFile: dwCStringFromAnyObject(obj))
+    }
+    @objc(stringWithContentsOfFile:encoding:error:)
+    public class func stringWithContentsOfFileEncoding(_ obj: AnyObject?, encoding: UInt, error: UnsafeMutableRawPointer?) -> NSString? {
+        return NSString(contentsOfFile: dwCStringFromAnyObject(obj))
     }
 
     @objc public func writeToFile(_ path: UnsafePointer<CChar>?) -> Int32 {
@@ -289,6 +318,14 @@ public class NSNumber: NSObject {
         return v
     }
 
+    @objc public var longLongValue: Int64 {
+        if CFGetTypeID(cf) == CF_TYPE_BOOLEAN { return CFBooleanGetValue(cf) != 0 ? 1 : 0 }
+        var v: Int64 = 0
+        _ = CFNumberGetValue(cf, 4, &v)
+        return v
+    }
+    @objc public var unsignedLongLongValue: UInt64 { return UInt64(bitPattern: longLongValue) }
+    @objc public var integerValue: Int { return intValue }
     @objc public var boolValue: Bool { return intValue != 0 }
     @objc public var floatValue: Float { return Float(doubleValue) }
     @objc public var stringValue: String {
@@ -525,7 +562,10 @@ public class NSData: NSObject {
     @objc public func bytes() -> UnsafePointer<UInt8>? { CFDataGetBytePtr(cf) }
 
     /// `NSData(contentsOfFile:)` — nil when the file cannot be read.
-    @objc(initWithContentsOfFile:) public convenience init?(contentsOfFile path: UnsafePointer<CChar>?) {
+    @objc(initWithContentsOfFile:) public convenience init?(contentsOfFileObj obj: AnyObject?) {
+        self.init(contentsOfFile: dwCStringFromAnyObject(obj))
+    }
+    public convenience init?(contentsOfFile path: UnsafePointer<CChar>?) {
         var len = 0
         guard let p = dw_fs_read_file(path, &len) else { return nil }
         self.init(bytes: p.assumingMemoryBound(to: UInt8.self), count: len)
@@ -537,6 +577,10 @@ public class NSData: NSObject {
         let n = length
         let r = dw_fs_write_file(path, bytes(), n)
         return r == 0 ? 1 : 0
+    }
+    @objc(dataWithContentsOfFile:)
+    public class func dataWithContentsOfFile(_ obj: AnyObject?) -> NSData? {
+        return NSData(contentsOfFile: dwCStringFromAnyObject(obj))
     }
     @objc(dataWithBase64EncodedString:options:)
     public class func dataWithBase64EncodedString(_ s: NSString, options: Int) -> NSData? {
@@ -587,13 +631,33 @@ public class NSURL: NSObject {
         super.init()
         cf = rawCF
     }
+    // ObjC callers pass an NSString* for fileURLWithPath: (the SDK signature is
+    // + (NSURL *)fileURLWithPath:(NSString *)path); accept both NSString and
+    // C-string pointers (the Swift shim used by our own code passes C strings).
     @objc(fileURLWithPath:)
-    public class func fileURLWithPath(_ s: UnsafePointer<CChar>?) -> NSURL {
-        return NSURL(filePath: s)
+    public class func fileURLWithPath(_ obj: AnyObject?) -> NSURL {
+        return NSURL(filePath: filePathCString(obj))
     }
     @objc(fileURLWithPath:isDirectory:)
-    public class func fileURLWithPath(_ s: UnsafePointer<CChar>?, isDirectory: Bool) -> NSURL {
-        return NSURL(filePath: s)
+    public class func fileURLWithPath(_ obj: AnyObject?, isDirectory: Bool) -> NSURL {
+        return NSURL(filePath: filePathCString(obj))
+    }
+    private class func filePathCString(_ obj: AnyObject?) -> UnsafePointer<CChar>? {
+        guard let obj else { return nil }
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj).toOpaque())
+        // ObjC string literals (@"...") are NSConstantString: layout
+        // { isa, ?, cstr*, length } — cstr lives at offset 16.
+        if dw_objc_isKindOf(raw, "NSConstantString") {
+            let p = raw.assumingMemoryBound(to: UInt8.self).advanced(by: 16)
+            return p.withMemoryRebound(to: UnsafePointer<CChar>?.self, capacity: 1) { $0.pointee }
+        }
+        if dw_objc_isKindOf(raw, "NSString") {
+            if let ns = obj as? NSString { return ns.utf8String }
+            return nil
+        }
+        // Raw C-string pointer (Swift-side callers).  A C string is not an
+        // object, so only use this path when the pointer is not an NSString.
+        return UnsafePointer<CChar>(bitPattern: UInt(bitPattern: raw))
     }
     @objc(initWithFileURL:)
     public convenience init(fileURL: NSURL) {

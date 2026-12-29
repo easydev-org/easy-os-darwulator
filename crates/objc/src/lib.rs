@@ -232,6 +232,12 @@ extern "C" fn ns_dealloc(self_: *mut u8, _sel: *const u8) {
 extern "C" fn ns_class(self_: *mut u8, _sel: *const u8) -> *const Class {
     unsafe { *(self_ as *const *const Class) }
 }
+/// `+class` on a class object (metaclass method): return the class itself.
+/// The metaclass's isa is the metaclass, so `ns_class` would return the
+/// metaclass instead of the class object.
+extern "C" fn ns_meta_class(self_: *mut u8, _sel: *const u8) -> *const Class {
+    self_ as *const Class
+}
 extern "C" fn ns_self(self_: *mut u8, _sel: *const u8) -> *mut u8 { self_ }
 extern "C" fn ns_copy(self_: *mut u8, _sel: *const u8) -> *mut u8 { objc_retain(self_) }
 extern "C" fn ns_mutableCopy(self_: *mut u8, _sel: *const u8) -> *mut u8 { objc_retain(self_) }
@@ -321,7 +327,7 @@ pub fn objc_init() {
         set_sel(&mut (*ns).sel_names[13], b"class\0");
         set_sel(&mut (*ns).sel_names[14], b"self\0");
         write_method(&mut (*ns).meta_method_list, 0, (*ns).sel_names[12].as_ptr(), MTYPES[0].as_ptr(), ns_class_alloc as *const () as usize);
-        write_method(&mut (*ns).meta_method_list, 1, (*ns).sel_names[13].as_ptr(), MTYPES[1].as_ptr(), ns_class as *const () as usize);
+        write_method(&mut (*ns).meta_method_list, 1, (*ns).sel_names[13].as_ptr(), MTYPES[1].as_ptr(), ns_meta_class as *const () as usize);
         write_method(&mut (*ns).meta_method_list, 2, (*ns).sel_names[14].as_ptr(), MTYPES[2].as_ptr(), ns_self as *const () as usize);
         set_method_count(&mut (*ns).meta_method_list, 3);
         (*ns).meta_ro.base_methods = (*ns).meta_method_list.as_ptr() as *const MethodList;
@@ -476,6 +482,7 @@ pub extern "C" fn dw_objc_init_swift_classes() {
                 init_swift_class(c);
             }
         }
+        unwind::fix_constant_string_super();
     }
 }
 
@@ -985,6 +992,7 @@ pub extern "C" fn dw_objc_register_class(name: *const u8, cls: *const Class) {
             CLASS_COUNT += 1;
         }
     }
+    if unsafe { cstr_eq(name, b"NSString\0".as_ptr()) } { unwind::fix_constant_string_super(); }
 }
 
 #[no_mangle]

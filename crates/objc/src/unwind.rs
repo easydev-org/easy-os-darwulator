@@ -1750,6 +1750,26 @@ pub fn init_constant_string() {
         (*meta).cache = core::ptr::null_mut();
         (*meta).data = &(*cs).meta_ro as *const crate::RawClassRO as *const u8;
     }
+    // objc_init() can run more than once; keep NSConstantString's superclass
+    // pointed at the real NSString class whenever it is already registered.
+    fix_constant_string_super();
+}
+
+/// Point NSConstantString's superclass at the registered NSString class so
+/// ObjC literal strings (@"...") respond to isKindOfClass:[NSString class]
+/// and inherit all Foundation string methods.
+pub fn fix_constant_string_super() {
+    unsafe {
+        let nsstring = crate::objc_getClass(b"NSString\0".as_ptr()) as *const crate::Class;
+        if nsstring.is_null() { return; }
+        let cs = &raw mut CS as *mut ConstStringStorage;
+        (*cs).class.superclass = nsstring;
+        let nmeta = (*(nsstring as *const usize) as *const crate::Class);
+        // NSString's isa is its metaclass.
+        if !nmeta.is_null() {
+            (*cs).meta.superclass = nmeta;
+        }
+    }
 }
 
 #[no_mangle]
