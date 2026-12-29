@@ -259,5 +259,7 @@ c2b3b61 P28.8 S1 stub convergence + S5 bidirectional macOS-VM run gate + oracle 
 387ba45 P28.2/P28.3 completion: mixed ObjC/C++ AppKit client, Network/CoreVideo/IOSurface, AVFoundation
 b3ad305 P28.2/P28.3: Tier-2 system frameworks (Security/ImageIO/CFNetwork/AVFoundation/WebKit/CoreData)
 ```
-（注：接手时工作树中还有未提交的 P28.9 改动：SF Pro `wght` 字重轴接入、文本样式行高/字重表、
-VStack flex 修复、换行容差、`_ctRasterize` wght 参数、ABI 符号图刷新、自产 golden 刷新——见最新 commit。）
+dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handoff docs
+       （SF Pro wght 字重轴、文本样式行高/字重表、VStack flex 修复、换行容差、_ctRasterize wght、
+        ABI 符号图刷新、自产 golden 刷新、develop.md 交接文档）
+
