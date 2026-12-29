@@ -12,7 +12,7 @@ cd "$ROOT"
 cargo build --release -q 2>/dev/null
 export TZ=UTC
 export DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs}"
-export DW_FB_PATH="${DW_FB_PATH:-/tmp/dw_p24_fb.bin}" DW_FB_W=200 DW_FB_H=140
+export DW_FB_PATH="${DW_FB_PATH:-${TMPDIR:-/tmp}/dw_p24_fb.bin}" DW_FB_W=200 DW_FB_H=140
 
 out="$(timeout 60 ./target/release/darwulator-rt "$HERE/perf.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"

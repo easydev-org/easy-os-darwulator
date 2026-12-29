@@ -51,8 +51,8 @@
  },
  "swiftui_effects": {
   "missing": [],
-  "resolved": 177,
-  "undefined": 177
+  "resolved": 176,
+  "undefined": 176
  },
  "swiftui_full_surface": {
   "missing": [],
@@ -60,9 +60,16 @@
   "undefined": 189
  },
  "swiftui_modifiers_extra": {
-  "missing": [],
-  "resolved": 204,
-  "undefined": 204
+  "missing": [
+   "_$s7SwiftUI16RoundedRectangleVAA0C16RectangularShapeAAMc",
+   "_$s7SwiftUI24_TagTraitWritingModifierVMa",
+   "_$s7SwiftUI24_TagTraitWritingModifierVyxGAA04ViewF0AAMc",
+   "_$s7SwiftUI41_ContainerRoundedRectangularShapeModifierVMn",
+   "_$s7SwiftUI41_ContainerRoundedRectangularShapeModifierVyxGAA04ViewG0AAMc",
+   "_$s7SwiftUI4ViewPAAE14containerShapeyQrqd__AA018RoundedRectangularE0Rd__lF"
+  ],
+  "resolved": 199,
+  "undefined": 205
  },
  "swiftui_modifiers_extra2": {
   "missing": [],
@@ -85,14 +92,22 @@
   "undefined": 300
  },
  "swiftui_surface_init": {
-  "missing": [],
-  "resolved": 474,
-  "undefined": 474
+  "missing": [
+   "_$s7SwiftUI24_TagTraitWritingModifierVMa",
+   "_$s7SwiftUI24_TagTraitWritingModifierVyxGAA04ViewF0AAMc"
+  ],
+  "resolved": 473,
+  "undefined": 475
  },
  "swiftui_types": {
-  "missing": [],
-  "resolved": 846,
-  "undefined": 846
+  "missing": [
+   "_$s7SwiftUI24_TagTraitWritingModifierVMa",
+   "_$s7SwiftUI24_TagTraitWritingModifierVyxGAA04ViewF0AAMc",
+   "_$s7SwiftUI4ViewPAAE11popoverCore11isPresented16attachmentAnchor10arrowEdges0F10Detachable7contentQrAA7BindingVySbG_AA017PopoverAttachmentI0OAA4EdgeO3SetVSgSbqd__yctAaBRd__lF",
+   "_$s7SwiftUI4ViewPAAE11popoverCore11isPresented16attachmentAnchor10arrowEdges0F10Detachable7contentQrAA7BindingVySbG_AA017PopoverAttachmentI0OAA4EdgeO3SetVSgSbqd__yctAaBRd__lFQOMQ"
+  ],
+  "resolved": 845,
+  "undefined": 849
  },
  "text_styles": {
   "missing": [],

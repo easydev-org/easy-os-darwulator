@@ -38,7 +38,7 @@ pub unsafe extern "C" fn dw_input_open(is_mouse: i32) -> i32 {
     }
     let _ = ends_with;
     // O_RDONLY = 0, O_NONBLOCK = 0x800
-    let fd = open(path.as_ptr(), 0x800);
+    let fd = open(crate::tmp_redirect::map_cstr(path.as_ptr()), 0x800);
     if fd < 0 { -1 } else { fd }
 }
 

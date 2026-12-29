@@ -8,10 +8,10 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
 cargo build --release -q 2>/dev/null
-rm -f /tmp/dw_extapi4_str.txt
-out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../../swiftlibs:$HERE/..}" timeout 15 ./target/release/darwulator-rt "$HERE/app.swift.macho" 2>/tmp/dw_extapi4.err)"
+ETMP="${TMPDIR:-/tmp}"; rm -f "$ETMP/dw_extapi4_str.txt" "$ETMP/dw_extapi4.err"
+out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../../swiftlibs:$HERE/..}" timeout 15 ./target/release/darwulator-rt "$HERE/app.swift.macho" 2>"$ETMP/dw_extapi4.err")"
 printf '%s\n' "$out"
-if ! grep -q '^nslog=ok 7$' /tmp/dw_extapi4.err; then echo "missing NSLog stderr line"; cat /tmp/dw_extapi4.err; echo "PHASE1_EXTAPI4_FAIL"; exit 1; fi
+if ! grep -q '^nslog=ok 7$' "$ETMP/dw_extapi4.err"; then echo "missing NSLog stderr line"; cat "$ETMP/dw_extapi4.err"; echo "PHASE1_EXTAPI4_FAIL"; exit 1; fi
 want="$(cat <<'EXP'
 fmt1=x-7-0042
 fmt2=3.14|+5|ff|FF|%

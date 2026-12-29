@@ -37,7 +37,7 @@ extern "C" {
 
 extern "C" { fn open(path: *const u8, flags: i32, ...) -> i32; fn close(fd: i32) -> i32; fn read(fd: i32, buf: *mut u8, len: usize) -> isize; fn lseek(fd: i32, off: i64, whence: i32) -> i64; }
 
-#[no_mangle] pub unsafe extern "C" fn _open(path: *const u8, flags: i32, mode: i32) -> i32 { open(path, crate::cxx_shims::darwin_open_flags(flags), mode) }
+#[no_mangle] pub unsafe extern "C" fn _open(path: *const u8, flags: i32, mode: i32) -> i32 { open(crate::tmp_redirect::map_cstr(path), crate::cxx_shims::darwin_open_flags(flags), mode) }
 #[no_mangle] pub unsafe extern "C" fn _close(fd: i32) -> i32 { close(fd) }
 #[no_mangle] pub unsafe extern "C" fn _read(fd: i32, buf: *mut u8, len: usize) -> isize { read(fd, buf, len) }
 
@@ -98,7 +98,7 @@ extern "C" { fn open(path: *const u8, flags: i32, ...) -> i32; fn close(fd: i32)
     }
     let _ = &mut m;
     if plus { flags = (flags & !3) | 2; }
-    let fd = open(path, crate::cxx_shims::darwin_open_flags(flags), 0o666);
+    let fd = open(crate::tmp_redirect::map_cstr(path), crate::cxx_shims::darwin_open_flags(flags), 0o666);
     if fd < 0 { core::ptr::null_mut() } else { fd as isize as *mut u8 }
 }
 #[no_mangle] pub unsafe extern "C" fn _fputs(s: *const u8, stream: *mut u8) -> i32 {

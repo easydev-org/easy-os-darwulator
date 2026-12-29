@@ -3,12 +3,12 @@
 # Compiles each client with our modules at -Onone and -O, links with our libs,
 # and runs on darwulator-rt comparing the expected output.
 set -u
-ROOT=/root/work/easy-os-darwulator
+ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
-SWIFTC=/root/work/swift-toolchain/usr/bin/swiftc
-SDK=/root/work/sdk/MacOSX.sdk
-RES=/root/work/swift-osx/usr/lib/swift
-LD=/usr/bin/ld64.lld
+SWIFTC="${SWIFTC:-/root/work/swift-toolchain/usr/bin/swiftc}"
+SDK="${MACOSX_SDK:-/root/work/sdk/MacOSX.sdk}"
+RES="${SWIFT_RESOURCE_DIR:-/root/work/swift-osx/usr/lib/swift}"
+LD="${LD64_LLD:-/usr/bin/ld64.lld}"
 RT=$ROOT/target/release/darwulator-rt
 MODS="Foundation ObjectiveC CoreGraphics QuartzCore AppKit SwiftUI Observation Metal Combine OSLog UniformTypeIdentifiers UserNotifications Dispatch"
 INC=""

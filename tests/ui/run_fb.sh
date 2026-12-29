@@ -6,7 +6,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
 cargo build --release -q 2>/dev/null
-FB="${DW_FB_FILE:-/tmp/dw_fb_test.bin}"
+FB="${DW_FB_FILE:-${TMPDIR:-/tmp}/dw_fb_test.bin}"
 rm -f "$FB"
 out="$(DW_FB_PATH="$FB" DW_FB_W=200 DW_FB_H=140 TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" timeout 30 ./target/release/darwulator-rt "$HERE/fb.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"

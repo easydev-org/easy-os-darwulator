@@ -2,25 +2,20 @@
  "Combine": {
   "frozen": 4,
   "inlinable": 52,
-  "lines": 2694,
+  "lines": 2878,
   "protocols": {
    "Cancellable": [
     "cancel"
    ],
    "ConnectablePublisher": [
-    "connect",
     "connect"
    ],
    "CustomCombineIdentifierConvertible": [],
    "ObservableObject": [],
    "Publisher": [
-    "receive",
     "receive"
    ],
    "Scheduler": [
-    "schedule",
-    "schedule",
-    "schedule",
     "schedule",
     "schedule",
     "schedule"
@@ -35,15 +30,9 @@
    "Subject": [
     "send",
     "send",
-    "send",
-    "send",
-    "send",
     "send"
    ],
    "Subscriber": [
-    "receive",
-    "receive",
-    "receive",
     "receive",
     "receive",
     "receive"
@@ -803,13 +792,12 @@
   "usableFromInline": 20
  },
  "SwiftUI": {
-  "frozen": 88,
-  "inlinable": 172,
-  "lines": 22497,
+  "frozen": 76,
+  "inlinable": 135,
+  "lines": 27107,
   "protocols": {
    "AccessibilityQuickActionStyle": [],
    "AnimatableModifier": [],
-   "ContainerValueKey": [],
    "CustomPresentationDetent": [
     "height"
    ],
@@ -820,6 +808,7 @@
     "fileWrapper"
    ],
    "FocusedValueKey": [],
+   "ImmersionStyle": [],
    "IndexViewStyle": [],
    "ListStyle": [
     "_makeView",
@@ -851,9 +840,11 @@
    ],
    "ScrollTargetBehavior": [
     "updateTarget",
+    "properties",
     "_makeInputs",
     "_updateEnvironment"
    ],
+   "SliderTickContent": [],
    "TextFieldStyle": [],
    "WindowStyle": [],
    "WindowToolbarStyle": [],
@@ -904,6 +895,12 @@
     "fields": [],
     "frozen": false,
     "kind": "enum",
+    "origin": null
+   },
+   "AccessibilityAttachmentModifier": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
     "origin": null
    },
    "AccessibilityChildBehavior": {
@@ -978,6 +975,18 @@
     "kind": "struct",
     "origin": null
    },
+   "AccessoryBarActionButtonStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "AccessoryBarButtonStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "ActionSheet": {
     "fields": [],
     "frozen": false,
@@ -996,6 +1005,18 @@
     "kind": "struct",
     "origin": null
    },
+   "AlertScene": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "AligningContentProviderLayout": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "AlternatingRowBackgroundBehavior": {
     "fields": [],
     "frozen": false,
@@ -1008,21 +1029,33 @@
     "kind": "protocol",
     "origin": null
    },
-   "AnimationCompletionCriteria": {
-    "fields": [],
-    "frozen": false,
-    "kind": "struct",
-    "origin": null
-   },
    "AnimationTimelineSchedule": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
     "origin": null
    },
+   "AnyCompositorContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "AnyCompositorContentStorageBase": {
+    "fields": [],
+    "frozen": false,
+    "kind": "class",
+    "origin": null
+   },
    "AnyScrollTargetBehavior": {
     "fields": [],
     "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "AnyTabContent": {
+    "fields": [],
+    "frozen": false,
     "kind": "struct",
     "origin": null
    },
@@ -1032,13 +1065,61 @@
     "kind": "struct",
     "origin": null
    },
+   "AssistiveAccess": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "AsyncImage": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "AsyncImagePhase": {
     "fields": [],
     "frozen": false,
     "kind": "enum",
     "origin": null
    },
+   "AttributedTextSelection": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "Attributes": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "AutomaticControlGroupStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "AutomaticFormStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "AutomaticHoverEffect": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "AutomaticImmersionStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "AutomaticLabeledContentStyle": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1057,6 +1138,12 @@
     "origin": null
    },
    "AutomaticPresentationSizing": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "AutomaticTableStyle": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1092,13 +1179,49 @@
     "kind": "struct",
     "origin": null
    },
+   "BorderedButtonMenuStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "BorderedButtonStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "BorderedListStyle": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
     "origin": null
    },
+   "BorderedProminentButtonStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "BorderedTableStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "BorderlessButtonMenuButtonStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "BorderlessButtonMenuStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "BorderlessButtonStyle": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1122,6 +1245,12 @@
     "kind": "struct",
     "origin": null
    },
+   "ButtonMenuStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "ButtonRepeatBehavior": {
     "fields": [],
     "frozen": false,
@@ -1140,6 +1269,12 @@
     "kind": "struct",
     "origin": null
    },
+   "ButtonToggleStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "Cache": {
     "fields": [],
     "frozen": false,
@@ -1152,7 +1287,37 @@
     "kind": "enum",
     "origin": null
    },
+   "CardButtonStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "CarouselListStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "CarouselTabViewStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "CheckboxToggleStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "CircularGaugeStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "CircularProgressViewStyle": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1170,7 +1335,25 @@
     "kind": "struct",
     "origin": null
    },
+   "ColorPicker": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "ColumnNavigationViewStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ColumnsFormStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "CommandGroup": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1182,7 +1365,31 @@
     "kind": "struct",
     "origin": null
    },
+   "CommandMenu": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "CommandsBuilder": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "CompactDatePickerStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "CompactMenuControlGroupStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "CompositorContentBuilder": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1206,22 +1413,22 @@
     "kind": "struct",
     "origin": null
    },
-   "ContainerValueKey": {
+   "ContainerSizingOptions": {
     "fields": [],
     "frozen": false,
-    "kind": "protocol",
-    "origin": null
-   },
-   "ContainerValues": {
-    "fields": [],
-    "frozen": false,
-    "kind": "struct",
+    "kind": "enum",
     "origin": null
    },
    "Content": {
     "fields": [],
     "frozen": true,
     "kind": "enum",
+    "origin": null
+   },
+   "ContentHoverEffect": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
     "origin": null
    },
    "ContentMarginPlacement": {
@@ -1236,6 +1443,18 @@
     "kind": "enum",
     "origin": null
    },
+   "ContentToolbarPlacement": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ContentUnavailableView": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "Context": {
     "fields": [],
     "frozen": false,
@@ -1243,6 +1462,12 @@
     "origin": null
    },
    "ContextMenu": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ControlGroup": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1278,6 +1503,12 @@
     "kind": "protocol",
     "origin": null
    },
+   "DatePicker": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "DatePickerComponents": {
     "fields": [],
     "frozen": false,
@@ -1290,7 +1521,43 @@
     "kind": "struct",
     "origin": null
    },
+   "DefaultButtonLabel": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DefaultButtonStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DefaultDateProgressLabel": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DefaultDocumentGroupLaunchActions": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "DefaultFocusEvaluationPriority": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DefaultGroupBoxStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DefaultLabelStyle": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1308,6 +1575,12 @@
     "kind": "struct",
     "origin": null
    },
+   "DefaultMenuStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "DefaultNavigationViewStyle": {
     "fields": [],
     "frozen": false,
@@ -1320,7 +1593,49 @@
     "kind": "struct",
     "origin": null
    },
+   "DefaultProgressViewStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DefaultSettingsLinkLabel": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DefaultShareLinkLabel": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DefaultTabLabel": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DefaultTabViewStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "DefaultTextFieldStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DefaultToggleStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DefaultToolbarItem": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1333,6 +1648,12 @@
     "origin": null
    },
    "DefaultWindowToolbarStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DefaultWindowVisibilityToggleLabel": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1362,7 +1683,19 @@
     "kind": "enum",
     "origin": null
    },
+   "DisclosureGroup": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "DisclosureGroupStyleConfiguration": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DisclosureTableRow": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1380,6 +1713,12 @@
     "kind": "struct",
     "origin": null
    },
+   "Divider": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "DocumentBaseBox": {
     "fields": [],
     "frozen": false,
@@ -1392,13 +1731,61 @@
     "kind": "struct",
     "origin": null
    },
+   "DocumentGroup": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DocumentGroupLaunchScene": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "DocumentLaunchGeometryProxy": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
     "origin": null
    },
+   "DocumentLaunchView": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "DoubleColumnNavigationViewStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DragConfiguration": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DragDropPreviewsFormation": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DragGesture": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DragSession": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DropConfiguration": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1422,6 +1809,12 @@
     "kind": "struct",
     "origin": null
    },
+   "DropSession": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "DynamicTableRowContent": {
     "fields": [],
     "frozen": false,
@@ -1429,6 +1822,12 @@
     "origin": null
    },
    "EditActions": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "EditButton": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1458,15 +1857,39 @@
     "kind": "struct",
     "origin": null
    },
+   "EmptyCommands": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "EmptyMatchedTransitionSourceConfiguration": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
     "origin": null
    },
+   "EmptyTableRowContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "EmptyWidgetConfiguration": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
    "Entries": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "EquatableView": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": null
    },
@@ -1486,6 +1909,12 @@
     "fields": [],
     "frozen": false,
     "kind": "enum",
+    "origin": null
+   },
+   "FieldDatePickerStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
     "origin": null
    },
    "FileDialogBrowserOptions": {
@@ -1521,6 +1950,12 @@
    "FillShapeStyle": {
     "fields": [],
     "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "FindContext": {
+    "fields": [],
+    "frozen": false,
     "kind": "struct",
     "origin": null
    },
@@ -1572,13 +2007,7 @@
     "kind": "struct",
     "origin": null
    },
-   "ForEachSectionCollection": {
-    "fields": [],
-    "frozen": false,
-    "kind": "struct",
-    "origin": null
-   },
-   "ForEachSubviewCollection": {
+   "Form": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1608,6 +2037,18 @@
     "kind": "enum",
     "origin": null
    },
+   "FullImmersionStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "Gauge": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "GaugeStyleConfiguration": {
     "fields": [],
     "frozen": false,
@@ -1620,7 +2061,55 @@
     "kind": "struct",
     "origin": null
    },
+   "GestureStateGesture": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "GlassButtonStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "GlassProminentButtonStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "GraphicalDatePickerStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "Grid": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
    "GridItem": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "GridLayout": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "GridRow": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "GroupBox": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1632,13 +2121,43 @@
     "kind": "struct",
     "origin": null
    },
+   "GroupHoverEffect": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "GroupedFormStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "GroupedListStyle": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
     "origin": null
    },
+   "GroupedTabViewStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "HSplitView": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "HandGestureShortcut": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "HelpLink": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1656,6 +2175,12 @@
     "kind": "struct",
     "origin": null
    },
+   "HostingSheetRepresentation": {
+    "fields": [],
+    "frozen": false,
+    "kind": "class",
+    "origin": null
+   },
    "HoverEffect": {
     "fields": [],
     "frozen": false,
@@ -1663,6 +2188,12 @@
     "origin": null
    },
    "HoverEffectGroup": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "HoverEffectPhaseOverride": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1680,7 +2211,55 @@
     "kind": "struct",
     "origin": null
    },
+   "IconOnlyLabelStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ImmersionChangeContext": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ImmersionStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "protocol",
+    "origin": null
+   },
+   "ImmersiveContentBrightness": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ImmersiveEnvironmentBehavior": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ImmersiveSpace": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "ImmersiveSpaceContentBuilder": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ImmersiveSpaceViewContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ImportFromDevicesCommands": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1712,7 +2291,7 @@
    },
    "Indices": {
     "fields": [],
-    "frozen": false,
+    "frozen": true,
     "kind": "enum",
     "origin": null
    },
@@ -1740,6 +2319,18 @@
     "kind": "struct",
     "origin": null
    },
+   "InsetTableStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "InspectorCommands": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "InterfaceOrientation": {
     "fields": [],
     "frozen": false,
@@ -1753,18 +2344,6 @@
     "origin": null
    },
    "IsDeleteDisabledTraitKey": {
-    "fields": [],
-    "frozen": false,
-    "kind": "struct",
-    "origin": null
-   },
-   "IsExpandedTraitKey": {
-    "fields": [],
-    "frozen": false,
-    "kind": "struct",
-    "origin": null
-   },
-   "IsLeafTraitKey": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1830,6 +2409,12 @@
     "kind": "enum",
     "origin": null
    },
+   "Label": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "LabelStyleConfiguration": {
     "fields": [],
     "frozen": false,
@@ -1848,6 +2433,30 @@
     "kind": "struct",
     "origin": null
    },
+   "LabeledControlGroupContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "LabeledToolbarItemGroupContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "LazyHGrid": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "LazyVGrid": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "LiftHoverEffect": {
     "fields": [],
     "frozen": false,
@@ -1857,6 +2466,12 @@
    "LimitBehavior": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "LimitedAvailabilityCommandContent": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": null
    },
@@ -1872,10 +2487,22 @@
     "kind": "class",
     "origin": null
    },
+   "LimitedAvailabilityPrintContentStorageBase": {
+    "fields": [],
+    "frozen": false,
+    "kind": "class",
+    "origin": null
+   },
    "LimitedAvailabilitySceneStorageBase": {
     "fields": [],
     "frozen": false,
     "kind": "class",
+    "origin": null
+   },
+   "LimitedAvailabilityTableColumnContent": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
     "origin": null
    },
    "LimitedAvailabilityTableColumnContentStorageBase": {
@@ -1884,10 +2511,40 @@
     "kind": "class",
     "origin": null
    },
+   "LimitedAvailabilityToolbarContent": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
    "LimitedAvailabilityToolbarContentStorageBase": {
     "fields": [],
     "frozen": false,
     "kind": "class",
+    "origin": null
+   },
+   "LimitedAvailabilityWidget": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "LinearGaugeStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "LinearProgressViewStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "LinkButtonStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
     "origin": null
    },
    "LinkShapeStyle": {
@@ -1950,7 +2607,37 @@
     "kind": "protocol",
     "origin": null
    },
+   "LocalSession": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "Localization": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "LongPressGesture": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "MagnificationGesture": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "MagnifyGesture": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "Main": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1962,7 +2649,19 @@
     "kind": "protocol",
     "origin": null
    },
+   "Menu": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "MenuActionDismissBehavior": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "MenuBarExtra": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -1974,10 +2673,22 @@
     "kind": "protocol",
     "origin": null
    },
+   "MenuButton": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "MenuButtonStyle": {
     "fields": [],
     "frozen": false,
     "kind": "protocol",
+    "origin": null
+   },
+   "MenuControlGroupStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
     "origin": null
    },
    "MenuOrder": {
@@ -1998,10 +2709,34 @@
     "kind": "struct",
     "origin": null
    },
+   "MixedImmersionStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "MoveCommandDirection": {
     "fields": [],
     "frozen": false,
     "kind": "enum",
+    "origin": null
+   },
+   "MultiDatePicker": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "NSGestureRecognizerRepresentableContext": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "NSGestureRecognizerRepresentableCoordinateSpaceConverter": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
     "origin": null
    },
    "NSHostingMenu": {
@@ -2034,6 +2769,18 @@
     "kind": "struct",
     "origin": null
    },
+   "NavigationControlGroupStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "NavigationLink": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "NavigationLinkPickerStyle": {
     "fields": [],
     "frozen": false,
@@ -2041,6 +2788,12 @@
     "origin": null
    },
    "NavigationPath": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "NavigationSplitView": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2082,10 +2835,22 @@
     "kind": "protocol",
     "origin": null
    },
+   "NavigationView": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "NavigationViewStyle": {
     "fields": [],
     "frozen": false,
     "kind": "protocol",
+    "origin": null
+   },
+   "NewDocumentButton": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
     "origin": null
    },
    "OnDeleteTraitKey": {
@@ -2106,6 +2871,18 @@
     "kind": "struct",
     "origin": null
    },
+   "OperationsOutsideApp": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "OperationsWithinApp": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "OrnamentAttachmentAnchor": {
     "fields": [],
     "frozen": false,
@@ -2113,6 +2890,12 @@
     "origin": null
    },
    "OutlineGroup": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "OutlineSubgroupChildren": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2130,7 +2913,19 @@
     "kind": "struct",
     "origin": null
    },
+   "PageTabViewStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "PagingScrollTargetBehavior": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "PaletteControlGroupStyle": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2190,6 +2985,12 @@
     "kind": "struct",
     "origin": null
    },
+   "Picker": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "PickerStyle": {
     "fields": [],
     "frozen": false,
@@ -2202,7 +3003,19 @@
     "kind": "struct",
     "origin": null
    },
+   "PlainButtonStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "PlainListStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "PlainTextEditorStyle": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2292,6 +3105,18 @@
     "kind": "struct",
     "origin": null
    },
+   "PresentedWindowContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "PressFeedback": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "PreviewContext": {
     "fields": [],
     "frozen": false,
@@ -2340,6 +3165,12 @@
     "kind": "struct",
     "origin": null
    },
+   "PreviewModifierContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "PreviewPlatform": {
     "fields": [],
     "frozen": false,
@@ -2352,7 +3183,25 @@
     "kind": "struct",
     "origin": null
    },
+   "ProgressView": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "ProgressViewStyleConfiguration": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ProgressiveImmersionAspectRatio": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ProgressiveImmersionStyle": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2388,7 +3237,31 @@
     "kind": "struct",
     "origin": null
    },
+   "ReleaseFeedback": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "RemoteDeviceIdentifier": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "RemoteImmersiveSpace": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "RenameAction": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "RenameButton": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2404,6 +3277,24 @@
     "fields": [],
     "frozen": false,
     "kind": "enum",
+    "origin": null
+   },
+   "RotateGesture": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "RotationGesture": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "RoundedBorderTextEditorStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
     "origin": null
    },
    "RoundedBorderTextFieldStyle": {
@@ -2466,13 +3357,13 @@
     "kind": "struct",
     "origin": null
    },
-   "ScrollContentOffsetAdjustmentBehavior": {
+   "ScrollDismissesKeyboardMode": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
     "origin": null
    },
-   "ScrollDismissesKeyboardMode": {
+   "ScrollEdgeEffectStyle": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2514,6 +3405,18 @@
     "kind": "struct",
     "origin": null
    },
+   "ScrollTargetBehaviorProperties": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ScrollTargetBehaviorPropertiesContext": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "ScrollTransitionConfiguration": {
     "fields": [],
     "frozen": false,
@@ -2526,9 +3429,21 @@
     "kind": "enum",
     "origin": null
    },
+   "ScrollView": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "ScrollViewProxy": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ScrollViewReader": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": null
    },
@@ -2556,6 +3471,12 @@
     "kind": "struct",
     "origin": null
    },
+   "SearchToolbarBehavior": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "SearchUnavailableContent": {
     "fields": [],
     "frozen": false,
@@ -2568,13 +3489,7 @@
     "kind": "struct",
     "origin": null
    },
-   "SectionCollection": {
-    "fields": [],
-    "frozen": false,
-    "kind": "struct",
-    "origin": null
-   },
-   "SectionConfiguration": {
+   "SectionCustomization": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2598,7 +3513,19 @@
     "kind": "struct",
     "origin": null
    },
+   "SecureField": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "SegmentedPickerStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "SelectionFeedback": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2616,9 +3543,33 @@
     "kind": "struct",
     "origin": null
    },
+   "SequenceGesture": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
    "Set": {
     "fields": [],
     "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "Settings": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "SettingsLink": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ShareLink": {
+    "fields": [],
+    "frozen": false,
     "kind": "struct",
     "origin": null
    },
@@ -2635,6 +3586,18 @@
     "origin": null
    },
    "ShouldExpandAllTraitKey": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "SidebarAdaptableTabViewStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "SidebarCommands": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2658,6 +3621,36 @@
     "kind": "enum",
     "origin": null
    },
+   "Slider": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "SliderTick": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "SliderTickBuilder": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "SliderTickContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "protocol",
+    "origin": null
+   },
+   "SliderTickContentForEach": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "SnapshotData": {
     "fields": [],
     "frozen": false,
@@ -2676,7 +3669,25 @@
     "kind": "struct",
     "origin": null
    },
+   "SpacerSizing": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "SpatialEventCollection": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "SpatialEventGesture": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "SpatialTapGesture": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2706,6 +3717,18 @@
     "kind": "struct",
     "origin": null
    },
+   "Stepper": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "StepperFieldDatePickerStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "SubmitLabel": {
     "fields": [],
     "frozen": false,
@@ -2718,19 +3741,37 @@
     "kind": "struct",
     "origin": null
    },
-   "SubviewsCollection": {
+   "SubscriptionView": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "SurroundingsEffect": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
     "origin": null
    },
-   "SubviewsCollectionSlice": {
+   "SwitchToggleStyle": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
     "origin": null
    },
    "Tab": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TabBarMinimizeBehavior": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TabBarOnlyTabViewStyle": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2743,6 +3784,12 @@
     "origin": null
    },
    "TabContentBuilder": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TabCustomization": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2766,13 +3813,43 @@
     "kind": "struct",
     "origin": null
    },
+   "TabSearchActivation": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "TabSection": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
     "origin": null
    },
+   "TabView": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TabViewBottomAccessoryPlacement": {
+    "fields": [],
+    "frozen": false,
+    "kind": "enum",
+    "origin": null
+   },
    "TabViewCustomization": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "Table": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TableColumn": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2802,6 +3879,36 @@
     "kind": "struct",
     "origin": null
    },
+   "TableColumnForEach": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TableForEachContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TableHeaderRowContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TableOutlineGroupContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TableRow": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "TableRowBuilder": {
     "fields": [],
     "frozen": false,
@@ -2814,7 +3921,31 @@
     "kind": "struct",
     "origin": null
    },
+   "TextEditingCommands": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TextEditor": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "TextEditorStyleConfiguration": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TextField": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TextFieldLink": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2826,6 +3957,12 @@
     "kind": "protocol",
     "origin": null
    },
+   "TextFormattingCommands": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "TextInputDictationActivation": {
     "fields": [],
     "frozen": false,
@@ -2833,6 +3970,12 @@
     "origin": null
    },
    "TextInputDictationBehavior": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TextInputFormattingControlPlacement": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2862,6 +4005,12 @@
     "kind": "struct",
     "origin": null
    },
+   "TitleAndIconLabelStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "TitleBarWindowStyle": {
     "fields": [],
     "frozen": false,
@@ -2874,7 +4023,25 @@
     "kind": "enum",
     "origin": null
    },
+   "TitleOnlyLabelStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "Toggle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "ToggleStyleConfiguration": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ToolbarCommands": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2904,6 +4071,18 @@
     "kind": "struct",
     "origin": null
    },
+   "ToolbarItem": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ToolbarItemGroup": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "ToolbarItemPlacement": {
     "fields": [],
     "frozen": false,
@@ -2928,7 +4107,19 @@
     "kind": "struct",
     "origin": null
    },
+   "ToolbarSpacer": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "ToolbarTitleDisplayMode": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ToolbarTitleMenu": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -2964,7 +4155,37 @@
     "kind": "struct",
     "origin": null
    },
+   "Transferable": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "TransitionStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TupleSliderTickContent": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "TupleTableColumnContent": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "TupleTableRowContent": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "TupleToolbarContent": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -3018,9 +4239,27 @@
     "kind": "class",
     "origin": null
    },
+   "UtilityWindow": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "VSplitView": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "Value": {
     "fields": [],
     "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "VerticalPageTabViewStyle": {
+    "fields": [],
+    "frozen": false,
     "kind": "struct",
     "origin": null
    },
@@ -3030,16 +4269,16 @@
     "kind": "struct",
     "origin": null
    },
+   "ViewThatFits": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
    "Viewpoint3D": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
-    "origin": null
-   },
-   "Visibility": {
-    "fields": [],
-    "frozen": true,
-    "kind": "enum",
     "origin": null
    },
    "VolumeViewpointUpdateStrategy": {
@@ -3066,7 +4305,25 @@
     "kind": "struct",
     "origin": null
    },
+   "Window": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "WindowBackgroundShapeStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "WindowDragGesture": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "WindowGroup": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -3150,7 +4407,19 @@
     "kind": "protocol",
     "origin": null
    },
+   "WindowVisibilityToggle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "WorldAlignmentBehavior": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "WorldTrackingLimitation": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -3165,6 +4434,12 @@
    "ZoomNavigationTransition": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_AccessibilityIgnoresInvertColorsViewModifier": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": null
    },
@@ -3198,6 +4473,12 @@
     "kind": "protocol",
     "origin": null
    },
+   "_ButtonGesture": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "_CommandsInputs": {
     "fields": [],
     "frozen": false,
@@ -3210,9 +4491,75 @@
     "kind": "struct",
     "origin": null
    },
+   "_CompositorContentBodyAdaptor": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_ConditionalSymbolEffectModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
    "_ContainedScrollViewKey": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_ControlWidgetAdaptor": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_CoordinateSpaceModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_DatePickerStyleLabel": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_DefaultFocusModifier": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_DigitalCrownModifier": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_DisclosureIndicator": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_DiscreteSymbolEffectModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_DraggingModifier": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_EmptyScene": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": null
    },
@@ -3222,9 +4569,63 @@
     "kind": "struct",
     "origin": null
    },
+   "_FlipForRTLEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
    "_FocusSystem": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_FocusableModifier": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_GridAlignmentModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_GridAnchorModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_GridCellSizeModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_GridUnsizedAxesModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_HiddenModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_HoverRegionModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_IdentifiedModifier": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": null
    },
@@ -3240,7 +4641,7 @@
     "kind": "struct",
     "origin": null
    },
-   "_IgnoredByLayoutEffect": {
+   "_IndefiniteSymbolEffectModifier": {
     "fields": [],
     "frozen": true,
     "kind": "struct",
@@ -3259,6 +4660,18 @@
     "origin": null
    },
    "_IsLinkedGroupTraitKey": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_LayoutDirectionBehaviorEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_LimitedAvailabilityCompositorContent": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -3294,6 +4707,12 @@
     "kind": "struct",
     "origin": null
    },
+   "_ModifiersGesture": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "_NavigationDestinationCollection": {
     "fields": [],
     "frozen": false,
@@ -3313,6 +4732,18 @@
     "origin": null
    },
    "_NavigationViewStyleConfiguration": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_OverlayLayout": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_PagingView": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -3396,6 +4827,12 @@
     "kind": "protocol",
     "origin": null
    },
+   "_SceneModifier_Content": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "_SceneOutputs": {
     "fields": [],
     "frozen": false,
@@ -3408,10 +4845,28 @@
     "kind": "struct",
     "origin": null
    },
+   "_ScrollView": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "_ScrollViewAnimationMode": {
     "fields": [],
     "frozen": false,
     "kind": "enum",
+    "origin": null
+   },
+   "_ScrollViewBoundsModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_ScrollViewBoundsModifier2": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
     "origin": null
    },
    "_ScrollViewConfig": {
@@ -3427,6 +4882,12 @@
     "origin": null
    },
    "_ScrollViewProxy": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_ScrollViewRoot": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -3456,7 +4917,43 @@
     "kind": "struct",
     "origin": null
    },
+   "_ScrollableLayoutView": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_ShadowView": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_SizeFittingRoot": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_SymbolEffectsRemovedModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_SymmetricallyScaledText": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "_SystemShapeStyle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_TabContentBodyAdaptor": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -3492,6 +4989,24 @@
     "kind": "struct",
     "origin": null
    },
+   "_TaskModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_TaskValueModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
+   "_TextFieldStyleLabel": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "_TexturedPullDownMenuButtonStyle": {
     "fields": [],
     "frozen": false,
@@ -3516,9 +5031,9 @@
     "kind": "struct",
     "origin": null
    },
-   "_TransformEffect": {
+   "_TouchBarModifier": {
     "fields": [],
-    "frozen": true,
+    "frozen": false,
     "kind": "struct",
     "origin": null
    },
@@ -3526,6 +5041,12 @@
     "fields": [],
     "frozen": false,
     "kind": "protocol",
+    "origin": null
+   },
+   "_WKStoryboardContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
     "origin": null
    },
    "_WidgetInputs": {
@@ -3559,12 +5080,12 @@
     "origin": null
    }
   },
-  "usableFromInline": 262
+  "usableFromInline": 273
  },
  "SwiftUICore": {
-  "frozen": 251,
-  "inlinable": 516,
-  "lines": 18931,
+  "frozen": 272,
+  "inlinable": 551,
+  "lines": 22073,
   "protocols": {
    "AXChartDescriptorRepresentable": [
     "makeChartDescriptor",
@@ -3578,12 +5099,15 @@
     "_makeAnimatable"
    ],
    "AnimationStateKey": [],
-   "CoordinateSpaceProtocol": [],
-   "CustomAnimation": [
-    "animate",
-    "velocity",
-    "shouldMerge"
+   "AttributedTextFormattingDefinition": [
+    "_makeDefinition"
    ],
+   "AttributedTextValueConstraint": [
+    "constrain"
+   ],
+   "ContainerValueKey": [],
+   "CoordinateSpaceProtocol": [],
+   "CustomAnimation": [],
    "CustomHoverEffect": [
     "body",
     "_makeCustomHoverEffect"
@@ -3595,9 +5119,7 @@
    "EnvironmentKey": [
     "_valuesEqual"
    ],
-   "EnvironmentalModifier": [
-    "resolve"
-   ],
+   "EnvironmentalModifier": [],
    "GeometryEffect": [
     "effectValue"
    ],
@@ -3606,11 +5128,9 @@
    ],
    "InsettableShape": [],
    "KeyframeTrackContent": [
-    "_resolve",
     "_resolve"
    ],
    "Keyframes": [
-    "_resolve",
     "_resolve"
    ],
    "Layout": [
@@ -3626,6 +5146,9 @@
    "LayoutValueKey": [],
    "PreferenceKey": [
     "reduce"
+   ],
+   "RoundedRectangularShape": [
+    "corners"
    ],
    "Shape": [],
    "ShapeStyle": [
@@ -3733,6 +5256,12 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "AlignmentStrategy": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "Anchor": {
     "fields": [],
     "frozen": true,
@@ -3763,17 +5292,35 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "AngularGradient": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "Animatable": {
     "fields": [],
     "frozen": false,
     "kind": "protocol",
     "origin": "SwiftUI"
    },
+   "AnimatableData": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "AnimatablePair": {
     "fields": [],
     "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
+   },
+   "AnimatableValues": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
    },
    "Animation": {
     "fields": [],
@@ -3785,6 +5332,12 @@
     "fields": [],
     "frozen": false,
     "kind": "class",
+    "origin": "SwiftUI"
+   },
+   "AnimationCompletionCriteria": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
     "origin": "SwiftUI"
    },
    "AnimationContext": {
@@ -3811,10 +5364,22 @@
     "kind": "class",
     "origin": "SwiftUI"
    },
+   "AnyDefinition": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "AnyFontBox": {
     "fields": [],
     "frozen": false,
     "kind": "class",
+    "origin": "SwiftUI"
+   },
+   "AnyGesture": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
     "origin": "SwiftUI"
    },
    "AnyGestureStorageBase": {
@@ -3913,6 +5478,12 @@
     "kind": "class",
     "origin": "SwiftUI"
    },
+   "AnyView": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "AnyViewStorageBase": {
     "fields": [],
     "frozen": false,
@@ -3930,6 +5501,36 @@
     "frozen": false,
     "kind": "struct",
     "origin": "SwiftUI"
+   },
+   "AsymmetricTransition": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "AttributeContainerProxy": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "AttributedTextFormatting": {
+    "fields": [],
+    "frozen": false,
+    "kind": "enum",
+    "origin": null
+   },
+   "AttributedTextFormattingDefinition": {
+    "fields": [],
+    "frozen": false,
+    "kind": "protocol",
+    "origin": null
+   },
+   "AttributedTextValueConstraint": {
+    "fields": [],
+    "frozen": false,
+    "kind": "protocol",
+    "origin": null
    },
    "Axis": {
     "fields": [],
@@ -3991,6 +5592,12 @@
     "kind": "struct",
     "origin": null
    },
+   "ButtonSizing": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "Cache": {
     "fields": [],
     "frozen": true,
@@ -3998,6 +5605,12 @@
     "origin": "SwiftUI"
    },
    "CanTransitionTraitKey": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "Canvas": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -4019,6 +5632,12 @@
     "fields": [],
     "frozen": true,
     "kind": "struct",
+    "origin": null
+   },
+   "Chirality": {
+    "fields": [],
+    "frozen": true,
+    "kind": "enum",
     "origin": null
    },
    "Circle": {
@@ -4075,6 +5694,12 @@
     "kind": "enum",
     "origin": null
    },
+   "ConcentricRectangle": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "Conditional": {
     "fields": [],
     "frozen": false,
@@ -4090,6 +5715,18 @@
    "ContainerRelativeShape": {
     "fields": [],
     "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "ContainerValueKey": {
+    "fields": [],
+    "frozen": false,
+    "kind": "protocol",
+    "origin": "SwiftUI"
+   },
+   "ContainerValues": {
+    "fields": [],
+    "frozen": false,
     "kind": "struct",
     "origin": "SwiftUI"
    },
@@ -4123,6 +5760,12 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "Context": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "ControlActiveState": {
     "fields": [],
     "frozen": false,
@@ -4146,6 +5789,12 @@
     "frozen": false,
     "kind": "protocol",
     "origin": "SwiftUI"
+   },
+   "Corner": {
+    "fields": [],
+    "frozen": false,
+    "kind": "enum",
+    "origin": null
    },
    "CubicKeyframe": {
     "fields": [],
@@ -4188,6 +5837,30 @@
     "frozen": false,
     "kind": "struct",
     "origin": "SwiftUI"
+   },
+   "DebugReplaceableView": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DebugReplaceableViewStorageBase": {
+    "fields": [],
+    "frozen": false,
+    "kind": "class",
+    "origin": null
+   },
+   "DefaultGlassEffectShape": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "DefinitionBuilder": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
    },
    "DepthTraitKey": {
     "fields": [],
@@ -4261,11 +5934,23 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "EllipticalGradient": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "EmptyAnimatableData": {
     "fields": [],
     "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
+   },
+   "EmptyDefinition": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
    },
    "EmptyHoverEffect": {
     "fields": [],
@@ -4278,6 +5963,18 @@
     "frozen": false,
     "kind": "struct",
     "origin": null
+   },
+   "EmptyModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "EmptyView": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
    },
    "EmptyVisualEffect": {
     "fields": [],
@@ -4339,9 +6036,21 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "ExclusiveGesture": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "ExplicitTimelineSchedule": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "FillShapeView": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
    },
@@ -4393,6 +6102,18 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "ForEachSectionCollection": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "ForEachSubviewCollection": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "ForegroundColorAttribute": {
     "fields": [],
     "frozen": true,
@@ -4423,11 +6144,29 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "GeometryReader": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "GestureMask": {
     "fields": [],
     "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
+   },
+   "Glass": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "GlassEffectTransition": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
    },
    "GlobalCoordinateSpace": {
     "fields": [],
@@ -4454,6 +6193,24 @@
     "origin": "SwiftUI"
    },
    "Group": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "GroupElementsOfContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "GroupSectionsOfContent": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "HStack": {
     "fields": [],
     "frozen": true,
     "kind": "struct",
@@ -4505,7 +6262,19 @@
     "fields": [],
     "frozen": true,
     "kind": "struct",
-    "origin": null
+    "origin": "SwiftUI"
+   },
+   "IDView": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "IdentityTransition": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
    },
    "Image": {
     "fields": [],
@@ -4543,6 +6312,18 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "IsExpandedTraitKey": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "IsLeafTraitKey": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "IsSectionFooterTraitKey": {
     "fields": [],
     "frozen": false,
@@ -4566,6 +6347,12 @@
     "frozen": true,
     "kind": "enum",
     "origin": null
+   },
+   "KeyframeAnimator": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
    },
    "KeyframeTimeline": {
     "fields": [],
@@ -4657,6 +6444,18 @@
     "kind": "protocol",
     "origin": "SwiftUI"
    },
+   "LazyHStack": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "LazyVStack": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "Leading": {
     "fields": [],
     "frozen": false,
@@ -4678,6 +6477,12 @@
    "LineStyle": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "LinearGradient": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
    },
@@ -4729,6 +6534,12 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "MeshGradient": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "ModifiedContent": {
     "fields": [],
     "frozen": true,
@@ -4742,6 +6553,12 @@
     "origin": null
    },
    "MoveKeyframe": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "MoveTransition": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -4762,6 +6579,18 @@
    "OffsetShape": {
     "fields": [],
     "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "OffsetTransition": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "OpacityTransition": {
+    "fields": [],
+    "frozen": false,
     "kind": "struct",
     "origin": "SwiftUI"
    },
@@ -4789,7 +6618,19 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "PhaseAnimator": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "PinnedScrollableViews": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "PlaceholderContentView": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -4849,10 +6690,22 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "PushTransition": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "RGBColorSpace": {
     "fields": [],
     "frozen": false,
     "kind": "enum",
+    "origin": "SwiftUI"
+   },
+   "RadialGradient": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
     "origin": "SwiftUI"
    },
    "RasterizationOptions": {
@@ -4866,6 +6719,12 @@
     "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
+   },
+   "RectangleCornerInsets": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
    },
    "RectangleCornerRadii": {
     "fields": [],
@@ -4896,6 +6755,12 @@
     "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
+   },
+   "ResolvedHDR": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
    },
    "ResolvedImage": {
     "fields": [],
@@ -4939,6 +6804,18 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "RoundedRectangularShape": {
+    "fields": [],
+    "frozen": false,
+    "kind": "protocol",
+    "origin": null
+   },
+   "RoundedRectangularShapeCorners": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "Run": {
     "fields": [],
     "frozen": false,
@@ -4950,6 +6827,12 @@
     "frozen": false,
     "kind": "struct",
     "origin": null
+   },
+   "SafeAreaPaddingModifier": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
    },
    "SafeAreaRegions": {
     "fields": [],
@@ -4963,6 +6846,12 @@
     "kind": "enum",
     "origin": "SwiftUI"
    },
+   "ScaleTransition": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "ScaledMetric": {
     "fields": [],
     "frozen": false,
@@ -4972,6 +6861,18 @@
    "ScaledShape": {
     "fields": [],
     "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "Scoped": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "ScrollContentOffsetAdjustmentBehavior": {
+    "fields": [],
+    "frozen": false,
     "kind": "struct",
     "origin": "SwiftUI"
    },
@@ -4998,6 +6899,24 @@
     "frozen": false,
     "kind": "struct",
     "origin": "SwiftUI"
+   },
+   "SectionCollection": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "SectionConfiguration": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "SemanticRequirement": {
+    "fields": [],
+    "frozen": true,
+    "kind": "enum",
+    "origin": null
    },
    "SeparatorShapeStyle": {
     "fields": [],
@@ -5071,13 +6990,31 @@
     "kind": "protocol",
     "origin": "SwiftUI"
    },
+   "SimultaneousGesture": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "SizeDependentTextVariant": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "SlideTransition": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "Source": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "Spacer": {
     "fields": [],
     "frozen": true,
     "kind": "struct",
@@ -5131,6 +7068,18 @@
     "kind": "struct",
     "origin": null
    },
+   "StrokeBorderShapeView": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "StrokeShapeView": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "StrokeStyle": {
     "fields": [],
     "frozen": true,
@@ -5143,7 +7092,37 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "Style": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "Subview": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "SubviewsCollection": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "SubviewsCollectionSlice": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "SwiftUIAttributes": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "SymbolColorRenderingMode": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -5154,6 +7133,12 @@
     "frozen": false,
     "kind": "struct",
     "origin": "SwiftUI"
+   },
+   "SymbolVariableValueMode": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
    },
    "SymbolVariants": {
     "fields": [],
@@ -5168,6 +7153,12 @@
     "origin": null
    },
    "TagValueTraitKey": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "TapGesture": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
@@ -5323,6 +7314,18 @@
     "kind": "enum",
     "origin": "SwiftUI"
    },
+   "TupleDefinition": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "TupleView": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "TypesettingLanguage": {
     "fields": [],
     "frozen": false,
@@ -5371,6 +7374,12 @@
     "kind": "enum",
     "origin": "SwiftUI"
    },
+   "VStack": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "VStackLayout": {
     "fields": [],
     "frozen": true,
@@ -5382,6 +7391,12 @@
     "frozen": true,
     "kind": "enum",
     "origin": "SwiftUI"
+   },
+   "ValueConstraint": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
    },
    "VectorArithmetic": {
     "fields": [],
@@ -5425,6 +7440,12 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "Visibility": {
+    "fields": [],
+    "frozen": true,
+    "kind": "enum",
+    "origin": "SwiftUI"
+   },
    "VisualEffect": {
     "fields": [],
     "frozen": false,
@@ -5443,11 +7464,29 @@
     "kind": "struct",
     "origin": null
    },
+   "WorldRecenterPhase": {
+    "fields": [],
+    "frozen": false,
+    "kind": "enum",
+    "origin": null
+   },
+   "WritingDirectionStrategy": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "ZIndexTraitKey": {
     "fields": [],
     "frozen": false,
     "kind": "struct",
     "origin": null
+   },
+   "ZStack": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
    },
    "ZStackLayout": {
     "fields": [],
@@ -5455,7 +7494,55 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_AlignmentLayout": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_AlignmentWritingModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_AllowsHitTestingModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_AnchorTransformModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_AnchorWritingModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_AnchoredShapeStyle": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_Animatable": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_AnimationModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_AnimationView": {
     "fields": [],
     "frozen": true,
     "kind": "struct",
@@ -5497,6 +7584,54 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_AppearanceActionModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_AspectRatioLayout": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_BackdropEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_BackdropEffectPlaceholder": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_BackgroundModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_BackgroundPreferenceModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_BackgroundShapeModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_BackgroundStyleModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_Benchmark": {
     "fields": [],
     "frozen": false,
@@ -5509,7 +7644,55 @@
     "kind": "protocol",
     "origin": "SwiftUI"
    },
+   "_BindingActionModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_BlendModeEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_BlendModeShapeStyle": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_BlurEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_BrightnessEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_CALayerView": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ChangedGesture": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ClipEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ColorInvertEffect": {
     "fields": [],
     "frozen": true,
     "kind": "struct",
@@ -5521,7 +7704,61 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_ColorMatrixEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_CompositingGroupEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_ConditionalContent": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ConditionalTraitWritingModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ContainerRoundedRectangularShapeModifier": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_ContainerShapeModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ContainerValueWritingModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ContentShapeKindModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ContentShapeModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ContrastEffect": {
     "fields": [],
     "frozen": true,
     "kind": "struct",
@@ -5536,6 +7773,12 @@
    "_CustomHoverEffectOutputs": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_DelayedPreferenceView": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
    },
@@ -5557,10 +7800,28 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_DetachedPlaceholder": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_DetachedView": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_DeviceVariant": {
     "fields": [],
     "frozen": false,
     "kind": "enum",
+    "origin": "SwiftUI"
+   },
+   "_DrawingGroupEffect": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
     "origin": "SwiftUI"
    },
    "_DynamicPropertyBuffer": {
@@ -5572,6 +7833,36 @@
    "_EmptyDetached": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_EnabledScrollClipEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_EndedGesture": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_EnvironmentBackgroundStyleModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_EnvironmentKeyTransformModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_EnvironmentKeyWritingModifier": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
    },
@@ -5587,10 +7878,76 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_FlexFrameLayout": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ForegroundColorModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ForegroundLayerColorMatrixEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ForegroundLayerViewModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ForegroundStyleModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ForegroundStyleModifier2": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ForegroundStyleModifier3": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_FormatSpecifiable": {
     "fields": [],
     "frozen": false,
     "kind": "protocol",
+    "origin": "SwiftUI"
+   },
+   "_FrameLayout": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_GeometryActionModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_GeometryActionModifier2": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_GeometryGroupEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
     "origin": "SwiftUI"
    },
    "_GestureInputs": {
@@ -5629,6 +7986,18 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_GrayscaleEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_HSpacer": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_HStackLayout": {
     "fields": [],
     "frozen": true,
@@ -5647,9 +8016,21 @@
     "kind": "struct",
     "origin": null
    },
+   "_HueRotationEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_IdentifiedViewProxy": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_IgnoredByLayoutEffect": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
    },
@@ -5659,11 +8040,35 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_Inputs": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
    "_Inset": {
     "fields": [],
     "frozen": true,
     "kind": "struct",
     "origin": null
+   },
+   "_InsetViewModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_InsettableBackgroundShapeModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_LayoutRoot": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
    },
    "_LayoutTrait": {
     "fields": [],
@@ -5689,7 +8094,43 @@
     "kind": "enum",
     "origin": "SwiftUI"
    },
+   "_LuminanceToAlphaEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_MapGesture": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_MaskAlignmentEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_MaskEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_MatchedGeometryEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_OffsetEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_OpacityEffect": {
     "fields": [],
     "frozen": true,
     "kind": "struct",
@@ -5701,9 +8142,69 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_Outputs": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
+   },
+   "_OverlayModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_OverlayPreferenceModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_OverlayShapeModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_OverlayStyleModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_PaddingLayout": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_Placement": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_PositionLayout": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_PreferenceActionModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_PreferenceReadingView": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_PreferenceTransformModifier": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
    },
@@ -5713,9 +8214,21 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_PreferenceWritingModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_ProposedSize": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_PushPopTransactionModifier": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
    },
@@ -5724,6 +8237,12 @@
     "frozen": false,
     "kind": "struct",
     "origin": "SwiftUI"
+   },
+   "_Resolved": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": null
    },
    "_ResolvedKeyframeTrackContent": {
     "fields": [],
@@ -5749,6 +8268,24 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_SafeAreaIgnoringLayout": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_SafeAreaRegionsIgnoringLayout": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_SaturationEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_ScaleEffect": {
     "fields": [],
     "frozen": true,
@@ -5761,9 +8298,27 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_ScrollClipEffect": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_ScrollLayout": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ShaderFilterEffect": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ShadowEffect": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
    },
@@ -5821,6 +8376,12 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_ShapeView": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_SizedShape": {
     "fields": [],
     "frozen": true,
@@ -5845,6 +8406,12 @@
     "kind": "enum",
     "origin": null
    },
+   "_TagTraitWritingModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": null
+   },
    "_Test": {
     "fields": [],
     "frozen": false,
@@ -5857,9 +8424,39 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_TextBaselineRelativeSpacer": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_TextRendererViewModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_TextVariantPreference": {
     "fields": [],
     "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_TraitWritingModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_TransactionModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_TransformEffect": {
+    "fields": [],
+    "frozen": true,
     "kind": "struct",
     "origin": "SwiftUI"
    },
@@ -5875,13 +8472,37 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_UnaryViewAdaptor": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_VAlignment": {
     "fields": [],
     "frozen": true,
     "kind": "enum",
     "origin": "SwiftUI"
    },
+   "_VSpacer": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_VStackLayout": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ValueActionModifier": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
+   "_ValueTransactionModifier": {
     "fields": [],
     "frozen": true,
     "kind": "struct",
@@ -5959,6 +8580,12 @@
     "kind": "struct",
     "origin": "SwiftUI"
    },
+   "_ViewModifier_Content": {
+    "fields": [],
+    "frozen": false,
+    "kind": "struct",
+    "origin": "SwiftUI"
+   },
    "_ViewOutputs": {
     "fields": [],
     "frozen": false,
@@ -5970,8 +8597,14 @@
     "frozen": false,
     "kind": "protocol",
     "origin": "SwiftUI"
+   },
+   "_ZStackLayout": {
+    "fields": [],
+    "frozen": true,
+    "kind": "struct",
+    "origin": "SwiftUI"
    }
   },
-  "usableFromInline": 260
+  "usableFromInline": 288
  }
 }

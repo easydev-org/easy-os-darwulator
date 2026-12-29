@@ -47,8 +47,9 @@ scan=1 42 1 3.5 1 0 12
 scan2=1 3 true true
 pi=1 localhost true true
 date=3.0 100.0 103.0 1 102.0 true
-path=/root /tmp/ root
+path=@HOME@ /tmp/ root
 swiftstr=Hello,World 3 heLLo true ab 5
 EXP
 )"
+want="${want//@HOME@/${HOME:-/root}}"
 if [ "$out" = "$want" ]; then echo "PHASE1_EXTAPI_PASS"; else echo "PHASE1_EXTAPI_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi

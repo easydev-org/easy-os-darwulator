@@ -30,7 +30,7 @@ fi
 
 # ---- 2. screenshot tolerance ----
 shot_out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs}" timeout 30 ./target/release/darwulator-rt "$HERE/../ui/shot.swift.macho" 2>/dev/null || true)"
-cp /tmp/shot.rgba "$HERE/shot.rgba" 2>/dev/null || true
+cp "${TMPDIR:-/tmp}/shot.rgba" "$HERE/shot.rgba" 2>/dev/null || true
 if [ "${DW_ORACLE_REGEN:-0}" = "1" ] || [ ! -f "$HERE/golden_shot.rgba" ]; then
   cp "$HERE/shot.rgba" "$HERE/golden_shot.rgba"
 fi

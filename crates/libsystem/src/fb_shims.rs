@@ -32,7 +32,7 @@ pub unsafe extern "C" fn dw_fb_open(
 ) -> i32 {
     if path.is_null() { return -1; }
     // O_RDWR | O_CREAT = 0x42; the easyos /dev/fb0 path ignores O_CREAT.
-    let fd = open(path, 0x42, 0o644);
+    let fd = open(crate::tmp_redirect::map_cstr(path), 0x42, 0o644);
     if fd < 0 { return -1; }
     let mut var = [0u8; 160];
     let r = ioctl(fd, 0x4600, var.as_mut_ptr());

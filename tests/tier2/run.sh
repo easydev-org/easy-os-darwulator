@@ -13,7 +13,7 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
-export PATH="/root/work/swift-toolchain/usr/bin:/disks/work/rust/bin:$PATH"
+export PATH="${SWIFTC_DIR:-/root/work/swift-toolchain/usr/bin}:/disks/work/rust/bin:$PATH"
 export CARGO_NET_OFFLINE=true
 SDK="${MACOSX_SDK:-/root/work/sdk/MacOSX.sdk}"
 CLANG="${CLANG:-/usr/bin/clang}"
@@ -86,7 +86,7 @@ expect coredata "$out" "fetched=1 name=Alice age=30"
 expect coredata "$out" "afterdel=1"
 
 # Local HTTP server serving a 1x1 PNG for the networking clients.
-SRV="/tmp/dw_tier2_srv"
+SRV="${TMPDIR:-/tmp}/dw_tier2_srv"
 mkdir -p "$SRV"
 python3 - "$SRV/pixel.png" <<'PY'
 import sys, zlib, struct

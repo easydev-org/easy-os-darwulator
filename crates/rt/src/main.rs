@@ -294,6 +294,25 @@ fn main() {
         std::process::exit(2);
     }
     darwulator_libsystem::init_args(&args);
+    // Host-only: when the sandbox makes /tmp read-only (easyos zones use
+    // Landlock), transparently redirect guest /tmp paths to $TMPDIR so the
+    // prebuilt tests that hard-code /tmp still work.  Inside easyos /tmp is
+    // writable and TMPDIR is unset, so nothing changes there.
+    if std::env::var_os("DW_TMP_REDIR").is_none() {
+        let tmp = std::path::Path::new("/tmp");
+        let probe = tmp.join(format!(".dw_probe_{}", std::process::id()));
+        let writable = std::fs::OpenOptions::new().write(true).create_new(true).open(&probe).is_ok();
+        if writable { let _ = std::fs::remove_file(&probe); }
+        if !writable {
+            if let Some(t) = std::env::var_os("TMPDIR") {
+                if !t.is_empty() {
+                    let t = std::path::PathBuf::from(t);
+                    let _ = std::fs::create_dir_all(&t);
+                    std::env::set_var("DW_TMP_REDIR", t);
+                }
+            }
+        }
+    }
     let data = match std::fs::read(&args[1]) {
         Ok(d) => d,
         Err(e) => { eprintln!("read {}: {e}", args[1]); std::process::exit(1); }

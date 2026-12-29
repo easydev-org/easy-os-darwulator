@@ -24,6 +24,7 @@ mod tlv;
 mod cxx_shims;
 pub mod fs_session;
 pub mod fs_shims;
+pub mod tmp_redirect;
 pub use libc_extra::{init_args, dw_register_image};
 pub use tlv::dw_tlv_register;
 pub use concurrency_shims::dw_run_atexit;

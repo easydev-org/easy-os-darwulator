@@ -38,46 +38,49 @@ pub struct HostFs;
 
 impl FsSession for HostFs {
     fn read_file(&self, path: &str) -> Option<Vec<u8>> {
-        std::fs::read(path).ok()
+        std::fs::read(crate::tmp_redirect::map_str(path)).ok()
     }
     fn write_file(&self, path: &str, data: &[u8]) -> bool {
-        std::fs::write(path, data).is_ok()
+        std::fs::write(crate::tmp_redirect::map_str(path), data).is_ok()
     }
     fn exists(&self, path: &str) -> bool {
-        std::path::Path::new(path).exists()
+        std::path::Path::new(&crate::tmp_redirect::map_str(path)).exists()
     }
     fn is_dir(&self, path: &str) -> bool {
-        std::path::Path::new(path).is_dir()
+        std::path::Path::new(&crate::tmp_redirect::map_str(path)).is_dir()
     }
     fn remove(&self, path: &str) -> bool {
-        let p = std::path::Path::new(path);
+        let mapped = crate::tmp_redirect::map_str(path);
+        let p = std::path::Path::new(&mapped);
         let r = if p.is_dir() { std::fs::remove_dir_all(p) } else { std::fs::remove_file(p) };
         r.is_ok()
     }
     fn mkdir(&self, path: &str, recursive: bool) -> bool {
-        let p = std::path::Path::new(path);
+        let mapped = crate::tmp_redirect::map_str(path);
+        let p = std::path::Path::new(&mapped);
         let r = if recursive { std::fs::create_dir_all(p) } else { std::fs::create_dir(p) };
         r.is_ok()
     }
     fn listdir(&self, path: &str) -> Option<Vec<String>> {
-        let rd = std::fs::read_dir(path).ok()?;
+        let mapped = crate::tmp_redirect::map_str(path);
+        let rd = std::fs::read_dir(&mapped).ok()?;
         let mut names: Vec<String> = rd.filter_map(|e| e.ok())
             .map(|e| e.file_name().to_string_lossy().into_owned()).collect();
         names.sort();
         Some(names)
     }
     fn size(&self, path: &str) -> i64 {
-        std::fs::metadata(path).map(|m| m.len() as i64).unwrap_or(-1)
+        std::fs::metadata(crate::tmp_redirect::map_str(path)).map(|m| m.len() as i64).unwrap_or(-1)
     }
     fn mtime(&self, path: &str) -> f64 {
-        match std::fs::metadata(path).and_then(|m| m.modified()) {
+        match std::fs::metadata(crate::tmp_redirect::map_str(path)).and_then(|m| m.modified()) {
             Ok(t) => t.duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs_f64()).unwrap_or(-1.0),
             Err(_) => -1.0,
         }
     }
     fn mode(&self, path: &str) -> u32 {
         use std::os::unix::fs::MetadataExt;
-        std::fs::metadata(path).map(|m| m.mode()).unwrap_or(0)
+        std::fs::metadata(crate::tmp_redirect::map_str(path)).map(|m| m.mode()).unwrap_or(0)
     }
     fn copy(&self, src: &str, dst: &str) -> bool {
         fn copy_rec(sp: &std::path::Path, dp: &std::path::Path) -> std::io::Result<()> {
@@ -96,29 +99,45 @@ impl FsSession for HostFs {
                 std::fs::copy(sp, dp).map(|_| ())
             }
         }
-        copy_rec(std::path::Path::new(src), std::path::Path::new(dst)).is_ok()
+        let ms = crate::tmp_redirect::map_str(src);
+        let md = crate::tmp_redirect::map_str(dst);
+        copy_rec(std::path::Path::new(&ms), std::path::Path::new(&md)).is_ok()
     }
     fn move_path(&self, src: &str, dst: &str) -> bool {
-        std::fs::rename(src, dst).is_ok()
+        let ms = crate::tmp_redirect::map_str(src);
+        let md = crate::tmp_redirect::map_str(dst);
+        std::fs::rename(ms, md).is_ok()
     }
     fn current_dir(&self) -> Option<String> {
-        std::env::current_dir().ok().map(|p| p.to_string_lossy().into_owned())
+        let p = std::env::current_dir().ok()?.to_string_lossy().into_owned();
+        // Present a redirected $TMPDIR back to guests as `/tmp` (host-only).
+        if let Ok(pfx) = std::env::var("DW_TMP_REDIR") {
+            let pfx = pfx.trim_end_matches('/');
+            if !pfx.is_empty() {
+                if p == pfx { return Some("/tmp".to_string()); }
+                if let Some(rest) = p.strip_prefix(&format!("{}/", pfx)) {
+                    return Some(format!("/tmp/{}", rest));
+                }
+            }
+        }
+        Some(p)
     }
     fn symlink(&self, target: &str, link: &str) -> bool {
-        std::os::unix::fs::symlink(target, link).is_ok()
+        let ml = crate::tmp_redirect::map_str(link);
+        std::os::unix::fs::symlink(target, ml).is_ok()
     }
     fn read_link(&self, path: &str) -> Option<String> {
-        std::fs::read_link(path).ok().map(|p| p.to_string_lossy().into_owned())
+        std::fs::read_link(crate::tmp_redirect::map_str(path)).ok().map(|p| p.to_string_lossy().into_owned())
     }
     fn realpath(&self, path: &str) -> Option<String> {
-        std::fs::canonicalize(path).ok().map(|p| p.to_string_lossy().into_owned())
+        std::fs::canonicalize(crate::tmp_redirect::map_str(path)).ok().map(|p| p.to_string_lossy().into_owned())
     }
     fn change_dir(&self, path: &str) -> bool {
-        std::env::set_current_dir(path).is_ok()
+        std::env::set_current_dir(crate::tmp_redirect::map_str(path)).is_ok()
     }
     fn set_mode(&self, path: &str, mode: u32) -> bool {
         use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(path, std::fs::Permissions::from_mode(mode)).is_ok()
+        std::fs::set_permissions(crate::tmp_redirect::map_str(path), std::fs::Permissions::from_mode(mode)).is_ok()
     }
 }
 
@@ -342,7 +361,7 @@ static IMAGE: std::sync::OnceLock<ImageFs> = std::sync::OnceLock::new();
 /// Install the CUBEIMG1 image at `path` as the active FsSession backend.
 /// Returns false if the image cannot be read/parsed.
 pub fn install_image(path: &str) -> bool {
-    let Ok(data) = std::fs::read(path) else { return false; };
+    let Ok(data) = std::fs::read(crate::tmp_redirect::map_str(path)) else { return false; };
     let Some(fs) = ImageFs::parse(data) else { return false; };
     let fs = IMAGE.get_or_init(|| fs);
     install(fs);

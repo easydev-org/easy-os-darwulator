@@ -10,7 +10,7 @@ SDK="${MACOSX_SDK:-/root/work/sdk/MacOSX.sdk}"
 RES="${SWIFT_RESOURCE_DIR:-/root/work/swift-osx/usr/lib/swift}"
 LD="${LD64_LLD:-/usr/bin/ld64.lld}"
 CC="${CLANG:-/usr/bin/clang}"
-OUT="${CUBE_OUT:-/tmp/dw_oracle_dyld}"
+OUT="${CUBE_OUT:-${TMPDIR:-/tmp}/dw_oracle_dyld}"
 cd "$ROOT"
 cargo build --release -q 2>/dev/null
 rm -rf "$OUT"; mkdir -p "$OUT/libs"
