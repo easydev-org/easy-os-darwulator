@@ -14,7 +14,7 @@ assoc2=true
 method=true name=ping
 greet0=base imp0=true
 imp_roundtrip=true
-responds=false cls=AssocTarget
+responds=true cls=AssocTarget
 P12_TEST_DONE
 EXP
 )"

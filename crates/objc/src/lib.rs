@@ -704,6 +704,42 @@ pub extern "C" fn objc_allocWithZone(cls0: *const Class) -> *mut u8 {
 #[no_mangle]
 pub extern "C" fn objc_opt_self(cls: *const Class) -> *const Class { cls }
 
+#[no_mangle] pub extern "C" fn objc_opt_class(obj: *const c_void) -> *const Class {
+    if obj.is_null() { return core::ptr::null(); }
+    unsafe { *(obj as *const *const Class) }
+}
+#[no_mangle] pub extern "C" fn objc_opt_isKindOfClass(obj: *const c_void, cls: *const Class) -> u8 {
+    if obj.is_null() || cls.is_null() { return 0; }
+    let mut c = unsafe { *(obj as *const *const Class) };
+    while !c.is_null() {
+        if (c as usize & !7usize) == (cls as usize & !7usize) { return 1; }
+        c = unsafe { (*c).superclass };
+    }
+    0
+}
+#[no_mangle] pub extern "C" fn objc_opt_new(cls: *const Class) -> *mut c_void {
+    if cls.is_null() { return core::ptr::null_mut(); }
+    let imp = dw_objc_lookup(cls, b"alloc\0".as_ptr());
+    if imp != 0 {
+        let f: extern "C" fn(*const Class, *const u8) -> *mut c_void = unsafe { core::mem::transmute(imp) };
+        let o = f(cls, b"alloc\0".as_ptr());
+        if !o.is_null() {
+            let init = dw_objc_lookup(unsafe { *(o as *const *const Class) }, b"init\0".as_ptr());
+            if init != 0 {
+                let g: extern "C" fn(*mut c_void, *const u8) -> *mut c_void = unsafe { core::mem::transmute(init) };
+                return g(o, b"init\0".as_ptr());
+            }
+        }
+        return o;
+    }
+    core::ptr::null_mut()
+}
+#[no_mangle] pub extern "C" fn objc_opt_respondsToSelector(obj: *const c_void, sel: *const u8) -> u8 {
+    if obj.is_null() { return 0; }
+    let c = unsafe { *(obj as *const *const Class) };
+    if dw_objc_lookup(c, sel) != 0 { 1 } else { 0 }
+}
+
 /// Is `cls` a Swift-compiled class (its class data has the Swift flag 0x2)?
 unsafe fn cls_name(cls: *const Class) -> &'static str {
     if cls.is_null() { return "nil"; }
@@ -1717,7 +1753,23 @@ static mut IMP_BLOCK_COUNT: usize = 0;
 
 #[no_mangle] pub extern "C" fn _ivar_getOffset(_ivar: *const u8) -> usize { 0 }
 #[no_mangle] pub extern "C" fn _sel_getName(sel: *const u8) -> *const u8 { sel }
-#[no_mangle] pub extern "C" fn _sel_registerName(name: *const u8) -> *const u8 { name }
+/// sel_registerName: Darwin interns selectors — the returned pointer stays
+/// valid forever.  Callers pass temporary C strings (Swift String literals
+/// bridged via withCString), so we must copy the name into a stable buffer
+/// (returning the argument let the temp be reused, turning "ping" into "0").
+#[no_mangle] pub extern "C" fn _sel_registerName(name: *const u8) -> *const u8 {
+    if name.is_null() { return core::ptr::null(); }
+    unsafe {
+        let mut len = 0usize;
+        while *name.add(len) != 0 { len += 1; }
+        // Leak a copy so the returned selector pointer stays valid forever
+        // (Darwin interns selectors; callers may pass temporary C strings).
+        let mut v = Vec::with_capacity(len + 1);
+        v.extend_from_slice(core::slice::from_raw_parts(name, len));
+        v.push(0);
+        Box::leak(v.into_boxed_slice()).as_ptr()
+    }
+}
 #[no_mangle] pub extern "C" fn _sel_isEqual(a: *const u8, b: *const u8) -> i8 { if unsafe { cstr_eq(a, b) } { 1 } else { 0 } }
 #[no_mangle] pub extern "C" fn _object_getClass(obj: *mut u8) -> *const Class {
     if obj.is_null() { return core::ptr::null(); }
@@ -1823,6 +1875,10 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_objc_alloc", objc_alloc as *const () as usize),
         ("_objc_allocWithZone", objc_allocWithZone as *const () as usize),
         ("_objc_opt_self", objc_opt_self as *const () as usize),
+        ("_objc_opt_class", objc_opt_class as *const () as usize),
+        ("_objc_opt_isKindOfClass", objc_opt_isKindOfClass as *const () as usize),
+        ("_objc_opt_new", objc_opt_new as *const () as usize),
+        ("_objc_opt_respondsToSelector", objc_opt_respondsToSelector as *const () as usize),
         ("_objc_enumerationMutation", _objc_enumerationMutation as *const () as usize),
         ("_objc_enumerationMutationWithState", _objc_enumerationMutationWithState as *const () as usize),
         ("_objc_enumerationMutationWithStateFast", _objc_enumerationMutationWithStateFast as *const () as usize),

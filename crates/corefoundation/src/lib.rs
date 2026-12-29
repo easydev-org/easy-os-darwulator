@@ -872,6 +872,11 @@ fn utf16_len_of(utf8: &[u8]) -> usize { utf16_len(&String::from_utf8_lossy(utf8)
 /// supported; return NULL so callers skip the source.
 #[no_mangle] pub extern "C" fn CFMachPortCreateRunLoopSource(_alloc: *const c_void, _port: *const c_void, _order: isize) -> *mut c_void { std::ptr::null_mut() }
 #[no_mangle] pub extern "C" fn CFMachPortCreate(_alloc: *const c_void, _cb: *const c_void, _ctx: *const c_void, _info: *mut u8) -> *mut c_void { std::ptr::null_mut() }
+#[no_mangle] pub extern "C" fn CFMachPortInvalidate(_port: *const c_void) {}
+/// CFPreferences: no user defaults database; return NULL / false.
+#[no_mangle] pub extern "C" fn CFPreferencesCopyAppValue(_key: *const c_void, _app: *const c_void) -> *mut c_void { std::ptr::null_mut() }
+#[no_mangle] pub extern "C" fn CFPreferencesAppSynchronize(_app: *const c_void) -> u8 { 1 }
+#[no_mangle] pub extern "C" fn CFPreferencesSetAppValue(_key: *const c_void, _val: *const c_void, _app: *const c_void) {}
 /// CFStringConvertEncodingToNSStringEncoding / back: NSString encodings match
 /// CFString encodings for UTF-8/UTF-16/ASCII (identity is enough).
 #[no_mangle] pub extern "C" fn CFStringConvertEncodingToNSStringEncoding(enc: u32) -> u64 { enc as u64 }
@@ -962,13 +967,17 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         CFErrorGetTypeID, CFErrorGetCode, CFErrorCopyDescription, CFErrorGetDomain, CFErrorCreate,
         CFTimeZoneGetTypeID, CFTimeZoneCopySystem, CFTimeZoneResetSystem, CFTimeZoneGetName,
         CFArrayInsertValueAtIndex, CFArrayRemoveValueAtIndex, CFDictionaryGetValueIfPresent,
-        CFAutorelease, CFMachPortCreateRunLoopSource, CFMachPortCreate,
+        CFAutorelease, CFMachPortCreateRunLoopSource, CFMachPortCreate, CFMachPortInvalidate,
+        CFPreferencesCopyAppValue, CFPreferencesAppSynchronize, CFPreferencesSetAppValue,
         CFStringConvertEncodingToNSStringEncoding, CFStringConvertNSStringEncodingToEncoding,
         CFStringConvertIANACharSetNameToEncoding, CFStringConvertEncodingToIANACharSetName,
         CFBundleCopyInfoDictionaryInDirectory,
     );
     t.push(("_kCFAllocatorNull", &raw const kCFAllocatorNull as *const () as usize));
     t.push(("_kCFAllocatorDefault", &raw const kCFAllocatorDefault as *const () as usize));
+    t.push(("__kCFBooleanTrue", &raw const kCFBooleanTrue as *const () as usize));
+    t.push(("__kCFBooleanFalse", &raw const kCFBooleanFalse as *const () as usize));
+    t.push(("__kCFBooleanTrue_dummy", &raw const kCFBooleanTrue as *const () as usize));
     t.push(("_kCFBundleVersionKey", &raw const kCFBundleVersionKey as *const () as usize));
     t.push(("_kCFBundleIdentifierKey", &raw const kCFBundleIdentifierKey as *const () as usize));
     t.push(("_kCFBundleNameKey", &raw const kCFBundleNameKey as *const () as usize));

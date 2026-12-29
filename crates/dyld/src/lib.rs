@@ -198,6 +198,22 @@ pub fn framework_alias(name: &str) -> Option<&'static str> {
             ("libswiftQuartzCore.dylib", "libQuartzCore.dylib"),
             ("libswiftOSLog.dylib", "libOSLog.dylib"),
             ("libswiftUniformTypeIdentifiers.dylib", "libUniformTypeIdentifiers.dylib"),
+            // Swift overlays for C frameworks: our libCoreGraphics/libIOKit/
+            // libCoreData/... already carry the Swift types, so map the
+            // overlay install names to them (Rectangle/Sparkle bind these).
+            ("libswiftCoreFoundation.dylib", "libFoundation.dylib"),
+            ("libswiftCoreGraphics.dylib", "libCoreGraphics.dylib"),
+            ("libswiftCoreData.dylib", "libCoreData.dylib"),
+            ("libswiftIOKit.dylib", "libIOKit.dylib"),
+            ("libswiftAVFoundation.dylib", "libAVFoundation.dylib"),
+            ("libswiftCoreAudio.dylib", "libCoreAudio.dylib"),
+            ("libswiftCoreImage.dylib", "libCoreImage.dylib"),
+            ("libswiftAppKit.dylib", "libAppKit.dylib"),
+            ("libswiftXPC.dylib", "libXPC.dylib"),
+            ("libswiftCoreMIDI.dylib", "libCoreMIDI.dylib"),
+            ("libswiftos.dylib", "libos.dylib"),
+            ("libswiftsimd.dylib", "libsimd.dylib"),
+            ("libswiftSpatial.dylib", "libSpatial.dylib"),
         ];
         for (from, to) in map {
             if base == *from { return Some(to); }

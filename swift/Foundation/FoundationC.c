@@ -107,6 +107,17 @@ void *NSURLErrorFailingURLErrorKey;
 void *NSPresentationIntentAttributeName;
 void *NSImageNameApplicationIcon;
 void *NSFontWeightRegular;
+void *NSIsNilTransformerName;
+void *NSIsNotNilTransformerName;
+void *NSUnarchiveFromDataTransformerName;
+void *NSKeyedUnarchiveFromDataTransformerName;
+void *NSNegateBooleanTransformerName;
+void *NSIsNotNilTransformerName2;
+void *NSURLSessionTransferSizeUnknown;
+void *NSSecureUnarchiveFromDataTransformerName;
+// Empty NSArray/NSDictionary singletons bound by Swift/ObjC code.
+void *NSArray0__struct __asm__("___NSArray0__struct");
+void *NSDictionary0__struct __asm__("___NSDictionary0__struct");
 
 __attribute__((constructor)) static void dw_fnd_c_init(void) {
     NSFontAttributeName = mk("NSFont");
@@ -159,6 +170,29 @@ __attribute__((constructor)) static void dw_fnd_c_init(void) {
     NSPresentationIntentAttributeName = mk("NSPresentationIntent");
     NSImageNameApplicationIcon = mk("NSApplicationIcon");
     NSFontWeightRegular = mk("0.0");
+    NSIsNilTransformerName = mk("NSIsNil");
+    NSIsNotNilTransformerName = mk("NSIsNotNil");
+    NSUnarchiveFromDataTransformerName = mk("NSUnarchiveFromData");
+    NSKeyedUnarchiveFromDataTransformerName = mk("NSKeyedUnarchiveFromData");
+    NSNegateBooleanTransformerName = mk("NSNegateBoolean");
+    NSURLSessionTransferSizeUnknown = mk("-1");
+    NSSecureUnarchiveFromDataTransformerName = mk("NSSecureUnarchiveFromData");
+    // NSArray0/NSDictionary0: call the Swift NSArray()/NSDictionary() initialisers
+    // via the shared class symbols (empty singletons; nil if classes absent).
+    {
+        extern void *objc_getClass(const char *);
+        extern void *objc_msgSend(void *, const char *, ...);
+        void *ac = objc_getClass("NSArray");
+        if (ac) {
+            void *a = objc_msgSend(ac, "alloc", NULL);
+            if (a) NSArray0__struct = objc_msgSend(a, "init", NULL);
+        }
+        void *dc = objc_getClass("NSDictionary");
+        if (dc) {
+            void *d = objc_msgSend(dc, "alloc", NULL);
+            if (d) NSDictionary0__struct = objc_msgSend(d, "init", NULL);
+        }
+    }
 }
 
 // ---- misc Foundation functions (Sparkle / KeyCastr) ----

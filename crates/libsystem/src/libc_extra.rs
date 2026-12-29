@@ -1250,3 +1250,52 @@ pub unsafe extern "C" fn _statfs_inode64(_p: *const u8, _buf: *mut u8) -> i32 { 
 #[no_mangle] pub unsafe extern "C" fn _SMJobRemove(_domain: *const u8, _label: *const u8, _auth: *mut u8, _wait: u8, _out: *mut u8) -> i32 { -1 }
 #[no_mangle] pub static mut _kSMDomainSystemLaunchd: *const c_void = core::ptr::null();
 #[no_mangle] pub static mut _kSMDomainUserLaunchd: *const c_void = core::ptr::null();
+
+// ---- Swift overlay FORCE_LOAD symbols (data, referenced by every Swift app) ----
+#[export_name = "__swift_FORCE_LOAD_$_swiftAVFoundation"]
+pub static mut FL_swiftAVFoundation: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftCoreAudio"]
+pub static mut FL_swiftCoreAudio: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftCoreFoundation"]
+pub static mut FL_swiftCoreFoundation: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftCoreImage"]
+pub static mut FL_swiftCoreImage: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftCoreMIDI"]
+pub static mut FL_swiftCoreMIDI: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftDispatch"]
+pub static mut FL_swiftDispatch: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftFoundation"]
+pub static mut FL_swiftFoundation: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftIOKit"]
+pub static mut FL_swiftIOKit: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftMetal"]
+pub static mut FL_swiftMetal: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftOSLog"]
+pub static mut FL_swiftOSLog: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftObjectiveC"]
+pub static mut FL_swiftObjectiveC: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftQuartzCore"]
+pub static mut FL_swiftQuartzCore: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftSpatial"]
+pub static mut FL_swiftSpatial: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftUniformTypeIdentifiers"]
+pub static mut FL_swiftUniformTypeIdentifiers: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftXPC"]
+pub static mut FL_swiftXPC: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftos"]
+pub static mut FL_swiftos: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftsimd"]
+pub static mut FL_swiftsimd: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftAppKit"]
+pub static mut FL_swiftAppKit: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftCoreGraphics"]
+pub static mut FL_swiftCoreGraphics: u8 = 0;
+#[export_name = "__swift_FORCE_LOAD_$_swiftCoreData"]
+pub static mut FL_swiftCoreData: u8 = 0;
+
+/// ___sincos_stret(theta, sin*, cos*): x86_64 Darwin's sincos helper.
+#[no_mangle] pub unsafe extern "C" fn ___sincos_stret(theta: f64, s: *mut f64, c: *mut f64) {
+    extern "C" { fn sin(x: f64) -> f64; fn cos(x: f64) -> f64; }
+    if !s.is_null() { *s = sin(theta); }
+    if !c.is_null() { *c = cos(theta); }
+}

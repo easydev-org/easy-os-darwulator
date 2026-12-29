@@ -192,7 +192,7 @@
       "source": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.7/Rectangle2.0.7.zip",
       "level": "L2-gui",
       "status": "gap",
-      "gap": "dylib not found: /usr/lib/swift/libswiftCoreFoundation.dylib (Swift overlay libs for app modules not built)"
+      "gap": "unresolved Swift symbol _$s10Foundation11JSONDecoderC6decode_4fromxxm_AA4DataVtKSeRzlFTj (Sparkle needs Swift Foundation JSONDecoder/SwiftUI symbols)"
     },
     {
       "name": "KeyCastr",
@@ -200,7 +200,7 @@
       "source": "https://github.com/keycastr/keycastr/releases/download/v0.11.1/KeyCastr.app.zip",
       "level": "L2-gui",
       "status": "loads-crashes",
-      "gap": "all symbols resolved (0 missing); runtime SIGSEGV (rc=139) at libFoundation __swift_instantiateConcreteTypeFromMangledName cache? \u2014 runtime crash, not a load gap"
+      "gap": "all symbols resolved (0 missing); runtime SIGSEGV in libswiftCore _stringCompareFastUTF8Abnormal (Swift String compare with NULL data ptr \u2014 NSString bridge / NSConstantString issue)"
     }
   ]
 }
