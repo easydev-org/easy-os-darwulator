@@ -201,15 +201,16 @@
       "source": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.7/Rectangle2.0.7.zip",
       "level": "L2-gui",
       "status": "gap",
-      "gap": "unresolved Swift symbol _$s10Foundation24FloatingPointFormatStyleVyxGAA09ParseabledE0AAMc (Sparkle needs generic FloatingPointFormatStyle.ParseableFormatStyle conformance descriptor)"
+      "gap": "unresolved symbol _$s10Foundation4DataV15_RepresentationO6append10contentsOfySW_tF (SwiftUI/Foundation Data._Representation)"
     },
     {
       "name": "KeyCastr",
       "version": "0.11.1",
       "source": "https://github.com/keycastr/keycastr/releases/download/v0.11.1/KeyCastr.app.zip",
       "level": "L2-gui",
-      "status": "loads-crashes",
-      "gap": "all symbols resolved (0 missing); runtime SIGSEGV in libswiftCore _stringCompareFastUTF8Abnormal (Swift String compare with NULL data ptr \u2014 NSString bridge / NSConstantString issue)"
+      "status": "pass",
+      "gap": "",
+      "note": "runs (NSApplicationMain dispatches -run via objc_msgSend: Swift x86_64 methods take self in r13)"
     }
   ]
 }
