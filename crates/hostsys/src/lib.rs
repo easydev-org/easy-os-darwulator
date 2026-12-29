@@ -82,6 +82,10 @@ pub trait HostSys: Send + Sync {
     fn proc_spawn(&self, path: &str, argv: &[String]) -> i32;
     fn proc_wait(&self, pid: i32, status: *mut i32, opts: i32) -> i32;
     fn proc_kill(&self, pid: i32, sig: i32) -> i32;
+    /// `tgkill(tgid, tid, sig)` — deliver a signal to one thread.
+    fn proc_tgkill(&self, tgid: i32, tid: i32, sig: i32) -> i32;
+    /// Kernel thread id of the calling thread (Linux `gettid`).
+    fn thread_id(&self) -> i32;
     fn thread_self(&self) -> usize;
     fn thread_yield(&self);
     /// Run `f(arg)` on a new detached host thread; returns 0 on success.

@@ -70,8 +70,8 @@
       "source": "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_darwin_amd64",
       "license": "MIT",
       "level": "L2",
-      "status": "known-limitation",
-      "note": "Go 1.27 binary: loads, LC_UNIXTHREAD entry, %gs TLS and sysctl work, but crashes in Go runtime.mallocinit/mheap (needs full Go runtime syscall surface)"
+      "status": "pass",
+      "note": "Go 1.27 binary: runs (LC_UNIXTHREAD entry, %gs:0x30 per-thread TLS, sigaction/sigaltstack trampolines, tgkill-based pthread_kill)"
     },
     {
       "name": "hexyl",
@@ -125,8 +125,8 @@
       "source": "https://github.com/jesseduffield/lazygit/releases/download/v0.69.0/lazygit_0.69.0_darwin_x86_64.tar.gz",
       "license": "MIT",
       "level": "L2",
-      "status": "known-limitation",
-      "note": "Go 1.27.5 binary (same runtime as yq): loads and starts, crashes in Go runtime lock/thread init"
+      "status": "pass",
+      "note": "Go 1.27 binary: runs (LC_UNIXTHREAD entry, %gs:0x30 per-thread TLS, sigaction/sigaltstack trampolines, tgkill-based pthread_kill)"
     }
   ]
 }

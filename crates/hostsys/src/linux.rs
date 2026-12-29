@@ -135,6 +135,12 @@ impl HostSys for LinuxHostSys {
     }
     fn proc_wait(&self, pid: i32, status: *mut i32, opts: i32) -> i32 { unsafe { waitpid(pid, status, opts) } }
     fn proc_kill(&self, pid: i32, sig: i32) -> i32 { unsafe { kill(pid, sig) } }
+    fn proc_tgkill(&self, tgid: i32, tid: i32, sig: i32) -> i32 {
+        unsafe { syscall(234, tgid as i64, tid as i64, sig as i64) as i32 }
+    }
+    fn thread_id(&self) -> i32 {
+        unsafe { syscall(186) as i32 } // SYS_gettid
+    }
     fn thread_self(&self) -> usize { unsafe { pthread_self() } }
     fn thread_yield(&self) { unsafe { sched_yield(); } }
     fn thread_spawn(&self, f: extern "C" fn(*mut c_void) -> *mut c_void, arg: *mut c_void) -> i32 {

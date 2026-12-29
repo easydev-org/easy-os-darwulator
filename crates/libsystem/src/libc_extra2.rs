@@ -712,8 +712,18 @@ static mut IMG_COUNT: usize = 0;
 /// preemption sends SIGURG = 16, which is Linux SIGSTKFLT "Stack fault" if
 /// passed through unmapped) and deliver to the process (thread-directed
 /// delivery is not available to us without a host thread handle).
-#[no_mangle] pub unsafe extern "C" fn _pthread_kill(_thr: usize, sig: i32) -> i32 {
-    kill(0, crate::libc_extra::dw_d2l_sig(sig))
+/// Darwin pthread_kill(thr, sig): map the Darwin signal number (Go's async
+/// preemption sends SIGURG=16, which is Linux SIGSTKFLT "Stack fault" if
+/// passed through unmapped) and deliver to the *target* thread with
+/// tgkill(getpid(), gettid_of(thr), sig).  Delivering to the whole process
+/// (kill(0, sig)) let any thread run the Go async-preempt handler, corrupting
+/// the target thread's stack (yq crashed ~50% in runtime scheduling).
+#[no_mangle] pub unsafe extern "C" fn _pthread_kill(thr: usize, sig: i32) -> i32 {
+    let lsig = crate::libc_extra::dw_d2l_sig(sig);
+    let h = darwulator_hostsys::host();
+    // pthread_t on Linux is the kernel TID (glibc pthread_t == tid).
+    let tid = if thr != 0 { thr as i32 } else { h.thread_id() };
+    h.proc_tgkill(h.proc_id(), tid, lsig)
 }
 #[no_mangle] pub unsafe extern "C" fn _gai_strerror(e: i32) -> *const u8 { gai_strerror(e) }
 #[no_mangle] pub unsafe extern "C" fn _cfmakeraw(t: *mut u8) { cfmakeraw(t) }

@@ -86,4 +86,12 @@ check just-run "$(cd "$TMP" && timeout 15 "$ROOT/target/release/darwulator-rt" "
 check genact-version "$(timeout 10 $RT "$HERE/bin/genact" --version 2>/dev/null)" "genact 1.6.0"
 check genact-modules "$(timeout 10 $RT "$HERE/bin/genact" -l 2>/dev/null | head -2 | tr '\n' '|')" "Available modules:|  ansible|"
 
+# ---- Go binaries (yq 4.55.1, lazygit 0.69.0): Go runtime on real threads ----
+printf 'name: demo\nitems:\n  - 1\n  - 2\n' > "$TMP/y.yml"
+check yq-version "$(timeout 10 $RT "$HERE/bin/yq" --version 2>/dev/null | awk '{print $NF}')" "v4.55.1"
+check yq-field "$(timeout 10 $RT "$HERE/bin/yq" '.name' "$TMP/y.yml" 2>/dev/null)" "demo"
+check yq-json "$(timeout 10 $RT "$HERE/bin/yq" -o json -I 0 '.' "$TMP/y.yml" 2>/dev/null)" '{"name":"demo","items":[1,2]}'
+check yq-eval "$(timeout 10 $RT "$HERE/bin/yq" -n '1 + 2' 2>/dev/null)" "3"
+check lazygit-version "$(timeout 10 $RT "$HERE/bin/lazygit" --version 2>/dev/null | grep -c 'version=0.69.0')" "1"
+
 if [ "$fail" = 0 ]; then echo "CORPUS_REAL_PASS"; else echo "CORPUS_REAL_FAIL"; exit 1; fi
