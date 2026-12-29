@@ -299,9 +299,207 @@ pub fn mach_task_self_var() -> *mut u32 { &raw mut _mach_task_self_ }
 // ---- errors / signals / spawn ----
 
 #[no_mangle] pub extern "C" fn ___error() -> *mut i32 { unsafe { __errno_location() } }
-#[no_mangle] pub extern "C" fn _sigaction(_sig: i32, _act: *const u8, _old: *mut u8) -> i32 { 0 }
-#[no_mangle] pub extern "C" fn _signal(_sig: i32, _h: usize) -> usize { 0 }
-#[no_mangle] pub extern "C" fn _sigaltstack(_ss: *const u8, _old: *mut u8) -> i32 { 0 }
+// ---- signal handling (Darwin struct sigaction <-> host sigaction) --------
+// Darwin struct sigaction (x86_64): { void* handler; uint32 mask; int flags; }
+//   (union __sigaction_u is 8 bytes, sigset_t is 4 bytes, int is 4 → 16 bytes)
+// Linux struct sigaction (x86_64): { void* handler; unsigned long flags;
+//   void (*restorer)(void); sigset_t mask; } (32 bytes)
+// SA_SIGINFO handler signature differs too: Darwin passes siginfo* with a
+// different layout, but Go's handler only inspects the signal number via the
+// sigcontext/tls, so we pass a zeroed 128-byte siginfo and the ucontext.
+extern "C" {
+    fn sigaction(sig: i32, act: *const u8, old: *mut u8) -> i32;
+    fn sigaltstack(ss: *const u8, old: *mut u8) -> i32;
+}
+#[repr(C)]
+#[derive(Clone, Copy)]
+struct DarwinSigaction {
+    handler: usize,
+    mask: u32,
+    flags: i32,
+}
+/// glibc x86_64 `struct sigaction` is 152 bytes:
+///   handler (8), mask (__sigset_t = 128), flags (4), pad (4), restorer (8).
+/// The previous 32-byte version let glibc overwrite the caller's stack.
+#[repr(C)]
+struct LinuxSigaction {
+    handler: usize,
+    mask: [u64; 16],
+    flags: i32,
+    _pad: i32,
+    restorer: usize,
+}
+const SA_ONSTACK_D: i32 = 0x0001;
+const SA_RESTART_D: i32 = 0x0002;
+const SA_RESETHAND_D: i32 = 0x0004;
+const SA_NODEFER_D: i32 = 0x0010;
+const SA_SIGINFO_D: i32 = 0x0040;
+const SA_RESTART_L: u64 = 0x1000_0000;
+const SA_ONSTACK_L: u64 = 0x0800_0000;
+const SA_NODEFER_L: u64 = 0x4000_0000;
+const SA_RESETHAND_L: u64 = 0x8000_0000;
+const SA_SIGINFO_L: u64 = 0x0000_0004;
+
+/// Darwin signal numbers differ from Linux ones (SIGBUS 10/7, SIGURG 16/23,
+/// SIGSTOP 17/19, SIGTSTP 18/20, SIGCONT 19/18, SIGCHLD 20/17, SIGIO 23/29,
+/// SIGSYS 12/31, SIGUSR1 30/10, SIGUSR2 31/12, ...).  Translate both ways.
+pub fn dw_d2l_sig(s: i32) -> i32 {
+    match s {
+        1 => 1, 2 => 2, 3 => 3, 4 => 4, 5 => 5, 6 => 6,
+        7 => 10,  // SIGEMT -> SIGUSR1 (Linux has no SIGEMT)
+        8 => 8, 9 => 9,
+        10 => 7,  // SIGBUS
+        11 => 11, // SIGSEGV
+        12 => 31, // SIGSYS
+        13 => 13, 14 => 14, 15 => 15,
+        16 => 23, // SIGURG
+        17 => 19, // SIGSTOP
+        18 => 20, // SIGTSTP
+        19 => 18, // SIGCONT
+        20 => 17, // SIGCHLD
+        21 => 21, 22 => 22,
+        23 => 29, // SIGIO
+        24 => 24, 25 => 25, 26 => 26, 27 => 27, 28 => 28,
+        29 => 12, // SIGINFO -> SIGUSR2
+        30 => 10, // SIGUSR1
+        31 => 12, // SIGUSR2
+        other => other,
+    }
+}
+pub fn dw_l2d_sig(s: i32) -> i32 {
+    match s {
+        7 => 10, 10 => 30, 12 => 31, 17 => 20, 18 => 19, 19 => 17, 20 => 18,
+        23 => 16, 29 => 23, 31 => 12, 30 => 29, 10 => 7, other => other,
+    }
+}
+/// Per-Linux-signal user handler + flags, so the C trampoline can translate
+/// the Linux signal number back to the Darwin number before calling the
+/// guest's handler (Go and normal C code expect Darwin numbers: SIGUSR1=30).
+static mut SIG_USER: [usize; 64] = [0; 64];
+static mut SIG_USER_FLAGS: [i32; 64] = [0; 64];
+
+fn dw_sig_dispatch(lsig: i32, info: *mut u8, uc: *mut u8) {
+    let idx = lsig as usize;
+    if idx >= 64 { return; }
+    let h = unsafe { SIG_USER[idx] };
+    let flags = unsafe { SIG_USER_FLAGS[idx] };
+    if h == 0 { return; }
+    let dsig = dw_l2d_sig(lsig);
+    if flags & SA_SIGINFO_D != 0 {
+        let f: extern "C" fn(i32, *mut u8, *mut u8) = unsafe { core::mem::transmute(h) };
+        f(dsig, info, uc);
+    } else {
+        let f: extern "C" fn(i32) = unsafe { core::mem::transmute(h) };
+        f(dsig);
+    }
+}
+macro_rules! sig_tramp {
+    ($name:ident, $lsig:expr) => {
+        extern "C" fn $name(_sig: i32, info: *mut u8, uc: *mut u8) { dw_sig_dispatch($lsig, info, uc) }
+    };
+}
+sig_tramp!(tramp_1, 1); sig_tramp!(tramp_2, 2); sig_tramp!(tramp_3, 3); sig_tramp!(tramp_4, 4);
+sig_tramp!(tramp_5, 5); sig_tramp!(tramp_6, 6); sig_tramp!(tramp_7, 7); sig_tramp!(tramp_8, 8);
+sig_tramp!(tramp_9, 9); sig_tramp!(tramp_10, 10); sig_tramp!(tramp_11, 11); sig_tramp!(tramp_12, 12);
+sig_tramp!(tramp_13, 13); sig_tramp!(tramp_14, 14); sig_tramp!(tramp_15, 15); sig_tramp!(tramp_16, 16);
+sig_tramp!(tramp_17, 17); sig_tramp!(tramp_18, 18); sig_tramp!(tramp_19, 19); sig_tramp!(tramp_20, 20);
+sig_tramp!(tramp_21, 21); sig_tramp!(tramp_22, 22); sig_tramp!(tramp_23, 23); sig_tramp!(tramp_24, 24);
+sig_tramp!(tramp_25, 25); sig_tramp!(tramp_26, 26); sig_tramp!(tramp_27, 27); sig_tramp!(tramp_28, 28);
+sig_tramp!(tramp_29, 29); sig_tramp!(tramp_30, 30); sig_tramp!(tramp_31, 31); sig_tramp!(tramp_32, 32);
+fn sig_tramp_for(lsig: i32) -> usize {
+    match lsig {
+        1 => tramp_1 as usize, 2 => tramp_2 as usize, 3 => tramp_3 as usize, 4 => tramp_4 as usize,
+        5 => tramp_5 as usize, 6 => tramp_6 as usize, 7 => tramp_7 as usize, 8 => tramp_8 as usize,
+        9 => tramp_9 as usize, 10 => tramp_10 as usize, 11 => tramp_11 as usize, 12 => tramp_12 as usize,
+        13 => tramp_13 as usize, 14 => tramp_14 as usize, 15 => tramp_15 as usize, 16 => tramp_16 as usize,
+        17 => tramp_17 as usize, 18 => tramp_18 as usize, 19 => tramp_19 as usize, 20 => tramp_20 as usize,
+        21 => tramp_21 as usize, 22 => tramp_22 as usize, 23 => tramp_23 as usize, 24 => tramp_24 as usize,
+        25 => tramp_25 as usize, 26 => tramp_26 as usize, 27 => tramp_27 as usize, 28 => tramp_28 as usize,
+        29 => tramp_29 as usize, 30 => tramp_30 as usize, 31 => tramp_31 as usize, 32 => tramp_32 as usize,
+        _ => 0,
+    }
+}
+
+#[no_mangle] pub unsafe extern "C" fn _sigaction(sig: i32, act: *const u8, old: *mut u8) -> i32 {
+    let mut lact: LinuxSigaction = core::mem::zeroed();
+    let mut lactp: *const u8 = core::ptr::null();
+    let lsig_pre = dw_d2l_sig(sig);
+    if !act.is_null() {
+        let d = *(act as *const DarwinSigaction);
+        // User handlers are invoked through a trampoline that translates the
+        // Linux signal number back to Darwin numbering.  SIG_DFL(0) and
+        // SIG_IGN(1) pass through directly.
+        let is_special = d.handler <= 1;
+        if !is_special && lsig_pre >= 0 && lsig_pre < 33 {
+            SIG_USER[lsig_pre as usize] = d.handler;
+            SIG_USER_FLAGS[lsig_pre as usize] = d.flags;
+            lact.handler = sig_tramp_for(lsig_pre);
+        } else {
+            if lsig_pre >= 0 && lsig_pre < 64 { SIG_USER[lsig_pre as usize] = 0; }
+            lact.handler = d.handler;
+        }
+        let mut lf = 0u64;
+        if d.flags & SA_ONSTACK_D != 0 { lf |= SA_ONSTACK_L; }
+        if d.flags & SA_RESTART_D != 0 { lf |= SA_RESTART_L; }
+        if d.flags & SA_RESETHAND_D != 0 { lf |= SA_RESETHAND_L; }
+        if d.flags & SA_NODEFER_D != 0 { lf |= SA_NODEFER_L; }
+        if d.flags & SA_SIGINFO_D != 0 { lf |= SA_SIGINFO_L; }
+        // glibc fills in its own SA_RESTORER/restorer when they are zero.
+        lact.flags = lf as i32;
+        lact.restorer = 0;
+        for sig in 1..32 {
+            if d.mask & (1u32 << (sig - 1)) != 0 {
+                lact.mask[((sig - 1) / 64) as usize] |= 1u64 << ((sig - 1) % 64);
+            }
+        }
+        lactp = &lact as *const LinuxSigaction as *const u8;
+    }
+    let mut lold: LinuxSigaction = core::mem::zeroed();
+    let oldp: *mut u8 = if old.is_null() { core::ptr::null_mut() } else { &mut lold as *mut LinuxSigaction as *mut u8 };
+    let lsig = dw_d2l_sig(sig);
+    let rc = sigaction(lsig, lactp, oldp);
+    if rc != 0 { return rc; }
+    if !old.is_null() {
+        let mut d = DarwinSigaction { handler: lold.handler, mask: 0, flags: 0 };
+        for sig in 1..32 {
+            if lold.mask[((sig - 1) / 64) as usize] & (1u64 << ((sig - 1) % 64)) != 0 { d.mask |= 1u32 << (sig - 1); }
+        }
+        let lf = lold.flags as u64;
+        if lf & SA_ONSTACK_L != 0 { d.flags |= SA_ONSTACK_D; }
+        if lf & SA_RESTART_L != 0 { d.flags |= SA_RESTART_D; }
+        if lf & SA_RESETHAND_L != 0 { d.flags |= SA_RESETHAND_D; }
+        if lf & SA_NODEFER_L != 0 { d.flags |= SA_NODEFER_D; }
+        if lf & SA_SIGINFO_L != 0 { d.flags |= SA_SIGINFO_D; }
+        *(old as *mut DarwinSigaction) = d;
+    }
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn _signal(sig: i32, h: usize) -> usize {
+    let d = DarwinSigaction { handler: h, mask: 0, flags: SA_RESTART_D };
+    let mut old: DarwinSigaction = core::mem::zeroed();
+    if _sigaction(sig, &d as *const DarwinSigaction as *const u8, &mut old as *mut DarwinSigaction as *mut u8) != 0 { return usize::MAX; }
+    old.handler
+}
+/// Darwin stack_t: { void* ss_sp; size_t ss_size; int ss_flags; } (24 bytes)
+/// Linux stack_t: { void* ss_sp; int ss_flags; size_t ss_size; }
+#[no_mangle] pub unsafe extern "C" fn _sigaltstack(ss: *const u8, old: *mut u8) -> i32 {
+    #[repr(C)] #[derive(Clone, Copy)] struct DarwinStack { sp: usize, size: usize, flags: i32 }
+    #[repr(C)] struct LinuxStack { sp: usize, flags: i32, size: usize }
+    let mut lss: LinuxStack = core::mem::zeroed();
+    let lssp: *const u8 = if ss.is_null() { core::ptr::null() } else {
+        let d = *(ss as *const DarwinStack);
+        lss.sp = d.sp; lss.size = d.size; lss.flags = d.flags;
+        &lss as *const LinuxStack as *const u8
+    };
+    let mut lold: LinuxStack = core::mem::zeroed();
+    let oldp: *mut u8 = if old.is_null() { core::ptr::null_mut() } else { &mut lold as *mut LinuxStack as *mut u8 };
+    let rc = sigaltstack(lssp, oldp);
+    if rc != 0 { return rc; }
+    if !old.is_null() {
+        *(old as *mut DarwinStack) = DarwinStack { sp: lold.sp, size: lold.size, flags: lold.flags };
+    }
+    0
+}
 /// Real waitpid: posix_spawn (just, hyperfine, ...) waits for its child.
 #[no_mangle] pub unsafe extern "C" fn _waitpid(pid: i32, status: *mut i32, opts: i32) -> i32 {
     extern "C" { fn waitpid(pid: i32, status: *mut i32, opts: i32) -> i32; }
@@ -798,12 +996,28 @@ static mut IMAGE_COUNT: usize = 0;
 /// On Linux `%gs` base is unused (glibc uses %fs), so give every guest thread a
 /// writable GS scratch block via arch_prctl(ARCH_SET_GS).  Without this Go
 /// binaries (e.g. yq) fault on the very first `mov %rcx, %gs:0x30`.
-static mut GS_SCRATCH: [u8; 65536] = [0; 65536];
+/// Per-thread GS scratch block (64 KiB).  It must be distinct per OS thread:
+/// the Go runtime stores its `g` pointer at %gs:0x30, so sharing one block
+/// between the main thread and worker threads makes them corrupt each other's
+/// g ("runtime·lock: lock count" / mheap crashes).  Allocated lazily on the
+/// first dw_init_gs_base() call on each thread and kept in a thread_local.
+thread_local! {
+    static GS_BLOCK: core::cell::Cell<usize> = const { core::cell::Cell::new(0) };
+}
 #[no_mangle] pub unsafe extern "C" fn dw_init_gs_base() {
-    extern "C" { fn syscall(num: i64, ...) -> i64; }
-    // SYS_arch_prctl = 158, ARCH_SET_GS = 0x1001
-    let base = (&raw mut GS_SCRATCH) as usize;
-    syscall(158, 0x1001i64, base);
+    extern "C" { fn syscall(num: i64, ...) -> i64; fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8; }
+    let base = GS_BLOCK.with(|b| {
+        let mut p = b.get();
+        if p == 0 {
+            let m = mmap(core::ptr::null_mut(), 65536, 3 /* RW */, 0x22 /* PRIVATE|ANON */, -1, 0);
+            if m as isize != -1 { p = m as usize; b.set(p); }
+        }
+        p
+    });
+    if base != 0 {
+        // SYS_arch_prctl = 158, ARCH_SET_GS = 0x1001
+        syscall(158, 0x1001i64, base as i64);
+    }
 }
 
 // ---- Mach-O image inspection: getsectiondata + objc_addLoadImageFunc ------

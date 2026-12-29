@@ -164,7 +164,7 @@ extern "C" {
 #[no_mangle] pub unsafe extern "C" fn _atexit(_f: *const c_void) -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn ____chkstk_darwin() {}
 #[no_mangle] pub unsafe extern "C" fn _pathconf(p: *const u8, n: i32) -> i64 { pathconf(p, n) }
-#[no_mangle] pub unsafe extern "C" fn _raise(s: i32) -> i32 { raise(s) }
+#[no_mangle] pub unsafe extern "C" fn _raise(s: i32) -> i32 { raise(crate::libc_extra::dw_d2l_sig(s)) }
 
 // ---- time ----
 #[no_mangle] pub unsafe extern "C" fn _time(t: *mut i64) -> i64 {
@@ -658,7 +658,7 @@ static mut IMG_COUNT: usize = 0;
     renameat(od, crate::tmp_redirect::map_cstr(op), nd, crate::tmp_redirect::map_cstr(np))
 }
 #[no_mangle] pub unsafe extern "C" fn _pwrite(fd: i32, buf: *const u8, len: usize, off: i64) -> isize { pwrite(fd, buf, len, off) }
-#[no_mangle] pub unsafe extern "C" fn _kill(pid: i32, sig: i32) -> i32 { kill(pid, sig) }
+#[no_mangle] pub unsafe extern "C" fn _kill(pid: i32, sig: i32) -> i32 { kill(pid, crate::libc_extra::dw_d2l_sig(sig)) }
 #[no_mangle] pub unsafe extern "C" fn _execve(p: *const u8, argv: *const *const u8, envp: *const *const u8) -> i32 { execve(p, argv, envp) }
 #[no_mangle] pub unsafe extern "C" fn _getrlimit(res: i32, rl: *mut u8) -> i32 { getrlimit(res, rl) }
 #[no_mangle] pub unsafe extern "C" fn _setrlimit(res: i32, rl: *const u8) -> i32 { setrlimit(res, rl) }
@@ -708,7 +708,13 @@ static mut IMG_COUNT: usize = 0;
     }
     0
 }
-#[no_mangle] pub unsafe extern "C" fn _pthread_kill(_thr: usize, sig: i32) -> i32 { kill(0, sig) }
+/// Darwin pthread_kill(thr, sig): map the Darwin signal number (Go's async
+/// preemption sends SIGURG = 16, which is Linux SIGSTKFLT "Stack fault" if
+/// passed through unmapped) and deliver to the process (thread-directed
+/// delivery is not available to us without a host thread handle).
+#[no_mangle] pub unsafe extern "C" fn _pthread_kill(_thr: usize, sig: i32) -> i32 {
+    kill(0, crate::libc_extra::dw_d2l_sig(sig))
+}
 #[no_mangle] pub unsafe extern "C" fn _gai_strerror(e: i32) -> *const u8 { gai_strerror(e) }
 #[no_mangle] pub unsafe extern "C" fn _cfmakeraw(t: *mut u8) { cfmakeraw(t) }
 #[no_mangle] pub unsafe extern "C" fn _tcgetattr(fd: i32, t: *mut u8) -> i32 { tcgetattr(fd, t) }
