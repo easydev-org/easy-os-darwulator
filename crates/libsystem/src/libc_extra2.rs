@@ -97,6 +97,43 @@ extern "C" {
     fn cfmakeraw(t: *mut u8);
     fn tcgetattr(fd: i32, t: *mut u8) -> i32;
     fn tcsetattr(fd: i32, opt: i32, t: *const u8) -> i32;
+
+    fn munmap(addr: *mut c_void, len: usize) -> i32;
+    fn _exit(c: i32) -> !;
+    fn open(path: *const u8, flags: i32, ...) -> i32;
+    fn gettid() -> i32;
+    fn clock() -> i64;
+    fn freopen(path: *const u8, mode: *const u8, stream: *mut u8) -> *mut u8;
+    fn getsid(pid: i32) -> i32;
+    fn if_nametoindex(name: *const u8) -> u32;
+    fn localeconv() -> *mut u8;
+    fn mkstemp(t: *mut u8) -> i32;
+    fn mlock(addr: *mut c_void, len: usize) -> i32;
+    fn munlock(addr: *mut c_void, len: usize) -> i32;
+    fn pclose(stream: *mut u8) -> i32;
+    fn popen(cmd: *const u8, mode: *const u8) -> *mut u8;
+    fn setvbuf(stream: *mut u8, buf: *mut u8, mode: i32, sz: usize) -> i32;
+    fn shm_open(name: *const u8, flags: i32, mode: u32) -> i32;
+    fn shm_unlink(name: *const u8) -> i32;
+    fn strcoll(a: *const u8, b: *const u8) -> i32;
+    fn strpbrk(s: *const u8, accept: *const u8) -> *mut u8;
+    fn system(cmd: *const u8) -> i32;
+    fn tmpfile() -> *mut u8;
+    fn getpgid(pid: i32) -> i32;
+    fn mkfifo(path: *const u8, mode: u32) -> i32;
+    fn select(nfds: i32, rfds: *mut u8, wfds: *mut u8, efds: *mut u8, tv: *mut u8) -> i32;
+    fn linkat(od: i32, op: *const u8, nd: i32, np: *const u8, flags: i32) -> i32;
+    fn pthread_key_delete(key: u32) -> i32;
+    fn sleep(secs: u32) -> u32;
+    fn umask(mask: u32) -> u32;
+    fn flock(fd: i32, op: i32) -> i32;
+    fn chown(p: *const u8, uid: u32, gid: u32) -> i32;
+    fn utimes(p: *const u8, times: *const c_void) -> i32;
+    fn getpgrp() -> i32;
+    fn getrusage(who: i32, ru: *mut c_void) -> i32;
+    fn getgrgid_r(gid: u32, grp: *mut c_void, buf: *mut u8, len: usize, res: *mut *mut c_void) -> i32;
+    fn eventfd(initval: u32, flags: i32) -> i32;
+    fn pthread_cond_wait(c: *mut c_void, m: *mut c_void) -> i32;
 }
 
 // ---- stdio extensions ----
@@ -194,7 +231,7 @@ extern "C" {
 /// F_FULLFSYNC (51) -> fsync; F_NOCACHE (48) -> 0; F_GETPATH (50) -> /proc/self/fd.
 #[no_mangle] pub unsafe extern "C" fn _fcntl(fd: i32, cmd: i32, arg: i32) -> i32 {
     match cmd {
-        51 /* F_FULLFSYNC */ => { extern "C" { fn fsync(fd: i32) -> i32; } fsync(fd) }
+        51 /* F_FULLFSYNC */ => {  fsync(fd) }
         48 /* F_NOCACHE */ | 49 /* F_LOG2PHYS */ | 73 /* F_SETNOSIGPIPE */ => 0,
         // Darwin F_DUPFD_CLOEXEC = 67; Linux F_DUPFD_CLOEXEC = 1030.
         67 => fcntl(fd, 1030, arg),
@@ -259,7 +296,7 @@ extern "C" {
 #[no_mangle] pub unsafe extern "C" fn _sigfillset(s: *mut u8) -> i32 { sigfillset(s) }
 #[no_mangle] pub unsafe extern "C" fn _uname(b: *mut u8) -> i32 { uname(b) }
 #[no_mangle] pub unsafe extern "C" fn _munmap(addr: *mut c_void, len: usize) -> i32 {
-    extern "C" { fn munmap(addr: *mut c_void, len: usize) -> i32; }
+    
     munmap(addr, len)
 }
 #[no_mangle] pub unsafe extern "C" fn _setgroups(_n: usize, _g: *const u32) -> i32 { 0 }
@@ -275,7 +312,7 @@ extern "C" {
     if p < 0 { return -1; }
     if p == 0 {
         execvp(path, argv);
-        extern "C" { fn _exit(c: i32) -> !; }
+        
         _exit(127);
     }
     if !pid.is_null() { *pid = p; }
@@ -631,7 +668,7 @@ static mut IMG_COUNT: usize = 0;
 
 #[no_mangle] pub unsafe extern "C" fn _CCRandomGenerateBytes(buf: *mut u8, n: usize) -> i32 {
     // Real random bytes from /dev/urandom; fall back to a deterministic mix.
-    extern "C" { fn open(path: *const u8, flags: i32, ...) -> i32; fn read(fd: i32, buf: *mut u8, len: usize) -> isize; }
+    
     let p = b"/dev/urandom\0";
     let fd = open(p.as_ptr(), 0);
     if fd >= 0 {
@@ -652,7 +689,7 @@ static mut IMG_COUNT: usize = 0;
 #[no_mangle] pub unsafe extern "C" fn _pthread_attr_setstacksize(_a: *mut c_void, _sz: usize) -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn _pthread_setname_np(_n: *const u8) -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn _pthread_threadid_np(_thr: usize, out: *mut u64) -> i32 {
-    if !out.is_null() { extern "C" { fn gettid() -> i32; } *out = gettid() as u64; }
+    if !out.is_null() {  *out = gettid() as u64; }
     0
 }
 
@@ -669,107 +706,107 @@ static mut IMG_COUNT: usize = 0;
 // ---- fifth-wave corpus symbols (yazi) -------------------------------------
 #[no_mangle] pub unsafe extern "C" fn _dlclose(_h: *mut u8) -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn _clock() -> i64 {
-    extern "C" { fn clock() -> i64; }
+    
     clock()
 }
 #[no_mangle] pub unsafe extern "C" fn _copyfile_state_get(_st: *mut u8, _key: u32, _dst: *mut c_void) -> i32 { -1 }
 #[no_mangle] pub unsafe extern "C" fn _fclonefileat(_src: i32, _dst: i32, _path: *const u8, _flags: u32) -> i32 { -1 }
 #[no_mangle] pub unsafe extern "C" fn _freopen(path: *const u8, mode: *const u8, stream: *mut u8) -> *mut u8 {
-    extern "C" { fn freopen(path: *const u8, mode: *const u8, stream: *mut u8) -> *mut u8; }
+    
     freopen(crate::tmp_redirect::map_cstr(path), mode, stream)
 }
 #[no_mangle] pub unsafe extern "C" fn _fsetattrlist(_fd: i32, _a: *mut u8, _v: *mut u8, _l: usize, _o: u32) -> i32 { -1 }
 #[no_mangle] pub unsafe extern "C" fn _getsid(pid: i32) -> i32 {
-    extern "C" { fn getsid(pid: i32) -> i32; }
+    
     getsid(pid)
 }
 #[no_mangle] pub unsafe extern "C" fn _if_nametoindex(name: *const u8) -> u32 {
-    extern "C" { fn if_nametoindex(name: *const u8) -> u32; }
+    
     if_nametoindex(name)
 }
 #[no_mangle] pub unsafe extern "C" fn _localeconv() -> *mut u8 {
-    extern "C" { fn localeconv() -> *mut u8; }
+    
     localeconv()
 }
 #[no_mangle] pub unsafe extern "C" fn _mkstemp(t: *mut u8) -> i32 {
-    extern "C" { fn mkstemp(t: *mut u8) -> i32; }
+    
     mkstemp(t)
 }
 #[no_mangle] pub unsafe extern "C" fn _mlock(addr: *mut c_void, len: usize) -> i32 {
-    extern "C" { fn mlock(addr: *mut c_void, len: usize) -> i32; }
+    
     mlock(addr, len)
 }
 #[no_mangle] pub unsafe extern "C" fn _munlock(addr: *mut c_void, len: usize) -> i32 {
-    extern "C" { fn munlock(addr: *mut c_void, len: usize) -> i32; }
+    
     munlock(addr, len)
 }
 #[no_mangle] pub unsafe extern "C" fn _pclose(stream: *mut u8) -> i32 {
-    extern "C" { fn pclose(stream: *mut u8) -> i32; }
+    
     pclose(stream)
 }
 #[no_mangle] pub unsafe extern "C" fn _popen(cmd: *const u8, mode: *const u8) -> *mut u8 {
-    extern "C" { fn popen(cmd: *const u8, mode: *const u8) -> *mut u8; }
+    
     popen(cmd, mode)
 }
 #[no_mangle] pub unsafe extern "C" fn _proc_pidinfo(_pid: i32, _flavor: i32, _arg: u64, _buf: *mut u8, _sz: i32) -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn _setvbuf(stream: *mut u8, buf: *mut u8, mode: i32, sz: usize) -> i32 {
-    extern "C" { fn setvbuf(stream: *mut u8, buf: *mut u8, mode: i32, sz: usize) -> i32; }
+    
     setvbuf(stream, buf, mode, sz)
 }
 #[no_mangle] pub unsafe extern "C" fn _shm_open(name: *const u8, flags: i32, mode: u32) -> i32 {
-    extern "C" { fn shm_open(name: *const u8, flags: i32, mode: u32) -> i32; }
+    
     shm_open(name, flags, mode)
 }
 #[no_mangle] pub unsafe extern "C" fn _shm_unlink(name: *const u8) -> i32 {
-    extern "C" { fn shm_unlink(name: *const u8) -> i32; }
+    
     shm_unlink(name)
 }
 #[no_mangle] pub unsafe extern "C" fn _strcoll(a: *const u8, b: *const u8) -> i32 {
-    extern "C" { fn strcoll(a: *const u8, b: *const u8) -> i32; }
+    
     strcoll(a, b)
 }
 #[no_mangle] pub unsafe extern "C" fn _strpbrk(s: *const u8, accept: *const u8) -> *mut u8 {
-    extern "C" { fn strpbrk(s: *const u8, accept: *const u8) -> *mut u8; }
+    
     strpbrk(s, accept)
 }
 #[no_mangle] pub unsafe extern "C" fn _system(cmd: *const u8) -> i32 {
-    extern "C" { fn system(cmd: *const u8) -> i32; }
+    
     system(cmd)
 }
 #[no_mangle] pub unsafe extern "C" fn _tmpfile() -> *mut u8 {
-    extern "C" { fn tmpfile() -> *mut u8; }
+    
     tmpfile()
 }
 #[no_mangle] pub unsafe extern "C" fn ___srget(_stream: *mut u8) -> i32 { -1 }
 
 // ---- fourth-wave corpus symbols (fzf/jaq/dua) -----------------------------
 #[no_mangle] pub unsafe extern "C" fn _getpgid(pid: i32) -> i32 {
-    extern "C" { fn getpgid(pid: i32) -> i32; }
+    
     getpgid(pid)
 }
 #[no_mangle] pub unsafe extern "C" fn _mkfifo(path: *const u8, mode: u32) -> i32 {
-    extern "C" { fn mkfifo(path: *const u8, mode: u32) -> i32; }
+    
     mkfifo(crate::tmp_redirect::map_cstr(path), mode)
 }
 #[no_mangle] pub unsafe extern "C" fn _select(nfds: i32, rfds: *mut u8, wfds: *mut u8, efds: *mut u8, tv: *mut u8) -> i32 {
-    extern "C" { fn select(nfds: i32, rfds: *mut u8, wfds: *mut u8, efds: *mut u8, tv: *mut u8) -> i32; }
+    
     select(nfds, rfds, wfds, efds, tv)
 }
 #[no_mangle] pub unsafe extern "C" fn _linkat(od: i32, op: *const u8, nd: i32, np: *const u8, flags: i32) -> i32 {
-    extern "C" { fn linkat(od: i32, op: *const u8, nd: i32, np: *const u8, flags: i32) -> i32; }
+    
     linkat(od, crate::tmp_redirect::map_cstr(op), nd, crate::tmp_redirect::map_cstr(np), flags)
 }
 #[no_mangle] pub unsafe extern "C" fn _pthread_key_delete(key: u32) -> i32 {
-    extern "C" { fn pthread_key_delete(key: u32) -> i32; }
+    
     pthread_key_delete(key)
 }
 #[no_mangle] pub unsafe extern "C" fn _sleep(secs: u32) -> u32 {
-    extern "C" { fn sleep(secs: u32) -> u32; }
+    
     sleep(secs)
 }
 #[no_mangle] pub unsafe extern "C" fn _task_info(_task: u32, _flavor: i32, _info: *mut u8, _cnt: *mut u32) -> i32 { -1 }
 #[no_mangle] pub unsafe extern "C" fn _umask(mask: u32) -> u32 {
-    extern "C" { fn umask(mask: u32) -> u32; }
+    
     umask(mask)
 }
 #[no_mangle] pub unsafe extern "C" fn _getattrlist(_path: *const u8, _attr: *mut u8, _buf: *mut u8, _size: usize, _opts: u32) -> i32 { -1 }
@@ -777,27 +814,27 @@ static mut IMG_COUNT: usize = 0;
 
 // ---- third-wave corpus symbols (just/genact/lazygit) ---------------------
 #[no_mangle] pub unsafe extern "C" fn _flock(fd: i32, op: i32) -> i32 {
-    extern "C" { fn flock(fd: i32, op: i32) -> i32; }
+    
     flock(fd, op)
 }
 #[no_mangle] pub unsafe extern "C" fn _chown(p: *const u8, uid: u32, gid: u32) -> i32 {
-    extern "C" { fn chown(p: *const u8, uid: u32, gid: u32) -> i32; }
+    
     chown(crate::tmp_redirect::map_cstr(p), uid, gid)
 }
 #[no_mangle] pub unsafe extern "C" fn _utimes(p: *const u8, times: *const c_void) -> i32 {
-    extern "C" { fn utimes(p: *const u8, times: *const c_void) -> i32; }
+    
     utimes(crate::tmp_redirect::map_cstr(p), times)
 }
 #[no_mangle] pub unsafe extern "C" fn _getpgrp() -> i32 {
-    extern "C" { fn getpgrp() -> i32; }
+    
     getpgrp()
 }
 #[no_mangle] pub unsafe extern "C" fn _getrusage(who: i32, ru: *mut c_void) -> i32 {
-    extern "C" { fn getrusage(who: i32, ru: *mut c_void) -> i32; }
+    
     getrusage(who, ru)
 }
 #[no_mangle] pub unsafe extern "C" fn _getgrgid_r(gid: u32, buf: *mut u8, len: usize, res: *mut *mut c_void) -> i32 {
-    extern "C" { fn getgrgid_r(gid: u32, grp: *mut c_void, buf: *mut u8, len: usize, res: *mut *mut c_void) -> i32; }
+    
     getgrgid_r(gid, core::ptr::null_mut(), buf, len, res)
 }
 #[no_mangle] pub unsafe extern "C" fn _setitimer(which: i32, nv: *const c_void, ov: *mut c_void) -> i32 {
@@ -937,7 +974,7 @@ static mut IMG_COUNT: usize = 0;
 
 // ---- kqueue/kevent: minimal (no events; used for timers by Go runtime) ----
 #[no_mangle] pub unsafe extern "C" fn _kqueue() -> i32 {
-    extern "C" { fn eventfd(initval: u32, flags: i32) -> i32; }
+    
     // eventfd with EFD_NONBLOCK|EFD_CLOEXEC is a valid waitable fd on Linux.
     eventfd(0, 0x800 | 0x80000)
 }
@@ -1019,7 +1056,7 @@ static mut IMG_COUNT: usize = 0;
 #[no_mangle] pub unsafe extern "C" fn _ptrace(_req: i32, _pid: i32, _addr: *mut c_void, _data: *mut c_void) -> i32 { -1 }
 #[no_mangle] pub unsafe extern "C" fn _proc_pid_rusage(_pid: i32, _flavor: i32, _buf: *mut u8) -> i32 { -1 }
 #[no_mangle] pub unsafe extern "C" fn _pthread_cond_timedwait_relative_np(c: *mut c_void, m: *mut c_void, _rel: *const c_void) -> i32 {
-    extern "C" { fn pthread_cond_wait(c: *mut c_void, m: *mut c_void) -> i32; }
+    
     pthread_cond_wait(c, m)
 }
 #[no_mangle] pub unsafe extern "C" fn _pthread_attr_getstacksize(_a: *const c_void, out: *mut usize) -> i32 {
@@ -1039,6 +1076,6 @@ static mut IMG_COUNT: usize = 0;
     s.len()
 }
 #[no_mangle] pub unsafe extern "C" fn _getpwnam(name: *const u8) -> *mut c_void {
-    extern "C" { fn getpwnam(name: *const u8) -> *mut c_void; }
+    
     getpwnam(name)
 }
