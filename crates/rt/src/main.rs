@@ -102,6 +102,12 @@ pub fn run_macho(file: &[u8]) -> Result<i64, String> {
     // with a null "requested metadata" argument, exactly as Swift callers do.
     init_swift_class_metadata(&libs);
     let entry = img.macho.entry.ok_or("no entry point")?;
+    // Give the guest a writable %gs TLS anchor (Go runtime uses %gs:0x30).
+    unsafe { darwulator_libsystem::dw_init_gs_base(); }
+    // LC_UNIXTHREAD binaries (Go) read argc/argv from the initial stack.
+    if img.macho.unixthread {
+        unsafe { darwulator_libsystem::dw_unixthread_entry(entry as usize); }
+    }
     // Darwin executables enter via `main(argc, argv, envp)`; pass the real
     // arguments instead of leaving rdi/rsi/rdx as garbage.
     let f: extern "C" fn(i32, *mut *mut u8, *mut *mut u8) -> i64 = unsafe { std::mem::transmute(entry as *const ()) };

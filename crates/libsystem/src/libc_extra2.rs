@@ -65,6 +65,38 @@ extern "C" {
     fn pread(fd: i32, buf: *mut u8, len: usize, off: i64) -> isize;
     fn dirfd(d: *mut c_void) -> i32;
     fn faccessat(dirfd: i32, path: *const u8, mode: i32, flags: i32) -> i32;
+    fn chmod(path: *const u8, mode: u32) -> i32;
+    fn fchown(fd: i32, uid: u32, gid: u32) -> i32;
+    fn fsync(fd: i32) -> i32;
+    fn mkdirat(dfd: i32, path: *const u8, mode: u32) -> i32;
+    fn fchdir(fd: i32) -> i32;
+    fn readlinkat(dfd: i32, path: *const u8, buf: *mut u8, sz: usize) -> isize;
+    fn renameat(od: i32, op: *const u8, nd: i32, np: *const u8) -> i32;
+    fn readlink(p: *const u8, buf: *mut u8, sz: usize) -> isize;
+    fn pwrite(fd: i32, buf: *const u8, len: usize, off: i64) -> isize;
+    fn kill(pid: i32, sig: i32) -> i32;
+    fn execve(path: *const u8, argv: *const *const u8, envp: *const *const u8) -> i32;
+    fn getrlimit(res: i32, rl: *mut u8) -> i32;
+    fn setrlimit(res: i32, rl: *const u8) -> i32;
+    fn wait4(pid: i32, status: *mut i32, opts: i32, ru: *mut c_void) -> i32;
+    fn waitid(idtype: i32, id: i32, info: *mut u8, opts: i32) -> i32;
+    fn getentropy(buf: *mut u8, len: usize) -> i32;
+    fn strnlen(s: *const u8, n: usize) -> usize;
+    fn strncasecmp(a: *const u8, b: *const u8, n: usize) -> i32;
+    fn strncat(d: *mut u8, s: *const u8, n: usize) -> *mut u8;
+    fn bsearch(key: *const c_void, base: *const c_void, n: usize, size: usize, cmp: extern "C" fn(*const c_void, *const c_void) -> i32) -> *mut c_void;
+    fn sendfile(out: i32, inp: i32, off: *mut i64, cnt: usize) -> isize;
+    fn recvmsg(fd: i32, msg: *mut u8, flags: i32) -> isize;
+    fn sendmsg(fd: i32, msg: *const u8, flags: i32) -> isize;
+    fn socketpair(domain: i32, ty: i32, proto: i32, sv: *mut i32) -> i32;
+    fn pthread_sigmask(how: i32, set: *const u8, old: *mut u8) -> i32;
+    fn mach_absolute_time() -> u64;
+    fn clock_gettime(clk: i32, ts: *mut u8) -> i32;
+    fn sysctl(name: *const i32, namelen: u32, oldp: *mut c_void, oldlenp: *mut usize, newp: *const c_void, newlen: usize) -> i32;
+    fn gai_strerror(e: i32) -> *const u8;
+    fn cfmakeraw(t: *mut u8);
+    fn tcgetattr(fd: i32, t: *mut u8) -> i32;
+    fn tcsetattr(fd: i32, opt: i32, t: *const u8) -> i32;
 }
 
 // ---- stdio extensions ----
@@ -158,7 +190,28 @@ extern "C" {
 #[no_mangle] pub unsafe extern "C" fn _pipe(fds: *mut i32) -> i32 { pipe(fds) }
 #[no_mangle] pub unsafe extern "C" fn _fork() -> i32 { fork() }
 #[no_mangle] pub unsafe extern "C" fn _execvp(f: *const u8, a: *const *const u8) -> i32 { execvp(f, a) }
-#[no_mangle] pub unsafe extern "C" fn _fcntl(fd: i32, cmd: i32, arg: i32) -> i32 { fcntl(fd, cmd, arg) }
+/// Darwin fcntl: map the Darwin-only commands Rust/Go use for durable writes.
+/// F_FULLFSYNC (51) -> fsync; F_NOCACHE (48) -> 0; F_GETPATH (50) -> /proc/self/fd.
+#[no_mangle] pub unsafe extern "C" fn _fcntl(fd: i32, cmd: i32, arg: i32) -> i32 {
+    match cmd {
+        51 /* F_FULLFSYNC */ => { extern "C" { fn fsync(fd: i32) -> i32; } fsync(fd) }
+        48 /* F_NOCACHE */ | 49 /* F_SETNOSIGPIPE */ | 68 /* F_SETNOSIGPIPE */ => 0,
+        50 /* F_GETPATH */ => {
+            let mut p = [0u8; 64];
+            let pre = b"/proc/self/fd/";
+            core::ptr::copy_nonoverlapping(pre.as_ptr(), p.as_mut_ptr(), pre.len());
+            let mut v = fd; let mut i = 0usize;
+            let mut digits = [0u8; 16];
+            if v == 0 { digits[0] = b'0'; i = 1; }
+            while v > 0 { digits[i] = b'0' + (v % 10) as u8; i += 1; v /= 10; }
+            let mut j = 0; while j < i { p[pre.len() + j] = digits[i - 1 - j]; j += 1; }
+            p[pre.len() + i] = 0;
+            let n = readlink(p.as_ptr(), arg as *mut u8, 1024);
+            if n < 0 { -1 } else { *(arg as *mut u8).add(n as usize) = 0; 0 }
+        }
+        _ => fcntl(fd, cmd, arg),
+    }
+}
 #[no_mangle] pub unsafe extern "C" fn _ioctl(fd: i32, req: u64, arg: *mut c_void) -> i32 { ioctl(fd, req, arg) }
 #[no_mangle] pub unsafe extern "C" fn _setpgid(p: i32, g: i32) -> i32 { setpgid(p, g) }
 #[no_mangle] pub unsafe extern "C" fn _setsid() -> i32 { setsid() }
@@ -407,6 +460,59 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_faccessat", _faccessat as *const () as usize),
         ("_close$NOCANCEL", _close_nocancel as *const () as usize),
         ("__exit", __exit as *const () as usize),
+        ("_chmod", _chmod as *const () as usize),
+        ("_fchown", _fchown as *const () as usize),
+        ("_fsync", _fsync as *const () as usize),
+        ("_mkdirat", _mkdirat as *const () as usize),
+        ("_fchdir", _fchdir as *const () as usize),
+        ("_readlinkat", _readlinkat as *const () as usize),
+        ("_renameat", _renameat as *const () as usize),
+        ("_pwrite", _pwrite as *const () as usize),
+        ("_kill", _kill as *const () as usize),
+        ("_execve", _execve as *const () as usize),
+        ("_getrlimit", _getrlimit as *const () as usize),
+        ("_setrlimit", _setrlimit as *const () as usize),
+        ("_wait4", _wait4 as *const () as usize),
+        ("_waitid", _waitid as *const () as usize),
+        ("_getentropy", _getentropy as *const () as usize),
+        ("_strnlen", _strnlen as *const () as usize),
+        ("_strncasecmp", _strncasecmp as *const () as usize),
+        ("_strncat", _strncat as *const () as usize),
+        ("___strncat_chk", ___strncat_chk as *const () as usize),
+        ("_bsearch", _bsearch as *const () as usize),
+        ("_sendfile", _sendfile as *const () as usize),
+        ("_recvmsg", _recvmsg as *const () as usize),
+        ("_sendmsg", _sendmsg as *const () as usize),
+        ("_socketpair", _socketpair as *const () as usize),
+        ("_pthread_sigmask", _pthread_sigmask as *const () as usize),
+        ("_pthread_kill", _pthread_kill as *const () as usize),
+        ("_gai_strerror", _gai_strerror as *const () as usize),
+        ("_cfmakeraw", _cfmakeraw as *const () as usize),
+        ("_tcgetattr", _tcgetattr as *const () as usize),
+        ("_tcsetattr", _tcsetattr as *const () as usize),
+        ("_pselect", _pselect as *const () as usize),
+        ("_pselect$1050", _pselect as *const () as usize),
+        ("_mach_absolute_time", _mach_absolute_time as *const () as usize),
+        ("_mach_timebase_info", _mach_timebase_info as *const () as usize),
+        ("_OSSpinLockLock", _OSSpinLockLock as *const () as usize),
+        ("_OSSpinLockUnlock", _OSSpinLockUnlock as *const () as usize),
+        ("_stat64", _stat64 as *const () as usize),
+        ("_lstat64", _lstat64 as *const () as usize),
+        ("_fstat64", _fstat64 as *const () as usize),
+        ("_fstatat64", _fstatat64 as *const () as usize),
+        ("_kqueue", _kqueue as *const () as usize),
+        ("_kevent", _kevent as *const () as usize),
+        ("_sysctlbyname", _sysctlbyname as *const () as usize),
+        ("_sysctl", _sysctl as *const () as usize),
+        ("_notify_is_valid_token", _notify_is_valid_token as *const () as usize),
+        ("_xpc_date_create_from_current", _xpc_date_create_from_current as *const () as usize),
+        ("_ptrace", _ptrace as *const () as usize),
+        ("_proc_pid_rusage", _proc_pid_rusage as *const () as usize),
+        ("_pthread_cond_timedwait_relative_np", _pthread_cond_timedwait_relative_np as *const () as usize),
+        ("_pthread_attr_getstacksize", _pthread_attr_getstacksize as *const () as usize),
+        ("_pthread_attr_setdetachstate", _pthread_attr_setdetachstate as *const () as usize),
+        ("_confstr", _confstr as *const () as usize),
+        ("_getpwnam", _getpwnam as *const () as usize),
     ]
 }
 
@@ -481,3 +587,213 @@ static mut IMG_COUNT: usize = 0;
 }
 #[no_mangle] pub unsafe extern "C" fn _close_nocancel(fd: i32) -> i32 { close(fd) }
 #[no_mangle] pub unsafe extern "C" fn __exit(code: i32) -> ! { crate::_exit(code) }
+
+// ---- second-wave corpus symbols (bat/hyperfine/zoxide/xsv/yq) ------------
+
+#[no_mangle] pub unsafe extern "C" fn _chmod(p: *const u8, mode: u32) -> i32 { chmod(crate::tmp_redirect::map_cstr(p), mode) }
+#[no_mangle] pub unsafe extern "C" fn _fchown(fd: i32, uid: u32, gid: u32) -> i32 { fchown(fd, uid, gid) }
+#[no_mangle] pub unsafe extern "C" fn _fsync(fd: i32) -> i32 { fsync(fd) }
+#[no_mangle] pub unsafe extern "C" fn _mkdirat(dfd: i32, p: *const u8, mode: u32) -> i32 { mkdirat(dfd, crate::tmp_redirect::map_cstr(p), mode) }
+#[no_mangle] pub unsafe extern "C" fn _fchdir(fd: i32) -> i32 { fchdir(fd) }
+#[no_mangle] pub unsafe extern "C" fn _readlinkat(dfd: i32, p: *const u8, buf: *mut u8, sz: usize) -> isize { readlinkat(dfd, crate::tmp_redirect::map_cstr(p), buf, sz) }
+#[no_mangle] pub unsafe extern "C" fn _renameat(od: i32, op: *const u8, nd: i32, np: *const u8) -> i32 {
+    renameat(od, crate::tmp_redirect::map_cstr(op), nd, crate::tmp_redirect::map_cstr(np))
+}
+#[no_mangle] pub unsafe extern "C" fn _pwrite(fd: i32, buf: *const u8, len: usize, off: i64) -> isize { pwrite(fd, buf, len, off) }
+#[no_mangle] pub unsafe extern "C" fn _kill(pid: i32, sig: i32) -> i32 { kill(pid, sig) }
+#[no_mangle] pub unsafe extern "C" fn _execve(p: *const u8, argv: *const *const u8, envp: *const *const u8) -> i32 { execve(p, argv, envp) }
+#[no_mangle] pub unsafe extern "C" fn _getrlimit(res: i32, rl: *mut u8) -> i32 { getrlimit(res, rl) }
+#[no_mangle] pub unsafe extern "C" fn _setrlimit(res: i32, rl: *const u8) -> i32 { setrlimit(res, rl) }
+#[no_mangle] pub unsafe extern "C" fn _wait4(pid: i32, status: *mut i32, opts: i32, ru: *mut c_void) -> i32 { wait4(pid, status, opts, ru) }
+#[no_mangle] pub unsafe extern "C" fn _waitid(idt: i32, id: i32, info: *mut u8, opts: i32) -> i32 { waitid(idt, id, info, opts) }
+#[no_mangle] pub unsafe extern "C" fn _getentropy(buf: *mut u8, len: usize) -> i32 { getentropy(buf, len) }
+#[no_mangle] pub unsafe extern "C" fn _strnlen(s: *const u8, n: usize) -> usize { strnlen(s, n) }
+#[no_mangle] pub unsafe extern "C" fn _strncasecmp(a: *const u8, b: *const u8, n: usize) -> i32 { strncasecmp(a, b, n) }
+#[no_mangle] pub unsafe extern "C" fn _strncat(d: *mut u8, s: *const u8, n: usize) -> *mut u8 { strncat(d, s, n) }
+#[no_mangle] pub unsafe extern "C" fn ___strncat_chk(d: *mut u8, s: *const u8, n: usize, _dl: usize) -> *mut u8 { strncat(d, s, n) }
+#[no_mangle] pub unsafe extern "C" fn _bsearch(key: *const c_void, base: *const c_void, n: usize, size: usize, cmp: extern "C" fn(*const c_void, *const c_void) -> i32) -> *mut c_void {
+    bsearch(key, base, n, size, cmp)
+}
+#[no_mangle] pub unsafe extern "C" fn _sendfile(out: i32, inp: i32, off: *mut i64, cnt: usize) -> isize { sendfile(out, inp, off, cnt) }
+#[no_mangle] pub unsafe extern "C" fn _recvmsg(fd: i32, msg: *mut u8, flags: i32) -> isize { recvmsg(fd, msg, flags) }
+#[no_mangle] pub unsafe extern "C" fn _sendmsg(fd: i32, msg: *const u8, flags: i32) -> isize { sendmsg(fd, msg, flags) }
+#[no_mangle] pub unsafe extern "C" fn _socketpair(d: i32, t: i32, p: i32, sv: *mut i32) -> i32 { socketpair(d, t, p, sv) }
+/// Darwin sigset_t is a 32-bit word (signals 1..31); Linux sigset_t is 128
+/// bytes.  Translate both directions (Go's sigprocmask_trampoline treats a
+/// nonzero return as fatal).
+#[no_mangle] pub unsafe extern "C" fn _pthread_sigmask(how: i32, set: *const u8, old: *mut u8) -> i32 {
+    let mut lset = [0u64; 16];
+    let mut lold = [0u64; 16];
+    let sp: *const u8 = if set.is_null() { core::ptr::null() } else {
+        let bits = *(set as *const u32);
+        for sig in 1..32 {
+            if bits & (1u32 << (sig - 1)) != 0 {
+                // Linux sigset bit index is sig-1; layout is 64-bit words.
+                lset[((sig - 1) / 64) as usize] |= 1u64 << ((sig - 1) % 64);
+            }
+        }
+        lset.as_ptr() as *const u8
+    };
+    let op: *mut u8 = if old.is_null() { core::ptr::null_mut() } else { lold.as_mut_ptr() as *mut u8 };
+    // Darwin how: SIG_BLOCK=1, SIG_UNBLOCK=2, SIG_SETMASK=3;
+    // Linux: 0, 1, 2.  Passing Darwin's 3 to glibc returns EINVAL, which Go's
+    // sigprocmask_trampoline turns into the deliberate 0xf1 crash.
+    let lhow = match how { 1 => 0, 2 => 1, 3 => 2, other => other };
+    let rc = pthread_sigmask(lhow, sp, op);
+    if rc != 0 { return rc; }
+    if !old.is_null() {
+        let mut bits = 0u32;
+        for sig in 1..32 {
+            if lold[((sig - 1) / 64) as usize] & (1u64 << ((sig - 1) % 64)) != 0 { bits |= 1u32 << (sig - 1); }
+        }
+        *(old as *mut u32) = bits;
+    }
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn _pthread_kill(_thr: usize, sig: i32) -> i32 { kill(0, sig) }
+#[no_mangle] pub unsafe extern "C" fn _gai_strerror(e: i32) -> *const u8 { gai_strerror(e) }
+#[no_mangle] pub unsafe extern "C" fn _cfmakeraw(t: *mut u8) { cfmakeraw(t) }
+#[no_mangle] pub unsafe extern "C" fn _tcgetattr(fd: i32, t: *mut u8) -> i32 { tcgetattr(fd, t) }
+#[no_mangle] pub unsafe extern "C" fn _tcsetattr(fd: i32, opt: i32, t: *const u8) -> i32 { tcsetattr(fd, opt, t) }
+#[no_mangle] pub unsafe extern "C" fn _pselect(_n: i32, _r: *mut u8, _w: *mut u8, _e: *mut u8, _t: *const u8, _s: *const u8) -> i32 { 0 }
+
+// ---- Mach time ----
+/// Darwin mach_absolute_time: nanoseconds (mach_absolute_time units on Intel
+/// are nanoseconds).  mach_timebase_info numer/denom = 1/1.
+#[no_mangle] pub unsafe extern "C" fn _mach_absolute_time() -> u64 {
+    let mut ts = [0u64; 2];
+    clock_gettime(1 /* CLOCK_MONOTONIC */, ts.as_mut_ptr() as *mut u8);
+    ts[0].wrapping_mul(1_000_000_000).wrapping_add(ts[1])
+}
+#[repr(C)] pub struct MachTimebaseInfo { pub numer: u32, pub denom: u32 }
+#[no_mangle] pub unsafe extern "C" fn _mach_timebase_info(out: *mut MachTimebaseInfo) -> i32 {
+    if !out.is_null() { (*out).numer = 1; (*out).denom = 1; }
+    0
+}
+
+// ---- OSSpinLock (xsv) ----
+#[no_mangle] pub unsafe extern "C" fn _OSSpinLockLock(l: *mut i32) {
+    if l.is_null() { return; }
+    loop {
+        if core::sync::atomic::AtomicI32::from_ptr(l).compare_exchange(0, 1, core::sync::atomic::Ordering::Acquire, core::sync::atomic::Ordering::Relaxed).is_ok() { return; }
+        core::hint::spin_loop();
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn _OSSpinLockUnlock(l: *mut i32) {
+    if l.is_null() { return; }
+    core::sync::atomic::AtomicI32::from_ptr(l).store(0, core::sync::atomic::Ordering::Release);
+}
+
+// ---- stat64 aliases ----
+#[no_mangle] pub unsafe extern "C" fn _stat64(p: *const u8, out: *mut u8) -> i32 { crate::cxx_shims::_stat(p, out) }
+#[no_mangle] pub unsafe extern "C" fn _lstat64(p: *const u8, out: *mut u8) -> i32 { crate::cxx_shims::_lstat(p, out) }
+#[no_mangle] pub unsafe extern "C" fn _fstat64(fd: i32, out: *mut u8) -> i32 { crate::cxx_shims::_fstat(fd, out) }
+#[no_mangle] pub unsafe extern "C" fn _fstatat64(dfd: i32, p: *const u8, out: *mut u8, flags: i32) -> i32 { crate::cxx_shims::_fstatat(dfd, p, out, flags) }
+
+// ---- kqueue/kevent: minimal (no events; used for timers by Go runtime) ----
+#[no_mangle] pub unsafe extern "C" fn _kqueue() -> i32 {
+    extern "C" { fn eventfd(initval: u32, flags: i32) -> i32; }
+    // eventfd with EFD_NONBLOCK|EFD_CLOEXEC is a valid waitable fd on Linux.
+    eventfd(0, 0x800 | 0x80000)
+}
+#[no_mangle] pub unsafe extern "C" fn _kevent(kq: i32, _changelist: *const u8, _nchanges: i32, _eventlist: *mut u8, _nevents: i32, _timeout: *const u8) -> i32 { 0 }
+
+// ---- sysctl / sysctlbyname (minimal plausible answers) ----
+#[no_mangle] pub unsafe extern "C" fn _sysctlbyname(name: *const u8, oldp: *mut c_void, oldlenp: *mut usize, newp: *const c_void, newlen: usize) -> i32 {
+    let mut n = 0usize; while *name.add(n) != 0 { n += 1; }
+    let nm = core::str::from_utf8_unchecked(core::slice::from_raw_parts(name, n));
+    // hw.memsize -> 8 GiB; hw.ncpu -> 4; kern.osproductversion -> 14.0; others 0.
+    let mut val: u64 = 0;
+    let is_str = nm == "kern.osproductversion" || nm == "kern.osrelease" || nm == "hw.machine";
+    if nm == "hw.memsize" { val = 8u64 << 30; }
+    else if nm == "hw.ncpu" || nm == "hw.physicalcpu" || nm == "hw.logicalcpu" { val = 4; }
+    else if nm == "hw.pagesize" { val = 4096; }
+    if is_str {
+        let s: &[u8] = if nm == "kern.osproductversion" { b"14.0\0" } else if nm == "hw.machine" { b"x86_64\0" } else { b"23.0.0\0" };
+        if oldp.is_null() { if !oldlenp.is_null() { *oldlenp = s.len(); } return 0; }
+        if oldlenp.is_null() || *oldlenp < s.len() { if !oldlenp.is_null() { *oldlenp = s.len(); } return -1; }
+        core::ptr::copy_nonoverlapping(s.as_ptr(), oldp as *mut u8, s.len());
+        *oldlenp = s.len();
+        return 0;
+    }
+    let sz = core::mem::size_of::<u64>();
+    if oldp.is_null() { if !oldlenp.is_null() { *oldlenp = sz; } return 0; }
+    if oldlenp.is_null() { return -1; }
+    let cp = sz.min(*oldlenp);
+    core::ptr::copy_nonoverlapping((&val as *const u64) as *const u8, oldp as *mut u8, cp);
+    *oldlenp = cp;
+    let _ = (newp, newlen);
+    0
+}
+/// Darwin `sysctl(3)` for the MIBs Go/Rust runtimes ask about at startup.
+#[no_mangle] pub unsafe extern "C" fn _sysctl(name: *const i32, namelen: u32, oldp: *mut c_void, oldlenp: *mut usize, newp: *const c_void, newlen: usize) -> i32 {
+    let _ = (newp, newlen);
+    if name.is_null() || namelen < 2 { return -1; }
+    let ctl = *name;
+    let mib = *name.add(1);
+    // string answers: CTL_KERN(1): OSTYPE=1, OSRELEASE=2, VERSION=4, OSVERSION=65;
+    // CTL_HW(6): MACHINE=1, MODEL=2
+    let mut sval: Option<&[u8]> = None;
+    let mut ival: Option<i64> = None;
+    let mut lval: Option<u64> = None;
+    match ctl {
+        1 => match mib {
+            1 => sval = Some(b"Darwin\0"),
+            2 => sval = Some(b"23.0.0\0"),
+            4 => sval = Some(b"Darwin Kernel Version 23.0.0\0"),
+            65 => sval = Some(b"14.0\0"),
+            _ => {}
+        },
+        6 => match mib {
+            1 => sval = Some(b"x86_64\0"),
+            2 => sval = Some(b"MacBookPro\0"),
+            3 | 102 | 103 => ival = Some(4),
+            7 => ival = Some(4096),          // HW_PAGESIZE
+            24 => lval = Some(8u64 << 30),   // HW_MEMSIZE
+            _ => {}
+        },
+        _ => {}
+    }
+    if let Some(s) = sval {
+        if oldp.is_null() { if !oldlenp.is_null() { *oldlenp = s.len(); } return 0; }
+        if oldlenp.is_null() || *oldlenp < s.len() { if !oldlenp.is_null() { *oldlenp = s.len(); } return -1; }
+        core::ptr::copy_nonoverlapping(s.as_ptr(), oldp as *mut u8, s.len());
+        *oldlenp = s.len();
+        return 0;
+    }
+    let (val, sz): (u64, usize) = if let Some(v) = ival { (v as u64, 4) } else if let Some(v) = lval { (v, 8) } else { (0, 4) };
+    if oldp.is_null() { if !oldlenp.is_null() { *oldlenp = sz; } return 0; }
+    if oldlenp.is_null() { return -1; }
+    let cp = sz.min(*oldlenp);
+    core::ptr::copy_nonoverlapping((&val as *const u64) as *const u8, oldp as *mut u8, cp);
+    *oldlenp = cp;
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn _notify_is_valid_token(_tok: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _xpc_date_create_from_current() -> *mut c_void { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn _ptrace(_req: i32, _pid: i32, _addr: *mut c_void, _data: *mut c_void) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _proc_pid_rusage(_pid: i32, _flavor: i32, _buf: *mut u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _pthread_cond_timedwait_relative_np(c: *mut c_void, m: *mut c_void, _rel: *const c_void) -> i32 {
+    extern "C" { fn pthread_cond_wait(c: *mut c_void, m: *mut c_void) -> i32; }
+    pthread_cond_wait(c, m)
+}
+#[no_mangle] pub unsafe extern "C" fn _pthread_attr_getstacksize(_a: *const c_void, out: *mut usize) -> i32 {
+    if !out.is_null() { *out = 8 << 20; }
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn _pthread_attr_setdetachstate(_a: *mut c_void, _st: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _confstr(name: i32, buf: *mut u8, len: usize) -> usize {
+    // _CS_PATH = 1 -> "/usr/bin:/bin"
+    let _ = name;
+    let s = b"/usr/bin:/bin\0";
+    if !buf.is_null() && len > 0 {
+        let n = s.len().min(len);
+        core::ptr::copy_nonoverlapping(s.as_ptr(), buf, n);
+        if n < len { *buf.add(n) = 0; }
+    }
+    s.len()
+}
+#[no_mangle] pub unsafe extern "C" fn _getpwnam(name: *const u8) -> *mut c_void {
+    extern "C" { fn getpwnam(name: *const u8) -> *mut c_void; }
+    getpwnam(name)
+}

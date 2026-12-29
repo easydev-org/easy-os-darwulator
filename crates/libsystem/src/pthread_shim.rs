@@ -65,6 +65,7 @@ const DARWIN_SEM_SIZE: usize = 32;
 extern "C" fn thread_tramp(arg: *mut c_void) -> *mut c_void {
     let tb = arg as *mut ThreadBlock;
     unsafe {
+        crate::libc_extra::dw_init_gs_base();
         let f = (*tb).start;
         let a = (*tb).arg;
         let r = f(a);

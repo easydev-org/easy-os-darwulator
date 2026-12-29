@@ -186,6 +186,28 @@ thread_local! {
     })
 }
 
+/// Darwin `readdir_r(dirp, entry, &result)`: fills the caller's dirent and
+/// sets result to NULL at end of stream.  Uses the same encoding as _readdir.
+#[no_mangle] pub unsafe extern "C" fn _readdir_r(d: *mut c_void, entry: *mut u8, result: *mut *mut u8) -> i32 {
+    let e = host_readdir(d);
+    if e.is_null() {
+        if !result.is_null() { *result = core::ptr::null_mut(); }
+        return 0;
+    }
+    let name = &(*e).d_name;
+    let mut nlen = 0usize;
+    while nlen < 256 && name[nlen] != 0 { nlen += 1; }
+    core::ptr::write_bytes(entry, 0, 1048);
+    *(entry as *mut u64) = (*e).d_ino;
+    *(entry.add(8) as *mut u64) = (*e).d_off as u64;
+    *(entry.add(16) as *mut u16) = 1048;
+    *(entry.add(18) as *mut u16) = nlen as u16;
+    *entry.add(20) = (*e).d_type;
+    core::ptr::copy_nonoverlapping(name.as_ptr(), entry.add(21), nlen);
+    if !result.is_null() { *result = entry; }
+    0
+}
+
 // ---- open flag translation ----
 pub fn darwin_open_flags(f: i32) -> i32 {
     let mut o = f & 3; // O_RDONLY/WRONLY/RDWR match
@@ -618,6 +640,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("_opendir", _opendir as *const () as usize));
     t.push(("_fdopendir", _fdopendir as *const () as usize));
     t.push(("_readdir", _readdir as *const () as usize));
+    t.push(("_readdir_r", _readdir_r as *const () as usize));
+    t.push(("_readdir_r$INODE64", _readdir_r as *const () as usize));
     t.push(("_stat", _stat as *const () as usize));
     t.push(("_fstat", _fstat as *const () as usize));
     t.push(("_lstat", _lstat as *const () as usize));

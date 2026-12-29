@@ -59,6 +59,10 @@ pub struct MachO {
     /// LC_DYLD_INFO[_ONLY]: (rebase_off, rebase_size, bind_off, bind_size,
     /// weak_bind_off, weak_bind_size, lazy_bind_off, lazy_bind_size, export_off, export_size)
     pub dyld_info: Option<[u64; 10]>,
+    /// LC_UNIXTHREAD entry (Go/Rust static binaries): entry expects the raw
+    /// Darwin process stack layout (argc at 0(%rsp), argv at 8(%rsp)), not
+    /// `main(argc, argv, envp)`.
+    pub unixthread: bool,
     pub dylibs: Vec<String>,
     /// Per-dylib flags: (weak, reexport) parallel to `dylibs`.
     pub dylib_flags: Vec<(bool, bool)>,
@@ -129,6 +133,7 @@ pub fn parse(file0: &[u8]) -> Result<MachO, String> {
     let mut chained_fixups = None;
     let mut exports_trie = None;
     let mut dyld_info: Option<[u64; 10]> = None;
+    let mut unixthread = false;
     let mut dylibs = Vec::new();
     let mut dylib_flags: Vec<(bool, bool)> = Vec::new();
     let mut rpaths: Vec<String> = Vec::new();
@@ -191,6 +196,13 @@ pub fn parse(file0: &[u8]) -> Result<MachO, String> {
                     dyld_info = Some(a);
                 }
             }
+            0x05 => { // LC_UNIXTHREAD (Go/Rust static binaries): x86_THREAD_STATE64 rip
+                if cmdsize >= 16 + 136 && rd32(file, off + 8) == 4 /* x86_THREAD_STATE64 */ {
+                    // flavor@8, count@12, then 21 u64 registers; rip is the 17th (index 16).
+                    let rip = rd64(file, off + 16 + 16 * 8);
+                    if rip != 0 { entry = Some(rip); unixthread = true; }
+                }
+            }
             0x0d => { // LC_ID_DYLIB
                 let name_off = rd32(file, off + 8) as usize;
                 if off + name_off < file.len() { id_dylib = Some(cstr(file, off + name_off)); }
@@ -206,7 +218,7 @@ pub fn parse(file0: &[u8]) -> Result<MachO, String> {
             entry = Some(text.vmaddr + entryoff);
         }
     }
-    Ok(MachO { filetype, segments, sections, entryoff, entry, chained_fixups, exports_trie, dyld_info, dylibs, dylib_flags, rpaths, id_dylib, base })
+    Ok(MachO { filetype, segments, sections, entryoff, entry, chained_fixups, exports_trie, dyld_info, unixthread, dylibs, dylib_flags, rpaths, id_dylib, base })
 }
 
 extern "C" {
@@ -526,7 +538,13 @@ pub fn parse_exports(file0: &[u8], m: &MachO) -> Result<HashMap<String, u64>, St
     let mut reexports: Vec<(String, usize, String)> = Vec::new();
     let abs_syms = parse_absolute_symbols(file);
     ABS_LAST.with(|r| *r.borrow_mut() = abs_syms);
-    let (off, size) = match m.exports_trie { Some(x) => x, None => return Ok(out) };
+    let (off, size) = match m.exports_trie {
+        Some(x) => x,
+        None => match m.dyld_info {
+            Some(di) if di[9] > 0 => (di[8], di[9]),
+            _ => return Ok(out),
+        },
+    };
     let d = &file[off as usize..(off + size) as usize];
     if d.is_empty() { return Ok(out); }
     let mut stack: Vec<(usize, String)> = vec![(0, String::new())];

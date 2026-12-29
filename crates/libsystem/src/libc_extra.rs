@@ -752,6 +752,56 @@ static mut IMAGE_COUNT: usize = 0;
     0
 }
 
+/// Enter a static binary whose LC_UNIXTHREAD entry expects the raw Darwin
+/// process stack: argc at 0(%rsp), argv pointers at 8(%rsp), NULL, envp
+/// pointers, NULL.  Go's `_rt0_amd64` does exactly `mov (%rsp),%rdi; lea
+/// 8(%rsp),%rsi`.  Builds that frame in a fresh 64 KiB stack and jumps.
+#[no_mangle] pub unsafe extern "C" fn dw_unixthread_entry(entry: usize) -> ! {
+    // Go's runtime stack checks (and mmap-based stack growth) use the real
+    // thread stack bounds; a heap Vec would put rsp outside [g.stack.lo, hi]
+    // and trip "morestack on g0".  Use a large mmap'd stack instead.
+    extern "C" { fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8; }
+    let sz: usize = 64 << 20;
+    let mem = mmap(core::ptr::null_mut(), sz, 3 /* RW */, 0x22 /* PRIVATE|ANON */, -1, 0);
+    if mem as isize == -1 { loop { core::hint::spin_loop(); } }
+    let top = (mem as usize + sz) & !0xf;
+    // Place the initial frame at the very top of this region.
+    let base = (top - 8192 * 8) as *mut u64;
+    let mut n = 0usize;
+    let argc = crate::libc_extra::guest_argc() as usize;
+    let argv = crate::libc_extra::guest_argv_ptr();
+    let envp = crate::libc_extra::environ_ptr();
+    *base.add(n) = argc as u64; n += 1;
+    for i in 0..argc { *base.add(n) = *argv.add(i) as u64; n += 1; }
+    *base.add(n) = 0; n += 1;
+    if !envp.is_null() {
+        let mut i = 0usize;
+        while !(*envp.add(i)).is_null() && n < 8000 { *base.add(n) = *envp.add(i) as u64; n += 1; i += 1; }
+    }
+    *base.add(n) = 0; n += 1;
+    *base.add(n) = 0; n += 1; // auxv terminator
+    let sp = base as usize;
+    core::arch::asm!(
+        "mov rsp, {sp}",
+        "jmp {entry}",
+        sp = in(reg) sp,
+        entry = in(reg) entry,
+        options(noreturn)
+    );
+}
+
+/// Go's macOS runtime anchors TLS at `%gs:0x30` (Darwin's thread pointer slot).
+/// On Linux `%gs` base is unused (glibc uses %fs), so give every guest thread a
+/// writable GS scratch block via arch_prctl(ARCH_SET_GS).  Without this Go
+/// binaries (e.g. yq) fault on the very first `mov %rcx, %gs:0x30`.
+static mut GS_SCRATCH: [u8; 65536] = [0; 65536];
+#[no_mangle] pub unsafe extern "C" fn dw_init_gs_base() {
+    extern "C" { fn syscall(num: i64, ...) -> i64; }
+    // SYS_arch_prctl = 158, ARCH_SET_GS = 0x1001
+    let base = (&raw mut GS_SCRATCH) as usize;
+    syscall(158, 0x1001i64, base);
+}
+
 // ---- Mach-O image inspection: getsectiondata + objc_addLoadImageFunc ------
 
 #[repr(C)]

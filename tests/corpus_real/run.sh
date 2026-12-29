@@ -44,4 +44,30 @@ check rg-search "$rg_out" "a.txt:1:hello world;sub/c.md:1:hello again;"
 check rg-count "$(timeout 10 $RT "$HERE/bin/rg" -c -e hello "$TMP/srch" 2>/dev/null | sed "s|$TMP/srch/||" | sort | tr '\n' ';')" "a.txt:1;sub/c.md:1;"
 check rg-nomatch "$(timeout 10 $RT "$HERE/bin/rg" -e zzzznomatch "$TMP/srch" >/dev/null 2>&1; echo $?)" "1"
 
+# ---- bat: syntax highlighting / line numbers ----
+printf 'hello\nworld\n' > "$TMP/bat.txt"
+check bat-version "$(timeout 10 $RT "$HERE/bin/bat" --version 2>/dev/null | awk '{print $1, $2}')" "bat 0.27.0"
+check bat-plain "$(timeout 10 $RT "$HERE/bin/bat" --plain --style=plain "$TMP/bat.txt" 2>/dev/null | tr '\n' '|')" "hello|world|"
+bat_n="$(timeout 10 $RT "$HERE/bin/bat" -n --style=plain --color=never "$TMP/bat.txt" 2>/dev/null | sed 's/^ *//' | tr '\n' '|')"
+check bat-numbers "$bat_n" "1 hello|2 world|"
+
+# ---- hyperfine: benchmark harness (spawns a shell) ----
+hf="$(timeout 20 $RT "$HERE/bin/hyperfine" --runs 1 --warmup 0 'echo hi' 2>/dev/null)"
+check hyperfine-version "$(timeout 10 $RT "$HERE/bin/hyperfine" --version 2>/dev/null)" "hyperfine 2.0.0"
+check hyperfine-bench "$(printf '%s' "$hf" | grep -c 'Benchmark 1: echo hi')" "1"
+check hyperfine-time "$(printf '%s' "$hf" | grep -c 'Wall Time')" "1"
+
+# ---- zoxide: database write + query ----
+check zoxide-version "$(timeout 10 $RT "$HERE/bin/zoxide" --version 2>/dev/null)" "zoxide 0.11.0"
+check zoxide-init "$(timeout 10 $RT "$HERE/bin/zoxide" init bash 2>/dev/null | head -1)" "# shellcheck shell=bash"
+mkdir -p "$TMP/zproj"
+HOME="$TMP" timeout 10 $RT "$HERE/bin/zoxide" add "$TMP/zproj" >/dev/null 2>&1
+check zoxide-query "$(HOME="$TMP" timeout 10 $RT "$HERE/bin/zoxide" query zproj 2>/dev/null)" "$TMP/zproj"
+
+# ---- xsv: CSV toolkit ----
+printf 'a,b\n1,2\n3,4\n' > "$TMP/t.csv"
+check xsv-version "$(timeout 10 $RT "$HERE/bin/xsv" --version 2>/dev/null)" "0.13.0"
+check xsv-count "$(timeout 10 $RT "$HERE/bin/xsv" count "$TMP/t.csv" 2>/dev/null)" "2"
+check xsv-select "$(timeout 10 $RT "$HERE/bin/xsv" select b "$TMP/t.csv" 2>/dev/null | tr '\n' ',')" "b,2,4,"
+
 if [ "$fail" = 0 ]; then echo "CORPUS_REAL_PASS"; else echo "CORPUS_REAL_FAIL"; exit 1; fi

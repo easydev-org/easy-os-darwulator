@@ -26,7 +26,7 @@ mod cxx_shims;
 pub mod fs_session;
 pub mod fs_shims;
 pub mod tmp_redirect;
-pub use libc_extra::{init_args, dw_register_image};
+pub use libc_extra::{init_args, dw_register_image, dw_init_gs_base, dw_unixthread_entry};
 pub fn argc() -> i32 { libc_extra::argc() }
 pub fn argv_ptr() -> *mut *mut u8 { libc_extra::argv_ptr() }
 pub fn environ_ptr() -> *mut *mut u8 { libc_extra::environ_ptr() }
