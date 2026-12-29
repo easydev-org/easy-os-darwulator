@@ -1,6 +1,6 @@
-# develop.md — 交接文档（easy-os-darwulator SwiftUI 对齐工作）
+# Develop.md — easy-os-darwulator 开发者指南（SwiftUI 对齐工作）
 
-> 更新日期：2026-12-29。写给接手同事：仓库现状、目标、已完成工作、未完成差距、操作规范与下一步。
+> 更新日期：2026-12-29。面向本仓库 `dev/phase0` 分支的开发者：仓库现状、目标、已完成工作、未完成差距、操作规范与下一步。
 
 ## 0. 一句话现状
 
@@ -261,5 +261,5 @@ b3ad305 P28.2/P28.3: Tier-2 system frameworks (Security/ImageIO/CFNetwork/AVFoun
 ```
 dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handoff docs
        （SF Pro wght 字重轴、文本样式行高/字重表、VStack flex 修复、换行容差、_ctRasterize wght、
-        ABI 符号图刷新、自产 golden 刷新、develop.md 交接文档）
+        ABI 符号图刷新、自产 golden 刷新、Develop.md 开发者文档）
 
