@@ -76,6 +76,10 @@ pub trait HostSys: Send + Sync {
 
     // ---- process / thread ----
     fn proc_id(&self) -> i32;
+    fn proc_abort(&self) -> !;
+    fn isatty(&self, fd: i32) -> i32;
+    fn sysconf(&self, name: i64) -> i64;
+    fn getenv(&self, name: *const u8) -> *mut u8;
     fn proc_exit(&self, code: i32) -> !;
     /// Spawn a host process (detached or waited by caller); returns 0 on
     /// success.

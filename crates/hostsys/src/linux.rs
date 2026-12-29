@@ -37,6 +37,10 @@ extern "C" {
     fn sigaltstack(ss: *const u8, old: *mut u8) -> i32;
     fn pthread_sigmask(how: i32, set: *const u8, old: *mut u8) -> i32;
     fn getrandom(buf: *mut u8, len: usize, flags: u32) -> isize;
+    fn abort() -> !;
+    fn isatty(fd: i32) -> i32;
+    fn sysconf(name: i32) -> i64;
+    fn getenv(name: *const u8) -> *mut u8;
     fn syscall(num: i64, ...) -> i64;
     fn __errno_location() -> *mut i32;
 }
@@ -118,6 +122,10 @@ impl HostSys for LinuxHostSys {
     fn sleep_us(&self, us: u32) { unsafe { usleep(us); } }
 
     fn proc_id(&self) -> i32 { unsafe { getpid() } }
+    fn proc_abort(&self) -> ! { unsafe { abort() } }
+    fn isatty(&self, fd: i32) -> i32 { unsafe { isatty(fd) } }
+    fn sysconf(&self, name: i64) -> i64 { unsafe { sysconf(name as i32) } }
+    fn getenv(&self, name: *const u8) -> *mut u8 { unsafe { getenv(name) } }
     fn proc_exit(&self, code: i32) -> ! {
         unsafe { syscall(231, code as i64); loop { core::hint::spin_loop(); } }
     }

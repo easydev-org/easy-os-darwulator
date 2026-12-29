@@ -115,10 +115,10 @@ pub static mut STREAM_ERR: [u8; 1024] = [0; 1024];
     0
 }
 #[no_mangle] pub unsafe extern "C" fn _fseek(s: *mut u8, off: i64, whence: i32) -> i32 {
-    if lseek(dw_file_fd(s), off, whence) < 0 { -1 } else { 0 }
+    if darwulator_hostsys::host().file_lseek(dw_file_fd(s), off, whence) < 0 { -1 } else { 0 }
 }
-#[no_mangle] pub unsafe extern "C" fn _ftell(s: *mut u8) -> i64 { lseek(dw_file_fd(s), 0, 1) }
-#[no_mangle] pub unsafe extern "C" fn _rewind(s: *mut u8) { lseek(dw_file_fd(s), 0, 0); }
+#[no_mangle] pub unsafe extern "C" fn _ftell(s: *mut u8) -> i64 { darwulator_hostsys::host().file_lseek(dw_file_fd(s), 0, 1) }
+#[no_mangle] pub unsafe extern "C" fn _rewind(s: *mut u8) { darwulator_hostsys::host().file_lseek(dw_file_fd(s), 0, 0); }
 #[no_mangle] pub unsafe extern "C" fn _fopen(path: *const u8, mode: *const u8) -> *mut u8 {
     // Dartn mode strings: r/r+ w/w+ a/a+ (with optional b).  Darwin O_* flags:
     // O_WRONLY=1, O_RDWR=2, O_CREAT=0x200, O_TRUNC=0x400, O_APPEND=0x8.
@@ -254,8 +254,8 @@ pub fn init_args(args: &[String]) {
         _environ = ev;
     }
 }
-#[no_mangle] pub extern "C" fn _getenv(name: *const u8) -> *mut u8 { unsafe { getenv(name) } }
-#[no_mangle] pub extern "C" fn _isatty(fd: i32) -> i32 { unsafe { isatty(fd) } }
+#[no_mangle] pub extern "C" fn _getenv(name: *const u8) -> *mut u8 { darwulator_hostsys::host().getenv(name) }
+#[no_mangle] pub extern "C" fn _isatty(fd: i32) -> i32 { darwulator_hostsys::host().isatty(fd) }
 #[no_mangle] pub extern "C" fn _issetugid() -> i32 { 0 }
 #[no_mangle] pub extern "C" fn _arc4random_buf(buf: *mut u8, n: usize) {
     unsafe { for i in 0..n { *buf.add(i) = (i as u8).wrapping_mul(37).wrapping_add(11); } }

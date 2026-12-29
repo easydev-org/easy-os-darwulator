@@ -498,7 +498,7 @@ struct DarwinLconv {
         5 => 4,    // _SC_OPEN_MAX
         _ => name,
     };
-    unsafe { sysconf(host) }
+    darwulator_hostsys::host().sysconf(host as i64)
 }
 #[no_mangle] pub unsafe extern "C" fn _strerror_r(err: i32, buf: *mut u8, len: usize) -> i32 { __xpg_strerror_r(err, buf, len) }
 #[no_mangle] pub extern "C" fn _copyfile_state_alloc() -> *mut u8 { 1 as *mut u8 }

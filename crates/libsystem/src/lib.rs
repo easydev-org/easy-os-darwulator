@@ -94,6 +94,8 @@ extern "C" {
 #[no_mangle] pub extern "C" fn _mprotect(addr: *mut c_void, len: usize, prot: i32) -> i32 {
     darwulator_hostsys::host().mem_protect(addr as usize, len, prot)
 }
+// NOTE: heap allocation stays on the host allocator (malloc/free) — it is not
+// a syscall and the same glibc heap backs Rust's std in this process.
 #[no_mangle] pub extern "C" fn _malloc(size: usize) -> *mut c_void { unsafe { malloc(size) } }
 #[no_mangle] pub extern "C" fn _free(p: *mut c_void) { unsafe { free(p) } }
 #[no_mangle] pub extern "C" fn _calloc(n: usize, size: usize) -> *mut c_void { unsafe { calloc(n, size) } }
@@ -103,10 +105,15 @@ extern "C" {
 #[no_mangle] pub extern "C" fn _memset(dst: *mut c_void, c: i32, n: usize) -> *mut c_void { unsafe { memset(dst, c, n) } }
 #[no_mangle] pub extern "C" fn _memcmp(a: *const c_void, b: *const c_void, n: usize) -> i32 { unsafe { memcmp(a, b, n) } }
 #[no_mangle] pub extern "C" fn _strlen(s: *const u8) -> usize { unsafe { strlen(s) } }
-#[no_mangle] pub extern "C" fn _abort() -> ! { unsafe { abort() } }
-#[no_mangle] pub extern "C" fn _getpid() -> i32 { unsafe { getpid() } }
-#[no_mangle] pub extern "C" fn _clock_gettime(clk: i32, ts: *mut c_void) -> i32 { unsafe { clock_gettime(clk, ts) } }
-#[no_mangle] pub extern "C" fn _sched_yield() -> i32 { unsafe { sched_yield() } }
+#[no_mangle] pub extern "C" fn _abort() -> ! { darwulator_hostsys::host().proc_abort() }
+#[no_mangle] pub extern "C" fn _getpid() -> i32 { darwulator_hostsys::host().proc_id() }
+#[no_mangle] pub extern "C" fn _clock_gettime(clk: i32, ts: *mut c_void) -> i32 {
+    let ns = darwulator_hostsys::host().clock_now_ns(clk);
+    if ns == 0 { return -1; }
+    unsafe { *(ts as *mut i64) = (ns / 1_000_000_000) as i64; *((ts as *mut i64).add(1)) = (ns % 1_000_000_000) as i64; }
+    0
+}
+#[no_mangle] pub extern "C" fn _sched_yield() -> i32 { darwulator_hostsys::host().thread_yield(); 0 }
 #[no_mangle] pub extern "C" fn _syscall(num: i64, a0: i64, a1: i64, a2: i64, a3: i64, a4: i64, a5: i64) -> i64 {
     unsafe { syscall(num, a0, a1, a2, a3, a4, a5) }
 }
