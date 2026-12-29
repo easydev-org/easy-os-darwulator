@@ -28,26 +28,9 @@ struct LinuxSockaddrIn {
     sin_zero: [u8; 8],
 }
 
-extern "C" {
-    fn socket(domain: i32, ty: i32, proto: i32) -> i32;
-    fn bind(fd: i32, addr: *const c_void, len: u32) -> i32;
-    fn listen(fd: i32, backlog: i32) -> i32;
-    fn accept(fd: i32, addr: *mut c_void, len: *mut u32) -> i32;
-    fn connect(fd: i32, addr: *const c_void, len: u32) -> i32;
-    fn send(fd: i32, buf: *const u8, len: usize, flags: i32) -> isize;
-    fn recv(fd: i32, buf: *mut u8, len: usize, flags: i32) -> isize;
-    fn shutdown(fd: i32, how: i32) -> i32;
-    fn setsockopt(fd: i32, level: i32, name: i32, val: *const c_void, len: u32) -> i32;
-    fn getsockopt(fd: i32, level: i32, name: i32, val: *mut c_void, len: *mut u32) -> i32;
-    fn getsockname(fd: i32, addr: *mut c_void, len: *mut u32) -> i32;
-    fn getpeername(fd: i32, addr: *mut c_void, len: *mut u32) -> i32;
-    fn close(fd: i32) -> i32;
-    fn poll(fds: *mut c_void, nfds: u64, timeout: i32) -> i32;
-    fn __errno_location() -> *mut i32;
-}
-
-fn errno() -> i32 { unsafe { *__errno_location() } }
-fn set_errno(e: i32) { unsafe { *__errno_location() = e; } }
+fn sock_call(f: impl FnOnce(&dyn darwulator_hostsys::HostSys) -> i32) -> i32 { f(darwulator_hostsys::host()) }
+fn errno() -> i32 { darwulator_hostsys::host().errno() }
+fn set_errno(e: i32) { darwulator_hostsys::host().set_errno(e); }
 
 // Darwin errno -> Linux errno (the small subset that differs meaningfully).
 fn linux_to_darwin(e: i32) -> i32 {
@@ -102,7 +85,7 @@ pub unsafe extern "C" fn _socket(domain: i32, ty: i32, proto: i32) -> i32 {
     let mut lty = ty & 0xf;
     if ty & 0x2000_0000 != 0 { lty |= 0x800; }
     if ty & 0x1000_0000 != 0 { lty |= 0x80000; }
-    let r = socket(domain, lty, proto);
+    let r = darwulator_hostsys::host().net_socket(domain, lty, proto);
     if r < 0 { set_errno(d_err()); -1 } else { r }
 }
 
@@ -112,19 +95,19 @@ pub unsafe extern "C" fn _bind(fd: i32, addr: *const u8, len: u32) -> i32 {
         Some(a) => a,
         None => { set_errno(22); return -1; }
     };
-    if bind(fd, &la as *const _ as *const c_void, 16) < 0 { set_errno(d_err()); -1 } else { 0 }
+    if darwulator_hostsys::host().net_bind(fd, &la as *const _ as *const c_void, 16) < 0 { set_errno(d_err()); -1 } else { 0 }
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn _listen(fd: i32, backlog: i32) -> i32 {
-    if listen(fd, backlog) < 0 { set_errno(d_err()); -1 } else { 0 }
+    if darwulator_hostsys::host().net_listen(fd, backlog) < 0 { set_errno(d_err()); -1 } else { 0 }
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn _accept(fd: i32, addr: *mut u8, lenp: *mut u32) -> i32 {
     let mut la = LinuxSockaddrIn { sin_family: 0, sin_port: 0, sin_addr: 0, sin_zero: [0u8; 8] };
     let mut ll: u32 = 16;
-    let r = accept(fd, &mut la as *mut _ as *mut c_void, &mut ll);
+    let r = darwulator_hostsys::host().net_accept(fd, &mut la as *mut _ as *mut c_void, &mut ll);
     if r < 0 { set_errno(d_err()); -1 } else {
         write_darwin_sockaddr(addr, lenp, &la);
         r
@@ -137,24 +120,24 @@ pub unsafe extern "C" fn _connect(fd: i32, addr: *const u8, len: u32) -> i32 {
         Some(a) => a,
         None => { set_errno(22); return -1; }
     };
-    if connect(fd, &la as *const _ as *const c_void, 16) < 0 { set_errno(d_err()); -1 } else { 0 }
+    if darwulator_hostsys::host().net_connect(fd, &la as *const _ as *const c_void, 16) < 0 { set_errno(d_err()); -1 } else { 0 }
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn _send(fd: i32, buf: *const u8, len: usize, flags: i32) -> isize {
-    let r = send(fd, buf, len, flags);
+    let r = darwulator_hostsys::host().net_send(fd, buf, len, flags);
     if r < 0 { set_errno(d_err()); -1 } else { r }
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn _recv(fd: i32, buf: *mut u8, len: usize, flags: i32) -> isize {
-    let r = recv(fd, buf, len, flags);
+    let r = darwulator_hostsys::host().net_recv(fd, buf, len, flags);
     if r < 0 { set_errno(d_err()); -1 } else { r }
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn _sendto(fd: i32, buf: *const u8, len: usize, flags: i32, addr: *const u8, alen: u32) -> isize {
-    if addr.is_null() { return _send(fd, buf, len, flags); }
+    if addr.is_null() { return darwulator_hostsys::host().net_send(fd, buf, len, flags); }
     let la = match darwin_to_linux_sockaddr(addr, alen) {
         Some(a) => a,
         None => { set_errno(22); return -1; }
@@ -179,24 +162,24 @@ pub unsafe extern "C" fn _recvfrom(fd: i32, buf: *mut u8, len: usize, flags: i32
 
 #[no_mangle]
 pub unsafe extern "C" fn _shutdown(fd: i32, how: i32) -> i32 {
-    if shutdown(fd, how) < 0 { set_errno(d_err()); -1 } else { 0 }
+    if darwulator_hostsys::host().net_shutdown(fd, how) < 0 { set_errno(d_err()); -1 } else { 0 }
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn _setsockopt(fd: i32, level: i32, name: i32, val: *const c_void, len: u32) -> i32 {
-    if setsockopt(fd, level, name, val, len) < 0 { set_errno(d_err()); -1 } else { 0 }
+    if darwulator_hostsys::host().net_setsockopt(fd, level, name, val, len) < 0 { set_errno(d_err()); -1 } else { 0 }
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn _getsockopt(fd: i32, level: i32, name: i32, val: *mut c_void, len: *mut u32) -> i32 {
-    if getsockopt(fd, level, name, val, len) < 0 { set_errno(d_err()); -1 } else { 0 }
+    if darwulator_hostsys::host().net_getsockopt(fd, level, name, val, len) < 0 { set_errno(d_err()); -1 } else { 0 }
 }
 
 #[no_mangle]
 pub unsafe extern "C" fn _getsockname(fd: i32, addr: *mut u8, lenp: *mut u32) -> i32 {
     let mut la = LinuxSockaddrIn { sin_family: 0, sin_port: 0, sin_addr: 0, sin_zero: [0u8; 8] };
     let mut ll: u32 = 16;
-    if getsockname(fd, &mut la as *mut _ as *mut c_void, &mut ll) < 0 { set_errno(d_err()); -1 } else {
+    if darwulator_hostsys::host().net_getsockname(fd, &mut la as *mut _ as *mut c_void, &mut ll) < 0 { set_errno(d_err()); -1 } else {
         write_darwin_sockaddr(addr, lenp, &la);
         0
     }
@@ -206,7 +189,7 @@ pub unsafe extern "C" fn _getsockname(fd: i32, addr: *mut u8, lenp: *mut u32) ->
 pub unsafe extern "C" fn _getpeername(fd: i32, addr: *mut u8, lenp: *mut u32) -> i32 {
     let mut la = LinuxSockaddrIn { sin_family: 0, sin_port: 0, sin_addr: 0, sin_zero: [0u8; 8] };
     let mut ll: u32 = 16;
-    if getpeername(fd, &mut la as *mut _ as *mut c_void, &mut ll) < 0 { set_errno(d_err()); -1 } else {
+    if darwulator_hostsys::host().net_getpeername(fd, &mut la as *mut _ as *mut c_void, &mut ll) < 0 { set_errno(d_err()); -1 } else {
         write_darwin_sockaddr(addr, lenp, &la);
         0
     }
@@ -390,7 +373,7 @@ struct DarwinPollFd {
 #[no_mangle]
 pub unsafe extern "C" fn _poll(fds: *mut DarwinPollFd, nfds: u64, timeout: i32) -> i32 {
     // Darwin/Linux pollfd layout is identical.
-    poll(fds as *mut c_void, nfds, timeout)
+    darwulator_hostsys::host().net_poll(fds as *mut c_void, nfds, timeout)
 }
 
 extern "C" {
@@ -405,9 +388,9 @@ extern "C" {
 #[no_mangle]
 pub extern "C" fn dw_net_available() -> i32 {
     unsafe {
-        let fd = socket(2, 1, 0);
+        let fd = darwulator_hostsys::host().net_socket(2, 1, 0);
         if fd < 0 { return 0; }
-        close(fd);
+        darwulator_hostsys::host().file_close(fd);
         1
     }
 }

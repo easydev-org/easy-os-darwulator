@@ -41,6 +41,19 @@ extern "C" {
     fn isatty(fd: i32) -> i32;
     fn sysconf(name: i32) -> i64;
     fn getenv(name: *const u8) -> *mut u8;
+    fn socket(domain: i32, ty: i32, proto: i32) -> i32;
+    fn bind(fd: i32, addr: *const c_void, len: u32) -> i32;
+    fn listen(fd: i32, backlog: i32) -> i32;
+    fn accept(fd: i32, addr: *mut c_void, len: *mut u32) -> i32;
+    fn connect(fd: i32, addr: *const c_void, len: u32) -> i32;
+    fn send(fd: i32, buf: *const u8, len: usize, flags: i32) -> isize;
+    fn recv(fd: i32, buf: *mut u8, len: usize, flags: i32) -> isize;
+    fn shutdown(fd: i32, how: i32) -> i32;
+    fn setsockopt(fd: i32, level: i32, name: i32, val: *const c_void, len: u32) -> i32;
+    fn getsockopt(fd: i32, level: i32, name: i32, val: *mut c_void, len: *mut u32) -> i32;
+    fn getsockname(fd: i32, addr: *mut c_void, len: *mut u32) -> i32;
+    fn getpeername(fd: i32, addr: *mut c_void, len: *mut u32) -> i32;
+    fn poll(fds: *mut c_void, nfds: u64, timeout: i32) -> i32;
     fn syscall(num: i64, ...) -> i64;
     fn __errno_location() -> *mut i32;
 }
@@ -183,6 +196,24 @@ impl HostSys for LinuxHostSys {
     fn sigmask(&self, how: i32, set: *const u64, old: *mut u64) -> i32 {
         unsafe { pthread_sigmask(how, set as *const u8, old as *mut u8) }
     }
+
+
+    // ---- network ----
+    fn net_socket(&self, domain: i32, ty: i32, proto: i32) -> i32 { unsafe { socket(domain, ty, proto) } }
+    fn net_bind(&self, fd: i32, addr: *const c_void, len: u32) -> i32 { unsafe { bind(fd, addr, len) } }
+    fn net_listen(&self, fd: i32, backlog: i32) -> i32 { unsafe { listen(fd, backlog) } }
+    fn net_accept(&self, fd: i32, addr: *mut c_void, len: *mut u32) -> i32 { unsafe { accept(fd, addr, len) } }
+    fn net_connect(&self, fd: i32, addr: *const c_void, len: u32) -> i32 { unsafe { connect(fd, addr, len) } }
+    fn net_send(&self, fd: i32, buf: *const u8, len: usize, flags: i32) -> isize { unsafe { send(fd, buf, len, flags) } }
+    fn net_recv(&self, fd: i32, buf: *mut u8, len: usize, flags: i32) -> isize { unsafe { recv(fd, buf, len, flags) } }
+    fn net_shutdown(&self, fd: i32, how: i32) -> i32 { unsafe { shutdown(fd, how) } }
+    fn net_setsockopt(&self, fd: i32, level: i32, name: i32, val: *const c_void, len: u32) -> i32 { unsafe { setsockopt(fd, level, name, val, len) } }
+    fn net_getsockopt(&self, fd: i32, level: i32, name: i32, val: *mut c_void, len: *mut u32) -> i32 { unsafe { getsockopt(fd, level, name, val, len) } }
+    fn net_getsockname(&self, fd: i32, addr: *mut c_void, len: *mut u32) -> i32 { unsafe { getsockname(fd, addr, len) } }
+    fn net_getpeername(&self, fd: i32, addr: *mut c_void, len: *mut u32) -> i32 { unsafe { getpeername(fd, addr, len) } }
+    fn net_poll(&self, fds: *mut c_void, nfds: u64, timeout: i32) -> i32 { unsafe { poll(fds, nfds, timeout) } }
+    fn errno(&self) -> i32 { unsafe { *__errno_location() } }
+    fn set_errno(&self, e: i32) { unsafe { *__errno_location() = e; } }
 
     fn entropy(&self, buf: &mut [u8]) -> i32 {
         let r = unsafe { getrandom(buf.as_mut_ptr(), buf.len(), 0) };

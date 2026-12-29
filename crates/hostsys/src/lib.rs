@@ -108,6 +108,24 @@ pub trait HostSys: Send + Sync {
     fn signal_raise(&self, lsig: i32) -> i32;
     fn sigmask(&self, how: i32, set: *const u64, old: *mut u64) -> i32;
 
+    // ---- network ----
+    fn net_socket(&self, domain: i32, ty: i32, proto: i32) -> i32;
+    fn net_bind(&self, fd: i32, addr: *const c_void, len: u32) -> i32;
+    fn net_listen(&self, fd: i32, backlog: i32) -> i32;
+    fn net_accept(&self, fd: i32, addr: *mut c_void, len: *mut u32) -> i32;
+    fn net_connect(&self, fd: i32, addr: *const c_void, len: u32) -> i32;
+    fn net_send(&self, fd: i32, buf: *const u8, len: usize, flags: i32) -> isize;
+    fn net_recv(&self, fd: i32, buf: *mut u8, len: usize, flags: i32) -> isize;
+    fn net_shutdown(&self, fd: i32, how: i32) -> i32;
+    fn net_setsockopt(&self, fd: i32, level: i32, name: i32, val: *const c_void, len: u32) -> i32;
+    fn net_getsockopt(&self, fd: i32, level: i32, name: i32, val: *mut c_void, len: *mut u32) -> i32;
+    fn net_getsockname(&self, fd: i32, addr: *mut c_void, len: *mut u32) -> i32;
+    fn net_getpeername(&self, fd: i32, addr: *mut c_void, len: *mut u32) -> i32;
+    fn net_poll(&self, fds: *mut c_void, nfds: u64, timeout: i32) -> i32;
+    /// Current host errno / set it.
+    fn errno(&self) -> i32;
+    fn set_errno(&self, e: i32);
+
     // ---- misc ----
     fn entropy(&self, buf: &mut [u8]) -> i32;
     fn self_exe_path(&self) -> String;
