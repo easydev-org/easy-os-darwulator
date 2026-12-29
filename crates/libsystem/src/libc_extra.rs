@@ -960,18 +960,160 @@ unsafe fn cpp_string_insert(s: *mut [u64; 3], pos: usize, c: *const u8, n: usize
 #[no_mangle] pub unsafe extern "C" fn __os_trace_with_buffer(_a: *const u8, _b: usize, _c: *const u8, _d: usize, _e: *const u8, _f: usize) {}
 #[no_mangle] pub unsafe extern "C" fn __os_trace_with_buffer_f(_a: *const u8, _b: usize, _c: *const u8, _d: usize, _e: *const u8, _f: usize) {}
 #[no_mangle] pub unsafe extern "C" fn _os_log_impl(_log: *mut u8, _dso: *mut u8, _fmt: *const u8, _buf: *const u8, _size: u32) {}
-#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_set_string(_x: *mut u8, _key: *const u8, _val: *const u8) {}
-#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_set_uint64(_x: *mut u8, _key: *const u8, _val: u64) {}
-#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_set_int64(_x: *mut u8, _key: *const u8, _val: i64) {}
-#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_set_bool(_x: *mut u8, _key: *const u8, _val: u8) {}
-#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_create(_k: *const c_void, _v: *const c_void, _n: usize) -> *mut u8 { core::ptr::null_mut() }
+// ---- XPC: in-process message objects (dictionaries/arrays/connections) ------
+// Real macOS uses Mach ports; here messages are plain objects and
+// xpc_connection_send_message delivers the dictionary to the connection's event
+// handler block (loopback), which is enough for apps that build/parse XPC
+// dictionaries and talk to their own services.
+pub enum XpcVal {
+    Null,
+    Bool(bool),
+    UInt(u64),
+    Int(i64),
+    Str(Vec<u8>),
+    Array(Vec<*mut XpcVal>),
+    Dict(Vec<(Vec<u8>, *mut XpcVal)>),
+    Connection { name: Vec<u8>, handler: usize, handler_f: usize, queue: usize },
+}
+fn xpc_box(v: XpcVal) -> *mut XpcVal { Box::into_raw(Box::new(v)) }
+unsafe fn xpc_dict_put(d: *mut XpcVal, key: &[u8], v: *mut XpcVal) {
+    if d.is_null() { xpc_release_val(v); return; }
+    if let XpcVal::Dict(entries) = &mut *d {
+        if let Some(e) = entries.iter_mut().find(|(k, _)| k == key) { xpc_release_val(e.1); e.1 = v; }
+        else { entries.push((key.to_vec(), v)); }
+    } else { xpc_release_val(v); }
+}
+unsafe fn xpc_release_val(v: *mut XpcVal) {
+    if v.is_null() { return; }
+    match &mut *v {
+        XpcVal::Array(items) => { for it in items.iter() { xpc_release_val(*it); } }
+        XpcVal::Dict(entries) => { for (_, p) in entries.iter() { xpc_release_val(*p); } }
+        _ => {}
+    }
+    drop(Box::from_raw(v));
+}
+unsafe fn cbytes<'a>(p: *const u8) -> &'a [u8] {
+    if p.is_null() { return &[]; }
+    let mut n = 0usize; while *p.add(n) != 0 { n += 1; }
+    core::slice::from_raw_parts(p, n)
+}
+unsafe fn xpc_dict_get<'a>(d: *const XpcVal, key: &[u8]) -> Option<*mut XpcVal> {
+    if d.is_null() { return None; }
+    if let XpcVal::Dict(entries) = &*d { entries.iter().find(|(k, _)| k == key).map(|(_, v)| *v) } else { None }
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_create(_k: *const c_void, _v: *const c_void, _n: usize) -> *mut u8 { xpc_box(XpcVal::Dict(Vec::new())) as *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn _xpc_null_create() -> *mut u8 { xpc_box(XpcVal::Null) as *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn _xpc_string_create(s: *const u8) -> *mut u8 { xpc_box(XpcVal::Str(cbytes(s).to_vec())) as *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn _xpc_string_get_string_ptr(o: *mut u8) -> *const u8 {
+    if o.is_null() { return core::ptr::null(); }
+    if let XpcVal::Str(v) = &mut *(o as *mut XpcVal) { v.push(0); let n = v.len(); v.truncate(n - 1); return v.as_ptr(); }
+    core::ptr::null()
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_bool_create(b: u8) -> *mut u8 { xpc_box(XpcVal::Bool(b != 0)) as *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn _xpc_uint64_create(v: u64) -> *mut u8 { xpc_box(XpcVal::UInt(v)) as *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn _xpc_int64_create(v: i64) -> *mut u8 { xpc_box(XpcVal::Int(v)) as *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn _xpc_array_create(_items: *const c_void, _n: usize) -> *mut u8 { xpc_box(XpcVal::Array(Vec::new())) as *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn _xpc_array_append_value(a: *mut u8, v: *mut u8) {
+    if a.is_null() { return; }
+    if let XpcVal::Array(items) = &mut *(a as *mut XpcVal) { items.push(v as *mut XpcVal); } else { xpc_release_val(v as *mut XpcVal); }
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_array_get_count(a: *mut u8) -> usize {
+    if a.is_null() { return 0; }
+    if let XpcVal::Array(items) = &*(a as *mut XpcVal) { items.len() } else { 0 }
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_array_get_value(a: *mut u8, idx: usize) -> *mut u8 {
+    if a.is_null() { return core::ptr::null_mut(); }
+    if let XpcVal::Array(items) = &*(a as *mut XpcVal) { items.get(idx).copied().unwrap_or(core::ptr::null_mut()) as *mut u8 } else { core::ptr::null_mut() }
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_set_string(x: *mut u8, key: *const u8, val: *const u8) {
+    xpc_dict_put(x as *mut XpcVal, cbytes(key), xpc_box(XpcVal::Str(cbytes(val).to_vec())));
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_set_uint64(x: *mut u8, key: *const u8, val: u64) {
+    xpc_dict_put(x as *mut XpcVal, cbytes(key), xpc_box(XpcVal::UInt(val)));
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_set_int64(x: *mut u8, key: *const u8, val: i64) {
+    xpc_dict_put(x as *mut XpcVal, cbytes(key), xpc_box(XpcVal::Int(val)));
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_set_bool(x: *mut u8, key: *const u8, val: u8) {
+    xpc_dict_put(x as *mut XpcVal, cbytes(key), xpc_box(XpcVal::Bool(val != 0)));
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_set_value(x: *mut u8, key: *const u8, val: *mut u8) {
+    xpc_dict_put(x as *mut XpcVal, cbytes(key), val as *mut XpcVal);
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_get_value(x: *mut u8, key: *const u8) -> *mut u8 {
+    xpc_dict_get(x as *const XpcVal, cbytes(key)).map(|p| p as *mut u8).unwrap_or(core::ptr::null_mut())
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_get_string(x: *mut u8, key: *const u8) -> *const u8 {
+    match xpc_dict_get(x as *const XpcVal, cbytes(key)) {
+        Some(v) if !v.is_null() => {
+            if let XpcVal::Str(mut s) = core::mem::replace(&mut *v, XpcVal::Null) { s.push(0); let raw = Box::leak(s.into_boxed_slice()); return raw.as_ptr(); }
+            core::ptr::null()
+        }
+        _ => core::ptr::null(),
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_get_uint64(x: *mut u8, key: *const u8) -> u64 {
+    match xpc_dict_get(x as *const XpcVal, cbytes(key)) { Some(v) if !v.is_null() => match &*v { XpcVal::UInt(u) => *u, XpcVal::Int(i) => *i as u64, XpcVal::Bool(b) => *b as u64, _ => 0 }, _ => 0 }
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_get_int64(x: *mut u8, key: *const u8) -> i64 {
+    match xpc_dict_get(x as *const XpcVal, cbytes(key)) { Some(v) if !v.is_null() => match &*v { XpcVal::Int(i) => *i, XpcVal::UInt(u) => *u as i64, XpcVal::Bool(b) => *b as i64, _ => 0 }, _ => 0 }
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_get_bool(x: *mut u8, key: *const u8) -> u8 {
+    match xpc_dict_get(x as *const XpcVal, cbytes(key)) { Some(v) if !v.is_null() => match &*v { XpcVal::Bool(b) => *b as u8, XpcVal::UInt(u) => (*u != 0) as u8, _ => 0 }, _ => 0 }
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_get_count(x: *mut u8) -> usize {
+    if x.is_null() { return 0; }
+    if let XpcVal::Dict(e) = &*(x as *mut XpcVal) { e.len() } else { 0 }
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_get_type(x: *mut u8) -> *const u8 {
+    // Type objects are opaque tags; return a stable per-kind sentinel.
+    static T_NULL: u8 = 0; static T_BOOL: u8 = 1; static T_UINT: u8 = 2; static T_STR: u8 = 3; static T_DICT: u8 = 4; static T_ARRAY: u8 = 5; static T_CONN: u8 = 6;
+    if x.is_null() { return &T_NULL; }
+    match &*(x as *mut XpcVal) {
+        XpcVal::Null => &T_NULL, XpcVal::Bool(_) => &T_BOOL, XpcVal::UInt(_) | XpcVal::Int(_) => &T_UINT,
+        XpcVal::Str(_) => &T_STR, XpcVal::Dict(_) => &T_DICT, XpcVal::Array(_) => &T_ARRAY, XpcVal::Connection { .. } => &T_CONN,
+    }
+}
 #[no_mangle] pub unsafe extern "C" fn _xpc_retain(x: *mut u8) -> *mut u8 { x }
-#[no_mangle] pub unsafe extern "C" fn _xpc_release(_x: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn _xpc_connection_create_mach_service(_n: *const u8, _q: *mut u8, _f: u64) -> *mut u8 { core::ptr::null_mut() }
-#[no_mangle] pub unsafe extern "C" fn _xpc_connection_set_event_handler(_c: *mut u8, _h: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_release(x: *mut u8) { xpc_release_val(x as *mut XpcVal); }
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_create_mach_service(name: *const u8, queue: *mut u8, _flags: u64) -> *mut u8 {
+    xpc_box(XpcVal::Connection { name: cbytes(name).to_vec(), handler: 0, handler_f: 0, queue: queue as usize }) as *mut u8
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_set_event_handler(conn: *mut u8, handler: *mut u8) {
+    if conn.is_null() { return; }
+    if let XpcVal::Connection { handler: h, .. } = &mut *(conn as *mut XpcVal) { *h = handler as usize; }
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_set_event_handler_f(conn: *mut u8, f: usize) {
+    if conn.is_null() { return; }
+    if let XpcVal::Connection { handler_f: h, .. } = &mut *(conn as *mut XpcVal) { *h = f; }
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_set_context(conn: *mut u8, ctx: *mut u8) {
+    if conn.is_null() { return; }
+    if let XpcVal::Connection { queue: q, .. } = &mut *(conn as *mut XpcVal) { *q = ctx as usize; }
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_set_finalizer_f(_conn: *mut u8, _f: usize) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_get_context(conn: *mut u8) -> *mut u8 {
+    if conn.is_null() { return core::ptr::null_mut(); }
+    if let XpcVal::Connection { queue: q, .. } = &*(conn as *mut XpcVal) { *q as *mut u8 } else { core::ptr::null_mut() }
+}
 #[no_mangle] pub unsafe extern "C" fn _xpc_connection_resume(_c: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn _xpc_connection_send_message(_c: *mut u8, _m: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_suspend(_c: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn _xpc_connection_cancel(_c: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_send_message(conn: *mut u8, msg: *mut u8) {
+    // Deliver to the event handler block (block invoke at +24: fn(block, arg)).
+    if conn.is_null() { return; }
+    if let XpcVal::Connection { handler, .. } = &*(conn as *mut XpcVal) {
+        let b = *handler as *mut u8;
+        if !b.is_null() {
+            let invoke = *(b.add(24) as *const usize);
+            if invoke != 0 { let f: extern "C" fn(*mut u8, *mut u8) = core::mem::transmute(invoke); f(b, msg); }
+        }
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_send_message_with_reply_sync(conn: *mut u8, msg: *mut u8, _q: *mut u8, _h: *mut u8) -> *mut u8 {
+    _xpc_connection_send_message(conn, msg);
+    msg
+}
 #[no_mangle] pub unsafe extern "C" fn _xpc_connection_copy_entitlement_value(_c: *mut u8, _n: *const u8) -> *mut u8 { core::ptr::null_mut() }
 #[no_mangle] pub unsafe extern "C" fn _fma(x: f64, y: f64, z: f64) -> f64 { fma(x, y, z) }
 #[no_mangle] pub unsafe extern "C" fn _fmaf(x: f32, y: f32, z: f32) -> f32 { fmaf(x, y, z) }
