@@ -592,6 +592,7 @@ public struct Morphology: Hashable, Codable {
 
 public typealias MutableURLRequest = NSMutableURLRequest
 
+@objc(NSAffineTransform)
 open class NSAffineTransform: NSObject {
     public override init() { super.init() }
 }
@@ -604,6 +605,7 @@ public struct NSAffineTransformStruct {
 open class NSArchiver: NSObject {
 }
 
+@objc(NSAssertionHandler)
 open class NSAssertionHandler: NSObject {
 }
 
@@ -675,6 +677,7 @@ open class NSConditionLock: NSObject {
 open class NSCountCommand: NSObject {
 }
 
+@objc(NSCountedSet)
 open class NSCountedSet: NSObject {
 }
 
@@ -1134,6 +1137,7 @@ open class NSMiddleSpecifier: NSObject {
 open class NSMoveCommand: NSObject {
 }
 
+@objc(NSMutableCharacterSet)
 open class NSMutableCharacterSet: NSObject {
 }
 
@@ -1261,6 +1265,7 @@ public extension NSSecureCoding {
     public static var supportsSecureCoding: Bool { fatalError() }
 }
 
+@objc(NSSecureUnarchiveFromDataTransformer)
 open class NSSecureUnarchiveFromDataTransformer: NSObject {
 }
 
@@ -1418,6 +1423,7 @@ open class NSURLHandle: NSObject {
 open class NSUbiquitousKeyValueStore: NSObject {
 }
 
+@objc(NSUnarchiver)
 open class NSUnarchiver: NSObject {
 }
 
@@ -1484,9 +1490,11 @@ open class NSWhoseSpecifier: NSObject {
 open class NSXPCCoder: NSObject {
 }
 
+@objc(NSXPCConnection)
 open class NSXPCConnection: NSObject {
 }
 
+@objc(NSXPCInterface)
 open class NSXPCInterface: NSObject {
 }
 
@@ -18868,6 +18876,7 @@ public struct AEDesc {
 public typealias DescType = UInt32
 public typealias AEReturnID = Int16
 public typealias AETransactionID = Int32
+@objc(NSInvocation)
 public class NSInvocation: NSObject {}
 public typealias SecTrust = OpaquePointer
 public typealias CFStringEncoding = UInt32

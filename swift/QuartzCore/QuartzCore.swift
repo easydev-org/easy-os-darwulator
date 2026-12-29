@@ -20,6 +20,7 @@ public enum CAMediaTimingFunctionName: String {
     case `default` = "default"
 }
 
+@objc(CAMediaTimingFunction)
 public final class CAMediaTimingFunction: NSObject {
     public let name: CAMediaTimingFunctionName
     public var controlPoints: (CGFloat, CGFloat, CGFloat, CGFloat)
@@ -69,6 +70,7 @@ public protocol CAAnimationDelegate: AnyObject {
     func animationDidStop(_ anim: CAAnimation, finished flag: Bool)
 }
 
+@objc(CAAnimation)
 open class CAAnimation: NSObject {
     public var duration: Double = 0.25
     public var beginTime: Double = 0
@@ -131,6 +133,7 @@ open class CAPropertyAnimation: CAAnimation {
     public var isCumulative: Bool = false
 }
 
+@objc(CABasicAnimation)
 open class CABasicAnimation: CAPropertyAnimation {
     public override class func animation(withKeyPath path: String) -> CAPropertyAnimation {
         let a = CABasicAnimation()
@@ -187,6 +190,7 @@ open class CAKeyframeAnimation: CAPropertyAnimation {
     }
 }
 
+@objc(CAAnimationGroup)
 open class CAAnimationGroup: CAAnimation {
     public var animations: [CAAnimation] = []
     public override init() { super.init() }
@@ -198,6 +202,7 @@ open class CAAnimationGroup: CAAnimation {
     }
 }
 
+@objc(CATransition)
 open class CATransition: CAAnimation {
     public enum TransitionType: String { case fade, moveIn, push, reveal, slide, cube, suck, oglFlip, ripple }
     public var type: String = "fade"
@@ -223,6 +228,7 @@ open class CASpringAnimation: CABasicAnimation {
 
 // ---- CALayer -------------------------------------------------------------
 
+@objc(CALayer)
 open class CALayer: NSObject {
     public var bounds: CGRect = .zero
     public var position: CGPoint = .zero
