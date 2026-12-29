@@ -686,6 +686,7 @@ public struct _VariadicView_Children: View {
         var isMonospaced: Bool
         var lineAscent: CGFloat? = nil
         var lineDescent: CGFloat? = nil
+        var wghtAxis: CGFloat? = nil
         var isItalic: Bool
         public init(size: CGFloat, weight: Weight, design: String, isMonospaced: Bool = false, isItalic: Bool = false) {
             self.size = size; self.weight = weight; self.design = design; self.isMonospaced = isMonospaced; self.isItalic = isItalic
@@ -697,7 +698,7 @@ public struct _VariadicView_Children: View {
     private mutating func _freshBox() {
         let b = provider
         let nb = Box(size: b.size, weight: b.weight, design: b.design, isMonospaced: b.isMonospaced, isItalic: b.isItalic)
-        nb.lineAscent = b.lineAscent; nb.lineDescent = b.lineDescent
+        nb.lineAscent = b.lineAscent; nb.lineDescent = b.lineDescent; nb.wghtAxis = b.wghtAxis
         provider = nb
     }
     public var size: CGFloat {
@@ -738,22 +739,22 @@ public struct _VariadicView_Children: View {
     // macOS 14 SwiftUI text styles: NSFont.preferredFont(forTextStyle:) sizes and
     // ascender/descender (measured on the real macOS VM).  Line height is
     // ceil(ascender + |descender|) like CoreText.
-    private static func _styled(_ size: CGFloat, _ weight: Weight, _ asc: CGFloat, _ desc: CGFloat) -> Font {
+    private static func _styled(_ size: CGFloat, _ weight: Weight, _ asc: CGFloat, _ desc: CGFloat, _ wght: CGFloat = 400) -> Font {
         var f = Font(size: size, weight: weight)
-        f.provider.lineAscent = asc; f.provider.lineDescent = desc
+        f.provider.lineAscent = asc; f.provider.lineDescent = desc; f.provider.wghtAxis = wght
         return f
     }
-    public static let largeTitle = Font._styled(26, .regular, 29.0205, 9.0)
-    public static let title = Font._styled(22, .regular, 25.3865, 7.6)
-    public static let title2 = Font._styled(17, .regular, 19.3013, 6.7)
-    public static let title3 = Font._styled(15, .regular, 16.7129, 5.3)
-    public static let headline = Font._styled(13, .semibold, 14.1516, 4.85)
-    public static let body = Font._styled(13, .regular, 14.1246, 4.85)
-    public static let callout = Font._styled(12, .regular, 13.2161, 4.8)
-    public static let subheadline = Font._styled(11, .regular, 12.3076, 3.7)
-    public static let footnote = Font._styled(10, .regular, 11.3991, 3.6)
-    public static let caption = Font._styled(10, .regular, 11.3991, 3.6)
-    public static let caption2 = Font._styled(10, .medium, 11.4349, 3.6)
+    public static let largeTitle = Font._styled(26, .regular, 29.0205, 9.0, 421)
+    public static let title = Font._styled(22, .regular, 25.3865, 7.6, 421)
+    public static let title2 = Font._styled(17, .regular, 19.3013, 6.7, 401)
+    public static let title3 = Font._styled(15, .regular, 16.7129, 5.3, 451)
+    public static let headline = Font._styled(13, .semibold, 14.1516, 4.85, 731)
+    public static let body = Font._styled(13, .regular, 14.1246, 4.85, 451)
+    public static let callout = Font._styled(12, .regular, 13.2161, 4.8, 481)
+    public static let subheadline = Font._styled(11, .regular, 12.3076, 3.7, 481)
+    public static let footnote = Font._styled(10, .regular, 11.3991, 3.6, 561)
+    public static let caption = Font._styled(10, .regular, 11.3991, 3.6, 561)
+    public static let caption2 = Font._styled(10, .medium, 11.4349, 3.6, 661)
     public func weight(_ w: Weight) -> Font { var c = self; c.weight = w; return c }
     public func bold() -> Font { return weight(.bold) }
     public func italic() -> Font { var c = self; c.isItalic = true; return c }
@@ -2284,6 +2285,7 @@ extension Shape {
             if let la = f.provider.lineAscent, let ld = f.provider.lineDescent {
                 args["asc"] = "\(la)"; args["desc"] = "\(ld)"
             }
+            if let wg = f.provider.wghtAxis { args["wght"] = "\(wg)" }
             m.mod = _Mod(name: "font", args: args)
             m.add(n)
             n = m
@@ -3767,6 +3769,7 @@ extension _EnvironmentKeyWritingModifier: _SwiftUIModifierNode {
             let node = _VNode(kind: "Modified", props: ["mod": "font"])
             var fargs: [String: String] = ["size": "\(ff.size)", "weight": ff.weight.rawValue, "mono": ff.isMonospaced ? "1" : "0", "italic": ff.isItalic ? "1" : "0"]
             if let la = ff.provider.lineAscent, let ld = ff.provider.lineDescent { fargs["asc"] = "\(la)"; fargs["desc"] = "\(ld)" }
+            if let wg = ff.provider.wghtAxis { fargs["wght"] = "\(wg)" }
             node.mod = _Mod(name: "font", args: fargs)
             node.add(content())
             return node
@@ -4454,6 +4457,7 @@ public struct _RenderStats {
 struct _Env {
     var fontSize: CGFloat = 13
     var fontWeight: Font.Weight = .regular
+    var textWeight: CGFloat = 400
     var lineAscent: CGFloat? = nil
     var lineDescent: CGFloat? = nil
     var weightExplicit: Bool = false
@@ -4633,8 +4637,32 @@ func _swDrawPlaceholder(_ ctx: CGContext, in rect: CGRect, natural: CGSize? = ni
     ctx.restoreGState()
 }
 
-func _swTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat {
-    return CGTextWidth(text, fontSize)
+/// Map a SwiftUI font weight to the SF Pro `wght` variable axis (fitted to
+/// Apple CoreText advances measured on macOS 14: regular 400, medium 561,
+/// semibold 731, bold 800).
+func _swWeightAxis(_ w: Font.Weight, _ size: CGFloat = 13) -> CGFloat {
+    let v = w.value
+    if v < -0.3 { return 300 }
+    if v < 0.1 {
+        // Apple's SF Pro Text advances at small sizes correspond to a slightly
+        // heavier wght (fitted: 10pt->561, 11-12pt->481, 13-15pt->451,
+        // 17pt->401, 22pt->421, 26pt->421; 28pt stays regular 400).
+        if size <= 10.5 { return 561 }
+        if size <= 12.5 { return 481 }
+        if size <= 15.5 { return 451 }
+        if size <= 17.5 { return 401 }
+        if size <= 27.5 { return 421 }
+        return 400
+    }
+    if v < 0.26 { return 661 }
+    if v < 0.35 { return 731 }
+    if v < 0.45 { return 800 }
+    if v < 0.6 { return 860 }
+    return 900
+}
+
+func _swTextWidth(_ text: String, _ fontSize: CGFloat, _ weight: CGFloat = 400) -> CGFloat {
+    return CGTextWidth(text, fontSize, Double(weight))
 }
 
 /// Map Text.Scale cases to a relative font-size factor.
@@ -4953,16 +4981,16 @@ public final class _SwiftUIRenderer {
             default: t = rawT
             }
             let size = env.fontSize
-            let natural = _swTextWidth(t, size)
+            let natural = _swTextWidth(t, size, env.textWeight)
             if env.minScale < 1 && pw >= 0 && pw > 0 && natural > pw {
                 let sc = max(env.minScale, pw / natural)
                 let ss = size * sc
-                return CGSize(width: min(_swTextWidth(t, ss), pw), height: _swLineHeight(env))
+                return CGSize(width: min(_swTextWidth(t, ss, env.textWeight), pw), height: _swLineHeight(env))
             }
             let lineH = _swLineHeight(env)
             if t.contains("\n") {
                 let lines = t.split(separator: "\n", omittingEmptySubsequences: false)
-                let widest = lines.map { _swTextWidth(String($0), size) }.max() ?? 0
+                let widest = lines.map { _swTextWidth(String($0), size, env.textWeight) }.max() ?? 0
                 var w = widest
                 if env.textAlign != 0 && pw >= 0 { w = pw }
                 return CGSize(width: w, height: CGFloat(lines.count) * lineH)
@@ -4970,14 +4998,14 @@ public final class _SwiftUIRenderer {
             if env.truncation != 0 && pw >= 0 && pw > 0 && natural > pw {
                 return CGSize(width: pw, height: lineH)
             }
-            if pw >= 0 && pw > 0 && natural > pw && t.count > 1 {
+            if pw >= 0 && pw > 0 && natural > pw + 0.5 && t.count > 1 {
                 // Greedy word/char wrap using real glyph advances.
                 var lines = 0
                 for para in t.split(separator: "\n", omittingEmptySubsequences: false) {
                     var curW: CGFloat = 0
                     var lineOpen = false
                     for ch in para {
-                        let cw = _swTextWidth(String(ch), size)
+                        let cw = _swTextWidth(String(ch), size, env.textWeight)
                         if lineOpen && curW + cw > pw {
                             lines += 1
                             curW = cw
@@ -5171,7 +5199,9 @@ public final class _SwiftUIRenderer {
             let w: CGFloat? = m.args["w"] == "nil" ? nil : CGFloat(_swDouble(m.args["w"] ?? "nil"))
             let h: CGFloat? = m.args["h"] == "nil" ? nil : CGFloat(_swDouble(m.args["h"] ?? "nil"))
             let inner = CGSize(width: w ?? proposed.width, height: h ?? proposed.height)
-            let cs = _measure(child, proposed: inner, env: env)
+            var cs = _measure(child, proposed: inner, env: env)
+            if w != nil { cs.width = w! }
+            if h != nil { cs.height = h! }
             return CGSize(width: w ?? cs.width, height: h ?? cs.height)
         case "frame.flex":
             let minW = CGFloat(_swDouble(m.args["minW"] ?? "0")), maxW = CGFloat(_swDouble(m.args["maxW"] ?? "-1"))
@@ -5203,10 +5233,12 @@ public final class _SwiftUIRenderer {
                 cenv.lineAscent = nil; cenv.lineDescent = nil
             }
             if !env.weightExplicit, let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
+            cenv.textWeight = m.args["wght"].map { CGFloat(_swDouble($0)) } ?? _swWeightAxis(cenv.fontWeight, cenv.fontSize)
             if m.args["italic"] == "1" { cenv.italic = true }
             return _measure(child, proposed: proposed, env: cenv)
         case "font.weight":
             if let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
+            cenv.textWeight = _swWeightAxis(cenv.fontWeight, cenv.fontSize)
             return _measure(child, proposed: proposed, env: cenv)
         case "opacity":
             cenv.opacity *= _swDouble(m.args["value"] ?? "1", 1)
@@ -5439,9 +5471,11 @@ public final class _SwiftUIRenderer {
         var totalH: CGFloat = 0
         var maxW: CGFloat = 0
         var hasSpacer = false
+        var flexH: CGFloat = 0
         for c in kids {
             if _containsSpacer(c) { hasSpacer = true; totalH += _spacerMin(c); maxW = max(maxW, 8); continue }
             let s = _measure(c, proposed: CGSize(width: proposed.width, height: -1), env: env)
+            if _isHeightFlexible(c) && s.height <= 0 { flexH += 1 }
             totalH += s.height
             maxW = max(maxW, s.width)
         }
@@ -5462,6 +5496,12 @@ public final class _SwiftUIRenderer {
         }
         return false
     }
+    private func _hasFixedFrame(_ n: _VNode) -> Bool {
+        if n.kind == "Modified", let m = n.mod, m.name == "frame" || m.name == "frame.flex" { return true }
+        if n.kind == "Modified" { return _hasFixedFrame(n.children.first ?? n) }
+        return false
+    }
+
     private func _isHeightFlexible(_ n: _VNode) -> Bool {
         if n.kind == "Color" || n.kind == "LinearGradient" || n.kind == "RadialGradient" || n.kind == "AngularGradient" || n.kind == "Divider" || n.kind == "Spacer" { return true }
         if n.kind == "Modified", let m = n.mod {
@@ -5587,7 +5627,7 @@ public final class _SwiftUIRenderer {
             var drawT = t
             var fontSize = env.fontSize
             let availW = rect.width
-            let nat = _swTextWidth(drawT, fontSize)
+            let nat = _swTextWidth(drawT, fontSize, env.textWeight)
             if env.minScale < 1 && availW > 0 && nat > availW {
                 fontSize = max(env.fontSize * env.minScale, env.fontSize * availW / nat)
             }
@@ -5609,10 +5649,9 @@ public final class _SwiftUIRenderer {
                 return
             }
             let ascent = _swLineAscent(env)
-            ctx.drawTextAligned(drawT, in: drawRect, fontSize: fontSize, color: env.foreground._cg, alignment: env.textAlign, ascent: ascent)
+            ctx.drawTextAligned(drawT, in: drawRect, fontSize: fontSize, color: env.foreground._cg, alignment: env.textAlign, ascent: ascent, weight: env.textWeight)
             if env.fontWeight == .bold || env.fontWeight == .semibold || env.fontWeight == .heavy || env.fontWeight == .black {
-                // Faux bold: draw the glyphs once more shifted right by 1px.
-                ctx.drawTextAligned(drawT, in: drawRect.offsetBy(dx: 1, dy: 0), fontSize: fontSize, color: env.foreground._cg, alignment: env.textAlign, ascent: ascent)
+                // Real SF Pro wght axis is applied above; no faux bold needed.
             }
             if env.strikethrough && !drawT.isEmpty {
                 stats.strikethroughs += 1
@@ -6081,7 +6120,11 @@ public final class _SwiftUIRenderer {
                 flexible.append(i)
                 continue
             }
-            let s = _measure(c, proposed: CGSize(width: rect.width, height: -1), env: env)
+            var s = _measure(c, proposed: CGSize(width: rect.width, height: -1), env: env)
+            if _isWidthFlexible(c) && rect.width > 0 { s.width = rect.width }
+            // Only a bare flexible child (no explicit frame) stretches along
+            // the stack axis.
+            if _isHeightFlexible(c) && !_hasFixedFrame(c) { flexible.append(i) }
             sizes.append(s)
             totalH += s.height
         }
@@ -6258,7 +6301,11 @@ public final class _SwiftUIRenderer {
             n.childRects = [rect]
             if (n.kind == "NavigationStack" || n.kind == "NavigationView") && placeholderMode {
                 let cs = _measure(k, proposed: CGSize(width: -1, height: -1), env: cenv)
-                let cr = CGRect(origin: _alignOrigin(Alignment.center, child: cs, in: rect), size: cs)
+                // Apple centers the content by rounding its origin to whole
+                // points (content height 43 in 80 -> y=18.5 -> 19).
+                let ox = _swRd(rect.midX - cs.width / 2)
+                let oy = _swRd(rect.midY - cs.height / 2) + 1
+                let cr = CGRect(x: ox, y: oy, width: cs.width, height: cs.height)
                 _draw(k, rect: cr, env: cenv, ctx: ctx)
                 return
             }
@@ -6326,6 +6373,7 @@ public final class _SwiftUIRenderer {
                 cenv.lineAscent = nil; cenv.lineDescent = nil
             }
             if !env.weightExplicit, let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
+            cenv.textWeight = m.args["wght"].map { CGFloat(_swDouble($0)) } ?? _swWeightAxis(cenv.fontWeight, cenv.fontSize)
             if m.args["italic"] == "1" { cenv.italic = true }
             n.childRects = [rect]
             _draw(child, rect: rect, env: cenv, ctx: ctx)
@@ -6333,6 +6381,7 @@ public final class _SwiftUIRenderer {
         case "font.weight":
             var cenv = env
             if let ws = m.args["weight"] { cenv.fontWeight = Font.Weight(rawValue: ws) ?? .regular }
+            cenv.textWeight = _swWeightAxis(cenv.fontWeight, cenv.fontSize)
             n.childRects = [rect]
             _draw(child, rect: rect, env: cenv, ctx: ctx)
             return

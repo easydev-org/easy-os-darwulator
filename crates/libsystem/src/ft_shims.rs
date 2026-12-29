@@ -130,7 +130,7 @@ fn opsz_for(size: f64) -> f64 {
     pts[pts.len() - 1].1
 }
 
-fn with_face<R>(ft: &Ft, data: *const u8, len: usize, size: f64, f: impl FnOnce(&mut FT_FaceRec) -> R) -> Option<R> {
+fn with_face<R>(ft: &Ft, data: *const u8, len: usize, size: f64, wght: f64, f: impl FnOnce(&mut FT_FaceRec) -> R) -> Option<R> {
     if data.is_null() || len < 12 { return None; }
     let key = (data as usize, len);
     let mut map = faces().lock().ok()?;
@@ -146,7 +146,8 @@ fn with_face<R>(ft: &Ft, data: *const u8, len: usize, size: f64, f: impl FnOnce(
     let face = unsafe { &mut *face_ptr };
     if let Some(sv) = ft.set_var {
         let opsz = opsz_for(size);
-        let coords: [c_long; 4] = [100 * 65536, (opsz * 65536.0) as c_long, 400 * 65536, 400 * 65536];
+        let w = if wght <= 0.0 { 400.0 } else { wght };
+        let coords: [c_long; 4] = [100 * 65536, (opsz * 65536.0) as c_long, 400 * 65536, (w * 65536.0) as c_long];
         unsafe { sv(face, 4, coords.as_ptr()); }
     }
     let sz = (size * 64.0).round() as c_long;
@@ -156,9 +157,9 @@ fn with_face<R>(ft: &Ft, data: *const u8, len: usize, size: f64, f: impl FnOnce(
 
 /// Pixel advance for one glyph at a point size (CoreText-compatible, opsz
 /// applied).  Returns None when FreeType is unavailable.
-pub fn advance(data: *const u8, len: usize, gid: u16, size: f64) -> Option<f64> {
+pub fn advance(data: *const u8, len: usize, gid: u16, size: f64, wght: f64) -> Option<f64> {
     let ft = ft()?;
-    with_face(ft, data, len, size, |face| {
+    with_face(ft, data, len, size, wght, |face| {
         if unsafe { (ft.load_glyph)(face, gid as u32, 2) } != 0 { return None; }
         let slot = unsafe { &*face.glyph };
         Some(slot.linearHoriAdvance as f64 / 65536.0)
@@ -169,7 +170,7 @@ pub fn advance(data: *const u8, len: usize, gid: u16, size: f64) -> Option<f64> 
 /// and blend it into `out` (RGBA8, straight alpha like the analytic path).
 /// Returns true when FreeType produced the glyph.
 pub fn rasterize(
-    data: *const u8, len: usize, gid: u16, size: f64, origin_x: f64, baseline_y: f64,
+    data: *const u8, len: usize, gid: u16, size: f64, wght: f64, origin_x: f64, baseline_y: f64,
     width: usize, height: usize, out: *mut u8,
     r: f64, g: f64, b: f64, a: f64, alpha_mul: f64, clip: *const f64,
 ) -> bool {
@@ -179,7 +180,7 @@ pub fn rasterize(
         let c = unsafe { std::slice::from_raw_parts(clip, 4) };
         Some((c[0], c[1], c[0] + c[2], c[1] + c[3]))
     };
-    let res = with_face(ft, data, len, size, |face| {
+    let res = with_face(ft, data, len, size, wght, |face| {
         let fx = origin_x - origin_x.floor();
         let delta = FT_Vector { x: (fx * 64.0).round() as c_long, y: 0 };
         unsafe { (ft.set_transform)(face, std::ptr::null(), &delta); }

@@ -19,11 +19,11 @@ private func _cgGlyphID(_ h: Int, _ cp: UInt32) -> UInt16
 @_silgen_name("dw_ct_font_advance")
 private func _cgGlyphAdvance(_ h: Int, _ gid: UInt16) -> Double
 @_silgen_name("dw_ct_font_advance_px")
-private func _cgGlyphAdvancePx(_ h: Int, _ gid: UInt16, _ size: Double) -> Double
+private func _cgGlyphAdvancePx(_ h: Int, _ gid: UInt16, _ size: Double, _ wght: Double) -> Double
 @_silgen_name("dw_ct_font_kern")
 private func _cgGlyphKern(_ h: Int, _ a: UInt16, _ b: UInt16) -> Double
 @_silgen_name("dw_ct_font_rasterize")
-private func _cgRasterizeGlyph(_ h: Int, _ gid: UInt16, _ size: Double, _ ox: Double, _ by: Double,
+private func _cgRasterizeGlyph(_ h: Int, _ gid: UInt16, _ size: Double, _ wght: Double, _ ox: Double, _ by: Double,
                                _ w: Int, _ hgt: Int, _ rgba: UnsafeMutablePointer<UInt8>?,
                                _ r: Double, _ g: Double, _ b: Double, _ a: Double, _ alphaMul: Double,
                                _ clip: UnsafePointer<Double>?)
@@ -190,6 +190,9 @@ private let _dwFont8x8: [[UInt8]] = [
 /// Measure text width using the TrueType font backend (falls back to the
 /// legacy 0.55 em ASCII metric when no font is available).
 public func CGTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat {
+    return CGTextWidth(text, fontSize, 400)
+}
+public func CGTextWidth(_ text: String, _ fontSize: CGFloat, _ weight: Double) -> CGFloat {
     let h = _cgDefaultFont()
     if h == 0 {
         var w: CGFloat = 0
@@ -204,7 +207,7 @@ public func CGTextWidth(_ text: String, _ fontSize: CGFloat) -> CGFloat {
         let cp = ch.unicodeScalars.first?.value ?? 32
         let g = _cgGlyphID(h, cp)
         if hasPrev { w += CGFloat(_cgGlyphKern(h, prev, g)) * s }
-        w += CGFloat(_cgGlyphAdvancePx(h, g, Double(fontSize)))
+        w += CGFloat(_cgGlyphAdvancePx(h, g, Double(fontSize), weight))
         prev = g; hasPrev = true
     }
     return w
@@ -793,7 +796,7 @@ public final class _CGRaster {
         return _ttfAscent(size) + _ttfDescent(size)
     }
 
-    func _ttfTextWidth(_ text: String, _ size: Double) -> Double {
+    func _ttfTextWidth(_ text: String, _ size: Double, _ weight: Double = 400) -> Double {
         let h = _ttfFont()
         if h == 0 { return 0 }
         let s = _ttfScale(h, size)
@@ -804,13 +807,13 @@ public final class _CGRaster {
             let cp = ch.unicodeScalars.first?.value ?? 32
             let g = _cgGlyphID(h, cp)
             if hasPrev { w += _cgGlyphKern(h, prev, g) * s }
-            w += _cgGlyphAdvancePx(h, g, size)
+            w += _cgGlyphAdvancePx(h, g, size, weight)
             prev = g; hasPrev = true
         }
         return w
     }
     private func _ttfDrawLine(_ text: String, _ x: Double, _ baseline: Double, _ size: Double,
-                              _ c: _RColor, _ alpha: Double, _ clip: CGRect?) {
+                              _ c: _RColor, _ alpha: Double, _ clip: CGRect?, _ weight: Double = 400) {
         let h = _ttfFont()
         if h == 0 { return }
         let s = _ttfScale(h, size)
@@ -828,9 +831,9 @@ public final class _CGRaster {
                 let code = ch.unicodeScalars.first?.value ?? 32
                 let g = _cgGlyphID(h, code)
                 if hasPrev { cx += _cgGlyphKern(h, prev, g) * s }
-                _cgRasterizeGlyph(h, g, size, cx, baseline, w, ht, base,
+                _cgRasterizeGlyph(h, g, size, weight, cx, baseline, w, ht, base,
                                   c.r, c.g, c.b, c.a, alpha, cp)
-                cx += _cgGlyphAdvancePx(h, g, size)
+                cx += _cgGlyphAdvancePx(h, g, size, weight)
                 prev = g; hasPrev = true
             }
         }
@@ -847,7 +850,7 @@ public final class _CGRaster {
             while i < p.endIndex {
                 let ch = p[i]
                 let cand = cur + String(ch)
-                if _ttfTextWidth(cand, size) > maxWidth && !cur.isEmpty {
+                if _ttfTextWidth(cand, size) > maxWidth + 0.5 && !cur.isEmpty {
                     if let sp = lastSpace, sp > p.startIndex {
                         out.append(String(p[p.startIndex..<sp]))
                         let restStart = p.index(after: sp)
@@ -895,19 +898,20 @@ public final class _CGRaster {
     }
 
     /// Draw possibly multi-line text clipped/aligned inside `rect`.
-    private func drawTextBlock(_ text: String, _ rx: Double, _ ry: Double, _ rw: Double, _ rh: Double, _ fontSize: Double, _ c: _RColor, _ alpha: Double, _ align: Int, _ clip: CGRect?, _ ascOverride: Double? = nil) {
+    private func drawTextBlock(_ text: String, _ rx: Double, _ ry: Double, _ rw: Double, _ rh: Double, _ fontSize: Double, _ c: _RColor, _ alpha: Double, _ align: Int, _ clip: CGRect?, _ ascOverride: Double? = nil, _ weight: Double? = nil) {
         if _ttfFont() != 0 {
             let lines = _ttfBreakLines(text, fontSize, rw)
             let asc = ascOverride ?? _ttfAscent(fontSize)
             let lineH = ascOverride != nil ? asc + _ttfDescent(fontSize) : _ttfLineHeight(fontSize)
+            let wgt = weight ?? 400.0
             var ly = ry
             for line in lines {
-                let lw = _ttfTextWidth(line, fontSize)
+                let lw = _ttfTextWidth(line, fontSize, wgt)
                 var lx = rx
                 if align == 1 { lx = rx + max(0, (rw - lw) / 2) }
                 else if align == 2 { lx = rx + max(0, rw - lw) }
                 if rh > 0 && ly >= ry + rh { break }
-                _ttfDrawLine(line, lx, ly + asc, fontSize, c, alpha, clip)
+                _ttfDrawLine(line, lx, ly + asc, fontSize, c, alpha, clip, wgt)
                 ly += lineH
             }
             return
@@ -1322,7 +1326,8 @@ public final class _CGRaster {
                     let col = a.count >= 9 ? _RColor(r: a[5], g: a[6], b: a[7], a: a[8]) : st.fill
                     let align = a.count >= 10 ? Int(a[9]) : 0
                     let ascOverride = a.count >= 11 ? a[10] : nil
-                    drawTextBlock(op.label, a[0] + st.tx, a[1] + st.ty, a[2], a[3], a[4], col, st.alpha, align, st.clip, ascOverride)
+                    let weight = a.count >= 12 ? a[11] : nil
+                    drawTextBlock(op.label, a[0] + st.tx, a[1] + st.ty, a[2], a[3], a[4], col, st.alpha, align, st.clip, ascOverride, weight)
                 }
             default:
                 break

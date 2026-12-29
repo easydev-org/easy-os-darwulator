@@ -563,6 +563,10 @@ public class CGContext: NSObject {
         fillColor = color
         emit("drawTextInRect", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height, fontSize] + color.components + [CGFloat(alignment), ascent], text)
     }
+    public func drawTextAligned(_ text: String, in rect: CGRect, fontSize: CGFloat, color: CGColor, alignment: Int, ascent: CGFloat, weight: CGFloat) {
+        fillColor = color
+        emit("drawTextInRect", [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height, fontSize] + color.components + [CGFloat(alignment), ascent, weight], text)
+    }
     public func drawAttributedText(_ text: String, at point: CGPoint, fontSize: CGFloat, color: CGColor) {
         fillColor = color
         emit("drawAttributedText", [point.x, point.y, fontSize] + color.components, text)

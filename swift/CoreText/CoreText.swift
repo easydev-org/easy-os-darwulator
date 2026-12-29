@@ -34,7 +34,7 @@ private func _ctKern(_ h: Int, _ a: UInt16, _ b: UInt16) -> Double
 @_silgen_name("dw_ct_font_name")
 private func _ctName(_ h: Int, _ buf: UnsafeMutablePointer<UInt8>?, _ cap: Int) -> Int32
 @_silgen_name("dw_ct_font_rasterize")
-private func _ctRasterize(_ h: Int, _ gid: UInt16, _ size: Double, _ ox: Double, _ by: Double,
+private func _ctRasterize(_ h: Int, _ gid: UInt16, _ size: Double, _ wght: Double, _ ox: Double, _ by: Double,
                           _ w: Int, _ hgt: Int, _ rgba: UnsafeMutablePointer<UInt8>?,
                           _ r: Double, _ g: Double, _ b: Double, _ a: Double, _ alphaMul: Double,
                           _ clip: UnsafePointer<Double>?)
@@ -284,7 +284,7 @@ public final class CTFont: NSObject {
         if let c = clip { clipArr = [Double(c.minX), Double(c.minY), Double(c.width), Double(c.height)] }
         rgba.withUnsafeMutableBufferPointer { buf in
             clipArr.withUnsafeBufferPointer { cb in
-                _ctRasterize(handle, gid, Double(pointSize), Double(originX), Double(baselineY),
+                _ctRasterize(handle, gid, Double(pointSize), 400.0, Double(originX), Double(baselineY),
                              width, height, buf.baseAddress, Double(color.r), Double(color.g),
                              Double(color.b), Double(color.a), Double(alpha),
                              cb.isEmpty ? nil : cb.baseAddress)

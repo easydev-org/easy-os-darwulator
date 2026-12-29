@@ -410,7 +410,7 @@ pub extern "C" fn dw_ct_font_advance(h: usize, gid: u16) -> f64 {
 /// FreeType with the SF Pro optical-size (opsz) axis when available, else the
 /// hmtx advance scaled by size/units_per_em.
 #[no_mangle]
-pub extern "C" fn dw_ct_font_advance_px(h: usize, gid: u16, size: f64) -> f64 {
+pub extern "C" fn dw_ct_font_advance_px(h: usize, gid: u16, size: f64, wght: f64) -> f64 {
     let (ptr, len, units, raw) = {
         let m = match fonts().lock() { Ok(m) => m, Err(_) => return 0.0 };
         match m.get(&h) {
@@ -418,7 +418,7 @@ pub extern "C" fn dw_ct_font_advance_px(h: usize, gid: u16, size: f64) -> f64 {
             None => return 0.0,
         }
     };
-    if let Some(px) = crate::ft_shims::advance(ptr, len, gid, size) { return px; }
+    if let Some(px) = crate::ft_shims::advance(ptr, len, gid, size, wght) { return px; }
     raw * size / (if units > 0.0 { units } else { 1000.0 })
 }
 #[no_mangle]
@@ -446,6 +446,7 @@ pub extern "C" fn dw_ct_font_rasterize(
     h: usize,
     gid: u16,
     size: f64,
+    wght: f64,
     origin_x: f64,
     baseline_y: f64,
     width: usize,
@@ -462,7 +463,7 @@ pub extern "C" fn dw_ct_font_rasterize(
     let mut m = match fonts().lock() { Ok(m) => m, Err(_) => return };
     let font = match m.get_mut(&h) { Some(f) => f, None => return };
     // Prefer FreeType (CoreText-compatible no-hinting AA + variable axes).
-    if crate::ft_shims::rasterize(font.data.as_ptr(), font.data.len(), gid, size,
+    if crate::ft_shims::rasterize(font.data.as_ptr(), font.data.len(), gid, size, wght,
                                   origin_x, baseline_y, width, height, rgba,
                                   r, g, b, a, alpha_mul, clip) {
         return;
