@@ -46,6 +46,8 @@ build_c "$HERE/clients/dispatch_c.c" "$HERE/dispatch_c.macho"
 build_m "$HERE/clients/defaults.m" "$HERE/defaults.macho" -framework Foundation
 build_m "$HERE/clients/trust.m" "$HERE/trust.macho" -framework Security -framework Foundation
 build_m "$HERE/clients/fsevents.m" "$HERE/fsevents.macho" -framework CoreServices -framework Foundation
+build_m "$HERE/clients/launch.m" "$HERE/launch.macho" -framework CoreServices -framework Foundation
+build_c "$HERE/clients/launchee.c" "$HERE/launchee.macho"
 build_c "$HERE/clients/imageio.c" "$HERE/imageio.macho" -framework ImageIO -framework CoreGraphics -framework Foundation
 build_c "$HERE/clients/cfnetwork.c" "$HERE/cfnetwork.macho" -framework CFNetwork -framework Foundation
 build_m "$HERE/clients/avfoundation.m" "$HERE/avfoundation.macho" -framework Foundation -framework AVFoundation
@@ -79,6 +81,27 @@ expect keychain "$out" "add=0"
 expect keychain "$out" "find=0"
 expect keychain "$out" "secret=s3cr3t"
 expect keychain "$out" "del=0"
+
+# LaunchServices open: build a .app bundle whose executable writes a marker,
+# then LSOpenCFURLRef should spawn it and report -43 for a missing app.
+LAUNCH_APP="${TMPDIR:-/tmp}/dw_launch_Demo.app"
+LAUNCH_MARKER="${TMPDIR:-/tmp}/dw_launch_marker.txt"
+rm -rf "$LAUNCH_APP" "$LAUNCH_MARKER"
+mkdir -p "$LAUNCH_APP/Contents/MacOS"
+cp "$HERE/launchee.macho" "$LAUNCH_APP/Contents/MacOS/Demo"
+cat > "$LAUNCH_APP/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>com.example.launchdemo</string>
+<key>CFBundleName</key><string>LaunchDemo</string>
+<key>CFBundleExecutable</key><string>Demo</string>
+</dict></plist>
+PLIST
+out="$(DW_LAUNCH_APP="$LAUNCH_APP" DW_LAUNCH_MARKER="$LAUNCH_MARKER" run "$HERE/launch.macho")"
+expect launch "$out" "launch=0"
+expect launch "$out" "marker=launched"
+expect launch "$out" "ran=1"
+expect launch "$out" "missing=-43"
 
 rm -rf "${TMPDIR:-/tmp}/dw_fse_dir"
 out="$(DW_FSE_DIR="${TMPDIR:-/tmp}/dw_fse_dir" run "$HERE/fsevents.macho")"

@@ -489,6 +489,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_net_free", dw_net_free as *const () as usize),
         ("dw_net_parse_headers", dw_net_parse_headers as *const () as usize),
         ("dw_proc_run", dw_proc_run as *const () as usize),
+        ("dw_proc_spawn", dw_proc_spawn as *const () as usize),
+        ("dw_self_rt_path", dw_self_rt_path as *const () as usize),
     ]
 }
 // P22 helpers appended to net_shims.rs: real HTTP client over the host socket
@@ -817,6 +819,48 @@ pub unsafe extern "C" fn dw_net_parse_headers(hdr: *const u8, len: usize, out: *
     let n = b.len().min(cap);
     core::ptr::copy_nonoverlapping(b.as_ptr(), out, n);
     n as i32
+}
+
+/// Detached spawn (for LaunchServices / `open`): start `path` with the
+/// NUL-separated `argv` vector and do not wait.  Returns 0 on success.
+#[no_mangle]
+pub unsafe extern "C" fn dw_proc_spawn(path: *const u8, argv: *const u8, argv_len: usize) -> i32 {
+    if path.is_null() { return -1; }
+    let mut pn = 0usize;
+    while *path.add(pn) != 0 && pn < 4096 { pn += 1; }
+    let prog = String::from_utf8_lossy(core::slice::from_raw_parts(path, pn)).into_owned();
+    let mut args: Vec<String> = Vec::new();
+    if !argv.is_null() && argv_len > 0 {
+        let raw = core::slice::from_raw_parts(argv, argv_len);
+        let mut start = 0usize;
+        for i in 0..raw.len() {
+            if raw[i] == 0 {
+                args.push(String::from_utf8_lossy(&raw[start..i]).into_owned());
+                start = i + 1;
+            }
+        }
+    }
+    use std::process::{Command, Stdio};
+    let mut cmd = Command::new(&prog);
+    if args.len() > 1 { cmd.args(&args[1..]); }
+    cmd.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+    match cmd.spawn() {
+        Ok(_) => 0,
+        Err(_) => -1,
+    }
+}
+
+/// Path of the darwulator-rt host binary (for launching guest executables).
+#[no_mangle]
+pub unsafe extern "C" fn dw_self_rt_path() -> *const u8 {
+    static P: std::sync::OnceLock<std::ffi::CString> = std::sync::OnceLock::new();
+    let c = P.get_or_init(|| {
+        let exe = std::env::current_exe().ok()
+            .and_then(|p| p.to_str().map(|s| s.to_string()))
+            .unwrap_or_else(|| "darwulator-rt".to_string());
+        std::ffi::CString::new(exe).unwrap_or_else(|_| std::ffi::CString::new("darwulator-rt").unwrap())
+    });
+    c.as_ptr() as *const u8
 }
 
 /// Run a host process (for Foundation `Process`/`NSTask`).  `argv` is a

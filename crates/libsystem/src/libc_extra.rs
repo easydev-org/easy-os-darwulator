@@ -193,8 +193,33 @@ pub fn mach_task_self_var() -> *mut u32 { &raw mut _mach_task_self_ }
 #[no_mangle] pub extern "C" fn _vm_deallocate(_task: u32, _addr: u64, _size: u64) -> i32 { 0 }
 #[no_mangle] pub extern "C" fn _thread_resume(_thr: u32) -> i32 { 0 }
 #[no_mangle] pub extern "C" fn _thread_suspend(_thr: u32) -> i32 { 0 }
-#[no_mangle] pub extern "C" fn _os_unfair_lock_lock(_l: *mut u32) {}
-#[no_mangle] pub extern "C" fn _os_unfair_lock_unlock(_l: *mut u32) {}
+/// Darwin os_unfair_lock: a 32-bit word (0 = unlocked).  Swift Concurrency's
+/// actor/executor runtime uses it for its internal lists; with a no-op stub the
+/// multi-threaded executor races ("Claimed NULL waitingTask!").  Implement it
+/// as a real atomic spin lock (xchg/CAS on the word itself, like Darwin's
+/// lock/unlock semantics: lock sets it nonzero, unlock stores 0).
+#[no_mangle] pub unsafe extern "C" fn _os_unfair_lock_lock(l: *mut u32) {
+    if l.is_null() { return; }
+    let mut spins = 0u32;
+    loop {
+        if core::sync::atomic::AtomicU32::from_ptr(l).compare_exchange(0, 1, core::sync::atomic::Ordering::Acquire, core::sync::atomic::Ordering::Relaxed).is_ok() { return; }
+        spins += 1;
+        if spins > 64 {
+            core::hint::spin_loop();
+            if spins > 100000 { extern "C" { fn sched_yield() -> i32; } sched_yield(); spins = 0; }
+        }
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn _os_unfair_lock_trylock(l: *mut u32) -> i32 {
+    if l.is_null() { return 0; }
+    if core::sync::atomic::AtomicU32::from_ptr(l).compare_exchange(0, 1, core::sync::atomic::Ordering::Acquire, core::sync::atomic::Ordering::Relaxed).is_ok() { 1 } else { 0 }
+}
+#[no_mangle] pub unsafe extern "C" fn _os_unfair_lock_unlock(l: *mut u32) {
+    if l.is_null() { return; }
+    core::sync::atomic::AtomicU32::from_ptr(l).store(0, core::sync::atomic::Ordering::Release);
+}
+#[no_mangle] pub unsafe extern "C" fn _os_unfair_lock_assert_owner(_l: *const u32) {}
+#[no_mangle] pub unsafe extern "C" fn _os_unfair_lock_assert_not_owner(_l: *const u32) {}
 #[no_mangle] pub extern "C" fn _os_log_create(_sub: *const u8, _cat: *const u8) -> *mut u8 { core::ptr::null_mut() }
 #[no_mangle] pub extern "C" fn _os_signpost_enabled(_log: *mut u8) -> u8 { 0 }
 #[no_mangle] pub extern "C" fn _os_signpost_id_generate(_log: *mut u8) -> u64 { 0 }
@@ -758,4 +783,9 @@ extern "C" {
     if exp == 0x7ff { return if frac != 0 { 1 } else { 2 }; }
     if exp == 0 { return if frac == 0 { 3 } else { 4 }; }
     5
+}
+
+#[no_mangle] pub unsafe extern "C" fn _access(path: *const u8, mode: i32) -> i32 {
+    extern "C" { fn access(path: *const u8, mode: i32) -> i32; }
+    access(crate::tmp_redirect::map_cstr(path), mode)
 }
