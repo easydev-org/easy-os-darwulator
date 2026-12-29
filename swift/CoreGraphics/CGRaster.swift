@@ -274,17 +274,17 @@ public final class _CGRaster {
         if x < 0 || y < 0 || x >= width || y >= height { return }
         var clipCov = 1.0
         if let cp = _activeClipPath {
-            // 4x4 supersampled clip coverage (anti-aliased path clip like CG).
+            // 8x8 supersampled clip coverage (anti-aliased path clip like CG).
             var inside = 0
-            for sy in 0..<4 {
-                for sx in 0..<4 {
-                    let px = Double(x) + (Double(sx) + 0.5) / 4.0
-                    let py = Double(y) + (Double(sy) + 0.5) / 4.0
+            for sy in 0..<8 {
+                for sx in 0..<8 {
+                    let px = Double(x) + (Double(sx) + 0.5) / 8.0
+                    let py = Double(y) + (Double(sy) + 0.5) / 8.0
                     if pointInClipPath(px, py, cp) { inside += 1 }
                 }
             }
             if inside == 0 { return }
-            clipCov = Double(inside) / 16.0
+            clipCov = Double(inside) / 64.0
         }
         let a = max(0, min(1, c.a * alphaMul * clipCov))
         if a <= 0 { return }

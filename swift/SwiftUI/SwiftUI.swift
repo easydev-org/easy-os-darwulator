@@ -1679,8 +1679,8 @@ extension _ConditionalContent: _SwiftUIViewNode where TrueContent: View, FalseCo
     public mutating func addSquircle(in rect: CGRect, cornerSize: CGSize) {
         let rx = min(cornerSize.width, rect.size.width / 2)
         let ry = min(cornerSize.height, rect.size.height / 2)
-        let ex = rx * 1.32, ey = ry * 1.32
-        let n = 2.8
+        let ex = rx * 1.25, ey = ry * 1.25
+        let n = 2.6
         func corner(_ cx: CGFloat, _ cy: CGFloat, _ sx: CGFloat, _ sy: CGFloat, _ rev: Bool) -> [CGPoint] {
             var pts: [CGPoint] = []
             let steps = 24
