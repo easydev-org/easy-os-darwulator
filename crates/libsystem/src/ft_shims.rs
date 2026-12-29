@@ -130,7 +130,41 @@ fn opsz_for(size: f64) -> f64 {
     pts[pts.len() - 1].1
 }
 
+/// Optical-size axis value used for *rasterization*.  CoreText's glyph
+/// outlines at a given point size fit FreeType's opsz axis at a slightly
+/// different value than the advance fit above: the stem width / top-row AA
+/// of the real-macOS golden matches opsz 22.0 at 22pt (was 23.5), 22.0 at
+/// 17pt (was 21.5) and 23.5 at 10pt (was 16.5).  Advances keep using
+/// `opsz_for` so the fitted text widths stay unchanged.
+fn opsz_raster_for(size: f64) -> f64 {
+    if let Ok(v) = std::env::var("DW_OPSZ_R") {
+        for part in v.split(',') {
+            if let Some((sz, oz)) = part.split_once(':') {
+                if let (Ok(a), Ok(b)) = (sz.parse::<f64>(), oz.parse::<f64>()) {
+                    if (a - size).abs() < 0.01 { return b; }
+                }
+            } else if let Ok(x) = part.parse::<f64>() { return x; }
+        }
+    }
+    let pts: &[(f64, f64)] = &[(10.0, 23.5), (11.0, 17.0), (12.0, 18.5), (13.0, 19.0),
+                              (15.0, 20.5), (17.0, 22.0), (20.0, 22.0), (22.0, 22.0),
+                              (24.0, 22.5), (28.0, 23.0), (32.0, 23.0), (40.0, 23.5)];
+    if size <= pts[0].0 { return pts[0].1; }
+    for w in pts.windows(2) {
+        let (s0, o0) = w[0];
+        let (s1, o1) = w[1];
+        if size <= s1 {
+            return o0 + (o1 - o0) * (size - s0) / (s1 - s0);
+        }
+    }
+    pts[pts.len() - 1].1
+}
+
 fn with_face<R>(ft: &Ft, data: *const u8, len: usize, size: f64, wght: f64, f: impl FnOnce(&mut FT_FaceRec) -> R) -> Option<R> {
+    with_face_opsz(ft, data, len, size, wght, opsz_for(size), f)
+}
+
+fn with_face_opsz<R>(ft: &Ft, data: *const u8, len: usize, size: f64, wght: f64, opsz: f64, f: impl FnOnce(&mut FT_FaceRec) -> R) -> Option<R> {
     if data.is_null() || len < 12 { return None; }
     let key = (data as usize, len);
     let mut map = faces().lock().ok()?;
@@ -145,7 +179,6 @@ fn with_face<R>(ft: &Ft, data: *const u8, len: usize, size: f64, wght: f64, f: i
     };
     let face = unsafe { &mut *face_ptr };
     if let Some(sv) = ft.set_var {
-        let opsz = opsz_for(size);
         let w = if wght <= 0.0 { 400.0 } else { wght };
         let coords: [c_long; 4] = [100 * 65536, (opsz * 65536.0) as c_long, 400 * 65536, (w * 65536.0) as c_long];
         unsafe { sv(face, 4, coords.as_ptr()); }
@@ -180,7 +213,7 @@ pub fn rasterize(
         let c = unsafe { std::slice::from_raw_parts(clip, 4) };
         Some((c[0], c[1], c[0] + c[2], c[1] + c[3]))
     };
-    let res = with_face(ft, data, len, size, wght, |face| {
+    let res = with_face_opsz(ft, data, len, size, wght, opsz_raster_for(size), |face| {
         let fx = origin_x - origin_x.floor();
         let delta = FT_Vector { x: (fx * 64.0).round() as c_long, y: 0 };
         unsafe { (ft.set_transform)(face, std::ptr::null(), &delta); }
