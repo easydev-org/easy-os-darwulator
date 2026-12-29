@@ -31,10 +31,14 @@ for app in "$DIR"/*.app; do
   fi
   [ -f "$exe" ] || { echo "$name: NO_EXECUTABLE"; continue; }
   libdirs="$BASE:$app/Contents/Frameworks:$app/Contents/MacOS"
-  out="$(DARWULATOR_LIBDIRS="$libdirs" timeout 15 "$RT" "$exe" 2>&1 | grep -vE 'loaded image|initializer\(s\)' | head -1)"
-  if [ -z "$out" ]; then
-    echo "$name: LOAD_OK (ran, no immediate error)"
-  else
+  raw="$(DARWULATOR_LIBDIRS="$libdirs" timeout 15 "$RT" "$exe" 2>&1)"
+  rc=$?
+  out="$(printf '%s\n' "$raw" | grep -vE 'loaded image|initializer\(s\)' | head -1)"
+  if [ -n "$out" ]; then
     echo "$name: ${out#\[darwulator\] error: }"
+  elif [ "$rc" = 0 ] || [ "$rc" = 124 ]; then
+    echo "$name: LOAD_OK (ran, no immediate error; rc=$rc)"
+  else
+    echo "$name: CRASH (all symbols resolved, runtime signal rc=$rc)"
   fi
 done

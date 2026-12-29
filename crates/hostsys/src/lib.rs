@@ -65,6 +65,10 @@ pub trait HostSys: Send + Sync {
     fn file_unlink(&self, path: &str) -> i32;
     fn file_rename(&self, from: &str, to: &str) -> i32;
     fn file_access(&self, path: &str, mode: i32) -> i32;
+    /// Read a whole file into memory (None on error).
+    fn file_read_all(&self, path: &str) -> Option<Vec<u8>>;
+    /// Create a unique temporary directory from a template ending in "XXXXXX".
+    fn mkdtemp(&self, template: &str) -> Option<String>;
     fn file_opendir(&self, path: &str) -> usize;
     fn file_readdir(&self, dir: usize, out: *mut u8) -> i32;
     fn file_closedir(&self, dir: usize) -> i32;

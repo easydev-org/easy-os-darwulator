@@ -548,6 +548,21 @@ static ATEXIT: std::sync::Mutex<Vec<(usize, usize)>> = std::sync::Mutex::new(Vec
 pub fn symbol_table() -> Vec<(&'static str, usize)> {
     vec![
         ("_dispatch_async_f", _dispatch_async_f as *const () as usize),
+        ("_dispatch_async", _dispatch_async as *const () as usize),
+        ("_dispatch_sync", _dispatch_sync as *const () as usize),
+        ("_dispatch_after", _dispatch_after as *const () as usize),
+        ("_dispatch_source_set_event_handler", _dispatch_source_set_event_handler as *const () as usize),
+        ("_dispatch_source_set_cancel_handler", _dispatch_source_set_cancel_handler as *const () as usize),
+        ("_dispatch_queue_attr_make_with_qos_class", _dispatch_queue_attr_make_with_qos_class as *const () as usize),
+        ("_dispatch_queue_attr_make_with_autorelease_frequency", _dispatch_queue_attr_make_with_autorelease_frequency as *const () as usize),
+        ("_dispatch_resume", _dispatch_resume as *const () as usize),
+        ("_dispatch_suspend", _dispatch_suspend as *const () as usize),
+        ("_dispatch_group_enter", _dispatch_group_enter as *const () as usize),
+        ("_dispatch_group_leave", _dispatch_group_leave as *const () as usize),
+        ("_dispatch_group_async", _dispatch_group_async as *const () as usize),
+        ("_dispatch_group_notify", _dispatch_group_notify as *const () as usize),
+        ("_dispatch_block_create", _dispatch_block_create as *const () as usize),
+        ("_dispatch_block_cancel", _dispatch_block_cancel as *const () as usize),
         ("_dispatch_sync_f", _dispatch_sync_f as *const () as usize),
         ("_dispatch_after_f", _dispatch_after_f as *const () as usize),
         ("_dispatch_time", _dispatch_time as *const () as usize),
@@ -619,3 +634,47 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_dw_is_worker_thread", dw_is_worker_thread as *const () as usize),
     ]
 }
+
+// ---- block-taking libdispatch entry points (dispatch_async(q, ^{...})) ----
+// A block's invoke pointer sits at +24 (BlockHeader: isa, flags, reserved,
+// invoke, descriptor).
+#[inline] unsafe fn dw_block_invoke(block: *mut u8) -> Option<extern "C" fn(*mut u8)> {
+    if block.is_null() { return None; }
+    let inv = *(block.add(24) as *const usize);
+    if inv == 0 { return None; }
+    Some(core::mem::transmute(inv))
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_async(q: *mut u8, block: *mut u8) {
+    if let Some(f) = dw_block_invoke(block) { _dispatch_async_f(q, block, Some(f)); }
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_sync(q: *mut u8, block: *mut u8) {
+    let _ = q;
+    if let Some(f) = dw_block_invoke(block) { f(block); }
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_after(when: u64, q: *mut u8, block: *mut u8) {
+    if let Some(f) = dw_block_invoke(block) { _dispatch_after_f(when, q, block, Some(f)); }
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_source_set_event_handler(s: *mut u8, block: *mut u8) {
+    if let Some(f) = dw_block_invoke(block) { _dispatch_source_set_event_handler_f(s, Some(f)); _dispatch_source_set_event_handler_context(s, block); }
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_source_set_cancel_handler(s: *mut u8, block: *mut u8) {
+    if let Some(f) = dw_block_invoke(block) { _dispatch_source_set_event_handler_f(s, Some(f)); }
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_queue_attr_make_with_qos_class(_attr: *mut u8, _qos: i32, _rel: i32) -> *mut u8 {
+    core::ptr::null_mut()
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_queue_attr_make_with_autorelease_frequency(_attr: *mut u8, _f: u64) -> *mut u8 {
+    core::ptr::null_mut()
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_resume(_q: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_suspend(_q: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_group_enter(_g: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_group_leave(_g: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_group_async(_g: *mut u8, q: *mut u8, block: *mut u8) {
+    _dispatch_async(q, block);
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_group_notify(_g: *mut u8, q: *mut u8, block: *mut u8) {
+    _dispatch_async(q, block);
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_block_create(_flags: u64, _block: *mut u8) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn _dispatch_block_cancel(_b: *mut u8) {}

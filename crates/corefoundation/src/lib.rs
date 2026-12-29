@@ -553,7 +553,7 @@ fn bool_obj(v: bool) -> *mut c_void { alloc_obj(CF_TYPE_BOOLEAN, Obj::Boolean(v)
 #[no_mangle] pub extern "C" fn CFNullInit() {
     unsafe { if kCFNull.is_null() { kCFNull = alloc_obj(CF_TYPE_NULL, Obj::Null); } }
 }
-pub fn init() { CFBooleanInit(); CFNullInit(); runloop::init(); }
+pub fn init() { CFBooleanInit(); CFNullInit(); runloop::init(); init_bundle_keys(); }
 
 // ---- CFData --------------------------------------------------------------
 
@@ -864,6 +864,69 @@ fn utf16_len_of(utf8: &[u8]) -> usize { utf16_len(&String::from_utf8_lossy(utf8)
     str_obj(b"GMT".to_vec())
 }
 
+// ---- misc CoreFoundation helpers (GUI apps: KeyCastr/Sparkle) ------------
+
+/// CFAutorelease(obj): we have no autorelease pools; return the object as-is.
+#[no_mangle] pub extern "C" fn CFAutorelease(obj: *mut c_void) -> *mut c_void { obj }
+/// CFMachPortCreateRunLoopSource(alloc, port, order): Mach ports are not
+/// supported; return NULL so callers skip the source.
+#[no_mangle] pub extern "C" fn CFMachPortCreateRunLoopSource(_alloc: *const c_void, _port: *const c_void, _order: isize) -> *mut c_void { std::ptr::null_mut() }
+#[no_mangle] pub extern "C" fn CFMachPortCreate(_alloc: *const c_void, _cb: *const c_void, _ctx: *const c_void, _info: *mut u8) -> *mut c_void { std::ptr::null_mut() }
+/// CFStringConvertEncodingToNSStringEncoding / back: NSString encodings match
+/// CFString encodings for UTF-8/UTF-16/ASCII (identity is enough).
+#[no_mangle] pub extern "C" fn CFStringConvertEncodingToNSStringEncoding(enc: u32) -> u64 { enc as u64 }
+#[no_mangle] pub extern "C" fn CFStringConvertNSStringEncodingToEncoding(enc: u64) -> u32 { enc as u32 }
+/// CFStringConvertIANACharSetNameToEncoding(name): "utf-8"/"utf8" -> UTF-8.
+#[no_mangle] pub extern "C" fn CFStringConvertIANACharSetNameToEncoding(name: *const c_void) -> u32 {
+    if let Some(o) = unsafe { obj_of(name) } {
+        if let Obj::String { utf8, .. } = &o.obj {
+            let n = String::from_utf8_lossy(utf8).to_ascii_lowercase();
+            if n.contains("utf-8") || n == "utf8" { return 0x0800_0100; }
+            if n.contains("utf-16") || n == "utf16" { return 0x0100; }
+            if n.contains("ascii") || n.contains("us-ascii") { return 0x0600; }
+            if n.contains("iso-8859-1") || n.contains("latin1") { return 0x0201; }
+        }
+    }
+    u32::MAX
+}
+#[no_mangle] pub extern "C" fn CFStringConvertEncodingToIANACharSetName(enc: u32) -> *mut c_void {
+    let s: &[u8] = match enc { 0x0800_0100 => b"utf-8", 0x0100 => b"utf-16", 0x0600 => b"us-ascii", 0x0201 => b"iso-8859-1", _ => b"utf-8" };
+    str_obj(s.to_vec())
+}
+/// CFBundleCopyInfoDictionaryInDirectory(alloc, url): parse Contents/Info.plist
+/// of a file URL (or the directory itself) as a CFDictionary.
+#[no_mangle] pub extern "C" fn CFBundleCopyInfoDictionaryInDirectory(_alloc: *const c_void, url: *const c_void) -> *mut c_void {
+    let Some(o) = (unsafe { obj_of(url) }) else { return std::ptr::null_mut(); };
+    let path = match &o.obj {
+        Obj::Url(u) => { let st = String::from_utf8_lossy(&u.bytes); st.strip_prefix("file://").unwrap_or(&st).to_string() }
+        Obj::String { utf8, .. } => String::from_utf8_lossy(utf8).into_owned(),
+        _ => return std::ptr::null_mut(),
+    };
+    let p = std::path::Path::new(&path);
+    let candidates = [p.join("Contents/Info.plist"), p.join("Info.plist"), p.to_path_buf()];
+    for c in candidates {
+        if let Some(data) = darwulator_hostsys::host().file_read_all(&c.to_string_lossy()) {
+            let d = CFDataCreate(std::ptr::null(), data.as_ptr(), data.len() as isize);
+            let mut fmt = 0u64;
+            let r = plist::CFPropertyListCreateWithData(std::ptr::null(), d, 0, &mut fmt, std::ptr::null_mut());
+            CFRelease(d);
+            if !r.is_null() { return r; }
+        }
+    }
+    std::ptr::null_mut()
+}
+#[no_mangle] pub static mut kCFBundleVersionKey: *const c_void = std::ptr::null();
+#[no_mangle] pub static mut kCFBundleIdentifierKey: *const c_void = std::ptr::null();
+#[no_mangle] pub static mut kCFBundleNameKey: *const c_void = std::ptr::null();
+/// CFBundle*InfoDictionaryKey constants (CFStringRef) — init at CF init.
+pub fn init_bundle_keys() {
+    unsafe {
+        if kCFBundleVersionKey.is_null() { kCFBundleVersionKey = str_obj(b"CFBundleVersion".to_vec()); }
+        if kCFBundleIdentifierKey.is_null() { kCFBundleIdentifierKey = str_obj(b"CFBundleIdentifier".to_vec()); }
+        if kCFBundleNameKey.is_null() { kCFBundleNameKey = str_obj(b"CFBundleName".to_vec()); }
+    }
+}
+
 // ---- retain/release callbacks (exported for callers) ---------------------
 
 #[no_mangle] pub extern "C" fn dw_cf_retain_cb(p: *const c_void, _info: *const c_void) -> *const c_void { CFRetain(p) }
@@ -899,9 +962,16 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         CFErrorGetTypeID, CFErrorGetCode, CFErrorCopyDescription, CFErrorGetDomain, CFErrorCreate,
         CFTimeZoneGetTypeID, CFTimeZoneCopySystem, CFTimeZoneResetSystem, CFTimeZoneGetName,
         CFArrayInsertValueAtIndex, CFArrayRemoveValueAtIndex, CFDictionaryGetValueIfPresent,
+        CFAutorelease, CFMachPortCreateRunLoopSource, CFMachPortCreate,
+        CFStringConvertEncodingToNSStringEncoding, CFStringConvertNSStringEncodingToEncoding,
+        CFStringConvertIANACharSetNameToEncoding, CFStringConvertEncodingToIANACharSetName,
+        CFBundleCopyInfoDictionaryInDirectory,
     );
     t.push(("_kCFAllocatorNull", &raw const kCFAllocatorNull as *const () as usize));
     t.push(("_kCFAllocatorDefault", &raw const kCFAllocatorDefault as *const () as usize));
+    t.push(("_kCFBundleVersionKey", &raw const kCFBundleVersionKey as *const () as usize));
+    t.push(("_kCFBundleIdentifierKey", &raw const kCFBundleIdentifierKey as *const () as usize));
+    t.push(("_kCFBundleNameKey", &raw const kCFBundleNameKey as *const () as usize));
     t.push(("_kCFAbsoluteTimeIntervalSince1970", &raw const kCFAbsoluteTimeIntervalSince1970 as *const () as usize));
     t.push(("_kCFBooleanTrue", &raw const kCFBooleanTrue as *const () as usize));
     t.push(("_kCFBooleanFalse", &raw const kCFBooleanFalse as *const () as usize));

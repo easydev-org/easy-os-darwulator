@@ -84,6 +84,16 @@ impl HostSys for LinuxHostSys {
         unsafe { rename(a.as_ptr(), b.as_ptr()) }
     }
     fn file_access(&self, path: &str, mode: i32) -> i32 { let p = cstr(path); unsafe { access(p.as_ptr(), mode) } }
+    fn file_read_all(&self, path: &str) -> Option<Vec<u8>> {
+        std::fs::read(path).ok()
+    }
+    fn mkdtemp(&self, template: &str) -> Option<String> {
+        extern "C" { fn mkdtemp(t: *mut u8) -> *mut u8; }
+        let mut b = cstr(template);
+        let r = unsafe { mkdtemp(b.as_mut_ptr()) };
+        if r.is_null() { return None; }
+        Some(unsafe { std::ffi::CStr::from_ptr(r as *const i8) }.to_string_lossy().into_owned())
+    }
     fn file_opendir(&self, path: &str) -> usize {
         let p = cstr(path);
         // Linux opendir via glibc; opaque DIR*.

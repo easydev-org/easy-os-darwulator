@@ -199,8 +199,8 @@
       "version": "0.11.1",
       "source": "https://github.com/keycastr/keycastr/releases/download/v0.11.1/KeyCastr.app.zip",
       "level": "L2-gui",
-      "status": "gap",
-      "gap": "fixups KCVisualizer: unresolved symbol _kTISNotifySelectedKeyboardInputSourceChanged (after 15 @objc class exports + 19 stub ObjC classes + NSApp; 99 symbols remain for KeyCastr)"
+      "status": "loads-crashes",
+      "gap": "all symbols resolved (0 missing); runtime SIGSEGV (rc=139) at libFoundation __swift_instantiateConcreteTypeFromMangledName cache? \u2014 runtime crash, not a load gap"
     }
   ]
 }

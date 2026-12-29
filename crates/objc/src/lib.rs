@@ -1438,6 +1438,58 @@ core::arch::global_asm!(
     "jmp r11",
 );
 
+// objc_msgSendSuper: rdi = struct objc_super* { receiver, superclass },
+// rsi = sel.  Unlike objc_msgSendSuper2 the second word is already the
+// superclass to search (the class to start lookup from).
+core::arch::global_asm!(
+    ".text",
+    ".globl objc_msgSendSuper",
+    "objc_msgSendSuper:",
+    "push rdi",
+    "push rsi",
+    "push rdx",
+    "push rcx",
+    "push r8",
+    "push r9",
+    "sub rsp, 136",
+    "movaps [rsp], xmm0",
+    "movaps [rsp+16], xmm1",
+    "movaps [rsp+32], xmm2",
+    "movaps [rsp+48], xmm3",
+    "movaps [rsp+64], xmm4",
+    "movaps [rsp+80], xmm5",
+    "movaps [rsp+96], xmm6",
+    "movaps [rsp+112], xmm7",
+    "mov rax, [rdi + 8]",
+    "and rax, -8",
+    "mov rdi, rax",
+    "call dw_objc_lookup",
+    "mov r11, rax",
+    "movaps xmm0, [rsp]",
+    "movaps xmm1, [rsp+16]",
+    "movaps xmm2, [rsp+32]",
+    "movaps xmm3, [rsp+48]",
+    "movaps xmm4, [rsp+64]",
+    "movaps xmm5, [rsp+80]",
+    "movaps xmm6, [rsp+96]",
+    "movaps xmm7, [rsp+112]",
+    "add rsp, 136",
+    "pop r9",
+    "pop r8",
+    "pop rcx",
+    "pop rdx",
+    "pop rsi",
+    "pop rdi",
+    "mov rdi, [rdi]",
+    "jmp r11",
+    ".globl objc_msgSendSuper_stret",
+    "objc_msgSendSuper_stret:",
+    "jmp objc_msgSendSuper",
+    ".globl objc_msgSendSuper_fpret",
+    "objc_msgSendSuper_fpret:",
+    "jmp objc_msgSendSuper",
+);
+
 // ---- extended objc4 API used by libswiftCore -----------------------------
 
 fn class_ptr(c: *const Class) -> *const Class { (c as usize & !7usize) as *const Class }
@@ -1758,6 +1810,9 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     vec![
         ("_objc_msgSend", objc_msgSend_addr() as usize),
         ("_objc_msgSendSuper2", objc_msgSendSuper2_addr() as usize),
+        ("_objc_msgSendSuper", objc_msgSendSuper_addr() as usize),
+        ("_objc_msgSendSuper_stret", objc_msgSendSuper_addr() as usize),
+        ("_objc_msgSendSuper_fpret", objc_msgSendSuper_addr() as usize),
         ("_objc_msgSend_stret", objc_msgSend_stret as *const () as usize),
         ("_objc_msgSend_fpret", objc_msgSend_fpret as *const () as usize),
         ("_objc_msgSend_fpret2", objc_msgSend_fpret2 as *const () as usize),
@@ -1908,6 +1963,7 @@ pub extern "C" fn dw_objc_install_exceptions() {
 
 extern "C" {
     fn objc_msgSend();
+    fn objc_msgSendSuper();
     fn objc_msgSendSuper2();
     fn objc_msgSend_stret();
     fn objc_msgSend_fpret();
@@ -1917,6 +1973,7 @@ extern "C" {
 }
 fn objc_msgSend_addr() -> *const () { objc_msgSend as *const () }
 fn objc_msgSendSuper2_addr() -> *const () { objc_msgSendSuper2 as *const () }
+fn objc_msgSendSuper_addr() -> *const () { objc_msgSendSuper as *const () }
 
 /// Call `+load` on `cls` (if implemented) with self=class, _cmd="load".
 #[no_mangle]

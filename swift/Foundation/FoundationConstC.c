@@ -53,17 +53,17 @@ typedef struct {
 extern void *objc_getClass(const char *name);
 extern void *objc_msgSend(void *obj, const char *sel, ...);
 
-static DwClass g_stub_meta[16];
-static DwClass g_stub_cls[16];
+static DwClass g_stub_meta[24];
+static DwClass g_stub_cls[24];
 void *dw_stub_metaclass(const char *name);
-static DwClassRO g_stub_ro[16];
-static DwClassRO g_stub_mro[16];
+static DwClassRO g_stub_ro[24];
+static DwClassRO g_stub_mro[24];
 static int g_stub_n;
 
 static void *stub_class(const char *name) {
     void *nsobject = objc_getClass("NSObject");
     int i = g_stub_n++;
-    if (i >= 16) return nsobject;
+    if (i >= 24) return nsobject;
     DwClassRO *ro = &g_stub_ro[i];
     ro->name = name;
     ro->instanceStart = 8; ro->instanceSize = 8; ro->reserved = 0;
@@ -101,6 +101,9 @@ void *WKContentRuleListStore __asm__("_OBJC_CLASS_$_WKContentRuleListStore");
 void *WKUserScript __asm__("_OBJC_CLASS_$_WKUserScript");
 void *WebPreferences __asm__("_OBJC_CLASS_$_WebPreferences");
 void *WebView __asm__("_OBJC_CLASS_$_WebView");
+void *NSCache __asm__("_OBJC_CLASS_$_NSCache");
+void *NSMapTable __asm__("_OBJC_CLASS_$_NSMapTable");
+void *NSLayoutDimension __asm__("_OBJC_CLASS_$_NSLayoutDimension");
 
 void *NSValueTransformer_meta __asm__("_OBJC_METACLASS_$_NSValueTransformer");
 void *NSConstantArray_meta __asm__("_OBJC_METACLASS_$_NSConstantArray");
@@ -121,6 +124,9 @@ void *WKContentRuleListStore_meta __asm__("_OBJC_METACLASS_$_WKContentRuleListSt
 void *WKUserScript_meta __asm__("_OBJC_METACLASS_$_WKUserScript");
 void *WebPreferences_meta __asm__("_OBJC_METACLASS_$_WebPreferences");
 void *WebView_meta __asm__("_OBJC_METACLASS_$_WebView");
+void *NSCache_meta __asm__("_OBJC_METACLASS_$_NSCache");
+void *NSMapTable_meta __asm__("_OBJC_METACLASS_$_NSMapTable");
+void *NSLayoutDimension_meta __asm__("_OBJC_METACLASS_$_NSLayoutDimension");
 
 __attribute__((constructor)) static void dw_foundation_stub_classes_init(void) {
     NSValueTransformer = stub_class("NSValueTransformer"); NSValueTransformer_meta = stub_meta_of(0);
@@ -142,4 +148,7 @@ __attribute__((constructor)) static void dw_foundation_stub_classes_init(void) {
     WKUserScript = stub_class("WKUserScript"); WKUserScript_meta = stub_meta_of(16);
     WebPreferences = stub_class("WebPreferences"); WebPreferences_meta = stub_meta_of(17);
     WebView = stub_class("WebView"); WebView_meta = stub_meta_of(18);
+    NSCache = stub_class("NSCache"); NSCache_meta = stub_meta_of(19);
+    NSMapTable = stub_class("NSMapTable"); NSMapTable_meta = stub_meta_of(20);
+    NSLayoutDimension = stub_class("NSLayoutDimension"); NSLayoutDimension_meta = stub_meta_of(21);
 }

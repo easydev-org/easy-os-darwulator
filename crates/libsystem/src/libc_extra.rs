@@ -920,6 +920,43 @@ unsafe fn cpp_string_insert(s: *mut [u64; 3], pos: usize, c: *const u8, n: usize
 #[no_mangle] pub extern "C" fn _dispatch_once_f(pred: *mut usize, ctx: *mut u8, f: extern "C" fn(*mut u8)) {
     unsafe { if *pred == 0 { f(ctx); *pred = 1; } }
 }
+/// dispatch_once(pred, block): libdispatch calls the block (^void(void)).
+/// A block's invoke pointer sits at +24 in the block header.
+#[no_mangle] pub unsafe extern "C" fn _dispatch_once(pred: *mut usize, block: *mut u8) {
+    if pred.is_null() || block.is_null() { return; }
+    if *pred == 0 {
+        let invoke = *(block.add(24) as *const usize);
+        if invoke != 0 {
+            let f: extern "C" fn(*mut u8) = core::mem::transmute(invoke);
+            f(block);
+        }
+        *pred = 1;
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn __os_activity_initiate(_desc: *const u8, _flags: u64, _fn: usize, _arg: usize) {
+    // Activity tracing is a no-op; run the block body directly if present.
+    if _fn != 0 { let f: extern "C" fn(usize) = core::mem::transmute(_fn); f(_arg); }
+}
+#[no_mangle] pub unsafe extern "C" fn __os_activity_initiate_f(_d: *const u8, _f: u64, _fn: usize, _arg: usize) {
+    __os_activity_initiate(_d, _f, _fn, _arg);
+}
+#[no_mangle] pub extern "C" fn _os_trace_debug_enabled() -> u8 { 0 }
+#[no_mangle] pub unsafe extern "C" fn __os_trace_with_buffer(_a: *const u8, _b: usize, _c: *const u8, _d: usize, _e: *const u8, _f: usize) {}
+#[no_mangle] pub unsafe extern "C" fn __os_trace_with_buffer_f(_a: *const u8, _b: usize, _c: *const u8, _d: usize, _e: *const u8, _f: usize) {}
+#[no_mangle] pub unsafe extern "C" fn _os_log_impl(_log: *mut u8, _dso: *mut u8, _fmt: *const u8, _buf: *const u8, _size: u32) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_set_string(_x: *mut u8, _key: *const u8, _val: *const u8) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_set_uint64(_x: *mut u8, _key: *const u8, _val: u64) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_set_int64(_x: *mut u8, _key: *const u8, _val: i64) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_set_bool(_x: *mut u8, _key: *const u8, _val: u8) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_dictionary_create(_k: *const c_void, _v: *const c_void, _n: usize) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn _xpc_retain(x: *mut u8) -> *mut u8 { x }
+#[no_mangle] pub unsafe extern "C" fn _xpc_release(_x: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_create_mach_service(_n: *const u8, _q: *mut u8, _f: u64) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_set_event_handler(_c: *mut u8, _h: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_resume(_c: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_send_message(_c: *mut u8, _m: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_cancel(_c: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn _xpc_connection_copy_entitlement_value(_c: *mut u8, _n: *const u8) -> *mut u8 { core::ptr::null_mut() }
 #[no_mangle] pub unsafe extern "C" fn _fma(x: f64, y: f64, z: f64) -> f64 { fma(x, y, z) }
 #[no_mangle] pub unsafe extern "C" fn _fmaf(x: f32, y: f32, z: f32) -> f32 { fmaf(x, y, z) }
 #[no_mangle] pub unsafe extern "C" fn _fmal(x: f64, y: f64, z: f64) -> f64 { fma(x, y, z) }
@@ -1178,3 +1215,38 @@ extern "C" {
     extern "C" { fn access(path: *const u8, mode: i32) -> i32; }
     access(crate::tmp_redirect::map_cstr(path), mode)
 }
+
+#[no_mangle] pub unsafe extern "C" fn __os_log_error_impl(_log: *mut u8, _dso: *mut u8, _fmt: *const u8, _buf: *const u8, _size: u32) {}
+#[no_mangle] pub unsafe extern "C" fn __os_log_impl(_log: *mut u8, _dso: *mut u8, _fmt: *const u8, _buf: *const u8, _size: u32) {}
+#[no_mangle] pub unsafe extern "C" fn __os_log_debug_impl(_log: *mut u8, _dso: *mut u8, _fmt: *const u8, _buf: *const u8, _size: u32) {}
+#[no_mangle] pub unsafe extern "C" fn __os_log_fault_impl(_log: *mut u8, _dso: *mut u8, _fmt: *const u8, _buf: *const u8, _size: u32) {}
+#[no_mangle] pub unsafe extern "C" fn _os_log_type_enabled(_log: *mut u8, _ty: u8) -> u8 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _arc4random_uniform(upper: u32) -> u32 {
+    if upper == 0 { return 0; }
+    let mut b = [0u8; 4];
+    _arc4random_buf(b.as_mut_ptr(), 4);
+    u32::from_le_bytes(b) % upper
+}
+#[no_mangle] pub unsafe extern "C" fn _getxattr(_p: *const u8, _n: *const u8, _v: *mut u8, _s: usize, _pos: u32, _opts: i32) -> isize { -1 }
+#[no_mangle] pub unsafe extern "C" fn _removexattr(_p: *const u8, _n: *const u8, _opts: i32) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _mkdtemp(t: *mut u8) -> *mut u8 {
+    if t.is_null() { return core::ptr::null_mut(); }
+    let tmpl = core::ffi::CStr::from_ptr(t as *const i8).to_string_lossy().into_owned();
+    match darwulator_hostsys::host().mkdtemp(&tmpl) {
+        Some(p) => {
+            let bytes = p.as_bytes();
+            if bytes.len() + 1 > 256 { return core::ptr::null_mut(); }
+            core::ptr::copy_nonoverlapping(bytes.as_ptr(), t, bytes.len());
+            *t.add(bytes.len()) = 0;
+            t
+        }
+        None => core::ptr::null_mut(),
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn _statfs(_p: *const u8, _buf: *mut u8) -> i32 { -1 }
+#[export_name = "_statfs$INODE64"]
+pub unsafe extern "C" fn _statfs_inode64(_p: *const u8, _buf: *mut u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _SMJobSubmit(_domain: *const u8, _job: *mut u8, _out: *mut u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _SMJobRemove(_domain: *const u8, _label: *const u8, _auth: *mut u8, _wait: u8, _out: *mut u8) -> i32 { -1 }
+#[no_mangle] pub static mut _kSMDomainSystemLaunchd: *const c_void = core::ptr::null();
+#[no_mangle] pub static mut _kSMDomainUserLaunchd: *const c_void = core::ptr::null();

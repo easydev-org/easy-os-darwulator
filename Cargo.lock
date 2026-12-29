@@ -5,6 +5,9 @@ version = 4
 [[package]]
 name = "darwulator-corefoundation"
 version = "0.1.0"
+dependencies = [
+ "darwulator-hostsys",
+]
 
 [[package]]
 name = "darwulator-dyld"
