@@ -268036,10 +268036,69 @@
     "init(stringLiteral:)"
    ]
   },
-  "s:10Foundation17LocalizationValueV19stringInterpolationACs013DefaultStringE0V_tcfc": {
+  "s:10Foundation17LocalizationValueV19StringInterpolationV": {
+   "access": "public",
+   "kind": "swift.struct",
+   "sig": "struct StringInterpolation",
+   "title": [
+    "LocalizationValue",
+    "StringInterpolation"
+   ]
+  },
+  "s:10Foundation17LocalizationValueV19StringInterpolationV06appendE0_9specifieryx_SStAA18_FormatSpecifiableRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func appendInterpolation<T>(_ t: T, specifier: String) where T : _FormatSpecifiable",
+   "title": [
+    "LocalizationValue",
+    "StringInterpolation",
+    "appendInterpolation(_:specifier:)"
+   ]
+  },
+  "s:10Foundation17LocalizationValueV19StringInterpolationV06appendE0yySSF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func appendInterpolation(_ t: String)",
+   "title": [
+    "LocalizationValue",
+    "StringInterpolation",
+    "appendInterpolation(_:)"
+   ]
+  },
+  "s:10Foundation17LocalizationValueV19StringInterpolationV06appendE0yyxAA18_FormatSpecifiableRzlF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func appendInterpolation<T>(_ t: T) where T : _FormatSpecifiable",
+   "title": [
+    "LocalizationValue",
+    "StringInterpolation",
+    "appendInterpolation(_:)"
+   ]
+  },
+  "s:10Foundation17LocalizationValueV19StringInterpolationV13appendLiteralyySSF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func appendLiteral(_ t: String)",
+   "title": [
+    "LocalizationValue",
+    "StringInterpolation",
+    "appendLiteral(_:)"
+   ]
+  },
+  "s:10Foundation17LocalizationValueV19StringInterpolationV15literalCapacity18interpolationCountAESi_Sitcfc": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "init(stringInterpolation: DefaultStringInterpolation)",
+   "sig": "init(literalCapacity: Int, interpolationCount: Int)",
+   "title": [
+    "LocalizationValue",
+    "StringInterpolation",
+    "init(literalCapacity:interpolationCount:)"
+   ]
+  },
+  "s:10Foundation17LocalizationValueV19stringInterpolationA2C06StringE0V_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "init(stringInterpolation: LocalizationValue.StringInterpolation)",
    "title": [
     "LocalizationValue",
     "init(stringInterpolation:)"
@@ -296133,7 +296192,7 @@
     "forClass(_:)"
    ]
   },
-  "s:10Foundation23LocalizedStringResourceV19stringInterpolationACs07DefaultcF0V_tcfc": {
+  "s:10Foundation23LocalizedStringResourceV19stringInterpolationAcA17LocalizationValueV0cF0V_tcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init(stringInterpolation: LocalizationValue.StringInterpolation)",
@@ -381749,15 +381808,6 @@
     "Locale",
     "LanguageCode",
     "init(extendedGraphemeClusterLiteral:)"
-   ]
-  },
-  "s:s32ExpressibleByStringInterpolationPss07DefaultcD0V0cD0RtzrlE06stringD0xAD_tcfc::SYNTHESIZED::s:10Foundation17LocalizationValueV": {
-   "access": "public",
-   "kind": "swift.init",
-   "sig": "init(stringInterpolation: DefaultStringInterpolation)",
-   "title": [
-    "LocalizationValue",
-    "init(stringInterpolation:)"
    ]
   },
   "s:s43ExpressibleByExtendedGraphemeClusterLiteralPs013UnicodeScalarF4TypeQz0cdefI0RtzrlE07unicodehF0xAF_tcfc::SYNTHESIZED::s:10Foundation17LocalizationValueV": {

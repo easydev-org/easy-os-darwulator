@@ -61,22 +61,9 @@ public final class __DataStorage {
 extension String {
     public var localized: String { return self }
     public func trimmingCharacters(in set: CharacterSet) -> String { return self }
-    public struct LocalizationValue: ExpressibleByStringLiteral {
-        public init(stringLiteral value: String) {}
-        public init(_ value: String) {}
-        public struct StringInterpolation {
-            public init() {}
-            public mutating func appendInterpolation(_ t: String) {}
-            public mutating func appendInterpolation(_ t: String, specifier: String) {}
-            public mutating func appendLiteral(_ t: String) {}
-        }
-        public init(stringInterpolation: StringInterpolation) {}
-        public var stringInterpolation: StringInterpolation { return StringInterpolation() }
-    }
-    public init(localized value: LocalizationValue, table: String? = nil, bundle: Bundle? = nil, locale: Locale = Locale(identifier: "en_US"), comment: String? = nil) {
+    public init(localized value: Foundation.LocalizationValue, table: String? = nil, bundle: Bundle? = nil, locale: Locale = Locale(identifier: "en_US"), comment: String? = nil) {
         self = ""
     }
-    public static func localized(_ defaultValue: StaticString, table: String? = nil, bundle: Bundle? = nil, locale: Locale = Locale(identifier: "en_US"), comment: StaticString? = nil) -> String { return "" }
 }
 
 extension Error {
@@ -130,4 +117,79 @@ public func _dwDataRepAppend(_ self: inout Data, _ buffer: UnsafeBufferPointer<U
 public func _dwCGFloatTruncating(_ number: NSNumber) -> Double {
     _ = number
     return 0
+}
+
+// ---- _FormatSpecifiable (Apple-SDK clients pass it as the specifier T) ----
+public protocol _FormatSpecifiable {
+    associatedtype _FormatOutput
+    var _specifier: String { get }
+}
+
+// ---- Apple-ABI LocalizationValue symbols: Apple's clients use `SS10FoundationE...`
+// spellings (extension on String); export thunks under those mangled names.
+@_silgen_name("$sSS10FoundationE17LocalizationValueV13stringLiteralACSS_tcfC")
+public func _dwLocValStrLit(_ value: String) -> LocalizationValue { return LocalizationValue(stringLiteral: value) }
+@_silgen_name("$sSS10FoundationE17LocalizationValueV19StringInterpolationV06appendE0_9specifieryx_SStAA18_FormatSpecifiableRzlF")
+public func _dwLocValAppendSpec<T: _FormatSpecifiable>(_ interp: inout LocalizationValue.StringInterpolation, _ t: T, specifier: String) {
+    interp.appendInterpolation(t, specifier: specifier)
+}
+@_silgen_name("$sSS10FoundationE17LocalizationValueV19stringInterpolationACs013DefaultStringE0V_tcfC")
+public func _dwLocValInterp(_ i: LocalizationValue.StringInterpolation) -> LocalizationValue { return LocalizationValue(stringInterpolation: i) }
+
+@_silgen_name("$sSS10FoundationE17LocalizationValueV19StringInterpolationV06appendE0yySSF")
+public func _dwLocValAppendStr(_ interp: inout LocalizationValue.StringInterpolation, _ t: String) {
+    interp.appendInterpolation(t)
+}
+@_silgen_name("$sSS10FoundationE17LocalizationValueV19StringInterpolationV13appendLiteralyySSF")
+public func _dwLocValAppendLiteral(_ interp: inout LocalizationValue.StringInterpolation, _ t: String) {
+    interp.appendLiteral(t)
+}
+@_silgen_name("$sSS10FoundationE17LocalizationValueV19StringInterpolationV15literalCapacity18interpolationCountAESi_SitcfC")
+public func _dwLocValInterpInit(_ literalCapacity: Int, _ interpolationCount: Int) -> LocalizationValue.StringInterpolation {
+    return LocalizationValue.StringInterpolation(literalCapacity: literalCapacity, interpolationCount: interpolationCount)
+}
+@_silgen_name("$sSS10FoundationE17LocalizationValueV19StringInterpolationVMa")
+public func _dwLocValInterpMa() -> Int { return 0 }
+
+@_silgen_name("$sSS10FoundationE17LocalizationValueV19stringInterpolationA2C06StringE0V_tcfC")
+public func _dwLocValInterp2(_ i: LocalizationValue.StringInterpolation) -> LocalizationValue {
+    return LocalizationValue(stringInterpolation: i)
+}
+@_silgen_name("$sSS10FoundationE17LocalizationValueVMa")
+public func _dwLocValMa() -> Int { return 0 }
+@_silgen_name("$sSS10FoundationE17LocalizationValueVMn")
+public func _dwLocValMn() -> Int { return 0 }
+
+// Apple-ABI String.localized(defaultValue:table:bundle:locale:comment:)
+@_silgen_name("$sSS10FoundationE9localized12defaultValue5table6bundle6locale7commentSSs12StaticStringV_SSAAE012LocalizationD0VSSSgSo8NSBundleCSgAA6LocaleVAISgtcfC")
+public func _dwStringLocalized(_ defaultValue: StaticString, _ table: String?, _ bundle: Bundle?, _ locale: Locale, _ comment: String?, _ comment2: StaticString?) -> String {
+    return ""
+}
+
+@_silgen_name("$sSS10FoundationE9localized5table6bundle6locale7commentS2SAAE17LocalizationValueV_SSSgSo8NSBundleCSgAA6LocaleVs12StaticStringVSgtcfC")
+public func _dwStringLocalized2(_ value: LocalizationValue, _ table: String?, _ bundle: Bundle?, _ locale: Locale, _ comment: StaticString?) -> String {
+    return ""
+}
+
+// String(NSString) conversion
+@_silgen_name("$sSS10FoundationEySSSo8NSStringCcfC")
+public func _dwStringFromNSString(_ ns: NSString) -> String {
+    return String(cString: ns.utf8String!)
+}
+
+// Bool/Int bridgeToObjectiveC (NSNumber)
+@_silgen_name("$sSb10FoundationE19_bridgeToObjectiveCSo8NSNumberCyF")
+public func _dwBoolToNSNumber(_ b: Bool) -> NSNumber {
+    return NSNumber(int64: b ? 1 : 0)
+}
+@_silgen_name("$sSi10FoundationE19_bridgeToObjectiveCSo8NSNumberCyF")
+public func _dwIntToNSNumber(_ v: Int) -> NSNumber {
+    return NSNumber(int64: Int64(v))
+}
+
+// Int: _FormatSpecifiable conformance witness table (Apple-SDK clients use
+// Int with the localized string specifier).
+extension Int: _FormatSpecifiable {
+    public typealias _FormatOutput = String
+    public var _specifier: String { return "%lld" }
 }

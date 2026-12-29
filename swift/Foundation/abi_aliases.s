@@ -133,3 +133,10 @@ _$s10Foundation6LocaleV8LanguageV19lineLayoutDirectionSo08NSLocaleC0cE0Ovg = _$s
 _$s10Foundation6LocaleV8LanguageV18characterDirectionSo08NSLocalecE0Vvg = _$s10Foundation6LocaleV8LanguageV18characterDirectionAA8NSLocaleC0cE0Ovg
 .globl _$s10Foundation6LocaleV8LanguageV19lineLayoutDirectionSo08NSLocalecE0Vvg
 _$s10Foundation6LocaleV8LanguageV19lineLayoutDirectionSo08NSLocalecE0Vvg = _$s10Foundation6LocaleV8LanguageV19lineLayoutDirectionAA8NSLocaleC0cF0Ovg
+
+// P40: LocalizationValue append/literal aliases (only text symbols; metadata
+// Mn/N kinds cannot be aliased by ld64.lld "aliasing to symbols of kind 1").
+
+// P40: String(contentsOf:encoding:) where the URL argument is __shared (h_).
+.globl _$sSS10FoundationE10contentsOf8encodingSSAA3URLVh_SSAAE8EncodingVtKcfC
+_$sSS10FoundationE10contentsOf8encodingSSAA3URLVh_SSAAE8EncodingVtKcfC = _$sSS10FoundationE10contentsOf8encodingSSAA3URLV_SSAAE8EncodingVtKcfC

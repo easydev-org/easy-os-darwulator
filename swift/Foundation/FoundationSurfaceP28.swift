@@ -18867,7 +18867,14 @@ extension StringStyle: FormatStyle {}
 // Extra Foundation type shims (C/Apple types referenced by the recorded surface).
 public struct LocalizationValue: ExpressibleByStringLiteral, ExpressibleByStringInterpolation {
     public init(stringLiteral: String) {}
-    public init(stringInterpolation: DefaultStringInterpolation) {}
+    public struct StringInterpolation: StringInterpolationProtocol {
+        public init(literalCapacity: Int, interpolationCount: Int) {}
+        public mutating func appendLiteral(_ t: String) {}
+        public mutating func appendInterpolation(_ t: String) {}
+        public mutating func appendInterpolation<T: _FormatSpecifiable>(_ t: T, specifier: String) {}
+        public mutating func appendInterpolation<T: _FormatSpecifiable>(_ t: T) {}
+    }
+    public init(stringInterpolation: StringInterpolation) {}
 }
 public struct AEDesc {
     public var descriptorType: DescType = 0
