@@ -21,6 +21,14 @@ def run(cmd):
 def main():
     apps = json.load(open(os.path.join(HERE, "apps.json")))["apps"]
     rt_syms = set(run([RT, "--dump-symbols"]).split())
+    # Framework dylibs (IOKit/Security/Foundation/...) export the rest.
+    import glob
+    for d in ("tests/tier2", "tests/swiftlibs", "tests/foundation"):
+        for f in glob.glob(os.path.join(ROOT, d, "*.dylib")):
+            for line in run(["llvm-nm", "-gU", f]).splitlines():
+                p = line.split()
+                if len(p) >= 3 and p[1] in ("T", "S", "D", "B", "R"):
+                    rt_syms.add(p[2])
     common = Counter()
     report = {}
     for a in apps:
