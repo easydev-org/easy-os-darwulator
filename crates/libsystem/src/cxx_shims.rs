@@ -149,6 +149,15 @@ fn fill_darwin_stat(src: &LinuxStat, out: *mut u8) {
     if host_fstat(fd, &mut s) != 0 { return -1; }
     fill_darwin_stat(&s, out); 0
 }
+extern "C" {
+    #[link_name = "fstatat"]
+    fn host_fstatat(dfd: i32, p: *const u8, buf: *mut LinuxStat, flags: i32) -> i32;
+}
+#[no_mangle] pub unsafe extern "C" fn _fstatat(dfd: i32, p: *const u8, out: *mut u8, flags: i32) -> i32 {
+    let mut s: LinuxStat = core::mem::zeroed();
+    if host_fstatat(dfd, crate::tmp_redirect::map_cstr(p), &mut s, flags) != 0 { return -1; }
+    fill_darwin_stat(&s, out); 0
+}
 
 // ---- directory streams (Darwin dirent is 1048 bytes) ----
 thread_local! {
@@ -260,26 +269,30 @@ pub fn darwin_open_flags(f: i32) -> i32 {
 
 // ---- stdio ----
 #[no_mangle] pub unsafe extern "C" fn _fputc(c: i32, stream: *mut u8) -> i32 {
-    let b = c as u8; write(stream as isize as i32, &b, 1); c & 0xff
+    let b = c as u8; write(crate::libc_extra::dw_file_fd(stream), &b, 1); c & 0xff
 }
 #[no_mangle] pub unsafe extern "C" fn _fgetc(stream: *mut u8) -> i32 {
-    let mut b = 0u8; if read(stream as isize as i32, &mut b, 1) == 1 { b as i32 } else { -1 }
+    let fd = crate::libc_extra::dw_file_fd(stream);
+    let mut b = 0u8;
+    let r = read(fd, &mut b, 1);
+    if r == 1 { crate::libc_extra::dw_stream_clear(fd); b as i32 }
+    else { crate::libc_extra::dw_stream_set(fd, r == 0, r < 0); -1 }
 }
 #[no_mangle] pub unsafe extern "C" fn _getc(stream: *mut u8) -> i32 { _fgetc(stream) }
 #[no_mangle] pub unsafe extern "C" fn _ungetc(c: i32, stream: *mut u8) -> i32 {
-    lseek(stream as isize as i32, -1, 1); c
+    lseek(crate::libc_extra::dw_file_fd(stream), -1, 1); c
 }
-#[no_mangle] pub unsafe extern "C" fn _fileno(stream: *mut u8) -> i32 { stream as isize as i32 }
+#[no_mangle] pub unsafe extern "C" fn _fileno(stream: *mut u8) -> i32 { crate::libc_extra::dw_file_fd(stream) }
 #[no_mangle] pub unsafe extern "C" fn _fseeko(stream: *mut u8, off: i64, whence: i32) -> i32 {
-    if lseek(stream as isize as i32, off, whence) < 0 { -1 } else { 0 }
+    if lseek(crate::libc_extra::dw_file_fd(stream), off, whence) < 0 { -1 } else { 0 }
 }
-#[no_mangle] pub unsafe extern "C" fn _ftello(stream: *mut u8) -> i64 { lseek(stream as isize as i32, 0, 1) }
+#[no_mangle] pub unsafe extern "C" fn _ftello(stream: *mut u8) -> i64 { lseek(crate::libc_extra::dw_file_fd(stream), 0, 1) }
 #[no_mangle] pub unsafe extern "C" fn _setbuf(_s: *mut u8, _b: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn _fputwc(wc: i32, stream: *mut u8) -> i32 {
     let mut b = [0u8; 8];
     let n = wcrtomb(b.as_mut_ptr(), wc, core::ptr::null_mut());
     if n == usize::MAX { return -1; }
-    write(stream as isize as i32, b.as_ptr(), n); wc
+    write(crate::libc_extra::dw_file_fd(stream), b.as_ptr(), n); wc
 }
 #[no_mangle] pub unsafe extern "C" fn _getwc(stream: *mut u8) -> i32 {
     let c = _fgetc(stream);
@@ -287,12 +300,12 @@ pub fn darwin_open_flags(f: i32) -> i32 {
     if c < 0x80 { return c; }
     let mut buf = [0u8; 4]; buf[0] = c as u8;
     let need = if c & 0xe0 == 0xc0 { 1 } else if c & 0xf0 == 0xe0 { 2 } else { 3 };
-    for i in 1..=need { let r = read(stream as isize as i32, buf.as_mut_ptr().add(i), 1); if r != 1 { return -1; } }
+    for i in 1..=need { let r = read(crate::libc_extra::dw_file_fd(stream), buf.as_mut_ptr().add(i), 1); if r != 1 { return -1; } }
     let mut wc = 0i32;
     mbrtowc(&mut wc, buf.as_ptr(), 4, core::ptr::null_mut());
     wc
 }
-#[no_mangle] pub unsafe extern "C" fn _ungetwc(_wc: i32, stream: *mut u8) -> i32 { lseek(stream as isize as i32, -1, 1); _wc }
+#[no_mangle] pub unsafe extern "C" fn _ungetwc(_wc: i32, stream: *mut u8) -> i32 { lseek(crate::libc_extra::dw_file_fd(stream), -1, 1); _wc }
 
 // ---- locale / ctype ----
 const CTYPE_A: u32 = 0x100; const CTYPE_C: u32 = 0x200; const CTYPE_D: u32 = 0x400;
@@ -589,6 +602,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("___ulock_wake", __ulock_wake as *const () as usize));
     t.push(("_stat$INODE64", _stat as *const () as usize));
     t.push(("_fstat$INODE64", _fstat as *const () as usize));
+    t.push(("_fstatat", _fstatat as *const () as usize));
+    t.push(("_fstatat$INODE64", _fstatat as *const () as usize));
     t.push(("_lstat$INODE64", _lstat as *const () as usize));
     t.push(("_opendir$INODE64", _opendir as *const () as usize));
     t.push(("_fdopendir$INODE64", _fdopendir as *const () as usize));

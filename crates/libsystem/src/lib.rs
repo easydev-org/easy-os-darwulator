@@ -10,6 +10,7 @@
 
 mod varargs;
 mod libc_extra;
+mod libc_extra2;
 mod fb_shims;
 mod input_shims;
 mod concurrency_shims;
@@ -26,6 +27,10 @@ pub mod fs_session;
 pub mod fs_shims;
 pub mod tmp_redirect;
 pub use libc_extra::{init_args, dw_register_image};
+pub fn argc() -> i32 { libc_extra::argc() }
+pub fn argv_ptr() -> *mut *mut u8 { libc_extra::argv_ptr() }
+pub fn environ_ptr() -> *mut *mut u8 { libc_extra::environ_ptr() }
+pub use libc_extra::{init_guest_args, guest_argc, guest_argv_ptr};
 pub use tlv::dw_tlv_register;
 pub use concurrency_shims::dw_run_atexit;
 pub use tlv::run_tlv_dtors as dw_run_tlv_dtors;
@@ -68,8 +73,19 @@ extern "C" {
         loop { core::hint::spin_loop(); }
     }
 }
+/// Darwin `mmap(2)`: translate Darwin MAP_* flags to Linux ones.  Notably
+/// MAP_ANON is 0x1000 on Darwin but 0x20 on Linux, and MAP_FIXED differs too;
+/// without this Rust's stack-guard allocation (MAP_PRIVATE|MAP_ANON|MAP_FIXED)
+/// fails with EBADF.
 #[no_mangle] pub extern "C" fn _mmap(addr: *mut c_void, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut c_void {
-    unsafe { mmap(addr, len, prot, flags, fd, off) }
+    let mut lflags = 0i32;
+    if flags & 0x0001 != 0 { lflags |= 0x01; }      // MAP_SHARED
+    if flags & 0x0002 != 0 { lflags |= 0x02; }      // MAP_PRIVATE
+    if flags & 0x0010 != 0 { lflags |= 0x10; }      // MAP_FIXED
+    if flags & 0x0040 != 0 { lflags |= 0x4000; }    // MAP_NORESERVE
+    if flags & 0x1000 != 0 { lflags |= 0x20; }      // MAP_ANON
+    if flags & 0x8000 != 0 { lflags |= 0x40; }      // MAP_32BIT
+    unsafe { mmap(addr, len, prot, lflags, fd, off) }
 }
 #[no_mangle] pub extern "C" fn _mprotect(addr: *mut c_void, len: usize, prot: i32) -> i32 { unsafe { mprotect(addr, len, prot) } }
 #[no_mangle] pub extern "C" fn _malloc(size: usize) -> *mut c_void { unsafe { malloc(size) } }
@@ -221,7 +237,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         libc_extra::_os_log_create => "_os_log_create", libc_extra::_os_signpost_enabled => "_os_signpost_enabled",
         libc_extra::_os_signpost_id_generate => "_os_signpost_id_generate", libc_extra::_asl_log => "_asl_log", libc_extra::_backtrace => "_backtrace",
         libc_extra::___error => "___error", libc_extra::_sigaction => "_sigaction", libc_extra::_signal => "_signal", libc_extra::_sigaltstack => "_sigaltstack",
-        libc_extra::_waitpid => "_waitpid", libc_extra::_posix_spawn => "_posix_spawn", libc_extra::___stack_chk_fail => "___stack_chk_fail",
+        libc_extra::_waitpid => "_waitpid", libc_extra::___stack_chk_fail => "___stack_chk_fail",
         libc_extra::_dladdr => "_dladdr",
         libc_extra::_getsectiondata => "_getsectiondata", libc_extra::_pthread_self => "_pthread_self",
         libc_extra::_access => "_access",
@@ -283,6 +299,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("___stack_chk_guard", &raw mut libc_extra::___stack_chk_guard as *const () as usize));
     t.push(("__DefaultRuneLocale", &raw const libc_extra::__DefaultRuneLocale as *const () as usize));
     t.push(("___DefaultRuneLocale", libc_extra::___DefaultRuneLocale.as_ptr() as usize));
+    t.push(("__CurrentRuneLocale", &raw const libc_extra::__CurrentRuneLocale as *const () as usize));
+    t.push(("___CurrentRuneLocale", &raw const libc_extra::__CurrentRuneLocale as *const () as usize));
     t.push(("_getenv", libc_extra::_getenv as *const () as usize));
     t.push(("_stat$INODE64", libc_extra::_stat_ino64 as *const () as usize));
     t.push(("___NSDictionary0__", &raw const libc_extra::___NSDictionary0__ as *const () as usize));
@@ -322,6 +340,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.extend(fb_shims::symbol_table());
     t.extend(input_shims::symbol_table());
     t.extend(concurrency_shims::symbol_table());
+    t.extend(libc_extra2::symbol_table());
     t.extend(vulkan_shims::symbol_table());
     t.extend(winsrv::symbol_table());
     t.extend(net_shims::symbol_table());

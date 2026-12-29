@@ -157,7 +157,7 @@ extern "C" {
 }
 
 pub fn fd_of(stream: *mut u8) -> i32 {
-    stream as isize as i32
+    crate::libc_extra::dw_file_fd(stream)
 }
 
 #[no_mangle]

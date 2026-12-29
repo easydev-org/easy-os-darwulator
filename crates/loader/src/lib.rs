@@ -18,6 +18,8 @@ pub const LC_LOAD_WEAK_DYLIB: u32 = 0x8000_0018;
 pub const LC_REEXPORT_DYLIB: u32 = 0x8000_001f;
 pub const LC_RPATH: u32 = 0x8000_001c;
 pub const LC_DYLD_EXPORTS_TRIE: u32 = 0x8000_0033;
+pub const LC_DYLD_INFO: u32 = 0x22;
+pub const LC_DYLD_INFO_ONLY: u32 = 0x8000_0022;
 pub const MH_EXECUTE: u32 = 2;
 pub const MH_DYLIB: u32 = 6;
 
@@ -54,6 +56,9 @@ pub struct MachO {
     pub entry: Option<u64>,
     pub chained_fixups: Option<(u64, u64)>, // (dataoff, datasize) file offsets
     pub exports_trie: Option<(u64, u64)>,   // (dataoff, datasize) file offsets
+    /// LC_DYLD_INFO[_ONLY]: (rebase_off, rebase_size, bind_off, bind_size,
+    /// weak_bind_off, weak_bind_size, lazy_bind_off, lazy_bind_size, export_off, export_size)
+    pub dyld_info: Option<[u64; 10]>,
     pub dylibs: Vec<String>,
     /// Per-dylib flags: (weak, reexport) parallel to `dylibs`.
     pub dylib_flags: Vec<(bool, bool)>,
@@ -123,6 +128,7 @@ pub fn parse(file0: &[u8]) -> Result<MachO, String> {
     let mut entry = None;
     let mut chained_fixups = None;
     let mut exports_trie = None;
+    let mut dyld_info: Option<[u64; 10]> = None;
     let mut dylibs = Vec::new();
     let mut dylib_flags: Vec<(bool, bool)> = Vec::new();
     let mut rpaths: Vec<String> = Vec::new();
@@ -178,6 +184,13 @@ pub fn parse(file0: &[u8]) -> Result<MachO, String> {
             LC_DYLD_EXPORTS_TRIE => {
                 exports_trie = Some((rd32(file, off + 8) as u64, rd32(file, off + 12) as u64));
             }
+            LC_DYLD_INFO | LC_DYLD_INFO_ONLY => {
+                if off + 48 <= file.len() {
+                    let mut a = [0u64; 10];
+                    for i in 0..10 { a[i] = rd32(file, off + 8 + i * 4) as u64; }
+                    dyld_info = Some(a);
+                }
+            }
             0x0d => { // LC_ID_DYLIB
                 let name_off = rd32(file, off + 8) as usize;
                 if off + name_off < file.len() { id_dylib = Some(cstr(file, off + name_off)); }
@@ -193,7 +206,7 @@ pub fn parse(file0: &[u8]) -> Result<MachO, String> {
             entry = Some(text.vmaddr + entryoff);
         }
     }
-    Ok(MachO { filetype, segments, sections, entryoff, entry, chained_fixups, exports_trie, dylibs, dylib_flags, rpaths, id_dylib, base })
+    Ok(MachO { filetype, segments, sections, entryoff, entry, chained_fixups, exports_trie, dyld_info, dylibs, dylib_flags, rpaths, id_dylib, base })
 }
 
 extern "C" {
@@ -269,6 +282,172 @@ fn read_uleb(d: &[u8], pos: &mut usize) -> u64 {
         if shift >= 64 { break; }
     }
     result
+}
+
+fn read_sleb(d: &[u8], pos: &mut usize) -> i64 {
+    let mut result = 0i64;
+    let mut shift = 0u32;
+    let mut byte = 0u8;
+    loop {
+        if *pos >= d.len() { break; }
+        byte = d[*pos];
+        *pos += 1;
+        result |= ((byte & 0x7f) as i64) << shift;
+        shift += 7;
+        if byte & 0x80 == 0 || shift >= 64 { break; }
+    }
+    if shift < 64 && (byte & 0x40) != 0 {
+        result |= -1i64 << shift;
+    }
+    result
+}
+
+/// Classic `LC_DYLD_INFO[_ONLY]` bind opcode stream (non-chained fixups, used
+/// by older linkers / Rust-built macOS binaries such as ripgrep and fd).
+fn run_bind_opcodes(
+    file: &[u8],
+    m: &MachO,
+    slide: u64,
+    off: u64,
+    size: u64,
+    resolve: &dyn Fn(&str) -> Option<u64>,
+    lazy: bool,
+) -> Result<(), String> {
+    let start = off as usize;
+    let end = (off + size) as usize;
+    if size == 0 || end > file.len() || start >= end { return Ok(()); }
+    let d = &file[start..end];
+    let mut p = 0usize;
+    let mut seg_idx: usize = 0;
+    let mut seg_off: u64 = 0;
+    let mut sym: String = String::new();
+    let mut lib_ordinal: i64 = 0;
+    let mut addend: i64 = 0;
+    let mut guard = 0usize;
+    while p < d.len() {
+        guard += 1;
+        if guard > 4_000_000 { break; }
+        let op = d[p] & 0xF0;
+        let imm = (d[p] & 0x0F) as u64;
+        p += 1;
+        match op {
+            0x00 => { // DONE
+                if lazy { continue; } else { break; }
+            }
+            0x10 => { lib_ordinal = imm as i64; }
+            0x20 => { lib_ordinal = read_uleb(d, &mut p) as i64; }
+            0x30 => {
+                lib_ordinal = if imm == 0 { 0 } else { (imm as i64) | -16 }; // special imm sign-extended
+            }
+            0x40 => { // SET_SYMBOL_TRAILING_FLAGS_IMM
+                let s0 = p;
+                while p < d.len() && d[p] != 0 { p += 1; }
+                sym = String::from_utf8_lossy(&d[s0..p]).into_owned();
+                if p < d.len() { p += 1; }
+            }
+            0x50 => {} // SET_TYPE_IMM
+            0x60 => { addend = read_sleb(d, &mut p); }
+            0x70 => { // SET_SEGMENT_AND_OFFSET_ULEB
+                seg_idx = imm as usize;
+                seg_off = read_uleb(d, &mut p);
+            }
+            0x80 => { // ADD_ADDR_ULEB
+                let v = read_uleb(d, &mut p);
+                seg_off = seg_off.wrapping_add(v);
+            }
+            0x90 | 0xA0 | 0xB0 | 0xC0 => { // DO_BIND variants
+                let mut do_bind = |m: &MachO, seg_idx: usize, seg_off: u64, sym: &str, lib_ordinal: i64, addend: i64| -> Result<(), String> {
+                    let seg = m.segments.get(seg_idx).ok_or_else(|| format!("bind: bad segment index {seg_idx}"))?;
+                    let loc = (seg.vmaddr + slide + seg_off) as *mut u64;
+                    let is_weak = lib_ordinal == -3 || lib_ordinal == -4;
+                    let addr = match resolve(sym) {
+                        Some(a) => a,
+                        None if is_weak => 0,
+                        None => return Err(format!("unresolved symbol {sym}")),
+                    };
+                    unsafe { loc.write((addr as i64 + addend) as u64); }
+                    Ok(())
+                };
+                match op {
+                    0x90 => {
+                        do_bind(m, seg_idx, seg_off, &sym, lib_ordinal, addend)?;
+                        seg_off = seg_off.wrapping_add(8);
+                    }
+                    0xA0 => {
+                        do_bind(m, seg_idx, seg_off, &sym, lib_ordinal, addend)?;
+                        let v = read_uleb(d, &mut p);
+                        seg_off = seg_off.wrapping_add(8).wrapping_add(v);
+                    }
+                    0xB0 => {
+                        do_bind(m, seg_idx, seg_off, &sym, lib_ordinal, addend)?;
+                        seg_off = seg_off.wrapping_add(8 + imm * 8);
+                    }
+                    0xC0 => {
+                        let count = read_uleb(d, &mut p);
+                        let skip = read_uleb(d, &mut p);
+                        for _ in 0..count.min(1_000_000) {
+                            do_bind(m, seg_idx, seg_off, &sym, lib_ordinal, addend)?;
+                            seg_off = seg_off.wrapping_add(8 + skip);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            _ => {}
+        }
+    }
+    Ok(())
+}
+
+/// Classic rebase opcode stream: slide internal pointers.
+fn run_rebase_opcodes(file: &[u8], m: &MachO, slide: u64, off: u64, size: u64) -> Result<(), String> {
+    let start = off as usize;
+    let end = (off + size) as usize;
+    if size == 0 || end > file.len() || start >= end { return Ok(()); }
+    let d = &file[start..end];
+    let mut p = 0usize;
+    let mut seg_idx: usize = 0;
+    let mut seg_off: u64 = 0;
+    let mut guard = 0usize;
+    let mut do_rebase = |m: &MachO, seg_idx: usize, seg_off: u64| -> Result<(), String> {
+        let seg = m.segments.get(seg_idx).ok_or_else(|| format!("rebase: bad segment index {seg_idx}"))?;
+        let loc = (seg.vmaddr + slide + seg_off) as *mut u64;
+        let raw = unsafe { loc.read() };
+        unsafe { loc.write(raw.wrapping_add(slide)); }
+        Ok(())
+    };
+    while p < d.len() {
+        guard += 1;
+        if guard > 4_000_000 { break; }
+        let op = d[p] & 0xF0;
+        let imm = (d[p] & 0x0F) as u64;
+        p += 1;
+        match op {
+            0x00 => break,
+            0x10 => {}
+            0x20 => { seg_idx = imm as usize; seg_off = read_uleb(d, &mut p); }
+            0x30 => { seg_off = seg_off.wrapping_add(read_uleb(d, &mut p)); }
+            0x40 => { seg_off = seg_off.wrapping_add(imm * 8); }
+            0x50 => {
+                for _ in 0..imm { do_rebase(m, seg_idx, seg_off)?; seg_off = seg_off.wrapping_add(8); }
+            }
+            0x60 => {
+                let count = read_uleb(d, &mut p);
+                for _ in 0..count.min(1_000_000) { do_rebase(m, seg_idx, seg_off)?; seg_off = seg_off.wrapping_add(8); }
+            }
+            0x70 => {
+                do_rebase(m, seg_idx, seg_off)?;
+                seg_off = seg_off.wrapping_add(8).wrapping_add(read_uleb(d, &mut p));
+            }
+            0x80 => {
+                let count = read_uleb(d, &mut p);
+                let skip = read_uleb(d, &mut p);
+                for _ in 0..count.min(1_000_000) { do_rebase(m, seg_idx, seg_off)?; seg_off = seg_off.wrapping_add(8 + skip); }
+            }
+            _ => {}
+        }
+    }
+    Ok(())
 }
 
 /// Parse the LC_DYLD_EXPORTS_TRIE and return symbol name -> vmaddr (relative to
@@ -444,6 +623,43 @@ pub fn import_names(file0: &[u8], m: &MachO) -> Result<Vec<String>, String> {
     let file = x86_64_slice(file0)?;
     if let Some((dataoff, datasize)) = m.chained_fixups {
         Ok(chained_imports(file, dataoff as usize, datasize as usize)?.into_iter().map(|x| x.2).collect())
+    } else if let Some(di) = m.dyld_info {
+        // Classic LC_DYLD_INFO[_ONLY]: collect every SET_SYMBOL_TRAILING_FLAGS_IMM
+        // name from the bind, weak_bind and lazy_bind opcode streams.
+        let mut names: Vec<String> = Vec::new();
+        for &(off, size) in &[(di[2], di[3]), (di[4], di[5]), (di[6], di[7])] {
+            let start = off as usize;
+            let end = (off + size) as usize;
+            if size == 0 || end > file.len() || start >= end { continue; }
+            let d = &file[start..end];
+            let mut p = 0usize;
+            while p < d.len() {
+                let op = d[p] & 0xF0;
+                let imm = d[p] & 0x0F;
+                p += 1;
+                match op {
+                    0x00 => { if off == di[2] || off == di[4] { break; } }
+                    0x10 | 0x30 | 0x50 => {}
+                    0x20 => { let _ = read_uleb(d, &mut p); }
+                    0x40 => {
+                        let s0 = p;
+                        while p < d.len() && d[p] != 0 { p += 1; }
+                        names.push(String::from_utf8_lossy(&d[s0..p]).into_owned());
+                        if p < d.len() { p += 1; }
+                    }
+                    0x60 => { let _ = read_sleb(d, &mut p); }
+                    0x70 => { let _ = read_uleb(d, &mut p); }
+                    0x80 => { let _ = read_uleb(d, &mut p); }
+                    0x90 => {}
+                    0xA0 => { let _ = read_uleb(d, &mut p); }
+                    0xB0 => { let _ = imm; }
+                    0xC0 => { let _ = read_uleb(d, &mut p); let _ = read_uleb(d, &mut p); }
+                    _ => {}
+                }
+            }
+        }
+        names.sort(); names.dedup();
+        Ok(names)
     } else {
         Ok(Vec::new())
     }
@@ -560,6 +776,17 @@ pub fn apply_fixups_no_protect(
                     }
                 }
             }
+        }
+    }
+
+    if m.chained_fixups.is_none() {
+        if let Some(di) = m.dyld_info {
+            // [rebase_off, rebase_size, bind_off, bind_size, weak_bind_off,
+            //  weak_bind_size, lazy_bind_off, lazy_bind_size, export_off, export_size]
+            run_rebase_opcodes(file, m, slide, di[0], di[1])?;
+            run_bind_opcodes(file, m, slide, di[2], di[3], resolve, false)?;
+            run_bind_opcodes(file, m, slide, di[4], di[5], resolve, false)?;
+            run_bind_opcodes(file, m, slide, di[6], di[7], resolve, true)?;
         }
     }
 

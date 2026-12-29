@@ -92,7 +92,10 @@ pub extern "C" fn _pthread_create(
         (*tb).ret = core::ptr::null_mut();
         (*tb).joined = 0;
         let mut host: usize = 0;
-        let rc = pthread_create(&mut host, attr, thread_tramp, tb as *mut c_void);
+        // Darwin pthread_attr_t (64 bytes) is not a Linux pthread_attr_t; our
+        // attr shims only accept calls and ignore them, so always pass NULL.
+        let _ = attr;
+        let rc = pthread_create(&mut host, core::ptr::null(), thread_tramp, tb as *mut c_void);
         if rc != 0 {
             free(tb as *mut u8);
             return rc;
@@ -271,17 +274,31 @@ pub extern "C" fn _sem_post(s: *mut c_void) -> i32 {
 pub extern "C" fn _sem_getvalue(s: *mut c_void, v: *mut i32) -> i32 {
     unsafe { sem_getvalue(s, v) }
 }
+/// Darwin `pthread_once_t` is `{ long __sig; char __opaque[8]; }` and statically
+/// initialized to `_PTHREAD_ONCE_SIG_init` (0x30B1BCBA) — not zero.  Treating
+/// only 0 as "not yet run" skipped every initializer in real binaries (jq's TLS
+/// keys were never created, so all `pthread_getspecific` slots aliased key 0
+/// and decContext / dtoa_context overwrote each other).  Handle both 0 (zero
+/// initialized) and the Darwin signature, under a lock, and remember completion
+/// in the signature word itself.
 #[no_mangle]
 pub extern "C" fn _pthread_once(once: *mut u64, init: extern "C" fn()) -> i32 {
+    if once.is_null() { return 22; }
+    const INIT_SIG: u64 = 0x30B1_BCBA;
+    const DONE_SIG: u64 = 0x8000_0000_30B1_BCBA;
     unsafe {
-        let state = once as *mut i32;
-        if *state == 0 {
-            *state = 1;
-            init();
-            *state = 2;
-        }
-        0
+        if core::ptr::read_volatile(once) == DONE_SIG { return 0; }
     }
+    static ONCE_LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
+    let _g = ONCE_LOCK.lock().unwrap_or_else(|e| e.into_inner());
+    unsafe {
+        let v = core::ptr::read_volatile(once);
+        if v == DONE_SIG { return 0; }
+        let _ = INIT_SIG;
+        init();
+        core::ptr::write_volatile(once, DONE_SIG);
+    }
+    0
 }
 #[no_mangle]
 pub extern "C" fn _pthread_mutexattr_setpolicy_np(_a: *mut c_void, _p: i32) -> i32 { 0 }

@@ -43,14 +43,37 @@ extern "C" { fn open(path: *const u8, flags: i32, ...) -> i32; fn close(fd: i32)
 
 // ---- stdio (streams are encoded as their fd: stdout=1, stderr=2, stdin=0) ----
 
-#[no_mangle] pub static mut __stdoutp: *mut u8 = 1 as *mut u8;
-#[no_mangle] pub static mut __stderrp: *mut u8 = 2 as *mut u8;
-#[no_mangle] pub static mut __stdinp: *mut u8 = 0 as *mut u8;
+/// stdio streams are represented as encoded fds (`fd as *mut u8`), except that
+/// a raw NULL would make `if (!stdin)` true in real binaries (jq checks
+/// `!state->current_input`).  Use high sentinel pointer values for the three
+/// standard streams and decode them with `dw_file_fd`.
+pub const DW_STREAM_STDIN: *mut u8 = 0x7000_0000usize as *mut u8;
+pub const DW_STREAM_STDOUT: *mut u8 = 0x7000_0001usize as *mut u8;
+pub const DW_STREAM_STDERR: *mut u8 = 0x7000_0002usize as *mut u8;
+#[inline] pub fn dw_file_fd(stream: *mut u8) -> i32 {
+    let v = stream as usize;
+    if v == 0x7000_0000 { 0 } else if v == 0x7000_0001 { 1 } else if v == 0x7000_0002 { 2 } else { v as i32 }
+}
+/// Per-fd EOF/error flags for our fd-encoded stdio streams (real binaries like
+/// jq loop `while (!feof(f) && !ferror(f))`, so these must become true at EOF).
+pub static mut STREAM_EOF: [u8; 1024] = [0; 1024];
+pub static mut STREAM_ERR: [u8; 1024] = [0; 1024];
+#[inline] pub fn dw_stream_eof(fd: i32) -> bool { fd >= 0 && (fd as usize) < 1024 && unsafe { STREAM_EOF[fd as usize] != 0 } }
+#[inline] pub fn dw_stream_err(fd: i32) -> bool { fd >= 0 && (fd as usize) < 1024 && unsafe { STREAM_ERR[fd as usize] != 0 } }
+#[inline] pub fn dw_stream_set(fd: i32, eof: bool, err: bool) {
+    if fd >= 0 && (fd as usize) < 1024 { unsafe { STREAM_EOF[fd as usize] = eof as u8; STREAM_ERR[fd as usize] = err as u8; } }
+}
+#[inline] pub fn dw_stream_clear(fd: i32) {
+    if fd >= 0 && (fd as usize) < 1024 { unsafe { STREAM_EOF[fd as usize] = 0; STREAM_ERR[fd as usize] = 0; } }
+}
+#[no_mangle] pub static mut __stdoutp: *mut u8 = DW_STREAM_STDOUT;
+#[no_mangle] pub static mut __stderrp: *mut u8 = DW_STREAM_STDERR;
+#[no_mangle] pub static mut __stdinp: *mut u8 = DW_STREAM_STDIN;
 
 #[no_mangle] pub unsafe extern "C" fn _fwrite(ptr: *const u8, size: usize, nmemb: usize, stream: *mut u8) -> usize {
     let total = size * nmemb;
     if total == 0 { return nmemb; }
-    let fd = stream as isize as i32;
+    let fd = dw_file_fd(stream);
     let mut off = 0usize;
     while off < total {
         let n = write(fd, ptr.add(off), total - off);
@@ -62,28 +85,32 @@ extern "C" { fn open(path: *const u8, flags: i32, ...) -> i32; fn close(fd: i32)
 #[no_mangle] pub unsafe extern "C" fn _fread(ptr: *mut u8, size: usize, nmemb: usize, stream: *mut u8) -> usize {
     let total = size * nmemb;
     if total == 0 { return nmemb; }
-    let fd = stream as isize as i32;
+    let fd = dw_file_fd(stream);
     let mut off = 0usize;
+    let mut last: isize = 0;
     while off < total {
-        let n = read(fd, ptr.add(off), total - off);
-        if n <= 0 { break; }
-        off += n as usize;
+        last = read(fd, ptr.add(off), total - off);
+        if last <= 0 { break; }
+        off += last as usize;
     }
+    if off > 0 { dw_stream_clear(fd); }
+    else if last == 0 { dw_stream_set(fd, true, false); }
+    else if last < 0 { dw_stream_set(fd, false, true); }
     if size == 0 { 0 } else { off / size }
 }
 #[no_mangle] pub extern "C" fn _fflush(_stream: *mut u8) -> i32 { 0 }
 #[no_mangle] pub extern "C" fn _flockfile(_stream: *mut u8) {}
 #[no_mangle] pub extern "C" fn _funlockfile(_stream: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn _fclose(stream: *mut u8) -> i32 {
-    let fd = stream as isize as i32;
-    if fd > 2 { close(fd); }
+    let fd = dw_file_fd(stream);
+    if fd > 2 { close(fd); dw_stream_clear(fd); }
     0
 }
 #[no_mangle] pub unsafe extern "C" fn _fseek(s: *mut u8, off: i64, whence: i32) -> i32 {
-    if lseek(s as isize as i32, off, whence) < 0 { -1 } else { 0 }
+    if lseek(dw_file_fd(s), off, whence) < 0 { -1 } else { 0 }
 }
-#[no_mangle] pub unsafe extern "C" fn _ftell(s: *mut u8) -> i64 { lseek(s as isize as i32, 0, 1) }
-#[no_mangle] pub unsafe extern "C" fn _rewind(s: *mut u8) { lseek(s as isize as i32, 0, 0); }
+#[no_mangle] pub unsafe extern "C" fn _ftell(s: *mut u8) -> i64 { lseek(dw_file_fd(s), 0, 1) }
+#[no_mangle] pub unsafe extern "C" fn _rewind(s: *mut u8) { lseek(dw_file_fd(s), 0, 0); }
 #[no_mangle] pub unsafe extern "C" fn _fopen(path: *const u8, mode: *const u8) -> *mut u8 {
     // Dartn mode strings: r/r+ w/w+ a/a+ (with optional b).  Darwin O_* flags:
     // O_WRONLY=1, O_RDWR=2, O_CREAT=0x200, O_TRUNC=0x400, O_APPEND=0x8.
@@ -103,15 +130,15 @@ extern "C" { fn open(path: *const u8, flags: i32, ...) -> i32; fn close(fd: i32)
         flags = if plus { 2 } else { 0 };
     }
     let fd = open(crate::tmp_redirect::map_cstr(path), crate::cxx_shims::darwin_open_flags(flags), 0o666);
-    if fd < 0 { core::ptr::null_mut() } else { fd as isize as *mut u8 }
+    if fd < 0 { core::ptr::null_mut() } else { dw_stream_clear(fd); fd as isize as *mut u8 }
 }
 #[no_mangle] pub unsafe extern "C" fn _fputs(s: *const u8, stream: *mut u8) -> i32 {
     let n = strlen(s);
-    if write(stream as isize as i32, s, n) == n as isize { 0 } else { -1 }
+    if write(dw_file_fd(stream), s, n) == n as isize { 0 } else { -1 }
 }
 #[no_mangle] pub unsafe extern "C" fn _putc(c: i32, stream: *mut u8) -> i32 {
     let b = c as u8;
-    write(stream as isize as i32, &b, 1);
+    write(dw_file_fd(stream), &b, 1);
     c & 0xff
 }
 #[no_mangle] pub unsafe extern "C" fn _fprintf(stream: *mut u8, fmt: *const u8, va: *mut c_void) -> i32 { varargs::dw_fprintf_impl(stream, fmt, va) }
@@ -144,6 +171,33 @@ extern "C" {
 static mut ARGC: i32 = 0;
 static mut ARGV: *mut *mut u8 = core::ptr::null_mut();
 pub fn argc() -> i32 { unsafe { ARGC } }
+/// Raw argv array pointer (for the executable entry `main(argc, argv, envp)`).
+pub fn argv_ptr() -> *mut *mut u8 { unsafe { ARGV } }
+// Guest-visible argv for the executable entry point: [binary, args...]
+// (the darwulator-rt launcher's own argv[0] is stripped so a guest sees the
+// same layout as on macOS: argv[0] is the guest program itself).
+static mut GARGC: i32 = 0;
+static mut GARGV: *mut *mut u8 = core::ptr::null_mut();
+pub fn init_guest_args(args: &[String]) {
+    let mut v: Vec<String> = Vec::new();
+    if args.len() >= 2 { v.push(args[1].clone()); v.extend_from_slice(&args[2..]); }
+    unsafe {
+        let n = v.len();
+        let a = malloc((n + 1) * core::mem::size_of::<*mut u8>()) as *mut *mut u8;
+        for (i, s) in v.iter().enumerate() {
+            let mut b = s.as_bytes().to_vec(); b.push(0);
+            let p = malloc(b.len());
+            core::ptr::copy_nonoverlapping(b.as_ptr(), p, b.len());
+            *a.add(i) = p;
+        }
+        *a.add(n) = core::ptr::null_mut();
+        GARGC = n as i32; GARGV = a;
+    }
+}
+pub fn guest_argc() -> i32 { unsafe { GARGC } }
+pub fn guest_argv_ptr() -> *mut *mut u8 { unsafe { GARGV } }
+/// Raw envp array pointer.
+pub fn environ_ptr() -> *mut *mut u8 { unsafe { _environ } }
 pub fn argv(i: i32) -> *const u8 {
     unsafe {
         if i < 0 || i >= ARGC { return core::ptr::null(); }
@@ -153,8 +207,11 @@ pub fn argv(i: i32) -> *const u8 {
 #[no_mangle] pub static mut ___progname: *mut u8 = b"darwulator\0".as_ptr() as *mut u8;
 #[no_mangle] pub static mut _environ: *mut *mut u8 = core::ptr::null_mut();
 #[no_mangle] pub static mut __NSGetArgc: *mut i32 = &raw mut ARGC;
-pub fn nsgetargc() -> *mut i32 { &raw mut ARGC }
-pub fn nsgetargv() -> *mut *mut *mut u8 { &raw mut ARGV }
+// Darwin binaries (e.g. Rust std::env::args) read argv via _NSGetArgc/Argv;
+// those must be the guest's argv (argv[0] = the guest executable itself, no
+// darwulator-rt launcher prefix), same as what main(argc, argv, envp) gets.
+pub fn nsgetargc() -> *mut i32 { &raw mut GARGC }
+pub fn nsgetargv() -> *mut *mut *mut u8 { &raw mut GARGV }
 pub fn getenviron() -> *mut *mut *mut u8 { &raw mut _environ }
 pub fn getprogname() -> *mut *mut u8 { &raw mut ___progname }
 pub fn init_args(args: &[String]) {
@@ -171,9 +228,21 @@ pub fn init_args(args: &[String]) {
         *v.add(n) = core::ptr::null_mut();
         ARGC = n as i32;
         ARGV = v;
-        // Darwin _environ is a valid pointer to a NULL-terminated envp array.
-        let ev = malloc(core::mem::size_of::<*mut u8>()) as *mut *mut u8;
-        *ev = core::ptr::null_mut();
+        // Real envp array built from the host environment, so getenv()/posix_spawn
+        // /Rust std::env all see PATH, HOME, TMPDIR, ... (Darwin _environ points
+        // at this NULL-terminated array).
+        extern "C" { static environ: *const *const u8; }
+        let mut cnt = 0usize;
+        while !environ.is_null() && !(*environ.add(cnt)).is_null() { cnt += 1; }
+        let ev = malloc((cnt + 1) * core::mem::size_of::<*mut u8>()) as *mut *mut u8;
+        for i in 0..cnt {
+            let src = *environ.add(i);
+            let mut l = 0usize; while *src.add(l) != 0 { l += 1; }
+            let p = malloc(l + 1);
+            core::ptr::copy_nonoverlapping(src, p, l + 1);
+            *ev.add(i) = p;
+        }
+        *ev.add(cnt) = core::ptr::null_mut();
         _environ = ev;
     }
 }
@@ -234,7 +303,7 @@ pub fn mach_task_self_var() -> *mut u32 { &raw mut _mach_task_self_ }
 #[no_mangle] pub extern "C" fn _signal(_sig: i32, _h: usize) -> usize { 0 }
 #[no_mangle] pub extern "C" fn _sigaltstack(_ss: *const u8, _old: *mut u8) -> i32 { 0 }
 #[no_mangle] pub extern "C" fn _waitpid(_pid: i32, _status: *mut i32, _opts: i32) -> i32 { -1 }
-#[no_mangle] pub extern "C" fn _posix_spawn(_pid: *mut i32, _path: *const u8, _fa: *const u8, _attr: *const u8, _argv: *const *const u8, _envp: *const *const u8) -> i32 { -1 }
+// _posix_spawn is implemented in libc_extra2 (real fork/exec).
 #[no_mangle] pub extern "C" fn ___stack_chk_fail() -> ! { unsafe { abort() } }
 #[no_mangle] pub static mut ___stack_chk_guard: u64 = 0x595e9fbd94fda701;
 
@@ -467,8 +536,52 @@ unsafe fn cpp_string_parts(st: &[u64; 3]) -> (bool, usize, usize, *mut u8) {
 extern "C" { fn malloc_usable_size(p: *mut u8) -> usize; }
 unsafe fn libc_malloc_usable(p: *mut u8) -> usize { if p.is_null() { 0 } else { malloc_usable_size(p) } }
 
-#[no_mangle] pub static ___DefaultRuneLocale: [u8; 1024] = [0; 1024];
-#[no_mangle] pub static mut __DefaultRuneLocale: *const u8 = &___DefaultRuneLocale as *const u8;
+/// Darwin `_RuneLocale` layout (x86_64): 8 magic + 32 encoding + 8 sgetrune +
+/// 8 sputrune + 4 invalid_rune = 60 bytes, then `__runetype[256]` (u32),
+/// `__maplower[256]`, `__mapupper[256]`.  Real binaries (jq) read the
+/// runetype table directly for the ctype() fast path, so a zero table breaks
+/// option/lexer classification.  Build the ASCII entries at compile time.
+const _CTYPE_A: u32 = 0x100; const _CTYPE_C: u32 = 0x200; const _CTYPE_D: u32 = 0x400;
+const _CTYPE_G: u32 = 0x800; const _CTYPE_L: u32 = 0x1000; const _CTYPE_P: u32 = 0x2000;
+const _CTYPE_S: u32 = 0x4000; const _CTYPE_U: u32 = 0x8000; const _CTYPE_X: u32 = 0x10000;
+const _CTYPE_B: u32 = 0x20000; const _CTYPE_R: u32 = 0x40000;
+
+const fn build_rune_locale() -> [u8; 3132] {
+    let mut t = [0u8; 3132];
+    // magic "RuneMagA" at 0, encoding "NONE" at 8
+    let magic = *b"RuneMagA";
+    let mut i = 0; while i < 8 { t[i] = magic[i]; i += 1; }
+    let enc = *b"NONE\0\0\0\0";
+    let mut i = 0; while i < 8 { t[8 + i] = enc[i]; i += 1; }
+    // runetype at 60
+    let mut c = 0usize;
+    while c < 128 {
+        let b = c as u8;
+        let mut m: u32 = 0;
+        if b >= b'A' && b <= b'Z' { m |= _CTYPE_A | _CTYPE_U | _CTYPE_G | _CTYPE_R | _CTYPE_X; }
+        if b >= b'a' && b <= b'z' { m |= _CTYPE_A | _CTYPE_L | _CTYPE_G | _CTYPE_R | _CTYPE_X; }
+        if b >= b'0' && b <= b'9' { m |= _CTYPE_D | _CTYPE_G | _CTYPE_R | _CTYPE_X; }
+        if b == b' ' || b == b'\t' || b == b'\n' || b == 0x0b || b == 0x0c || b == b'\r' { m |= _CTYPE_S; }
+        if b == b' ' || b == b'\t' { m |= _CTYPE_B; }
+        if (b >= 0x21 && b <= 0x2f) || (b >= 0x3a && b <= 0x40) || (b >= 0x5b && b <= 0x60) || (b >= 0x7b && b <= 0x7e) { m |= _CTYPE_P | _CTYPE_G | _CTYPE_R; }
+        if b < 0x20 || b == 0x7f { m |= _CTYPE_C; }
+        let o = 60 + c * 4;
+        t[o] = (m & 0xff) as u8; t[o + 1] = ((m >> 8) & 0xff) as u8; t[o + 2] = ((m >> 16) & 0xff) as u8; t[o + 3] = ((m >> 24) & 0xff) as u8;
+        // __maplower at 60 + 1024, __mapupper at 60 + 1024 + 1024
+        let (lo, up) = if b >= b'A' && b <= b'Z' { (b + 32, b) } else if b >= b'a' && b <= b'z' { (b, b - 32) } else { (b, b) };
+        let ol = 60 + 1024 + c * 4; let ou = 60 + 2048 + c * 4;
+        t[ol] = lo; t[ou] = up;
+        c += 1;
+    }
+    t
+}
+#[no_mangle] pub static ___DefaultRuneLocale: [u8; 3132] = build_rune_locale();
+/// Darwin exports `_DefaultRuneLocale` (Mach-O `__DefaultRuneLocale`) as the
+/// `_RuneLocale` struct itself, not a pointer: real binaries load the symbol
+/// address from the GOT and index `__runetype[]` at +0x3c directly.
+#[no_mangle] pub static mut __DefaultRuneLocale: [u8; 3132] = build_rune_locale();
+/// `_CurrentRuneLocale` is a pointer to the active `_RuneLocale`.
+#[no_mangle] pub static mut __CurrentRuneLocale: *const u8 = &___DefaultRuneLocale as *const u8;
 #[no_mangle] pub extern "C" fn __availability_version_check() -> i32 { 0 }
 #[no_mangle] pub extern "C" fn __dyld_is_objc_constant() -> i32 { 0 }
 #[no_mangle] pub extern "C" fn __os_system_version_get_current_version() -> u32 { 0x1a00_0000 }

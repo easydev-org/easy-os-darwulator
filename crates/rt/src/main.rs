@@ -102,8 +102,10 @@ pub fn run_macho(file: &[u8]) -> Result<i64, String> {
     // with a null "requested metadata" argument, exactly as Swift callers do.
     init_swift_class_metadata(&libs);
     let entry = img.macho.entry.ok_or("no entry point")?;
-    let f: extern "C" fn() -> i64 = unsafe { std::mem::transmute(entry as *const ()) };
-    let rc = f();
+    // Darwin executables enter via `main(argc, argv, envp)`; pass the real
+    // arguments instead of leaving rdi/rsi/rdx as garbage.
+    let f: extern "C" fn(i32, *mut *mut u8, *mut *mut u8) -> i64 = unsafe { std::mem::transmute(entry as *const ()) };
+    let rc = f(darwulator_libsystem::guest_argc(), darwulator_libsystem::guest_argv_ptr(), darwulator_libsystem::environ_ptr());
     darwulator_libsystem::dw_run_tlv_dtors();
     darwulator_libsystem::dw_run_atexit();
     Ok(rc)
@@ -294,6 +296,7 @@ fn main() {
         std::process::exit(2);
     }
     darwulator_libsystem::init_args(&args);
+    darwulator_libsystem::init_guest_args(&args);
     // Host-only: when the sandbox makes /tmp read-only (easyos zones use
     // Landlock), transparently redirect guest /tmp paths to $TMPDIR so the
     // prebuilt tests that hard-code /tmp still work.  Inside easyos /tmp is

@@ -261,6 +261,11 @@ impl Host for VmmHost {
         if let Some(rest) = name.strip_prefix('_') {
             if let Some(&a) = self.host_syms.get(rest) { return Some(a); }
         }
+        // Darwin symbol-variant suffixes ($DARWIN_EXTSN, $INODE64, $NOCANCEL,
+        // $UNIX03 ...): resolve the unsuffixed base when the exact form is absent.
+        if let Some(base) = name.split('$').next() {
+            if let Some(&a) = self.host_syms.get(base) { return Some(a); }
+        }
         None
     }
     fn read_file(&self, path: &str) -> Option<Vec<u8>> {
@@ -355,6 +360,11 @@ impl Host for LinuxHost {
         if let Some(&a) = self.host_syms.get(name) { return Some(a); }
         if let Some(rest) = name.strip_prefix('_') {
             if let Some(&a) = self.host_syms.get(rest) { return Some(a); }
+        }
+        // Darwin symbol-variant suffixes ($DARWIN_EXTSN, $INODE64, $NOCANCEL,
+        // $UNIX03 ...): resolve the unsuffixed base when the exact form is absent.
+        if let Some(base) = name.split('$').next() {
+            if let Some(&a) = self.host_syms.get(base) { return Some(a); }
         }
         None
     }
