@@ -130,10 +130,37 @@ fn dw_is_global_like(q: *mut u8) -> bool {
     let base = if when == 0 { dw_mono_ns() } else { when };
     if delta >= 0 { base.saturating_add(delta as u64) } else { base.saturating_sub(delta.unsigned_abs()) }
 }
-#[no_mangle] pub unsafe extern "C" fn _dispatch_get_global_queue(_priority: i64, _flags: usize) -> *mut u8 {
+// libswift_Concurrency requests the global queue with flags = 4
+// (DISPATCH_QUEUE_OVERCOMMIT | ...) and expects a real concurrent queue it can
+// run jobs on from any thread; our Swift `Dispatch` calls with flags = 0 and
+// wants the cooperative pump queue.  Return a real concurrent DwCQueue for
+// flags != 0 so async/await tasks run on worker threads.
+static mut DISPATCH_GLOBAL_REAL: *mut u8 = core::ptr::null_mut();
+#[no_mangle] pub unsafe extern "C" fn _dispatch_get_global_queue(_priority: i64, flags: usize) -> *mut u8 {
+    if flags == 4 || flags == 2 {
+        if DISPATCH_GLOBAL_REAL.is_null() {
+            let q = Box::new(DwCQueue {
+                serial: false,
+                items: Mutex::new(Vec::new()),
+                cond: std::sync::Condvar::new(),
+                started: std::sync::atomic::AtomicBool::new(false),
+            });
+            DISPATCH_GLOBAL_REAL = Box::into_raw(q) as *mut u8;
+        }
+        return DISPATCH_GLOBAL_REAL;
+    }
     return &raw mut DISPATCH_MAIN_Q as *mut u8;
 }
-#[no_mangle] pub unsafe extern "C" fn _dispatch_main() {}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_main() {
+    // `dispatch_main()` never returns on Darwin: the Swift runtime's async-main
+    // drain path (`_swift_dispatchMain`) has no `ret` after calling it.  Pump
+    // the cooperative queue forever; the process terminates via `_exit` from
+    // the runtime once the top-level task and its children finish.
+    loop {
+        dw_dispatch_pump();
+        usleep(500);
+    }
+}
 #[no_mangle] pub unsafe extern "C" fn _dispatch_activate(_o: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn _dispatch_release(_o: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn _dispatch_assert_queue_v2(_q: *mut u8) {}
@@ -507,7 +534,10 @@ static ATEXIT: std::sync::Mutex<Vec<(usize, usize)>> = std::sync::Mutex::new(Vec
 // them for null before calling), so export data slots holding 0.
 #[no_mangle] pub static mut __swift_tsan_acquire: usize = 0;
 #[no_mangle] pub static mut __swift_tsan_release: usize = 0;
-#[no_mangle] pub unsafe extern "C" fn _concurrencyEnableCooperativeQueues(_e: u8) {}
+/// libswift_Concurrency calls this with a bool and branches on the return
+/// (`testb %al,%al`): nonzero selects `_dispatch_get_global_queue(priority, 4)`.
+/// Return 1 so the global executor uses our real concurrent queue.
+#[no_mangle] pub unsafe extern "C" fn _concurrencyEnableCooperativeQueues(_e: u8) -> i32 { 1 }
 #[no_mangle] pub unsafe extern "C" fn _concurrencyEnableTaskSlabAllocator(_e: u8) {}
 #[no_mangle] pub unsafe extern "C" fn _concurrencyIsCurrentExecutorLegacyModeOverride() -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn _concurrencyValidateUncheckedContinuations() {}

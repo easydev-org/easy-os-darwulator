@@ -35,8 +35,10 @@ use core::ffi::c_void;
 extern "C" {
     #[link_name = "write"]
     fn c_write(fd: i32, buf: *const u8, len: usize) -> isize;
-    #[link_name = "_exit"]
-    fn c_exit(code: i32) -> !;
+    // NOTE: cannot declare `#[link_name="_exit"]` here: this crate itself
+    // exports `_exit`, so the call would resolve to our own wrapper and recurse
+    // forever (stack overflow at process exit / async-main drain).
+    // Use the raw Linux exit_group syscall (x86_64: 231) instead.
     fn mmap(addr: *mut c_void, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut c_void;
     fn mprotect(addr: *mut c_void, len: usize, prot: i32) -> i32;
     fn malloc(size: usize) -> *mut c_void;
@@ -58,7 +60,14 @@ extern "C" {
 // ---- Darwin libc exports (underscore names are matched by the loader) ----
 
 #[no_mangle] pub extern "C" fn _write(fd: i32, buf: *const u8, len: usize) -> isize { unsafe { c_write(fd, buf, len) } }
-#[no_mangle] pub extern "C" fn _exit(code: i32) -> ! { unsafe { c_exit(code) } }
+#[no_mangle] pub extern "C" fn _exit(code: i32) -> ! {
+    unsafe {
+        // exit_group(2) == 231 on x86_64; never returns.
+        *(code as *const i32).wrapping_add(0); // keep argument live
+        syscall(231, code as i64);
+        loop { core::hint::spin_loop(); }
+    }
+}
 #[no_mangle] pub extern "C" fn _mmap(addr: *mut c_void, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut c_void {
     unsafe { mmap(addr, len, prot, flags, fd, off) }
 }
