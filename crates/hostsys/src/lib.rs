@@ -126,6 +126,28 @@ pub trait HostSys: Send + Sync {
     fn errno(&self) -> i32;
     fn set_errno(&self, e: i32);
 
+    // ---- math / ctype (libm & locale) ----
+    fn math_sin(&self, x: f64) -> f64;
+    fn math_cos(&self, x: f64) -> f64;
+    fn math_tan(&self, x: f64) -> f64;
+    fn math_exp(&self, x: f64) -> f64;
+    fn math_log(&self, x: f64) -> f64;
+    fn math_log10(&self, x: f64) -> f64;
+    fn math_pow(&self, x: f64, y: f64) -> f64;
+    fn math_floor(&self, x: f64) -> f64;
+    fn math_ceil(&self, x: f64) -> f64;
+    fn math_round(&self, x: f64) -> f64;
+    fn math_fmod(&self, x: f64, y: f64) -> f64;
+    fn math_fabs(&self, x: f64) -> f64;
+    fn math_sqrt(&self, x: f64) -> f64;
+    fn math_atan2(&self, y: f64, x: f64) -> f64;
+
+    // ---- time ----
+    fn time_wall_seconds(&self) -> i64;
+    /// Format Unix time `t` with strftime-like fmt into a C buffer (HostSys
+    /// helper for gmtime_r/localtime_r/strftime paths).
+    fn time_format(&self, t: i64, fmt: &str, utc: bool) -> String;
+
     // ---- misc ----
     fn entropy(&self, buf: &mut [u8]) -> i32;
     fn self_exe_path(&self) -> String;

@@ -54,6 +54,15 @@ extern "C" {
     fn getsockname(fd: i32, addr: *mut c_void, len: *mut u32) -> i32;
     fn getpeername(fd: i32, addr: *mut c_void, len: *mut u32) -> i32;
     fn poll(fds: *mut c_void, nfds: u64, timeout: i32) -> i32;
+    fn sin(x: f64) -> f64; fn cos(x: f64) -> f64; fn tan(x: f64) -> f64;
+    fn exp(x: f64) -> f64; fn log(x: f64) -> f64; fn log10(x: f64) -> f64;
+    fn pow(x: f64, y: f64) -> f64; fn floor(x: f64) -> f64; fn ceil(x: f64) -> f64;
+    fn round(x: f64) -> f64; fn fmod(x: f64, y: f64) -> f64; fn fabs(x: f64) -> f64;
+    fn sqrt(x: f64) -> f64; fn atan2(y: f64, x: f64) -> f64;
+    fn time(t: *mut i64) -> i64;
+    fn gmtime_r(t: *const i64, tm: *mut u8) -> *mut u8;
+    fn localtime_r(t: *const i64, tm: *mut u8) -> *mut u8;
+    fn strftime(s: *mut u8, max: usize, fmt: *const u8, tm: *const u8) -> usize;
     fn syscall(num: i64, ...) -> i64;
     fn __errno_location() -> *mut i32;
 }
@@ -214,6 +223,36 @@ impl HostSys for LinuxHostSys {
     fn net_poll(&self, fds: *mut c_void, nfds: u64, timeout: i32) -> i32 { unsafe { poll(fds, nfds, timeout) } }
     fn errno(&self) -> i32 { unsafe { *__errno_location() } }
     fn set_errno(&self, e: i32) { unsafe { *__errno_location() = e; } }
+
+
+    fn math_sin(&self, x: f64) -> f64 { unsafe { sin(x) } }
+    fn math_cos(&self, x: f64) -> f64 { unsafe { cos(x) } }
+    fn math_tan(&self, x: f64) -> f64 { unsafe { tan(x) } }
+    fn math_exp(&self, x: f64) -> f64 { unsafe { exp(x) } }
+    fn math_log(&self, x: f64) -> f64 { unsafe { log(x) } }
+    fn math_log10(&self, x: f64) -> f64 { unsafe { log10(x) } }
+    fn math_pow(&self, x: f64, y: f64) -> f64 { unsafe { pow(x, y) } }
+    fn math_floor(&self, x: f64) -> f64 { unsafe { floor(x) } }
+    fn math_ceil(&self, x: f64) -> f64 { unsafe { ceil(x) } }
+    fn math_round(&self, x: f64) -> f64 { unsafe { round(x) } }
+    fn math_fmod(&self, x: f64, y: f64) -> f64 { unsafe { fmod(x, y) } }
+    fn math_fabs(&self, x: f64) -> f64 { unsafe { fabs(x) } }
+    fn math_sqrt(&self, x: f64) -> f64 { unsafe { sqrt(x) } }
+    fn math_atan2(&self, y: f64, x: f64) -> f64 { unsafe { atan2(y, x) } }
+    fn time_wall_seconds(&self) -> i64 { unsafe { time(core::ptr::null_mut()) } }
+    fn time_format(&self, t: i64, fmt: &str, utc: bool) -> String {
+        // Use the host libc strftime with a tm from gmtime_r/localtime_r.
+        let mut tm = [0u8; 128];
+        let tp: *const i64 = &t;
+        unsafe {
+            let r = if utc { gmtime_r(tp, tm.as_mut_ptr()) } else { localtime_r(tp, tm.as_mut_ptr()) };
+            if r.is_null() { return String::new(); }
+        }
+        let f = cstr(fmt);
+        let mut out = vec![0u8; 256];
+        let n = unsafe { strftime(out.as_mut_ptr(), out.len(), f.as_ptr(), tm.as_ptr()) };
+        String::from_utf8_lossy(&out[..n]).into_owned()
+    }
 
     fn entropy(&self, buf: &mut [u8]) -> i32 {
         let r = unsafe { getrandom(buf.as_mut_ptr(), buf.len(), 0) };
