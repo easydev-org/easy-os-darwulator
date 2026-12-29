@@ -218819,6 +218819,44 @@
           },
           {
             "kind": "Function",
+            "name": "requestObjC",
+            "printedName": "requestObjC(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSURLRequest",
+                "printedName": "Foundation.NSURLRequest",
+                "usr": "c:@M@Foundation@objc(cs)NSURLRequest"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSURL?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSURL",
+                    "printedName": "Foundation.NSURL",
+                    "usr": "c:@M@Foundation@objc(cs)NSURL"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@Foundation@objc(cs)NSURLRequest(cm)requestWithURL:",
+            "mangledName": "$s10Foundation12NSURLRequestC11requestObjCyAcA5NSURLCSgFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "objc_name": "requestWithURL:",
+            "declAttributes": [
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "request",
             "printedName": "request(with:)",
             "children": [
@@ -223561,6 +223599,35 @@
             "mangledName": "$s10Foundation12NSURLSessionC8dataTask4with17completionHandlerAA0b4DataD0CAA5NSURLC_yAA6NSDataCSg_AA13NSURLResponseCSgAA7NSErrorCSgtXLtF",
             "moduleName": "Foundation",
             "objc_name": "dataTaskWithURL:completionHandler:",
+            "declAttributes": [
+              "AccessControl",
+              "ObjC"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "dataTaskWithUrl",
+            "printedName": "dataTaskWithUrl(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSURLSessionDataTask",
+                "printedName": "Foundation.NSURLSessionDataTask",
+                "usr": "c:@M@Foundation@objc(cs)NSURLSessionDataTask"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSURL",
+                "printedName": "Foundation.NSURL",
+                "usr": "c:@M@Foundation@objc(cs)NSURL"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "c:@M@Foundation@objc(cs)NSURLSession(im)dataTaskWithURL:",
+            "mangledName": "$s10Foundation12NSURLSessionC15dataTaskWithUrlyAA0b4DataD0CAA5NSURLCF",
+            "moduleName": "Foundation",
+            "objc_name": "dataTaskWithURL:",
             "declAttributes": [
               "AccessControl",
               "ObjC"
@@ -757752,910 +757819,910 @@
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 338535,
+      "offset": 338657,
       "length": 26,
       "value": "\"application\/octet-stream\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 340216,
+      "offset": 340338,
       "length": 3,
       "value": "200"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 343384,
+      "offset": 343506,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 350442,
+      "offset": 350735,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 350476,
+      "offset": 350769,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 354456,
+      "offset": 354749,
       "length": 3,
       "value": "\"0\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 354874,
+      "offset": 355167,
       "length": 5,
       "value": "\"NaN\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 354972,
+      "offset": 355265,
       "length": 3,
       "value": "\"0\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 355067,
+      "offset": 355360,
       "length": 3,
       "value": "\"1\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "FloatLiteral",
-      "offset": 355327,
+      "offset": 355620,
       "length": 3,
       "value": "0.0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 377545,
+      "offset": 377838,
       "length": 66,
       "value": "\"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+\/\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 381112,
+      "offset": 381405,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 381330,
+      "offset": 381623,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 393122,
+      "offset": 393415,
       "length": 20,
       "value": "\"CFBundleIdentifier\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 393251,
+      "offset": 393544,
       "length": 23,
       "value": "\"org.darwulator.bundle\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 393674,
+      "offset": 393967,
       "length": 12,
       "value": "\"darwulator\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 393718,
+      "offset": 394011,
       "length": 14,
       "value": "\"CFBundleName\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 393780,
+      "offset": 394073,
       "length": 5,
       "value": "\"1.0\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 393817,
+      "offset": 394110,
       "length": 28,
       "value": "\"CFBundleShortVersionString\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 393893,
+      "offset": 394186,
       "length": 23,
       "value": "\"org.darwulator.bundle\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 393948,
+      "offset": 394241,
       "length": 20,
       "value": "\"CFBundleIdentifier\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "Dictionary",
-      "offset": 394014,
+      "offset": 394307,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 401665,
+      "offset": 401958,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 401712,
+      "offset": 402005,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 401722,
+      "offset": 402015,
       "length": 2,
       "value": "64"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 402649,
+      "offset": 402942,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 402696,
+      "offset": 402989,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 402706,
+      "offset": 402999,
       "length": 2,
       "value": "64"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 402732,
+      "offset": 403025,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 402755,
+      "offset": 403048,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 404107,
+      "offset": 404400,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 404117,
+      "offset": 404410,
       "length": 2,
       "value": "64"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 404164,
+      "offset": 404457,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 404174,
+      "offset": 404467,
       "length": 2,
       "value": "48"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 404200,
+      "offset": 404493,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 404223,
+      "offset": 404516,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 405841,
+      "offset": 406134,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 405877,
+      "offset": 406170,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "FloatLiteral",
-      "offset": 411690,
+      "offset": 411983,
       "length": 11,
       "value": "978307200.0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 413215,
+      "offset": 413508,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 413274,
+      "offset": 413567,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 413336,
+      "offset": 413629,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 413391,
+      "offset": 413684,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 413451,
+      "offset": 413744,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 413508,
+      "offset": 413801,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 413572,
+      "offset": 413865,
       "length": 1,
       "value": "7"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 413631,
+      "offset": 413924,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 413691,
+      "offset": 413984,
       "length": 1,
       "value": "9"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 413749,
+      "offset": 414042,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 413814,
+      "offset": 414107,
       "length": 2,
       "value": "11"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 413879,
+      "offset": 414172,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 413944,
+      "offset": 414237,
       "length": 2,
       "value": "13"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414009,
+      "offset": 414302,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414074,
+      "offset": 414367,
       "length": 2,
       "value": "15"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414135,
+      "offset": 414428,
       "length": 2,
       "value": "21"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414197,
+      "offset": 414490,
       "length": 2,
       "value": "30"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414254,
+      "offset": 414547,
       "length": 10,
       "value": "0x90000100"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414328,
+      "offset": 414621,
       "length": 10,
       "value": "0x90000100"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414341,
+      "offset": 414634,
       "length": 10,
       "value": "0x00010000"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414418,
+      "offset": 414711,
       "length": 10,
       "value": "0x90000100"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414431,
+      "offset": 414724,
       "length": 10,
       "value": "0x00020000"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414496,
+      "offset": 414789,
       "length": 10,
       "value": "0x8c000100"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414570,
+      "offset": 414863,
       "length": 10,
       "value": "0x8c000100"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414583,
+      "offset": 414876,
       "length": 10,
       "value": "0x00010000"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414660,
+      "offset": 414953,
       "length": 10,
       "value": "0x8c000100"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 414673,
+      "offset": 414966,
       "length": 10,
       "value": "0x00020000"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 414767,
+      "offset": 415060,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 421510,
+      "offset": 421803,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 428233,
+      "offset": 428526,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 442340,
+      "offset": 442633,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 452894,
+      "offset": 453187,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 453032,
+      "offset": 453325,
       "length": 20,
       "value": "\"CFBundleExecutable\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 453106,
+      "offset": 453399,
       "length": 9,
       "value": "\"\/MacOS\/\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 453203,
+      "offset": 453496,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 453251,
+      "offset": 453544,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "Dictionary",
-      "offset": 454092,
+      "offset": 454385,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "Dictionary",
-      "offset": 454888,
+      "offset": 455181,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 455626,
+      "offset": 455919,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 455655,
+      "offset": 455948,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 455677,
+      "offset": 455970,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 455698,
+      "offset": 455991,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 455720,
+      "offset": 456013,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 455743,
+      "offset": 456036,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 455765,
+      "offset": 456058,
       "length": 1,
       "value": "7"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 455787,
+      "offset": 456080,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 455813,
+      "offset": 456106,
       "length": 1,
       "value": "9"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 455835,
+      "offset": 456128,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 455855,
+      "offset": 456148,
       "length": 2,
       "value": "11"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 455884,
+      "offset": 456177,
       "length": 2,
       "value": "13"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "Array",
-      "offset": 456187,
+      "offset": 456480,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "Dictionary",
-      "offset": 458303,
+      "offset": 458596,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462529,
+      "offset": 462822,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462560,
+      "offset": 462853,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462585,
+      "offset": 462878,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462619,
+      "offset": 462912,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462640,
+      "offset": 462933,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462664,
+      "offset": 462957,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462685,
+      "offset": 462978,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462703,
+      "offset": 462996,
       "length": 1,
       "value": "7"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462727,
+      "offset": 463020,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462749,
+      "offset": 463042,
       "length": 1,
       "value": "9"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462767,
+      "offset": 463060,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462796,
+      "offset": 463089,
       "length": 2,
       "value": "11"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462819,
+      "offset": 463112,
       "length": 2,
       "value": "99"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 462841,
+      "offset": 463134,
       "length": 3,
       "value": "100"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 463152,
+      "offset": 463445,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 463227,
+      "offset": 463520,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 463558,
+      "offset": 463851,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 465977,
+      "offset": 466270,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 466066,
+      "offset": 466359,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 466114,
+      "offset": 466407,
       "length": 7,
       "value": "\"en_US\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 467356,
+      "offset": 467649,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 467450,
+      "offset": 467743,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 467492,
+      "offset": 467785,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "StringLiteral",
-      "offset": 467536,
+      "offset": 467829,
       "length": 7,
       "value": "\"en_US\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 470610,
+      "offset": 470903,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 470653,
+      "offset": 470946,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 470697,
+      "offset": 470990,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 471357,
+      "offset": 471650,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 471616,
+      "offset": 471909,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 471768,
+      "offset": 472061,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 473800,
+      "offset": 474093,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 473866,
+      "offset": 474159,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 473930,
+      "offset": 474223,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 486566,
+      "offset": 486859,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 486598,
+      "offset": 486891,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 486631,
+      "offset": 486924,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 486645,
+      "offset": 486938,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "IntegerLiteral",
-      "offset": 486736,
+      "offset": 487029,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/Foundation.swift",
       "kind": "BooleanLiteral",
-      "offset": 488399,
+      "offset": 488692,
       "length": 4,
       "value": "true"
     },

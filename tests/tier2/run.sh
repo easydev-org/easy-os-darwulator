@@ -44,10 +44,12 @@ build_mm() {
 build_c "$HERE/clients/keychain.c" "$HERE/keychain.macho" -framework Security -framework Foundation
 build_c "$HERE/clients/dispatch_c.c" "$HERE/dispatch_c.macho"
 build_m "$HERE/clients/defaults.m" "$HERE/defaults.macho" -framework Foundation
+build_m "$HERE/clients/trust.m" "$HERE/trust.macho" -framework Security -framework Foundation
 build_c "$HERE/clients/imageio.c" "$HERE/imageio.macho" -framework ImageIO -framework CoreGraphics -framework Foundation
 build_c "$HERE/clients/cfnetwork.c" "$HERE/cfnetwork.macho" -framework CFNetwork -framework Foundation
 build_m "$HERE/clients/avfoundation.m" "$HERE/avfoundation.macho" -framework Foundation -framework AVFoundation
 build_m "$HERE/clients/webkit.m" "$HERE/webkit.macho" -framework Foundation -framework WebKit
+build_m "$HERE/clients/webkit_net.m" "$HERE/webkit_net.macho" -framework Foundation -framework WebKit
 build_m "$HERE/clients/coredata.m" "$HERE/coredata.macho" -framework Foundation -framework CoreData
 build_mm "$HERE/clients/mixed.mm" "$HERE/mixed.macho" -framework Foundation -framework AppKit -framework Security -framework ImageIO -framework CoreGraphics
 build_c "$HERE/clients/network_media.c" "$HERE/network_media.macho" -framework Network -framework CoreVideo -framework IOSurface -framework Foundation
@@ -76,6 +78,16 @@ expect keychain "$out" "add=0"
 expect keychain "$out" "find=0"
 expect keychain "$out" "secret=s3cr3t"
 expect keychain "$out" "del=0"
+
+out="$(run "$HERE/trust.macho")"
+expect trust "$out" "cert=1"
+expect trust "$out" "cn=Darwulator Test"
+expect trust "$out" "roundtrip=1"
+expect trust "$out" "create=0 trust=1"
+expect trust "$out" "eval=0 result=0 count=1"
+expect trust "$out" "evalWithError=1 err=0"
+expect trust "$out" "first=Darwulator Test"
+expect trust "$out" "bad=1"
 
 out="$(run "$HERE/imageio.macho")"
 expect imageio "$out" "decode=1 1x1"
@@ -127,11 +139,16 @@ def chunk(t, d):
 raw = bytes([0, 255, 0, 0, 255])
 png = b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", 1, 1, 8, 6, 0, 0, 0)) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
 open(sys.argv[1], "wb").write(png)
+open(sys.argv[1].rsplit("/", 1)[0] + "/page.html", "w").write("<html><head><title>Net Page</title></head><body>hello web</body></html>")
 PY
 python3 -m http.server 18080 --bind 127.0.0.1 --directory "$SRV" >/dev/null 2>&1 &
 SRVPID=$!
 trap 'kill $SRVPID 2>/dev/null || true' EXIT
 sleep 0.6
+
+out="$(DW_TEST_WEB_URL=http://127.0.0.1:18080/page.html run "$HERE/webkit_net.macho")"
+expect webkit_net "$out" "net title=Net Page loading=0"
+expect webkit_net "$out" "net js=Net Page:71"
 
 out="$(DW_TEST_URL=http://127.0.0.1:18080/pixel.png run "$HERE/mixed.macho")"
 expect mixed "$out" "app=1 policy=0"

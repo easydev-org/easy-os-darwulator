@@ -3,6 +3,7 @@
 #import <WebKit/WebKit.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include "duktape.h"
 
 // State side tables in plain C (avoids depending on Foundation collections in
@@ -15,6 +16,29 @@ static DSRec *dsrec(id o) { for (int i = 0; i < gDSN; i++) if (gDS[i].obj == o) 
 typedef struct { id obj; WKWebViewConfiguration *cfg; NSString *title; NSURL *url; BOOL loading; double progress; NSString *html; } WVRec;
 static WVRec gWV[MAXOBJ]; static int gWVN;
 static WVRec *wvrec(id o) { for (int i = 0; i < gWVN; i++) if (gWV[i].obj == o) return &gWV[i]; if (gWVN < MAXOBJ) { WVRec *r = &gWV[gWVN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; } return &gWV[0]; }
+
+// Minimal declarations for the Foundation NSURLSession facade used below.
+@interface NSURL (DWWebKit)
+- (NSString *)absoluteString;
+@end
+@interface NSURLSessionDataTask (DWWebKit)
+- (int)stateValue;
+- (NSData *)dataObject;
+@end
+@interface NSURLSession (DWWebKit)
++ (NSURLSession *)sharedSession;
+- (NSURLSessionDataTask *)dataTaskWithURL:(NSURL *)url;
+@end
+@interface NSURLSessionDataTask (DWWebKitResume)
+- (void)resume;
+@end
+@interface NSData (DWWebKit)
+- (NSUInteger)length;
+@end
+@interface NSString (DWWebKit)
+- (NSString *)initWithData:(NSData *)data encoding:(NSUInteger)enc;
+- (BOOL)hasPrefix:(NSString *)prefix;
+@end
 
 @implementation WKWebsiteDataStore
 + (instancetype)defaultDataStore { return [[self alloc] init]; }
@@ -58,28 +82,62 @@ static WVRec *wvrec(id o) { for (int i = 0; i < gWVN; i++) if (gWV[i].obj == o) 
 - (BOOL)isLoading { return wvrec(self)->loading; }
 - (double)estimatedProgress { return wvrec(self)->progress; }
 - (NSString *)html { return wvrec(self)->html ?: @""; }
+// Extract <title> from an HTML string into r->title.
+static void dw_set_title_from_html(WVRec *r, NSString *h) {
+    const char *cs = [h UTF8String];
+    r->title = nil;
+    if (!cs) return;
+    const char *t1 = strstr(cs, "<title>");
+    if (t1) {
+        t1 += 7;
+        const char *t2 = strstr(t1, "</title>");
+        if (t2) {
+            size_t n = (size_t)(t2 - t1);
+            char *buf = (char*)malloc(n + 1);
+            memcpy(buf, t1, n); buf[n] = 0;
+            r->title = [NSString stringWithUTF8String:buf];
+            free(buf);
+        }
+    }
+}
+
 - (void)loadHTMLString:(NSString *)string baseURL:(NSURL *)baseURL {
     WVRec *r = wvrec(self);
     NSString *h = string ?: @"";
     r->html = h; r->url = baseURL; r->loading = NO; r->progress = 1.0;
-    const char *cs = [h UTF8String];
-    if (cs) {
-        const char *t1 = strstr(cs, "<title>");
-        if (t1) {
-            t1 += 7;
-            const char *t2 = strstr(t1, "</title>");
-            if (t2) {
-                size_t n = (size_t)(t2 - t1);
-                char *buf = (char*)malloc(n + 1);
-                memcpy(buf, t1, n); buf[n] = 0;
-                r->title = [NSString stringWithUTF8String:buf];
-                free(buf);
-            }
-        }
-    }
+    dw_set_title_from_html(r, h);
 }
 - (void)loadRequest:(NSURLRequest *)request {
-    WVRec *r = wvrec(self); r->url = request.URL; r->loading = NO; r->progress = 1.0;
+    WVRec *r = wvrec(self);
+    NSURL *u = request.URL;
+    r->url = u;
+    r->progress = 0.5;
+    NSString *abs = [u absoluteString];
+    if (abs && ([abs hasPrefix:@"http://"] || [abs hasPrefix:@"https://"])) {
+        // Real network load: NSURLSession's dataTask runs the blocking HTTP(S)
+        // transfer on a worker thread; wait for it here (WebKit's own load is
+        // asynchronous, but a synchronous page load is enough for the facade).
+        NSURLSessionDataTask *t = [[NSURLSession sharedSession] dataTaskWithURL:u];
+        [t resume];
+        for (int i = 0; i < 20000; i++) {
+            if ([t stateValue] == 2) break;
+            usleep(1000);
+        }
+        NSData *d = [t dataObject];
+        if (d && [d length] > 0) {
+            NSString *html = [[NSString alloc] initWithData:d encoding:NSUTF8StringEncoding];
+            if (!html) html = [[NSString alloc] initWithData:d encoding:NSISOLatin1StringEncoding];
+            if (html) {
+                r->html = html;
+                dw_set_title_from_html(r, html);
+            }
+        }
+        r->loading = NO;
+        r->progress = 1.0;
+        return;
+    }
+    r->loading = NO;
+    r->progress = 1.0;
 }
 - (void)evaluateJavaScript:(NSString *)script completionHandler:(void (^)(id, NSError *))handler {
     if (!handler) return;

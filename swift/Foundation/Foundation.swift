@@ -7477,6 +7477,7 @@ public class NSURLRequest: NSObject {
         if _headers == nil { _headers = NSDictionary() }
         if let v { _headers!.setObject(v, forKey: f) }
     }
+    @objc(requestWithURL:) public class func requestObjC(_ url: NSURL?) -> NSURLRequest { return NSURLRequest(url: url) }
     public class func request(with url: NSURL?) -> NSURLRequest { return NSURLRequest(url: url) }
     @objc public func mutableCopy() -> NSMutableURLRequest {
         let m = NSMutableURLRequest(url: _url)
@@ -7678,6 +7679,9 @@ public class NSURLSession: NSObject {
     @objc(dataTaskWithURL:completionHandler:)
     public func dataTask(with url: NSURL, completionHandler: @escaping @convention(block) (NSData?, NSURLResponse?, NSError?) -> Void) -> NSURLSessionDataTask {
         return dataTask(with: NSURLRequest(url: url), completionHandler: completionHandler)
+    }
+    @objc(dataTaskWithURL:) public func dataTaskWithUrl(_ url: NSURL) -> NSURLSessionDataTask {
+        return NSURLSessionDataTask(request: NSURLRequest(url: url))
     }
     public func dataTask(with url: NSURL) -> NSURLSessionDataTask {
         return NSURLSessionDataTask(request: NSURLRequest(url: url))
