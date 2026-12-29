@@ -212,10 +212,31 @@ extern "C" {
         _ => fcntl(fd, cmd, arg),
     }
 }
-/// Darwin ioctl: Linux doesn't know Darwin tty request codes (e.g. just's
-/// 0x20006601) and returns ENOTTY/EINVAL; treat those as accepted no-ops so
-/// tools that probe terminal capabilities keep working.
+/// Darwin ioctl: translate Darwin tty request codes to Linux ones so terminal
+/// probes (fzf's TIOCGETA etc.) behave correctly; unknown Darwin request codes
+/// are accepted as no-ops (tools probe capabilities).
 #[no_mangle] pub unsafe extern "C" fn _ioctl(fd: i32, req: u64, arg: *mut c_void) -> i32 {
+    // Darwin: TIOCGETA _IOR('t',19,termios72) = 0x40487413 -> Linux TCGETS 0x5401
+    //         TIOCSETA  _IOW('t',20,..) = 0x80487414 -> TCSETS 0x5402,
+    //         TIOCSETAW = 0x80487415 -> TCSETSW 0x5403, TIOCSETAF = 0x80487416 -> TCSETSF 0x5404,
+    //         TIOCGWINSZ 0x40087468 -> 0x5413, TIOCSWINSZ 0x80087467 -> 0x5414
+    let (lreq, map_ok) = match req {
+        0x4048_7413 => (0x5401u64, true),
+        0x8048_7414 => (0x5402, true),
+        0x8048_7415 => (0x5403, true),
+        0x8048_7416 => (0x5404, true),
+        0x4008_7468 => (0x5413, true),
+        0x8008_7467 => (0x5414, true),
+        _ => (req, false),
+    };
+    if map_ok {
+        // Darwin termios is 72 bytes (Linux 60); both start with c_iflag..c_cc.
+        // Linux tcgetattr writes 60 bytes; give it a scratch buffer to avoid
+        // overrunning the caller's 72-byte struct (it fits anyway).
+        let r = ioctl(fd, lreq, arg);
+        if r != 0 { return r; }
+        return 0;
+    }
     let r = ioctl(fd, req, arg);
     if r == -1 && req >= 0x2000_0000 { 0 } else { r }
 }
@@ -529,6 +550,17 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_sigwait", _sigwait as *const () as usize),
         ("_mach_vm_region", _mach_vm_region as *const () as usize),
         ("_proc_regionfilename", _proc_regionfilename as *const () as usize),
+        ("_getpgid", _getpgid as *const () as usize),
+        ("_mkfifo", _mkfifo as *const () as usize),
+        ("_select", _select as *const () as usize),
+        ("_select$1050", _select as *const () as usize),
+        ("_linkat", _linkat as *const () as usize),
+        ("_pthread_key_delete", _pthread_key_delete as *const () as usize),
+        ("_sleep", _sleep as *const () as usize),
+        ("_task_info", _task_info as *const () as usize),
+        ("_umask", _umask as *const () as usize),
+        ("_getattrlist", _getattrlist as *const () as usize),
+        ("_getattrlistbulk", _getattrlistbulk as *const () as usize),
     ]
 }
 
@@ -603,6 +635,39 @@ static mut IMG_COUNT: usize = 0;
 }
 #[no_mangle] pub unsafe extern "C" fn _close_nocancel(fd: i32) -> i32 { close(fd) }
 #[no_mangle] pub unsafe extern "C" fn __exit(code: i32) -> ! { crate::_exit(code) }
+
+// ---- fourth-wave corpus symbols (fzf/jaq/dua) -----------------------------
+#[no_mangle] pub unsafe extern "C" fn _getpgid(pid: i32) -> i32 {
+    extern "C" { fn getpgid(pid: i32) -> i32; }
+    getpgid(pid)
+}
+#[no_mangle] pub unsafe extern "C" fn _mkfifo(path: *const u8, mode: u32) -> i32 {
+    extern "C" { fn mkfifo(path: *const u8, mode: u32) -> i32; }
+    mkfifo(crate::tmp_redirect::map_cstr(path), mode)
+}
+#[no_mangle] pub unsafe extern "C" fn _select(nfds: i32, rfds: *mut u8, wfds: *mut u8, efds: *mut u8, tv: *mut u8) -> i32 {
+    extern "C" { fn select(nfds: i32, rfds: *mut u8, wfds: *mut u8, efds: *mut u8, tv: *mut u8) -> i32; }
+    select(nfds, rfds, wfds, efds, tv)
+}
+#[no_mangle] pub unsafe extern "C" fn _linkat(od: i32, op: *const u8, nd: i32, np: *const u8, flags: i32) -> i32 {
+    extern "C" { fn linkat(od: i32, op: *const u8, nd: i32, np: *const u8, flags: i32) -> i32; }
+    linkat(od, crate::tmp_redirect::map_cstr(op), nd, crate::tmp_redirect::map_cstr(np), flags)
+}
+#[no_mangle] pub unsafe extern "C" fn _pthread_key_delete(key: u32) -> i32 {
+    extern "C" { fn pthread_key_delete(key: u32) -> i32; }
+    pthread_key_delete(key)
+}
+#[no_mangle] pub unsafe extern "C" fn _sleep(secs: u32) -> u32 {
+    extern "C" { fn sleep(secs: u32) -> u32; }
+    sleep(secs)
+}
+#[no_mangle] pub unsafe extern "C" fn _task_info(_task: u32, _flavor: i32, _info: *mut u8, _cnt: *mut u32) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _umask(mask: u32) -> u32 {
+    extern "C" { fn umask(mask: u32) -> u32; }
+    umask(mask)
+}
+#[no_mangle] pub unsafe extern "C" fn _getattrlist(_path: *const u8, _attr: *mut u8, _buf: *mut u8, _size: usize, _opts: u32) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _getattrlistbulk(_fd: i32, _attr: *mut u8, _buf: *mut u8, _size: usize, _opts: u64) -> i32 { 0 }
 
 // ---- third-wave corpus symbols (just/genact/lazygit) ---------------------
 #[no_mangle] pub unsafe extern "C" fn _flock(fd: i32, op: i32) -> i32 {

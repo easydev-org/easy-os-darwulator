@@ -94,4 +94,14 @@ check yq-json "$(timeout 10 $RT "$HERE/bin/yq" -o json -I 0 '.' "$TMP/y.yml" 2>/
 check yq-eval "$(timeout 10 $RT "$HERE/bin/yq" -n '1 + 2' 2>/dev/null)" "3"
 check lazygit-version "$(timeout 10 $RT "$HERE/bin/lazygit" --version 2>/dev/null | grep -c 'version=0.69.0')" "1"
 
+# ---- fourth wave: fzf / jaq / dua ----
+check fzf-version "$(timeout 10 $RT "$HERE/bin/fzf" --version 2>/dev/null | awk '{print $1}')" "0.77.0"
+printf 'apple\nbanana\napricot\n' > "$TMP/fz.txt"
+check fzf-filter "$(timeout 10 $RT "$HERE/bin/fzf" --filter=ap < "$TMP/fz.txt" 2>/dev/null | tr '\n' ',')" "apple,apricot,"
+check jaq-version "$(timeout 10 $RT "$HERE/bin/jaq" --version 2>/dev/null)" "jaq 3.2.0"
+check jaq-eval "$(echo '{"a":[1,2,3]}' | timeout 10 $RT "$HERE/bin/jaq" -c '.a | map(. * 2)' 2>/dev/null)" "[2,4,6]"
+check jaq-field "$(echo '{"a":1}' | timeout 10 $RT "$HERE/bin/jaq" '.a' 2>/dev/null)" "1"
+check dua-version "$(timeout 10 $RT "$HERE/bin/dua" --version 2>/dev/null)" "dua 3.2.0"
+check dua-help "$(timeout 10 $RT "$HERE/bin/dua" --help 2>/dev/null | grep -c -- '--format')" "1"
+
 if [ "$fail" = 0 ]; then echo "CORPUS_REAL_PASS"; else echo "CORPUS_REAL_FAIL"; exit 1; fi
