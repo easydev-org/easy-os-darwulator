@@ -1,5 +1,8 @@
 import Foundation
 import ObjCShim
+@_silgen_name("usleep")
+@discardableResult
+func usleep(_ usec: UInt32) -> Int32
 
 @main
 struct App {
@@ -98,6 +101,7 @@ struct App {
             }
         }
         task.resume()
+        for _ in 0..<10000 where task.stateValue() != 2 { usleep(1000) }
         print("session=\(gotLen) \(gotStatus) \(gotBody)")
 
         var errCode: Int64 = 0
@@ -105,6 +109,7 @@ struct App {
             if let err { errCode = err.errorCode() }
         }
         badTask.resume()
+        for _ in 0..<10000 where badTask.stateValue() != 2 { usleep(1000) }
         print("sessionErr=\(errCode)")
 
         let murl = NSURL(filePath: u.pathCString()!)

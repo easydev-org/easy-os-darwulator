@@ -56,6 +56,7 @@ int main(void) {
                 done = 1;
             }];
         [task resume];
+        for (int i = 0; i < 10000 && !done; i++) usleep(1000);
         printf("http done=%d status=%ld bytes=%ld\n", done, (long)status, (long)(fetched ? fetched.length : 0));
         if (!fetched || fetched.length == 0) { printf("HTTP_FAIL\n"); return 1; }
 

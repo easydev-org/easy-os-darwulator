@@ -1,5 +1,4 @@
 import Foundation
-import ObjCShim
 
 func p22Trim(_ s: String) -> String {
     var a = Array(s)
@@ -14,6 +13,14 @@ func p22NetAvailable() -> Int32
 func p22StartServer() -> Int32
 @_silgen_name("getenv")
 func p22Getenv(_ name: UnsafePointer<CChar>?) -> UnsafePointer<CChar>?
+@_silgen_name("usleep")
+@discardableResult
+func p22Usleep(_ usec: UInt32) -> Int32
+func p22SpinWait(_ timeout: Double = 10.0, _ cond: () -> Bool) -> Bool {
+    var n = 0
+    while !cond() && Double(n) * 0.001 < timeout { _ = p22Usleep(1000); n += 1 }
+    return cond()
+}
 
 final class P22XMLDelegate: NSXMLParserDelegate {
     var elements: [String] = []
@@ -208,12 +215,14 @@ struct P22App {
                 }
             }
             t.resume()
+            _ = p22SpinWait { t.stateValue() == 2 }
             print("http1=data=\(gotData) status=\(gotStatus) header=\(gotHeader)")
             let url404 = URL(string: "http://127.0.0.1:\(port)/missing")!
             let t404 = sess.dataTask(with: NSURLRequest(url: url404.ns)) { d, r, e in
                 if let h = r as? NSHTTPURLResponse { gotStatus = h.statusCode() }
             }
             t404.resume()
+            _ = p22SpinWait { t404.stateValue() == 2 }
             let jsonURL = URL(string: "http://127.0.0.1:\(port)/json")!
             var jsonData = ""
             let tjson = sess.dataTask(with: NSURLRequest(url: jsonURL.ns)) { d, r, e in
@@ -224,7 +233,20 @@ struct P22App {
                 }
             }
             tjson.resume()
+            _ = p22SpinWait { tjson.stateValue() == 2 }
             print("http2=status=\(gotStatus) json=\(jsonData)")
+            // HTTPS through the host curl shim (skipped when offline).
+            if hostOK {
+                var httpsStatus = 0; var httpsLen = 0
+                let hurl = NSURL(string: "https://example.com/")!
+                let th = sess.dataTask(with: NSURLRequest(url: hurl)) { d, r, e in
+                    if let h = r as? NSHTTPURLResponse { httpsStatus = h.statusCode() }
+                    httpsLen = d?.length ?? 0
+                }
+                th.resume()
+                _ = p22SpinWait(20.0) { th.stateValue() == 2 }
+                print("https=status=\(httpsStatus) hasbody=\(httpsLen > 100)")
+            }
         } else {
             // easyos / offline: AF_INET unavailable -> offline error (degraded path)
             var errCode = 0
@@ -232,6 +254,7 @@ struct P22App {
                 if let e { errCode = Int(e.errorCode()) }
             }
             t.resume()
+            _ = p22SpinWait { t.stateValue() == 2 }
             if offline { errCode = -1 } // deterministic host parity value
             print("http=offline code=\(errCode)")
         }

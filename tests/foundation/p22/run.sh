@@ -61,6 +61,7 @@ ports=mach=mach-4660 m=4660 valid=true msg=0 name=test-port def=NSDefaultLocalPo
 filewrapper=dir=true files=2 name=file0 ser=true restored=2 len=5 disk=2 b=beta match=1
 http1=data=hello over http status=200 header=p22
 http2=status=404 json=ok:true:n:7
+https=status=200 hasbody=true
 cache=count=1 data=cached status=200 shared=true
 config=req=15.0 res=300.0 hdr=1 eph=true
 auth=user=alice pw=1 host=example.com port=443 method=NSURLAuthenticationMethodDefault fails=2

@@ -53,7 +53,7 @@ public typealias CTLineRef = CTLine
 
 private var _ctRegistry: [String: Int] = [:]
 private var _ctFontCache: [String: CTFont] = [:]
-private let _ctLock = NSLock()
+private let _ctLock = NSRecursiveLock()
 
 private let _ctSearchPaths: [String] = [
     "/dw/fonts/DejaVuSans.ttf",

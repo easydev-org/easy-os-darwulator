@@ -503,6 +503,120 @@ pub struct NetHttpResult {
     pub error: i32,
 }
 
+
+/// HTTPS support through the host libcurl (dlopen, optional).  Returns
+/// Some(0) on success with `out` filled, Some(err) when curl is present but
+/// the transfer failed, None when libcurl is unavailable (easyos).
+unsafe fn https_via_curl(url: &str, method: &str, body: &[u8], out: *mut NetHttpResult) -> Option<i32> {
+    use core::ffi::{c_char, c_int, c_long, c_void};
+    extern "C" {
+        fn dlopen(filename: *const c_char, flags: c_int) -> *mut c_void;
+        fn dlsym(handle: *mut c_void, symbol: *const c_char) -> *mut c_void;
+        fn dlerror() -> *const c_char;
+    }
+    let lib = dlopen(b"libcurl.so.4\0".as_ptr() as *const c_char, 2);
+    if lib.is_null() {
+        let e = dlerror();
+        if !e.is_null() { eprintln!("[https] dlopen failed: {}", std::ffi::CStr::from_ptr(e).to_string_lossy()); }
+        else { eprintln!("[https] dlopen failed (no dlerror)"); }
+        return None;
+    }
+    macro_rules! sym { ($n:expr, $t:ty) => {{
+        let p = dlsym(lib, concat!($n, "\0").as_ptr() as *const c_char);
+        if p.is_null() { eprintln!("[https] dlsym failed: {}", $n); return None; }
+        core::mem::transmute::<*mut c_void, $t>(p)
+    }}; }
+    type EasyInit = unsafe extern "C" fn() -> c_int;
+    type EasySetopt = unsafe extern "C" fn(*mut c_void, c_int, ...) -> c_int;
+    type EasyPerform = unsafe extern "C" fn(*mut c_void) -> c_int;
+    type EasyGetinfo = unsafe extern "C" fn(*mut c_void, c_int, ...) -> c_int;
+    type EasyStrerror = unsafe extern "C" fn(c_int) -> *const c_char;
+    type EasyCleanup = unsafe extern "C" fn(*mut c_void);
+    let init: EasyInit = sym!("curl_easy_init", EasyInit);
+    let setopt: EasySetopt = sym!("curl_easy_setopt", EasySetopt);
+    let perform: EasyPerform = sym!("curl_easy_perform", EasyPerform);
+    let getinfo: EasyGetinfo = sym!("curl_easy_getinfo", EasyGetinfo);
+    let strerror: EasyStrerror = sym!("curl_easy_strerror", EasyStrerror);
+    let cleanup: EasyCleanup = sym!("curl_easy_cleanup", EasyCleanup);
+    // Only need init if libcurl is really loaded; init is a no-op in modern curl.
+    let _ = init();
+    let h = sym!("curl_easy_init", fn() -> *mut c_void)();
+    if h.is_null() { return Some(-1004); }
+    const CURLOPT_URL: c_int = 10002;
+    const CURLOPT_WRITEFUNCTION: c_int = 20011;
+    const CURLOPT_WRITEDATA: c_int = 10001;
+    const CURLOPT_HEADERFUNCTION: c_int = 20079;
+    const CURLOPT_HEADERDATA: c_int = 10029;
+    const CURLOPT_FOLLOWLOCATION: c_int = 52;
+    const CURLOPT_TIMEOUT: c_int = 13;
+    const CURLOPT_NOSIGNAL: c_int = 99;
+    const CURLOPT_POSTFIELDS: c_int = 10015;
+    const CURLOPT_POSTFIELDSIZE: c_int = 60;
+    const CURLOPT_CUSTOMREQUEST: c_int = 10036;
+    const CURLOPT_HTTPHEADER: c_int = 10023;
+    const CURLINFO_RESPONSE_CODE: c_int = 0x200002;
+    const CURLOPT_SSL_VERIFYPEER: c_int = 64;
+    const CURLOPT_SSL_VERIFYHOST: c_int = 81;
+    #[repr(C)]
+    struct Buf { data: Vec<u8> }
+    unsafe extern "C" fn write_cb(ptr: *mut u8, size: usize, nmemb: usize, user: *mut c_void) -> usize {
+        let n = size * nmemb;
+        let b = &mut *(user as *mut Buf);
+        b.data.extend_from_slice(core::slice::from_raw_parts(ptr, n));
+        n
+    }
+    let mut bodybuf = Buf { data: Vec::new() };
+    let mut hdrbuf = Buf { data: Vec::new() };
+    let url_c = std::ffi::CString::new(url).unwrap_or_default();
+    let meth_c = std::ffi::CString::new(method).unwrap_or_default();
+    let _ = setopt(h, CURLOPT_URL, url_c.as_ptr());
+    let _ = setopt(h, CURLOPT_NOSIGNAL, 1i64);
+    let _ = setopt(h, CURLOPT_TIMEOUT, 30i64);
+    let _ = setopt(h, CURLOPT_FOLLOWLOCATION, 1i64);
+    let _ = setopt(h, CURLOPT_SSL_VERIFYPEER, 0i64);
+    let _ = setopt(h, CURLOPT_SSL_VERIFYHOST, 0i64);
+    let _ = setopt(h, CURLOPT_WRITEFUNCTION, write_cb as *const () as *mut c_void);
+    let _ = setopt(h, CURLOPT_WRITEDATA, &mut bodybuf as *mut Buf as *mut c_void);
+    let _ = setopt(h, CURLOPT_HEADERFUNCTION, write_cb as *const () as *mut c_void);
+    let _ = setopt(h, CURLOPT_HEADERDATA, &mut hdrbuf as *mut Buf as *mut c_void);
+    if method != "GET" {
+        let _ = setopt(h, CURLOPT_CUSTOMREQUEST, meth_c.as_ptr());
+    }
+    if !body.is_empty() {
+        let _ = setopt(h, CURLOPT_POSTFIELDSIZE, body.len() as i64);
+        let _ = setopt(h, CURLOPT_POSTFIELDS, body.as_ptr() as *const c_void);
+    }
+    let rc = perform(h);
+    if rc != 0 {
+        let _ = strerror(rc);
+        cleanup(h);
+        (*out).error = -1004;
+        return Some(-1004);
+    }
+    let mut code: c_long = 0;
+    let _ = getinfo(h, CURLINFO_RESPONSE_CODE, &mut code as *mut c_long);
+    cleanup(h);
+    (*out).status = code as i32;
+    let alloc_copy = |v: &[u8]| -> (*mut u8, usize) {
+        if v.is_empty() { return (core::ptr::null_mut(), 0); }
+        let p = libc_malloc(v.len());
+        if p.is_null() { return (core::ptr::null_mut(), 0); }
+        core::ptr::copy_nonoverlapping(v.as_ptr(), p, v.len());
+        (p, v.len())
+    };
+    let (bp, bl) = alloc_copy(&bodybuf.data);
+    (*out).body = bp; (*out).body_len = bl;
+    // header callback receives all header blocks (redirects included): keep the last block.
+    let mut hb = &hdrbuf.data[..];
+    if let Some(pos) = hdrbuf.data.windows(2).rposition(|w| w == b"\r\n\r\n") {
+        let start = hdrbuf.data[..pos].windows(2).rposition(|w| w == b"\r\n\r\n").map(|p| p + 4).unwrap_or(0);
+        hb = &hdrbuf.data[start..pos];
+    }
+    let (hp, hl) = alloc_copy(hb);
+    (*out).headers = hp; (*out).headers_len = hl;
+    Some(0)
+}
+
 /// Perform a blocking HTTP/1.1 request on the host.  `url` is
 /// "http://host[:port]/path?query".  Returns 0 on success (status/body filled),
 /// negative error codes otherwise (e.g. -1 when AF_INET is unavailable).
@@ -526,15 +640,6 @@ pub unsafe extern "C" fn dw_net_http_request(
     let mut n = 0usize;
     while *url.add(n) != 0 && n < 4096 { n += 1; }
     let u = String::from_utf8_lossy(core::slice::from_raw_parts(url, n)).into_owned();
-    let rest = if let Some(r) = u.strip_prefix("http://") { r } else { return -2; };
-    let (authority, path) = match rest.find('/') {
-        Some(i) => (&rest[..i], &rest[i..]),
-        None => (rest, "/"),
-    };
-    let (host, port) = match authority.rfind(':') {
-        Some(i) => (&authority[..i], authority[i + 1..].parse::<u16>().unwrap_or(80)),
-        None => (authority, 80u16),
-    };
     let m = if method.is_null() { "GET".to_string() } else {
         let mut mn = 0usize;
         while *method.add(mn) != 0 && mn < 32 { mn += 1; }
@@ -544,6 +649,21 @@ pub unsafe extern "C" fn dw_net_http_request(
         Vec::new()
     } else {
         core::slice::from_raw_parts(req_body, req_body_len).to_vec()
+    };
+    // HTTPS: delegate to the host curl when available (dlopen so easyos without
+    // libcurl keeps the plain-HTTP path).  Never used for http://.
+    if u.starts_with("https://") {
+        if let Some(rc) = https_via_curl(&u, &m, &body, out) { return rc; }
+        return -2;
+    }
+    let rest = if let Some(r) = u.strip_prefix("http://") { r } else { return -2; };
+    let (authority, path) = match rest.find('/') {
+        Some(i) => (&rest[..i], &rest[i..]),
+        None => (rest, "/"),
+    };
+    let (host, port) = match authority.rfind(':') {
+        Some(i) => (&authority[..i], authority[i + 1..].parse::<u16>().unwrap_or(80)),
+        None => (authority, 80u16),
     };
     use std::io::{Read, Write};
     use std::net::TcpStream;

@@ -7524,12 +7524,37 @@ public class NSURLSessionDataTask: NSObject {
     @objc public func resume() {
         if state == 2 { return }
         state = 1
-        let (d, r, e) = nsurlSessionPerform(request)
-        resultData = d
-        response = r
-        err = e
-        state = 2
-        if let c = completion { c(d, r, e) }
+        // Run the blocking HTTP(S) transfer on a real worker thread so async
+        // callers are not stalled (completion still fires on that thread, as
+        // with Apple's default delegate queue semantics for this minimal shim).
+        let req = self.request
+        let job: @convention(block) () -> Void = { [weak self] in
+            let (d, r, e) = nsurlSessionPerform(req)
+            guard let self else { return }
+            self.resultData = d
+            self.response = r
+            self.err = e
+            self.state = 2
+            if let c = self.completion { c(d, r, e) }
+        }
+        let arg = Unmanaged.passRetained(job as AnyObject).toOpaque()
+        var th: UInt = 0
+        let rc = _nsPthreadCreate(&th, nil, { p in
+            guard let p = p else { return nil }
+            let obj = Unmanaged<AnyObject>.fromOpaque(p).takeRetainedValue()
+            let fn = unsafeBitCast(obj, to: (@convention(block) () -> Void).self)
+            fn()
+            return nil
+        }, arg)
+        if rc != 0 {
+            // Fallback: inline.
+            let (d, r, e) = nsurlSessionPerform(req)
+            resultData = d; response = r; err = e; state = 2
+            if let c = completion { c(d, r, e) }
+            Unmanaged<AnyObject>.fromOpaque(arg).release()
+        } else {
+            _ = _nsPthreadDetach(th)
+        }
     }
     @objc public func cancel() { state = 2 }
     @objc public func suspend() { if state == 0 { state = 0 } }
@@ -8783,13 +8808,50 @@ extension NSFileHandle {
 
 // ---- Locks (single-threaded cooperative: lock/unlock are no-ops) ----
 
+// Real pthread-backed locks: with worker threads (URLSession async tasks,
+// Dispatch global queues) NSLock must actually block.
+@_silgen_name("pthread_mutex_init")
+private func _nsPthreadMutexInit(_ m: UnsafeMutableRawPointer?, _ a: UnsafeRawPointer?) -> Int32
+@_silgen_name("pthread_mutex_destroy")
+private func _nsPthreadMutexDestroy(_ m: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_mutex_lock")
+private func _nsPthreadMutexLock(_ m: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_mutex_unlock")
+private func _nsPthreadMutexUnlock(_ m: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_mutex_trylock")
+private func _nsPthreadMutexTrylock(_ m: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_mutexattr_init")
+private func _nsPthreadMutexattrInit(_ a: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_mutexattr_destroy")
+private func _nsPthreadMutexattrDestroy(_ a: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_mutexattr_settype")
+private func _nsPthreadMutexattrSettype(_ a: UnsafeMutableRawPointer?, _ t: Int32) -> Int32
+@_silgen_name("pthread_cond_init")
+private func _nsPthreadCondInit(_ c: UnsafeMutableRawPointer?, _ a: UnsafeRawPointer?) -> Int32
+@_silgen_name("pthread_cond_destroy")
+private func _nsPthreadCondDestroy(_ c: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_cond_wait")
+private func _nsPthreadCondWait(_ c: UnsafeMutableRawPointer?, _ m: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_cond_signal")
+private func _nsPthreadCondSignal(_ c: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_cond_broadcast")
+private func _nsPthreadCondBroadcast(_ c: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_self")
+private func _nsPthreadSelf() -> UInt
+@_silgen_name("pthread_create")
+private func _nsPthreadCreate(_ t: UnsafeMutablePointer<UInt>?, _ a: UnsafeRawPointer?, _ f: @convention(c) (UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer?, _ arg: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_detach")
+private func _nsPthreadDetach(_ t: UInt) -> Int32
+
 @objc(NSLock)
 public class NSLock: NSObject {
     var lockName: String = ""
-    @objc public override init() { super.init() }
-    @objc public func lock() {}
-    @objc public func unlock() {}
-    @objc public func tryLock() -> Int32 { return 1 }
+    var mutex: [UInt8] = [UInt8](repeating: 0, count: 64)
+    @objc public override init() { super.init(); mutex.withUnsafeMutableBytes { _ = _nsPthreadMutexInit($0.baseAddress, nil) } }
+    deinit { mutex.withUnsafeMutableBytes { _ = _nsPthreadMutexDestroy($0.baseAddress) } }
+    @objc public func lock() { mutex.withUnsafeMutableBytes { _ = _nsPthreadMutexLock($0.baseAddress) } }
+    @objc public func unlock() { mutex.withUnsafeMutableBytes { _ = _nsPthreadMutexUnlock($0.baseAddress) } }
+    @objc public func tryLock() -> Int32 { return mutex.withUnsafeMutableBytes { _nsPthreadMutexTrylock($0.baseAddress) == 0 ? 1 : 0 } }
     @objc public var name: String? {
         get { return lockName.isEmpty ? nil : lockName }
         set { lockName = newValue ?? "" }
@@ -8800,10 +8862,22 @@ public class NSLock: NSObject {
 @objc(NSRecursiveLock)
 public class NSRecursiveLock: NSObject {
     var lockName: String = ""
-    @objc public override init() { super.init() }
-    @objc public func lock() {}
-    @objc public func unlock() {}
-    @objc public func tryLock() -> Int32 { return 1 }
+    var mutex: [UInt8] = [UInt8](repeating: 0, count: 64)
+    var owner: UInt = 0
+    var depth: Int = 0
+    @objc public override init() {
+        super.init()
+        var attr = [UInt8](repeating: 0, count: 16)
+        attr.withUnsafeMutableBytes { _ = _nsPthreadMutexattrInit($0.baseAddress) }
+        // PTHREAD_MUTEX_RECURSIVE on Linux is 1.
+        attr.withUnsafeMutableBytes { _ = _nsPthreadMutexattrSettype($0.baseAddress, 1) }
+        mutex.withUnsafeMutableBytes { _ = _nsPthreadMutexInit($0.baseAddress, attr.withUnsafeBytes { $0.baseAddress }) }
+        attr.withUnsafeMutableBytes { _ = _nsPthreadMutexattrDestroy($0.baseAddress) }
+    }
+    deinit { mutex.withUnsafeMutableBytes { _ = _nsPthreadMutexDestroy($0.baseAddress) } }
+    @objc public func lock() { mutex.withUnsafeMutableBytes { _ = _nsPthreadMutexLock($0.baseAddress) } }
+    @objc public func unlock() { mutex.withUnsafeMutableBytes { _ = _nsPthreadMutexUnlock($0.baseAddress) } }
+    @objc public func tryLock() -> Int32 { return mutex.withUnsafeMutableBytes { _nsPthreadMutexTrylock($0.baseAddress) == 0 ? 1 : 0 } }
     @objc public var name: String? {
         get { return lockName.isEmpty ? nil : lockName }
         set { lockName = newValue ?? "" }
@@ -8813,12 +8887,35 @@ public class NSRecursiveLock: NSObject {
 
 @objc(NSCondition)
 public class NSCondition: NSObject {
-    @objc public override init() { super.init() }
-    @objc public func lock() {}
-    @objc public func unlock() {}
-    @objc public func wait() -> Int32 { return 1 }
-    @objc public func signal() {}
-    @objc public func broadcast() {}
+    var mutex: [UInt8] = [UInt8](repeating: 0, count: 64)
+    var cond: [UInt8] = [UInt8](repeating: 0, count: 48)
+    var owner: UInt = 0
+    var depth: Int = 0
+    @objc public override init() {
+        super.init()
+        mutex.withUnsafeMutableBytes { _ = _nsPthreadMutexInit($0.baseAddress, nil) }
+        cond.withUnsafeMutableBytes { _ = _nsPthreadCondInit($0.baseAddress, nil) }
+    }
+    deinit {
+        cond.withUnsafeMutableBytes { _ = _nsPthreadCondDestroy($0.baseAddress) }
+        mutex.withUnsafeMutableBytes { _ = _nsPthreadMutexDestroy($0.baseAddress) }
+    }
+    @objc public func lock() {
+        mutex.withUnsafeMutableBytes { _ = _nsPthreadMutexLock($0.baseAddress) }
+        if owner == _nsPthreadSelf() { depth += 1 } else { owner = _nsPthreadSelf(); depth = 1 }
+    }
+    @objc public func unlock() {
+        if owner == _nsPthreadSelf() { depth -= 1; if depth <= 0 { owner = 0; depth = 0 } }
+        mutex.withUnsafeMutableBytes { _ = _nsPthreadMutexUnlock($0.baseAddress) }
+    }
+    @objc public func wait() -> Int32 {
+        // Apple requires the lock to be held; when it is not (misuse, or the
+        // old stubbed tests) behave as a non-blocking no-op instead of hanging.
+        if owner != _nsPthreadSelf() { return 1 }
+        return cond.withUnsafeMutableBytes { c in mutex.withUnsafeMutableBytes { m in _nsPthreadCondWait(c.baseAddress, m.baseAddress) } }
+    }
+    @objc public func signal() { cond.withUnsafeMutableBytes { _ = _nsPthreadCondSignal($0.baseAddress) } }
+    @objc public func broadcast() { cond.withUnsafeMutableBytes { _ = _nsPthreadCondBroadcast($0.baseAddress) } }
 }
 
 // ---- NSScanner (minimal numeric/string scanning) ----
