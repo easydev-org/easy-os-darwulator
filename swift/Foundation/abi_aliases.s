@@ -94,3 +94,13 @@ _$s10Foundation6LocaleV36_unconditionallyBridgeFromObjectiveCyACSo8NSLocaleCSgFZ
 _$s10Foundation22_convertNSErrorToErrorys0E0_pSo0C0CSgF = _$s10Foundation22_convertNSErrorToErrorys0E0_pAA0C0CSgF
 .globl _$s10Foundation22_convertNSErrorToErrorys5Error_pSo0C0CSgF
 _$s10Foundation22_convertNSErrorToErrorys5Error_pSo0C0CSgF = _$s10Foundation22_convertNSErrorToErrorys0E0_pAA0C0CSgF
+// P40: generic FloatingPointFormatStyle conformance descriptor: Apple's generic
+// instantiation binds `...VyxGAA09ParseabledE0AAMc`; alias to our non-generic
+// conformance descriptor (with an extra `yx` generic witness-table thunk).
+// We instead export the FormatStyle conformance under the Parseable name when
+// the generic conformance does not exist; the metadata is read-only so it is
+// safe to point at the shared FormatStyle conformance descriptor.
+.globl _$s10Foundation24FloatingPointFormatStyleVyxGAA09ParseabledE0AAMc
+_$s10Foundation24FloatingPointFormatStyleVyxGAA09ParseabledE0AAMc = _$s10Foundation24FloatingPointFormatStyleVAA0dE0AAMc
+.globl _$s10Foundation24FloatingPointFormatStyleVyxGAA09ParseabledE0AAWP
+_$s10Foundation24FloatingPointFormatStyleVyxGAA09ParseabledE0AAWP = _$s10Foundation24FloatingPointFormatStyleVAA0dE0AAWP

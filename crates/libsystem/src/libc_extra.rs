@@ -315,10 +315,7 @@ pub fn mach_task_self_var() -> *mut u32 { &raw mut _mach_task_self_ }
 // SA_SIGINFO handler signature differs too: Darwin passes siginfo* with a
 // different layout, but Go's handler only inspects the signal number via the
 // sigcontext/tls, so we pass a zeroed 128-byte siginfo and the ucontext.
-extern "C" {
-    fn sigaction(sig: i32, act: *const u8, old: *mut u8) -> i32;
-    fn sigaltstack(ss: *const u8, old: *mut u8) -> i32;
-}
+
 #[repr(C)]
 #[derive(Clone, Copy)]
 struct DarwinSigaction {
@@ -465,8 +462,27 @@ fn sig_tramp_for(lsig: i32) -> usize {
     let mut lold: LinuxSigaction = core::mem::zeroed();
     let oldp: *mut u8 = if old.is_null() { core::ptr::null_mut() } else { &mut lold as *mut LinuxSigaction as *mut u8 };
     let lsig = dw_d2l_sig(sig);
-    let rc = sigaction(lsig, lactp, oldp);
+    let h = darwulator_hostsys::host();
+    let rc = if act.is_null() {
+        // query only
+        h.signal_query(lsig, oldp)
+    } else {
+        let mut mask_arr = [0u64; 16];
+        for i in 0..16 { mask_arr[i] = lact.mask[i]; }
+        let r = h.signal_install(lsig, lact.handler, lact.flags, mask_arr);
+        if r == 0 && !old.is_null() { let _ = h.signal_query(lsig, oldp); }
+        r
+    };
     if rc != 0 { return rc; }
+    // read back the old action into lold (needed for old != NULL translation)
+    if !old.is_null() {
+        let mut raw = [0u64; 16];
+        let rawp = raw.as_mut_ptr() as *mut u8;
+        let _ = h.signal_query(lsig, rawp);
+        for i in 0..16 { lold.mask[i] = raw[i]; }
+        lold.handler = *(rawp as *const usize);
+        lold.flags = *((rawp as *const u8).add(8 + 128) as *const i32);
+    }
     if !old.is_null() {
         let mut d = DarwinSigaction { handler: lold.handler, mask: 0, flags: 0 };
         for sig in 1..32 {
@@ -501,7 +517,7 @@ fn sig_tramp_for(lsig: i32) -> usize {
     };
     let mut lold: LinuxStack = core::mem::zeroed();
     let oldp: *mut u8 = if old.is_null() { core::ptr::null_mut() } else { &mut lold as *mut LinuxStack as *mut u8 };
-    let rc = sigaltstack(lssp, oldp);
+    let rc = darwulator_hostsys::host().signal_altstack(lssp, oldp);
     if rc != 0 { return rc; }
     if !old.is_null() {
         *(old as *mut DarwinStack) = DarwinStack { sp: lold.sp, size: lold.size, flags: lold.flags };
