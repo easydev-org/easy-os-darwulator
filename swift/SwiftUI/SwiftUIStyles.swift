@@ -1008,12 +1008,12 @@ public struct AutomaticTextEditorStyle: TextEditorStyle {
 public struct PlainTextEditorStyle: TextEditorStyle {
     public typealias Body = Never
     public init() {}
-    public func makeBody(configuration: TextEditorStyleConfiguration) -> PlainTextEditorStyle.Body { fatalError() }
+    public func makeBody(configuration: TextEditorStyleConfiguration) -> PlainTextEditorStyle.Body { return AutomaticTextEditorStyle.Body() as! PlainTextEditorStyle.Body }
 }
 public struct RoundedBorderTextEditorStyle: TextEditorStyle {
     public typealias Body = Never
     public init() {}
-    public func makeBody(configuration: TextEditorStyleConfiguration) -> RoundedBorderTextEditorStyle.Body { fatalError() }
+    public func makeBody(configuration: TextEditorStyleConfiguration) -> RoundedBorderTextEditorStyle.Body { return AutomaticTextEditorStyle.Body() as! RoundedBorderTextEditorStyle.Body }
 }
 
 public struct LabeledContentStyleConfiguration {
