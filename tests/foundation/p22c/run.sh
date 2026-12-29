@@ -26,6 +26,7 @@ measure=count=2 positive=true
 timeout=finished=true value=9
 immediate=1 stride=true
 runloop=perform=true schedule=true after=true timer=1 valid=true
+threads=serialOffMain=true concurrent=true finished=true
 P22C_TEST_DONE
 EXP
 )"

@@ -40,6 +40,24 @@ func _pthreadMutexDestroy(_ m: UnsafeMutableRawPointer?) -> Int32
 func _pthreadMutexLock(_ m: UnsafeMutableRawPointer?) -> Int32
 @_silgen_name("pthread_mutex_unlock")
 func _pthreadMutexUnlock(_ m: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_self")
+func _dwPthreadSelf() -> UInt
+@_silgen_name("pthread_create")
+func _dwPthreadCreate(_ t: UnsafeMutablePointer<UInt>?, _ a: UnsafeRawPointer?, _ f: @convention(c) (UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer?, _ arg: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_detach")
+func _dwPthreadDetach(_ t: UInt) -> Int32
+@_silgen_name("getenv")
+func _dwGetenv(_ name: UnsafePointer<CChar>?) -> UnsafePointer<CChar>?
+@_silgen_name("pthread_cond_init")
+func _dwPthreadCondInit(_ c: UnsafeMutableRawPointer?, _ a: UnsafeRawPointer?) -> Int32
+@_silgen_name("pthread_cond_destroy")
+func _dwPthreadCondDestroy(_ c: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_cond_wait")
+func _dwPthreadCondWait(_ c: UnsafeMutableRawPointer?, _ m: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_cond_signal")
+func _dwPthreadCondSignal(_ c: UnsafeMutableRawPointer?) -> Int32
+@_silgen_name("pthread_cond_broadcast")
+func _dwPthreadCondBroadcast(_ c: UnsafeMutableRawPointer?) -> Int32
 
 func _nowUptimeNs() -> UInt64 { return _clockGettimeNsecNp(8) }
 func _nowWallNs() -> UInt64 { return _clockGettimeNsecNp(0) }
@@ -93,6 +111,63 @@ func _dwEnqueueAfter(ns: UInt64, work: @escaping () -> Void) {
     let delta = Int64(min(ns, UInt64(Int64.max)))
     let when = _dispatchTime(0, delta)
     _dispatchAfterF(when, _dwGlobalQueue, box, _dwDispatchTramp)
+}
+
+// ---- real worker threads for serial / concurrent queues -----------------
+// The cooperative pump above stays for the main queue and delayed work; a
+// serial or concurrent DispatchQueue additionally owns real pthread workers so
+// blocking work (sleeps, I/O, locks) does not stall the app thread.
+// Set DW_DISPATCH_COOP=1 to force the old single-threaded behaviour.
+let _dwUseThreads: Bool = {
+    if let p = _dwGetenv("DW_DISPATCH_COOP") { return p.pointee == 0 }
+    return true
+}()
+
+final class _DwQueueCore {
+    let label: String
+    let concurrent: Bool
+    let lock = _DwLock()
+    let cond: UnsafeMutableRawPointer
+    var items: [() -> Void] = []
+    var workerStarted = false
+    var head: Int = 0
+    init(label: String, concurrent: Bool) {
+        self.label = label
+        self.concurrent = concurrent
+        cond = UnsafeMutableRawPointer.allocate(byteCount: 48, alignment: 8)
+        _ = _dwPthreadCondInit(cond, nil)
+    }
+    deinit {
+        _ = _dwPthreadCondDestroy(cond)
+        cond.deallocate()
+    }
+    func pop() -> (() -> Void)? {
+        return lock.withLock {
+            if head >= items.count { items.removeAll(keepingCapacity: true); head = 0; return nil }
+            let f = items[head]
+            head += 1
+            if head >= items.count { items.removeAll(keepingCapacity: true); head = 0 }
+            return f
+        }
+    }
+}
+
+func _dwStartWorker(_ body: @escaping @convention(block) () -> Void) -> Bool {
+    let obj = Unmanaged.passRetained(body as AnyObject).toOpaque()
+    var th: UInt = 0
+    let rc = _dwPthreadCreate(&th, nil, { p in
+        guard let p = p else { return nil }
+        let o = Unmanaged<AnyObject>.fromOpaque(p).takeRetainedValue()
+        let fn = unsafeBitCast(o, to: (@convention(block) () -> Void).self)
+        fn()
+        return nil
+    }, obj)
+    if rc != 0 {
+        Unmanaged<AnyObject>.fromOpaque(obj).release()
+        return false
+    }
+    _ = _dwPthreadDetach(th)
+    return true
 }
 
 // ---- time types --------------------------------------------------------
@@ -354,6 +429,12 @@ public class DispatchQueue: @unchecked Sendable {
     public var target: DispatchQueue? = nil
     static let mainQueue: DispatchQueue = DispatchQueue(label: "com.apple.main-thread")
     static let globalDefault: DispatchQueue = DispatchQueue(label: "com.apple.root.default-qos", attributes: [.concurrent])
+    // Lazily-created queue machinery; the main queue and the cooperative
+    // global queue never spawn workers.
+    lazy var _core: _DwQueueCore? = {
+        if self.label == "com.apple.main-thread" || self.label == "com.apple.root.default-qos" { return nil }
+        return _DwQueueCore(label: self.label, concurrent: self.attributes.contains(.concurrent))
+    }()
 
     public init(label: String, qos: DispatchQoS = .unspecified, attributes: Attributes = [], autoreleaseFrequency: AutoreleaseFrequency = .inherit, target: DispatchQueue? = nil) {
         self.label = label
@@ -362,6 +443,49 @@ public class DispatchQueue: @unchecked Sendable {
         self.autoreleaseFrequency = autoreleaseFrequency
         self.target = target
     }
+
+    /// Submit one work item to this queue (real worker threads when available).
+    func _submit(_ work: @escaping () -> Void) {
+        guard _dwUseThreads, let core = _core else {
+            _dwEnqueue(work: work)
+            return
+        }
+        if core.concurrent {
+            // Concurrent: one short-lived thread per work item (a real thread
+            // pool per queue is overkill for this facade).
+            core.lock.withLock { core.items.append(work) }
+            _ = _dwStartWorker {
+                if let job = core.pop() { job() }
+            }
+            return
+        }
+        // Serial: append and wake/start the dedicated worker.
+        let startWorker: Bool = core.lock.withLock {
+            core.items.append(work)
+            if !core.workerStarted {
+                core.workerStarted = true
+                return true
+            }
+            _ = _dwPthreadCondSignal(core.cond)
+            return false
+        }
+        if startWorker {
+            _ = _dwStartWorker {
+                while true {
+                    if let job = core.pop() {
+                        job()
+                        continue
+                    }
+                    core.lock.withLock {
+                        if core.head < core.items.count { return }
+                        // No work: sleep until signalled.
+                        _ = _dwPthreadCondWait(core.cond, core.lock.raw)
+                    }
+                }
+            }
+        }
+    }
+
     public convenience init(label: String, attributes: Attributes) {
         self.init(label: label, qos: .unspecified, attributes: attributes, autoreleaseFrequency: .inherit, target: nil)
     }
@@ -373,11 +497,11 @@ public class DispatchQueue: @unchecked Sendable {
     public class func global(qos: DispatchQoS.QoSClass = .default) -> DispatchQueue { return globalDefault }
 
     public func async(execute work: @escaping @convention(block) () -> Void) {
-        _dwEnqueue { work() }
+        _submit { work() }
     }
     public func async(group: DispatchGroup, execute work: @escaping @convention(block) () -> Void) {
         group.enter()
-        _dwEnqueue {
+        _submit {
             work()
             group.leave()
         }
@@ -386,7 +510,7 @@ public class DispatchQueue: @unchecked Sendable {
         if let g = group { async(group: g, execute: work) } else { async(execute: work) }
     }
     public func async(execute workItem: DispatchWorkItem) {
-        _dwEnqueue { workItem.perform() }
+        _submit { workItem.perform() }
     }
     public func async(group: DispatchGroup, execute workItem: DispatchWorkItem) {
         async(group: group, execute: { workItem.perform() })
@@ -424,7 +548,7 @@ public class DispatchQueue: @unchecked Sendable {
     public func asyncAfter(wallDeadline: DispatchWallTime, qos: DispatchQoS = .unspecified, flags: DispatchWorkItemFlags = [], execute work: @escaping @convention(block) () -> Void) {
         let now = _nowWallNs()
         let delayNs: UInt64 = wallDeadline.rawValue > now ? wallDeadline.rawValue - now : 0
-        _dwEnqueueAfter(ns: delayNs) { work() }
+        _dwEnqueueAfter(ns: delayNs) { self._submit { work() } }
     }
     public func asyncAfter(wallDeadline: DispatchWallTime, execute: DispatchWorkItem) {
         asyncAfter(wallDeadline: wallDeadline, execute: { execute.perform() })
@@ -620,12 +744,12 @@ extension DispatchQueue: Combine.Scheduler {
     public var minimumTolerance: SchedulerTimeType.Stride { return .nanoseconds(0) }
     public var now: SchedulerTimeType { return SchedulerTimeType(DispatchTime.now()) }
     public func schedule(options: SchedulerOptions?, _ action: @escaping () -> Void) {
-        _dwEnqueue { action() }
+        _submit { action() }
     }
     public func schedule(after date: SchedulerTimeType, tolerance: SchedulerTimeType.Stride, options: SchedulerOptions?, _ action: @escaping () -> Void) {
         let now = _nowUptimeNs()
         let delay: UInt64 = date.dispatchTime.rawValue > now ? date.dispatchTime.rawValue - now : 0
-        _dwEnqueueAfter(ns: delay) { action() }
+        _dwEnqueueAfter(ns: delay) { self._submit { action() } }
     }
     public func schedule(after date: SchedulerTimeType, interval: SchedulerTimeType.Stride, tolerance: SchedulerTimeType.Stride, options: SchedulerOptions?, _ action: @escaping () -> Void) -> any Cancellable {
         let box = _RepeatBox()
@@ -635,7 +759,7 @@ extension DispatchQueue: Combine.Scheduler {
         var fire: (() -> Void)?
         fire = {
             if box.cancelled { return }
-            action()
+            self._submit { action() }
             if !box.cancelled, let f = fire {
                 _dwEnqueueAfter(ns: UInt64(max(0, intervalNs))) { f() }
             }

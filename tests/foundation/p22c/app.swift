@@ -23,6 +23,8 @@ func nsOf(_ i: DispatchTimeInterval) -> Int64 {
 @_silgen_name("usleep")
 @discardableResult
 func usleep(_ usec: UInt32) -> Int32
+@_silgen_name("pthread_self")
+func p22cPthreadSelf() -> UInt
 func pump() { _ = usleep(0) }
 func sleepMs(_ ms: Double) { _ = usleep(UInt32(max(1, ms * 1000.0))) }
 func spinWait(_ timeout: Double = 3.0, _ cond: () -> Bool) -> Bool {
@@ -252,6 +254,34 @@ struct P22C {
         let tm = Timer(timeInterval: 0.01, repeats: false) { _ in fired += 1 }
         tm.fire()
         print("runloop=perform=\(rlRan) schedule=\(rlSched) after=\(rlAfter) timer=\(fired) valid=\(!tm.isValid)")
+
+        // 20. Real worker threads: a serial and a concurrent queue run their
+        // work off the main thread, and blocking work does not need pumping.
+        let mainTid = p22cPthreadSelf()
+        let schedLock = NSLock()
+        var schedTid: UInt = 0
+        let sq = DispatchQueue(label: "p22c.serial.thread")
+        sq.async { schedLock.lock(); schedTid = p22cPthreadSelf(); schedLock.unlock() }
+        _ = spinWait { schedLock.lock(); let t = schedTid; schedLock.unlock(); return t != 0 }
+        schedLock.lock(); let tidCopy = schedTid; schedLock.unlock()
+        // 200ms of blocking work on a concurrent queue; the main thread must
+        // stay free to observe the gate long before the work finishes.
+        let gate = DispatchSemaphore(value: 0)
+        let doneFlag = Spy()
+        let cq = DispatchQueue(label: "p22c.concurrent", attributes: .concurrent)
+        let t0c = Date().timeIntervalSinceReferenceDate
+        cq.async {
+            sleepMs(200)
+            doneFlag.add("done")
+            _ = gate.signal()
+        }
+        // The semaphore wait must time out once (~20ms) while the worker sleeps.
+        let earlyWait = gate.wait(timeout: .now() + .milliseconds(20))
+        let elapsed = Date().timeIntervalSinceReferenceDate - t0c
+        let early = (earlyWait == .timedOut) && elapsed < 0.15
+        // Now wait for the worker to finish; this proves it runs concurrently.
+        let finalWait = gate.wait(timeout: .now() + .seconds(3))
+        print("threads=serialOffMain=\(tidCopy != mainTid) concurrent=\(early) finished=\(finalWait == .success && doneFlag.snapshot().count == 1)")
 
         print("P22C_TEST_DONE")
     }
