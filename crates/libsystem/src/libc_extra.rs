@@ -1005,12 +1005,12 @@ thread_local! {
     static GS_BLOCK: core::cell::Cell<usize> = const { core::cell::Cell::new(0) };
 }
 #[no_mangle] pub unsafe extern "C" fn dw_init_gs_base() {
-    extern "C" { fn syscall(num: i64, ...) -> i64; fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8; }
+    extern "C" { fn syscall(num: i64, ...) -> i64; }
     let base = GS_BLOCK.with(|b| {
         let mut p = b.get();
         if p == 0 {
-            let m = mmap(core::ptr::null_mut(), 65536, 3 /* RW */, 0x22 /* PRIVATE|ANON */, -1, 0);
-            if m as isize != -1 { p = m as usize; b.set(p); }
+            let m = darwulator_hostsys::host().mem_map(0, 65536, 3 /* RW */, 0x22 /* PRIVATE|ANON */, -1, 0);
+            if m != usize::MAX { p = m; b.set(p); }
         }
         p
     });

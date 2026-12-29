@@ -64,7 +64,10 @@ extern "C" {
 
 // ---- Darwin libc exports (underscore names are matched by the loader) ----
 
-#[no_mangle] pub extern "C" fn _write(fd: i32, buf: *const u8, len: usize) -> isize { unsafe { c_write(fd, buf, len) } }
+#[no_mangle] pub extern "C" fn _write(fd: i32, buf: *const u8, len: usize) -> isize {
+    if buf.is_null() || len == 0 { return 0; }
+    darwulator_hostsys::host().file_write(fd, unsafe { core::slice::from_raw_parts(buf, len) })
+}
 #[no_mangle] pub extern "C" fn _exit(code: i32) -> ! {
     unsafe {
         // exit_group(2) == 231 on x86_64; never returns.
@@ -85,9 +88,12 @@ extern "C" {
     if flags & 0x0040 != 0 { lflags |= 0x4000; }    // MAP_NORESERVE
     if flags & 0x1000 != 0 { lflags |= 0x20; }      // MAP_ANON
     if flags & 0x8000 != 0 { lflags |= 0x40; }      // MAP_32BIT
-    unsafe { mmap(addr, len, prot, lflags, fd, off) }
+    let r = darwulator_hostsys::host().mem_map(addr as usize, len, prot, lflags, fd, off);
+    if r == usize::MAX { (-1isize) as *mut c_void } else { r as *mut c_void }
 }
-#[no_mangle] pub extern "C" fn _mprotect(addr: *mut c_void, len: usize, prot: i32) -> i32 { unsafe { mprotect(addr, len, prot) } }
+#[no_mangle] pub extern "C" fn _mprotect(addr: *mut c_void, len: usize, prot: i32) -> i32 {
+    darwulator_hostsys::host().mem_protect(addr as usize, len, prot)
+}
 #[no_mangle] pub extern "C" fn _malloc(size: usize) -> *mut c_void { unsafe { malloc(size) } }
 #[no_mangle] pub extern "C" fn _free(p: *mut c_void) { unsafe { free(p) } }
 #[no_mangle] pub extern "C" fn _calloc(n: usize, size: usize) -> *mut c_void { unsafe { calloc(n, size) } }

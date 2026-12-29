@@ -1,0 +1,224 @@
+//! Linux/base-linux backend of [`HostSys`]: raw Linux syscalls and glibc
+//! wrappers.  This is the only module allowed to bind host libc directly.
+
+#![allow(non_snake_case)]
+
+use core::ffi::c_void;
+use crate::HostSys;
+
+extern "C" {
+    fn mmap(addr: *mut c_void, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut c_void;
+    fn mprotect(addr: *mut c_void, len: usize, prot: i32) -> i32;
+    fn munmap(addr: *mut c_void, len: usize) -> i32;
+    fn open(path: *const u8, flags: i32, ...) -> i32;
+    fn read(fd: i32, buf: *mut u8, len: usize) -> isize;
+    fn write(fd: i32, buf: *const u8, len: usize) -> isize;
+    fn close(fd: i32) -> i32;
+    fn lseek(fd: i32, off: i64, whence: i32) -> i64;
+    fn pread(fd: i32, buf: *mut u8, len: usize, off: i64) -> isize;
+    fn pwrite(fd: i32, buf: *const u8, len: usize, off: i64) -> isize;
+    fn mkdir(path: *const u8, mode: u32) -> i32;
+    fn unlink(path: *const u8) -> i32;
+    fn rename(from: *const u8, to: *const u8) -> i32;
+    fn access(path: *const u8, mode: i32) -> i32;
+    fn clock_gettime(clk: i32, ts: *mut u8) -> i32;
+    fn usleep(us: u32) -> i32;
+    fn getpid() -> i32;
+    fn kill(pid: i32, sig: i32) -> i32;
+    fn raise(sig: i32) -> i32;
+    fn pthread_self() -> usize;
+    fn sched_yield() -> i32;
+    fn pthread_create(t: *mut usize, attr: *const c_void, start: extern "C" fn(*mut c_void) -> *mut c_void, arg: *mut c_void) -> i32;
+    fn pthread_detach(t: usize) -> i32;
+    fn waitpid(pid: i32, status: *mut i32, opts: i32) -> i32;
+    fn fork() -> i32;
+    fn execvp(file: *const u8, argv: *const *const u8) -> i32;
+    fn sigaction(sig: i32, act: *const u8, old: *mut u8) -> i32;
+    fn sigaltstack(ss: *const u8, old: *mut u8) -> i32;
+    fn pthread_sigmask(how: i32, set: *const u8, old: *mut u8) -> i32;
+    fn getrandom(buf: *mut u8, len: usize, flags: u32) -> isize;
+    fn syscall(num: i64, ...) -> i64;
+    fn __errno_location() -> *mut i32;
+}
+
+pub struct LinuxHostSys;
+
+#[inline]
+fn cstr(s: &str) -> Vec<u8> { let mut v = s.as_bytes().to_vec(); v.push(0); v }
+
+impl HostSys for LinuxHostSys {
+    fn mem_map(&self, addr: usize, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> usize {
+        let r = unsafe { mmap(addr as *mut c_void, len, prot, flags, fd, off) };
+        if r as isize == -1 { usize::MAX } else { r as usize }
+    }
+    fn mem_protect(&self, addr: usize, len: usize, prot: i32) -> i32 { unsafe { mprotect(addr as *mut c_void, len, prot) } }
+    fn mem_unmap(&self, addr: usize, len: usize) -> i32 { unsafe { munmap(addr as *mut c_void, len) } }
+
+    fn file_open(&self, path: &str, flags: i32, mode: u32) -> i32 {
+        let p = cstr(path);
+        unsafe { open(p.as_ptr(), flags, mode) }
+    }
+    fn file_read(&self, fd: i32, buf: &mut [u8]) -> isize { unsafe { read(fd, buf.as_mut_ptr(), buf.len()) } }
+    fn file_write(&self, fd: i32, buf: &[u8]) -> isize { unsafe { write(fd, buf.as_ptr(), buf.len()) } }
+    fn file_close(&self, fd: i32) -> i32 { unsafe { close(fd) } }
+    fn file_lseek(&self, fd: i32, off: i64, whence: i32) -> i64 { unsafe { lseek(fd, off, whence) } }
+    fn file_pread(&self, fd: i32, buf: &mut [u8], off: i64) -> isize { unsafe { pread(fd, buf.as_mut_ptr(), buf.len(), off) } }
+    fn file_pwrite(&self, fd: i32, buf: &[u8], off: i64) -> isize { unsafe { pwrite(fd, buf.as_ptr(), buf.len(), off) } }
+    fn file_fstat(&self, fd: i32, out: *mut u8) -> i32 { crate::linux::host_fstat(fd, out) }
+    fn file_fstatat(&self, dfd: i32, path: &str, out: *mut u8, flags: i32) -> i32 {
+        let p = cstr(path);
+        crate::linux::host_fstatat(dfd, p.as_ptr(), out, flags)
+    }
+    fn file_stat(&self, path: &str, out: *mut u8, follow: bool) -> i32 {
+        let p = cstr(path);
+        crate::linux::host_stat_path(p.as_ptr(), out, follow)
+    }
+    fn file_mkdir(&self, path: &str, mode: u32) -> i32 { let p = cstr(path); unsafe { mkdir(p.as_ptr(), mode) } }
+    fn file_unlink(&self, path: &str) -> i32 { let p = cstr(path); unsafe { unlink(p.as_ptr()) } }
+    fn file_rename(&self, from: &str, to: &str) -> i32 {
+        let a = cstr(from); let b = cstr(to);
+        unsafe { rename(a.as_ptr(), b.as_ptr()) }
+    }
+    fn file_access(&self, path: &str, mode: i32) -> i32 { let p = cstr(path); unsafe { access(p.as_ptr(), mode) } }
+    fn file_opendir(&self, path: &str) -> usize {
+        let p = cstr(path);
+        // Linux opendir via glibc; opaque DIR*.
+        extern "C" { fn opendir(p: *const u8) -> *mut c_void; }
+        unsafe { opendir(p.as_ptr()) as usize }
+    }
+    fn file_readdir(&self, dir: usize, out: *mut u8) -> i32 {
+        // Fill a Darwin dirent (1048 bytes); returns 1 on entry, 0 at end.
+        extern "C" { fn readdir(d: *mut c_void) -> *mut u8; }
+        #[repr(C)] struct LinuxDirent { d_ino: u64, d_off: i64, d_reclen: u16, d_type: u8, d_name: [u8; 256] }
+        let e = unsafe { readdir(dir as *mut c_void) as *const LinuxDirent };
+        if e.is_null() { return 0; }
+        unsafe {
+            let name = &(*e).d_name;
+            let mut n = 0usize; while n < 256 && name[n] != 0 { n += 1; }
+            core::ptr::write_bytes(out, 0, 1048);
+            *(out as *mut u64) = (*e).d_ino;
+            *(out.add(8) as *mut u64) = (*e).d_off as u64;
+            *(out.add(16) as *mut u16) = 1048;
+            *(out.add(18) as *mut u16) = n as u16;
+            *out.add(20) = (*e).d_type;
+            core::ptr::copy_nonoverlapping(name.as_ptr(), out.add(21), n);
+        }
+        1
+    }
+    fn file_closedir(&self, dir: usize) -> i32 {
+        extern "C" { fn closedir(d: *mut c_void) -> i32; }
+        unsafe { closedir(dir as *mut c_void) }
+    }
+
+    fn clock_now_ns(&self, clock: i32) -> u64 {
+        let mut ts = [0u64; 2];
+        if unsafe { clock_gettime(clock, ts.as_mut_ptr() as *mut u8) } != 0 { return 0; }
+        ts[0].wrapping_mul(1_000_000_000).wrapping_add(ts[1])
+    }
+    fn sleep_us(&self, us: u32) { unsafe { usleep(us); } }
+
+    fn proc_id(&self) -> i32 { unsafe { getpid() } }
+    fn proc_exit(&self, code: i32) -> ! {
+        unsafe { syscall(231, code as i64); loop { core::hint::spin_loop(); } }
+    }
+    fn proc_spawn(&self, path: &str, argv: &[String]) -> i32 {
+        let p = cstr(path);
+        let mut cargs: Vec<Vec<u8>> = argv.iter().map(|a| cstr(a)).collect();
+        let mut ptrs: Vec<*const u8> = cargs.iter_mut().map(|a| a.as_ptr()).collect();
+        ptrs.push(core::ptr::null());
+        let pid = unsafe { fork() };
+        if pid < 0 { return -1; }
+        if pid == 0 {
+            unsafe { execvp(p.as_ptr(), ptrs.as_ptr()); syscall(231, 127i64); }
+        }
+        0
+    }
+    fn proc_wait(&self, pid: i32, status: *mut i32, opts: i32) -> i32 { unsafe { waitpid(pid, status, opts) } }
+    fn proc_kill(&self, pid: i32, sig: i32) -> i32 { unsafe { kill(pid, sig) } }
+    fn thread_self(&self) -> usize { unsafe { pthread_self() } }
+    fn thread_yield(&self) { unsafe { sched_yield(); } }
+    fn thread_spawn(&self, f: extern "C" fn(*mut c_void) -> *mut c_void, arg: *mut c_void) -> i32 {
+        let mut t = 0usize;
+        let rc = unsafe { pthread_create(&mut t, core::ptr::null(), f, arg) };
+        if rc != 0 { return rc; }
+        unsafe { pthread_detach(t); }
+        0
+    }
+
+    fn signal_install(&self, lsig: i32, handler: usize, flags: i32, mask: [u64; 16]) -> i32 {
+        // glibc x86_64 struct sigaction is 152 bytes: handler, mask[16], flags, pad, restorer.
+        #[repr(C)] struct L { handler: usize, mask: [u64; 16], flags: i32, _pad: i32, restorer: usize }
+        let a = L { handler, mask, flags, _pad: 0, restorer: 0 };
+        unsafe { sigaction(lsig, &a as *const L as *const u8, core::ptr::null_mut()) }
+    }
+    fn signal_query(&self, lsig: i32, out: *mut u8) -> i32 {
+        unsafe { sigaction(lsig, core::ptr::null(), out) }
+    }
+    fn signal_altstack(&self, ss: *const u8, old: *mut u8) -> i32 { unsafe { sigaltstack(ss, old) } }
+    fn signal_raise(&self, lsig: i32) -> i32 { unsafe { raise(lsig) } }
+    fn sigmask(&self, how: i32, set: *const u64, old: *mut u64) -> i32 {
+        unsafe { pthread_sigmask(how, set as *const u8, old as *mut u8) }
+    }
+
+    fn entropy(&self, buf: &mut [u8]) -> i32 {
+        let r = unsafe { getrandom(buf.as_mut_ptr(), buf.len(), 0) };
+        if r == buf.len() as isize { 0 } else { -1 }
+    }
+    fn self_exe_path(&self) -> String {
+        std::env::current_exe().ok().and_then(|p| p.to_str().map(|s| s.to_string())).unwrap_or_default()
+    }
+}
+
+// ---- stat helpers (Linux struct stat -> Darwin struct stat, 144 bytes) -----
+
+#[repr(C)]
+struct LinuxStat {
+    st_dev: u64, st_ino: u64, st_nlink: u64, st_mode: u32, st_uid: u32, st_gid: u32,
+    __pad0: u32, st_rdev: u64, st_size: i64, st_blksize: i64, st_blocks: i64,
+    st_atime: i64, st_atime_nsec: i64, st_mtime: i64, st_mtime_nsec: i64,
+    st_ctime: i64, st_ctime_nsec: i64, __unused: [i64; 3],
+}
+extern "C" {
+    #[link_name = "fstat"] fn l_fstat(fd: i32, buf: *mut LinuxStat) -> i32;
+    #[link_name = "fstatat"] fn l_fstatat(dfd: i32, p: *const u8, buf: *mut LinuxStat, flags: i32) -> i32;
+    #[link_name = "stat"] fn l_stat(p: *const u8, buf: *mut LinuxStat) -> i32;
+    #[link_name = "lstat"] fn l_lstat(p: *const u8, buf: *mut LinuxStat) -> i32;
+}
+pub(crate) fn fill_darwin_stat(src: &LinuxStat, out: *mut u8) {
+    unsafe {
+        core::ptr::write_bytes(out, 0, 144);
+        let put32 = |off: usize, v: u32| *(out.add(off) as *mut u32) = v;
+        let put64 = |off: usize, v: u64| *(out.add(off) as *mut u64) = v;
+        let put16 = |off: usize, v: u16| *(out.add(off) as *mut u16) = v;
+        put32(0, src.st_dev as u32);
+        put16(4, (src.st_mode & 0xffff) as u16);
+        put16(6, src.st_nlink as u16);
+        put64(8, src.st_ino);
+        put32(16, src.st_uid);
+        put32(20, src.st_gid);
+        put32(24, src.st_rdev as u32);
+        put64(32, src.st_atime as u64); put64(40, src.st_atime_nsec as u64);
+        put64(48, src.st_mtime as u64); put64(56, src.st_mtime_nsec as u64);
+        put64(64, src.st_ctime as u64); put64(72, src.st_ctime_nsec as u64);
+        put64(80, src.st_mtime as u64); put64(88, src.st_mtime_nsec as u64);
+        put64(96, src.st_size as u64);
+        put64(104, src.st_blocks as u64);
+        put32(112, src.st_blksize as u32);
+    }
+}
+pub(crate) fn host_fstat(fd: i32, out: *mut u8) -> i32 {
+    let mut s: LinuxStat = unsafe { core::mem::zeroed() };
+    if unsafe { l_fstat(fd, &mut s) } != 0 { return -1; }
+    fill_darwin_stat(&s, out); 0
+}
+pub(crate) fn host_fstatat(dfd: i32, p: *const u8, out: *mut u8, flags: i32) -> i32 {
+    let mut s: LinuxStat = unsafe { core::mem::zeroed() };
+    if unsafe { l_fstatat(dfd, p, &mut s, flags) } != 0 { return -1; }
+    fill_darwin_stat(&s, out); 0
+}
+pub(crate) fn host_stat_path(p: *const u8, out: *mut u8, follow: bool) -> i32 {
+    let mut s: LinuxStat = unsafe { core::mem::zeroed() };
+    let rc = unsafe { if follow { l_stat(p, &mut s) } else { l_lstat(p, &mut s) } };
+    if rc != 0 { return -1; }
+    fill_darwin_stat(&s, out); 0
+}

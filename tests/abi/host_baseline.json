@@ -1,0 +1,301 @@
+{
+  "files": {
+    "crates/corefoundation/src/format.rs": {
+      "dlopen": 0,
+      "extern_c": 1,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 1,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/corefoundation/src/json.rs": {
+      "dlopen": 0,
+      "extern_c": 1,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/corefoundation/src/runloop.rs": {
+      "dlopen": 0,
+      "extern_c": 1,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 3,
+      "std_time": 0
+    },
+    "crates/darwinserver/src/main.rs": {
+      "dlopen": 0,
+      "extern_c": 0,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 4,
+      "std_net": 0,
+      "std_process": 11,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/darwinserver/src/vmm.rs": {
+      "dlopen": 0,
+      "extern_c": 1,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/dyld/src/lib.rs": {
+      "dlopen": 0,
+      "extern_c": 4,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 2,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/libsystem/src/concurrency_shims.rs": {
+      "dlopen": 0,
+      "extern_c": 2,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 2,
+      "std_time": 19
+    },
+    "crates/libsystem/src/cxx_shims.rs": {
+      "dlopen": 0,
+      "extern_c": 5,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 1,
+      "std_net": 1,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/libsystem/src/fb_shims.rs": {
+      "dlopen": 0,
+      "extern_c": 2,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/libsystem/src/fs_session.rs": {
+      "dlopen": 0,
+      "extern_c": 0,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 21,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/libsystem/src/fs_shims.rs": {
+      "dlopen": 0,
+      "extern_c": 2,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/libsystem/src/ft_shims.rs": {
+      "dlopen": 2,
+      "extern_c": 1,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/libsystem/src/input_shims.rs": {
+      "dlopen": 0,
+      "extern_c": 1,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/libsystem/src/lib.rs": {
+      "dlopen": 0,
+      "extern_c": 3,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/libsystem/src/libc_extra.rs": {
+      "dlopen": 0,
+      "extern_c": 16,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/libsystem/src/libc_extra2.rs": {
+      "dlopen": 0,
+      "extern_c": 15,
+      "proc_self": 1,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/libsystem/src/net_shims.rs": {
+      "dlopen": 4,
+      "extern_c": 8,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 2,
+      "std_process": 2,
+      "std_thread": 1,
+      "std_time": 0
+    },
+    "crates/libsystem/src/pthread_shim.rs": {
+      "dlopen": 0,
+      "extern_c": 1,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/libsystem/src/tlv.rs": {
+      "dlopen": 0,
+      "extern_c": 2,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/libsystem/src/tmp_redirect.rs": {
+      "dlopen": 0,
+      "extern_c": 0,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 1,
+      "std_time": 0
+    },
+    "crates/libsystem/src/varargs.rs": {
+      "dlopen": 0,
+      "extern_c": 2,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/libsystem/src/vulkan_shims.rs": {
+      "dlopen": 4,
+      "extern_c": 1,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/loader/src/lib.rs": {
+      "dlopen": 0,
+      "extern_c": 1,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/objc/src/lib.rs": {
+      "dlopen": 0,
+      "extern_c": 9,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/objc/src/unwind.rs": {
+      "dlopen": 0,
+      "extern_c": 10,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 0
+    },
+    "crates/rt/src/main.rs": {
+      "dlopen": 0,
+      "extern_c": 0,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 4,
+      "std_net": 0,
+      "std_process": 5,
+      "std_thread": 0,
+      "std_time": 0
+    }
+  },
+  "totals": {
+    "dlopen": 10,
+    "extern_c": 89,
+    "proc_self": 1,
+    "raw_syscall": 0,
+    "std_fs": 33,
+    "std_net": 3,
+    "std_process": 18,
+    "std_thread": 7,
+    "std_time": 19
+  }
+}

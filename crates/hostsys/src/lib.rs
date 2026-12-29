@@ -1,0 +1,119 @@
+//! darwulator-hostsys — the single host-OS boundary of the Darwin runtime.
+//!
+//! Everything above this crate (`libsystem`, `objc`, `corefoundation`, `dyld`,
+//! the Swift frameworks) is Darwin-ABI logic.  This crate is the only place
+//! that knows how to talk to the host kernel:
+//!
+//! * on base-linux the default implementation issues raw Linux syscalls /
+//!   glibc calls (`linux::LinuxHostSys`);
+//! * on a microkernel backend (easyos / seL4, `darwinserver`) another impl of
+//!   the same [`HostSys`] trait maps the operations onto the kernel object
+//!   protocol (VSpace/Frames, FsSession endpoints, TCBs for threads).
+//!
+//! The surface is split by OS primitive (mirroring windulator's `crates/sys`):
+//!
+//!   mem     – virtual memory (map/protect/unmap)
+//!   file    – open/read/write/seek/stat/mkdir/readdir/rename/unlink/access
+//!   console – stdin/stdout/stderr byte streams (write/read on fd 0..2)
+//!   time    – clock_gettime / sleep
+//!   proc    – pid, exit, spawn/wait/kill, threads, yield
+//!   signal  – sigaction/sigaltstack/raise/sigmask
+//!   misc    – entropy, self path
+//!
+//! `tools/host_gate.py` enforces the boundary: outside `crates/hostsys`, direct
+//! use of `std::fs` / `std::process` / `std::thread` / raw `asm!("syscall")`
+//! is rejected (with a shrinking baseline while migration is in progress).
+
+#![allow(non_snake_case)]
+
+pub mod linux;
+
+use core::ffi::c_void;
+
+/// Protection bits (same values on Darwin and Linux).
+pub const PROT_NONE: i32 = 0;
+pub const PROT_READ: i32 = 1;
+pub const PROT_WRITE: i32 = 2;
+pub const PROT_EXEC: i32 = 4;
+
+/// Host-OS operations.  Implementations must be cheap to call (the runtime
+/// keeps a `&'static dyn HostSys`).
+pub trait HostSys: Send + Sync {
+    // ---- memory ----
+    /// `mmap(2)` with Linux flag/prot values; returns the mapping address or
+    /// `MAP_FAILED` (`usize::MAX`) on error.
+    fn mem_map(&self, addr: usize, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> usize;
+    fn mem_protect(&self, addr: usize, len: usize, prot: i32) -> i32;
+    fn mem_unmap(&self, addr: usize, len: usize) -> i32;
+
+    // ---- files ----
+    /// `open(2)` with Linux flags; returns fd or negative errno.
+    fn file_open(&self, path: &str, flags: i32, mode: u32) -> i32;
+    fn file_read(&self, fd: i32, buf: &mut [u8]) -> isize;
+    fn file_write(&self, fd: i32, buf: &[u8]) -> isize;
+    fn file_close(&self, fd: i32) -> i32;
+    fn file_lseek(&self, fd: i32, off: i64, whence: i32) -> i64;
+    fn file_pread(&self, fd: i32, buf: &mut [u8], off: i64) -> isize;
+    fn file_pwrite(&self, fd: i32, buf: &[u8], off: i64) -> isize;
+    /// Fill a Darwin `struct stat` (144 bytes) for an open fd.
+    fn file_fstat(&self, fd: i32, out: *mut u8) -> i32;
+    /// `fstatat(2)` filling a Darwin `struct stat`.
+    fn file_fstatat(&self, dfd: i32, path: &str, out: *mut u8, flags: i32) -> i32;
+    /// Fill a Darwin `struct stat` for a path (`stat`/`lstat`).
+    fn file_stat(&self, path: &str, out: *mut u8, follow: bool) -> i32;
+    fn file_mkdir(&self, path: &str, mode: u32) -> i32;
+    fn file_unlink(&self, path: &str) -> i32;
+    fn file_rename(&self, from: &str, to: &str) -> i32;
+    fn file_access(&self, path: &str, mode: i32) -> i32;
+    fn file_opendir(&self, path: &str) -> usize;
+    fn file_readdir(&self, dir: usize, out: *mut u8) -> i32;
+    fn file_closedir(&self, dir: usize) -> i32;
+
+    // ---- time ----
+    /// `clock_gettime(clock, &ts)` -> nanoseconds (0 on error).
+    fn clock_now_ns(&self, clock: i32) -> u64;
+    fn sleep_us(&self, us: u32);
+
+    // ---- process / thread ----
+    fn proc_id(&self) -> i32;
+    fn proc_exit(&self, code: i32) -> !;
+    /// Spawn a host process (detached or waited by caller); returns 0 on
+    /// success.
+    fn proc_spawn(&self, path: &str, argv: &[String]) -> i32;
+    fn proc_wait(&self, pid: i32, status: *mut i32, opts: i32) -> i32;
+    fn proc_kill(&self, pid: i32, sig: i32) -> i32;
+    fn thread_self(&self) -> usize;
+    fn thread_yield(&self);
+    /// Run `f(arg)` on a new detached host thread; returns 0 on success.
+    fn thread_spawn(&self, f: extern "C" fn(*mut c_void) -> *mut c_void, arg: *mut c_void) -> i32;
+
+    // ---- signals ----
+    /// Install a Linux-layout `sigaction` (glibc 152-byte struct) for a
+    /// **Linux** signal number.  Returns 0 on success.
+    fn signal_install(&self, lsig: i32, handler: usize, flags: i32, mask: [u64; 16]) -> i32;
+    fn signal_query(&self, lsig: i32, out: *mut u8) -> i32;
+    fn signal_altstack(&self, ss: *const u8, old: *mut u8) -> i32;
+    fn signal_raise(&self, lsig: i32) -> i32;
+    fn sigmask(&self, how: i32, set: *const u64, old: *mut u64) -> i32;
+
+    // ---- misc ----
+    fn entropy(&self, buf: &mut [u8]) -> i32;
+    fn self_exe_path(&self) -> String;
+}
+
+static mut HOST: &'static dyn HostSys = &linux::LinuxHostSys;
+
+/// The active host-OS backend.
+#[inline]
+pub fn host() -> &'static dyn HostSys {
+    unsafe { HOST }
+}
+
+/// Install a backend (called once at startup on easyos; base-linux keeps the
+/// default `LinuxHostSys`).
+pub fn install(h: &'static dyn HostSys) {
+    unsafe { HOST = h; }
+}
+
+/// `fstatat` flags used by callers.
+pub const AT_SYMLINK_NOFOLLOW: i32 = 0x100;

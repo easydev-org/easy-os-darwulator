@@ -14,8 +14,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "darwulator-hostsys"
+version = "0.1.0"
+
+[[package]]
 name = "darwulator-libsystem"
 version = "0.1.0"
+dependencies = [
+ "darwulator-hostsys",
+]
 
 [[package]]
 name = "darwulator-loader"
