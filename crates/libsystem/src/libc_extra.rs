@@ -37,9 +37,17 @@ extern "C" {
 
 extern "C" { fn open(path: *const u8, flags: i32, ...) -> i32; fn close(fd: i32) -> i32; fn read(fd: i32, buf: *mut u8, len: usize) -> isize; fn lseek(fd: i32, off: i64, whence: i32) -> i64; }
 
-#[no_mangle] pub unsafe extern "C" fn _open(path: *const u8, flags: i32, mode: i32) -> i32 { open(crate::tmp_redirect::map_cstr(path), crate::cxx_shims::darwin_open_flags(flags), mode) }
-#[no_mangle] pub unsafe extern "C" fn _close(fd: i32) -> i32 { close(fd) }
-#[no_mangle] pub unsafe extern "C" fn _read(fd: i32, buf: *mut u8, len: usize) -> isize { read(fd, buf, len) }
+#[no_mangle] pub unsafe extern "C" fn _open(path: *const u8, flags: i32, mode: i32) -> i32 {
+    let p = crate::tmp_redirect::map_cstr(path);
+    if p.is_null() { return -1; }
+    let ps = core::ffi::CStr::from_ptr(p as *const i8).to_string_lossy();
+    darwulator_hostsys::host().file_open(&ps, crate::cxx_shims::darwin_open_flags(flags), mode as u32)
+}
+#[no_mangle] pub unsafe extern "C" fn _close(fd: i32) -> i32 { darwulator_hostsys::host().file_close(fd) }
+#[no_mangle] pub unsafe extern "C" fn _read(fd: i32, buf: *mut u8, len: usize) -> isize {
+    if buf.is_null() || len == 0 { return 0; }
+    darwulator_hostsys::host().file_read(fd, core::slice::from_raw_parts_mut(buf, len))
+}
 
 // ---- stdio (streams are encoded as their fd: stdout=1, stderr=2, stdin=0) ----
 
