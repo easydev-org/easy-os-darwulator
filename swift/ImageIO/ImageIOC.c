@@ -311,6 +311,151 @@ static void *dw_jpeg_lib(void) {
 #define JD_OUTPUT_SCANLINE 168
 #define JD_SIZEOF 656
 
+// ---- GIF decode (self-contained LZW, first frame) -----------------------
+static int dw_gif_lzw(const uint8_t *in, size_t inlen, size_t *pos, int min_code, uint8_t *out, size_t outcap, size_t *outlen) {
+    // GIF LZW: LSB-first codes of width (min_code+1), clear = 1<<min_code, EOI = clear+1.
+    size_t bitpos = *pos * 8;
+    int code_size = min_code + 1;
+    int clear = 1 << min_code, eoi = clear + 1;
+    int next = eoi + 1;
+    static int prefix[4096];
+    static uint8_t suffix[4096];
+    uint8_t stack[4096];
+    for (int i = 0; i < clear; i++) { prefix[i] = -1; suffix[i] = (uint8_t)i; }
+    int old = -1, first = 0;
+    size_t o = 0;
+    while (1) {
+        if (bitpos + code_size > inlen * 8) break;
+        int code = 0;
+        for (int i = 0; i < code_size; i++) {
+            size_t bp = bitpos + i;
+            code |= ((in[bp >> 3] >> (bp & 7)) & 1) << i;
+        }
+        bitpos += code_size;
+        if (code == clear) { code_size = min_code + 1; next = eoi + 1; old = -1; continue; }
+        if (code == eoi) break;
+        int cur = code;
+        int sp = 0;
+        if (code >= next) {
+            if (old < 0) break;
+            int t = old;
+            while (prefix[t] >= 0) { stack[sp++] = suffix[t]; t = prefix[t]; }
+            stack[sp++] = suffix[t];
+            first = suffix[t];
+            if (code > next) break;
+        } else {
+            int t = code;
+            while (prefix[t] >= 0) { stack[sp++] = suffix[t]; t = prefix[t]; }
+            first = suffix[t];
+            stack[sp++] = (uint8_t)first;
+        }
+        while (sp > 0) { if (o < outcap) out[o++] = stack[--sp]; }
+        if (old >= 0 && next < 4096) {
+            prefix[next] = old;
+            suffix[next] = (uint8_t)first;
+            next++;
+            if (next == (1 << code_size) && code_size < 12) code_size++;
+        }
+        old = cur;
+    }
+    *outlen = o;
+    // skip to next sub-block boundary from the current bit position
+    size_t bytepos = (bitpos + 7) / 8;
+    while (bytepos < inlen) {
+        size_t blen = in[bytepos];
+        bytepos += 1 + blen;
+        if (blen == 0) break;
+    }
+    *pos = bytepos;
+    return 1;
+}
+
+uint8_t *dw_gif_decode_rgba(const uint8_t *data, int len, int *outW, int *outH, int *outLen) {
+    if (len < 13 || memcmp(data, "GIF8", 4) != 0) return NULL;
+    int w = data[6] | (data[7] << 8);
+    int h = data[8] | (data[9] << 8);
+    int packed = data[10];
+    if (w <= 0 || h <= 0 || w > 16384 || h > 16384) return NULL;
+    uint8_t gct[256][3];
+    int gct_n = 0;
+    size_t pos = 13;
+    if (packed & 0x80) {
+        gct_n = 1 << ((packed & 7) + 1);
+        if (pos + (size_t)gct_n * 3 > (size_t)len) return NULL;
+        memcpy(gct, data + pos, (size_t)gct_n * 3);
+        pos += (size_t)gct_n * 3;
+    }
+    while (pos < (size_t)len) {
+        uint8_t sep = data[pos++];
+        if (sep == 0x3B) break;
+        if (sep == 0x21) { // extension
+            if (pos >= (size_t)len) break;
+            pos++; // label
+            while (pos < (size_t)len) { uint8_t bl = data[pos++]; if (bl == 0) break; pos += bl; }
+            continue;
+        }
+        if (sep != 0x2C) break;
+        if (pos + 9 > (size_t)len) return NULL;
+        int ix = data[pos] | (data[pos+1] << 8);
+        int iy = data[pos+2] | (data[pos+3] << 8);
+        int iw = data[pos+4] | (data[pos+5] << 8);
+        int ih = data[pos+6] | (data[pos+7] << 8);
+        int ipacked = data[pos+8];
+        pos += 9;
+        uint8_t lct[256][3];
+        int lct_n = 0;
+        if (ipacked & 0x80) {
+            lct_n = 1 << ((ipacked & 7) + 1);
+            if (pos + (size_t)lct_n * 3 > (size_t)len) return NULL;
+            memcpy(lct, data + pos, (size_t)lct_n * 3);
+            pos += (size_t)lct_n * 3;
+        }
+        if (pos >= (size_t)len) return NULL;
+        int min_code = data[pos++];
+        // Gather all sub-blocks into one buffer for the LZW decoder.
+        size_t cap = 65536, used = 0;
+        uint8_t *sub = (uint8_t *)malloc(cap);
+        if (!sub) return NULL;
+        while (pos < (size_t)len) {
+            uint8_t bl = data[pos++];
+            if (bl == 0) break;
+            if (used + bl > cap) { cap = (used + bl) * 2; sub = (uint8_t *)realloc(sub, cap); }
+            memcpy(sub + used, data + pos, bl);
+            used += bl;
+            pos += bl;
+        }
+        size_t sc = 0;
+        size_t maxpix = (size_t)iw * ih;
+        uint8_t *pix = (uint8_t *)malloc(maxpix + 8);
+        if (!pix) { free(sub); return NULL; }
+        dw_gif_lzw(sub, used, &sc, min_code, pix, maxpix, &maxpix);
+        free(sub);
+        uint8_t *rgba = (uint8_t *)malloc((size_t)w * h * 4);
+        if (!rgba) { free(pix); return NULL; }
+        memset(rgba, 0, (size_t)w * h * 4);
+        // Non-interlaced write (interlaced GIFs are rare; add pass order if needed).
+        (void)ipacked;
+        for (int y = 0; y < ih; y++) {
+            for (int x = 0; x < iw; x++) {
+                int px = x + ix, py = y + iy;
+                if (px < 0 || py < 0 || px >= w || py >= h) continue;
+                size_t si = (size_t)y * iw + x;
+                if (si >= maxpix) continue;
+                int idx = pix[si];
+                uint8_t r = 0, g = 0, b = 0;
+                if (idx < lct_n) { r = lct[idx][0]; g = lct[idx][1]; b = lct[idx][2]; }
+                else if (idx < gct_n) { r = gct[idx][0]; g = gct[idx][1]; b = gct[idx][2]; }
+                uint8_t *o = rgba + ((size_t)py * w + px) * 4;
+                o[0] = r; o[1] = g; o[2] = b; o[3] = 255;
+            }
+        }
+        free(pix);
+        *outW = w; *outH = h; *outLen = w * h * 4;
+        return rgba;
+    }
+    return NULL;
+}
+
 // ---- WebP decode via dlopen(libwebp.so.7) --------------------------------
 // Optional: libwebp exposes a flat API (WebPGetInfo / WebPDecodeRGBA).
 static void *dw_webp_lib(void) {
@@ -396,6 +541,7 @@ void *CGImageSourceCreateImageAtIndex(void *src, long idx, void *options) {
     if (!s) return NULL;
     int w = 0, h = 0, n = 0;
     uint8_t *rgba = dw_png_decode_rgba(s->data, (int)s->len, &w, &h, &n);
+    if (!rgba) rgba = dw_gif_decode_rgba(s->data, (int)s->len, &w, &h, &n);
     if (!rgba) rgba = dw_webp_decode_rgba(s->data, (int)s->len, &w, &h, &n);
     if (!rgba) rgba = dw_jpeg_decode_rgba(s->data, (int)s->len, &w, &h, &n);
     if (!rgba) return NULL;

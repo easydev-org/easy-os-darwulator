@@ -40,5 +40,13 @@ int main(void) {
     CGImageRef wimg = wsrc ? CGImageSourceCreateImageAtIndex(wsrc, 0, NULL) : NULL;
     if (wimg) printf("webp=1 %dx%d\n", (int)CGImageGetWidth(wimg), (int)CGImageGetHeight(wimg));
     else printf("webp=0\n");
+
+    // 2x2 red GIF (GIF89a, 8-bit LZW).
+    static const unsigned char gif[] = {71,73,70,56,57,97,2,0,2,0,129,0,0,255,0,0,0,255,0,0,0,255,255,255,255,44,0,0,0,0,2,0,2,0,0,7,6,128,0,0,0,0,129,0,59};
+    CFDataRef gdata = CFDataCreate(NULL, gif, sizeof(gif));
+    CGImageSourceRef gsrc = CGImageSourceCreateWithData(gdata, NULL);
+    CGImageRef gimg = gsrc ? CGImageSourceCreateImageAtIndex(gsrc, 0, NULL) : NULL;
+    if (gimg) printf("gif=1 %dx%d\n", (int)CGImageGetWidth(gimg), (int)CGImageGetHeight(gimg));
+    else printf("gif=0\n");
     return 0;
 }

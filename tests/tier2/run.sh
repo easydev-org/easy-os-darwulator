@@ -69,6 +69,7 @@ expect imageio "$out" "decode=1 1x1"
 expect imageio "$out" "encode=1"
 expect imageio "$out" "jpeg=1 2x2"
 expect imageio "$out" "webp=1 2x2"
+expect imageio "$out" "gif=1 2x2"
 
 out="$(run "$HERE/cfnetwork.macho")"
 expect cfnetwork "$out" "req=1 complete=1"
