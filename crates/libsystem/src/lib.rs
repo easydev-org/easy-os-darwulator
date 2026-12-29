@@ -113,6 +113,57 @@ fn fmt_i32(v: i32, out: &mut [u8]) -> usize {
 }
 
 /// Table of exported Darwin symbols for the loader's resolver.
+// Darwin setjmp/longjmp: jmp_buf is 48 bytes; save callee-saved regs + rsp/rip.
+core::arch::global_asm!(
+    ".text",
+    ".globl __setjmp",
+    ".globl _setjmp",
+    "__setjmp:",
+    "_setjmp:",
+    "mov [rdi + 0], rbx",
+    "mov [rdi + 8], rbp",
+    "mov [rdi + 16], r12",
+    "mov [rdi + 24], r13",
+    "mov [rdi + 32], r14",
+    "mov [rdi + 40], r15",
+    "lea rax, [rsp + 8]",
+    "mov [rdi + 48], rax",
+    "mov rax, [rsp]",
+    "mov [rdi + 56], rax",
+    "xor eax, eax",
+    "ret",
+    ".globl __longjmp",
+    ".globl _longjmp",
+    "__longjmp:",
+    "_longjmp:",
+    "mov rbx, [rdi + 0]",
+    "mov rbp, [rdi + 8]",
+    "mov r12, [rdi + 16]",
+    "mov r13, [rdi + 24]",
+    "mov r14, [rdi + 32]",
+    "mov r15, [rdi + 40]",
+    "mov rsp, [rdi + 48]",
+    "mov rax, [rdi + 56]",
+    "mov rcx, rsi",
+    "test rcx, rcx",
+    "jnz 2f",
+    "mov rcx, 1",
+    "2:",
+    "mov rdx, rcx",
+    "xor eax, eax",
+    "mov eax, ecx",
+    "jmp [rdi + 56]",
+);
+
+extern "C" {
+    fn __setjmp(buf: *mut u8) -> i32;
+    fn __longjmp(buf: *mut u8, val: i32) -> !;
+}
+fn dw_setjmp_addr() {}
+fn dw_longjmp_addr() {}
+#[no_mangle] pub unsafe extern "C" fn _dw_setjmp_wrap(buf: *mut u8) -> i32 { __setjmp(buf) }
+#[no_mangle] pub unsafe extern "C" fn _dw_longjmp_wrap(buf: *mut u8, val: i32) -> ! { __longjmp(buf, val) }
+
 pub fn symbol_table() -> Vec<(&'static str, usize)> {
     let mut t: Vec<(&'static str, usize)> = vec![
         ("_write", _write as *const () as usize),
@@ -133,6 +184,10 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_clock_gettime", _clock_gettime as *const () as usize),
         ("_sched_yield", _sched_yield as *const () as usize),
         ("_syscall", _syscall as *const () as usize),
+        ("__setjmp", _dw_setjmp_wrap as *const () as usize),
+        ("_setjmp", _dw_setjmp_wrap as *const () as usize),
+        ("__longjmp", _dw_longjmp_wrap as *const () as usize),
+        ("_longjmp", _dw_longjmp_wrap as *const () as usize),
         ("dw_print_hello", dw_print_hello as *const () as usize),
         ("_dw_print_hello", dw_print_hello as *const () as usize),
         ("_dw_report", dw_report as *const () as usize),

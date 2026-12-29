@@ -483,6 +483,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_net_available", dw_net_available as *const () as usize),
         ("dw_net_test_server_start", dw_net_test_server_start as *const () as usize),
         ("dw_net_http_request", dw_net_http_request as *const () as usize),
+        ("dw_host_dlopen", dw_host_dlopen as *const () as usize),
+        ("dw_host_dlsym", dw_host_dlsym as *const () as usize),
         ("dw_net_http_request_raw", dw_net_http_request_raw as *const () as usize),
         ("dw_net_free", dw_net_free as *const () as usize),
         ("dw_net_parse_headers", dw_net_parse_headers as *const () as usize),
@@ -503,6 +505,29 @@ pub struct NetHttpResult {
     pub error: i32,
 }
 
+
+/// Host-side dlopen/dlsym for guest dylibs that want to call an optional
+/// host library (libjpeg, libcurl, ...).  The guest `_dlopen` only searches
+/// loaded Mach-O images; this reaches the real host loader.
+extern "C" {
+    fn dlopen_inner(filename: *const core::ffi::c_char, flags: i32) -> *mut core::ffi::c_void;
+}
+#[no_mangle]
+pub unsafe extern "C" fn dw_host_dlopen(name: *const u8, flags: i32) -> *mut core::ffi::c_void {
+    extern "C" {
+        fn dlopen(filename: *const core::ffi::c_char, flags: i32) -> *mut core::ffi::c_void;
+    }
+    if name.is_null() { return core::ptr::null_mut(); }
+    dlopen(name as *const core::ffi::c_char, flags)
+}
+#[no_mangle]
+pub unsafe extern "C" fn dw_host_dlsym(handle: *mut core::ffi::c_void, name: *const u8) -> *mut core::ffi::c_void {
+    extern "C" {
+        fn dlsym(handle: *mut core::ffi::c_void, symbol: *const core::ffi::c_char) -> *mut core::ffi::c_void;
+    }
+    if handle.is_null() || name.is_null() { return core::ptr::null_mut(); }
+    dlsym(handle, name as *const core::ffi::c_char)
+}
 
 /// HTTPS support through the host libcurl (dlopen, optional).  Returns
 /// Some(0) on success with `out` filled, Some(err) when curl is present but

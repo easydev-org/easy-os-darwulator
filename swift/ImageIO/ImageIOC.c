@@ -2,7 +2,10 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <string.h>
+#include <setjmp.h>
+#include <dlfcn.h>
 #include <stdlib.h>
+#include <stdio.h>
 
 void dw_free(void *p) { free(p); }
 
@@ -266,11 +269,107 @@ int CGImageSourceGetStatus(void *src) { return src ? 0 : 4; }
 int CGImageSourceGetStatusAtIndex(void *src, long idx) { return src ? 0 : 4; }
 void *CGImageSourceCopyPropertiesAtIndex(void *src, long idx, void *options) { return NULL; }
 void *CGImageSourceCopyProperties(void *src, void *options) { return NULL; }
+// ---- JPEG decode via dlopen(libjpeg.so.8) -------------------------------
+// Optional: when libjpeg is present on the host, decode any baseline or
+// progressive JPEG to RGBA8 with the classic libjpeg decompressor API.  We
+// access the struct by field offsets (libjpeg 8 / x86_64, verified against
+// libjpeg-turbo 2.1.5 headers) so the build does not need jpeglib.h.
+extern void *dw_host_dlopen(const char *name, int flags);
+extern void *dw_host_dlsym(void *handle, const char *name);
+
+static jmp_buf *dw_jpeg_jmp = NULL;
+static void dw_jpeg_error_exit(void *cinfo) {
+    (void)cinfo;
+    if (dw_jpeg_jmp) longjmp(*dw_jpeg_jmp, 1);
+    abort();
+}
+
+static void *dw_jpeg_lib(void) {
+    static void *lib = NULL;
+    static int tried = 0;
+    if (!tried) {
+        tried = 1;
+        lib = dw_host_dlopen("libjpeg.so.8", 2);
+        if (!lib) lib = dw_host_dlopen("libjpeg.so.62", 2);
+        if (!lib) lib = dw_host_dlopen("libjpeg.so", 2);
+    }
+    return lib;
+}
+
+// Field offsets in struct jpeg_decompress_struct (libjpeg 8, x86_64).
+#define JD_ERR 0
+#define JD_MEM 8
+#define JD_SRC 40
+#define JD_IMAGE_WIDTH 48
+#define JD_IMAGE_HEIGHT 52
+#define JD_NUM_COMPONENTS 56
+#define JD_JPEG_COLOR_SPACE 60
+#define JD_OUT_COLOR_SPACE 64
+#define JD_OUTPUT_WIDTH 136
+#define JD_OUTPUT_HEIGHT 140
+#define JD_OUTPUT_COMPONENTS 148
+#define JD_OUTPUT_SCANLINE 168
+#define JD_SIZEOF 656
+
+uint8_t *dw_jpeg_decode_rgba(const uint8_t *data, int len, int *outW, int *outH, int *outLen) {
+    void *lib = dw_jpeg_lib();
+    if (!lib) return NULL;
+    void (*init_dt)(void *, int, size_t) = (void (*)(void *, int, size_t))dw_host_dlsym(lib, "jpeg_CreateDecompress");
+    void (*dtor)(void *, int) = (void (*)(void *, int))dw_host_dlsym(lib, "jpeg_destroy_decompress");
+    void (*mem_src)(void *, const unsigned char *, unsigned long) = (void (*)(void *, const unsigned char *, unsigned long))dw_host_dlsym(lib, "jpeg_mem_src");
+    int (*read_header)(void *, int) = (int (*)(void *, int))dw_host_dlsym(lib, "jpeg_read_header");
+    int (*start)(void *, int) = (int (*)(void *, int))dw_host_dlsym(lib, "jpeg_start_decompress");
+    int (*read_lines)(void *, void **, unsigned int) = (int (*)(void *, void **, unsigned int))dw_host_dlsym(lib, "jpeg_read_scanlines");
+    int (*finish)(void *, int) = (int (*)(void *, int))dw_host_dlsym(lib, "jpeg_finish_decompress");
+    void *(*std_err)(void *) = (void *(*)(void *))dw_host_dlsym(lib, "jpeg_std_error");
+    if (!init_dt || !mem_src || !read_header || !start || !read_lines || !finish || !std_err) return NULL;
+    unsigned char cinfo[JD_SIZEOF];
+    unsigned char jerr[256];
+    jmp_buf jb;
+    memset(cinfo, 0, sizeof(cinfo));
+    memset(jerr, 0, sizeof(jerr));
+    std_err(jerr);
+    *(void **)(jerr + 0) = dw_jpeg_error_exit;   // error_exit
+    *(void **)cinfo = jerr;                      // cinfo.err
+    dw_jpeg_jmp = &jb;
+    if (setjmp(jb) != 0) { dw_jpeg_jmp = NULL; return NULL; }
+    init_dt(cinfo, 80, sizeof(cinfo));
+    mem_src(cinfo, data, (unsigned long)len);
+    read_header(cinfo, 1);
+    *(int *)(cinfo + JD_OUT_COLOR_SPACE) = 2;    // JCS_RGB
+    start(cinfo, 0);
+    int w = *(int *)(cinfo + JD_OUTPUT_WIDTH);
+    int h = *(int *)(cinfo + JD_OUTPUT_HEIGHT);
+    if (w <= 0 || h <= 0 || w > 32768 || h > 32768) { dw_jpeg_jmp = NULL; if (dtor) dtor(cinfo, 0); return NULL; }
+    uint8_t *rgba = (uint8_t *)malloc((size_t)w * h * 4);
+    if (!rgba) { dw_jpeg_jmp = NULL; if (dtor) dtor(cinfo, 0); return NULL; }
+    unsigned char *row = (unsigned char *)malloc((size_t)w * 3);
+    if (!row) { free(rgba); dw_jpeg_jmp = NULL; if (dtor) dtor(cinfo, 0); return NULL; }
+    while (*(int *)(cinfo + JD_OUTPUT_SCANLINE) < h) {
+        unsigned char *rp = row;
+        void *rpp = &rp;
+        read_lines(cinfo, &rpp, 1);
+        int y = *(int *)(cinfo + JD_OUTPUT_SCANLINE) - 1;
+        if (y < 0) continue;
+        for (int x = 0; x < w; x++) {
+            uint8_t *o = rgba + ((size_t)y * w + x) * 4;
+            o[0] = row[x*3]; o[1] = row[x*3+1]; o[2] = row[x*3+2]; o[3] = 255;
+        }
+    }
+    free(row);
+    finish(cinfo, 0);
+    dw_jpeg_jmp = NULL;
+    if (dtor) dtor(cinfo, 0);
+    *outW = w; *outH = h; *outLen = w * h * 4;
+    return rgba;
+}
+
 void *CGImageSourceCreateImageAtIndex(void *src, long idx, void *options) {
     DWImageSource *s = (DWImageSource*)src;
     if (!s) return NULL;
     int w = 0, h = 0, n = 0;
     uint8_t *rgba = dw_png_decode_rgba(s->data, (int)s->len, &w, &h, &n);
+    if (!rgba) rgba = dw_jpeg_decode_rgba(s->data, (int)s->len, &w, &h, &n);
     if (!rgba) return NULL;
     DWImage *img = (DWImage*)calloc(1, sizeof(DWImage));
     img->w = w; img->h = h; img->rgba = rgba;
