@@ -55,13 +55,14 @@ def diff(a, b):
 def main():
     env = dict(os.environ)
     env["TZ"] = "UTC"
-    env["DW_PROBE_OUT"] = "/tmp/dw_swiftui_probe_out"
+    outdir = os.environ.get("DW_PROBE_OUT", os.path.join(os.environ.get("TMPDIR", "/tmp"), "dw_swiftui_probe_out"))
+    env["DW_PROBE_OUT"] = outdir
     env["DARWULATOR_LIBDIRS"] = ":".join([
         os.path.join(ROOT, "tests", "swiftlibs"),
         os.path.join(ROOT, "tests", "foundation"),
         os.path.join(ROOT, "tests", "ui", "libs"),
     ])
-    subprocess.run(["rm", "-rf", "/tmp/dw_swiftui_probe_out"])
+    subprocess.run(["rm", "-rf", outdir])
     r = subprocess.run([RT, OURS], capture_output=True, text=True, env=env, timeout=60)
     if r.returncode != 0:
         print("probe run failed rc=%d stderr=%s" % (r.returncode, r.stderr[-400:]))
@@ -72,7 +73,7 @@ def main():
     failed = []
     for c in CASES:
         gp = os.path.join(GOLD, c + ".rgba")
-        op = os.path.join("/tmp/dw_swiftui_probe_out", c + ".rgba")
+        op = os.path.join(outdir, c + ".rgba")
         if not os.path.isfile(gp):
             print("no golden for", c)
             failed.append(c)

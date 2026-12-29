@@ -28,7 +28,7 @@ mkdir -p "$HERE/build/apple" "$HERE/build/ours"
 MODS="Foundation ObjectiveC CoreGraphics QuartzCore AppKit SwiftUI Observation Metal Combine OSLog UniformTypeIdentifiers UserNotifications Dispatch"
 INC=""
 for d in $MODS; do INC="$INC -I $ROOT/swift/$d"; done
-INC="$INC -I $ROOT/swift/Foundation/include -I $ROOT/swift/CoreTransferable"
+INC="$INC -I $ROOT/swift/Foundation/include -I $ROOT/swift/CoreTransferable -I $ROOT/swift/DeveloperToolsSupport"
 "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" \
   -parse-as-library -Onone $INC -emit-object -o "$HERE/build/ours/probe.o" "$HERE/probe.swift"
 "$CLANG" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -c "$HERE/probe_io.c" -o "$HERE/build/ours/probe_io.o"
