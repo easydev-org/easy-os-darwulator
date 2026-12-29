@@ -114,4 +114,8 @@ check tspin-highlight "$(timeout 10 $RT "$HERE/bin/tspin" < "$TMP/app.log" 2>/de
 check yazi-version "$(timeout 10 $RT "$HERE/bin/yazi" --version 2>/dev/null | grep -c 'Version: 26.9.1')" "1"
 check ya-version "$(timeout 10 $RT "$HERE/bin/ya" --version 2>/dev/null | grep -c 'Version: 26.9.1')" "1"
 
+# ---- sixth wave: xh (Rust HTTP client) ----
+check xh-version "$(timeout 10 $RT "$HERE/bin/xh" --version 2>/dev/null | head -1)" "xh 0.26.3"
+check xh-help "$(timeout 10 $RT "$HERE/bin/xh" --help 2>/dev/null | grep -c 'sending HTTP requests')" "1"
+
 if [ "$fail" = 0 ]; then echo "CORPUS_REAL_PASS"; else echo "CORPUS_REAL_FAIL"; exit 1; fi

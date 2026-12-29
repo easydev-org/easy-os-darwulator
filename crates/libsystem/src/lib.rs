@@ -350,6 +350,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("__os_log_fault_impl", libc_extra::__os_log_fault_impl as *const () as usize));
     t.push(("_os_log_type_enabled", libc_extra::_os_log_type_enabled as *const () as usize));
     t.push(("_arc4random_uniform", libc_extra::_arc4random_uniform as *const () as usize));
+    t.push(("_pthread_atfork", libc_extra::_pthread_atfork as *const () as usize));
     t.push(("_getxattr", libc_extra::_getxattr as *const () as usize));
     t.push(("_removexattr", libc_extra::_removexattr as *const () as usize));
     t.push(("_mkdtemp", libc_extra::_mkdtemp as *const () as usize));

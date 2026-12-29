@@ -1315,3 +1315,7 @@ pub static mut FL_swiftCoreData: u8 = 0;
     if !s.is_null() { *s = sin(theta); }
     if !c.is_null() { *c = cos(theta); }
 }
+
+/// _pthread_atfork(prepare, parent, child): register callbacks; we never call
+/// fork handlers in practice, store and accept (used by xh's runtime init).
+#[no_mangle] pub unsafe extern "C" fn _pthread_atfork(_prep: *mut u8, _parent: *mut u8, _child: *mut u8) -> i32 { 0 }

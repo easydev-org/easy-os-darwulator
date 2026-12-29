@@ -183,6 +183,15 @@
       "level": "L2",
       "status": "pass",
       "note": "loads with DiskArbitration placeholder; runs (--version) after fcntl F_DUPFD_CLOEXEC(67)->1030 translation"
+    },
+    {
+      "name": "xh",
+      "version": "0.26.3",
+      "binary": "bin/xh",
+      "source": "https://github.com/ducaale/xh/releases/download/v0.26.3/xh-v0.26.3-x86_64-apple-darwin.tar.gz",
+      "license": "MIT",
+      "level": "L2",
+      "status": "pass"
     }
   ],
   "gui_apps": [
