@@ -110,4 +110,8 @@ printf '2026-01-01 INFO hello world\n' > "$TMP/app.log"
 check tspin-version "$(timeout 10 $RT "$HERE/bin/tspin" --version 2>/dev/null)" "tspin 7.0.0"
 check tspin-highlight "$(timeout 10 $RT "$HERE/bin/tspin" < "$TMP/app.log" 2>/dev/null | sed "s/\x1b\[[0-9;]*m//g" | grep -c "INFO hello world")" "1"
 
+# ---- yazi / ya: Rust TUI (DiskArbitration placeholder + fcntl F_DUPFD_CLOEXEC) ----
+check yazi-version "$(timeout 10 $RT "$HERE/bin/yazi" --version 2>/dev/null | grep -c 'Version: 26.9.1')" "1"
+check ya-version "$(timeout 10 $RT "$HERE/bin/ya" --version 2>/dev/null | grep -c 'Version: 26.9.1')" "1"
+
 if [ "$fail" = 0 ]; then echo "CORPUS_REAL_PASS"; else echo "CORPUS_REAL_FAIL"; exit 1; fi

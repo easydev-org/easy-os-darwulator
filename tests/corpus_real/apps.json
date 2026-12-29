@@ -181,8 +181,8 @@
       "source": "https://github.com/sxyazi/yazi/releases/download/v26.9.1/yazi-x86_64-apple-darwin.zip",
       "license": "MIT",
       "level": "L2",
-      "status": "known-limitation",
-      "note": "loads with DiskArbitration placeholder; panics at startup: Rust tokio runtime build EINVAL (kqueue/eventfd needs real support)"
+      "status": "pass",
+      "note": "loads with DiskArbitration placeholder; runs (--version) after fcntl F_DUPFD_CLOEXEC(67)->1030 translation"
     }
   ]
 }

@@ -195,7 +195,14 @@ extern "C" {
 #[no_mangle] pub unsafe extern "C" fn _fcntl(fd: i32, cmd: i32, arg: i32) -> i32 {
     match cmd {
         51 /* F_FULLFSYNC */ => { extern "C" { fn fsync(fd: i32) -> i32; } fsync(fd) }
-        48 /* F_NOCACHE */ | 49 /* F_SETNOSIGPIPE */ | 68 /* F_SETNOSIGPIPE */ => 0,
+        48 /* F_NOCACHE */ | 49 /* F_LOG2PHYS */ | 73 /* F_SETNOSIGPIPE */ => 0,
+        // Darwin F_DUPFD_CLOEXEC = 67; Linux F_DUPFD_CLOEXEC = 1030.
+        67 => fcntl(fd, 1030, arg),
+        // Darwin F_GETLK/F_SETLK/F_SETLKW: Linux values are 5/6/7 (Darwin 7/8/9).
+        7 => fcntl(fd, 5, arg),
+        8 => fcntl(fd, 6, arg),
+        9 => fcntl(fd, 7, arg),
+        // F_SETNOSIGPIPE: 0x43? not needed; generic F_GETFD/F_SETFD/F_GETFL/F_SETFL match.
         50 /* F_GETPATH */ => {
             let mut p = [0u8; 64];
             let pre = b"/proc/self/fd/";
