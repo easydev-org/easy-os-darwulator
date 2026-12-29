@@ -32,5 +32,13 @@ int main(void) {
     CGImageRef jimg = jsrc ? CGImageSourceCreateImageAtIndex(jsrc, 0, NULL) : NULL;
     if (jimg) printf("jpeg=1 %dx%d\n", (int)CGImageGetWidth(jimg), (int)CGImageGetHeight(jimg));
     else printf("jpeg=0\n");
+
+    // 2x2 red lossless WebP (RFC 9649 VP8L).
+    static const unsigned char webp[] = {82,73,70,70,28,0,0,0,87,69,66,80,86,80,56,76,15,0,0,0,47,1,64,0,0,7,16,253,143,254,7,34,162,255,1,0};
+    CFDataRef wdata = CFDataCreate(NULL, webp, sizeof(webp));
+    CGImageSourceRef wsrc = CGImageSourceCreateWithData(wdata, NULL);
+    CGImageRef wimg = wsrc ? CGImageSourceCreateImageAtIndex(wsrc, 0, NULL) : NULL;
+    if (wimg) printf("webp=1 %dx%d\n", (int)CGImageGetWidth(wimg), (int)CGImageGetHeight(wimg));
+    else printf("webp=0\n");
     return 0;
 }

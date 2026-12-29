@@ -311,6 +311,33 @@ static void *dw_jpeg_lib(void) {
 #define JD_OUTPUT_SCANLINE 168
 #define JD_SIZEOF 656
 
+// ---- WebP decode via dlopen(libwebp.so.7) --------------------------------
+// Optional: libwebp exposes a flat API (WebPGetInfo / WebPDecodeRGBA).
+static void *dw_webp_lib(void) {
+    static void *lib = NULL;
+    static int tried = 0;
+    if (!tried) {
+        tried = 1;
+        lib = dw_host_dlopen("libwebp.so.7", 2);
+        if (!lib) lib = dw_host_dlopen("libwebp.so", 2);
+    }
+    return lib;
+}
+uint8_t *dw_webp_decode_rgba(const uint8_t *data, int len, int *outW, int *outH, int *outLen) {
+    void *lib = dw_webp_lib();
+    if (!lib) return NULL;
+    int (*get_info)(const uint8_t *, size_t, int *, int *) = (int (*)(const uint8_t *, size_t, int *, int *))dw_host_dlsym(lib, "WebPGetInfo");
+    uint8_t *(*decode)(const uint8_t *, size_t, int *, int *) = (uint8_t *(*)(const uint8_t *, size_t, int *, int *))dw_host_dlsym(lib, "WebPDecodeRGBA");
+    if (!get_info || !decode) return NULL;
+    int w = 0, h = 0;
+    if (!get_info(data, (size_t)len, &w, &h) || w <= 0 || h <= 0) return NULL;
+    int dw = 0, dh = 0;
+    uint8_t *rgba = decode(data, (size_t)len, &dw, &dh);
+    if (!rgba) return NULL;
+    *outW = dw; *outH = dh; *outLen = dw * dh * 4;
+    return rgba;
+}
+
 uint8_t *dw_jpeg_decode_rgba(const uint8_t *data, int len, int *outW, int *outH, int *outLen) {
     void *lib = dw_jpeg_lib();
     if (!lib) return NULL;
@@ -369,6 +396,7 @@ void *CGImageSourceCreateImageAtIndex(void *src, long idx, void *options) {
     if (!s) return NULL;
     int w = 0, h = 0, n = 0;
     uint8_t *rgba = dw_png_decode_rgba(s->data, (int)s->len, &w, &h, &n);
+    if (!rgba) rgba = dw_webp_decode_rgba(s->data, (int)s->len, &w, &h, &n);
     if (!rgba) rgba = dw_jpeg_decode_rgba(s->data, (int)s->len, &w, &h, &n);
     if (!rgba) return NULL;
     DWImage *img = (DWImage*)calloc(1, sizeof(DWImage));
