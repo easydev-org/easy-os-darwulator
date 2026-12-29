@@ -106,7 +106,7 @@ expect webkit "$out" "webview=1 title=Hello WebKit loading=0 progress=1 persiste
 expect webkit "$out" "js=Hello WebKit:42"
 expect webkit "$out" "js2=1,4,9:"
 
-CD_STORE="${TMPDIR:-/tmp}/dw_tier2_coredata_store.json"
+CD_STORE="${TMPDIR:-/tmp}/dw_tier2_coredata_store.sqlite"
 rm -f "$CD_STORE"
 out="$(DW_CD_STORE="$CD_STORE" run "$HERE/coredata.macho")"
 expect coredata "$out" "inserted=2 changes=1"

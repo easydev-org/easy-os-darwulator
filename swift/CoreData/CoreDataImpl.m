@@ -2,6 +2,9 @@
 #import <CoreData/CoreData.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
+extern void *dw_host_dlopen(const char *name, int flags);
+extern void *dw_host_dlsym(void *handle, const char *name);
 
 #define MAXOBJ 256
 typedef struct { id obj; NSString *name; NSString *ename; NSMutableDictionary *vals; id oid; id ctx; BOOL opt; } MORec;
@@ -226,6 +229,151 @@ static IDRec *idrec(id o) { for (int i = 0; i < gIDN; i++) if (gID[i].obj == o) 
     if (![c->del containsObject:object]) [c->del addObject:object];
     c->dirty = YES;
 }
+
+// ---- SQLite backend (host libsqlite3 via dlopen; JSON fallback) ----------
+typedef struct { void *lib; int ok; } DwSql;
+static DwSql gSql;
+static void dw_sql_init(void) {
+    if (gSql.ok || gSql.lib) return;
+    gSql.lib = dw_host_dlopen("libsqlite3.so.0", 2);
+    if (!gSql.lib) gSql.lib = dw_host_dlopen("libsqlite3.so", 2);
+    gSql.ok = gSql.lib != NULL;
+}
+static void *dw_sql_sym(const char *n) { dw_sql_init(); return gSql.lib ? dw_host_dlsym(gSql.lib, n) : NULL; }
+
+static void dw_sql_quote_ident(NSMutableString *out, NSString *s) {
+    [out appendString:@"\""];
+    const char *p = [s UTF8String];
+    if (p) for (; *p; p++) { if (*p == '"') [out appendString:@"\"\""]; else { char b[2] = {*p, 0}; [out appendString:[NSString stringWithUTF8String:b]]; } }
+    [out appendString:@"\""];
+}
+
+// Persist the whole object graph to a real SQLite database: one table per
+// entity, columns for the string/number attributes seen, rows for each object.
+static BOOL dw_sqlite_save(NSString *path, NSDictionary *root) {
+    void *lib = dw_sql_sym("sqlite3_open");
+    if (!lib) return NO;
+    int (*open_fn)(const char *, void **) = dw_sql_sym("sqlite3_open");
+    int (*exec_fn)(void *, const char *, void *, void *, char **) = dw_sql_sym("sqlite3_exec");
+    int (*close_fn)(void *) = dw_sql_sym("sqlite3_close");
+    void (*free_fn)(void *) = dw_sql_sym("sqlite3_free");
+    void *db = NULL;
+    int orc = open_fn([path UTF8String], &db);
+    if (orc != 0) return NO;
+    char *err = NULL;
+    NSArray *ents = [root allKeysArray];
+    for (int ei = 0; ei < [ents count]; ei++) {
+        NSString *en = [ents objectAt:ei];
+        NSArray *rows = [root objectForKey:en];
+        // Collect column names from the union of keys.
+        NSMutableArray *cols = [NSMutableArray array];
+        for (int ri = 0; ri < [rows count]; ri++) {
+            NSDictionary *d = [rows objectAt:ri];
+            NSArray *ks = [d allKeysArray];
+            for (int ki = 0; ki < [ks count]; ki++) {
+                id k = [ks objectAt:ki];
+                if (![cols containsObject:k]) [cols addObject:k];
+            }
+        }
+        NSMutableString *q = [[NSMutableString alloc] init];
+        [q appendString:@"CREATE TABLE IF NOT EXISTS "];
+        dw_sql_quote_ident(q, en);
+        [q appendString:@" (_dw_id INTEGER PRIMARY KEY AUTOINCREMENT"];
+        for (int ci = 0; ci < [cols count]; ci++) {
+            [q appendString:@", "];
+            dw_sql_quote_ident(q, [cols objectAt:ci]);
+            [q appendString:@" TEXT"];
+        }
+        [q appendString:@")"];
+        exec_fn(db, [q UTF8String], NULL, NULL, &err);
+        if (err) { free_fn(err); err = NULL; }
+        // Replace existing rows.
+        NSMutableString *cq = [[NSMutableString alloc] init];
+        [cq appendString:@"DELETE FROM "];
+        dw_sql_quote_ident(cq, en);
+        exec_fn(db, [cq UTF8String], NULL, NULL, &err);
+        for (int ri = 0; ri < [rows count]; ri++) {
+            NSDictionary *d = [rows objectAt:ri];
+            NSMutableString *iq = [[NSMutableString alloc] init];
+            [iq appendString:@"INSERT INTO "];
+            dw_sql_quote_ident(iq, en);
+            [iq appendString:@" ("];
+            for (int ci = 0; ci < [cols count]; ci++) { if (ci) [iq appendString:@","]; dw_sql_quote_ident(iq, [cols objectAt:ci]); }
+            [iq appendString:@") VALUES ("];
+            for (int ci = 0; ci < [cols count]; ci++) {
+                if (ci) [iq appendString:@","];
+                id v = [d objectForKey:[cols objectAt:ci]];
+                if ([v isKindOfClass:[NSNumber class]]) { char nb[32]; snprintf(nb, sizeof(nb), "%lld", (long long)[v longLongValue]); [iq appendString:[NSString stringWithUTF8String:nb]]; }
+                else if ([v isKindOfClass:[NSString class]]) {
+                    [iq appendString:@"'"];
+                    const char *p = [v UTF8String];
+                    if (p) for (; *p; p++) { if (*p == '\'') [iq appendString:@"''"]; else { char b[2] = {*p, 0}; [iq appendString:[NSString stringWithUTF8String:b]]; } }
+                    [iq appendString:@"'"];
+                } else [iq appendString:@"NULL"];
+            }
+            [iq appendString:@")"];
+            exec_fn(db, [iq UTF8String], NULL, NULL, &err);
+            if (err) { free_fn(err); err = NULL; }
+        }
+    }
+    close_fn(db);
+    return YES;
+}
+
+// Read all tables (entities) and rows back as { entity: [ {col: value} ] }.
+static id dw_sqlite_load(NSString *path) {
+    void *lib = dw_sql_sym("sqlite3_open");
+    if (!lib) return nil;
+    int (*open_fn)(const char *, void **) = dw_sql_sym("sqlite3_open");
+    int (*exec_fn)(void *, const char *, void *, void *, char **) = dw_sql_sym("sqlite3_exec");
+    int (*prep_fn)(void *, const char *, int, void **, const char **) = dw_sql_sym("sqlite3_prepare_v2");
+    int (*step_fn)(void *) = dw_sql_sym("sqlite3_step");
+    const unsigned char *(*ctext_fn)(void *, int) = dw_sql_sym("sqlite3_column_text");
+    int (*ccount_fn)(void *) = dw_sql_sym("sqlite3_column_count");
+    const char *(*cname_fn)(void *, int) = dw_sql_sym("sqlite3_column_name");
+    int (*final_fn)(void *) = dw_sql_sym("sqlite3_finalize");
+    int (*close_fn)(void *) = dw_sql_sym("sqlite3_close");
+    void (*free_fn)(void *) = dw_sql_sym("sqlite3_free");
+    void *db = NULL;
+    if (open_fn([path UTF8String], &db) != 0) return nil;
+    NSMutableDictionary *root = [NSMutableDictionary dictionary];
+    // list tables
+    void *st = NULL;
+    if (prep_fn(db, "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'", -1, &st, NULL) != 0) { close_fn(db); return nil; }
+    NSMutableArray *tables = [NSMutableArray array];
+    while (step_fn(st) == 100) {
+        const unsigned char *t = ctext_fn(st, 0);
+        if (t) [tables addObject:[NSString stringWithUTF8String:(const char *)t]];
+    }
+    final_fn(st);
+    for (int ti = 0; ti < [tables count]; ti++) {
+        NSString *tn = [tables objectAt:ti];
+        NSMutableString *sq = [[NSMutableString alloc] init];
+        [sq appendString:@"SELECT * FROM "];
+        dw_sql_quote_ident(sq, tn);
+        void *ps = NULL;
+        if (prep_fn(db, [sq UTF8String], -1, &ps, NULL) != 0) continue;
+        int nc = ccount_fn(ps);
+        NSMutableArray *colnames = [NSMutableArray array];
+        for (int c = 0; c < nc; c++) { const char *cn = cname_fn(ps, c); [colnames addObject:cn ? [NSString stringWithUTF8String:cn] : @""]; }
+        NSMutableArray *rows = [NSMutableArray array];
+        while (step_fn(ps) == 100) {
+            NSMutableDictionary *row = [NSMutableDictionary dictionary];
+            for (int c = 0; c < nc; c++) {
+                NSString *cn = [colnames objectAt:c];
+                if ([cn isEqualToString:@"_dw_id"]) continue;
+                const unsigned char *v = ctext_fn(ps, c);
+                if (v) [row setObject:[NSString stringWithUTF8String:(const char *)v] forKey:cn];
+            }
+            [rows addObject:row];
+        }
+        final_fn(ps);
+        [root setObject:rows forKey:tn];
+    }
+    close_fn(db);
+    return root;
+}
+
 - (BOOL)save:(NSError **)error {
     CTXRec *c = ctxrec(self);
     // Persist registered objects as JSON (entity -> [ {key: value} ]) when the
@@ -249,8 +397,14 @@ static IDRec *idrec(id o) { for (int i = 0; i < gIDN; i++) if (gID[i].obj == o) 
             }
             [arr addObject:d];
         }
-        NSData *json = [NSJSONSerialization dataWithJSONObject:root options:0];
-        if (json) [json writeToFile:[path UTF8String]];
+        // Prefer a real SQLite database (host libsqlite3 via dlopen); if
+        // libsqlite3 is unavailable fall back to the JSON store file.
+        if (dw_sql_sym("sqlite3_open") != NULL) {
+            dw_sqlite_save(path, root);
+        } else {
+            NSData *json = [NSJSONSerialization dataWithJSONObject:root options:0];
+            if (json) [json writeToFile:[path UTF8String]];
+        }
     }
     [c->ins removeAllObjects]; [c->del removeAllObjects]; c->dirty = NO;
     return YES;
@@ -258,9 +412,15 @@ static IDRec *idrec(id o) { for (int i = 0; i < gIDN; i++) if (gID[i].obj == o) 
 - (void)_dwLoadFromStore {
     NSString *path = [self _dwStoreURL];
     if (!path || path.length == 0) return;
-    NSData *json = [[NSData alloc] initWithContentsOfFile:path];
-    if (!json) return;
-    id root = [NSJSONSerialization JSONObjectWithData:json options:0];
+    id root = nil;
+    if (dw_sql_sym("sqlite3_open") != NULL) {
+        root = dw_sqlite_load(path);
+    }
+    if (!root) {
+        NSData *json = [[NSData alloc] initWithContentsOfFile:path];
+        if (!json) return;
+        root = [NSJSONSerialization JSONObjectWithData:json options:0];
+    }
     if (!root) return;
     CTXRec *c = ctxrec(self);
     NSArray *ents = [root allKeysArray];
