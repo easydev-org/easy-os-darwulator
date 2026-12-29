@@ -93348,6 +93348,197 @@
             "isFromExtension": true,
             "throwing": true,
             "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "_bridgeToObjectiveC",
+            "printedName": "_bridgeToObjectiveC()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSDate",
+                "printedName": "Foundation.NSDate",
+                "usr": "c:@M@Foundation@objc(cs)NSDate"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation4DateV19_bridgeToObjectiveCAA6NSDateCyF",
+            "mangledName": "$s10Foundation4DateV19_bridgeToObjectiveCAA6NSDateCyF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl",
+              "Semantics"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_forceBridgeFromObjectiveC",
+            "printedName": "_forceBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSDate",
+                "printedName": "Foundation.NSDate",
+                "usr": "c:@M@Foundation@objc(cs)NSDate"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Date?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Date",
+                    "printedName": "Foundation.Date",
+                    "usr": "s:10Foundation4DateV"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation4DateV26_forceBridgeFromObjectiveC_6resultyAA6NSDateC_ACSgztFZ",
+            "mangledName": "$s10Foundation4DateV26_forceBridgeFromObjectiveC_6resultyAA6NSDateC_ACSgztFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_conditionallyBridgeFromObjectiveC",
+            "printedName": "_conditionallyBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSDate",
+                "printedName": "Foundation.NSDate",
+                "usr": "c:@M@Foundation@objc(cs)NSDate"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Date?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Date",
+                    "printedName": "Foundation.Date",
+                    "usr": "s:10Foundation4DateV"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation4DateV34_conditionallyBridgeFromObjectiveC_6resultSbAA6NSDateC_ACSgztFZ",
+            "mangledName": "$s10Foundation4DateV34_conditionallyBridgeFromObjectiveC_6resultSbAA6NSDateC_ACSgztFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_unconditionallyBridgeFromObjectiveC",
+            "printedName": "_unconditionallyBridgeFromObjectiveC(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Date",
+                "printedName": "Foundation.Date",
+                "usr": "s:10Foundation4DateV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSDate?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSDate",
+                    "printedName": "Foundation.NSDate",
+                    "usr": "c:@M@Foundation@objc(cs)NSDate"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation4DateV36_unconditionallyBridgeFromObjectiveCyAcA6NSDateCSgFZ",
+            "mangledName": "$s10Foundation4DateV36_unconditionallyBridgeFromObjectiveCyAcA6NSDateCSgFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Var",
+            "name": "timeIntervalSinceReferenceDate",
+            "printedName": "timeIntervalSinceReferenceDate",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Double",
+                "printedName": "Swift.Double",
+                "usr": "s:Sd"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation4DateV026timeIntervalSinceReferenceB0SdvpZ",
+            "mangledName": "$s10Foundation4DateV026timeIntervalSinceReferenceB0SdvpZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Double",
+                    "printedName": "Swift.Double",
+                    "usr": "s:Sd"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation4DateV026timeIntervalSinceReferenceB0SdvgZ",
+                "mangledName": "$s10Foundation4DateV026timeIntervalSinceReferenceB0SdvgZ",
+                "moduleName": "Foundation",
+                "static": true,
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Struct",
@@ -93382,20 +93573,6 @@
           },
           {
             "kind": "Conformance",
-            "name": "Escapable",
-            "printedName": "Escapable",
-            "usr": "s:s9EscapableP",
-            "mangledName": "$ss9EscapableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Hashable",
-            "printedName": "Hashable",
-            "usr": "s:SH",
-            "mangledName": "$sSH"
-          },
-          {
-            "kind": "Conformance",
             "name": "Decodable",
             "printedName": "Decodable",
             "usr": "s:Se",
@@ -93410,6 +93587,20 @@
           },
           {
             "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Hashable",
+            "printedName": "Hashable",
+            "usr": "s:SH",
+            "mangledName": "$sSH"
+          },
+          {
+            "kind": "Conformance",
             "name": "Sendable",
             "printedName": "Sendable",
             "usr": "s:s8SendableP",
@@ -93421,6 +93612,28 @@
             "printedName": "SendableMetatype",
             "usr": "s:s16SendableMetatypeP",
             "mangledName": "$ss16SendableMetatypeP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_ObjectiveCBridgeable",
+            "printedName": "_ObjectiveCBridgeable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "_ObjectiveCType",
+                "printedName": "_ObjectiveCType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSDate",
+                    "printedName": "Foundation.NSDate",
+                    "usr": "c:@M@Foundation@objc(cs)NSDate"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s21_ObjectiveCBridgeableP",
+            "mangledName": "$ss21_ObjectiveCBridgeableP"
           }
         ]
       },
@@ -97363,6 +97576,130 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "_forceBridgeFromObjectiveC",
+            "printedName": "_forceBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSData",
+                "printedName": "Foundation.NSData",
+                "usr": "c:@M@Foundation@objc(cs)NSData"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Data?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Data",
+                    "printedName": "Foundation.Data",
+                    "usr": "s:10Foundation4DataV"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation4DataV26_forceBridgeFromObjectiveC_6resultyAA6NSDataC_ACSgztFZ",
+            "mangledName": "$s10Foundation4DataV26_forceBridgeFromObjectiveC_6resultyAA6NSDataC_ACSgztFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_conditionallyBridgeFromObjectiveC",
+            "printedName": "_conditionallyBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSData",
+                "printedName": "Foundation.NSData",
+                "usr": "c:@M@Foundation@objc(cs)NSData"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Data?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Data",
+                    "printedName": "Foundation.Data",
+                    "usr": "s:10Foundation4DataV"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation4DataV34_conditionallyBridgeFromObjectiveC_6resultSbAA6NSDataC_ACSgztFZ",
+            "mangledName": "$s10Foundation4DataV34_conditionallyBridgeFromObjectiveC_6resultSbAA6NSDataC_ACSgztFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_unconditionallyBridgeFromObjectiveC",
+            "printedName": "_unconditionallyBridgeFromObjectiveC(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSData?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSData",
+                    "printedName": "Foundation.NSData",
+                    "usr": "c:@M@Foundation@objc(cs)NSData"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation4DataV36_unconditionallyBridgeFromObjectiveCyAcA6NSDataCSgFZ",
+            "mangledName": "$s10Foundation4DataV36_unconditionallyBridgeFromObjectiveCyAcA6NSDataCSgFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -97374,6 +97711,157 @@
           "RawDocComment"
         ],
         "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "BidirectionalCollection",
+            "printedName": "BidirectionalCollection",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Element",
+                "printedName": "Element",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Index",
+                "printedName": "Index",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "SubSequence",
+                "printedName": "SubSequence",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Data",
+                    "printedName": "Foundation.Data",
+                    "usr": "s:10Foundation4DataV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Indices",
+                "printedName": "Indices",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.Int>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:SK",
+            "mangledName": "$sSK"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Collection",
+            "printedName": "Collection",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "Element",
+                "printedName": "Element",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UInt8",
+                    "printedName": "Swift.UInt8",
+                    "usr": "s:s5UInt8V"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Index",
+                "printedName": "Index",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Iterator",
+                "printedName": "Iterator",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Iterator",
+                    "printedName": "Foundation.Data.Iterator",
+                    "usr": "s:10Foundation4DataV8IteratorV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "SubSequence",
+                "printedName": "SubSequence",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Data",
+                    "printedName": "Foundation.Data",
+                    "usr": "s:10Foundation4DataV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeWitness",
+                "name": "Indices",
+                "printedName": "Indices",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Range",
+                    "printedName": "Swift.Range<Swift.Int>",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Int",
+                        "printedName": "Swift.Int",
+                        "usr": "s:Si"
+                      }
+                    ],
+                    "usr": "s:Sn"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:Sl",
+            "mangledName": "$sSl"
+          },
           {
             "kind": "Conformance",
             "name": "Copyable",
@@ -97536,157 +98024,6 @@
           },
           {
             "kind": "Conformance",
-            "name": "BidirectionalCollection",
-            "printedName": "BidirectionalCollection",
-            "children": [
-              {
-                "kind": "TypeWitness",
-                "name": "Element",
-                "printedName": "Element",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "UInt8",
-                    "printedName": "Swift.UInt8",
-                    "usr": "s:s5UInt8V"
-                  }
-                ]
-              },
-              {
-                "kind": "TypeWitness",
-                "name": "Index",
-                "printedName": "Index",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ]
-              },
-              {
-                "kind": "TypeWitness",
-                "name": "SubSequence",
-                "printedName": "SubSequence",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Data",
-                    "printedName": "Foundation.Data",
-                    "usr": "s:10Foundation4DataV"
-                  }
-                ]
-              },
-              {
-                "kind": "TypeWitness",
-                "name": "Indices",
-                "printedName": "Indices",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Range",
-                    "printedName": "Swift.Range<Swift.Int>",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "usr": "s:Sn"
-                  }
-                ]
-              }
-            ],
-            "usr": "s:SK",
-            "mangledName": "$sSK"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Collection",
-            "printedName": "Collection",
-            "children": [
-              {
-                "kind": "TypeWitness",
-                "name": "Element",
-                "printedName": "Element",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "UInt8",
-                    "printedName": "Swift.UInt8",
-                    "usr": "s:s5UInt8V"
-                  }
-                ]
-              },
-              {
-                "kind": "TypeWitness",
-                "name": "Index",
-                "printedName": "Index",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Int",
-                    "printedName": "Swift.Int",
-                    "usr": "s:Si"
-                  }
-                ]
-              },
-              {
-                "kind": "TypeWitness",
-                "name": "Iterator",
-                "printedName": "Iterator",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Iterator",
-                    "printedName": "Foundation.Data.Iterator",
-                    "usr": "s:10Foundation4DataV8IteratorV"
-                  }
-                ]
-              },
-              {
-                "kind": "TypeWitness",
-                "name": "SubSequence",
-                "printedName": "SubSequence",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Data",
-                    "printedName": "Foundation.Data",
-                    "usr": "s:10Foundation4DataV"
-                  }
-                ]
-              },
-              {
-                "kind": "TypeWitness",
-                "name": "Indices",
-                "printedName": "Indices",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Range",
-                    "printedName": "Swift.Range<Swift.Int>",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Int",
-                        "printedName": "Swift.Int",
-                        "usr": "s:Si"
-                      }
-                    ],
-                    "usr": "s:Sn"
-                  }
-                ]
-              }
-            ],
-            "usr": "s:Sl",
-            "mangledName": "$sSl"
-          },
-          {
-            "kind": "Conformance",
             "name": "Sequence",
             "printedName": "Sequence",
             "children": [
@@ -97719,6 +98056,28 @@
             ],
             "usr": "s:ST",
             "mangledName": "$sST"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_ObjectiveCBridgeable",
+            "printedName": "_ObjectiveCBridgeable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "_ObjectiveCType",
+                "printedName": "_ObjectiveCType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSData",
+                    "printedName": "Foundation.NSData",
+                    "usr": "c:@M@Foundation@objc(cs)NSData"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s21_ObjectiveCBridgeableP",
+            "mangledName": "$ss21_ObjectiveCBridgeableP"
           },
           {
             "kind": "Conformance",
@@ -123596,6 +123955,7 @@
                 "kind": "TypeNominal",
                 "name": "URL",
                 "printedName": "Foundation.URL",
+                "paramValueOwnership": "Shared",
                 "usr": "s:10Foundation3URLV"
               },
               {
@@ -123606,8 +123966,8 @@
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:10Foundation13URLComponentsV3url23resolvingAgainstBaseURLACSgAA0G0V_Sbtcfc",
-            "mangledName": "$s10Foundation13URLComponentsV3url23resolvingAgainstBaseURLACSgAA0G0V_Sbtcfc",
+            "usr": "s:10Foundation13URLComponentsV3url23resolvingAgainstBaseURLACSgAA0G0Vh_Sbtcfc",
+            "mangledName": "$s10Foundation13URLComponentsV3url23resolvingAgainstBaseURLACSgAA0G0Vh_Sbtcfc",
             "moduleName": "Foundation",
             "declAttributes": [
               "AccessControl"
@@ -160356,6 +160716,152 @@
             "isFromExtension": true,
             "throwing": true,
             "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "_bridgeToObjectiveC",
+            "printedName": "_bridgeToObjectiveC()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSLocale",
+                "printedName": "Foundation.NSLocale",
+                "usr": "c:@M@Foundation@objc(cs)NSLocale"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation6LocaleV19_bridgeToObjectiveCAA8NSLocaleCyF",
+            "mangledName": "$s10Foundation6LocaleV19_bridgeToObjectiveCAA8NSLocaleCyF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_forceBridgeFromObjectiveC",
+            "printedName": "_forceBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSLocale",
+                "printedName": "Foundation.NSLocale",
+                "usr": "c:@M@Foundation@objc(cs)NSLocale"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Locale?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation6LocaleV26_forceBridgeFromObjectiveC_6resultyAA8NSLocaleC_ACSgztFZ",
+            "mangledName": "$s10Foundation6LocaleV26_forceBridgeFromObjectiveC_6resultyAA8NSLocaleC_ACSgztFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_conditionallyBridgeFromObjectiveC",
+            "printedName": "_conditionallyBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSLocale",
+                "printedName": "Foundation.NSLocale",
+                "usr": "c:@M@Foundation@objc(cs)NSLocale"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Locale?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Locale",
+                    "printedName": "Foundation.Locale",
+                    "usr": "s:10Foundation6LocaleV"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation6LocaleV34_conditionallyBridgeFromObjectiveC_6resultSbAA8NSLocaleC_ACSgztFZ",
+            "mangledName": "$s10Foundation6LocaleV34_conditionallyBridgeFromObjectiveC_6resultSbAA8NSLocaleC_ACSgztFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_unconditionallyBridgeFromObjectiveC",
+            "printedName": "_unconditionallyBridgeFromObjectiveC(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Locale",
+                "printedName": "Foundation.Locale",
+                "usr": "s:10Foundation6LocaleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSLocale?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSLocale",
+                    "printedName": "Foundation.NSLocale",
+                    "usr": "c:@M@Foundation@objc(cs)NSLocale"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation6LocaleV36_unconditionallyBridgeFromObjectiveCyAcA8NSLocaleCSgFZ",
+            "mangledName": "$s10Foundation6LocaleV36_unconditionallyBridgeFromObjectiveCyAcA8NSLocaleCSgFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -160386,6 +160892,28 @@
             "printedName": "Escapable",
             "usr": "s:s9EscapableP",
             "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_ObjectiveCBridgeable",
+            "printedName": "_ObjectiveCBridgeable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "_ObjectiveCType",
+                "printedName": "_ObjectiveCType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSLocale",
+                    "printedName": "Foundation.NSLocale",
+                    "usr": "c:@M@Foundation@objc(cs)NSLocale"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s21_ObjectiveCBridgeableP",
+            "mangledName": "$ss21_ObjectiveCBridgeableP"
           }
         ]
       },
@@ -556195,6 +556723,153 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Function",
+            "name": "_bridgeToObjectiveC",
+            "printedName": "_bridgeToObjectiveC()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSNotification",
+                "printedName": "Foundation.NSNotification",
+                "usr": "c:@M@Foundation@objc(cs)NSNotification"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12NotificationV19_bridgeToObjectiveCAA14NSNotificationCyF",
+            "mangledName": "$s10Foundation12NotificationV19_bridgeToObjectiveCAA14NSNotificationCyF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl",
+              "Semantics"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_forceBridgeFromObjectiveC",
+            "printedName": "_forceBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSNotification",
+                "printedName": "Foundation.NSNotification",
+                "usr": "c:@M@Foundation@objc(cs)NSNotification"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Notification?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Notification",
+                    "printedName": "Foundation.Notification",
+                    "usr": "s:10Foundation12NotificationV"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12NotificationV26_forceBridgeFromObjectiveC_6resultyAA14NSNotificationC_ACSgztFZ",
+            "mangledName": "$s10Foundation12NotificationV26_forceBridgeFromObjectiveC_6resultyAA14NSNotificationC_ACSgztFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_conditionallyBridgeFromObjectiveC",
+            "printedName": "_conditionallyBridgeFromObjectiveC(_:result:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "NSNotification",
+                "printedName": "Foundation.NSNotification",
+                "usr": "c:@M@Foundation@objc(cs)NSNotification"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Notification?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Notification",
+                    "printedName": "Foundation.Notification",
+                    "usr": "s:10Foundation12NotificationV"
+                  }
+                ],
+                "paramValueOwnership": "InOut",
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12NotificationV34_conditionallyBridgeFromObjectiveC_6resultSbAA14NSNotificationC_ACSgztFZ",
+            "mangledName": "$s10Foundation12NotificationV34_conditionallyBridgeFromObjectiveC_6resultSbAA14NSNotificationC_ACSgztFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "_unconditionallyBridgeFromObjectiveC",
+            "printedName": "_unconditionallyBridgeFromObjectiveC(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Notification",
+                "printedName": "Foundation.Notification",
+                "usr": "s:10Foundation12NotificationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSNotification?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSNotification",
+                    "printedName": "Foundation.NSNotification",
+                    "usr": "c:@M@Foundation@objc(cs)NSNotification"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation12NotificationV36_unconditionallyBridgeFromObjectiveCyAcA14NSNotificationCSgFZ",
+            "mangledName": "$s10Foundation12NotificationV36_unconditionallyBridgeFromObjectiveCyAcA14NSNotificationCSgFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -556218,6 +556893,28 @@
             "printedName": "Escapable",
             "usr": "s:s9EscapableP",
             "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "_ObjectiveCBridgeable",
+            "printedName": "_ObjectiveCBridgeable",
+            "children": [
+              {
+                "kind": "TypeWitness",
+                "name": "_ObjectiveCType",
+                "printedName": "_ObjectiveCType",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSNotification",
+                    "printedName": "Foundation.NSNotification",
+                    "usr": "c:@M@Foundation@objc(cs)NSNotification"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:s21_ObjectiveCBridgeableP",
+            "mangledName": "$ss21_ObjectiveCBridgeableP"
           },
           {
             "kind": "Conformance",
@@ -734091,6 +734788,582 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "__DataStorage",
+        "printedName": "__DataStorage",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "_bytes",
+            "printedName": "_bytes",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafeMutableRawPointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafeMutableRawPointer",
+                    "printedName": "Swift.UnsafeMutableRawPointer",
+                    "usr": "s:Sv"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation13__DataStorageC6_bytesSvSgvp",
+            "mangledName": "$s10Foundation13__DataStorageC6_bytesSvSgvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.UnsafeMutableRawPointer?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UnsafeMutableRawPointer",
+                        "printedName": "Swift.UnsafeMutableRawPointer",
+                        "usr": "s:Sv"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13__DataStorageC6_bytesSvSgvg",
+                "mangledName": "$s10Foundation13__DataStorageC6_bytesSvSgvg",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.UnsafeMutableRawPointer?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UnsafeMutableRawPointer",
+                        "printedName": "Swift.UnsafeMutableRawPointer",
+                        "usr": "s:Sv"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13__DataStorageC6_bytesSvSgvs",
+                "mangledName": "$s10Foundation13__DataStorageC6_bytesSvSgvs",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13__DataStorageC6_bytesSvSgvM",
+                "mangledName": "$s10Foundation13__DataStorageC6_bytesSvSgvM",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "_length",
+            "printedName": "_length",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation13__DataStorageC7_lengthSivp",
+            "mangledName": "$s10Foundation13__DataStorageC7_lengthSivp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13__DataStorageC7_lengthSivg",
+                "mangledName": "$s10Foundation13__DataStorageC7_lengthSivg",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13__DataStorageC7_lengthSivs",
+                "mangledName": "$s10Foundation13__DataStorageC7_lengthSivs",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13__DataStorageC7_lengthSivM",
+                "mangledName": "$s10Foundation13__DataStorageC7_lengthSivM",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "_offset",
+            "printedName": "_offset",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation13__DataStorageC7_offsetSivp",
+            "mangledName": "$s10Foundation13__DataStorageC7_offsetSivp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "HasInitialValue",
+              "Final",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13__DataStorageC7_offsetSivg",
+                "mangledName": "$s10Foundation13__DataStorageC7_offsetSivg",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Set",
+                "printedName": "Set()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13__DataStorageC7_offsetSivs",
+                "mangledName": "$s10Foundation13__DataStorageC7_offsetSivs",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "set"
+              },
+              {
+                "kind": "Accessor",
+                "name": "Modify",
+                "printedName": "Modify()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13__DataStorageC7_offsetSivM",
+                "mangledName": "$s10Foundation13__DataStorageC7_offsetSivM",
+                "moduleName": "Foundation",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "_modify"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "bytes",
+            "printedName": "bytes",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.UnsafeMutableRawPointer?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "UnsafeMutableRawPointer",
+                    "printedName": "Swift.UnsafeMutableRawPointer",
+                    "usr": "s:Sv"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation13__DataStorageC5bytesSvSgvp",
+            "mangledName": "$s10Foundation13__DataStorageC5bytesSvSgvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.UnsafeMutableRawPointer?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "UnsafeMutableRawPointer",
+                        "printedName": "Swift.UnsafeMutableRawPointer",
+                        "usr": "s:Sv"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13__DataStorageC5bytesSvSgvg",
+                "mangledName": "$s10Foundation13__DataStorageC5bytesSvSgvg",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "length",
+            "printedName": "length",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation13__DataStorageC6lengthSivp",
+            "mangledName": "$s10Foundation13__DataStorageC6lengthSivp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13__DataStorageC6lengthSivg",
+                "mangledName": "$s10Foundation13__DataStorageC6lengthSivg",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "offset",
+            "printedName": "offset",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:10Foundation13__DataStorageC6offsetSivp",
+            "mangledName": "$s10Foundation13__DataStorageC6offsetSivp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int",
+                    "printedName": "Swift.Int",
+                    "usr": "s:Si"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:10Foundation13__DataStorageC6offsetSivg",
+                "mangledName": "$s10Foundation13__DataStorageC6offsetSivg",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "Final"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "__DataStorage",
+                "printedName": "Foundation.__DataStorage",
+                "usr": "s:10Foundation13__DataStorageC"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:10Foundation13__DataStorageCACycfc",
+            "mangledName": "$s10Foundation13__DataStorageCACycfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "s:10Foundation13__DataStorageC",
+        "mangledName": "$s10Foundation13__DataStorageC",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "Final",
+          "AccessControl"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "Function",
+        "name": "_convertNSErrorToError",
+        "printedName": "_convertNSErrorToError(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Error",
+            "printedName": "any Swift.Error",
+            "usr": "s:s5ErrorP"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Foundation.NSError?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "NSError",
+                "printedName": "Foundation.NSError",
+                "usr": "c:@M@Foundation@objc(cs)NSError"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation22_convertNSErrorToErrorys0E0_pAA0C0CSgF",
+        "mangledName": "$s10Foundation22_convertNSErrorToErrorys0E0_pAA0C0CSgF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_fpfInitLocale",
+        "printedName": "_fpfInitLocale(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "FloatingPointFormatStyle",
+            "printedName": "Foundation.FloatingPointFormatStyle",
+            "usr": "s:10Foundation24FloatingPointFormatStyleV"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Locale",
+            "printedName": "Foundation.Locale",
+            "usr": "s:10Foundation6LocaleV"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation14_fpfInitLocaleyAA24FloatingPointFormatStyleVAA0D0VF",
+        "mangledName": "$s10Foundation24FloatingPointFormatStyleV6localeACyxGAA6LocaleV_tcfC",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName",
+          "RawDocComment"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "TypeDecl",
         "name": "NSObject",
         "printedName": "NSObject",
         "children": [
@@ -741381,6 +742654,593 @@
                 "mangledName": "$ss16SendableMetatypeP"
               }
             ]
+          },
+          {
+            "kind": "Var",
+            "name": "localized",
+            "printedName": "localized",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:SS10FoundationE9localizedSSvp",
+            "mangledName": "$sSS10FoundationE9localizedSSvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:SS10FoundationE9localizedSSvg",
+                "mangledName": "$sSS10FoundationE9localizedSSvg",
+                "moduleName": "Foundation",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Function",
+            "name": "trimmingCharacters",
+            "printedName": "trimmingCharacters(in:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "CharacterSet",
+                "printedName": "Foundation.CharacterSet",
+                "usr": "s:10Foundation12CharacterSetV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:SS10FoundationE18trimmingCharacters2inSSAA12CharacterSetV_tF",
+            "mangledName": "$sSS10FoundationE18trimmingCharacters2inSSAA12CharacterSetV_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "TypeDecl",
+            "name": "LocalizationValue",
+            "printedName": "LocalizationValue",
+            "children": [
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(stringLiteral:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "LocalizationValue",
+                    "printedName": "Swift.String.LocalizationValue",
+                    "usr": "s:SS10FoundationE17LocalizationValueV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:SS10FoundationE17LocalizationValueV13stringLiteralACSS_tcfc",
+                "mangledName": "$sSS10FoundationE17LocalizationValueV13stringLiteralACSS_tcfc",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "init_kind": "Designated"
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(_:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "LocalizationValue",
+                    "printedName": "Swift.String.LocalizationValue",
+                    "usr": "s:SS10FoundationE17LocalizationValueV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:SS10FoundationE17LocalizationValueVyACSScfc",
+                "mangledName": "$sSS10FoundationE17LocalizationValueVyACSScfc",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "init_kind": "Designated"
+              },
+              {
+                "kind": "TypeDecl",
+                "name": "StringInterpolation",
+                "printedName": "StringInterpolation",
+                "children": [
+                  {
+                    "kind": "Constructor",
+                    "name": "init",
+                    "printedName": "init()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "StringInterpolation",
+                        "printedName": "Swift.String.LocalizationValue.StringInterpolation",
+                        "usr": "s:SS10FoundationE17LocalizationValueV19StringInterpolationV"
+                      }
+                    ],
+                    "declKind": "Constructor",
+                    "usr": "s:SS10FoundationE17LocalizationValueV19StringInterpolationVAEycfc",
+                    "mangledName": "$sSS10FoundationE17LocalizationValueV19StringInterpolationVAEycfc",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "AccessControl"
+                    ],
+                    "init_kind": "Designated"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "appendInterpolation",
+                    "printedName": "appendInterpolation(_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:SS10FoundationE17LocalizationValueV19StringInterpolationV06appendE0yySSF",
+                    "mangledName": "$sSS10FoundationE17LocalizationValueV19StringInterpolationV06appendE0yySSF",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "Mutating",
+                      "AccessControl"
+                    ],
+                    "funcSelfKind": "Mutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "appendInterpolation",
+                    "printedName": "appendInterpolation(_:specifier:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:SS10FoundationE17LocalizationValueV19StringInterpolationV06appendE0_9specifierySS_SStF",
+                    "mangledName": "$sSS10FoundationE17LocalizationValueV19StringInterpolationV06appendE0_9specifierySS_SStF",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "Mutating",
+                      "AccessControl"
+                    ],
+                    "funcSelfKind": "Mutating"
+                  },
+                  {
+                    "kind": "Function",
+                    "name": "appendLiteral",
+                    "printedName": "appendLiteral(_:)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "declKind": "Func",
+                    "usr": "s:SS10FoundationE17LocalizationValueV19StringInterpolationV13appendLiteralyySSF",
+                    "mangledName": "$sSS10FoundationE17LocalizationValueV19StringInterpolationV13appendLiteralyySSF",
+                    "moduleName": "Foundation",
+                    "declAttributes": [
+                      "Mutating",
+                      "AccessControl"
+                    ],
+                    "funcSelfKind": "Mutating"
+                  }
+                ],
+                "declKind": "Struct",
+                "usr": "s:SS10FoundationE17LocalizationValueV19StringInterpolationV",
+                "mangledName": "$sSS10FoundationE17LocalizationValueV19StringInterpolationV",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "conformances": [
+                  {
+                    "kind": "Conformance",
+                    "name": "Copyable",
+                    "printedName": "Copyable",
+                    "usr": "s:s8CopyableP",
+                    "mangledName": "$ss8CopyableP"
+                  },
+                  {
+                    "kind": "Conformance",
+                    "name": "Escapable",
+                    "printedName": "Escapable",
+                    "usr": "s:s9EscapableP",
+                    "mangledName": "$ss9EscapableP"
+                  }
+                ]
+              },
+              {
+                "kind": "Constructor",
+                "name": "init",
+                "printedName": "init(stringInterpolation:)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "LocalizationValue",
+                    "printedName": "Swift.String.LocalizationValue",
+                    "usr": "s:SS10FoundationE17LocalizationValueV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StringInterpolation",
+                    "printedName": "Swift.String.LocalizationValue.StringInterpolation",
+                    "usr": "s:SS10FoundationE17LocalizationValueV19StringInterpolationV"
+                  }
+                ],
+                "declKind": "Constructor",
+                "usr": "s:SS10FoundationE17LocalizationValueV19stringInterpolationA2C06StringE0V_tcfc",
+                "mangledName": "$sSS10FoundationE17LocalizationValueV19stringInterpolationA2C06StringE0V_tcfc",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "init_kind": "Designated"
+              },
+              {
+                "kind": "Var",
+                "name": "stringInterpolation",
+                "printedName": "stringInterpolation",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StringInterpolation",
+                    "printedName": "Swift.String.LocalizationValue.StringInterpolation",
+                    "usr": "s:SS10FoundationE17LocalizationValueV19StringInterpolationV"
+                  }
+                ],
+                "declKind": "Var",
+                "usr": "s:SS10FoundationE17LocalizationValueV19stringInterpolationAC06StringE0Vvp",
+                "mangledName": "$sSS10FoundationE17LocalizationValueV19stringInterpolationAC06StringE0Vvp",
+                "moduleName": "Foundation",
+                "declAttributes": [
+                  "AccessControl"
+                ],
+                "accessors": [
+                  {
+                    "kind": "Accessor",
+                    "name": "Get",
+                    "printedName": "Get()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "StringInterpolation",
+                        "printedName": "Swift.String.LocalizationValue.StringInterpolation",
+                        "usr": "s:SS10FoundationE17LocalizationValueV19StringInterpolationV"
+                      }
+                    ],
+                    "declKind": "Accessor",
+                    "usr": "s:SS10FoundationE17LocalizationValueV19stringInterpolationAC06StringE0Vvg",
+                    "mangledName": "$sSS10FoundationE17LocalizationValueV19stringInterpolationAC06StringE0Vvg",
+                    "moduleName": "Foundation",
+                    "accessorKind": "get"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Struct",
+            "usr": "s:SS10FoundationE17LocalizationValueV",
+            "mangledName": "$sSS10FoundationE17LocalizationValueV",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "conformances": [
+              {
+                "kind": "Conformance",
+                "name": "Copyable",
+                "printedName": "Copyable",
+                "usr": "s:s8CopyableP",
+                "mangledName": "$ss8CopyableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "Escapable",
+                "printedName": "Escapable",
+                "usr": "s:s9EscapableP",
+                "mangledName": "$ss9EscapableP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "ExpressibleByStringLiteral",
+                "printedName": "ExpressibleByStringLiteral",
+                "children": [
+                  {
+                    "kind": "TypeWitness",
+                    "name": "StringLiteralType",
+                    "printedName": "StringLiteralType",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:s26ExpressibleByStringLiteralP",
+                "mangledName": "$ss26ExpressibleByStringLiteralP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "ExpressibleByExtendedGraphemeClusterLiteral",
+                "printedName": "ExpressibleByExtendedGraphemeClusterLiteral",
+                "children": [
+                  {
+                    "kind": "TypeWitness",
+                    "name": "ExtendedGraphemeClusterLiteralType",
+                    "printedName": "ExtendedGraphemeClusterLiteralType",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:s43ExpressibleByExtendedGraphemeClusterLiteralP",
+                "mangledName": "$ss43ExpressibleByExtendedGraphemeClusterLiteralP"
+              },
+              {
+                "kind": "Conformance",
+                "name": "ExpressibleByUnicodeScalarLiteral",
+                "printedName": "ExpressibleByUnicodeScalarLiteral",
+                "children": [
+                  {
+                    "kind": "TypeWitness",
+                    "name": "UnicodeScalarLiteralType",
+                    "printedName": "UnicodeScalarLiteralType",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ],
+                "usr": "s:s33ExpressibleByUnicodeScalarLiteralP",
+                "mangledName": "$ss33ExpressibleByUnicodeScalarLiteralP"
+              }
+            ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(localized:table:bundle:locale:comment:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "LocalizationValue",
+                "printedName": "Swift.String.LocalizationValue",
+                "usr": "s:SS10FoundationE17LocalizationValueV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSBundle?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSBundle",
+                    "printedName": "Foundation.NSBundle",
+                    "usr": "c:objc(cs)NSBundle"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Locale",
+                "printedName": "Foundation.Locale",
+                "hasDefaultArg": true,
+                "usr": "s:10Foundation6LocaleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:SS10FoundationE9localized5table6bundle6locale7commentS2SAAE17LocalizationValueV_SSSgSo8NSBundleCSgAA6LocaleVAItcfc",
+            "mangledName": "$sSS10FoundationE9localized5table6bundle6locale7commentS2SAAE17LocalizationValueV_SSSgSo8NSBundleCSgAA6LocaleVAItcfc",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "localized",
+            "printedName": "localized(_:table:bundle:locale:comment:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "StaticString",
+                "printedName": "Swift.StaticString",
+                "usr": "s:s12StaticStringV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSBundle?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSBundle",
+                    "printedName": "Foundation.NSBundle",
+                    "usr": "c:objc(cs)NSBundle"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Locale",
+                "printedName": "Foundation.Locale",
+                "hasDefaultArg": true,
+                "usr": "s:10Foundation6LocaleV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.StaticString?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "StaticString",
+                    "printedName": "Swift.StaticString",
+                    "usr": "s:s12StaticStringV"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:SS10FoundationE9localized_5table6bundle6locale7commentSSs12StaticStringV_SSSgSo8NSBundleCSgAA6LocaleVAHSgtFZ",
+            "mangledName": "$sSS10FoundationE9localized_5table6bundle6locale7commentSSs12StaticStringV_SSSgSo8NSBundleCSgAA6LocaleVAHSgtFZ",
+            "moduleName": "Foundation",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Struct",
@@ -755636,6 +757496,94 @@
             "mangledName": "$ss16SendableMetatypeP"
           }
         ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "Error",
+        "printedName": "Error",
+        "children": [
+          {
+            "kind": "Var",
+            "name": "localizedDescription",
+            "printedName": "localizedDescription",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:s5ErrorP10FoundationE20localizedDescriptionSSvp",
+            "mangledName": "$ss5ErrorP10FoundationE20localizedDescriptionSSvp",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:s5ErrorP10FoundationE20localizedDescriptionSSvg",
+                "mangledName": "$ss5ErrorP10FoundationE20localizedDescriptionSSvg",
+                "moduleName": "Foundation",
+                "genericSig": "<τ_0_0 where τ_0_0 : Swift.Error>",
+                "sugared_genericSig": "<Self where Self : Swift.Error>",
+                "isFromExtension": true,
+                "accessorKind": "get"
+              }
+            ]
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:s5ErrorP",
+        "mangledName": "$ss5ErrorP",
+        "moduleName": "Swift",
+        "genericSig": "<τ_0_0 : Swift.Sendable>",
+        "sugared_genericSig": "<Self : Swift.Sendable>",
+        "isExternal": true,
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
       }
     ],
     "json_format_version": 8
@@ -764121,105 +766069,105 @@
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1149071,
+      "offset": 1149087,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "IntegerLiteral",
-      "offset": 1151687,
+      "offset": 1151703,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1152727,
+      "offset": 1152743,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1157267,
+      "offset": 1157283,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1157338,
+      "offset": 1157354,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1157413,
+      "offset": 1157429,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1157484,
+      "offset": 1157500,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1157555,
+      "offset": 1157571,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1157626,
+      "offset": 1157642,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "Array",
-      "offset": 1178447,
+      "offset": 1178463,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "Array",
-      "offset": 1178604,
+      "offset": 1178620,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "Array",
-      "offset": 1206581,
+      "offset": 1206597,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "Array",
-      "offset": 1206972,
+      "offset": 1206988,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1208183,
+      "offset": 1208199,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationSurfaceP28.swift",
       "kind": "BooleanLiteral",
-      "offset": 1208295,
+      "offset": 1208311,
       "length": 4,
       "value": "true"
     },
@@ -764243,6 +766191,34 @@
       "offset": 1506,
       "length": 1,
       "value": "1"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationBridgeP40.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3347,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationBridgeP40.swift",
+      "kind": "IntegerLiteral",
+      "offset": 3379,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationBridgeP40.swift",
+      "kind": "StringLiteral",
+      "offset": 4471,
+      "length": 7,
+      "value": "\"en_US\""
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/Foundation\/FoundationBridgeP40.swift",
+      "kind": "StringLiteral",
+      "offset": 4675,
+      "length": 7,
+      "value": "\"en_US\""
     }
   ]
 }

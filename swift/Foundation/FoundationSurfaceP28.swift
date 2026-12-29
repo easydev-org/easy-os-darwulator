@@ -16704,7 +16704,7 @@ public extension URLComponents {
     public var encodedHost: String? { get { fatalError() } set { fatalError() } }
     public var hashValue: Int { get { fatalError() } }
     public init?(string: String, encodingInvalidCharacters: Bool) { fatalError() }
-    public init?(url: URL, resolvingAgainstBaseURL resolve: Bool) { fatalError() }
+    public init?(url: __shared URL, resolvingAgainstBaseURL resolve: Bool) { self.init(url: url) }
     public var percentEncodedFragment: String? { get { fatalError() } set { fatalError() } }
     public var percentEncodedHost: String? { get { fatalError() } set { fatalError() } }
     public var percentEncodedPassword: String? { get { fatalError() } set { fatalError() } }

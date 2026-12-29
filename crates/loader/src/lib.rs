@@ -545,7 +545,11 @@ pub fn parse_exports(file0: &[u8], m: &MachO) -> Result<HashMap<String, u64>, St
             _ => return Ok(out),
         },
     };
-    let d = &file[off as usize..(off + size) as usize];
+    let start = off as usize;
+    let end = (off + size) as usize;
+    if start >= file.len() || start >= end { return Ok(out); }
+    let end = end.min(file.len());
+    let d = &file[start..end];
     if d.is_empty() { return Ok(out); }
     let mut stack: Vec<(usize, String)> = vec![(0, String::new())];
     let mut visited = 0usize;

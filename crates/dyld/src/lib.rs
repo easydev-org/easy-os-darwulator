@@ -629,6 +629,12 @@ fn load_dylibs_inner(
         let combined: HashMap<String, u64> = {
             let mut c = all_syms.clone();
             for (k, v) in libs.iter().flat_map(|l| l.exports.iter()) { c.entry(k.clone()).or_insert(*v); }
+            // main executable's exported symbols are visible to all libraries
+            // (flat namespace, e.g. __mh_execute_header).
+            let main_m = darwulator_loader::parse(main_file)?;
+            if let Ok(exps) = darwulator_loader::parse_exports(main_file, &main_m) {
+                for (k, a) in exps { c.entry(k).or_insert(main_m.base + a); }
+            }
             c
         };
         for lib in libs.iter_mut() {
@@ -698,6 +704,11 @@ fn load_exec_inner(h: &mut dyn Host, file: &[u8], libs: &[Lib]) -> Result<Lib, S
     let mapped = map_segments(h, file, &m, slide)?;
     let mut combined: HashMap<String, u64> = HashMap::new();
     for lib in libs { for (k, v) in &lib.exports { combined.insert(k.clone(), *v); } }
+    // The executable's own exports (e.g. main's __mh_execute_header) are also
+    // visible to its own binds.
+    if let Ok(exps) = darwulator_loader::parse_exports(file, &m) {
+        for (name, addr) in exps { combined.entry(name).or_insert(m.base + slide + addr); }
+    }
     // Flat namespace: the executable's own exports are visible to its binds
     // (e.g. weak ABI-tagged inline definitions emitted by libc++ headers).
     for (name, addr) in darwulator_loader::parse_exports(file, &m)? {
