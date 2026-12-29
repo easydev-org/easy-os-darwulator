@@ -5889,7 +5889,10 @@ public final class _SwiftUIRenderer {
             stats.buttons.append(title)
             if placeholderMode {
                 let lw = _measure(label, proposed: CGSize(width: -1, height: -1), env: env).width
-                _swDrawPlaceholder(ctx, in: rect, natural: CGSize(width: CGFloat(_swCeilD(Double(lw))) + 30, height: 32))
+                // Apple's ImageRenderer draws the Button placeholder 1pt lower
+                // than the rounded center of the 20pt control rect (the golden
+                // yellow box spans y=40..71 for a rect at y=45..65).
+                _swDrawPlaceholder(ctx, in: rect.offsetBy(dx: 0, dy: 1), natural: CGSize(width: CGFloat(_swCeilD(Double(lw))) + 30, height: 32))
                 return
             }
             ctx.setFillColor(_swCGColor("007aff"))
