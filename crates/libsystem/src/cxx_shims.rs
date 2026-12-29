@@ -614,6 +614,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("___strcpy_chk", ___strcpy_chk as *const () as usize));
     t.push(("___strcat_chk", ___strcat_chk as *const () as usize));
     t.push(("___sprintf_chk", ___sprintf_chk as *const () as usize));
+    t.push(("___strncpy_chk", ___strncpy_chk as *const () as usize));
     t.push(("_dw_http_simple_get", dw_http_simple_get as *const () as usize));
     t.push(("_dw_free", dw_free as *const () as usize));
     t
@@ -706,3 +707,17 @@ pub unsafe extern "C" fn ___strcat_chk(dst: *mut u8, src: *const u8, _dstlen: us
 }
 #[no_mangle]
 pub unsafe extern "C" fn ___sprintf_chk(_dst: *mut u8, _flag: i32, _dstlen: usize, _fmt: *const u8) -> i32 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn ___strncpy_chk(dst: *mut u8, src: *const u8, n: usize, _dstlen: usize) -> *mut u8 {
+    let mut i = 0usize;
+    while i < n {
+        let c = *src.add(i);
+        *dst.add(i) = c;
+        i += 1;
+        if c == 0 {
+            while i < n { *dst.add(i) = 0; i += 1; }
+            break;
+        }
+    }
+    dst
+}

@@ -85,19 +85,23 @@ extern "C" { fn open(path: *const u8, flags: i32, ...) -> i32; fn close(fd: i32)
 #[no_mangle] pub unsafe extern "C" fn _ftell(s: *mut u8) -> i64 { lseek(s as isize as i32, 0, 1) }
 #[no_mangle] pub unsafe extern "C" fn _rewind(s: *mut u8) { lseek(s as isize as i32, 0, 0); }
 #[no_mangle] pub unsafe extern "C" fn _fopen(path: *const u8, mode: *const u8) -> *mut u8 {
-    let mut m = *mode;
+    // Dartn mode strings: r/r+ w/w+ a/a+ (with optional b).  Darwin O_* flags:
+    // O_WRONLY=1, O_RDWR=2, O_CREAT=0x200, O_TRUNC=0x400, O_APPEND=0x8.
     let mut plus = false;
     let mut i = 0usize;
-    while *mode.add(i) != 0 { if *mode.add(i) == b'+' { plus = true; } i += 1; }
-    let mut flags = 0i32;
-    match m {
-        br => flags = 0,
-        bw => flags = 0x602,
-        ba => flags = 0x209,
-        _ => flags = 0,
+    while *mode.add(i) != 0 {
+        if *mode.add(i) == b'+' { plus = true; }
+        i += 1;
     }
-    let _ = &mut m;
-    if plus { flags = (flags & !3) | 2; }
+    let first = *mode;
+    let mut flags: i32 = match first {
+        b'w' => 0x2 | 0x200 | 0x400,   // O_RDWR|O_CREAT|O_TRUNC
+        b'a' => 0x2 | 0x200 | 0x8,     // O_RDWR|O_CREAT|O_APPEND
+        _ => 0,                        // r: O_RDONLY
+    };
+    if first != b'w' && first != b'a' {
+        flags = if plus { 2 } else { 0 };
+    }
     let fd = open(crate::tmp_redirect::map_cstr(path), crate::cxx_shims::darwin_open_flags(flags), 0o666);
     if fd < 0 { core::ptr::null_mut() } else { fd as isize as *mut u8 }
 }

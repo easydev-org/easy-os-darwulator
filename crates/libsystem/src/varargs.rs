@@ -90,6 +90,14 @@ core::arch::global_asm!(
     "call dw_sprintf_impl",
     "DW_VA_EPILOGUE",
 
+    // __snprintf_chk(buf, maxlen, flag, dstlen, fmt, ...)
+    ".globl dw_snprintf_chk_tramp",
+    "dw_snprintf_chk_tramp:",
+    "DW_VA_PROLOGUE 5",
+    "mov r9, rsp",
+    "call dw_snprintf_chk_impl",
+    "DW_VA_EPILOGUE",
+
     ".globl dw_snprintf_l_tramp",
     "dw_snprintf_l_tramp:",
     "DW_VA_PROLOGUE 5",
@@ -127,6 +135,13 @@ extern "C" {
     pub fn dw_sscanf_tramp();
     pub fn dw_printf_tramp();
     pub fn dw_sprintf_tramp();
+    pub fn dw_snprintf_chk_tramp();
+}
+
+/// __snprintf_chk(dst, dstlen, flag, os_len, fmt, ...): fortify variant of
+/// snprintf; ignores the extra flag/os_len arguments.
+#[no_mangle] pub unsafe extern "C" fn dw_snprintf_chk_impl(dst: *mut u8, dstlen: usize, _flag: i32, _os_len: usize, fmt: *const u8, va: *mut c_void) -> i32 {
+    vsnprintf(dst, dstlen, fmt, va)
 }
 
 /// `sprintf(buf, fmt, ...)`: vsnprintf into a 4 KiB temp then copy (safe for

@@ -251,11 +251,12 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.extend(dl_shim::symbol_table());
     t.extend(text_shims::symbol_table());
     // variadic trampolines
-    extern "C" { fn dw_fprintf_tramp(); fn dw_snprintf_tramp(); fn dw_asprintf_tramp(); fn dw_sscanf_tramp(); fn dw_printf_tramp(); fn dw_sprintf_tramp(); }
+    extern "C" { fn dw_fprintf_tramp(); fn dw_snprintf_tramp(); fn dw_asprintf_tramp(); fn dw_sscanf_tramp(); fn dw_printf_tramp(); fn dw_sprintf_tramp(); fn dw_snprintf_chk_tramp(); }
     t.push(("_fprintf", dw_fprintf_tramp as *const () as usize));
     t.push(("_printf", dw_printf_tramp as *const () as usize));
     t.push(("_snprintf", dw_snprintf_tramp as *const () as usize));
     t.push(("_sprintf", dw_sprintf_tramp as *const () as usize));
+    t.push(("___snprintf_chk", dw_snprintf_chk_tramp as *const () as usize));
     t.push(("_gettimeofday", libc_extra::_gettimeofday as *const () as usize));
     t.push(("_localtime_r", libc_extra::_localtime_r as *const () as usize));
     t.push(("_gmtime_r", libc_extra::_gmtime_r as *const () as usize));
