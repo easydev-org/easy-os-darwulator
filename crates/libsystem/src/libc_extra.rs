@@ -723,3 +723,35 @@ static mut IMG_FUNC_COUNT: usize = 0;
 #[no_mangle] pub extern "C" fn _atan2(y: f64, x: f64) -> f64 { y.atan2(x) }
 
 #[no_mangle] pub extern "C" fn _round(x: f64) -> f64 { x.round() }
+
+
+// ---- time / math / printf shims used by libduktape (vendored) -----------
+extern "C" {
+    fn gettimeofday(tv: *mut c_void, tz: *mut c_void) -> i32;
+    fn localtime_r(t: *const i64, tm: *mut u8) -> *mut u8;
+    fn gmtime_r(t: *const i64, tm: *mut u8) -> *mut u8;
+    fn mktime(tm: *mut u8) -> i64;
+    fn strftime(s: *mut u8, max: usize, fmt: *const u8, tm: *const u8) -> usize;
+    fn strptime(s: *const u8, fmt: *const u8, tm: *mut u8) -> *mut u8;
+    fn difftime(a: i64, b: i64) -> f64;
+    // __fpclassifyd is a libm function in glibc: compute it directly instead.
+}
+#[no_mangle] pub unsafe extern "C" fn _gettimeofday(tv: *mut c_void, tz: *mut c_void) -> i32 {
+    // Darwin timeval is 16 bytes {i64 sec; i32 usec; ...}: glibc layout matches on x86_64.
+    gettimeofday(tv, tz)
+}
+#[no_mangle] pub unsafe extern "C" fn _localtime_r(t: *const i64, tm: *mut u8) -> *mut u8 { localtime_r(t, tm) }
+#[no_mangle] pub unsafe extern "C" fn _gmtime_r(t: *const i64, tm: *mut u8) -> *mut u8 { gmtime_r(t, tm) }
+#[no_mangle] pub unsafe extern "C" fn _mktime(tm: *mut u8) -> i64 { mktime(tm) }
+#[no_mangle] pub unsafe extern "C" fn _strftime(s: *mut u8, max: usize, fmt: *const u8, tm: *const u8) -> usize { strftime(s, max, fmt, tm) }
+#[no_mangle] pub unsafe extern "C" fn _strptime(s: *const u8, fmt: *const u8, tm: *mut u8) -> *mut u8 { strptime(s, fmt, tm) }
+#[no_mangle] pub unsafe extern "C" fn _difftime(a: i64, b: i64) -> f64 { difftime(a, b) }
+#[no_mangle] pub unsafe extern "C" fn ___fpclassifyd(x: f64) -> i32 {
+    // Darwin fpclassify codes: FP_NAN=1, FP_INFINITE=2, FP_ZERO=3, FP_SUBNORMAL=4, FP_NORMAL=5.
+    let bits = x.to_bits();
+    let exp = ((bits >> 52) & 0x7ff) as i32;
+    let frac = bits & 0x000f_ffff_ffff_ffff;
+    if exp == 0x7ff { return if frac != 0 { 1 } else { 2 }; }
+    if exp == 0 { return if frac == 0 { 3 } else { 4 }; }
+    5
+}

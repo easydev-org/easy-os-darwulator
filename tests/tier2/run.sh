@@ -86,6 +86,8 @@ expect avfoundation "$out" "rate2=0 tcs2=0"
 
 out="$(run "$HERE/webkit.macho")"
 expect webkit "$out" "webview=1 title=Hello WebKit loading=0 progress=1 persistent=0"
+expect webkit "$out" "js=Hello WebKit:42"
+expect webkit "$out" "js2=1,4,9:"
 
 CD_STORE="${TMPDIR:-/tmp}/dw_tier2_coredata_store.json"
 rm -f "$CD_STORE"

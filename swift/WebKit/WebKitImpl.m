@@ -3,6 +3,7 @@
 #import <WebKit/WebKit.h>
 #include <stdlib.h>
 #include <string.h>
+#include "duktape.h"
 
 // State side tables in plain C (avoids depending on Foundation collections in
 // the runtime's early init path).
@@ -81,7 +82,24 @@ static WVRec *wvrec(id o) { for (int i = 0; i < gWVN; i++) if (gWV[i].obj == o) 
     WVRec *r = wvrec(self); r->url = request.URL; r->loading = NO; r->progress = 1.0;
 }
 - (void)evaluateJavaScript:(NSString *)script completionHandler:(void (^)(id, NSError *))handler {
-    if (handler) handler([self html], nil);
+    if (!handler) return;
+    duk_context *ctx = duk_create_heap_default();
+    if (!ctx) { handler(nil, nil); return; }
+    // Expose a minimal DOM: document.title / document.body.innerHTML / document.documentElement.outerHTML
+    NSString *title = wvrec(self)->title ?: @"";
+    NSString *html = wvrec(self)->html ?: @"";
+    duk_push_string(ctx, [title UTF8String]);
+    duk_put_global_string(ctx, "__dw_title");
+    duk_push_string(ctx, [html UTF8String]);
+    duk_put_global_string(ctx, "__dw_html");
+    duk_eval_string(ctx, "var document = { title: __dw_title, body: { innerHTML: __dw_html }, documentElement: { outerHTML: __dw_html } };");
+    duk_pop(ctx);
+    duk_eval_string(ctx, script ? [script UTF8String] : "");
+    const char *res = duk_safe_to_string(ctx, -1);
+    NSString *out = res ? [NSString stringWithUTF8String:res] : nil;
+    duk_pop(ctx);
+    duk_destroy_heap(ctx);
+    handler(out, nil);
 }
 - (void)reload {}
 - (void)stopLoading { wvrec(self)->loading = NO; }

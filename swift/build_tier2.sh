@@ -27,7 +27,7 @@ install_name_for() {
 
 FW_MODULES="Security CFNetwork ImageIO CoreVideo IOSurface SystemConfiguration IOKit CoreServices Network AVFoundation AVFAudio CoreImage CoreData WebKit PDFKit Charts MapKit CoreLocation CoreAudio AudioToolbox MediaPlayer SpriteKit SceneKit MetalKit GameKit StoreKit HealthKit MusicKit Contacts EventKit PassKit CoreBluetooth CoreML Vision CoreMotion AuthenticationServices"
 
-INC="-I $ROOT/swift/Foundation -I $ROOT/swift/Foundation/include -I $ROOT/swift/ObjectiveC -I $ROOT/swift/CoreGraphics -I $ROOT/swift/QuartzCore -I $ROOT/swift/AppKit -I $ROOT/swift/SwiftUI -I $ROOT/swift/Metal -I $ROOT/swift/CoreText -I $ROOT/swift/Observation -I $ROOT/swift/Combine -I $ROOT/swift/OSLog -I $ROOT/swift/UniformTypeIdentifiers -I $ROOT/swift/UserNotifications -I $ROOT/swift/Dispatch -I $ROOT/swift/CoreTransferable -I $ROOT/swift/DeveloperToolsSupport"
+INC="-I $ROOT/third_party/duktape -I $ROOT/swift/Foundation -I $ROOT/swift/Foundation/include -I $ROOT/swift/ObjectiveC -I $ROOT/swift/CoreGraphics -I $ROOT/swift/QuartzCore -I $ROOT/swift/AppKit -I $ROOT/swift/SwiftUI -I $ROOT/swift/Metal -I $ROOT/swift/CoreText -I $ROOT/swift/Observation -I $ROOT/swift/Combine -I $ROOT/swift/OSLog -I $ROOT/swift/UniformTypeIdentifiers -I $ROOT/swift/UserNotifications -I $ROOT/swift/Dispatch -I $ROOT/swift/CoreTransferable -I $ROOT/swift/DeveloperToolsSupport"
 LIBS="-L $SDK/usr/lib -L $RES/macosx -L $ROOT/swift/Foundation -L $ROOT/swift/ObjectiveC -L $ROOT/swift/CoreGraphics -L $ROOT/swift/QuartzCore -L $ROOT/swift/AppKit -L $ROOT/swift/SwiftUI -L $ROOT/swift/CoreText -L $ROOT/swift/UniformTypeIdentifiers -L $ROOT/swift/Combine -L $ROOT/swift/Observation -L $ROOT/swift/UserNotifications -L $ROOT/swift/Dispatch -L $ROOT/swift/AppKit -L $ROOT/swift/QuartzCore -lSystem -lswiftCore -lObjectiveC -lFoundation -lCoreGraphics -lAppKit -lQuartzCore"
 
 fail=0
@@ -41,9 +41,15 @@ for m in $FW_MODULES; do
     o="$OUT/${m}_$(basename "$c").o"
     EXTRA=""
     case "$c" in *.m) EXTRA="-fobjc-arc -fobjc-exceptions -F$SDK/System/Library/Frameworks";; esac
-    "$CLANG" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -fPIC -O1 -w $EXTRA -c "$c" -o "$o" 2>"$o.err" || { echo "FAIL $m $(basename "$c")"; head -3 "$o.err"; ok=0; continue; }
+    "$CLANG" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -fPIC -O1 -w -I "$ROOT/third_party/duktape" $EXTRA -c "$c" -o "$o" 2>"$o.err" || { echo "FAIL $m $(basename "$c")"; head -3 "$o.err"; ok=0; continue; }
     objs="$objs $o"
   done
+  if [ "$m" = "WebKit" ]; then
+    # JS engine for WKWebView.evaluateJavaScript: vendored Duktape 2.7.0 (MIT).
+    o="$OUT/WebKit_duktape.o"
+    "$CLANG" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -fPIC -O2 -w -DDUK_USE_FASTINT -I "$ROOT/third_party/duktape" -c "$ROOT/third_party/duktape/duktape.c" -o "$o" 2>"$o.err" || { echo "FAIL WebKit duktape"; head -5 "$o.err"; ok=0; }
+    [ -f "$o" ] && objs="$objs $o"
+  fi
   if ls "$d"/*.swift >/dev/null 2>&1; then
     o="$OUT/${m}_swift.o"
     "$SWIFTC" -target x86_64-apple-macosx26.0 -sdk "$SDK" -resource-dir "$RES" -parse-as-library -O \

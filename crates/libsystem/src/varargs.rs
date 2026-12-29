@@ -83,6 +83,13 @@ core::arch::global_asm!(
     "call dw_printf_impl",
     "DW_VA_EPILOGUE",
 
+    ".globl dw_sprintf_tramp",
+    "dw_sprintf_tramp:",
+    "DW_VA_PROLOGUE 2",
+    "mov rdx, rsp",
+    "call dw_sprintf_impl",
+    "DW_VA_EPILOGUE",
+
     ".globl dw_snprintf_l_tramp",
     "dw_snprintf_l_tramp:",
     "DW_VA_PROLOGUE 5",
@@ -119,6 +126,19 @@ extern "C" {
     pub fn dw_asprintf_tramp();
     pub fn dw_sscanf_tramp();
     pub fn dw_printf_tramp();
+    pub fn dw_sprintf_tramp();
+}
+
+/// `sprintf(buf, fmt, ...)`: vsnprintf into a 4 KiB temp then copy (safe for
+/// the formats libduktape uses).
+#[no_mangle] pub unsafe extern "C" fn dw_sprintf_impl(buf: *mut u8, fmt: *const u8, va: *mut c_void) -> i32 {
+    let mut tmp = [0u8; 4096];
+    let n = vsnprintf(tmp.as_mut_ptr(), tmp.len(), fmt, va);
+    if n < 0 { return n; }
+    let len = (n as usize).min(tmp.len() - 1);
+    core::ptr::copy_nonoverlapping(tmp.as_ptr(), buf, len);
+    *buf.add(len) = 0;
+    n
 }
 
 pub fn fd_of(stream: *mut u8) -> i32 {
