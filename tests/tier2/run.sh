@@ -47,6 +47,7 @@ build_m "$HERE/clients/defaults.m" "$HERE/defaults.macho" -framework Foundation
 build_m "$HERE/clients/trust.m" "$HERE/trust.macho" -framework Security -framework Foundation
 build_m "$HERE/clients/fsevents.m" "$HERE/fsevents.macho" -framework CoreServices -framework Foundation
 build_c "$HERE/clients/sigaction.c" "$HERE/sigaction.macho"
+build_c "$HERE/clients/kqueue.c" "$HERE/kqueue.macho"
 build_m "$HERE/clients/launch.m" "$HERE/launch.macho" -framework CoreServices -framework Foundation
 build_c "$HERE/clients/launchee.c" "$HERE/launchee.macho"
 build_c "$HERE/clients/imageio.c" "$HERE/imageio.macho" -framework ImageIO -framework CoreGraphics -framework Foundation
@@ -109,6 +110,11 @@ out="$(DW_FSE_DIR="${TMPDIR:-/tmp}/dw_fse_dir" run "$HERE/fsevents.macho")"
 expect fsevents "$out" "create=1"
 expect fsevents "$out" "start=1"
 expect fsevents "$out" "events=1 created=1 modified=1 removed=1"
+
+out="$(run "$HERE/kqueue.macho")"
+expect kqueue "$out" "read=1 ident=4 filter=-1"
+expect kqueue "$out" "write=1 filter=-2"
+expect kqueue "$out" "timer=1 ident=42 filter=-7"
 
 out="$(run "$HERE/sigaction.macho")"
 expect sigaction "$out" "sigaction=0 handled=1"

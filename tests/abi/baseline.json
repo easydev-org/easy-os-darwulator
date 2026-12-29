@@ -152300,6 +152300,14 @@
     "CGRectUnion(_:_:)"
    ]
   },
+  "s:12CoreGraphics11CGTextWidthyAA7CGFloatVSS_ADSdtF": {
+   "access": "public",
+   "kind": "swift.func",
+   "sig": "func CGTextWidth(_ text: String, _ fontSize: CGFloat, _ weight: Double) -> CGFloat",
+   "title": [
+    "CGTextWidth(_:_:_:)"
+   ]
+  },
   "s:12CoreGraphics11CGTextWidthyAA7CGFloatVSS_ADtF": {
    "access": "public",
    "kind": "swift.func",
@@ -167916,6 +167924,24 @@
    "title": [
     "CGContext",
     "setStrokeColor(_:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC15drawTextAligned_2in8fontSize5color9alignment6ascent6weightySS_So6CGRectVAA7CGFloatVAA7CGColorCSiA2NtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drawTextAligned(_ text: String, in rect: CGRect, fontSize: CGFloat, color: CGColor, alignment: Int, ascent: CGFloat, weight: CGFloat)",
+   "title": [
+    "CGContext",
+    "drawTextAligned(_:in:fontSize:color:alignment:ascent:weight:)"
+   ]
+  },
+  "s:12CoreGraphics9CGContextC15drawTextAligned_2in8fontSize5color9alignment6ascentySS_So6CGRectVAA7CGFloatVAA7CGColorCSiAMtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func drawTextAligned(_ text: String, in rect: CGRect, fontSize: CGFloat, color: CGColor, alignment: Int, ascent: CGFloat)",
+   "title": [
+    "CGContext",
+    "drawTextAligned(_:in:fontSize:color:alignment:ascent:)"
    ]
   },
   "s:12CoreGraphics9CGContextC15drawTextAligned_2in8fontSize5color9alignmentySS_So6CGRectVAA7CGFloatVAA7CGColorCSitF": {
@@ -196912,6 +196938,15 @@
     "registerDefaults(_:)"
    ]
   },
+  "c:@CM@Foundation@objc(cs)NSUserDefaults(im)removeObjectForKey:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(removeObjectForKey:) func removeObjectForKeyObjC(_ key: NSString)",
+   "title": [
+    "NSUserDefaults",
+    "removeObjectForKeyObjC(_:)"
+   ]
+  },
   "c:@CM@Foundation@objc(cs)NSUserDefaults(im)setBool:forKey:": {
    "access": "public",
    "kind": "swift.method",
@@ -196928,6 +196963,24 @@
    "title": [
     "NSUserDefaults",
     "setDouble(_:forKey:)"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSUserDefaults(im)setFloat:forKey:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(setFloat:forKey:) func setFloatObjC(_ v: Float, forKey key: NSString)",
+   "title": [
+    "NSUserDefaults",
+    "setFloatObjC(_:forKey:)"
+   ]
+  },
+  "c:@CM@Foundation@objc(cs)NSUserDefaults(im)setInteger:forKey:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(setInteger:forKey:) func setIntegerObjC(_ v: Int, forKey key: NSString)",
+   "title": [
+    "NSUserDefaults",
+    "setIntegerObjC(_:forKey:)"
    ]
   },
   "c:@CM@Foundation@objc(cs)NSUserDefaults(im)setObject:forKey:": {
@@ -197170,7 +197223,7 @@
   "c:@M@Foundation@objc(cs)NSAffineTransform": {
    "access": "open",
    "kind": "swift.class",
-   "sig": "class NSAffineTransform",
+   "sig": "@objc(NSAffineTransform) class NSAffineTransform",
    "title": [
     "NSAffineTransform"
    ]
@@ -197380,7 +197433,7 @@
   "c:@M@Foundation@objc(cs)NSAssertionHandler": {
    "access": "open",
    "kind": "swift.class",
-   "sig": "class NSAssertionHandler",
+   "sig": "@objc(NSAssertionHandler) class NSAssertionHandler",
    "title": [
     "NSAssertionHandler"
    ]
@@ -198146,7 +198199,7 @@
   "c:@M@Foundation@objc(cs)NSCountedSet": {
    "access": "open",
    "kind": "swift.class",
-   "sig": "class NSCountedSet",
+   "sig": "@objc(NSCountedSet) class NSCountedSet",
    "title": [
     "NSCountedSet"
    ]
@@ -198174,6 +198227,15 @@
    "title": [
     "NSData",
     "dataWithBase64EncodedString(_:options:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSData(cm)dataWithContentsOfFile:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(dataWithContentsOfFile:) class func dataWithContentsOfFile(_ obj: AnyObject?) -> NSData?",
+   "title": [
+    "NSData",
+    "dataWithContentsOfFile(_:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSData(im)bytes": {
@@ -198206,10 +198268,10 @@
   "c:@M@Foundation@objc(cs)NSData(im)initWithContentsOfFile:": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "@objc(initWithContentsOfFile:) convenience init?(contentsOfFile path: UnsafePointer<CChar>?)",
+   "sig": "@objc(initWithContentsOfFile:) convenience init?(contentsOfFileObj obj: AnyObject?)",
    "title": [
     "NSData",
-    "init(contentsOfFile:)"
+    "init(contentsOfFileObj:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSData(im)writeToFile:": {
@@ -200401,7 +200463,7 @@
   "c:@M@Foundation@objc(cs)NSInvocation": {
    "access": "public",
    "kind": "swift.class",
-   "sig": "class NSInvocation",
+   "sig": "@objc(NSInvocation) class NSInvocation",
    "title": [
     "NSInvocation"
    ]
@@ -201143,7 +201205,7 @@
   "c:@M@Foundation@objc(cs)NSMutableCharacterSet": {
    "access": "open",
    "kind": "swift.class",
-   "sig": "class NSMutableCharacterSet",
+   "sig": "@objc(NSMutableCharacterSet) class NSMutableCharacterSet",
    "title": [
     "NSMutableCharacterSet"
    ]
@@ -202026,6 +202088,24 @@
     "intValue"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSNumber(py)integerValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var integerValue: Int { get }",
+   "title": [
+    "NSNumber",
+    "integerValue"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(py)longLongValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var longLongValue: Int64 { get }",
+   "title": [
+    "NSNumber",
+    "longLongValue"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSNumber(py)stringValue": {
    "access": "public",
    "kind": "swift.property",
@@ -202033,6 +202113,15 @@
    "title": [
     "NSNumber",
     "stringValue"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSNumber(py)unsignedLongLongValue": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "@objc var unsignedLongLongValue: UInt64 { get }",
+   "title": [
+    "NSNumber",
+    "unsignedLongLongValue"
    ]
   },
   "c:@M@Foundation@objc(cs)NSNumberFormatter": {
@@ -203656,7 +203745,7 @@
   "c:@M@Foundation@objc(cs)NSSecureUnarchiveFromDataTransformer": {
    "access": "open",
    "kind": "swift.class",
-   "sig": "class NSSecureUnarchiveFromDataTransformer",
+   "sig": "@objc(NSSecureUnarchiveFromDataTransformer) class NSSecureUnarchiveFromDataTransformer",
    "title": [
     "NSSecureUnarchiveFromDataTransformer"
    ]
@@ -203924,6 +204013,24 @@
     "stringWithCStringC(_:_:)"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSString(cm)stringWithContentsOfFile:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(stringWithContentsOfFile:) class func stringWithContentsOfFile(_ obj: AnyObject?) -> NSString?",
+   "title": [
+    "NSString",
+    "stringWithContentsOfFile(_:)"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSString(cm)stringWithContentsOfFile:encoding:error:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(stringWithContentsOfFile:encoding:error:) class func stringWithContentsOfFileEncoding(_ obj: AnyObject?, encoding: UInt, error: UnsafeMutableRawPointer?) -> NSString?",
+   "title": [
+    "NSString",
+    "stringWithContentsOfFileEncoding(_:encoding:error:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSString(cm)stringWithFormat:": {
    "access": "public",
    "kind": "swift.type.method",
@@ -203963,10 +204070,10 @@
   "c:@M@Foundation@objc(cs)NSString(im)initWithContentsOfFile:": {
    "access": "public",
    "kind": "swift.init",
-   "sig": "@objc(initWithContentsOfFile:) convenience init?(contentsOfFile path: UnsafePointer<CChar>?)",
+   "sig": "@objc(initWithContentsOfFile:) convenience init?(contentsOfFileObj obj: AnyObject?)",
    "title": [
     "NSString",
-    "init(contentsOfFile:)"
+    "init(contentsOfFileObj:)"
    ]
   },
   "c:@M@Foundation@objc(cs)NSString(im)initWithUTF8String:": {
@@ -204568,7 +204675,7 @@
   "c:@M@Foundation@objc(cs)NSURL(cm)fileURLWithPath:": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "@objc(fileURLWithPath:) class func fileURLWithPath(_ s: UnsafePointer<CChar>?) -> NSURL",
+   "sig": "@objc(fileURLWithPath:) class func fileURLWithPath(_ obj: AnyObject?) -> NSURL",
    "title": [
     "NSURL",
     "fileURLWithPath(_:)"
@@ -204577,7 +204684,7 @@
   "c:@M@Foundation@objc(cs)NSURL(cm)fileURLWithPath:isDirectory:": {
    "access": "public",
    "kind": "swift.type.method",
-   "sig": "@objc(fileURLWithPath:isDirectory:) class func fileURLWithPath(_ s: UnsafePointer<CChar>?, isDirectory: Bool) -> NSURL",
+   "sig": "@objc(fileURLWithPath:isDirectory:) class func fileURLWithPath(_ obj: AnyObject?, isDirectory: Bool) -> NSURL",
    "title": [
     "NSURL",
     "fileURLWithPath(_:isDirectory:)"
@@ -205230,6 +205337,15 @@
     "NSURLRequest"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSURLRequest(cm)requestWithURL:": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc(requestWithURL:) class func requestObjC(_ url: NSURL?) -> NSURLRequest",
+   "title": [
+    "NSURLRequest",
+    "requestObjC(_:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSURLRequest(im)HTTPBody": {
    "access": "public",
    "kind": "swift.method",
@@ -205516,6 +205632,15 @@
     "sharedSession()"
    ]
   },
+  "c:@M@Foundation@objc(cs)NSURLSession(im)dataTaskWithURL:": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "@objc(dataTaskWithURL:) func dataTaskWithUrl(_ url: NSURL) -> NSURLSessionDataTask",
+   "title": [
+    "NSURLSession",
+    "dataTaskWithUrl(_:)"
+   ]
+  },
   "c:@M@Foundation@objc(cs)NSURLSession(im)dataTaskWithURL:completionHandler:": {
    "access": "public",
    "kind": "swift.method",
@@ -205785,7 +205910,7 @@
   "c:@M@Foundation@objc(cs)NSUnarchiver": {
    "access": "open",
    "kind": "swift.class",
-   "sig": "class NSUnarchiver",
+   "sig": "@objc(NSUnarchiver) class NSUnarchiver",
    "title": [
     "NSUnarchiver"
    ]
@@ -205973,6 +206098,15 @@
    "sig": "@objc(NSUserDefaults) class NSUserDefaults",
    "title": [
     "NSUserDefaults"
+   ]
+  },
+  "c:@M@Foundation@objc(cs)NSUserDefaults(cm)resetStandardUserDefaults": {
+   "access": "public",
+   "kind": "swift.type.method",
+   "sig": "@objc class func resetStandardUserDefaults()",
+   "title": [
+    "NSUserDefaults",
+    "resetStandardUserDefaults()"
    ]
   },
   "c:@M@Foundation@objc(cs)NSUserDefaults(cm)standard": {
@@ -206176,7 +206310,7 @@
   "c:@M@Foundation@objc(cs)NSXPCConnection": {
    "access": "open",
    "kind": "swift.class",
-   "sig": "class NSXPCConnection",
+   "sig": "@objc(NSXPCConnection) class NSXPCConnection",
    "title": [
     "NSXPCConnection"
    ]
@@ -206184,7 +206318,7 @@
   "c:@M@Foundation@objc(cs)NSXPCInterface": {
    "access": "open",
    "kind": "swift.class",
-   "sig": "class NSXPCInterface",
+   "sig": "@objc(NSXPCInterface) class NSXPCInterface",
    "title": [
     "NSXPCInterface"
    ]
@@ -240831,7 +240965,7 @@
     "url(relativeTo:)"
    ]
   },
-  "s:10Foundation13URLComponentsV3url23resolvingAgainstBaseURLACSgAA0G0V_Sbtcfc": {
+  "s:10Foundation13URLComponentsV3url23resolvingAgainstBaseURLACSgAA0G0Vh_Sbtcfc": {
    "access": "public",
    "kind": "swift.init",
    "sig": "init?(url: URL, resolvingAgainstBaseURL resolve: Bool)",
@@ -304605,6 +304739,15 @@
     "hashValue"
    ]
   },
+  "s:10Foundation27_KeyValueCodingAndObservingPAAE7observe_7options13changeHandlerAA05NSKeyC11ObservationCs0B4PathCyxqd__G_AA0kcF7OptionsVyx_AA0kC14ObservedChangeVyqd__GtctlF::SYNTHESIZED::c:objc(cs)NSObject": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "func observe<Value>(_ keyPath: KeyPath<Self, Value>, options: NSKeyValueObservingOptions = [], changeHandler: @escaping (Self, NSKeyValueObservedChange<Value>) -> Void) -> NSKeyValueObservation",
+   "title": [
+    "NSObject",
+    "observe(_:options:changeHandler:)"
+   ]
+  },
   "s:10Foundation27imp_implementationWithBlockySVSgACF": {
    "access": "public",
    "kind": "swift.func",
@@ -314650,6 +314793,15 @@
    "access": "public",
    "kind": "swift.property",
    "sig": "var timeIntervalSinceReferenceDate: Double { get }",
+   "title": [
+    "Date",
+    "timeIntervalSinceReferenceDate"
+   ]
+  },
+  "s:10Foundation4DateV026timeIntervalSinceReferenceB0SdvpZ": {
+   "access": "public",
+   "kind": "swift.type.property",
+   "sig": "static var timeIntervalSinceReferenceDate: Double { get }",
    "title": [
     "Date",
     "timeIntervalSinceReferenceDate"
@@ -333783,6 +333935,15 @@
     "init(contentsOfFile:options:)"
    ]
   },
+  "s:10Foundation6NSDataC14contentsOfFileACSgSPys4Int8VGSg_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfFile path: UnsafePointer<CChar>?)",
+   "title": [
+    "NSData",
+    "init(contentsOfFile:)"
+   ]
+  },
   "s:10Foundation6NSDataC14enumerateBytesyyySV_AA7NSRangeVSpySbGtXEF": {
    "access": "public",
    "kind": "swift.method",
@@ -345449,6 +345610,15 @@
    "title": [
     "NSString",
     "init(contentsOfFile:encoding:)"
+   ]
+  },
+  "s:10Foundation8NSStringC14contentsOfFileACSgSPys4Int8VGSg_tcfc": {
+   "access": "public",
+   "kind": "swift.init",
+   "sig": "convenience init?(contentsOfFile path: UnsafePointer<CChar>?)",
+   "title": [
+    "NSString",
+    "init(contentsOfFile:)"
    ]
   },
   "s:10Foundation8NSStringC14enumerateLinesyyySS_SpySbGtcF": {
@@ -381607,6 +381777,16 @@
     "Locale",
     "LanguageCode",
     "init(unicodeScalarLiteral:)"
+   ]
+  },
+  "s:s5ErrorP10FoundationE20localizedDescriptionSSvp::SYNTHESIZED::s:10Foundation11NSXMLParserC10ParseErrorV": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var localizedDescription: String { get }",
+   "title": [
+    "NSXMLParser",
+    "ParseError",
+    "localizedDescription"
    ]
   },
   "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:10Foundation10NSCalendarC4UnitV": {
@@ -420700,6 +420880,15 @@
     "init(_:)"
    ]
   },
+  "s:s5ErrorP10FoundationE20localizedDescriptionSSvp::SYNTHESIZED::s:5Metal16MTLPipelineErrorO": {
+   "access": "public",
+   "kind": "swift.property",
+   "sig": "var localizedDescription: String { get }",
+   "title": [
+    "MTLPipelineError",
+    "localizedDescription"
+   ]
+  },
   "s:s9OptionSetPs7ElementQzRszrlE6insertySb8inserted_x17memberAfterInserttxF::SYNTHESIZED::s:5Metal13MTLBlitOptionV": {
    "access": "public",
    "kind": "swift.method",
@@ -422533,7 +422722,7 @@
   "c:@M@QuartzCore@objc(cs)CAAnimation": {
    "access": "open",
    "kind": "swift.class",
-   "sig": "class CAAnimation",
+   "sig": "@objc(CAAnimation) class CAAnimation",
    "title": [
     "CAAnimation"
    ]
@@ -422550,7 +422739,7 @@
   "c:@M@QuartzCore@objc(cs)CAAnimationGroup": {
    "access": "open",
    "kind": "swift.class",
-   "sig": "class CAAnimationGroup",
+   "sig": "@objc(CAAnimationGroup) class CAAnimationGroup",
    "title": [
     "CAAnimationGroup"
    ]
@@ -422567,7 +422756,7 @@
   "c:@M@QuartzCore@objc(cs)CABasicAnimation": {
    "access": "open",
    "kind": "swift.class",
-   "sig": "class CABasicAnimation",
+   "sig": "@objc(CABasicAnimation) class CABasicAnimation",
    "title": [
     "CABasicAnimation"
    ]
@@ -422693,7 +422882,7 @@
   "c:@M@QuartzCore@objc(cs)CALayer": {
    "access": "open",
    "kind": "swift.class",
-   "sig": "class CALayer",
+   "sig": "@objc(CALayer) class CALayer",
    "title": [
     "CALayer"
    ]
@@ -422710,7 +422899,7 @@
   "c:@M@QuartzCore@objc(cs)CAMediaTimingFunction": {
    "access": "public",
    "kind": "swift.class",
-   "sig": "final class CAMediaTimingFunction",
+   "sig": "@objc(CAMediaTimingFunction) final class CAMediaTimingFunction",
    "title": [
     "CAMediaTimingFunction"
    ]
@@ -422955,7 +423144,7 @@
   "c:@M@QuartzCore@objc(cs)CATransition": {
    "access": "open",
    "kind": "swift.class",
-   "sig": "class CATransition",
+   "sig": "@objc(CATransition) class CATransition",
    "title": [
     "CATransition"
    ]
@@ -486262,6 +486451,15 @@
    "title": [
     "Path",
     "normalized(eoFill:)"
+   ]
+  },
+  "s:7SwiftUI4PathV11addSquircle2in10cornerSizeySo6CGRectV_So6CGSizeVtF": {
+   "access": "public",
+   "kind": "swift.method",
+   "sig": "mutating func addSquircle(in rect: CGRect, cornerSize: CGSize)",
+   "title": [
+    "Path",
+    "addSquircle(in:cornerSize:)"
    ]
   },
   "s:7SwiftUI4PathV11descriptionSSvp": {

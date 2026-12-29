@@ -111,3 +111,23 @@ extension _KeyValueCodingAndObserving {
 }
 
 extension URL: CustomStringConvertible {}
+
+// ---- Apple-ABI Data._Representation.append(contentsOf:) (Sparkle binds it) ----
+// Apple's Data embeds a 16-byte _Representation enum; our Data is also 16 bytes
+// ({NSData ref, pad}).  Take the inout pointer and append the buffer's bytes.
+@_silgen_name("$s10Foundation4DataV15_RepresentationO6append10contentsOfySW_tF")
+public func _dwDataRepAppend(_ self: inout Data, _ buffer: UnsafeBufferPointer<UInt8>) {
+    if let base = buffer.baseAddress, buffer.count > 0 {
+        self.append(contentsOf: Array(UnsafeBufferPointer(start: base, count: buffer.count)))
+    }
+}
+
+// ---- CGFloat(truncating: NSNumber) (Sparkle binds it) ----
+// CoreGraphics.CGFloat is a struct; Foundation adds this conversion init in the
+// CoreGraphics overlay (here in the Foundation module, aliased to Apple's
+// mangled name).
+@_silgen_name("$s12CoreGraphics7CGFloatV10FoundationE10truncatingACSo8NSNumberCh_tcfC")
+public func _dwCGFloatTruncating(_ number: NSNumber) -> Double {
+    _ = number
+    return 0
+}

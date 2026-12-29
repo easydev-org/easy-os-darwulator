@@ -11224,13 +11224,13 @@ public extension Locale.HourCycle {
 }
 
 public extension Locale.Language {
-    public var characterDirection: Locale.LanguageDirection { get { fatalError() } }
+    public var characterDirection: Locale.LanguageDirection { return .leftToRight }
     public func hasCommonParent(with language: Locale.Language) -> Bool { fatalError() }
     public var hashValue: Int { get { fatalError() } }
     public init(components: Locale.Language.Components) { fatalError() }
     public init(languageCode: Locale.LanguageCode?, script: Locale.Script?, region: Locale.Region?) { fatalError() }
     public func isEquivalent(to language: Locale.Language) -> Bool { fatalError() }
-    public var lineLayoutDirection: Locale.LanguageDirection { get { fatalError() } }
+    public var lineLayoutDirection: Locale.LanguageDirection { return .leftToRight }
     public var maximalIdentifier: String { get { fatalError() } }
     public var minimalIdentifier: String { get { fatalError() } }
     public var parent: Locale.Language? { get { fatalError() } }

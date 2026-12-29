@@ -234,7 +234,7 @@ extern "C" {
         51 /* F_FULLFSYNC */ => {  fsync(fd) }
         48 /* F_NOCACHE */ | 49 /* F_LOG2PHYS */ | 73 /* F_SETNOSIGPIPE */ => 0,
         // Darwin F_DUPFD_CLOEXEC = 67; Linux F_DUPFD_CLOEXEC = 1030.
-        67 => fcntl(fd, 1030, arg),
+        67 => { let r = fcntl(fd, 1030, arg); if r >= 0 { kq_dup_fd(fd, r); } r }
         // Darwin F_GETLK/F_SETLK/F_SETLKW: Linux values are 5/6/7 (Darwin 7/8/9).
         7 => fcntl(fd, 5, arg),
         8 => fcntl(fd, 6, arg),
@@ -973,12 +973,219 @@ static mut IMG_COUNT: usize = 0;
 #[no_mangle] pub unsafe extern "C" fn _fstatat64(dfd: i32, p: *const u8, out: *mut u8, flags: i32) -> i32 { crate::cxx_shims::_fstatat(dfd, p, out, flags) }
 
 // ---- kqueue/kevent: minimal (no events; used for timers by Go runtime) ----
-#[no_mangle] pub unsafe extern "C" fn _kqueue() -> i32 {
-    
-    // eventfd with EFD_NONBLOCK|EFD_CLOEXEC is a valid waitable fd on Linux.
-    eventfd(0, 0x800 | 0x80000)
+/// Minimal real kqueue/kevent subset: EVFILT_READ / EVFILT_WRITE on fds
+/// (poll-based) and EVFILT_TIMER (deadline based).  Enough for Rust
+/// mio/tokio event loops (readiness polling) and simple timers.
+#[repr(C)]
+#[derive(Clone, Copy)]
+pub struct DwKevent {
+    pub ident: usize,
+    pub filter: i16,
+    pub flags: u16,
+    pub fflags: u32,
+    pub data: i64,
+    pub udata: usize,
 }
-#[no_mangle] pub unsafe extern "C" fn _kevent(kq: i32, _changelist: *const u8, _nchanges: i32, _eventlist: *mut u8, _nevents: i32, _timeout: *const u8) -> i32 { 0 }
+unsafe impl Send for DwKevent {}
+const EV_ADD: u16 = 0x0001;
+const EV_DELETE: u16 = 0x0002;
+const EV_ENABLE: u16 = 0x0004;
+const EV_DISABLE: u16 = 0x0008;
+const EV_ONESHOT: u16 = 0x0010;
+const EV_CLEAR: u16 = 0x0020;
+const EV_EOF: u16 = 0x8000;
+const EVFILT_READ: i16 = -1;
+const EVFILT_WRITE: i16 = -2;
+const EVFILT_TIMER: i16 = -7;
+const EVFILT_USER: i16 = -10;
+const NOTE_TRIGGER: u32 = 0x0100_0000;
+
+struct KqState {
+    fd: i32,
+    events: Vec<DwKevent>,
+    timers: Vec<(DwKevent, u64)>, // (event, deadline_ns)
+    /// EVFILT_USER events currently triggered (ready to report).
+    users: Vec<DwKevent>,
+}
+/// A duplicated kqueue fd (tokio fcntl(F_DUPFD_CLOEXEC) on the kqueue fd and
+/// closes the original) shares the same kqueue state: clone the state under the
+/// new fd so kevent(newfd, ...) works.
+pub fn kq_dup_fd(old: i32, new: i32) {
+    if old == new { return; }
+    let mut table = kq_table().lock().unwrap();
+    if table.iter().any(|s| s.fd == old) && !table.iter().any(|s| s.fd == new) {
+        let src = table.iter().find(|s| s.fd == old).unwrap();
+        let ev = src.events.clone();
+        let tm = src.timers.clone();
+        let us = src.users.clone();
+        table.push(KqState { fd: new, events: ev, timers: tm, users: us });
+    }
+}
+
+fn kq_table() -> &'static std::sync::Mutex<Vec<KqState>> {
+    static T: std::sync::OnceLock<std::sync::Mutex<Vec<KqState>>> = std::sync::OnceLock::new();
+    T.get_or_init(|| std::sync::Mutex::new(Vec::new()))
+}
+fn mono_ns() -> u64 {
+    let mut ts = [0i64; 2];
+    extern "C" { fn clock_gettime(clk: i32, ts: *mut i64) -> i32; }
+    unsafe { clock_gettime(1 /* CLOCK_MONOTONIC */, ts.as_mut_ptr()); }
+    (ts[0] as u64).wrapping_mul(1_000_000_000).wrapping_add(ts[1] as u64)
+}
+
+#[no_mangle] pub unsafe extern "C" fn _kqueue() -> i32 {
+    // eventfd with EFD_NONBLOCK|EFD_CLOEXEC is a valid waitable fd on Linux.
+    let fd = eventfd(0, 0x800 | 0x80000);
+    if fd >= 0 {
+        kq_table().lock().unwrap().push(KqState { fd, events: Vec::new(), timers: Vec::new(), users: Vec::new() });
+    }
+    fd
+}
+
+#[no_mangle] pub unsafe extern "C" fn _kevent(kq: i32, changelist: *const u8, nchanges: i32, eventlist: *mut u8, nevents: i32, timeout: *const u8) -> i32 {
+    let mut table = kq_table().lock().unwrap();
+    let Some(st) = table.iter_mut().find(|s| s.fd == kq) else { return -1; };
+    // Apply changes.
+    if !changelist.is_null() && nchanges > 0 {
+        for i in 0..nchanges {
+            let ev = *(changelist as *const DwKevent).add(i as usize);
+            if ev.flags & EV_DELETE != 0 {
+                st.events.retain(|e| !(e.ident == ev.ident && e.filter == ev.filter));
+                st.timers.retain(|(e, _)| !(e.ident == ev.ident && e.filter == ev.filter));
+                continue;
+            }
+            if ev.filter == EVFILT_USER {
+                // User events live in a separate list: NOTE_TRIGGER makes them
+                // ready immediately (EV_CLEAR clears after reporting).
+                if ev.fflags & NOTE_TRIGGER != 0 {
+                    st.users.retain(|u| !(u.ident == ev.ident && u.filter == ev.filter));
+                    st.users.push(ev);
+                } else if ev.flags & EV_ADD != 0 && !st.users.iter().any(|u| u.ident == ev.ident && u.filter == ev.filter) {
+                    // registered but not triggered yet -> no-op
+                }
+                continue;
+            }
+            if ev.flags & EV_ADD != 0 {
+                if let Some(e) = st.events.iter_mut().find(|e| e.ident == ev.ident && e.filter == ev.filter) {
+                    *e = ev;
+                } else if ev.filter == EVFILT_TIMER {
+                    let ms = ev.data.max(1) as u64;
+                    let deadline = mono_ns() + ms * 1_000_000;
+                    st.timers.push((ev, deadline));
+                } else {
+                    st.events.push(ev);
+                }
+            }
+            if ev.flags & EV_ENABLE != 0 {
+                if let Some(e) = st.events.iter_mut().find(|e| e.ident == ev.ident && e.filter == ev.filter) { e.flags &= !EV_DISABLE; }
+            }
+            if ev.flags & EV_DISABLE != 0 {
+                if let Some(e) = st.events.iter_mut().find(|e| e.ident == ev.ident && e.filter == ev.filter) { e.flags |= EV_DISABLE; }
+            }
+        }
+    }
+    if eventlist.is_null() || nevents <= 0 { return 0; }
+    // Timeout in ms (timespec pointer, or NULL = infinite).
+    let mut timeout_ms: i32 = -1;
+    if !timeout.is_null() {
+        let ts = timeout as *const i64;
+        let (sec, nsec) = (*ts, *ts.add(1));
+        if sec == 0 && nsec == 0 { timeout_ms = 0; }
+        else { timeout_ms = (sec * 1000 + (nsec + 999_999) / 1_000_000) as i32; }
+    }
+    // Wait for readiness among registered read/write fds with poll.
+    let mut out = 0i32;
+    let mut pollfds: Vec<PollFd> = Vec::new();
+    for e in &st.events {
+        if e.flags & EV_DISABLE != 0 { continue; }
+        if e.filter == EVFILT_READ || e.filter == EVFILT_WRITE {
+            let mut p = PollFd { fd: e.ident as i32, events: 0, revents: 0 };
+            if e.filter == EVFILT_READ { p.events |= 0x001; } // POLLIN
+            if e.filter == EVFILT_WRITE { p.events |= 0x004; } // POLLOUT
+            pollfds.push(p);
+        }
+    }
+    // Triggered EVFILT_USER events are ready immediately (mio's waker).
+    let mut user_ready: Vec<DwKevent> = Vec::new();
+    if !st.users.is_empty() {
+        user_ready = st.users.clone();
+        st.users.clear();
+    }
+    let wait = if !user_ready.is_empty() { 0 } else if pollfds.is_empty() {
+        // No fd readiness sources: sleep until the earliest timer deadline
+        // (capped by the caller's timeout).
+        if !st.timers.is_empty() {
+            let now0 = mono_ns();
+            let mut earliest = u64::MAX;
+            for (_, dl) in st.timers.iter() { if *dl < earliest { earliest = *dl; } }
+            let mut ms = if earliest > now0 { ((earliest - now0) + 999_999) / 1_000_000 } else { 0 };
+            if timeout_ms >= 0 { ms = ms.min(timeout_ms as u64); }
+            ms as i32
+        } else { 0 }
+    } else { timeout_ms };
+    if wait > 0 {
+        darwulator_hostsys::host().sleep_us((wait as u32) * 1000);
+    }
+    if !pollfds.is_empty() {
+        #[repr(C)]
+        struct Pf { fd: i32, events: i16, revents: i16 }
+        let fds_ptr = pollfds.as_mut_ptr() as *mut core::ffi::c_void;
+        // If a timer exists, cap the poll wait at the earliest deadline so the
+        // timer fires even when only fd sources are registered (mio registers a
+        // timer + fds on the same kqueue).
+        let mut w = wait;
+        if !st.timers.is_empty() {
+            let now0 = mono_ns();
+            let mut earliest = u64::MAX;
+            for (_, dl) in st.timers.iter() { if *dl < earliest { earliest = *dl; } }
+            let ms = if earliest > now0 { (earliest - now0 + 999_999) / 1_000_000 } else { 0 };
+            w = if w < 0 { ms as i32 } else { w.min(ms as i32) };
+        }
+        // Waker trigger may arrive while we block: cap infinite waits modestly.
+        if w < 0 { w = 50; }
+        let _ = darwulator_hostsys::host().net_poll(fds_ptr, pollfds.len() as u64, w);
+        let arr = core::slice::from_raw_parts_mut(fds_ptr as *mut Pf, pollfds.len());
+        for (i, p) in arr.iter().enumerate() {
+            let e = &st.events[i];
+            let ready = if e.filter == EVFILT_READ { p.revents & 0x001 != 0 } else { p.revents & 0x004 != 0 };
+            if ready && out < nevents {
+                let mut k = *e;
+                if k.filter == EVFILT_READ { k.data = 1; }
+                if p.revents & 0x010 != 0 { k.flags |= EV_EOF; } // POLLHUP
+                *(eventlist as *mut DwKevent).add(out as usize) = k;
+                out += 1;
+                if k.flags & EV_ONESHOT != 0 { st.events.retain(|x| !(x.ident == k.ident && x.filter == k.filter)); }
+            }
+        }
+    }
+    // Emit triggered user events first.
+    for mut u in user_ready.into_iter() {
+        if out >= nevents { break; }
+        u.data = 0;
+        *(eventlist as *mut DwKevent).add(out as usize) = u;
+        out += 1;
+    }
+    // Timers
+    let now = mono_ns();
+    let mut due: Vec<usize> = Vec::new();
+    for (i, (ev, dl)) in st.timers.iter().enumerate() {
+        if now >= *dl { due.push(i); }
+    }
+    for i in due.into_iter().rev() {
+        if out >= nevents { break; }
+        let (mut k, dl) = st.timers.remove(i);
+        k.data = ((now - dl) / 1_000_000) as i64;
+        *(eventlist as *mut DwKevent).add(out as usize) = k;
+        out += 1;
+        if k.flags & EV_ONESHOT == 0 {
+            let ms = k.data.max(1);
+            let nd = mono_ns() + (if ms > 0 { ms as u64 * 1_000_000 } else { 1_000_000 });
+            st.timers.push((k, nd));
+        }
+    }
+    out
+}
+struct PollFd { fd: i32, events: i16, revents: i16 }
 
 // ---- sysctl / sysctlbyname (minimal plausible answers) ----
 #[no_mangle] pub unsafe extern "C" fn _sysctlbyname(name: *const u8, oldp: *mut c_void, oldlenp: *mut usize, newp: *const c_void, newlen: usize) -> i32 {
