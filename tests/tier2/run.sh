@@ -42,6 +42,7 @@ build_mm() {
 }
 
 build_c "$HERE/clients/keychain.c" "$HERE/keychain.macho" -framework Security -framework Foundation
+build_c "$HERE/clients/dispatch_c.c" "$HERE/dispatch_c.macho"
 build_c "$HERE/clients/imageio.c" "$HERE/imageio.macho" -framework ImageIO -framework CoreGraphics -framework Foundation
 build_c "$HERE/clients/cfnetwork.c" "$HERE/cfnetwork.macho" -framework CFNetwork -framework Foundation
 build_m "$HERE/clients/avfoundation.m" "$HERE/avfoundation.macho" -framework Foundation -framework AVFoundation
@@ -57,6 +58,9 @@ run() {
 expect() {  # name output pattern
   printf '%s\n' "$2" | grep -q "$3" || { echo "$1: $2"; exit 1; }
 }
+
+out="$(run "$HERE/dispatch_c.macho")"
+expect dispatch_c "$out" "serial_fifo=1 offmain=1 conc_early=1 conc_finished=1 timer=1"
 
 out="$(run "$HERE/keychain.macho")"
 expect keychain "$out" "add=0"

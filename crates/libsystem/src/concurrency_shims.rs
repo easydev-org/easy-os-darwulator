@@ -15,22 +15,116 @@ extern "C" {
     fn clock_gettime(clk: i32, ts: *mut c_void) -> i32;
 }
 
-// ---- dispatch (standard libdispatch ABI, cooperative single-thread queue) ----
+// ---- libdispatch C ABI with real worker threads -------------------------
+// dispatch_queue_create returns a real queue object (serial: one worker thread;
+// concurrent: one thread per async item).  The global queue and the main queue
+// keep the cooperative pump (dw_dispatch_async/dw_dispatch_pump) so the
+// existing single-threaded main loop and easyos guest keep working.
 static mut DISPATCH_MAIN_Q: [u8; 64] = [0; 64];
 static mut DISPATCH_TIMER_TYPE: [u8; 64] = [0; 64];
+#[export_name = "_dispatch_queue_attr_concurrent"]
+pub static mut DISPATCH_QUEUE_ATTR_CONCURRENT: [u8; 8] = [0; 8];
 
-#[no_mangle] pub unsafe extern "C" fn _dispatch_async_f(_q: *mut u8, ctx: *mut u8, f: Option<extern "C" fn(*mut u8)>) {
-    if let Some(f) = f { dw_enqueue(std::time::Instant::now(), f, ctx); }
+type DispFn = extern "C" fn(*mut u8);
+struct DwCQueue {
+    serial: bool,
+    items: Mutex<Vec<(DispFn, *mut u8)>>,
+    cond: std::sync::Condvar,
+    started: std::sync::atomic::AtomicBool,
 }
-#[no_mangle] pub unsafe extern "C" fn _dispatch_sync_f(_q: *mut u8, ctx: *mut u8, f: Option<extern "C" fn(*mut u8)>) {
+unsafe impl Send for DwCQueue {}
+unsafe impl Sync for DwCQueue {}
+
+extern "C" {
+    fn pthread_create(t: *mut usize, attr: *const c_void, start: extern "C" fn(*mut c_void) -> *mut c_void, arg: *mut c_void) -> i32;
+    fn pthread_detach(t: usize) -> i32;
+}
+unsafe fn dw_spawn(f: extern "C" fn(*mut c_void) -> *mut c_void, arg: *mut c_void) {
+    let mut t: usize = 0;
+    if pthread_create(&mut t, core::ptr::null(), f, arg) == 0 {
+        pthread_detach(t);
+    }
+}
+extern "C" fn dw_cqueue_worker(p: *mut c_void) -> *mut c_void {
+    let q = unsafe { &*(p as *const DwCQueue) };
+    loop {
+        let mut g = q.items.lock().unwrap();
+        loop {
+            if !g.is_empty() {
+                let (f, ctx) = g.remove(0);
+                drop(g);
+                f(ctx);
+                g = q.items.lock().unwrap();
+            } else {
+                break;
+            }
+        }
+        g = q.cond.wait(g).unwrap();
+        drop(g);
+    }
+}
+struct DwOneShot { f: DispFn, ctx: *mut u8 }
+extern "C" fn dw_oneshot(p: *mut c_void) -> *mut c_void {
+    let b = unsafe { Box::from_raw(p as *mut DwOneShot) };
+    (b.f)(b.ctx);
+    core::ptr::null_mut()
+}
+
+fn dw_is_global_like(q: *mut u8) -> bool {
+    let base = &raw mut DISPATCH_MAIN_Q as *mut u8;
+    q.is_null() || q == base
+}
+
+#[no_mangle] pub unsafe extern "C" fn _dispatch_queue_create(_label: *const u8, attr: *mut u8) -> *mut u8 {
+    let concurrent = !attr.is_null();
+    let q = Box::new(DwCQueue {
+        serial: !concurrent,
+        items: Mutex::new(Vec::new()),
+        cond: std::sync::Condvar::new(),
+        started: std::sync::atomic::AtomicBool::new(false),
+    });
+    Box::into_raw(q) as *mut u8
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_async_f(q: *mut u8, ctx: *mut u8, f: Option<DispFn>) {
+    let Some(f) = f else { return };
+    if dw_is_global_like(q) { dw_enqueue(std::time::Instant::now(), f, ctx); return; }
+    let q = &*(q as *const DwCQueue);
+    if !q.serial {
+        let b = Box::into_raw(Box::new(DwOneShot { f, ctx }));
+        dw_spawn(dw_oneshot, b as *mut c_void);
+        return;
+    }
+    {
+        let mut g = q.items.lock().unwrap();
+        g.push((f, ctx));
+        if !q.started.swap(true, Ordering::SeqCst) {
+            drop(g);
+            dw_spawn(dw_cqueue_worker, q as *const DwCQueue as *mut c_void);
+            return;
+        }
+    }
+    q.cond.notify_one();
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_sync_f(_q: *mut u8, ctx: *mut u8, f: Option<DispFn>) {
     if let Some(f) = f { f(ctx); }
 }
-#[no_mangle] pub unsafe extern "C" fn _dispatch_after_f(when: u64, _q: *mut u8, ctx: *mut u8, f: Option<extern "C" fn(*mut u8)>) {
-    if let Some(f) = f {
-        let delay = if when == u64::MAX { u64::MAX / 2 } else { when.saturating_sub(dw_mono_ns()) };
-        let at = std::time::Instant::now() + std::time::Duration::from_nanos(delay.min(u64::MAX / 4));
-        dw_enqueue(at, f, ctx);
+#[no_mangle] pub unsafe extern "C" fn _dispatch_after_f(when: u64, q: *mut u8, ctx: *mut u8, f: Option<DispFn>) {
+    let Some(f) = f else { return };
+    let delay = if when == u64::MAX { u64::MAX / 2 } else { when.saturating_sub(dw_mono_ns()) };
+    let fire_at = std::time::Instant::now() + std::time::Duration::from_nanos(delay.min(u64::MAX / 4));
+    if dw_is_global_like(q) { dw_enqueue(fire_at, f, ctx); return; }
+    // Non-global queue: a detached thread sleeps then posts to the queue.
+    struct Timed { q: *mut u8, at: std::time::Instant, f: DispFn, ctx: *mut u8 }
+    unsafe impl Send for Timed {}
+    extern "C" fn timed_tramp(p: *mut c_void) -> *mut c_void {
+        let t = unsafe { Box::from_raw(p as *mut Timed) };
+        let now = std::time::Instant::now();
+        if t.at > now { std::thread::sleep(t.at - now); }
+        unsafe { _dispatch_async_f(t.q, t.ctx, Some(t.f)); }
+        core::ptr::null_mut()
     }
+    let b = Box::into_raw(Box::new(Timed { q, at: fire_at, f, ctx }));
+    dw_spawn(timed_tramp, b as *mut c_void);
 }
 #[no_mangle] pub unsafe extern "C" fn _dispatch_time(when: u64, delta: i64) -> u64 {
     let base = if when == 0 { dw_mono_ns() } else { when };
@@ -42,19 +136,75 @@ static mut DISPATCH_TIMER_TYPE: [u8; 64] = [0; 64];
 #[no_mangle] pub unsafe extern "C" fn _dispatch_main() {}
 #[no_mangle] pub unsafe extern "C" fn _dispatch_activate(_o: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn _dispatch_release(_o: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn _dispatch_set_context(_o: *mut u8, _ctx: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn _dispatch_source_create(_ty: *mut u8, _h: usize, _mask: usize, _q: *mut u8) -> *mut u8 {
-    return &raw mut DISPATCH_TIMER_TYPE as *mut u8;
-}
-#[no_mangle] pub unsafe extern "C" fn _dispatch_source_set_event_handler_f(_s: *mut u8, _h: Option<extern "C" fn(*mut u8)>) {}
-#[no_mangle] pub unsafe extern "C" fn _dispatch_source_set_timer(_s: *mut u8, _start: u64, _interval: u64, _leeway: u64) {}
 #[no_mangle] pub unsafe extern "C" fn _dispatch_assert_queue_v2(_q: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn _dispatch_walltime(_when: *mut u8, _delta: i64) -> u64 { return 0; }
-#[no_mangle] pub unsafe extern "C" fn _dispatch_queue_create(_label: *const u8, _attr: *mut u8) -> *mut u8 {
-    return &raw mut DISPATCH_MAIN_Q as *mut u8;
-}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_walltime(_when: *mut u8, _delta: i64) -> u64 { return dw_wall_ns(); }
 #[export_name = "_dispatch_assert_queue$V2"]
 pub unsafe extern "C" fn _dispatch_assert_queue_v2_b(_q: *mut u8) {}
+
+// ---- dispatch_source (timer) ------------------------------------------
+struct DwSource {
+    q: *mut u8,
+    handler: Option<DispFn>,
+    start: u64,       // monotonic ns
+    interval: u64,    // ns; 0 = one-shot
+    cancelled: std::sync::atomic::AtomicBool,
+    context: *mut u8,
+}
+unsafe impl Send for DwSource {}
+unsafe impl Sync for DwSource {}
+
+extern "C" fn dw_source_timer_thread(p: *mut c_void) -> *mut c_void {
+    let s = unsafe { &*(p as *const DwSource) };
+    let mut next = s.start;
+    loop {
+        let now = unsafe { dw_mono_ns() };
+        if s.cancelled.load(Ordering::SeqCst) { break; }
+        if next > now { std::thread::sleep(std::time::Duration::from_nanos((next - now).min(1_000_000_000))); continue; }
+        if let Some(h) = s.handler { unsafe { _dispatch_async_f(s.q, s.context, Some(h)); } }
+        if s.interval == 0 { break; }
+        next = next.saturating_add(s.interval);
+    }
+    core::ptr::null_mut()
+}
+
+#[no_mangle] pub unsafe extern "C" fn _dispatch_source_create(_ty: *mut u8, _h: usize, _mask: usize, q: *mut u8) -> *mut u8 {
+    let s = Box::new(DwSource {
+        q,
+        handler: None,
+        start: 0,
+        interval: 0,
+        cancelled: std::sync::atomic::AtomicBool::new(false),
+        context: core::ptr::null_mut(),
+    });
+    Box::into_raw(s) as *mut u8
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_source_set_event_handler_f(s: *mut u8, h: Option<DispFn>) {
+    if s.is_null() { return; }
+    (*(s as *mut DwSource)).handler = h;
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_source_set_timer(s: *mut u8, start: u64, interval: u64, _leeway: u64) {
+    if s.is_null() { return; }
+    let src = &mut *(s as *mut DwSource);
+    src.start = start;
+    src.interval = interval;
+    dw_spawn(dw_source_timer_thread, s as *mut c_void);
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_source_cancel(s: *mut u8) {
+    if s.is_null() { return; }
+    (*(s as *mut DwSource)).cancelled.store(true, Ordering::SeqCst);
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_set_context(o: *mut u8, ctx: *mut u8) {
+    if o.is_null() { return; }
+    let _ = ctx;
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_source_set_timer_context(s: *mut u8, ctx: *mut u8) {
+    if s.is_null() { return; }
+    (*(s as *mut DwSource)).context = ctx;
+}
+#[no_mangle] pub unsafe extern "C" fn _dispatch_source_set_event_handler_context(s: *mut u8, ctx: *mut u8) {
+    if s.is_null() { return; }
+    (*(s as *mut DwSource)).context = ctx;
+}
 
 // ---- cooperative dispatch queue + monotonic/wall clock (swift/Dispatch) ----
 // A single-threaded, deterministic scheduler shared by the host backend and
@@ -389,6 +539,11 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_dispatch_queue_create", _dispatch_queue_create as *const () as usize),
         ("__dispatch_main_q", &raw mut DISPATCH_MAIN_Q as *const () as usize),
         ("__dispatch_source_type_timer", &raw mut DISPATCH_TIMER_TYPE as *const () as usize),
+        ("__dispatch_queue_attr_concurrent", &raw mut DISPATCH_QUEUE_ATTR_CONCURRENT as *const () as usize),
+        ("_dispatch_source_cancel", _dispatch_source_cancel as *const () as usize),
+        ("_dispatch_set_context", _dispatch_set_context as *const () as usize),
+        ("_dispatch_source_set_timer_context", _dispatch_source_set_timer_context as *const () as usize),
+        ("_dispatch_source_set_event_handler_context", _dispatch_source_set_event_handler_context as *const () as usize),
         ("_pthread_main_np", _pthread_main_np as *const () as usize),
         ("_voucher_adopt", _voucher_adopt as *const () as usize),
         ("_voucher_copy", _voucher_copy as *const () as usize),
