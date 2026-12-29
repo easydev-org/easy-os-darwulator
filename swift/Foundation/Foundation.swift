@@ -2086,23 +2086,58 @@ public func dw_foundation_timer_fire(_ timer: UnsafeMutableRawPointer?, _ info: 
 // UserDefaults: XML-plist backed key/value store (persisted to a file).
 @objc(NSUserDefaults)
 public class NSUserDefaults: NSObject {
-    private static let _standard: NSUserDefaults? = NSUserDefaults()
+    private static let _standard: NSUserDefaults? = NSUserDefaults(persistent: true)
     var values: NSDictionary = NSDictionary()
+    /// Only the standard defaults are backed by the on-disk plist; a bare
+    /// `NSUserDefaults()` is an empty instance for tests that construct one.
+    var persistent: Bool = false
 
     @objc public override init() {
         super.init()
         values = NSDictionary()
     }
+    init(persistent: Bool) {
+        super.init()
+        values = NSDictionary()
+        self.persistent = persistent
+        if persistent { _loadPersisted() }
+    }
 
     @objc public class func standardUserDefaults() -> NSUserDefaults { return _standard! }
     @objc public class func standard() -> NSUserDefaults { return _standard! }
+    @objc public class func resetStandardUserDefaults() {
+        let d = _standard!
+        d.values = NSDictionary()
+        let _ = d.synchronize()   // rewrite the file empty
+    }
+    /// Persistent defaults file: $DW_DEFAULTS_PATH or ~/Library/Preferences/darwulator.plist.
+    @objc public func _defaultsPath() -> String {
+        if let p = dw_getenv_c("DW_DEFAULTS_PATH") { return String(cString: p) }
+        if let h = dw_getenv_c("HOME") {
+            let dir = String(cString: h) + "/Library/Preferences"
+            _ = dir.withCString { dw_fs_mkdir($0, 1) }
+            return dir + "/darwulator.plist"
+        }
+        return "/tmp/darwulator.plist"
+    }
+    @objc public func _loadPersisted() {
+        if !persistent { return }
+        let p = _defaultsPath()
+        if dw_fs_exists(p) != 0 { _ = loadFromPath(p) }
+    }
+    @objc public func _persist() {
+        if !persistent { return }
+        let p = _defaultsPath()
+        let _ = synchronizeToPath(p)
+    }
 
-    @objc public func setString(_ key: NSString, _ value: NSString) { values.setObject(value, forKey: key) }
+    @objc public func setString(_ key: NSString, _ value: NSString) { values.setObject(value, forKey: key); _persist() }
     @objc public func setInteger(_ key: NSString, _ value: Int64) {
         var buf = [CChar](repeating: 0, count: 32)
         let s = String(value)
         _ = s.withCString { cs in dw_memcpy(UnsafeMutableRawPointer(mutating: buf), cs, s.utf8.count + 1) }
         values.setObject(NSString(utf8String: buf), forKey: key)
+        _persist()
     }
     @objc public func string(_ key: NSString) -> NSString? {
         // Only return NSString values (never other object types).
@@ -2113,7 +2148,7 @@ public class NSUserDefaults: NSObject {
     @objc public func integer(_ key: NSString) -> Int64 {
         return dw_foundation_json_dict_strfield(values.cfValue(), key.utf8String)
     }
-    @objc public func removeObject(_ key: NSString) { values.removeObjectForKey(key) }
+    @objc public func removeObject(_ key: NSString) { values.removeObjectForKey(key); _persist() }
 
     /// Persist the defaults dictionary as an XML property list at `path`.
     @objc public func synchronizeToPath(_ path: UnsafePointer<CChar>?) -> Int32 {
@@ -2144,7 +2179,7 @@ public class NSUserDefaults: NSObject {
         return 0
     }
 
-    @objc public func synchronize() -> Int32 { return 1 }
+    @objc public func synchronize() -> Int32 { _persist(); return 1 }
 }
 
 // File handle: simple slice over an in-memory NSData (base-linux: host fs).
@@ -8668,6 +8703,7 @@ extension NSUserDefaults {
     @objc public func objectForKey(_ key: NSString) -> NSObject? { return values.objectForKey(key) }
     @objc public func setObject(_ v: NSObject?, forKey key: NSString) {
         if let v { values.setObject(v, forKey: key) } else { values.removeObjectForKey(key) }
+        _persist()
     }
     @objc public func registerDefaults(_ d: NSDictionary) {
         let keys = d.allKeysArray()
@@ -8689,6 +8725,7 @@ extension NSUserDefaults {
     }
     @objc public func setBool(_ v: Int32, forKey key: NSString) {
         values.setNumber(key, NSNumber(int64: v != 0 ? 1 : 0))
+        _persist()
     }
     @objc public func doubleForKey(_ key: NSString) -> Double {
         if let n = values.numberForKey(key) { return n.doubleValue }
@@ -8697,11 +8734,22 @@ extension NSUserDefaults {
     }
     @objc public func setDouble(_ v: Double, forKey key: NSString) {
         values.setNumber(key, NSNumber(double: v))
+        _persist()
     }
     @objc public func dictionaryRepresentation() -> NSDictionary {
         let d = NSMutableDictionary()
         d.addEntriesFromDictionary(values)
         return d
+    }
+    // ObjC-selector-named setters (SDK signatures: setInteger:forKey: etc.)
+    @objc(setInteger:forKey:) public func setIntegerObjC(_ v: Int, forKey key: NSString) {
+        values.setNumber(key, NSNumber(int64: Int64(v))); _persist()
+    }
+    @objc(setFloat:forKey:) public func setFloatObjC(_ v: Float, forKey key: NSString) {
+        values.setNumber(key, NSNumber(double: Double(v))); _persist()
+    }
+    @objc(removeObjectForKey:) public func removeObjectForKeyObjC(_ key: NSString) {
+        values.removeObjectForKey(key); _persist()
     }
 }
 

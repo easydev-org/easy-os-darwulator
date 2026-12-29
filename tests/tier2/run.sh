@@ -43,6 +43,7 @@ build_mm() {
 
 build_c "$HERE/clients/keychain.c" "$HERE/keychain.macho" -framework Security -framework Foundation
 build_c "$HERE/clients/dispatch_c.c" "$HERE/dispatch_c.macho"
+build_m "$HERE/clients/defaults.m" "$HERE/defaults.macho" -framework Foundation
 build_c "$HERE/clients/imageio.c" "$HERE/imageio.macho" -framework ImageIO -framework CoreGraphics -framework Foundation
 build_c "$HERE/clients/cfnetwork.c" "$HERE/cfnetwork.macho" -framework CFNetwork -framework Foundation
 build_m "$HERE/clients/avfoundation.m" "$HERE/avfoundation.macho" -framework Foundation -framework AVFoundation
@@ -61,6 +62,14 @@ expect() {  # name output pattern
 
 out="$(run "$HERE/dispatch_c.macho")"
 expect dispatch_c "$out" "serial_fifo=1 offmain=1 conc_early=1 conc_finished=1 timer=1"
+
+# NSUserDefaults: write in one process, read back in a fresh process.
+UD_PLIST="${TMPDIR:-/tmp}/dw_tier2_defaults.plist"
+rm -f "$UD_PLIST"
+out="$(DW_DEFAULTS_PATH="$UD_PLIST" DW_UD_MODE=write run "$HERE/defaults.macho")"
+expect defaults "$out" "saved=value1 42 1 sync=1"
+out="$(DW_DEFAULTS_PATH="$UD_PLIST" DW_UD_MODE=read run "$HERE/defaults.macho")"
+expect defaults "$out" "loaded=value1 42 1"
 
 out="$(run "$HERE/keychain.macho")"
 expect keychain "$out" "add=0"
