@@ -97,3 +97,17 @@ public func _fpfInitLocale(_ locale: Locale) -> FloatingPointFormatStyle {
     c.localeIdentifier = locale.identifier
     return c
 }
+
+// ---- KVO observe(_:options:changeHandler:) (KeyValueObserving) ----
+// Apple's NSObject conforms to _KeyValueCodingAndObserving, whose protocol
+// extension provides observe(_:options:changeHandler:) returning
+// NSKeyValueObservation (Sparkle binds its generic symbol).
+public protocol _KeyValueCodingAndObserving {}
+extension NSObject: _KeyValueCodingAndObserving {}
+extension _KeyValueCodingAndObserving {
+    public func observe<Value>(_ keyPath: KeyPath<Self, Value>, options: NSKeyValueObservingOptions = [], changeHandler: @escaping (Self, NSKeyValueObservedChange<Value>) -> Void) -> NSKeyValueObservation {
+        return NSKeyValueObservation()
+    }
+}
+
+extension URL: CustomStringConvertible {}

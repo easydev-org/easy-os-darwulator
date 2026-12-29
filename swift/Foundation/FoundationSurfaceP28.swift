@@ -16541,7 +16541,7 @@ public extension URL {
     public var debugDescription: String { get { fatalError() } }
     public mutating func deleteLastPathComponent() { fatalError() }
     public mutating func deletePathExtension() { fatalError() }
-    public var description: String { get { fatalError() } }
+    public var description: String { return absoluteString }
     public static var desktopDirectory: URL { fatalError() }
     public static var documentsDirectory: URL { fatalError() }
     public static var downloadsDirectory: URL { fatalError() }
