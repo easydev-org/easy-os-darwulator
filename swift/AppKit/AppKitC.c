@@ -47,10 +47,16 @@ void NSDrawThreePartImage(CGRect rect, void *img1, void *img2, void *img3, int v
     (void)rect; (void)img1; (void)img2; (void)img3; (void)vertical; (void)op; (void)hints;
 }
 
+// NOTE: Swift methods on x86_64 take `self` in %r13, not %rdi, so a plain C
+// call `run(app)` would hand the method a garbage self.  Dispatch through
+// objc_msgSend instead (NSApplication is exposed as an ObjC class).
+extern void *objc_msgSend(void *obj, const char *sel, ...);
+extern const char *sel_registerName(const char *name);
+
 int NSApplicationMain(int argc, char **argv) {
     (void)argc; (void)argv;
     void *app = dw_appkit_shared_application();
-    if (app) dw_appkit_run(app);
+    if (app) objc_msgSend(app, sel_registerName("run"));
     return 0;
 }
 
