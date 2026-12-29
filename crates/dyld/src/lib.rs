@@ -637,11 +637,17 @@ fn load_dylibs_inner(
             let slide = lib.slide;
             let host_syms = collect_host_symbols(h, &file, &macho)?;
             let res = |name: &str| -> Option<u64> {
-                if let Some(&a) = host_syms.get(name) { return Some(a); }
-                if let Some(&a) = combined.get(name) { return Some(a); }
-                if let Some(rest) = name.strip_prefix('_') {
-                    if let Some(&a) = host_syms.get(rest) { return Some(a); }
-                    if let Some(&a) = combined.get(rest) { return Some(a); }
+                // Swift dynamic-thunk symbols (`...Tj`) alias the eager function
+                // implementation `...F` (same ABI for direct calls).
+                let alt = sw_thunk_alias(name);
+                let names: [&str; 2] = [name, alt.as_deref().unwrap_or(name)];
+                for n in names {
+                    if let Some(&a) = host_syms.get(n) { return Some(a); }
+                    if let Some(&a) = combined.get(n) { return Some(a); }
+                    if let Some(rest) = n.strip_prefix('_') {
+                        if let Some(&a) = host_syms.get(rest) { return Some(a); }
+                        if let Some(&a) = combined.get(rest) { return Some(a); }
+                    }
                 }
                 None
             };
@@ -652,6 +658,20 @@ fn load_dylibs_inner(
         }
     }
     Ok(libs)
+}
+
+/// Swift dynamic-thunk symbols end in `Tj` (`...FTj`): the eager implementation
+/// is the same mangled name with `Tj` replaced by `F` (or just dropped).
+fn sw_thunk_alias(name: &str) -> Option<String> {
+    let base = name.strip_suffix("Tj")?;
+    // `...FTj` strips to `...F` already; `...XTj` becomes `...XF`.
+    // Method/property thunks keep the accessor suffix (vg/vs/vM/...).
+    if base.ends_with('F') || base.ends_with("vg") || base.ends_with("vs") || base.ends_with("vM")
+        || base.ends_with("Ma") || base.ends_with("Mn") || base.ends_with("N") {
+        Some(base.to_string())
+    } else {
+        Some(format!("{base}F"))
+    }
 }
 
 /// Pre-resolve every imported symbol name of an image against the host so we
@@ -688,11 +708,15 @@ fn load_exec_inner(h: &mut dyn Host, file: &[u8], libs: &[Lib]) -> Result<Lib, S
     }
     let host_syms = collect_host_symbols(h, file, &m)?;
     let res = |name: &str| -> Option<u64> {
-        if let Some(&a) = host_syms.get(name) { return Some(a); }
-        if let Some(&a) = combined.get(name) { return Some(a); }
-        if let Some(rest) = name.strip_prefix('_') {
-            if let Some(&a) = host_syms.get(rest) { return Some(a); }
-            if let Some(&a) = combined.get(rest) { return Some(a); }
+        let alt = sw_thunk_alias(name);
+        let names: [&str; 2] = [name, alt.as_deref().unwrap_or(name)];
+        for n in names {
+            if let Some(&a) = host_syms.get(n) { return Some(a); }
+            if let Some(&a) = combined.get(n) { return Some(a); }
+            if let Some(rest) = n.strip_prefix('_') {
+                if let Some(&a) = host_syms.get(rest) { return Some(a); }
+                if let Some(&a) = combined.get(rest) { return Some(a); }
+            }
         }
         None
     };
