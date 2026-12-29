@@ -140,3 +140,9 @@ _$s10Foundation6LocaleV8LanguageV19lineLayoutDirectionSo08NSLocalecE0Vvg = _$s10
 // P40: String(contentsOf:encoding:) where the URL argument is __shared (h_).
 .globl _$sSS10FoundationE10contentsOf8encodingSSAA3URLVh_SSAAE8EncodingVtKcfC
 _$sSS10FoundationE10contentsOf8encodingSSAA3URLVh_SSAAE8EncodingVtKcfC = _$sSS10FoundationE10contentsOf8encodingSSAA3URLV_SSAAE8EncodingVtKcfC
+
+// P40: NSNotificationCenter.Publisher conformance to Combine.Publisher:
+// Apple-SDK clients bind the non-retroactive spelling `AdCMc`/`AdCMn`;
+// ours is emitted as `AdAMc` (retroactive conformance via Foundation module).
+.globl _$sSo20NSNotificationCenterC10FoundationE9PublisherV7CombineAdCMc
+_$sSo20NSNotificationCenterC10FoundationE9PublisherV7CombineAdCMc = _$s10Foundation18NotificationCenterC9PublisherV7CombineAdAMc

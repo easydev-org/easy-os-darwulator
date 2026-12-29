@@ -193,3 +193,21 @@ extension Int: _FormatSpecifiable {
     public typealias _FormatOutput = String
     public var _specifier: String { return "%lld" }
 }
+
+// ---- NSNotificationCenter.Publisher (Apple binds So20NSNotificationCenterC...)
+// Apple's NSNotificationCenter is the ObjC class name (So20...) while our
+// NotificationCenter is the Swift name (AA); export the ObjC-module spellings.
+@_silgen_name("$sSo20NSNotificationCenterC10FoundationE9PublisherVMa")
+public func _dwNCPublisherMa() -> Int { return 0 }
+@_silgen_name("$sSo20NSNotificationCenterC10FoundationE9PublisherVMn")
+public func _dwNCPublisherMn() -> Int { return 0 }
+@_silgen_name("$sSo20NSNotificationCenterC10FoundationE9publisher3for6objectAbCE9PublisherVSo0A4Namea_yXlSgtF")
+public func _dwNCPublisherFor(_ nc: NotificationCenter, _ name: NSNotification.Name, _ object: AnyObject?) -> NotificationCenter.Publisher {
+    return NotificationCenter.Publisher()
+}
+
+// NSNumber(integerLiteral:) and other Apple-ABI NSNumber bridges
+@_silgen_name("$sSo8NSNumberC10FoundationE14integerLiteralABSi_tcfC")
+public func _dwNSNumberIntLiteral(_ v: Int) -> NSNumber {
+    return NSNumber(int64: Int64(v))
+}

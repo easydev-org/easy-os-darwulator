@@ -738469,6 +738469,127 @@
         "funcSelfKind": "NonMutating"
       },
       {
+        "kind": "Function",
+        "name": "_dwNCPublisherMa",
+        "printedName": "_dwNCPublisherMa()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation16_dwNCPublisherMaSiyF",
+        "mangledName": "$sSo20NSNotificationCenterC10FoundationE9PublisherVMa",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName",
+          "RawDocComment"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwNCPublisherMn",
+        "printedName": "_dwNCPublisherMn()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation16_dwNCPublisherMnSiyF",
+        "mangledName": "$sSo20NSNotificationCenterC10FoundationE9PublisherVMn",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwNCPublisherFor",
+        "printedName": "_dwNCPublisherFor(_:_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Publisher",
+            "printedName": "Foundation.NotificationCenter.Publisher",
+            "usr": "s:10Foundation18NotificationCenterC9PublisherV"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "NotificationCenter",
+            "printedName": "Foundation.NotificationCenter",
+            "usr": "c:@M@Foundation@objc(cs)NotificationCenter"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Name",
+            "printedName": "Foundation.NSNotification.Name",
+            "usr": "s:10Foundation14NSNotificationC4NameV"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "AnyObject?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "ProtocolComposition",
+                "printedName": "AnyObject"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation17_dwNCPublisherForyAA18NotificationCenterC9PublisherVAD_AA14NSNotificationC4NameVyXlSgtF",
+        "mangledName": "$sSo20NSNotificationCenterC10FoundationE9publisher3for6objectAbCE9PublisherVSo0A4Namea_yXlSgtF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwNSNumberIntLiteral",
+        "printedName": "_dwNSNumberIntLiteral(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "NSNumber",
+            "printedName": "Foundation.NSNumber",
+            "usr": "c:@M@Foundation@objc(cs)NSNumber"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation21_dwNSNumberIntLiteralyAA0C0CSiF",
+        "mangledName": "$sSo8NSNumberC10FoundationE14integerLiteralABSi_tcfC",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName",
+          "RawDocComment"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
         "kind": "TypeDecl",
         "name": "NSObject",
         "printedName": "NSObject",
