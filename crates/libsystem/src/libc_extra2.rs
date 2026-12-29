@@ -561,6 +561,29 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_umask", _umask as *const () as usize),
         ("_getattrlist", _getattrlist as *const () as usize),
         ("_getattrlistbulk", _getattrlistbulk as *const () as usize),
+        ("_dlclose", _dlclose as *const () as usize),
+        ("_clock", _clock as *const () as usize),
+        ("_copyfile_state_get", _copyfile_state_get as *const () as usize),
+        ("_fclonefileat", _fclonefileat as *const () as usize),
+        ("_freopen", _freopen as *const () as usize),
+        ("_fsetattrlist", _fsetattrlist as *const () as usize),
+        ("_getsid", _getsid as *const () as usize),
+        ("_if_nametoindex", _if_nametoindex as *const () as usize),
+        ("_localeconv", _localeconv as *const () as usize),
+        ("_mkstemp", _mkstemp as *const () as usize),
+        ("_mlock", _mlock as *const () as usize),
+        ("_munlock", _munlock as *const () as usize),
+        ("_pclose", _pclose as *const () as usize),
+        ("_popen", _popen as *const () as usize),
+        ("_proc_pidinfo", _proc_pidinfo as *const () as usize),
+        ("_setvbuf", _setvbuf as *const () as usize),
+        ("_shm_open", _shm_open as *const () as usize),
+        ("_shm_unlink", _shm_unlink as *const () as usize),
+        ("_strcoll", _strcoll as *const () as usize),
+        ("_strpbrk", _strpbrk as *const () as usize),
+        ("_system", _system as *const () as usize),
+        ("_tmpfile", _tmpfile as *const () as usize),
+        ("___srget", ___srget as *const () as usize),
     ]
 }
 
@@ -635,6 +658,82 @@ static mut IMG_COUNT: usize = 0;
 }
 #[no_mangle] pub unsafe extern "C" fn _close_nocancel(fd: i32) -> i32 { close(fd) }
 #[no_mangle] pub unsafe extern "C" fn __exit(code: i32) -> ! { crate::_exit(code) }
+
+// ---- fifth-wave corpus symbols (yazi) -------------------------------------
+#[no_mangle] pub unsafe extern "C" fn _dlclose(_h: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _clock() -> i64 {
+    extern "C" { fn clock() -> i64; }
+    clock()
+}
+#[no_mangle] pub unsafe extern "C" fn _copyfile_state_get(_st: *mut u8, _key: u32, _dst: *mut c_void) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _fclonefileat(_src: i32, _dst: i32, _path: *const u8, _flags: u32) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _freopen(path: *const u8, mode: *const u8, stream: *mut u8) -> *mut u8 {
+    extern "C" { fn freopen(path: *const u8, mode: *const u8, stream: *mut u8) -> *mut u8; }
+    freopen(crate::tmp_redirect::map_cstr(path), mode, stream)
+}
+#[no_mangle] pub unsafe extern "C" fn _fsetattrlist(_fd: i32, _a: *mut u8, _v: *mut u8, _l: usize, _o: u32) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _getsid(pid: i32) -> i32 {
+    extern "C" { fn getsid(pid: i32) -> i32; }
+    getsid(pid)
+}
+#[no_mangle] pub unsafe extern "C" fn _if_nametoindex(name: *const u8) -> u32 {
+    extern "C" { fn if_nametoindex(name: *const u8) -> u32; }
+    if_nametoindex(name)
+}
+#[no_mangle] pub unsafe extern "C" fn _localeconv() -> *mut u8 {
+    extern "C" { fn localeconv() -> *mut u8; }
+    localeconv()
+}
+#[no_mangle] pub unsafe extern "C" fn _mkstemp(t: *mut u8) -> i32 {
+    extern "C" { fn mkstemp(t: *mut u8) -> i32; }
+    mkstemp(t)
+}
+#[no_mangle] pub unsafe extern "C" fn _mlock(addr: *mut c_void, len: usize) -> i32 {
+    extern "C" { fn mlock(addr: *mut c_void, len: usize) -> i32; }
+    mlock(addr, len)
+}
+#[no_mangle] pub unsafe extern "C" fn _munlock(addr: *mut c_void, len: usize) -> i32 {
+    extern "C" { fn munlock(addr: *mut c_void, len: usize) -> i32; }
+    munlock(addr, len)
+}
+#[no_mangle] pub unsafe extern "C" fn _pclose(stream: *mut u8) -> i32 {
+    extern "C" { fn pclose(stream: *mut u8) -> i32; }
+    pclose(stream)
+}
+#[no_mangle] pub unsafe extern "C" fn _popen(cmd: *const u8, mode: *const u8) -> *mut u8 {
+    extern "C" { fn popen(cmd: *const u8, mode: *const u8) -> *mut u8; }
+    popen(cmd, mode)
+}
+#[no_mangle] pub unsafe extern "C" fn _proc_pidinfo(_pid: i32, _flavor: i32, _arg: u64, _buf: *mut u8, _sz: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _setvbuf(stream: *mut u8, buf: *mut u8, mode: i32, sz: usize) -> i32 {
+    extern "C" { fn setvbuf(stream: *mut u8, buf: *mut u8, mode: i32, sz: usize) -> i32; }
+    setvbuf(stream, buf, mode, sz)
+}
+#[no_mangle] pub unsafe extern "C" fn _shm_open(name: *const u8, flags: i32, mode: u32) -> i32 {
+    extern "C" { fn shm_open(name: *const u8, flags: i32, mode: u32) -> i32; }
+    shm_open(name, flags, mode)
+}
+#[no_mangle] pub unsafe extern "C" fn _shm_unlink(name: *const u8) -> i32 {
+    extern "C" { fn shm_unlink(name: *const u8) -> i32; }
+    shm_unlink(name)
+}
+#[no_mangle] pub unsafe extern "C" fn _strcoll(a: *const u8, b: *const u8) -> i32 {
+    extern "C" { fn strcoll(a: *const u8, b: *const u8) -> i32; }
+    strcoll(a, b)
+}
+#[no_mangle] pub unsafe extern "C" fn _strpbrk(s: *const u8, accept: *const u8) -> *mut u8 {
+    extern "C" { fn strpbrk(s: *const u8, accept: *const u8) -> *mut u8; }
+    strpbrk(s, accept)
+}
+#[no_mangle] pub unsafe extern "C" fn _system(cmd: *const u8) -> i32 {
+    extern "C" { fn system(cmd: *const u8) -> i32; }
+    system(cmd)
+}
+#[no_mangle] pub unsafe extern "C" fn _tmpfile() -> *mut u8 {
+    extern "C" { fn tmpfile() -> *mut u8; }
+    tmpfile()
+}
+#[no_mangle] pub unsafe extern "C" fn ___srget(_stream: *mut u8) -> i32 { -1 }
 
 // ---- fourth-wave corpus symbols (fzf/jaq/dua) -----------------------------
 #[no_mangle] pub unsafe extern "C" fn _getpgid(pid: i32) -> i32 {

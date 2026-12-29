@@ -104,4 +104,10 @@ check jaq-field "$(echo '{"a":1}' | timeout 10 $RT "$HERE/bin/jaq" '.a' 2>/dev/n
 check dua-version "$(timeout 10 $RT "$HERE/bin/dua" --version 2>/dev/null)" "dua 3.2.0"
 check dua-help "$(timeout 10 $RT "$HERE/bin/dua" --help 2>/dev/null | grep -c -- '--format')" "1"
 
+# ---- fifth wave: lazydocker / tailspin ----
+check lazydocker-version "$(timeout 10 $RT "$HERE/bin/lazydocker" --version 2>/dev/null | head -1)" "Version: 0.25.2"
+printf '2026-01-01 INFO hello world\n' > "$TMP/app.log"
+check tspin-version "$(timeout 10 $RT "$HERE/bin/tspin" --version 2>/dev/null)" "tspin 7.0.0"
+check tspin-highlight "$(timeout 10 $RT "$HERE/bin/tspin" < "$TMP/app.log" 2>/dev/null | sed "s/\x1b\[[0-9;]*m//g" | grep -c "INFO hello world")" "1"
+
 if [ "$fail" = 0 ]; then echo "CORPUS_REAL_PASS"; else echo "CORPUS_REAL_FAIL"; exit 1; fi

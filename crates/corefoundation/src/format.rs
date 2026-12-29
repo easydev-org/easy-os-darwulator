@@ -226,6 +226,30 @@ fn normalize_path(p: &[u8]) -> Vec<u8> {
     true
 }
 
+/// CFURLCreateFilePathURL(alloc, url, error) -> CFURL (file URL from path)
+#[no_mangle] pub extern "C" fn CFURLCreateFilePathURL(_alloc: *const c_void, url: *const c_void, _err: *mut *mut c_void) -> *mut c_void {
+    let Some(o) = (unsafe { obj_of(url) }) else { return std::ptr::null_mut(); };
+    if let Obj::Url(u) = &o.obj {
+        let mut b = u.bytes.clone();
+        if !b.starts_with(b"file://") && !b.starts_with(b"/") { b.insert(0, b'/'); }
+        return crate::alloc_typed(URL_TYPE_ID, Obj::Url(Url { bytes: b, is_file: true, is_directory: u.is_directory }));
+    }
+    std::ptr::null_mut()
+}
+#[no_mangle] pub extern "C" fn CFURLCreateFileReferenceURL(_alloc: *const c_void, url: *const c_void, _err: *mut *mut c_void) -> *mut c_void {
+    CFURLCreateFilePathURL(_alloc, url, _err)
+}
+/// CFURLResourceIsReachable(url, error): 1 when the file path exists.
+#[no_mangle] pub extern "C" fn CFURLResourceIsReachable(url: *const c_void, _err: *mut *mut c_void) -> u8 {
+    let Some(o) = (unsafe { obj_of(url) }) else { return 0; };
+    if let Obj::Url(u) = &o.obj {
+        let st = String::from_utf8_lossy(&u.bytes);
+        let p = st.strip_prefix("file://").unwrap_or(&st);
+        if std::path::Path::new(p).exists() { return 1; }
+    }
+    0
+}
+
 /// CFURLCopyLastPathComponent(url) -> CFString
 #[no_mangle] pub extern "C" fn CFURLCopyLastPathComponent(url: *const c_void) -> *mut c_void {
     let Some(u) = url_of(url) else { return std::ptr::null_mut(); };
@@ -456,6 +480,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         CFURLCopyQueryString, CFURLCopyFragment, CFURLCreateCopyDeletingLastPathComponent,
         CFURLCreateCopyAppendingPathExtension, CFURLCreateCopyDeletingPathExtension,
         CFURLCopyPathComponents, CFURLCopyResolvedFileSystemPath,
+        CFURLCreateFilePathURL, CFURLCreateFileReferenceURL, CFURLResourceIsReachable,
     );
     t
 }

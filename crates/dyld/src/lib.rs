@@ -138,6 +138,7 @@ pub fn framework_alias(name: &str) -> Option<&'static str> {
         ("SystemConfiguration.framework", "libSystemConfiguration.dylib"),
         ("IOKit.framework", "libIOKit.dylib"),
         ("CoreServices.framework", "libCoreServices.dylib"),
+        ("DiskArbitration.framework", "libDiskArbitration.dylib"),
         ("Network.framework", "libNetwork.dylib"),
         ("AVFoundation.framework", "libAVFoundation.dylib"),
         ("AVFAudio.framework", "libAVFAudio.dylib"),

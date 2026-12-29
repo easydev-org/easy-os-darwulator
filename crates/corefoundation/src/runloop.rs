@@ -347,7 +347,11 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         CFNotificationCenterPostNotificationWithOptions,
         dw_cf_add_timer, dw_cf_loop_timer_count,
     );
+    t.push(("_CFRunLoopIsWaiting", CFRunLoopIsWaiting as *const () as usize));
     t.push(("_kCFRunLoopDefaultMode", &raw const kCFRunLoopDefaultMode as *const () as usize));
     t.push(("_kCFRunLoopCommonModes", &raw const kCFRunLoopCommonModes as *const () as usize));
     t
 }
+
+/// CFRunLoopIsWaiting(rl): we never block inside CFRunLoopRun, so report false.
+#[no_mangle] pub extern "C" fn CFRunLoopIsWaiting(_rl: *const c_void) -> u8 { 0 }

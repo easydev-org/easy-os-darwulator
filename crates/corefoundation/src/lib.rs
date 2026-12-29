@@ -296,6 +296,27 @@ fn str_bytes(p: *const c_void) -> Option<Vec<u8>> {
     }
 }
 
+#[no_mangle] pub extern "C" fn CFArrayInsertValueAtIndex(a: *const c_void, idx: isize, v: *const c_void) {
+    if let Some(m) = unsafe { (a as *mut CfObj).as_mut() } {
+        if let Obj::Array { items } = &mut m.obj {
+            let at = if idx < 0 { 0 } else if (idx as usize) > items.len() { items.len() } else { idx as usize };
+            if is_cfobject(v) { CFRetain(v); }
+            items.insert(at, v);
+        }
+    }
+}
+
+#[no_mangle] pub extern "C" fn CFArrayRemoveValueAtIndex(a: *const c_void, idx: isize) {
+    if let Some(m) = unsafe { (a as *mut CfObj).as_mut() } {
+        if let Obj::Array { items } = &mut m.obj {
+            if idx >= 0 && (idx as usize) < items.len() {
+                let v = items.remove(idx as usize);
+                if is_cfobject(v) { CFRelease(v); }
+            }
+        }
+    }
+}
+
 #[no_mangle] pub extern "C" fn CFArrayExchangeValuesAtIndices(a: *const c_void, i: isize, j: isize) {
     if let Some(m) = unsafe { (a as *mut CfObj).as_mut() } {
         if let Obj::Array { items } = &mut m.obj {
@@ -341,6 +362,11 @@ fn dict_find(o: &CfObj, key: *const c_void) -> Option<usize> {
 }
 
 fn cstr_key(p: *const c_void) -> Option<Vec<u8>> { str_bytes(p) }
+
+#[no_mangle] pub extern "C" fn CFDictionaryGetValueIfPresent(d: *const c_void, key: *const c_void, out: *mut *const c_void) -> u8 {
+    let v = CFDictionaryGetValue(d, key);
+    if !v.is_null() { if !out.is_null() { unsafe { *out = v; } } 1 } else { 0 }
+}
 
 #[no_mangle] pub extern "C" fn CFDictionaryGetValue(d: *const c_void, key: *const c_void) -> *const c_void {
     let Some(o) = (unsafe { obj_of(d) }) else { return std::ptr::null(); };
@@ -791,6 +817,10 @@ fn utf16_len_of(utf8: &[u8]) -> usize { utf16_len(&String::from_utf8_lossy(utf8)
 
 /// kCFAllocatorNull: a non-null sentinel allocator (never freed).
 #[no_mangle] pub static kCFAllocatorNull: u64 = 0;
+/// kCFAllocatorDefault is NULL on Darwin (the default allocator).
+#[no_mangle] pub static kCFAllocatorDefault: u64 = 0;
+/// Seconds between 1970-01-01 and 2001-01-01 (CFAbsoluteTime epoch).
+#[no_mangle] pub static kCFAbsoluteTimeIntervalSince1970: f64 = 978307200.0;
 
 // ---- CFError -------------------------------------------------------------
 
@@ -868,8 +898,11 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         CFStringGetBytes, CFStringCreateExternalRepresentation, CFStringCreateWithBytesNoCopy,
         CFErrorGetTypeID, CFErrorGetCode, CFErrorCopyDescription, CFErrorGetDomain, CFErrorCreate,
         CFTimeZoneGetTypeID, CFTimeZoneCopySystem, CFTimeZoneResetSystem, CFTimeZoneGetName,
+        CFArrayInsertValueAtIndex, CFArrayRemoveValueAtIndex, CFDictionaryGetValueIfPresent,
     );
     t.push(("_kCFAllocatorNull", &raw const kCFAllocatorNull as *const () as usize));
+    t.push(("_kCFAllocatorDefault", &raw const kCFAllocatorDefault as *const () as usize));
+    t.push(("_kCFAbsoluteTimeIntervalSince1970", &raw const kCFAbsoluteTimeIntervalSince1970 as *const () as usize));
     t.push(("_kCFBooleanTrue", &raw const kCFBooleanTrue as *const () as usize));
     t.push(("_kCFBooleanFalse", &raw const kCFBooleanFalse as *const () as usize));
     t.push(("_kCFTypeDictionaryKeyCallBacks", &raw const kCFTypeDictionaryKeyCallBacks as *const () as usize));

@@ -155,6 +155,34 @@
       "level": "L2",
       "status": "pass",
       "note": "--version/--help pass; directory scanning needs a real getattrlistbulk (stubbed, returns 0 entries)"
+    },
+    {
+      "name": "lazydocker",
+      "version": "0.25.2",
+      "binary": "bin/lazydocker",
+      "source": "https://github.com/jesseduffield/lazydocker/releases/download/v0.25.2/lazydocker_0.25.2_Darwin_x86_64.tar.gz",
+      "license": "MIT",
+      "level": "L2",
+      "status": "pass"
+    },
+    {
+      "name": "tailspin",
+      "version": "7.0.0",
+      "binary": "bin/tspin",
+      "source": "https://github.com/bensadeh/tailspin/releases/download/7.0.0/tailspin-x86_64-apple-darwin.tar.gz",
+      "license": "MIT",
+      "level": "L2",
+      "status": "pass"
+    },
+    {
+      "name": "yazi",
+      "version": "26.9.1",
+      "binary": "bin/yazi",
+      "source": "https://github.com/sxyazi/yazi/releases/download/v26.9.1/yazi-x86_64-apple-darwin.zip",
+      "license": "MIT",
+      "level": "L2",
+      "status": "known-limitation",
+      "note": "loads with DiskArbitration placeholder; panics at startup: Rust tokio runtime build EINVAL (kqueue/eventfd needs real support)"
     }
   ]
 }
