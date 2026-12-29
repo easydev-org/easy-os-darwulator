@@ -185,6 +185,9 @@ public struct MeshGradient: ShapeStyle, Equatable, Sendable {
     public func body(content: EmptyModifier.Content) -> EmptyModifier.Body { fatalError() }
     public func concat<T>(_ modifier: T) -> ModifiedContent<Self, T> { return ModifiedContent(content: self, modifier: modifier) }
 }
+extension EmptyModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode { return content() }
+}
 
 @frozen public struct FillShapeView<Content: Shape, Style: ShapeStyle, Background: View>: ShapeView {
     public var shape: Content

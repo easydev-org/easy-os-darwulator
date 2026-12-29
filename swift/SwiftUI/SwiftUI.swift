@@ -743,17 +743,17 @@ public struct _VariadicView_Children: View {
         f.provider.lineAscent = asc; f.provider.lineDescent = desc
         return f
     }
-    public static let largeTitle = Font._styled(26, .regular, 29.0205, 8.6006)
-    public static let title = Font._styled(22, .regular, 25.3865, 7.5236)
-    public static let title2 = Font._styled(17, .regular, 19.3013, 5.7202)
-    public static let title3 = Font._styled(15, .regular, 16.7129, 4.9531)
-    public static let headline = Font._styled(13, .semibold, 14.1516, 4.1590)
-    public static let body = Font._styled(13, .regular, 12.5684, 2.7422)
-    public static let callout = Font._styled(12, .regular, 13.2161, 3.9167)
-    public static let subheadline = Font._styled(11, .regular, 12.3076, 3.6475)
-    public static let footnote = Font._styled(10, .regular, 11.3991, 3.3783)
-    public static let caption = Font._styled(10, .regular, 11.3991, 3.3783)
-    public static let caption2 = Font._styled(10, .medium, 11.4349, 3.3425)
+    public static let largeTitle = Font._styled(26, .regular, 29.0205, 9.0)
+    public static let title = Font._styled(22, .regular, 25.3865, 7.6)
+    public static let title2 = Font._styled(17, .regular, 19.3013, 6.7)
+    public static let title3 = Font._styled(15, .regular, 16.7129, 5.3)
+    public static let headline = Font._styled(13, .semibold, 14.1516, 4.85)
+    public static let body = Font._styled(13, .regular, 14.1246, 4.85)
+    public static let callout = Font._styled(12, .regular, 13.2161, 4.8)
+    public static let subheadline = Font._styled(11, .regular, 12.3076, 3.7)
+    public static let footnote = Font._styled(10, .regular, 11.3991, 3.6)
+    public static let caption = Font._styled(10, .regular, 11.3991, 3.6)
+    public static let caption2 = Font._styled(10, .medium, 11.4349, 3.6)
     public func weight(_ w: Weight) -> Font { var c = self; c.weight = w; return c }
     public func bold() -> Font { return weight(.bold) }
     public func italic() -> Font { var c = self; c.isItalic = true; return c }
@@ -4530,10 +4530,12 @@ func _swTextLineHeight(_ fontSize: CGFloat) -> CGFloat {
     return h < 16 ? CGFloat(_swCeilD(Double(h))) : _swRd(h)
 }
 
+var _swPlaceholderModeActive: Bool = false
+
 func _swLineHeight(_ env: _Env) -> CGFloat {
     if let a = env.lineAscent, let d = env.lineDescent {
-        let h = a + d
-        return h < 16 ? CGFloat(_swCeilD(Double(h))) : _swRd(h)
+        if _swPlaceholderModeActive { return _swRd(a + d) }
+        return CGFloat(_swCeilD(Double(a + d)))
     }
     return _swTextLineHeight(env.fontSize)
 }
@@ -4768,6 +4770,8 @@ public final class _SwiftUIRenderer {
 
     /// Measure the view's ideal (unspecified-proposal) size without drawing.
     public func measureIdeal<V: View>(_ view: V) -> CGSize {
+        _swPlaceholderModeActive = placeholderMode
+        defer { _swPlaceholderModeActive = false }
         _resetStats()
         observationInvalidated = false
         _dwStateStore.removeAll()
@@ -4782,6 +4786,8 @@ public final class _SwiftUIRenderer {
 
     /// Render a root view into a bitmap CGContext.
     public func render<V: View>(_ view: V) -> CGContext {
+        _swPlaceholderModeActive = placeholderMode
+        defer { _swPlaceholderModeActive = false }
         _resetStats()
         observationInvalidated = false
         _dwStateStore.removeAll()
@@ -5075,13 +5081,13 @@ public final class _SwiftUIRenderer {
             let label = n.children.last
             var lw: CGFloat = 0
             if let l = label { lw = _measure(l, proposed: CGSize(width: -1, height: -1), env: env).width }
-            if placeholderMode { return CGSize(width: lw + 16, height: 20) }
+            if placeholderMode { return CGSize(width: CGFloat(_swCeilD(Double(lw))) + 16, height: 20) }
             return CGSize(width: max(80, lw + 24), height: 32)
         case "Button":
             let label = n.children.first
             var ls = CGSize(width: 60, height: 20)
             if let l = label { ls = _measure(l, proposed: CGSize(width: -1, height: -1), env: env) }
-            if placeholderMode { return CGSize(width: ls.width + 16, height: max(20, ls.height)) }
+            if placeholderMode { return CGSize(width: CGFloat(_swCeilD(Double(ls.width))) + 16, height: max(20, ls.height)) }
             return CGSize(width: max(80, ls.width + 24), height: max(32, ls.height + 12))
         case "Toggle":
             let label = n.children.first
@@ -5828,7 +5834,7 @@ public final class _SwiftUIRenderer {
             stats.buttons.append(title)
             if placeholderMode {
                 let lw = _measure(label, proposed: CGSize(width: -1, height: -1), env: env).width
-                _swDrawPlaceholder(ctx, in: rect, natural: CGSize(width: lw + 30, height: 32))
+                _swDrawPlaceholder(ctx, in: rect, natural: CGSize(width: CGFloat(_swCeilD(Double(lw))) + 30, height: 32))
                 return
             }
             ctx.setFillColor(_swCGColor("e8f0fe"))
@@ -5844,7 +5850,7 @@ public final class _SwiftUIRenderer {
             stats.buttons.append(title)
             if placeholderMode {
                 let lw = _measure(label, proposed: CGSize(width: -1, height: -1), env: env).width
-                _swDrawPlaceholder(ctx, in: rect, natural: CGSize(width: lw + 30, height: 32))
+                _swDrawPlaceholder(ctx, in: rect, natural: CGSize(width: CGFloat(_swCeilD(Double(lw))) + 30, height: 32))
                 return
             }
             ctx.setFillColor(_swCGColor("007aff"))

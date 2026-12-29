@@ -121,6 +121,12 @@ public struct _ScrollViewRoot<P: _ScrollableContentProvider>: View {
     public typealias Body = Never
     public var body: Never { fatalError() }
 }
+extension _AligningContentProvider.AligningContentProviderLayout: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode { return content() }
+}
+extension _ScrollViewRoot: _SwiftUIViewNode {
+    func _makeNode() -> _VNode { return _VNode(kind: "Empty") }
+}
 
 // ---- Internal View modifiers -----------------------------------------------
 
@@ -208,4 +214,16 @@ extension View {
     internal func _lineHeightMultiple(_ multiple: CGFloat) -> some View {
         return _ModifiedView(self, _Mod(name: "_lineHeightMultiple"))
     }
+}
+
+extension _DetachedPlaceholder: _SwiftUIViewNode {
+    func _makeNode() -> _VNode { return _VNode(kind: "Empty") }
+}
+
+extension _BackdropEffectPlaceholder: _SwiftUIViewNode {
+    func _makeNode() -> _VNode { return _VNode(kind: "Empty") }
+}
+
+extension _ScrollView: _SwiftUIViewNode {
+    func _makeNode() -> _VNode { return _VNode(kind: "Empty") }
 }

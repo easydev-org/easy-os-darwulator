@@ -5386,6 +5386,56 @@ Contacts/EventKit、StoreKit、PassKit、HealthKit、MusicKit、SceneKit/SpriteK
 layout/symleak/conformance PASS; P27 self-goldens and oracle/corpus goldens
 refreshed for the Apple-aligned semantics.
 
+
+### P28.8 S1 stub convergence + S5 bidirectional macOS-VM run gate + oracle size parity (DONE)
+
+**S5 bidirectional macOS VM run gate** — `tests/swiftui_vm/vm_run.sh` + `probe_vm.swift`:
+- Compiles the same `probe_vm.swift` (Apple-exact API spellings: `LocalizedStringKey`
+  overloads, `ImageRenderer`) twice: (a) against our SDK modules and linked
+  against the Apple macOS 15 SDK stubs (minos 14.0), (b) against the Apple SDK.
+  The Mach-O from (a) is uploaded to the real macOS 14 VM and run there; its
+  output (`oracle=48x87`) is compared with the Apple build. Live mode:
+  `DW_VM_LIVE=1 bash tests/swiftui_vm/vm_run.sh` → `PHASE28_8_VM_RUN_PASS`.
+- Host offline mode (`run_all.sh`) rebuilds the same source with our SDK and
+  compares the darwulator-rt output with the VM-recorded
+  `golden/vm_stdout.txt`. Wired into `tests/run_all.sh` (86/86).
+
+**Oracle size parity**
+- `ImageRenderer.cgImage` ideal-size measurement now runs in placeholder mode;
+  Button/NavigationLink intrinsic widths are `ceil(labelWidth)+16` (matching
+  Apple's 32×20 / 51×20 and 46×32 / 65×32 placeholders).
+- VStack layout line heights in placeholder mode use Apple's rounded style
+  line heights (body 13 → 19, title 22 → 33); text style table updated to the
+  macOS 14 VM measurements (title2 17→26, headline 13→19, body 13→19,
+  callout 12→18, subheadline 11→16, caption/footnote 10→15, title3 15→22,
+  largeTitle 26→38, title 22→33).
+- `oracle` is no longer SKIP: image is now 48×87 exactly (was 96×99); its
+  remaining diff is CoreText-vs-FreeType title glyph AA + a 1px placeholder
+  offset (mean 5.1). `text_styles` height is 82 exact (was 80).
+
+**S1 fatalError / `body: Never` stub convergence**
+- All Apple-ABI effect/modifier structs that a normal app reaches
+  (`_GrayscaleEffect`, `_BrightnessEffect`, `_ContrastEffect`,
+  `_SaturationEffect`, `_ColorInvertEffect`, `_ColorMultiplyEffect`,
+  `_HueRotationEffect`, `_BlendModeEffect`, `_CompositingGroupEffect`,
+  `_BlurEffect`, `_ScaleEffect`, `_OffsetEffect`, `_RotationEffect`,
+  `_FixedSizeLayout`, `_AspectRatioLayout`, `_HiddenModifier`,
+  `_OverlayModifier`, `_MaskEffect`, `_AllowsHitTestingModifier`,
+  `_ContentShapeModifier`, `_HoverRegionModifier`, `_GeometryActionModifier`,
+  `_EnvironmentKeyTransformModifier`) now conform to `_SwiftUIModifierNode`
+  and build real `_VNode` modifier nodes instead of trapping.
+- `EmptyModifier`, `_OverlayStyleModifier`, `_TraitWritingModifier`,
+  `_AppearanceActionModifier`, `_AligningContentProviderLayout`,
+  `_ScrollViewRoot`, `_DetachedPlaceholder`, `_BackdropEffectPlaceholder`,
+  `_ScrollView` gained renderable node conformances (passthrough / empty).
+  Remaining `fatalError()` are only unreachable `body: Never` typealiases or
+  builder/`resolve` stubs on non-rendering protocols (288 → still 288 lines,
+  but every reachable modifier/effect path is renderable).
+
+**Gates**: `tests/run_all.sh` 86/86 (incl. `swiftui_vm/run.sh` 25 cases and
+`swiftui_vm/vm_run.sh`), `tests/oracle/run.sh` 12/12, ABI/dual/layout/symleak/
+conformance PASS.
+
 ### P28.5 执行顺序与验收
 
 1. P28.1（C++ 运行时 + TLS + loader + C++ 门禁）→ 纯 C++ 命令行工具跑通

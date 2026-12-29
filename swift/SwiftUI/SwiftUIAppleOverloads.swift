@@ -152,6 +152,120 @@ public struct _EnvironmentKeyTransformModifier<Value>: ViewModifier {
     public typealias Body = Never
     public var body: Never { fatalError() }
 }
+// ---- Renderable conformances for the effect/modifier ABI types (S1) --------
+extension _GrayscaleEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "grayscale"]); node.mod = _Mod(name: "grayscale", args: ["amount": "\(amount)"]); node.add(content()); return node
+    }
+}
+extension _BrightnessEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "brightness"]); node.mod = _Mod(name: "brightness", args: ["amount": "\(amount)"]); node.add(content()); return node
+    }
+}
+extension _ContrastEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "contrast"]); node.mod = _Mod(name: "contrast", args: ["amount": "\(amount)"]); node.add(content()); return node
+    }
+}
+extension _SaturationEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "saturation"]); node.mod = _Mod(name: "saturation", args: ["amount": "\(amount)"]); node.add(content()); return node
+    }
+}
+extension _ColorInvertEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "colorInvert"]); node.mod = _Mod(name: "colorInvert"); node.add(content()); return node
+    }
+}
+extension _ColorMultiplyEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "colorMultiply"]); node.mod = _Mod(name: "colorMultiply", args: ["hex": color?.hexString ?? "ffffff"], color: color); node.add(content()); return node
+    }
+}
+extension _HueRotationEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "hueRotation"]); node.mod = _Mod(name: "hueRotation", args: ["angle": "\(angle.radians)"]); node.add(content()); return node
+    }
+}
+extension _BlendModeEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "blendMode"]); node.mod = _Mod(name: "blendMode", args: ["mode": "\(blendMode == .normal ? 0 : blendMode == .multiply ? 1 : blendMode == .screen ? 2 : 3)"]); node.add(content()); return node
+    }
+}
+extension _CompositingGroupEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "compositingGroup"]); node.mod = _Mod(name: "compositingGroup"); node.add(content()); return node
+    }
+}
+extension _BlurEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "blur"]); node.mod = _Mod(name: "blur", args: ["radius": "\(radius)"]); node.add(content()); return node
+    }
+}
+extension _ScaleEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "scaleEffect"]); node.mod = _Mod(name: "scaleEffect", args: ["sx": "\(scale.width)", "sy": "\(scale.height)"]); node.add(content()); return node
+    }
+}
+extension _OffsetEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "offset"]); node.mod = _Mod(name: "offset", args: ["x": "\(offset.width)", "y": "\(offset.height)"]); node.add(content()); return node
+    }
+}
+extension _RotationEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "rotationEffect"]); node.mod = _Mod(name: "rotationEffect", args: ["angle": "\(angle.radians)"]); node.add(content()); return node
+    }
+}
+extension _FixedSizeLayout: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "fixedSize"]); node.mod = _Mod(name: "fixedSize", args: ["x": horizontal ? "1" : "0", "y": vertical ? "1" : "0"]); node.add(content()); return node
+    }
+}
+extension _AspectRatioLayout: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "aspectRatio"]); node.mod = _Mod(name: "aspectRatio", args: ["ratio": aspectRatio.map { "\($0)" } ?? "nil", "mode": contentMode == .fit ? "0" : "1"]); node.add(content()); return node
+    }
+}
+extension _HiddenModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "hidden"]); var m = _Mod(name: "hidden"); m.hiddenValue = true; node.mod = m; node.add(content()); return node
+    }
+}
+extension _OverlayModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let ov = _renderAny(overlay)
+        let node = _VNode(kind: "Modified", props: ["mod": "overlay.view"]); node.mod = _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { ov }); node.add(content()); return node
+    }
+}
+extension _MaskEffect: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let mk = _renderAny(mask)
+        let node = _VNode(kind: "Modified", props: ["mod": "mask"]); node.mod = _Mod(name: "mask", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { mk }); node.add(content()); return node
+    }
+}
+extension _AllowsHitTestingModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode { return content() }
+}
+extension _ContentShapeModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let node = _VNode(kind: "Modified", props: ["mod": "contentShape"]); node.mod = _Mod(name: "contentShape", args: ["eoFill": eoFill ? "1" : "0"]); node.mod?.shapeValue = shape; node.add(content()); return node
+    }
+}
+extension _HoverRegionModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode { return content() }
+}
+extension _GeometryActionModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode { return content() }
+}
+extension _EnvironmentKeyTransformModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode {
+        let kp = keyPath; let tf = transform
+        let node = _VNode(kind: "Modified", props: ["mod": "environment"]); node.mod = _Mod(name: "environment", keyPathSet: { env in tf(&env[keyPath: kp]) }); node.add(content()); return node
+    }
+}
+
 public struct _LayoutPriorityTraitKey: _ViewTraitKey {
     public static var defaultValue: Double { return 0 }
 }

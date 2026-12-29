@@ -3501,15 +3501,24 @@ public struct _OverlayStyleModifier<Style>: ViewModifier {
     public typealias Body = Never
     public func body(content: _ViewModifierContent) -> Never { fatalError() }
 }
+extension _OverlayStyleModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode { return content() }
+}
 public struct _TraitWritingModifier<Trait>: ViewModifier {
     public init() {}
     public typealias Body = Never
     public func body(content: _ViewModifierContent) -> Never { fatalError() }
 }
+extension _TraitWritingModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode { return content() }
+}
 public struct _AppearanceActionModifier: ViewModifier {
     public init() {}
     public typealias Body = Never
     public func body(content: _ViewModifierContent) -> Never { fatalError() }
+}
+extension _AppearanceActionModifier: _SwiftUIModifierNode {
+    func _makeModNode(_ content: () -> _VNode) -> _VNode { return content() }
 }
 public struct AccessibilityAttachmentModifier: ViewModifier {
     public var label: String? = nil

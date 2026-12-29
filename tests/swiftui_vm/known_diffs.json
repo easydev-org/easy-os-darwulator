@@ -39,8 +39,9 @@
   "size": 0
  },
  "oracle": {
-  "reason": "ImageRenderer renders Button as a 46x32 placeholder inside the VStack; our placeholder matches the button but Apple's VStack ideal size (48x87) uses a different button layout height; the legacy P25 oracle hash is verified by apple_layouts instead",
-  "skip": true
+  "max": 255,
+  "reason": "ImageRenderer renders Button as a 46x32 placeholder (now matched, image 48x87 exact); remaining diff is CoreText vs FreeType title glyph AA and a 1px placeholder offset",
+  "size": 0
  },
  "overlay": {
   "max": 120,
