@@ -184,5 +184,23 @@
       "status": "pass",
       "note": "loads with DiskArbitration placeholder; runs (--version) after fcntl F_DUPFD_CLOEXEC(67)->1030 translation"
     }
+  ],
+  "gui_apps": [
+    {
+      "name": "Rectangle",
+      "version": "2.0.7",
+      "source": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.7/Rectangle2.0.7.zip",
+      "level": "L2-gui",
+      "status": "gap",
+      "gap": "dylib not found: /usr/lib/swift/libswiftCoreFoundation.dylib (Swift overlay libs for app modules not built)"
+    },
+    {
+      "name": "KeyCastr",
+      "version": "0.11.1",
+      "source": "https://github.com/keycastr/keycastr/releases/download/v0.11.1/KeyCastr.app.zip",
+      "level": "L2-gui",
+      "status": "gap",
+      "gap": "fixups KCVisualizer: unresolved symbol _OBJC_CLASS_$_NSAssertionHandler (ObjC class symbol export for Foundation classes)"
+    }
   ]
 }

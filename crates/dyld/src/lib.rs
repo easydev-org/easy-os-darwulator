@@ -55,7 +55,14 @@ fn base_name(name: &str) -> String {
 }
 
 /// Directory containing the currently running executable (for @executable_path).
+/// The guest executable is the Mach-O being run (not the host darwulator-rt
+/// launcher), so the runner exports its path in `DW_GUEST_EXE`.
 pub fn executable_dir() -> String {
+    if let Ok(g) = std::env::var("DW_GUEST_EXE") {
+        if !g.is_empty() {
+            if let Some(p) = Path::new(&g).parent() { return p.to_string_lossy().into_owned(); }
+        }
+    }
     if let Ok(exe) = std::env::current_exe() {
         if let Some(p) = exe.parent() { return p.to_string_lossy().into_owned(); }
     }
@@ -138,6 +145,12 @@ pub fn framework_alias(name: &str) -> Option<&'static str> {
         ("SystemConfiguration.framework", "libSystemConfiguration.dylib"),
         ("IOKit.framework", "libIOKit.dylib"),
         ("CoreServices.framework", "libCoreServices.dylib"),
+        ("ApplicationServices.framework", "libApplicationServices.dylib"),
+        ("Carbon.framework", "libCarbon.dylib"),
+        ("Cocoa.framework", "libCocoa.dylib"),
+        ("Quartz.framework", "libQuartz.dylib"),
+        ("ScreenCaptureKit.framework", "libScreenCaptureKit.dylib"),
+        ("ServiceManagement.framework", "libServiceManagement.dylib"),
         ("DiskArbitration.framework", "libDiskArbitration.dylib"),
         ("Network.framework", "libNetwork.dylib"),
         ("AVFoundation.framework", "libAVFoundation.dylib"),

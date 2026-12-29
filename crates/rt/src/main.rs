@@ -302,6 +302,11 @@ fn main() {
         std::process::exit(2);
     }
     darwulator_libsystem::init_args(&args);
+    // dyld's @executable_path must resolve against the guest Mach-O, not the
+    // host darwulator-rt launcher (GUI .app bundles rely on it for Frameworks).
+    if args.len() >= 2 {
+        std::env::set_var("DW_GUEST_EXE", &args[1]);
+    }
     darwulator_libsystem::init_guest_args(&args);
     // Host-only: when the sandbox makes /tmp read-only (easyos zones use
     // Landlock), transparently redirect guest /tmp paths to $TMPDIR so the
