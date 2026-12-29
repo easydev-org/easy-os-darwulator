@@ -79,10 +79,18 @@ out="$(run "$HERE/cfnetwork.macho")"
 expect cfnetwork "$out" "req=1 complete=1"
 expect cfnetwork "$out" "status=200"
 
-out="$(run "$HERE/avfoundation.macho")"
+python3 - "${TMPDIR:-/tmp}/dw_av_1s.wav" "${TMPDIR:-/tmp}/dw_av_25.wav" <<'PY'
+import struct, sys
+for path, n in ((sys.argv[1], 8000), (sys.argv[2], 20000)):
+    data = b"\x80" * n
+    hdr = b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVE" + b"fmt " + struct.pack("<IHHIIHH", 16, 1, 1, 8000, 8000, 1, 8) + b"data" + struct.pack("<I", len(data))
+    open(path, "wb").write(hdr + data)
+PY
+out="$(DW_AV_WAV1="${TMPDIR:-/tmp}/dw_av_1s.wav" DW_AV_WAV2="${TMPDIR:-/tmp}/dw_av_25.wav" run "$HERE/avfoundation.macho")"
 expect avfoundation "$out" "asset=1 item=1 player=1 playable=1"
 expect avfoundation "$out" "rate=1 tcs=2"
 expect avfoundation "$out" "rate2=0 tcs2=0"
+expect avfoundation "$out" "duration=1.00=2.50"
 
 out="$(run "$HERE/webkit.macho")"
 expect webkit "$out" "webview=1 title=Hello WebKit loading=0 progress=1 persistent=0"
