@@ -302,7 +302,11 @@ pub fn mach_task_self_var() -> *mut u32 { &raw mut _mach_task_self_ }
 #[no_mangle] pub extern "C" fn _sigaction(_sig: i32, _act: *const u8, _old: *mut u8) -> i32 { 0 }
 #[no_mangle] pub extern "C" fn _signal(_sig: i32, _h: usize) -> usize { 0 }
 #[no_mangle] pub extern "C" fn _sigaltstack(_ss: *const u8, _old: *mut u8) -> i32 { 0 }
-#[no_mangle] pub extern "C" fn _waitpid(_pid: i32, _status: *mut i32, _opts: i32) -> i32 { -1 }
+/// Real waitpid: posix_spawn (just, hyperfine, ...) waits for its child.
+#[no_mangle] pub unsafe extern "C" fn _waitpid(pid: i32, status: *mut i32, opts: i32) -> i32 {
+    extern "C" { fn waitpid(pid: i32, status: *mut i32, opts: i32) -> i32; }
+    waitpid(pid, status, opts)
+}
 // _posix_spawn is implemented in libc_extra2 (real fork/exec).
 #[no_mangle] pub extern "C" fn ___stack_chk_fail() -> ! { unsafe { abort() } }
 #[no_mangle] pub static mut ___stack_chk_guard: u64 = 0x595e9fbd94fda701;

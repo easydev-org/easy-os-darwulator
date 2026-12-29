@@ -34,3 +34,17 @@ void *IOCreatePlugInInterfaceForService(io_service_t service, void *type, void *
 kern_return_t IODestroyPlugInInterface(void *interface) { return 0; }
 int IORegistryEntryGetRegistryEntryID(io_registry_entry_t entry, uint64_t *id) { if (id) *id = 0; return 0; }
 int IOObjectGetClass(io_object_t obj, char *name) { if (name) strcpy(name, "IOObject"); return 0; }
+
+/* P28.x: IOPMAssertion (power assertions) — accept and hand back a token. */
+int IOPMAssertionCreateWithName(void *type, unsigned int level, void *name, unsigned int *id) {
+    (void)type; (void)level; (void)name;
+    static unsigned int next = 1;
+    if (id) *id = next++;
+    return 0;
+}
+int IOPMAssertionCreateWithDescription(void *type, void *name, void *details, void *human, double timeout, void *id) {
+    (void)type; (void)name; (void)details; (void)human; (void)timeout; (void)id; return 0;
+}
+int IOPMAssertionRelease(unsigned int id) { (void)id; return 0; }
+int IOPMAssertionCreate(void *type, unsigned int level, unsigned int *id) { (void)type; (void)level; if (id) *id = 1; return 0; }
+int IOPMAssertionCreateWithAutoTimeout(void *type, unsigned int level, double timeout, unsigned int *id) { (void)timeout; return IOPMAssertionCreate(type, level, id); }

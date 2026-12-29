@@ -70,4 +70,20 @@ check xsv-version "$(timeout 10 $RT "$HERE/bin/xsv" --version 2>/dev/null)" "0.1
 check xsv-count "$(timeout 10 $RT "$HERE/bin/xsv" count "$TMP/t.csv" 2>/dev/null)" "2"
 check xsv-select "$(timeout 10 $RT "$HERE/bin/xsv" select b "$TMP/t.csv" 2>/dev/null | tr '\n' ',')" "b,2,4,"
 
+# ---- third wave: hexyl / sd / dust / just / genact ----
+check hexyl-version "$(timeout 10 $RT "$HERE/bin/hexyl" --version 2>/dev/null)" "hexyl 0.17.0"
+printf 'hello\n' > "$TMP/hx.txt"
+hex_line="$(timeout 10 $RT "$HERE/bin/hexyl" --color=never "$TMP/hx.txt" 2>/dev/null | sed -n '2p')"
+check hexyl-dump "$(printf '%s' "$hex_line" | grep -c '68 65 6c 6c 6f 0a')" "1"
+check sd-version "$(timeout 10 $RT "$HERE/bin/sd" --version 2>/dev/null)" "sd 1.0.0"
+check sd-replace "$(printf 'foo bar foo\n' | timeout 10 $RT "$HERE/bin/sd" 'foo' 'baz' 2>/dev/null)" "baz bar baz"
+check dust-version "$(timeout 10 $RT "$HERE/bin/dust" --version 2>/dev/null)" "Dust 1.2.8"
+mkdir -p "$TMP/dsub"; printf '12345' > "$TMP/dsub/f.bin"
+check dust-size "$(timeout 10 $RT "$HERE/bin/dust" "$TMP/dsub" 2>/dev/null | grep -c 'f.bin')" "1"
+check just-version "$(timeout 10 $RT "$HERE/bin/just" --version 2>/dev/null)" "just 1.60.0"
+printf 'build:\n\techo built-ok\n' > "$TMP/justfile"
+check just-run "$(cd "$TMP" && timeout 15 "$ROOT/target/release/darwulator-rt" "$HERE/bin/just" build 2>/dev/null | tail -1)" "built-ok"
+check genact-version "$(timeout 10 $RT "$HERE/bin/genact" --version 2>/dev/null)" "genact 1.6.0"
+check genact-modules "$(timeout 10 $RT "$HERE/bin/genact" -l 2>/dev/null | head -2 | tr '\n' '|')" "Available modules:|  ansible|"
+
 if [ "$fail" = 0 ]; then echo "CORPUS_REAL_PASS"; else echo "CORPUS_REAL_FAIL"; exit 1; fi

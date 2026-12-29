@@ -26,6 +26,8 @@ pub const CF_TYPE_BOOLEAN: u64 = 5;
 pub const CF_TYPE_NULL: u64 = 6;
 pub const CF_TYPE_DATA: u64 = 7;
 pub const CF_TYPE_DATE: u64 = 9;
+pub const CF_TYPE_ERROR: u64 = 10;
+pub const CF_TYPE_TIMEZONE: u64 = 11;
 
 #[repr(C)]
 pub(crate) struct Header {
@@ -43,6 +45,8 @@ pub(crate) enum Obj {
     Data(Vec<u8>),
     Date(f64),
     Url(format::Url),
+    Error { domain: i64, code: i64, desc: Vec<u8> },
+    TimeZone { name: Vec<u8> },
 }
 
 #[repr(C)]
@@ -625,6 +629,8 @@ fn desc(p: *const c_void) -> String {
         Obj::Data(v) => format!("<CFData 0x{:x}>{{length = {}}}", p as usize, v.len()),
         Obj::Date(t) => format!("<CFDate 0x{:x}>{{absolute-time = {}}}", p as usize, t),
         Obj::Url(u) => format!("<CFURL 0x{:x}>{{path = {}}}", p as usize, String::from_utf8_lossy(&u.bytes)),
+        Obj::Error { code, desc, .. } => format!("<CFError 0x{:x}>{{code = {}, desc = {}}}", p as usize, code, String::from_utf8_lossy(desc)),
+        Obj::TimeZone { name } => format!("<CFTimeZone 0x{:x}>{{name = {}}}", p as usize, String::from_utf8_lossy(name)),
     }
 }
 
@@ -719,6 +725,115 @@ fn utf16_len_of(utf8: &[u8]) -> usize { utf16_len(&String::from_utf8_lossy(utf8)
     str_obj(unsafe { std::ffi::CStr::from_ptr(c as *const i8) }.to_bytes().to_vec())
 }
 
+// ---- CFString encoding helpers ------------------------------------------
+
+/// CFStringGetBytes(str, range, encoding, lossByte, isExternal, buffer,
+/// maxBufLen, usedBufLen): UTF-8 / UTF-16 / ASCII conversions.
+/// Encodings: UTF-8 = 0x08000100, UTF-16 = 0x0100, UTF-16BE = 0x10000100,
+/// MacRoman/ASCII-ish = 0 / 0x0600; we treat unknown as UTF-8.
+#[no_mangle] pub extern "C" fn CFStringGetBytes(s: *const c_void, range: [isize; 2], encoding: u32, _loss: u8, _ext: u8, buffer: *mut u8, max_len: isize, used: *mut isize) -> isize {
+    let Some(o) = (unsafe { obj_of(s) }) else { return 0; };
+    let Obj::String { utf8, .. } = &o.obj else { return 0; };
+    let st = String::from_utf8_lossy(utf8);
+    let units: Vec<u16> = st.encode_utf16().collect();
+    let start = range[0].max(0) as usize;
+    let len = range[1].max(0) as usize;
+    let end = (start + len).min(units.len());
+    if start >= units.len() { if !used.is_null() { unsafe { *used = 0; } } return 0; }
+    let enc_utf16 = encoding == 0x0100 || encoding == 0x10000100 || encoding == 0x14000100;
+    let out: Vec<u8> = if enc_utf16 {
+        let mut v = Vec::new();
+        for &u in &units[start..end] {
+            if encoding == 0x0100 { v.extend_from_slice(&u.to_le_bytes()); } else { v.extend_from_slice(&u.to_be_bytes()); }
+        }
+        v
+    } else {
+        String::from_utf16_lossy(&units[start..end]).into_bytes()
+    };
+    if !used.is_null() { unsafe { *used = out.len() as isize; } }
+    if !buffer.is_null() && max_len > 0 {
+        let n = out.len().min(max_len as usize);
+        unsafe { std::ptr::copy_nonoverlapping(out.as_ptr(), buffer, n); }
+        n as isize
+    } else {
+        out.len() as isize
+    }
+}
+
+/// CFStringCreateExternalRepresentation(alloc, str, encoding, lossByte) -> CFData
+#[no_mangle] pub extern "C" fn CFStringCreateExternalRepresentation(_alloc: *const c_void, s: *const c_void, encoding: u32, _loss: u8) -> *mut c_void {
+    let Some(o) = (unsafe { obj_of(s) }) else { return std::ptr::null_mut(); };
+    let Obj::String { utf8, .. } = &o.obj else { return std::ptr::null_mut(); };
+    let st = String::from_utf8_lossy(utf8);
+    let bytes: Vec<u8> = if encoding == 0x0100 {
+        let mut v = Vec::new();
+        for u in st.encode_utf16() { v.extend_from_slice(&u.to_le_bytes()); }
+        v
+    } else { utf8.clone() };
+    alloc_obj(CF_TYPE_DATA, Obj::Data(bytes))
+}
+
+/// CFStringCreateWithBytesNoCopy(alloc, bytes, len, encoding, isExternal, dealloc)
+#[no_mangle] pub extern "C" fn CFStringCreateWithBytesNoCopy(_alloc: *const c_void, bytes: *const u8, len: isize, encoding: u32, _ext: u8, _dealloc: *const c_void) -> *mut c_void {
+    if bytes.is_null() || len < 0 { return std::ptr::null_mut(); }
+    let raw = unsafe { std::slice::from_raw_parts(bytes, len as usize) };
+    let v: Vec<u8> = if encoding == 0x0100 {
+        let mut units = Vec::with_capacity(raw.len() / 2);
+        for ch in raw.chunks_exact(2) { units.push(u16::from_le_bytes([ch[0], ch[1]])); }
+        String::from_utf16_lossy(&units).into_bytes()
+    } else if encoding == 0x10000100 || encoding == 0x14000100 {
+        let mut units = Vec::with_capacity(raw.len() / 2);
+        for ch in raw.chunks_exact(2) { units.push(u16::from_be_bytes([ch[0], ch[1]])); }
+        String::from_utf16_lossy(&units).into_bytes()
+    } else { raw.to_vec() };
+    str_obj(v)
+}
+
+/// kCFAllocatorNull: a non-null sentinel allocator (never freed).
+#[no_mangle] pub static kCFAllocatorNull: u64 = 0;
+
+// ---- CFError -------------------------------------------------------------
+
+#[no_mangle] pub extern "C" fn CFErrorGetTypeID() -> u64 { CF_TYPE_ERROR }
+#[no_mangle] pub extern "C" fn CFErrorGetCode(err: *const c_void) -> isize {
+    let Some(o) = (unsafe { obj_of(err) }) else { return 0; };
+    if let Obj::Error { code, .. } = &o.obj { *code as isize } else { 0 }
+}
+#[no_mangle] pub extern "C" fn CFErrorCopyDescription(err: *const c_void) -> *mut c_void {
+    let Some(o) = (unsafe { obj_of(err) }) else { return str_obj(b"Unknown error".to_vec()); };
+    if let Obj::Error { desc, .. } = &o.obj { return str_obj(desc.clone()); }
+    str_obj(b"Unknown error".to_vec())
+}
+#[no_mangle] pub extern "C" fn CFErrorGetDomain(err: *const c_void) -> *mut c_void {
+    let Some(o) = (unsafe { obj_of(err) }) else { return str_obj(b"".to_vec()); };
+    if let Obj::Error { domain, .. } = &o.obj {
+        let s = match *domain { 1 => b"NSOSStatusErrorDomain".to_vec(), _ => b"DarwinErrorDomain".to_vec() };
+        return str_obj(s);
+    }
+    str_obj(b"".to_vec())
+}
+/// CFErrorCreate(alloc, domain, code, userInfo) — used by Security/Foundation.
+#[no_mangle] pub extern "C" fn CFErrorCreate(_alloc: *const c_void, _domain: *const c_void, code: isize, _info: *const c_void) -> *mut c_void {
+    let d = format!("Error {}", code).into_bytes();
+    alloc_obj(CF_TYPE_ERROR, Obj::Error { domain: 1, code: code as i64, desc: d })
+}
+
+// ---- CFTimeZone ----------------------------------------------------------
+
+#[no_mangle] pub extern "C" fn CFTimeZoneGetTypeID() -> u64 { CF_TYPE_TIMEZONE }
+#[no_mangle] pub extern "C" fn CFTimeZoneCopySystem() -> *mut c_void {
+    // Read TZ env or default UTC; localtime is not needed for name purposes.
+    let name = std::env::var("TZ").unwrap_or_else(|_| "GMT".to_string());
+    alloc_obj(CF_TYPE_TIMEZONE, Obj::TimeZone { name: name.into_bytes() })
+}
+#[no_mangle] pub extern "C" fn CFTimeZoneResetSystem() {}
+#[no_mangle] pub extern "C" fn CFTimeZoneGetName(tz: *const c_void) -> *mut c_void {
+    if let Some(o) = unsafe { obj_of(tz) } {
+        if let Obj::TimeZone { name } = &o.obj { return str_obj(name.clone()); }
+    }
+    str_obj(b"GMT".to_vec())
+}
+
 // ---- retain/release callbacks (exported for callers) ---------------------
 
 #[no_mangle] pub extern "C" fn dw_cf_retain_cb(p: *const c_void, _info: *const c_void) -> *const c_void { CFRetain(p) }
@@ -750,7 +865,11 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         CFDataCreate, CFDataCreateMutable, CFDataAppendBytes, CFDataDeleteBytes, CFDataGetLength, CFDataGetBytePtr, CFDataGetBytes,
         CFEqual, CFHash, CFShow, CFShowStr, dw_cfstring_cstr,
         dw_cf_retain_cb, dw_cf_release_cb,
+        CFStringGetBytes, CFStringCreateExternalRepresentation, CFStringCreateWithBytesNoCopy,
+        CFErrorGetTypeID, CFErrorGetCode, CFErrorCopyDescription, CFErrorGetDomain, CFErrorCreate,
+        CFTimeZoneGetTypeID, CFTimeZoneCopySystem, CFTimeZoneResetSystem, CFTimeZoneGetName,
     );
+    t.push(("_kCFAllocatorNull", &raw const kCFAllocatorNull as *const () as usize));
     t.push(("_kCFBooleanTrue", &raw const kCFBooleanTrue as *const () as usize));
     t.push(("_kCFBooleanFalse", &raw const kCFBooleanFalse as *const () as usize));
     t.push(("_kCFTypeDictionaryKeyCallBacks", &raw const kCFTypeDictionaryKeyCallBacks as *const () as usize));

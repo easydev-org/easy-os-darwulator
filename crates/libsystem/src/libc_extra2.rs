@@ -212,7 +212,13 @@ extern "C" {
         _ => fcntl(fd, cmd, arg),
     }
 }
-#[no_mangle] pub unsafe extern "C" fn _ioctl(fd: i32, req: u64, arg: *mut c_void) -> i32 { ioctl(fd, req, arg) }
+/// Darwin ioctl: Linux doesn't know Darwin tty request codes (e.g. just's
+/// 0x20006601) and returns ENOTTY/EINVAL; treat those as accepted no-ops so
+/// tools that probe terminal capabilities keep working.
+#[no_mangle] pub unsafe extern "C" fn _ioctl(fd: i32, req: u64, arg: *mut c_void) -> i32 {
+    let r = ioctl(fd, req, arg);
+    if r == -1 && req >= 0x2000_0000 { 0 } else { r }
+}
 #[no_mangle] pub unsafe extern "C" fn _setpgid(p: i32, g: i32) -> i32 { setpgid(p, g) }
 #[no_mangle] pub unsafe extern "C" fn _setsid() -> i32 { setsid() }
 #[no_mangle] pub unsafe extern "C" fn _pause() -> i32 { pause() }
@@ -513,6 +519,16 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_pthread_attr_setdetachstate", _pthread_attr_setdetachstate as *const () as usize),
         ("_confstr", _confstr as *const () as usize),
         ("_getpwnam", _getpwnam as *const () as usize),
+        ("_flock", _flock as *const () as usize),
+        ("_chown", _chown as *const () as usize),
+        ("_utimes", _utimes as *const () as usize),
+        ("_getpgrp", _getpgrp as *const () as usize),
+        ("_getrusage", _getrusage as *const () as usize),
+        ("_getgrgid_r", _getgrgid_r as *const () as usize),
+        ("_setitimer", _setitimer as *const () as usize),
+        ("_sigwait", _sigwait as *const () as usize),
+        ("_mach_vm_region", _mach_vm_region as *const () as usize),
+        ("_proc_regionfilename", _proc_regionfilename as *const () as usize),
     ]
 }
 
@@ -587,6 +603,48 @@ static mut IMG_COUNT: usize = 0;
 }
 #[no_mangle] pub unsafe extern "C" fn _close_nocancel(fd: i32) -> i32 { close(fd) }
 #[no_mangle] pub unsafe extern "C" fn __exit(code: i32) -> ! { crate::_exit(code) }
+
+// ---- third-wave corpus symbols (just/genact/lazygit) ---------------------
+#[no_mangle] pub unsafe extern "C" fn _flock(fd: i32, op: i32) -> i32 {
+    extern "C" { fn flock(fd: i32, op: i32) -> i32; }
+    flock(fd, op)
+}
+#[no_mangle] pub unsafe extern "C" fn _chown(p: *const u8, uid: u32, gid: u32) -> i32 {
+    extern "C" { fn chown(p: *const u8, uid: u32, gid: u32) -> i32; }
+    chown(crate::tmp_redirect::map_cstr(p), uid, gid)
+}
+#[no_mangle] pub unsafe extern "C" fn _utimes(p: *const u8, times: *const c_void) -> i32 {
+    extern "C" { fn utimes(p: *const u8, times: *const c_void) -> i32; }
+    utimes(crate::tmp_redirect::map_cstr(p), times)
+}
+#[no_mangle] pub unsafe extern "C" fn _getpgrp() -> i32 {
+    extern "C" { fn getpgrp() -> i32; }
+    getpgrp()
+}
+#[no_mangle] pub unsafe extern "C" fn _getrusage(who: i32, ru: *mut c_void) -> i32 {
+    extern "C" { fn getrusage(who: i32, ru: *mut c_void) -> i32; }
+    getrusage(who, ru)
+}
+#[no_mangle] pub unsafe extern "C" fn _getgrgid_r(gid: u32, buf: *mut u8, len: usize, res: *mut *mut c_void) -> i32 {
+    extern "C" { fn getgrgid_r(gid: u32, grp: *mut c_void, buf: *mut u8, len: usize, res: *mut *mut c_void) -> i32; }
+    getgrgid_r(gid, core::ptr::null_mut(), buf, len, res)
+}
+#[no_mangle] pub unsafe extern "C" fn _setitimer(which: i32, nv: *const c_void, ov: *mut c_void) -> i32 {
+    // Timers not implemented: pretend the request was accepted with no old value.
+    if !ov.is_null() { core::ptr::write_bytes(ov as *mut u8, 0, 32); }
+    let _ = (which, nv);
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn _sigwait(set: *const u8, sig: *mut i32) -> i32 {
+    // No signal delivery support: report EINTR-like failure.
+    let _ = (set, sig);
+    -1
+}
+#[no_mangle] pub unsafe extern "C" fn _mach_vm_region(_task: u32, _addr: *mut u64, _size: *mut u64, _flavor: i32, _info: *mut u8, _icnt: *mut u32, _obj: *mut u32) -> i32 { 1 }
+#[no_mangle] pub unsafe extern "C" fn _proc_regionfilename(_pid: i32, _addr: u64, buf: *mut u8, sz: u32) -> i32 {
+    if !buf.is_null() && sz > 0 { *buf = 0; }
+    0
+}
 
 // ---- second-wave corpus symbols (bat/hyperfine/zoxide/xsv/yq) ------------
 

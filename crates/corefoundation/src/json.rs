@@ -237,6 +237,7 @@ fn serialize_into(p: *const c_void, out: &mut String) -> bool {
             escape_into(s.as_bytes(), out);
             true
         }
+        Obj::Error { .. } | Obj::TimeZone { .. } => false,
         Obj::Number { .. } => {
             if is_float_kind(o) {
                 let f = num_f64(o).unwrap_or(0.0);

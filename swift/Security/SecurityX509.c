@@ -218,6 +218,16 @@ void *SecTrustGetCertificateAtIndex(void *trust, long idx) {
     return t->certs[idx];
 }
 int SecTrustSetVerifyDate(void *trust, void *date) { (void)trust; (void)date; return 0; }
+/// SecTrustCopyCertificateChain(trust) -> CFArray of SecCertificateRef
+void *SecTrustCopyCertificateChain(void *trust) {
+    DWTrust *t = (DWTrust *)trust;
+    void *arr = CFArrayCreateMutable(NULL, 0, NULL);
+    if (t && t->typeID == TID_TRUST && arr) {
+        for (int i = 0; i < t->ncerts; i++) CFArrayAppendValue(arr, t->certs[i]);
+    }
+    return arr;
+}
+void *SecTrustCopyCertificateArray(void *trust) { return SecTrustCopyCertificateChain(trust); }
 void *SecTrustCopyResult(void *trust) {
     DWTrust *t = (DWTrust *)trust;
     void *d = CFDictionaryCreateMutable(NULL, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
