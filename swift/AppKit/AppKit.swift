@@ -1109,7 +1109,7 @@ open class NSView: NSResponder {
     }
     public func setFrame(_ r: CGRect) { frame = r; needsLayout = true }
     public func frameValue() -> CGRect { return frame }
-    public func setFrameOrigin(_ p: CGPoint) { frame.origin = p }
+    @objc(setFrameOrigin:) public func setFrameOrigin(_ p: CGPoint) { frame.origin = p }
     open func setFrameSize(_ s: NSSize) { frame.size = s }
     public func setHidden(_ h: Int32) { isHidden = h != 0 }
     public func isHiddenValue() -> Int32 { return isHidden ? 1 : 0 }
@@ -1412,6 +1412,11 @@ open class NSButton: NSControl {
     public var buttonType: String = "momentaryPushIn"
     public var bezelStyle: Int = 0
     public var imagePosition: Int = 0
+    // NOTE: image/alternateImage/alternateTitle/imageScaling/keyEquivalent/...
+    // are stored in side tables (see AppKitP18.swift extension NSButton)
+    // instead of new stored properties: adding stored properties to an
+    // @objc class changes its layout and breaks prebuilt clients that were
+    // compiled against the previous swiftmodule.
 
     public class func buttonWithTitle(_ title: String, target: AnyObject?, action: String?) -> NSButton {
         let b = NSButton()
@@ -2108,6 +2113,7 @@ open class NSWindow: NSResponder {
     public var titlebarAppearsTransparent: Bool = false
     private var _standardButtons: [NSWindow.ButtonKind: NSButton] = [:]
 
+    @objc(initWithContentRect:styleMask:backing:defer:)
     public init(contentRect: CGRect, styleMask: Int, backing: Int, defer flag: Bool) {
         self.frame = contentRect
         self.styleMask = styleMask
@@ -2132,9 +2138,9 @@ open class NSWindow: NSResponder {
     open var canBecomeMain: Bool { return true }
     open override var acceptsFirstResponder: Bool { return true }
 
-    public func setTitle(_ t: String?) { title = t ?? ""; _wsSync() }
+    @objc(setTitle:) public func setTitle(_ t: String?) { title = t ?? ""; _wsSync() }
     public func titleString() -> String { return title }
-    public func setContentView(_ v: NSView) {
+    @objc(setContentView:) public func setContentView(_ v: NSView) {
         v.removeFromSuperview()
         v.superview = nil
         v.frame = CGRect(origin: .zero, size: frame.size)
@@ -2144,7 +2150,7 @@ open class NSWindow: NSResponder {
         v.viewDidMoveToWindow()
     }
     public func contentViewValue() -> NSView { return contentView }
-    public func makeKeyAndOrderFront(_ sender: AnyObject?) {
+    @objc(makeKeyAndOrderFront:) public func makeKeyAndOrderFront(_ sender: AnyObject?) {
         let app = NSApplication.sharedApplication()
         if app.keyWindow !== self {
             let old = app.keyWindow
@@ -2158,13 +2164,13 @@ open class NSWindow: NSResponder {
         contentView.viewDidMoveToWindow()
         _wsSync()
     }
-    public func orderFront(_ sender: AnyObject?) {
+    @objc(orderFront:) public func orderFront(_ sender: AnyObject?) {
         isVisible = true
         let app = NSApplication.sharedApplication()
         if !app.windows.contains(where: { $0 === self }) { app.windows.append(self) }
         _wsSync()
     }
-    public func orderOut(_ sender: AnyObject?) { isVisible = false; _wsSync() }
+    @objc(orderOut:) public func orderOut(_ sender: AnyObject?) { isVisible = false; _wsSync() }
     public func makeKey() {
         let app = NSApplication.sharedApplication()
         if app.keyWindow !== self {
@@ -2195,7 +2201,7 @@ open class NSWindow: NSResponder {
     open func resignMain() {
         _delegateCall("windowDidResignMain:") { $0.windowDidResignMain(_nsNote("NSWindowDidResignMainNotification", self)) }
     }
-    open func close() {
+    @objc(close) open func close() {
         if let d = delegate as? NSWindowDelegate {
             if !d.windowShouldClose(self) { return }
         } else if let d = delegate, _responds(d, "windowShouldClose:") {
@@ -2212,7 +2218,7 @@ open class NSWindow: NSResponder {
         }
         _wsClose()
     }
-    public func setFrame(_ r: CGRect, display flag: Int32) {
+    @objc(setFrame:display:) public func setFrame(_ r: CGRect, display flag: Int32) {
         frame = r; _ = flag
         _delegateCall("windowDidResize:") { $0.windowDidResize(_nsNote("NSWindowDidResizeNotification", self)) }
         _wsSync()
@@ -2222,9 +2228,9 @@ open class NSWindow: NSResponder {
         _delegateCall("windowDidMove:") { $0.windowDidMove(_nsNote("NSWindowDidMoveNotification", self)) }
         _wsSync()
     }
-    public func setFrameTopLeftPoint(_ p: CGPoint) { frame.origin = p }
+    @objc(setFrameTopLeftPoint:) public func setFrameTopLeftPoint(_ p: CGPoint) { frame.origin = p }
     public func setBackgroundColor(_ c: NSColor) { backgroundColor = c }
-    public func center() {
+    @objc(center) public func center() {
         frame.origin = CGPoint(x: (screenFrame.size.width - frame.size.width) / 2,
                                y: (screenFrame.size.height - frame.size.height) / 2)
     }
@@ -2242,13 +2248,13 @@ open class NSWindow: NSResponder {
     public func selectNextKeyView(_ sender: AnyObject?) {}
     public func selectPreviousKeyView(_ sender: AnyObject?) {}
     public func toggleFullScreen(_ sender: AnyObject?) { isZoomed.toggle(); _wsSync() }
-    public func miniaturize(_ sender: AnyObject?) {
+    @objc(miniaturize:) public func miniaturize(_ sender: AnyObject?) {
         isMiniaturized = true
         (delegate as? NSWindowDelegate)?.windowWillMiniaturize(_nsNote("NSWindowWillMiniaturizeNotification", self))
         (delegate as? NSWindowDelegate)?.windowDidMiniaturize(_nsNote("NSWindowDidMiniaturizeNotification", self))
         _wsSync()
     }
-    public func deminiaturize(_ sender: AnyObject?) {
+    @objc(deminiaturize:) public func deminiaturize(_ sender: AnyObject?) {
         isMiniaturized = false
         (delegate as? NSWindowDelegate)?.windowDidDeminiaturize(_nsNote("NSWindowDidDeminiaturizeNotification", self))
         _wsSync()
@@ -2382,6 +2388,8 @@ open class NSWindow: NSResponder {
         ctx.restoreGState()
         return ctx
     }
+    @objc(standardWindowButton:) public class func standardWindowButton(_ b: Int) -> NSButton? { let x = NSButton(); x.title = ""; return x }
+    @objc(standardWindowButton:forStyleMask:) public class func standardWindowButton(_ b: Int, forStyleMask mask: Int) -> NSButton? { let x = NSButton(); x.title = ""; return x }
 }
 
 extension NSView {
@@ -2418,7 +2426,7 @@ open class NSMenu: NSObject {
     public weak var delegate: (any NSMenuDelegate)? = nil
     public override init() { super.init() }
     public init(title: String) { self.title = title; super.init() }
-    public func addItem(_ item: NSMenuItem) { items.append(item) }
+    @objc(addItem:) public func addItem(_ item: NSMenuItem) { items.append(item) }
     @objc(addItemWithTitle:action:keyEquivalent:)
     public func addItemWithTitle(_ title: String, action: String?, keyEquivalent: String) -> NSMenuItem {
         let it = NSMenuItem(title: title, action: action, keyEquivalent: keyEquivalent)
@@ -2482,7 +2490,6 @@ open class NSMenuItem: NSObject {
     @objc(separatorItem) public class func separatorItem() -> NSMenuItem {
         return separator()
     }
-    public func setSubmenu(_ m: NSMenu) { submenu = m }
     public func setState(_ s: Int) { state = s }
     public func setEnabled(_ e: Bool) { isEnabled = e }
 }
@@ -2617,4 +2624,89 @@ func _safeSendSelector(_ target: AnyObject?, _ name: String, _ arg: AnyObject? =
     guard let target else { return nil }
     if !_responds(target, name) { return nil }
     return _sendSelector(target, name, arg)
+}
+
+// P1.0: ObjC-selector entry points for AppKit classes, kept in extensions so
+// the classes' existing Swift vtable layouts stay ABI-compatible with
+// prebuilt clients (extension methods are appended after the class's own
+// vtable entries).
+extension NSMenu {
+    @objc(setDelegate:) public func setDelegate(_ d: AnyObject?) { delegate = d as? NSMenuDelegate }
+    @objc(delegate) public func delegateValue() -> AnyObject? { return delegate }
+}
+extension NSMenuItem {
+    @objc(setTarget:) public func setTarget(_ t: AnyObject?) { target = t }
+    @objc(setAction:) public func setAction(_ a: String?) { action = a }
+    @objc(setSubmenu:) public func setSubmenu(_ m: NSMenu) { submenu = m }
+}
+extension NSImage {
+    @objc(initWithNamed:) public convenience init?(namedObjc name: String) { self.init(named: name) }
+    @objc(imageNamed:) public class func imageNamed(_ name: String) -> NSImage? { return NSImage(named: name) }
+}
+extension NSButton {
+    @objc(setBezelStyle:) public func setBezelStyle(_ s: Int) { bezelStyle = s }
+    @objc(setImagePosition:) public func setImagePosition(_ p: Int) { imagePosition = p }
+    @objc(setBordered:) public func setBorderedObjc(_ b: Bool) { isBordered = b }
+}
+
+// P1.0: ObjC-selector entry points for window/view-controller assembly
+// (kept in extensions so the classes' Swift vtables stay unchanged).
+extension NSWindow {
+    @objc(setMovableByWindowBackground:) public func setMovableByWindowBackground(_ v: Bool) { _dwWindowFlagStore["movableByWindowBackground" + _dwWKey] = v }
+    @objc(setMovable:) public func setMovable(_ v: Bool) { _dwWindowFlagStore["movable" + _dwWKey] = v }
+    @objc(setOpaque:) public func setOpaque(_ v: Bool) { isOpaque = v }
+    @objc(setAcceptsMouseMovedEvents:) public func setAcceptsMouseMovedEvents(_ v: Bool) { _dwWindowFlagStore["acceptsMouseMovedEvents" + _dwWKey] = v }
+    @objc(setIgnoresMouseEvents:) public func setIgnoresMouseEvents(_ v: Bool) { _dwWindowFlagStore["ignoresMouseEvents" + _dwWKey] = v }
+    @objc(setRestorable:) public func setRestorable(_ v: Bool) { _dwWindowFlagStore["restorable" + _dwWKey] = v }
+    @objc(setSharingType:) public func setSharingType(_ t: Int) { _dwWindowFlagStore["sharingType" + _dwWKey] = t }
+    @objc(setAnimationBehavior:) public func setAnimationBehavior(_ b: Int) { _dwWindowFlagStore["animationBehavior" + _dwWKey] = b }
+    @objc(setTabbingMode:) public func setTabbingMode(_ m: Int) { _dwWindowFlagStore["tabbingMode" + _dwWKey] = m }
+    @objc(setWindowController:) public func setWindowController(_ c: AnyObject?) { _dwWindowFlagStore["windowController" + _dwWKey] = c }
+    @objc(setAlphaValue:) public func setAlphaValue(_ v: CGFloat) { _dwWindowFlagStore["alphaValue" + _dwWKey] = v }
+    @objc(setHidesOnDeactivate:) public func setHidesOnDeactivate(_ v: Bool) { _dwWindowFlagStore["hidesOnDeactivate" + _dwWKey] = v }
+    @objc(setCanHide:) public func setCanHide(_ v: Bool) { _dwWindowFlagStore["canHide" + _dwWKey] = v }
+    @objc(setExcludedFromWindowsMenu:) public func setExcludedFromWindowsMenu(_ v: Bool) { _dwWindowFlagStore["excludedFromWindowsMenu" + _dwWKey] = v }
+    @objc(setAutorecalculatesKeyViewLoop:) public func setAutorecalculatesKeyViewLoop(_ v: Bool) { _dwWindowFlagStore["autorecalculatesKeyViewLoop" + _dwWKey] = v }
+    @objc(setRepresentedURL:) public func setRepresentedURL(_ u: AnyObject?) { _dwWindowFlagStore["representedURL" + _dwWKey] = u }
+    @objc(setRepresentedFilename:) public func setRepresentedFilename(_ s: String) { _dwWindowFlagStore["representedFilename" + _dwWKey] = s }
+    @objc(setDocumentEdited:) public func setDocumentEdited(_ v: Bool) { _dwWindowFlagStore["documentEdited" + _dwWKey] = v }
+    @objc(setBackingType:) public func setBackingType(_ t: Int) { _dwWindowFlagStore["backingType" + _dwWKey] = t }
+    @objc(setDepthLimit:) public func setDepthLimit(_ d: Int) { _dwWindowFlagStore["depthLimit" + _dwWKey] = d }
+    @objc(setPreferredBackingLocation:) public func setPreferredBackingLocation(_ l: Int) { _dwWindowFlagStore["preferredBackingLocation" + _dwWKey] = l }
+    @objc(setOneShot:) public func setOneShot(_ v: Bool) { _dwWindowFlagStore["oneShot" + _dwWKey] = v }
+    @objc(setDisplaysWhenScreenProfileChanges:) public func setDisplaysWhenScreenProfileChanges(_ v: Bool) { _dwWindowFlagStore["displaysWhenScreenProfileChanges" + _dwWKey] = v }
+    @objc(setColorSpace:) public func setColorSpace(_ c: AnyObject?) { _dwWindowFlagStore["colorSpace" + _dwWKey] = c }
+    @objc(setTitled:) public func setTitled(_ v: Bool) { _dwWindowFlagStore["titled" + _dwWKey] = v }
+    @objc(setClosable:) public func setClosable(_ v: Bool) { _dwWindowFlagStore["closable" + _dwWKey] = v }
+    @objc(setMiniaturizable:) public func setMiniaturizable(_ v: Bool) { _dwWindowFlagStore["miniaturizable" + _dwWKey] = v }
+    @objc(setResizable:) public func setResizable(_ v: Bool) { _dwWindowFlagStore["resizable" + _dwWKey] = v }
+    @objc(setFullScreen:) public func setFullScreen(_ v: Bool) { _dwWindowFlagStore["fullScreen" + _dwWKey] = v }
+    @objc(showWindow:) public func showWindowSel(_ sender: AnyObject?) { makeKeyAndOrderFront(sender) }
+    @objc(performClose:) public func performClose(_ sender: AnyObject?) { close() }
+    @objc(performMiniaturize:) public func performMiniaturize(_ sender: AnyObject?) { miniaturize(sender) }
+    @objc(setTitlebarAppearsTransparent:) public func setTitlebarAppearsTransparent(_ v: Bool) { titlebarAppearsTransparent = v }
+    @objc(setTitleVisibility:) public func setTitleVisibility(_ v: Int) { titleVisibility = v }
+    @objc(setContentViewController:) public func setContentViewController(_ vc: AnyObject?) { _dwWindowContentVCStore[UInt(bitPattern: UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque()))] = vc }
+}
+nonisolated(unsafe) private var _dwWindowContentVCStore: [UInt: AnyObject] = [:]
+
+extension NSWindowController {
+    @objc(initWithWindow:) public convenience init(windowObjc window: NSWindow?) { self.init(window: window) }
+    @objc(initWithWindowNibName:) public convenience init(windowNibNameObjc name: String) { self.init(windowNibName: name) }
+    @objc(window) public func windowValueObjc() -> NSWindow? { return window }
+    @objc(setWindow:) public func setWindow(_ w: NSWindow?) { window = w }
+    @objc(showWindow:) public func showWindowObjc(_ sender: AnyObject?) { showWindow(sender) }
+    @objc(close) public func closeObjc() { close() }
+    @objc(document) public func documentValue() -> AnyObject? { return document }
+    @objc(setDocument:) public func setDocument(_ d: AnyObject?) { document = d }
+}
+
+// P1.0: NSWindow selectors not yet implemented as Swift methods (kept in an
+// extension so the class vtable layout is unchanged).
+private extension NSWindow {
+    var _dwWKey: String { return String(UInt(bitPattern: UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque())), radix: 16) }
+}
+nonisolated(unsafe) private var _dwWindowFlagStore: [String: Any] = [:]
+nonisolated(unsafe) private var _dwWindowSizeStore: [String: CGSize] = [:]
+extension NSWindow {
 }

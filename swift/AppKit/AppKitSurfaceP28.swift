@@ -7566,7 +7566,6 @@ public extension NSBox {
     public var contentViewMargins: NSSize { get { fatalError() } set { fatalError() } }
     public var cornerRadius: CGFloat { get { fatalError() } set { fatalError() } }
     public var fillColor: NSColor { get { fatalError() } set { fatalError() } }
-    public var isTransparent: Bool { get { fatalError() } set { fatalError() } }
     public func setFrameFromContentFrame(_ contentFrame: NSRect) { fatalError() }
     public func sizeToFit() { fatalError() }
     public var title: String { get { fatalError() } set { fatalError() } }
@@ -7692,7 +7691,6 @@ public extension NSBrowser.DropOperation {
 }
 
 public extension NSBrowserCell {
-    public var alternateImage: NSImage? { get { fatalError() } set { fatalError() } }
     public class var branchImage: NSImage? { fatalError() }
     public class var highlightedBranchImage: NSImage? { fatalError() }
     public var isLeaf: Bool { get { fatalError() } set { fatalError() } }
@@ -7704,8 +7702,6 @@ public extension NSBrowserCell {
 public extension NSButton {
     public var activeCompressionOptions: NSUserInterfaceCompressionOptions { get { fatalError() } }
     public var allowsMixedState: Bool { get { fatalError() } set { fatalError() } }
-    public var alternateImage: NSImage? { get { fatalError() } set { fatalError() } }
-    public var alternateTitle: String { get { fatalError() } set { fatalError() } }
     public var attributedAlternateTitle: NSAttributedString { get { fatalError() } set { fatalError() } }
     public var attributedTitle: NSAttributedString { get { fatalError() } set { fatalError() } }
     public var bezelColor: NSColor? { get { fatalError() } set { fatalError() } }
@@ -7714,19 +7710,12 @@ public extension NSButton {
     public func getPeriodicDelay(_ delay: UnsafeMutablePointer<Float>, interval: UnsafeMutablePointer<Float>) { fatalError() }
     public var hasDestructiveAction: Bool { get { fatalError() } set { fatalError() } }
     public func highlight(_ flag: Bool) { fatalError() }
-    public var image: NSImage? { get { fatalError() } set { fatalError() } }
-    public var imageHugsTitle: Bool { get { fatalError() } set { fatalError() } }
-    public var imageScaling: NSImageScaling { get { fatalError() } set { fatalError() } }
-    public var isSpringLoaded: Bool { get { fatalError() } set { fatalError() } }
     public var isTransparent: Bool { get { fatalError() } set { fatalError() } }
-    public var keyEquivalent: String { get { fatalError() } set { fatalError() } }
-    public var keyEquivalentModifierMask: NSEvent.ModifierFlags { get { fatalError() } set { fatalError() } }
     public var maxAcceleratorLevel: Int { get { fatalError() } set { fatalError() } }
     public func minimumSize(withPrioritizedCompressionOptions prioritizedOptions: [NSUserInterfaceCompressionOptions]) -> NSSize { fatalError() }
     public func setNextState() { fatalError() }
     public func setPeriodicDelay(_ delay: Float, interval: Float) { fatalError() }
     public var showsBorderOnlyWhileMouseInside: Bool { get { fatalError() } set { fatalError() } }
-    public var sound: NSSound? { get { fatalError() } set { fatalError() } }
     public var symbolConfiguration: NSImage.SymbolConfiguration? { get { fatalError() } set { fatalError() } }
 }
 
@@ -15386,15 +15375,15 @@ public extension NSWindow {
     public func setAnchorAttribute(_ attr: NSLayoutConstraint.Attribute, for orientation: NSLayoutConstraint.Orientation) { fatalError() }
     public func setAutorecalculatesContentBorderThickness(_ flag: Bool, for edge: NSRectEdge) { fatalError() }
     public func setContentBorderThickness(_ thickness: CGFloat, for edge: NSRectEdge) { fatalError() }
-    public func setContentSize(_ size: NSSize) { fatalError() }
-    public func setDynamicDepthLimit(_ flag: Bool) { fatalError() }
-    public func setFrame(_ frameRect: NSRect, display displayFlag: Bool, animate animateFlag: Bool) { fatalError() }
+    @objc(setContentSize:) public func setContentSize(_ size: NSSize) { frame.size = size }
+    @objc(setDynamicDepthLimit:) public func setDynamicDepthLimit(_ flag: Bool) { _ = flag }
+    @objc(setFrame:display:animate:) public func setFrame(_ frameRect: NSRect, display displayFlag: Bool, animate animateFlag: Bool) { frame = frameRect; _ = (displayFlag, animateFlag) }
     public func setFrame(from string: NSWindow.PersistableFrameDescriptor) { fatalError() }
     public func setFrameUsingName(_ name: NSWindow.FrameAutosaveName, force: Bool) -> Bool { fatalError() }
-    public func setIsMiniaturized(_ flag: Bool) { fatalError() }
-    public func setIsVisible(_ flag: Bool) { fatalError() }
-    public func setIsZoomed(_ flag: Bool) { fatalError() }
-    public func setTitleWithRepresentedFilename(_ filename: String) { fatalError() }
+    @objc(setIsMiniaturized:) public func setIsMiniaturized(_ flag: Bool) { isMiniaturized = flag }
+    @objc(setIsVisible:) public func setIsVisible(_ flag: Bool) { if flag { orderFront(nil) } else { orderOut(nil) } }
+    @objc(setIsZoomed:) public func setIsZoomed(_ flag: Bool) { isZoomed = flag }
+    @objc(setTitleWithRepresentedFilename:) public func setTitleWithRepresentedFilename(_ filename: String) { title = filename }
     public var sharingType: NSWindow.SharingType { get { fatalError() } set { fatalError() } }
     public var showsResizeIndicator: Bool { get { fatalError() } set { fatalError() } }
     public var showsToolbarButton: Bool { get { fatalError() } set { fatalError() } }
@@ -15885,8 +15874,12 @@ public func NSApplicationMain(_ argc: Int32, _ argv: UnsafeMutablePointer<Unsafe
     // P1.0: wire the app delegate (class name *AppDelegate) and a default main
     // menu when the app has none; NSApplication.run() then registers the app
     // and calls the delegate's applicationDidFinishLaunching.
-    _ = _dwWireAppDelegate()
-    _dwInstallDefaultMenu()
+    // P1.0: storyboard apps keep their main menu + delegate outlet in
+    // Main.storyboardc/MainMenu.nib; decode it when present.
+    if !app._dwLoadMainMenuNib() {
+        _ = _dwWireAppDelegate()
+        _dwInstallDefaultMenu()
+    }
     app.run()
     return 0
 }

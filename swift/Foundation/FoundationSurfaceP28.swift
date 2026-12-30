@@ -1012,7 +1012,7 @@ public extension NSKeyValueObservingCustomization {
     public static func keyPathsAffectingValue(for key: AnyKeyPath) -> Set<AnyKeyPath> { fatalError() }
 }
 
-public struct NSKeyValueObservingOptions: OptionSet, Equatable {
+@frozen public struct NSKeyValueObservingOptions: OptionSet, Equatable {
     public let rawValue: UInt
     public init(rawValue: UInt) { self.rawValue = rawValue }
     public init(_ rawValue: UInt) { self.rawValue = rawValue }

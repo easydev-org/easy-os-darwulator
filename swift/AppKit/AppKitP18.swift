@@ -1772,6 +1772,9 @@ open class NSStatusBar: NSObject {
     public var thickness: CGFloat { return 24 }
 }
 
+nonisolated(unsafe) private var _dwBehaviorValue: [UInt: Int] = [:]
+nonisolated(unsafe) private var _dwAutosaveNameValue: [UInt: String] = [:]
+
 @objc(NSStatusItem)
 open class NSStatusItem: NSObject {
     public var length: CGFloat
@@ -1799,6 +1802,56 @@ open class NSStatusItem: NSObject {
     public func setButton(_ b: NSStatusBarButton?) { button = b }
     public func popUpMenu(_ menu: NSMenu) {}
     public func sendAction(on mask: Int) -> Int { return 1 }
+}
+
+// NSButton side-table storage for the AppKitSurfaceP28 properties that were
+// previously fatalError stubs (image / alternateImage / alternateTitle /
+// imageScaling / keyEquivalent / keyEquivalentModifierMask / isSpringLoaded).
+nonisolated(unsafe) private var _dwBtnImage: [UInt: NSImage] = [:]
+nonisolated(unsafe) private var _dwBtnAltImage: [UInt: NSImage] = [:]
+nonisolated(unsafe) private var _dwBtnAltTitle: [UInt: String] = [:]
+nonisolated(unsafe) private var _dwBtnImageScaling: [UInt: Int] = [:]
+nonisolated(unsafe) private var _dwBtnKeyEquiv: [UInt: String] = [:]
+nonisolated(unsafe) private var _dwBtnKeyMask: [UInt: UInt] = [:]
+nonisolated(unsafe) private var _dwBtnSpring: [UInt: Bool] = [:]
+
+extension NSButton {
+    private var _dwKey: UInt { return UInt(bitPattern: UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque())) }
+    public var image: NSImage? {
+        get { return _dwBtnImage[_dwKey] }
+        set { if let v = newValue { _dwBtnImage[_dwKey] = v } else { _dwBtnImage.removeValue(forKey: _dwKey) } }
+    }
+    public var alternateImage: NSImage? {
+        get { return _dwBtnAltImage[_dwKey] }
+        set { if let v = newValue { _dwBtnAltImage[_dwKey] = v } else { _dwBtnAltImage.removeValue(forKey: _dwKey) } }
+    }
+    public var alternateTitle: String {
+        get { return _dwBtnAltTitle[_dwKey] ?? "" }
+        set { _dwBtnAltTitle[_dwKey] = newValue }
+    }
+    public var imageScaling: Int {
+        get { return _dwBtnImageScaling[_dwKey] ?? 0 }
+        set { _dwBtnImageScaling[_dwKey] = newValue }
+    }
+    public var keyEquivalent: String {
+        get { return _dwBtnKeyEquiv[_dwKey] ?? "" }
+        set { _dwBtnKeyEquiv[_dwKey] = newValue }
+    }
+    public var keyEquivalentModifierMask: NSEvent.ModifierFlags {
+        get { return NSEvent.ModifierFlags(rawValue: _dwBtnKeyMask[_dwKey] ?? 0) }
+        set { _dwBtnKeyMask[_dwKey] = newValue.rawValue }
+    }
+    public var isSpringLoaded: Bool {
+        get { return _dwBtnSpring[_dwKey] ?? false }
+        set { _dwBtnSpring[_dwKey] = newValue }
+    }
+    @objc(setImage:) public func setImage(_ i: NSImage?) { image = i }
+    @objc(image) public func imageValue() -> NSImage? { return image }
+    @objc(setAlternateImage:) public func setAlternateImage(_ i: NSImage?) { alternateImage = i }
+    @objc(setAlternateTitle:) public func setAlternateTitle(_ t: String?) { alternateTitle = t ?? "" }
+    @objc(setKeyEquivalent:) public func setKeyEquivalent(_ k: String) { keyEquivalent = k }
+    @objc(setKeyEquivalentModifierMask:) public func setKeyEquivalentModifierMask(_ m: UInt) { keyEquivalentModifierMask = NSEvent.ModifierFlags(rawValue: m) }
+    @objc(setImageScaling:) public func setImageScaling(_ s: Int) { imageScaling = s }
 }
 
 @objc(NSStatusBarButton)
@@ -2001,23 +2054,23 @@ extension NSWindow {
     public func saveFrame(usingName name: String) {}
     public var backingScaleFactor: CGFloat { return 1.0 }
     public var isSheet: Bool { return sheetParent != nil }
-    public func setHasShadow(_ h: Bool) { hasShadow = h }
-    public func setLevel(_ l: Int) { level = l }
-    public func setStyleMask(_ m: Int) { styleMask = m }
-    public func setReleasedWhenClosed(_ r: Bool) { isReleasedWhenClosed = r }
-    public func setCollectionBehavior(_ b: Int) {}
+    @objc(setHasShadow:) public func setHasShadow(_ h: Bool) { hasShadow = h }
+    @objc(setLevel:) public func setLevel(_ l: Int) { level = l }
+    @objc(setStyleMask:) public func setStyleMask(_ m: Int) { styleMask = m }
+    @objc(setReleasedWhenClosed:) public func setReleasedWhenClosed(_ r: Bool) { isReleasedWhenClosed = r }
+    @objc(setCollectionBehavior:) public func setCollectionBehavior(_ b: Int) {}
     public var contentMinSize: CGSize { get { return _p18ContentMinSize } set { _p18ContentMinSize = newValue } }
     public var contentMaxSize: CGSize { get { return _p18ContentMaxSize } set { _p18ContentMaxSize = newValue } }
     public var minSize: CGSize { get { return _p18ContentMinSize } set { _p18ContentMinSize = newValue } }
     public var maxSize: CGSize { get { return _p18ContentMaxSize } set { _p18ContentMaxSize = newValue } }
-    public func setContentMinSize(_ s: CGSize) { _p18ContentMinSize = s }
-    public func setContentMaxSize(_ s: CGSize) { _p18ContentMaxSize = s }
-    public func setFrameAutosaveName(_ n: String) -> Bool { return true }
+    @objc(setContentMinSize:) public func setContentMinSize(_ s: CGSize) { _p18ContentMinSize = s }
+    @objc(setContentMaxSize:) public func setContentMaxSize(_ s: CGSize) { _p18ContentMaxSize = s }
+    @objc(setFrameAutosaveName:) public func setFrameAutosaveName(_ n: String) -> Bool { return true }
     public var toolbar: NSToolbar? {
         get { return _p18Toolbar }
         set { _p18Toolbar = newValue }
     }
-    public func setToolbar(_ t: NSToolbar?) { _p18Toolbar = t }
+    @objc(setToolbar:) public func setToolbar(_ t: NSToolbar?) { _p18Toolbar = t }
     public var titlebarSeparatorStyle: Int { get { return 0 } set { } }
     public var toolbarStyle: Int { get { return 0 } set { } }
 }
@@ -2152,4 +2205,32 @@ extension NSStackView {
         if orientation == 0 { return CGSize(width: total + edgeInsets.leading + edgeInsets.trailing, height: maxCross + edgeInsets.top + edgeInsets.bottom) }
         return CGSize(width: maxCross + edgeInsets.leading + edgeInsets.trailing, height: total + edgeInsets.top + edgeInsets.bottom)
     }
+}
+
+// P1.0: ObjC-selector entry points for NSStatusBar/NSStatusItem, in extensions
+// so the classes' existing Swift vtable layouts stay ABI-compatible.
+extension NSStatusBar {
+    @objc(systemStatusBar) public class func systemStatusBar() -> NSStatusBar { return system() }
+    @objc(statusItemWithLength:) public func statusItemWithLength(_ length: CGFloat) -> NSStatusItem { return statusItem(withLength: length) }
+}
+extension NSStatusItem {
+    @objc(setLength:) public func setLengthObjc(_ l: CGFloat) { length = l }
+    @objc(setVisible:) public func setVisibleObjc(_ v: Bool) { visible = v }
+    @objc(setEnabled:) public func setEnabledObjc(_ e: Bool) { isEnabled = e }
+    @objc(setMenu:) public func setMenuObjc(_ m: NSMenu?) { menu = m }
+    @objc(setToolTip:) public func setToolTipObjc(_ t: String?) { toolTip = t }
+    @objc(setButton:) public func setButtonObjc(_ b: NSStatusBarButton?) { button = b }
+    @objc(button) public func buttonValue() -> NSStatusBarButton? { return button }
+    @objc(popUpMenu:) public func popUpMenuObjc(_ menu: NSMenu) {}
+    @objc(sendActionOn:) public func sendActionObjc(on mask: Int) -> Int { return 1 }
+    @objc(setTarget:) public func setTarget(_ t: AnyObject?) { target = t }
+    @objc(setAction:) public func setAction(_ a: String?) { action = a }
+    @objc(setDoubleAction:) public func setDoubleAction(_ a: String?) { doubleAction = a }
+    @objc(setBehavior:) public func setBehavior(_ b: Int) { _dwBehaviorValue[_dwKey] = b }
+    @objc(behavior) public func behaviorGet() -> Int { return _dwBehaviorValue[_dwKey] ?? 0 }
+    @objc(setAutosaveName:) public func setAutosaveName(_ n: String?) { _dwAutosaveNameValue[_dwKey] = n }
+    @objc(autosaveName) public func autosaveNameGet() -> String? { return _dwAutosaveNameValue[_dwKey] }
+}
+private extension NSStatusItem {
+    var _dwKey: UInt { return UInt(bitPattern: UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque())) }
 }
