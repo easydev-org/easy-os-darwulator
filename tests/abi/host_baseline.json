@@ -176,6 +176,17 @@
       "std_thread": 0,
       "std_time": 0
     },
+    "crates/libsystem/src/mach_ports.rs": {
+      "dlopen": 0,
+      "extern_c": 0,
+      "proc_self": 0,
+      "raw_syscall": 0,
+      "std_fs": 0,
+      "std_net": 0,
+      "std_process": 0,
+      "std_thread": 0,
+      "std_time": 2
+    },
     "crates/libsystem/src/net_shims.rs": {
       "dlopen": 4,
       "extern_c": 7,
@@ -296,6 +307,6 @@
     "std_net": 3,
     "std_process": 18,
     "std_thread": 7,
-    "std_time": 19
+    "std_time": 21
   }
 }

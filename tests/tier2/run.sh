@@ -49,6 +49,7 @@ build_m "$HERE/clients/fsevents.m" "$HERE/fsevents.macho" -framework CoreService
 build_c "$HERE/clients/sigaction.c" "$HERE/sigaction.macho"
 build_c "$HERE/clients/kqueue.c" "$HERE/kqueue.macho"
 build_c "$HERE/clients/xpc.c" "$HERE/xpc.macho"
+build_c "$HERE/clients/mach_ports.c" "$HERE/mach_ports.macho"
 build_m "$HERE/clients/launch.m" "$HERE/launch.macho" -framework CoreServices -framework Foundation
 build_c "$HERE/clients/launchee.c" "$HERE/launchee.macho"
 build_c "$HERE/clients/imageio.c" "$HERE/imageio.macho" -framework ImageIO -framework CoreGraphics -framework Foundation
@@ -111,6 +112,17 @@ out="$(DW_FSE_DIR="${TMPDIR:-/tmp}/dw_fse_dir" run "$HERE/fsevents.macho")"
 expect fsevents "$out" "create=1"
 expect fsevents "$out" "start=1"
 expect fsevents "$out" "events=1 created=1 modified=1 removed=1"
+
+out="$(run "$HERE/mach_ports.macho")"
+expect mach_ports "$out" "alloc=1"
+expect mach_ports "$out" "recv=0 id=4660 body0=42 body1=feedface"
+expect mach_ports "$out" "timeout=0x10004003"
+expect mach_ports "$out" "toolarge=0x10004004 need=40"
+expect mach_ports "$out" "lookup=0 found=1"
+expect mach_ports "$out" "missing=1102"
+expect mach_ports "$out" "bootstrap_send=0 recv=0 body0=123"
+expect mach_ports "$out" "reply_in=0 reply_port=1"
+expect mach_ports "$out" "reply=0 recv=0 body0=777"
 
 out="$(run "$HERE/xpc.macho")"
 expect xpc "$out" "str=hello uint=42 count=2"

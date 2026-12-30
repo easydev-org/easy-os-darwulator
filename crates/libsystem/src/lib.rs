@@ -22,6 +22,7 @@ pub mod winsrv;
 pub mod net_shims;
 mod vulkan_shims;
 mod tlv;
+mod mach_ports;
 mod cxx_shims;
 pub mod fs_session;
 pub mod fs_shims;
@@ -283,6 +284,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.extend(pthread_shim::symbol_table());
     t.extend(dl_shim::symbol_table());
     t.extend(text_shims::symbol_table());
+    t.extend(mach_ports::symbol_table());
     // variadic trampolines
     extern "C" { fn dw_fprintf_tramp(); fn dw_snprintf_tramp(); fn dw_asprintf_tramp(); fn dw_sscanf_tramp(); fn dw_printf_tramp(); fn dw_sprintf_tramp(); fn dw_snprintf_chk_tramp(); }
     t.push(("_fprintf", dw_fprintf_tramp as *const () as usize));
