@@ -25,9 +25,10 @@ src="$1"; out="$2"; obj="${out%.macho}.o"
   -L "$SDK/usr/lib" -L "$RES/macosx" \
   -L swift/Foundation -L swift/ObjectiveC -L swift/AppKit -L swift/CoreGraphics \
   -L swift/Combine -L swift/Observation -L swift/QuartzCore -L swift/SwiftUI \
-  -L swift/Dispatch \
+  -L swift/Dispatch -L swift/Metal -L swift/CoreText \
   -F "$SDK/System/Library/Frameworks" \
   -framework ImageIO -framework Security -framework CoreServices \
   -framework CFNetwork -framework CoreFoundation \
-  -lFoundation -lObjectiveC -lAppKit -lDispatch -lSystem -lswiftCore
+  -lFoundation -lObjectiveC -lAppKit -lDispatch -lSwiftUI -lObservation \
+  -lCombine -lCoreGraphics -lQuartzCore -lMetal -lCoreText -lSystem -lswiftCore
 rm -f "$obj"
