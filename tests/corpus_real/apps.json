@@ -200,8 +200,9 @@
       "version": "2.0.7",
       "source": "https://github.com/rxhanson/Rectangle/releases/download/v2.0.7/Rectangle2.0.7.zip",
       "level": "L2-gui",
-      "status": "gap",
-      "gap": "unresolved symbol _$sSS10FoundationE10contentsOf8encodingSSAA3URLVh_SSAAE8EncodingVtKcfC (Foundation String(contentsOf:encoding:); 127 Swift symbols remain)"
+      "status": "pass",
+      "gap": "",
+      "note": "runs (LOAD_OK rc=0): NSApplicationMain real impl; libFoundation carries CoreFoundation.o + SwiftUI NSViewRepresentable stubs + Dispatch thunks"
     },
     {
       "name": "KeyCastr",
