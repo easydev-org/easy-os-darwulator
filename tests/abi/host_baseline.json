@@ -154,17 +154,6 @@
       "std_thread": 1,
       "std_time": 0
     },
-    "crates/libsystem/src/pthread_shim.rs": {
-      "dlopen": 0,
-      "extern_c": 1,
-      "proc_self": 0,
-      "raw_syscall": 0,
-      "std_fs": 0,
-      "std_net": 0,
-      "std_process": 0,
-      "std_thread": 0,
-      "std_time": 0
-    },
     "crates/libsystem/src/tlv.rs": {
       "dlopen": 0,
       "extern_c": 2,
@@ -200,7 +189,7 @@
     },
     "crates/libsystem/src/vulkan_shims.rs": {
       "dlopen": 4,
-      "extern_c": 1,
+      "extern_c": 0,
       "proc_self": 0,
       "raw_syscall": 0,
       "std_fs": 0,
@@ -256,7 +245,7 @@
   },
   "totals": {
     "dlopen": 6,
-    "extern_c": 24,
+    "extern_c": 22,
     "proc_self": 1,
     "raw_syscall": 0,
     "std_fs": 33,

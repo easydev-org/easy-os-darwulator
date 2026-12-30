@@ -89,6 +89,7 @@ pub trait HostSys: Send + Sync {
     fn isatty(&self, fd: i32) -> i32;
     fn sysconf(&self, name: i64) -> i64;
     fn getenv(&self, name: *const u8) -> *mut u8;
+    fn setenv_host(&self, name: *const u8, value: *const u8, overwrite: i32) -> i32;
     fn proc_exit(&self, code: i32) -> !;
     /// Spawn a host process (detached or waited by caller); returns 0 on
     /// success.
@@ -482,4 +483,42 @@ pub mod hostlibc6 {
         #[link_name = "fstatat"] pub fn host_fstatat(dfd: i32, p: *const u8, buf: *mut LinuxStat, flags: i32) -> i32;
         pub fn nanosleep(req: *const [i64; 2], rem: *mut [i64; 2]) -> i32;
     }
+}
+
+
+// ---- pthread bindings for the pthread shim (host boundary: hostsys) ----
+pub mod hostlibc_pthread {
+    use core::ffi::c_void;
+    extern "C" {
+    pub fn pthread_create(t: *mut usize, attr: *const c_void, start: extern "C" fn(*mut c_void) -> *mut c_void, arg: *mut c_void) -> i32;
+    pub fn pthread_join(t: usize, ret: *mut *mut c_void) -> i32;
+    pub fn pthread_detach(t: usize) -> i32;
+    pub fn pthread_exit(ret: *mut c_void) -> !;
+    pub fn pthread_self() -> usize;
+    pub fn pthread_mutex_init(m: *mut c_void, attr: *const c_void) -> i32;
+    pub fn pthread_mutex_destroy(m: *mut c_void) -> i32;
+    pub fn pthread_mutex_lock(m: *mut c_void) -> i32;
+    pub fn pthread_mutex_unlock(m: *mut c_void) -> i32;
+    pub fn pthread_mutex_trylock(m: *mut c_void) -> i32;
+    pub fn pthread_mutexattr_init(a: *mut c_void) -> i32;
+    pub fn pthread_mutexattr_destroy(a: *mut c_void) -> i32;
+    pub fn pthread_mutexattr_settype(a: *mut c_void, t: i32) -> i32;
+    pub fn pthread_cond_init(c: *mut c_void, attr: *const c_void) -> i32;
+    pub fn pthread_cond_destroy(c: *mut c_void) -> i32;
+    pub fn pthread_cond_wait(c: *mut c_void, m: *mut c_void) -> i32;
+    pub fn pthread_cond_timedwait(c: *mut c_void, m: *mut c_void, ts: *const c_void) -> i32;
+    pub fn pthread_cond_signal(c: *mut c_void) -> i32;
+    pub fn pthread_cond_broadcast(c: *mut c_void) -> i32;
+    pub fn pthread_condattr_init(a: *mut c_void) -> i32;
+    pub fn pthread_condattr_destroy(a: *mut c_void) -> i32;
+    pub fn sem_init(s: *mut c_void, pshared: i32, value: u32) -> i32;
+    pub fn sem_destroy(s: *mut c_void) -> i32;
+    pub fn sem_wait(s: *mut c_void) -> i32;
+    pub fn sem_trywait(s: *mut c_void) -> i32;
+    pub fn sem_timedwait(s: *mut c_void, ts: *const c_void) -> i32;
+    pub fn sem_post(s: *mut c_void) -> i32;
+    pub fn sem_getvalue(s: *mut c_void, v: *mut i32) -> i32;
+    pub fn malloc(n: usize) -> *mut u8;
+    pub fn free(p: *mut u8);
+}
 }

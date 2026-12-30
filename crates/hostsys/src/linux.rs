@@ -44,6 +44,7 @@ extern "C" {
     fn isatty(fd: i32) -> i32;
     fn sysconf(name: i32) -> i64;
     fn getenv(name: *const u8) -> *mut u8;
+    fn setenv(name: *const u8, value: *const u8, overwrite: i32) -> i32;
     fn dlopen(filename: *const core::ffi::c_char, flags: i32) -> *mut c_void;
     fn dlsym(handle: *mut c_void, symbol: *const core::ffi::c_char) -> *mut c_void;
     fn dlerror() -> *const core::ffi::c_char;
@@ -194,6 +195,7 @@ impl HostSys for LinuxHostSys {
     fn isatty(&self, fd: i32) -> i32 { unsafe { isatty(fd) } }
     fn sysconf(&self, name: i64) -> i64 { unsafe { sysconf(name as i32) } }
     fn getenv(&self, name: *const u8) -> *mut u8 { unsafe { getenv(name) } }
+    fn setenv_host(&self, name: *const u8, value: *const u8, overwrite: i32) -> i32 { unsafe { setenv(name, value, overwrite) } }
     fn proc_exit(&self, code: i32) -> ! {
         unsafe { syscall(231, code as i64); loop { core::hint::spin_loop(); } }
     }

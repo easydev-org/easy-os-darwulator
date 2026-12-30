@@ -19,38 +19,8 @@ struct ThreadBlock {
 
 const TB_MAGIC: u64 = 0x4457_5448_5244_0001;
 
-extern "C" {
-    fn pthread_create(t: *mut usize, attr: *const c_void, start: extern "C" fn(*mut c_void) -> *mut c_void, arg: *mut c_void) -> i32;
-    fn pthread_join(t: usize, ret: *mut *mut c_void) -> i32;
-    fn pthread_detach(t: usize) -> i32;
-    fn pthread_exit(ret: *mut c_void) -> !;
-    fn pthread_self() -> usize;
-    fn pthread_mutex_init(m: *mut c_void, attr: *const c_void) -> i32;
-    fn pthread_mutex_destroy(m: *mut c_void) -> i32;
-    fn pthread_mutex_lock(m: *mut c_void) -> i32;
-    fn pthread_mutex_unlock(m: *mut c_void) -> i32;
-    fn pthread_mutex_trylock(m: *mut c_void) -> i32;
-    fn pthread_mutexattr_init(a: *mut c_void) -> i32;
-    fn pthread_mutexattr_destroy(a: *mut c_void) -> i32;
-    fn pthread_mutexattr_settype(a: *mut c_void, t: i32) -> i32;
-    fn pthread_cond_init(c: *mut c_void, attr: *const c_void) -> i32;
-    fn pthread_cond_destroy(c: *mut c_void) -> i32;
-    fn pthread_cond_wait(c: *mut c_void, m: *mut c_void) -> i32;
-    fn pthread_cond_timedwait(c: *mut c_void, m: *mut c_void, ts: *const c_void) -> i32;
-    fn pthread_cond_signal(c: *mut c_void) -> i32;
-    fn pthread_cond_broadcast(c: *mut c_void) -> i32;
-    fn pthread_condattr_init(a: *mut c_void) -> i32;
-    fn pthread_condattr_destroy(a: *mut c_void) -> i32;
-    fn sem_init(s: *mut c_void, pshared: i32, value: u32) -> i32;
-    fn sem_destroy(s: *mut c_void) -> i32;
-    fn sem_wait(s: *mut c_void) -> i32;
-    fn sem_trywait(s: *mut c_void) -> i32;
-    fn sem_timedwait(s: *mut c_void, ts: *const c_void) -> i32;
-    fn sem_post(s: *mut c_void) -> i32;
-    fn sem_getvalue(s: *mut c_void, v: *mut i32) -> i32;
-    fn malloc(n: usize) -> *mut u8;
-    fn free(p: *mut u8);
-}
+use darwulator_hostsys::hostlibc_pthread::*;
+
 
 const DARWIN_PTHREAD_MUTEX_SIZE: usize = 64;
 const DARWIN_PTHREAD_COND_SIZE: usize = 48;

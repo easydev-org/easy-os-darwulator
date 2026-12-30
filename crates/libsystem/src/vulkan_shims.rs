@@ -19,8 +19,8 @@ const RTLD_NOW: i32 = 2;
 #[inline] unsafe fn dlopen(filename: *const u8, flags: i32) -> *mut c_void { darwulator_hostsys::host().dlopen_host(filename as *const core::ffi::c_char, flags) }
 #[inline] unsafe fn dlsym(handle: *mut c_void, symbol: *const u8) -> *mut c_void { darwulator_hostsys::host().dlsym_host(handle, symbol as *const core::ffi::c_char) }
 #[inline] unsafe fn getenv(name: *const u8) -> *const u8 { darwulator_hostsys::host().getenv(name) }
-extern "C" {
-    fn setenv(name: *const u8, value: *const u8, overwrite: i32) -> i32;
+#[inline] unsafe fn setenv(name: *const u8, value: *const u8, overwrite: i32) -> i32 {
+    darwulator_hostsys::host().setenv_host(name, value, overwrite)
 }
 
 // ---- Vulkan structs (x86_64 C ABI layouts) ----
