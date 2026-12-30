@@ -19,6 +19,11 @@ fn host_symbols() -> HashMap<String, u64> {
     for (name, addr) in darwulator_corefoundation::symbol_table() {
         syms.insert(name.to_string(), addr as u64);
     }
+    // Apple Clang-module mangling uses `So<len>ObjCClassC` for NS types, while
+    // our Swift modules use `AA<len>ObjCClassC` / `So...C` differently.  When a
+    // symbol is not found under its Apple spelling, the dyld resolver falls
+    // back here: try replacing the `So<len>NameC` prefix with `AA<len>NameC`
+    // and vice versa using the loaded dylibs' exports (populated below).
     syms
 }
 

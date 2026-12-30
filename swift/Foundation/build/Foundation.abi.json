@@ -738590,6 +738590,443 @@
         "funcSelfKind": "NonMutating"
       },
       {
+        "kind": "Function",
+        "name": "_dwStringTrimmingCharacters",
+        "printedName": "_dwStringTrimmingCharacters(_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "CharacterSet",
+            "printedName": "Foundation.CharacterSet",
+            "usr": "s:10Foundation12CharacterSetV"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation27_dwStringTrimmingCharactersyS2S_AA12CharacterSetVtF",
+        "mangledName": "$sSy10FoundationE18trimmingCharacters2inSSAA12CharacterSetV_tF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName",
+          "RawDocComment"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwStringReplacingOccurrences",
+        "printedName": "_dwStringReplacingOccurrences(_:_:_:_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.Range<Swift.String.Index>?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Range",
+                "printedName": "Swift.Range<Swift.String.Index>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Index",
+                    "printedName": "Swift.String.Index",
+                    "usr": "s:SS5IndexV"
+                  }
+                ],
+                "usr": "s:Sn"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation29_dwStringReplacingOccurrencesyS2S_S2SSiSnySS5IndexVGSgtF",
+        "mangledName": "$sSy10FoundationE20replacingOccurrences2of4with7options5rangeSSqd___qd_0_So22NSStringCompareOptionsVSnySS5IndexVGSgtSyRd__SyRd_0_r0_lF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwStringLocalizedStandardCompare",
+        "printedName": "_dwStringLocalizedStandardCompare(_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "ComparisonResult",
+            "printedName": "Foundation.ComparisonResult",
+            "usr": "s:10Foundation16ComparisonResultO"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation33_dwStringLocalizedStandardCompareyAA16ComparisonResultOSS_SStF",
+        "mangledName": "$sSy10FoundationE24localizedStandardCompareySo18NSComparisonResultVqd__SyRd__lF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName",
+          "RawDocComment"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwStringLocalizedCaseInsensitiveCompare",
+        "printedName": "_dwStringLocalizedCaseInsensitiveCompare(_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "ComparisonResult",
+            "printedName": "Foundation.ComparisonResult",
+            "usr": "s:10Foundation16ComparisonResultO"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation40_dwStringLocalizedCaseInsensitiveCompareyAA16ComparisonResultOSS_SStF",
+        "mangledName": "$sSy10FoundationE31localizedCaseInsensitiveCompareySo18NSComparisonResultVqd__SyRd__lF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwStringData",
+        "printedName": "_dwStringData(_:_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Foundation.Data?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              }
+            ],
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Encoding",
+            "printedName": "Swift.String.Encoding",
+            "usr": "s:SS10FoundationE8EncodingV"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "usr": "s:Sb"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation13_dwStringDatayAA0D0VSgSS_SSAAE8EncodingVSbtF",
+        "mangledName": "$sSy10FoundationE4data5using20allowLossyConversionAA4DataVSgSSAAE8EncodingV_SbtF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwStringWrite",
+        "printedName": "_dwStringWrite(_:_:_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "URL",
+            "printedName": "Foundation.URL",
+            "usr": "s:10Foundation3URLV"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "usr": "s:Sb"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Encoding",
+            "printedName": "Swift.String.Encoding",
+            "usr": "s:SS10FoundationE8EncodingV"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation14_dwStringWriteyySS_AA3URLVSbSSAAE8EncodingVtKF",
+        "mangledName": "$sSy10FoundationE5write2to10atomically8encodingyAA3URLV_SbSSAAE8EncodingVtKF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "throwing": true,
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwInt32Truncating",
+        "printedName": "_dwInt32Truncating(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int32",
+            "printedName": "Swift.Int32",
+            "usr": "s:s5Int32V"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "NSNumber",
+            "printedName": "Foundation.NSNumber",
+            "usr": "c:@M@Foundation@objc(cs)NSNumber"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation18_dwInt32Truncatingys0C0VAA8NSNumberCF",
+        "mangledName": "$ss5Int32V10FoundationE10truncatingABSo8NSNumberCh_tcfC",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName",
+          "RawDocComment"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwUInt32Truncating",
+        "printedName": "_dwUInt32Truncating(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "UInt32",
+            "printedName": "Swift.UInt32",
+            "usr": "s:s6UInt32V"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "NSNumber",
+            "printedName": "Foundation.NSNumber",
+            "usr": "c:@M@Foundation@objc(cs)NSNumber"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation19_dwUInt32Truncatingys0C0VAA8NSNumberCF",
+        "mangledName": "$ss6UInt32V10FoundationE10truncatingABSo8NSNumberCh_tcfC",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwNSObjectEq",
+        "printedName": "_dwNSObjectEq(_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "usr": "s:Sb"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "NSObject",
+            "printedName": "Foundation.NSObject",
+            "usr": "c:objc(cs)NSObject"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "NSObject",
+            "printedName": "Foundation.NSObject",
+            "usr": "c:objc(cs)NSObject"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation13_dwNSObjectEqySbSo0C0C_ADtF",
+        "mangledName": "$sSo8NSObjectC10ObjectiveCE2eeoiySbAB_ABtFZ",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName",
+          "RawDocComment"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwNSObjectRawHash",
+        "printedName": "_dwNSObjectRawHash(_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "NSObject",
+            "printedName": "Foundation.NSObject",
+            "usr": "c:objc(cs)NSObject"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation18_dwNSObjectRawHashySiSo0C0C_SitF",
+        "mangledName": "$sSo8NSObjectC10ObjectiveCE13_rawHashValue4seedS2i_tF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwSwiftUIRoundedInsetMa",
+        "printedName": "_dwSwiftUIRoundedInsetMa()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation24_dwSwiftUIRoundedInsetMaSiyF",
+        "mangledName": "$s7SwiftUI16RoundedRectangleV6_InsetVMa",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName",
+          "RawDocComment"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwSwiftUIRoundedInsetMn",
+        "printedName": "_dwSwiftUIRoundedInsetMn()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation24_dwSwiftUIRoundedInsetMnSiyF",
+        "mangledName": "$s7SwiftUI16RoundedRectangleV6_InsetVMn",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
         "kind": "TypeDecl",
         "name": "NSObject",
         "printedName": "NSObject",

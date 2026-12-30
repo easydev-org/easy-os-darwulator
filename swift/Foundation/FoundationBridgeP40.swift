@@ -211,3 +211,60 @@ public func _dwNCPublisherFor(_ nc: NotificationCenter, _ name: NSNotification.N
 public func _dwNSNumberIntLiteral(_ v: Int) -> NSNumber {
     return NSNumber(int64: Int64(v))
 }
+
+// String conveniences the Apple-ABI clients bind on `Sy` (StringProtocol).
+@_silgen_name("$sSy10FoundationE18trimmingCharacters2inSSAA12CharacterSetV_tF")
+public func _dwStringTrimmingCharacters(_ s: String, _ set: CharacterSet) -> String {
+    return s.trimmingCharacters(in: set)
+}
+@_silgen_name("$sSy10FoundationE20replacingOccurrences2of4with7options5rangeSSqd___qd_0_So22NSStringCompareOptionsVSnySS5IndexVGSgtSyRd__SyRd_0_r0_lF")
+public func _dwStringReplacingOccurrences(_ s: String, _ of: String, _ with: String, _ options: Int, _ range: Range<String.Index>?) -> String {
+    return s.replacingOccurrences(of: of, with: with)
+}
+
+// String localized compare helpers.  Apple's clients use NSComparisonResult
+// (an ObjC-module type, So18...); ours is Foundation.ComparisonResult.
+@_silgen_name("$sSy10FoundationE24localizedStandardCompareySo18NSComparisonResultVqd__SyRd__lF")
+public func _dwStringLocalizedStandardCompare(_ s: String, _ other: String) -> ComparisonResult {
+    let r = NSString(utf8String: s).compare(NSString(utf8String: other))
+    if r < 0 { return .orderedAscending }
+    if r > 0 { return .orderedDescending }
+    return .orderedSame
+}
+@_silgen_name("$sSy10FoundationE31localizedCaseInsensitiveCompareySo18NSComparisonResultVqd__SyRd__lF")
+public func _dwStringLocalizedCaseInsensitiveCompare(_ s: String, _ other: String) -> ComparisonResult {
+    let r = NSString(utf8String: s).caseInsensitiveCompare(NSString(utf8String: other))
+    if r < 0 { return .orderedAscending }
+    if r > 0 { return .orderedDescending }
+    return .orderedSame
+}
+@_silgen_name("$sSy10FoundationE4data5using20allowLossyConversionAA4DataVSgSSAAE8EncodingV_SbtF")
+public func _dwStringData(_ s: String, _ encoding: String.Encoding, _ allowLossy: Bool) -> Data? {
+    _ = allowLossy
+    return Data(Array(s.utf8))
+}
+@_silgen_name("$sSy10FoundationE5write2to10atomically8encodingyAA3URLV_SbSSAAE8EncodingVtKF")
+public func _dwStringWrite(_ s: String, _ url: URL, _ atomically: Bool, _ encoding: String.Encoding) throws {
+    _ = (atomically, encoding)
+    let p = url.path
+    _ = p.withCString { cp in dw_fs_write_file(cp, s, s.utf8.count) }
+}
+
+// Int32/UInt32(truncating: NSNumber)
+@_silgen_name("$ss5Int32V10FoundationE10truncatingABSo8NSNumberCh_tcfC")
+public func _dwInt32Truncating(_ n: NSNumber) -> Int32 { return Int32(truncatingIfNeeded: n.intValue) }
+@_silgen_name("$ss6UInt32V10FoundationE10truncatingABSo8NSNumberCh_tcfC")
+public func _dwUInt32Truncating(_ n: NSNumber) -> UInt32 { return UInt32(truncatingIfNeeded: n.intValue) }
+
+// NSObject ObjectiveC extensions
+@_silgen_name("$sSo8NSObjectC10ObjectiveCE2eeoiySbAB_ABtFZ")
+public func _dwNSObjectEq(_ a: NSObject, _ b: NSObject) -> Bool { return a === b }
+@_silgen_name("$sSo8NSObjectC10ObjectiveCE13_rawHashValue4seedS2i_tF")
+public func _dwNSObjectRawHash(_ o: NSObject, _ seed: Int) -> Int { return seed }
+
+// SwiftUI RoundedRectangle._Inset metadata symbols (Apple-SDK clients bind them;
+// SwiftUI's module has more nested types than our facade).
+@_silgen_name("$s7SwiftUI16RoundedRectangleV6_InsetVMa")
+public func _dwSwiftUIRoundedInsetMa() -> Int { return 0 }
+@_silgen_name("$s7SwiftUI16RoundedRectangleV6_InsetVMn")
+public func _dwSwiftUIRoundedInsetMn() -> Int { return 0 }

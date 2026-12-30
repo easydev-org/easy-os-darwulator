@@ -146,3 +146,12 @@ _$sSS10FoundationE10contentsOf8encodingSSAA3URLVh_SSAAE8EncodingVtKcfC = _$sSS10
 // ours is emitted as `AdAMc` (retroactive conformance via Foundation module).
 .globl _$sSo20NSNotificationCenterC10FoundationE9PublisherV7CombineAdCMc
 _$sSo20NSNotificationCenterC10FoundationE9PublisherV7CombineAdCMc = _$s10Foundation18NotificationCenterC9PublisherV7CombineAdAMc
+
+// P40: NSRunLoop is the ObjC spelling of our RunLoop; Apple-SDK clients bind
+// So9NSRunLoopC...SchedulerOptions and the Combine.Scheduler conformance.
+.globl _$sSo9NSRunLoopC10FoundationE16SchedulerOptionsVMa
+_$sSo9NSRunLoopC10FoundationE16SchedulerOptionsVMa = _$s10Foundation7RunLoopC16SchedulerOptionsVMa
+.globl _$sSo9NSRunLoopC10FoundationE16SchedulerOptionsVMn
+_$sSo9NSRunLoopC10FoundationE16SchedulerOptionsVMn = _$s10Foundation7RunLoopC16SchedulerOptionsVMn
+.globl _$sSo9NSRunLoopC7Combine9Scheduler10FoundationMc
+_$sSo9NSRunLoopC7Combine9Scheduler10FoundationMc = _$s10Foundation7RunLoopC7Combine9SchedulerAAMc
