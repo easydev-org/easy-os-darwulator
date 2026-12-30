@@ -109,6 +109,7 @@ pub struct InputEvent {
 
 pub struct State {
     pub displays: Vec<(i32, i32, f64, String)>,
+    pub display_origins: Vec<(i32, i32)>,
     pub windows: Vec<Win>,
     pub apps: Vec<App>,
     pub menu_app: String,
@@ -143,6 +144,7 @@ fn st() -> &'static Mutex<State> {
     S.get_or_init(|| {
         Mutex::new(State {
             displays: vec![(1024, 768, 1.0, "Built-in Display".into())],
+            display_origins: vec![(0, 0)],
             windows: Vec::new(),
             apps: Vec::new(),
             menu_app: "App".into(),
@@ -200,6 +202,7 @@ unsafe fn copy_out(buf: *mut u8, cap: usize, data: &[u8]) -> i32 {
 pub extern "C" fn dw_ws_reset() {
     if let Ok(mut s) = st().lock() {
         s.displays = vec![(1024, 768, 1.0, "Built-in Display".into())];
+        s.display_origins = vec![(0, 0)];
         s.windows.clear();
         s.apps.clear();
         s.menus.clear();
@@ -231,6 +234,7 @@ pub extern "C" fn dw_ws_reset() {
 pub unsafe extern "C" fn dw_ws_display_add(w: i32, h: i32, scale: f64, name: *const u8) -> i32 {
     if let Ok(mut s) = st().lock() {
         s.displays.push((w, h, scale, cstr(name)));
+        s.display_origins.push((0, 0));
         return (s.displays.len() - 1) as i32;
     }
     -1
@@ -255,6 +259,39 @@ pub unsafe extern "C" fn dw_ws_display_info(i: i32, out: *mut i64) -> i32 {
     *out.add(1) = d.1 as i64;
     *out.add(2) = d.2.to_bits() as i64;
     *out.add(3) = d.3.len() as i64;
+    0
+}
+
+/// Set a display's top-left origin in the virtual desktop (multi-monitor
+/// layout).  `dw_ws_display_bounds` reports [x, y, w, h].
+#[no_mangle]
+pub extern "C" fn dw_ws_display_set_origin(i: i32, x: i32, y: i32) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        if i >= 0 && (i as usize) < s.displays.len() {
+            let n = s.displays.len();
+            if s.display_origins.len() < n {
+                s.display_origins.resize(n, (0, 0));
+            }
+            s.display_origins[i as usize] = (x, y);
+            return 0;
+        }
+    }
+    -1
+}
+
+/// out = [x, y, w, h] in points for display `i`.
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_display_bounds(i: i32, out: *mut i64) -> i32 {
+    let s = match st().lock() { Ok(s) => s, Err(_) => return -1 };
+    if i < 0 || i as usize >= s.displays.len() || out.is_null() {
+        return -1;
+    }
+    let d = &s.displays[i as usize];
+    let (ox, oy) = s.display_origins.get(i as usize).copied().unwrap_or((0, 0));
+    *out.add(0) = ox as i64;
+    *out.add(1) = oy as i64;
+    *out.add(2) = d.0 as i64;
+    *out.add(3) = d.1 as i64;
     0
 }
 
@@ -1893,6 +1930,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_ws_display_add", dw_ws_display_add as *const () as usize),
         ("dw_ws_display_count", dw_ws_display_count as *const () as usize),
         ("dw_ws_display_info", dw_ws_display_info as *const () as usize),
+        ("dw_ws_display_set_origin", dw_ws_display_set_origin as *const () as usize),
+        ("dw_ws_display_bounds", dw_ws_display_bounds as *const () as usize),
         ("dw_ws_display_text", dw_ws_display_text as *const () as usize),
         ("dw_ws_register_app", dw_ws_register_app as *const () as usize),
         ("dw_ws_app_count", dw_ws_app_count as *const () as usize),

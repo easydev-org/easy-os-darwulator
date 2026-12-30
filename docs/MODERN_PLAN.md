@@ -146,6 +146,21 @@ monitors, `NSWindow.backingScaleFactor`, `NSView.convertToBacking`.
 **Acceptance**: `tests/modern/dpi` probe: 2 monitors (1024x768 + 1920x1080),
 window `backingScaleFactor`, `CGDisplayBounds` for both.
 
+**Status (done, P1.2 slice)**: `tests/modern/dpi/run.sh` → `MODERN_DPI_PASS`:
+- winsrv displays carry an origin (`dw_ws_display_set_origin`,
+  `dw_ws_display_bounds` → [x,y,w,h]); `dw_ws_reset`/`_add` keep origins in
+  sync with the display list.
+- `NSScreen.screens` uses the per-display bounds (multi-monitor frames with
+  origins); `CGDisplayBounds` returns the secondary-monitor origin and
+  `CGDisplayPixelsWide/High` = points × backing scale (Retina 1440×900@2 →
+  2880×1800); `NSWindow.screen` returns the screen intersecting the frame;
+  `NSWindow.backingScaleFactor` follows `screenFrame` (or `screen`), and
+  `_dwToBacking`/`_dwFromBacking`/`_dwToScreen`/`_dwFromScreen` (NSWindow,
+  NSView) scale by the window's backing scale.
+- New probe lines: `multimon=scr1=1024,0 1440x900 scr2=100,200 bounds1=1024,0
+  cgB1=1024,1440x900 px1=2880x1800 px2=3840x2160` and `winscreen=name=Built-in
+  Retina scale=2.0 toB=20,40,60x80 fromB=10,20,30x40`.
+
 ### P1.3 Input / IME / hotkeys (mirrors P3.6)
 
 Already have: `input_shims` evdev reader, `NSApplication.inputPump` event

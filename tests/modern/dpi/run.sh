@@ -13,6 +13,8 @@ display0=1024x768@1.0 display1=1440x900@2.0 display2=3840x2160@1.0
 screens=count=3 main=1024x768 scale=1.0
 cg=main=1 bounds=1024x768 pixels=1024x768 active=3 err=9 d2=3840x2160
 window=scale=2.0 frame=320x200 screen=1440x900@2.0
+multimon=scr1=1024,0 1440x900 scr2=100,200 bounds1=1024,0 cgB1=1024,1440x900 px1=2880x1800 px2=3840x2160
+winscreen=name=Built-in Retina scale=2.0 toB=20,40,60x80 fromB=10,20,30x40
 DPI_PROBE_DONE
 EXP
 )"

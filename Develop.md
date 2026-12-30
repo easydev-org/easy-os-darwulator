@@ -363,3 +363,24 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - **坑**：给 Swift `@objc` 类本体加成员/存储属性观察者（didSet）会改变 vtable/布局，
   导致预编译客户端（p21.swift.macho、modern shell probe）在测试结束后 SIGSEGV；新增
   API 一律放 extension（AppKitP18 末尾、AppKitShellP11.swift），已存在的方法只改方法体。
+
+## P1.2 DPI / 多显示器
+
+- `crates/libsystem/src/winsrv.rs`：`State.display_origins` +
+  `dw_ws_display_set_origin(i,x,y)` / `dw_ws_display_bounds(i, out[x,y,w,h])`；
+  `dw_ws_reset` 与 `dw_ws_display_add` 同步扩容 origins。
+- `swift/CoreGraphics/CoreGraphicsSurfaceP32.swift`：`_dwDisplayBounds` 用
+  bounds（含副屏 origin）；`CoreGraphics.swift` 的 `_dwDisplayPixels` 把
+  points×backing scale 取整（Retina 1440x900@2 → 2880x1800）。
+- `swift/AppKit/AppKitP21.swift`：`NSScreen.screens` 用 `dw_ws_display_bounds`
+  的 [x,y,w,h] 作为 frame（多屏布局）；`AppKitP18.swift` 的
+  `NSWindow.backingScaleFactor` 先按 `screenFrame` 尺寸匹配屏幕，否则用
+  `self.screen`（`AppKitSurfaceP28.swift` 的 `NSWindow.screen` 改为取与
+  window.frame 相交的屏）。
+- `swift/AppKit/AppKitShellP11.swift` 末尾追加 extension：
+  `NSWindow._dwToBacking/_dwFromBacking/_dwToScreen/_dwFromScreen`、
+  `NSView._dwToBacking/_dwFromBacking`、`NSScreen._dwPixelSize`（不改类 vtable）。
+- 门禁：`tests/modern/dpi/run.sh`（`MODERN_DPI_PASS`）新增 multimon/winscreen 行；
+  `run_all.sh` 101/101、corpus_real、host_gate、gui_apps 均通过。
+- 注意：`NSScreen.screens` 的 `frame` 现为虚拟桌面坐标（副屏可带 origin），
+  `NSWindow.center()`/`screenFrame` 仍按 frame 尺寸工作。

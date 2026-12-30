@@ -15384,7 +15384,11 @@ public extension NSWindow {
     public var restorationClass: (NSWindowRestoration.Type)? { get { fatalError() } set { fatalError() } }
     public func restoreCachedImage() { fatalError() }
     public func runToolbarCustomizationPalette(_ sender: Any?) { fatalError() }
-    public var screen: NSScreen? { get { fatalError() } }
+    public var screen: NSScreen? {
+        let screens = NSScreen.screens
+        for s in screens where s.frame.intersects(frame) { return s }
+        return screens.first
+    }
     public func selectKeyView(following view: NSView) { fatalError() }
     public func selectKeyView(preceding view: NSView) { fatalError() }
     public func setAnchorAttribute(_ attr: NSLayoutConstraint.Attribute, for orientation: NSLayoutConstraint.Orientation) { fatalError() }

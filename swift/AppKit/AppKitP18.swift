@@ -2093,12 +2093,14 @@ extension NSWindow {
     public func setFrameUsingName(_ name: String) -> Bool { return false }
     public func saveFrame(usingName name: String) {}
     public var backingScaleFactor: CGFloat {
-        // Follow the screen whose frame matches the window's screenFrame
-        // (multi-monitor: 1.0 on a standard display, 2.0 on Retina).
+        // Follow the screen that contains the window (multi-monitor: 1.0 on a
+        // standard display, 2.0 on Retina).  Falls back to a screen matching
+        // `screenFrame`, then the main screen.
         let screens = NSScreen.screens
         for s in screens where s.frame.size.width == screenFrame.size.width && s.frame.size.height == screenFrame.size.height {
             return s.backingScaleFactor
         }
+        if let s = self.screen { return s.backingScaleFactor }
         if let first = screens.first { return first.backingScaleFactor }
         return 1.0
     }

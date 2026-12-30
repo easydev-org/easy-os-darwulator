@@ -240,3 +240,48 @@ extension NSWorkspace {
         return nil
     }
 }
+
+// ---- P1.2 DPI / multi-monitor helpers -------------------------------------
+//
+// NSWindow.screen is implemented in AppKitSurfaceP28; backing conversion and
+// screen coordinate helpers live here in extensions so existing class vtables
+// stay intact.
+
+extension NSWindow {
+    /// Convert a rect in window point coordinates to backing (device) pixels.
+    public func _dwToBacking(_ r: CGRect) -> CGRect {
+        let s = backingScaleFactor
+        return CGRect(x: r.origin.x * s, y: r.origin.y * s, width: r.size.width * s, height: r.size.height * s)
+    }
+    public func _dwFromBacking(_ r: CGRect) -> CGRect {
+        let s = backingScaleFactor
+        return CGRect(x: r.origin.x / s, y: r.origin.y / s, width: r.size.width / s, height: r.size.height / s)
+    }
+    /// Screen coordinate conversion (window frames are in screen points, with
+    /// the primary display at (0,0); the same origin as NSScreen.frame).
+    public func _dwToScreen(_ r: CGRect) -> CGRect {
+        return CGRect(x: frame.origin.x + r.origin.x, y: frame.origin.y + r.origin.y, width: r.size.width, height: r.size.height)
+    }
+    public func _dwFromScreen(_ r: CGRect) -> CGRect {
+        return CGRect(x: r.origin.x - frame.origin.x, y: r.origin.y - frame.origin.y, width: r.size.width, height: r.size.height)
+    }
+}
+
+extension NSView {
+    /// View-local points -> backing pixels using the view's window scale.
+    public func _dwToBacking(_ r: CGRect) -> CGRect {
+        let s = window?.backingScaleFactor ?? 1.0
+        return CGRect(x: r.origin.x * s, y: r.origin.y * s, width: r.size.width * s, height: r.size.height * s)
+    }
+    public func _dwFromBacking(_ r: CGRect) -> CGRect {
+        let s = window?.backingScaleFactor ?? 1.0
+        return CGRect(x: r.origin.x / s, y: r.origin.y / s, width: r.size.width / s, height: r.size.height / s)
+    }
+}
+
+extension NSScreen {
+    /// Largest pixel count of the screen: points * scale.
+    public var _dwPixelSize: CGSize {
+        return CGSize(width: frame.width * backingScaleFactor, height: frame.height * backingScaleFactor)
+    }
+}

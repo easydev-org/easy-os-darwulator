@@ -15,6 +15,7 @@
 @_silgen_name("dw_ws_display_add") func _wsDisplayAdd(_ w: Int32, _ h: Int32, _ s: Double, _ name: UnsafePointer<CChar>?) -> Int32
 @_silgen_name("dw_ws_display_count") func _wsDisplayCount() -> Int32
 @_silgen_name("dw_ws_display_info") func _wsDisplayInfo(_ i: Int32, _ out: UnsafeMutablePointer<Int64>?) -> Int32
+@_silgen_name("dw_ws_display_bounds") func _wsDisplayBounds(_ i: Int32, _ out: UnsafeMutablePointer<Int64>?) -> Int32
 @_silgen_name("dw_ws_register_app") func _wsRegisterApp(_ pid: Int32, _ name: UnsafePointer<CChar>?, _ bid: UnsafePointer<CChar>?) -> Int32
 @_silgen_name("dw_ws_app_count") func _wsAppCount() -> Int32
 @_silgen_name("dw_ws_app_info") func _wsAppInfo(_ i: Int32, _ out: UnsafeMutablePointer<Int64>?) -> Int32
@@ -113,7 +114,15 @@ open class NSScreen: NSObject {
                 let w = CGFloat(info[0]), h = CGFloat(info[1])
                 let scale = CGFloat(Double(bitPattern: UInt64(bitPattern: info[2])))
                 let name = _wsReadString { p, c in _wsDisplayInfoText(Int32(i), p, c) }
-                out.append(NSScreen(index: i, frame: CGRect(x: 0, y: 0, width: w, height: h), scale: scale == 0 ? 1 : scale, name: name.isEmpty ? "Display \(i)" : name))
+                // Multi-monitor: NS coordinates have the origin at the top-left
+                // of the primary screen and y grows downward for screens, so
+                // the winsrv (top-left) origin maps directly.
+                var b = [Int64](repeating: 0, count: 4)
+                var f = CGRect(x: 0, y: 0, width: w, height: h)
+                if _wsDisplayBounds(Int32(i), &b) == 0 {
+                    f = CGRect(x: CGFloat(b[0]), y: CGFloat(b[1]), width: CGFloat(b[2]), height: CGFloat(b[3]))
+                }
+                out.append(NSScreen(index: i, frame: f, scale: scale == 0 ? 1 : scale, name: name.isEmpty ? "Display \(i)" : name))
             }
         }
         if out.isEmpty {

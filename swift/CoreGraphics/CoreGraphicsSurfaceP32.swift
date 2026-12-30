@@ -866,6 +866,7 @@ public extension CGShading {
 @_silgen_name("dw_ws_display_count") private func _dwDispCount() -> Int32
 @_silgen_name("dw_ws_display_info") private func _dwDispInfo(_ i: Int32, _ out: UnsafeMutablePointer<Int64>?) -> Int32
 @_silgen_name("dw_ws_display_text") private func _dwDispText(_ i: Int32, _ buf: UnsafeMutablePointer<UInt8>?, _ cap: Int) -> Int32
+@_silgen_name("dw_ws_display_bounds") private func _dwDispBounds(_ i: Int32, _ out: UnsafeMutablePointer<Int64>?) -> Int32
 
 func _dwDisplaySize(_ display: CGDirectDisplayID) -> (Int, Int) {
     let n = Int(_dwDispCount())
@@ -876,6 +877,12 @@ func _dwDisplaySize(_ display: CGDirectDisplayID) -> (Int, Int) {
     return (1920, 1080)
 }
 func _dwDisplayBounds(_ display: CGDirectDisplayID) -> CGRect {
+    let n = Int(_dwDispCount())
+    let i = max(0, min(n - 1, Int(display) - 1))
+    var info = [Int64](repeating: 0, count: 4)
+    if _dwDispBounds(Int32(i), &info) == 0 {
+        return CGRect(x: CGFloat(info[0]), y: CGFloat(info[1]), width: CGFloat(info[2]), height: CGFloat(info[3]))
+    }
     let (w, h) = _dwDisplaySize(display)
     return CGRect(x: 0, y: 0, width: CGFloat(w), height: CGFloat(h))
 }

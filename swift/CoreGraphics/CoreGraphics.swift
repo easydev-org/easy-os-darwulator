@@ -670,7 +670,11 @@ func _dwDisplayPixels(_ d: UInt32) -> (Int, Int) {
     if n <= 0 { return (1920, 1080) }
     let i = max(0, min(n - 1, Int(d) - 1))
     var info = [Int64](repeating: 0, count: 4)
-    if _dwCgDispInfo(Int32(i), &info) == 0 { return (Int(info[0]), Int(info[1])) }
+    if _dwCgDispInfo(Int32(i), &info) == 0 {
+        let scale = Double(bitPattern: UInt64(bitPattern: info[2]))
+        let s = scale > 0 ? scale : 1.0
+        return (Int((Double(info[0]) * s).rounded()), Int((Double(info[1]) * s).rounded()))
+    }
     return (1920, 1080)
 }
 public struct CGDisplayMode { public var width = 1920; public var height = 1080 }
