@@ -1087,55 +1087,34 @@ pub extern "C" fn dw_objc_class_name_by_name(name: *const u8) -> *const u8 {
 
 /// Test/bridge helpers: invoke a zero-/one-argument Objective-C method by
 /// selector name string (selector = C string, as in our runtime).
+
+#[inline]
+unsafe fn msg_send_n(obj: *mut u8, sel: *const u8, a0: usize, a1: usize, a2: usize, a3: usize) -> usize {
+    if obj.is_null() || sel.is_null() { return 0; }
+    let isa = (*(obj as *const *const Class) as usize & !7usize) as *const Class;
+    let imp = dw_objc_lookup(isa, sel);
+    if imp == 0 { return 0; }
+    dw_objc_invoke(imp, obj, sel, a0, a1, a2, a3)
+}
 #[no_mangle]
 pub extern "C" fn dw_objc_msg0(obj: *mut u8, sel: *const u8) -> usize {
-    unsafe {
-        if obj.is_null() { return 0; }
-        let isa = (*(obj as *const *const Class) as usize & !7usize) as *const Class;
-        let imp = dw_objc_lookup(isa, sel);
-        let f: extern "C" fn(*mut u8, *const u8) -> usize = core::mem::transmute(imp);
-        f(obj, sel)
-    }
+    unsafe { msg_send_n(obj, sel, 0, 0, 0, 0) }
 }
 #[no_mangle]
 pub extern "C" fn dw_objc_msg1(obj: *mut u8, sel: *const u8, a0: usize) -> usize {
-    unsafe {
-        if obj.is_null() { return 0; }
-        let isa = (*(obj as *const *const Class) as usize & !7usize) as *const Class;
-        let imp = dw_objc_lookup(isa, sel);
-        let f: extern "C" fn(*mut u8, *const u8, usize) -> usize = core::mem::transmute(imp);
-        f(obj, sel, a0)
-    }
+    unsafe { msg_send_n(obj, sel, a0, 0, 0, 0) }
 }
 #[no_mangle]
 pub extern "C" fn dw_objc_msg2(obj: *mut u8, sel: *const u8, a0: usize, a1: usize) -> usize {
-    unsafe {
-        if obj.is_null() { return 0; }
-        let isa = (*(obj as *const *const Class) as usize & !7usize) as *const Class;
-        let imp = dw_objc_lookup(isa, sel);
-        let f: extern "C" fn(*mut u8, *const u8, usize, usize) -> usize = core::mem::transmute(imp);
-        f(obj, sel, a0, a1)
-    }
+    unsafe { msg_send_n(obj, sel, a0, a1, 0, 0) }
 }
 #[no_mangle]
 pub extern "C" fn dw_objc_msg3(obj: *mut u8, sel: *const u8, a0: usize, a1: usize, a2: usize) -> usize {
-    unsafe {
-        if obj.is_null() { return 0; }
-        let isa = (*(obj as *const *const Class) as usize & !7usize) as *const Class;
-        let imp = dw_objc_lookup(isa, sel);
-        let f: extern "C" fn(*mut u8, *const u8, usize, usize, usize) -> usize = core::mem::transmute(imp);
-        f(obj, sel, a0, a1, a2)
-    }
+    unsafe { msg_send_n(obj, sel, a0, a1, a2, 0) }
 }
 #[no_mangle]
 pub extern "C" fn dw_objc_msg4(obj: *mut u8, sel: *const u8, a0: usize, a1: usize, a2: usize, a3: usize) -> usize {
-    unsafe {
-        if obj.is_null() { return 0; }
-        let isa = (*(obj as *const *const Class) as usize & !7usize) as *const Class;
-        let imp = dw_objc_lookup(isa, sel);
-        let f: extern "C" fn(*mut u8, *const u8, usize, usize, usize, usize) -> usize = core::mem::transmute(imp);
-        f(obj, sel, a0, a1, a2, a3)
-    }
+    unsafe { msg_send_n(obj, sel, a0, a1, a2, a3) }
 }
 
 /// Swift's value witness table for Builtin.UnknownObject (`$sBOWV`).
@@ -1364,10 +1343,35 @@ core::arch::global_asm!(
     "pop rdx",
     "pop rsi",
     "pop rdi",
-    "jmp r11",                   // tail call: preserves caller regs + unwind frame
+    "jmp r11",
     "1:",
     "xor eax, eax",
     "xor edx, edx",
+    "ret",
+
+    // dw_objc_invoke(imp, self, sel, a0, a1, a2, a3) -> usize
+    // Swift @objc methods read `self` from %r13 (the Swift calling
+    // convention), while ObjC passes it in %rdi.  Set %r13 = self for the
+    // call and restore the caller's %r13 afterwards (callee-saved).
+    ".globl dw_objc_invoke",
+    "dw_objc_invoke:",
+    "push rbp",
+    "mov rbp, rsp",
+    "push r13",
+    "push rbx",
+    "mov rax, rdi",              // imp
+    "mov rbx, rsi",              // self
+    "mov rdi, rsi",              // arg0 = self
+    "mov rsi, rdx",              // arg1 = sel
+    "mov rdx, rcx",              // arg2 = a0
+    "mov rcx, r8",               // arg3 = a1
+    "mov r8, r9",                // arg4 = a2
+    "mov r9, [rbp+16]",          // arg5 = a3 (7th argument)
+    "mov r13, rbx",
+    "call rax",
+    "pop rbx",
+    "pop r13",
+    "pop rbp",
     "ret",
 
     // x86_64 uses objc_msgSend for all argument/return classes; the
@@ -2041,6 +2045,9 @@ extern "C" {
     fn objc_msgSend_fpret2();
     fn objc_msgSendSuper2_stret();
     fn objc_msgSendSuper2_fpret();
+    /// asm helper in the objc_msgSend block: calls imp(self, sel, a0..) with
+    /// %r13 = self (Swift @objc calling convention).
+    pub fn dw_objc_invoke(imp: usize, this: *mut u8, sel: *const u8, a0: usize, a1: usize, a2: usize, a3: usize) -> usize;
 }
 fn objc_msgSend_addr() -> *const () { objc_msgSend as *const () }
 fn objc_msgSendSuper2_addr() -> *const () { objc_msgSendSuper2 as *const () }
@@ -2129,8 +2136,7 @@ pub extern "C" fn dw_objc_alloc_init(cls: *const Class) -> *mut u8 {
         let sel = b"init\0".as_ptr();
         let isa = (*(obj as *const *const Class) as usize & !7usize) as *const Class;
         let imp = dw_objc_lookup(isa, sel);
-        let f: extern "C" fn(*mut u8, *const u8) -> usize = core::mem::transmute(imp);
-        let r = f(obj, sel);
+        let r = dw_objc_invoke(imp, obj, sel, 0, 0, 0, 0);
         r as *mut u8
     }
 }

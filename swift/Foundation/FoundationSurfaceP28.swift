@@ -1572,8 +1572,21 @@ public extension NetServiceDelegate {
 }
 
 public struct Notification: Hashable {
-    public func hash(into hasher: inout Hasher) { fatalError() }
-    public static func == (lhs: Self, rhs: Self) -> Bool { fatalError() }
+    public var name: Notification.Name
+    public var object: Any?
+    public var userInfo: [AnyHashable : Any]?
+    public init(name: Notification.Name, object: Any?, userInfo: [AnyHashable : Any]?) {
+        self.name = name; self.object = object; self.userInfo = userInfo
+    }
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(name.rawValue)
+    }
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        if lhs.name.rawValue != rhs.name.rawValue { return false }
+        if lhs.object == nil && rhs.object == nil { return true }
+        if let a = lhs.object as AnyObject?, let b = rhs.object as AnyObject? { return a === b }
+        return false
+    }
 }
 
 open class NotificationCenter: NSObject {
@@ -14967,14 +14980,10 @@ public extension NetServiceBrowser {
 }
 
 public extension Notification {
-    public var customMirror: Mirror { get { fatalError() } }
-    public var debugDescription: String { get { fatalError() } }
-    public var description: String { get { fatalError() } }
-    public var hashValue: Int { get { fatalError() } }
-    public init(name: Notification.Name, object: Any?, userInfo: [AnyHashable : Any]?) { fatalError() }
-    public var name: Notification.Name { fatalError() }
-    public var object: Any? { fatalError() }
-    public var userInfo: [AnyHashable : Any]? { fatalError() }
+    public var customMirror: Mirror { get { return Mirror(self, children: ["name": name.rawValue]) } }
+    public var debugDescription: String { get { return "name = \(name.rawValue)" } }
+    public var description: String { get { return debugDescription } }
+    public var hashValue: Int { get { var h = Hasher(); h.combine(name.rawValue); return h.finalize() } }
 }
 
 public extension NotificationCenter {

@@ -762,9 +762,10 @@ open class NSApplication: NSResponder {
         if let dd = delegate as? NSApplicationDelegate {
             dd.applicationWillFinishLaunching(_nsNote("NSApplicationWillFinishLaunchingNotification", self))
             dd.applicationDidFinishLaunching(_nsNote("NSApplicationDidFinishLaunchingNotification", self))
-        } else if let d = delegate {
-            _ = _safeSendSelector(d, "applicationWillFinishLaunching:", self)
-            _ = _safeSendSelector(d, "applicationDidFinishLaunching:", self)
+        } else if let d = (delegate ?? _dwAppDelegateObject) {
+            // ObjC delegate selectors take the NSNotification (not the app).
+            _ = _safeSendSelector(d, "applicationWillFinishLaunching:", _nsNote("NSApplicationWillFinishLaunchingNotification", self))
+            _ = _safeSendSelector(d, "applicationDidFinishLaunching:", _nsNote("NSApplicationDidFinishLaunchingNotification", self))
         }
     }
     /// Headless run loop: finishes launching, then drains the event queue
@@ -774,8 +775,12 @@ open class NSApplication: NSResponder {
         isRunning = true
         _wsRegister()
         finishLaunching()
-        if let d = delegate, let dd = d as? NSApplicationDelegate {
-            dd.applicationDidBecomeActive(_nsNote("NSApplicationDidBecomeActiveNotification", self))
+        if let d = (delegate ?? _dwAppDelegateObject) {
+            if let dd = d as? NSApplicationDelegate {
+                dd.applicationDidBecomeActive(_nsNote("NSApplicationDidBecomeActiveNotification", self))
+            } else {
+                _ = _safeSendSelector(d, "applicationDidBecomeActive:", _nsNote("NSApplicationDidBecomeActiveNotification", self))
+            }
         }
         while isRunning {
             if let p = inputPump { _ = p.pump(into: self) }
@@ -812,7 +817,7 @@ open class NSApplication: NSResponder {
         if let dd = delegate as? NSApplicationDelegate {
             dd.applicationWillTerminate(_nsNote("NSApplicationWillTerminateNotification", self))
         } else if let d = delegate {
-            _ = _safeSendSelector(d, "applicationWillTerminate:", self)
+            _ = _safeSendSelector(d, "applicationWillTerminate:", _nsNote("NSApplicationWillTerminateNotification", self))
         }
         isRunning = false
         _ = _wsAppTerminate(_wsGetpid())

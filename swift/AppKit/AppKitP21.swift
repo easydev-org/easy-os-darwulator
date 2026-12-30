@@ -878,6 +878,12 @@ extension NSView {
 }
 
 // ---- P1.0: application startup assembly -------------------------------
+/// ObjC-side delegate object set by `_dwWireAppDelegate` (the app's
+/// *AppDelegate class usually conforms to Apple's ObjC protocol, not our
+/// Swift protocol); dispatched by selector.  Kept as a module global (not a
+/// stored property on NSApplication) so NSApplication's class layout stays
+/// ABI-compatible with clients compiled against older AppKit.swiftmodule.
+nonisolated(unsafe) public var _dwAppDelegateObject: AnyObject? = nil
 @_silgen_name("dw_objc_find_class_suffix") func _objcFindClassSuffix(_ suffix: UnsafePointer<CChar>?) -> UnsafeMutableRawPointer?
 @_silgen_name("dw_objc_alloc_init") func _objcAllocInit(_ cls: UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer?
 
@@ -891,6 +897,7 @@ public func _dwWireAppDelegate() -> Bool {
     guard let cls = "AppDelegate".withCString({ _objcFindClassSuffix($0) }) else { return false }
     guard let raw = _objcAllocInit(cls) else { return false }
     let obj = Unmanaged<AnyObject>.fromOpaque(UnsafeRawPointer(raw)).takeUnretainedValue()
+    _dwAppDelegateObject = obj
     app.delegate = (obj as? any NSApplicationDelegate)
     return true
 }
