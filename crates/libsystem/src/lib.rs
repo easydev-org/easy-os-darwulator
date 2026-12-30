@@ -38,30 +38,7 @@ pub use tlv::run_tlv_dtors as dw_run_tlv_dtors;
 
 use core::ffi::c_void;
 
-extern "C" {
-    #[link_name = "write"]
-    fn c_write(fd: i32, buf: *const u8, len: usize) -> isize;
-    // NOTE: cannot declare `#[link_name="_exit"]` here: this crate itself
-    // exports `_exit`, so the call would resolve to our own wrapper and recurse
-    // forever (stack overflow at process exit / async-main drain).
-    // Use the raw Linux exit_group syscall (x86_64: 231) instead.
-    fn mmap(addr: *mut c_void, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut c_void;
-    fn mprotect(addr: *mut c_void, len: usize, prot: i32) -> i32;
-    fn malloc(size: usize) -> *mut c_void;
-    fn free(p: *mut c_void);
-    fn calloc(n: usize, size: usize) -> *mut c_void;
-    fn realloc(p: *mut c_void, size: usize) -> *mut c_void;
-    fn memcpy(dst: *mut c_void, src: *const c_void, n: usize) -> *mut c_void;
-    fn memmove(dst: *mut c_void, src: *const c_void, n: usize) -> *mut c_void;
-    fn memset(dst: *mut c_void, c: i32, n: usize) -> *mut c_void;
-    fn memcmp(a: *const c_void, b: *const c_void, n: usize) -> i32;
-    fn strlen(s: *const u8) -> usize;
-    fn abort() -> !;
-    fn getpid() -> i32;
-    fn clock_gettime(clk: i32, ts: *mut c_void) -> i32;
-    fn sched_yield() -> i32;
-    fn syscall(num: i64, ...) -> i64;
-}
+// (libc primitives go through darwulator_hostsys::host())
 
 // ---- Darwin libc exports (underscore names are matched by the loader) ----
 
@@ -73,7 +50,7 @@ extern "C" {
     unsafe {
         // exit_group(2) == 231 on x86_64; never returns.
         *(code as *const i32).wrapping_add(0); // keep argument live
-        syscall(231, code as i64);
+        darwulator_hostsys::host().raw_syscall(231, code as i64, 0, 0, 0, 0, 0);
         loop { core::hint::spin_loop(); }
     }
 }
@@ -97,15 +74,15 @@ extern "C" {
 }
 // NOTE: heap allocation stays on the host allocator (malloc/free) — it is not
 // a syscall and the same glibc heap backs Rust's std in this process.
-#[no_mangle] pub extern "C" fn _malloc(size: usize) -> *mut c_void { unsafe { malloc(size) } }
-#[no_mangle] pub extern "C" fn _free(p: *mut c_void) { unsafe { free(p) } }
-#[no_mangle] pub extern "C" fn _calloc(n: usize, size: usize) -> *mut c_void { unsafe { calloc(n, size) } }
-#[no_mangle] pub extern "C" fn _realloc(p: *mut c_void, size: usize) -> *mut c_void { unsafe { realloc(p, size) } }
-#[no_mangle] pub extern "C" fn _memcpy(dst: *mut c_void, src: *const c_void, n: usize) -> *mut c_void { unsafe { memcpy(dst, src, n) } }
-#[no_mangle] pub extern "C" fn _memmove(dst: *mut c_void, src: *const c_void, n: usize) -> *mut c_void { unsafe { memmove(dst, src, n) } }
-#[no_mangle] pub extern "C" fn _memset(dst: *mut c_void, c: i32, n: usize) -> *mut c_void { unsafe { memset(dst, c, n) } }
-#[no_mangle] pub extern "C" fn _memcmp(a: *const c_void, b: *const c_void, n: usize) -> i32 { unsafe { memcmp(a, b, n) } }
-#[no_mangle] pub extern "C" fn _strlen(s: *const u8) -> usize { unsafe { strlen(s) } }
+#[no_mangle] pub extern "C" fn _malloc(size: usize) -> *mut c_void { darwulator_hostsys::host().heap_alloc(size) as *mut c_void }
+#[no_mangle] pub extern "C" fn _free(p: *mut c_void) { darwulator_hostsys::host().heap_free(p as *mut u8) }
+#[no_mangle] pub extern "C" fn _calloc(n: usize, size: usize) -> *mut c_void { darwulator_hostsys::host().heap_alloc_zeroed(n, size) as *mut c_void }
+#[no_mangle] pub extern "C" fn _realloc(p: *mut c_void, size: usize) -> *mut c_void { darwulator_hostsys::host().heap_realloc(p as *mut u8, size) as *mut c_void }
+#[no_mangle] pub extern "C" fn _memcpy(dst: *mut c_void, src: *const c_void, n: usize) -> *mut c_void { darwulator_hostsys::host().mem_copy(dst as *mut u8, src as *const u8, n) as *mut c_void }
+#[no_mangle] pub extern "C" fn _memmove(dst: *mut c_void, src: *const c_void, n: usize) -> *mut c_void { darwulator_hostsys::host().mem_move(dst as *mut u8, src as *const u8, n) as *mut c_void }
+#[no_mangle] pub extern "C" fn _memset(dst: *mut c_void, c: i32, n: usize) -> *mut c_void { darwulator_hostsys::host().mem_set(dst as *mut u8, c, n) as *mut c_void }
+#[no_mangle] pub extern "C" fn _memcmp(a: *const c_void, b: *const c_void, n: usize) -> i32 { darwulator_hostsys::host().mem_compare(a as *const u8, b as *const u8, n) }
+#[no_mangle] pub extern "C" fn _strlen(s: *const u8) -> usize { darwulator_hostsys::host().cstr_len(s) }
 #[no_mangle] pub extern "C" fn _abort() -> ! { darwulator_hostsys::host().proc_abort() }
 #[no_mangle] pub extern "C" fn _getpid() -> i32 { darwulator_hostsys::host().proc_id() }
 #[no_mangle] pub extern "C" fn _clock_gettime(clk: i32, ts: *mut c_void) -> i32 {
@@ -116,20 +93,20 @@ extern "C" {
 }
 #[no_mangle] pub extern "C" fn _sched_yield() -> i32 { darwulator_hostsys::host().thread_yield(); 0 }
 #[no_mangle] pub extern "C" fn _syscall(num: i64, a0: i64, a1: i64, a2: i64, a3: i64, a4: i64, a5: i64) -> i64 {
-    unsafe { syscall(num, a0, a1, a2, a3, a4, a5) }
+    darwulator_hostsys::host().raw_syscall(num, a0, a1, a2, a3, a4, a5)
 }
 
 /// Phase 0 test hook: the Swift hello Mach-O imports this symbol.
 #[no_mangle] pub extern "C" fn dw_print_hello() {
     let msg = b"hello darwin from swift mach-o\n";
-    unsafe { c_write(1, msg.as_ptr(), msg.len()); }
+    darwulator_hostsys::host().file_write(1, msg);
 }
 
 /// Print an integer for Phase 0 tests.
 #[no_mangle] pub extern "C" fn dw_report(v: i32) {
     let mut buf = [0u8; 32];
     let n = fmt_i32(v, &mut buf);
-    unsafe { c_write(1, buf.as_ptr(), n); }
+    darwulator_hostsys::host().file_write(1, &buf[..n]);
 }
 
 fn fmt_i32(v: i32, out: &mut [u8]) -> usize {

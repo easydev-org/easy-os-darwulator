@@ -9,11 +9,7 @@
 
 #![allow(non_snake_case)]
 
-extern "C" {
-    fn malloc(n: usize) -> *mut u8;
-    fn free(p: *mut u8);
-    fn memcpy(dst: *mut u8, src: *const u8, n: usize) -> *mut u8;
-}
+use darwulator_hostsys::hostlibc::*;
 
 fn cstr(p: *const u8) -> Option<String> {
     if p.is_null() { return None; }
@@ -27,7 +23,7 @@ fn cstr(p: *const u8) -> Option<String> {
 fn to_malloc(data: &[u8], out_len: *mut usize) -> *mut u8 {
     let p = unsafe { malloc(data.len().max(1)) };
     if p.is_null() { return core::ptr::null_mut(); }
-    if !data.is_empty() { unsafe { memcpy(p, data.as_ptr(), data.len()); } }
+    if !data.is_empty() { unsafe { darwulator_hostsys::host().mem_copy(p, data.as_ptr(), data.len()); } }
     if !out_len.is_null() { unsafe { *out_len = data.len(); } }
     p
 }
@@ -122,10 +118,7 @@ fn to_malloc(data: &[u8], out_len: *mut usize) -> *mut u8 {
 
 // ---- time formatting ----
 
-extern "C" {
-    fn localtime_r(t: *const i64, tm: *mut u8) -> *mut u8;
-    fn strftime(s: *mut u8, max: usize, fmt: *const u8, tm: *const u8) -> usize;
-}
+// (time formatting goes through libc_extra host-backed helpers)
 
 /// Format a Unix timestamp with a strftime(3) format string into `out`
 /// (NUL-terminated). Returns the written length or -1.
@@ -133,8 +126,8 @@ extern "C" {
     if fmt.is_null() || out.is_null() || outlen == 0 { return -1; }
     let t = secs as i64;
     let mut tm = [0u8; 128];
-    if localtime_r(&t, tm.as_mut_ptr()).is_null() { return -1; }
-    let n = strftime(out, outlen, fmt, tm.as_ptr());
+    if crate::libc_extra::_localtime_r(&t, tm.as_mut_ptr()).is_null() { return -1; }
+    let n = crate::libc_extra::_strftime(out, outlen, fmt, tm.as_ptr());
     n as i32
 }
 
@@ -261,7 +254,7 @@ fn days_from_civil(y: i64, m: i64, d: i64) -> i64 {
 
 #[no_mangle] pub extern "C" fn dw_fs_free(p: *mut u8) { if !p.is_null() { unsafe { free(p); } } }
 #[no_mangle] pub extern "C" fn dw_malloc(n: usize) -> *mut u8 { unsafe { malloc(n) } }
-#[no_mangle] pub extern "C" fn dw_memcpy(d: *mut u8, s: *const u8, n: usize) -> *mut u8 { unsafe { memcpy(d, s, n) } }
+#[no_mangle] pub extern "C" fn dw_memcpy(d: *mut u8, s: *const u8, n: usize) -> *mut u8 { darwulator_hostsys::host().mem_copy(d, s, n) }
 #[no_mangle] pub unsafe extern "C" fn dw_strlen(s: *const u8) -> usize {
     if s.is_null() { return 0; }
     let mut n = 0usize; while *s.add(n) != 0 { n += 1; } n

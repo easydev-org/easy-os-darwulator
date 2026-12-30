@@ -281,3 +281,152 @@ pub mod hostlibc {
     pub fn pthread_self() -> usize;
 }
 }
+
+// ---- Darwin libc bindings for the extra shims (host boundary: hostsys) ----
+pub mod hostlibc2 {
+    use core::ffi::c_void;
+    extern "C" {
+    pub fn malloc(n: usize) -> *mut u8;
+    pub fn free(p: *mut u8);
+    pub fn write(fd: i32, buf: *const u8, len: usize) -> isize;
+    pub fn read(fd: i32, buf: *mut u8, len: usize) -> isize;
+    pub fn close(fd: i32) -> i32;
+    pub fn dup(fd: i32) -> i32;
+    pub fn dup2(old: i32, new: i32) -> i32;
+    pub fn pipe(fds: *mut i32) -> i32;
+    pub fn fork() -> i32;
+    pub fn execvp(file: *const u8, argv: *const *const u8) -> i32;
+    pub fn fcntl(fd: i32, cmd: i32, ...) -> i32;
+    pub fn ioctl(fd: i32, req: u64, ...) -> i32;
+    pub fn getuid() -> u32;
+    pub fn geteuid() -> u32;
+    pub fn getgid() -> u32;
+    pub fn getegid() -> u32;
+    pub fn getpid() -> i32;
+    pub fn getppid() -> i32;
+    pub fn setuid(u: u32) -> i32;
+    pub fn setgid(g: u32) -> i32;
+    pub fn getpwuid(uid: u32) -> *mut c_void;
+    pub fn getpwnam(name: *const u8) -> *mut c_void;
+    pub fn getgrnam(name: *const u8) -> *mut c_void;
+    pub fn gethostname(name: *mut u8, len: usize) -> i32;
+    pub fn setpgid(pid: i32, pgid: i32) -> i32;
+    pub fn setsid() -> i32;
+    pub fn pause() -> i32;
+    pub fn raise(sig: i32) -> i32;
+    pub fn uname(buf: *mut u8) -> i32;
+    pub fn madvise(addr: *mut c_void, len: usize, advice: i32) -> i32;
+    pub fn posix_madvise(addr: *mut c_void, len: usize, advice: i32) -> i32;
+    pub fn sigemptyset(set: *mut u8) -> i32;
+    pub fn sigaddset(set: *mut u8, sig: i32) -> i32;
+    pub fn sigfillset(set: *mut u8) -> i32;
+    pub fn setenv(name: *const u8, value: *const u8, overwrite: i32) -> i32;
+    pub fn unsetenv(name: *const u8) -> i32;
+    pub fn puts(s: *const u8) -> i32;
+    pub fn time(t: *mut i64) -> i64;
+    pub fn timegm(tm: *mut u8) -> i64;
+    pub fn strerror(e: i32) -> *const u8;
+    pub fn __errno_location() -> *mut i32;
+    pub fn qsort(base: *mut c_void, nmemb: usize, size: usize, cmp: extern "C" fn(*const c_void, *const c_void) -> i32);
+    pub fn atoi(s: *const u8) -> i32;
+    pub fn strcpy(dst: *mut u8, src: *const u8) -> *mut u8;
+    pub fn strspn(s: *const u8, accept: *const u8) -> usize;
+    pub fn memmem(haystack: *const u8, hlen: usize, needle: *const u8, nlen: usize) -> *mut u8;
+    pub fn dirname(path: *mut u8) -> *mut u8;
+    pub fn clearerr(f: *mut u8);
+    pub fn feof(f: *mut u8) -> i32;
+    pub fn ferror(f: *mut u8) -> i32;
+    pub fn fgets(s: *mut u8, n: i32, stream: *mut u8) -> *mut u8;
+    pub fn perror(s: *const u8);
+    pub fn pathconf(path: *const u8, name: i32) -> i64;
+    pub fn writev(fd: i32, iov: *const c_void, iovcnt: i32) -> isize;
+    pub fn readv(fd: i32, iov: *mut c_void, iovcnt: i32) -> isize;
+    pub fn calloc(n: usize, size: usize) -> *mut u8;
+    pub fn lseek(fd: i32, off: i64, whence: i32) -> i64;
+    pub fn pread(fd: i32, buf: *mut u8, len: usize, off: i64) -> isize;
+    pub fn dirfd(d: *mut c_void) -> i32;
+    pub fn faccessat(dirfd: i32, path: *const u8, mode: i32, flags: i32) -> i32;
+    pub fn chmod(path: *const u8, mode: u32) -> i32;
+    pub fn fchown(fd: i32, uid: u32, gid: u32) -> i32;
+    pub fn fsync(fd: i32) -> i32;
+    pub fn mkdirat(dfd: i32, path: *const u8, mode: u32) -> i32;
+    pub fn fchdir(fd: i32) -> i32;
+    pub fn readlinkat(dfd: i32, path: *const u8, buf: *mut u8, sz: usize) -> isize;
+    pub fn renameat(od: i32, op: *const u8, nd: i32, np: *const u8) -> i32;
+    pub fn readlink(p: *const u8, buf: *mut u8, sz: usize) -> isize;
+    pub fn pwrite(fd: i32, buf: *const u8, len: usize, off: i64) -> isize;
+    pub fn kill(pid: i32, sig: i32) -> i32;
+    pub fn execve(path: *const u8, argv: *const *const u8, envp: *const *const u8) -> i32;
+    pub fn getrlimit(res: i32, rl: *mut u8) -> i32;
+    pub fn setrlimit(res: i32, rl: *const u8) -> i32;
+    pub fn wait4(pid: i32, status: *mut i32, opts: i32, ru: *mut c_void) -> i32;
+    pub fn waitid(idtype: i32, id: i32, info: *mut u8, opts: i32) -> i32;
+    pub fn getentropy(buf: *mut u8, len: usize) -> i32;
+    pub fn strnlen(s: *const u8, n: usize) -> usize;
+    pub fn strncasecmp(a: *const u8, b: *const u8, n: usize) -> i32;
+    pub fn strncat(d: *mut u8, s: *const u8, n: usize) -> *mut u8;
+    pub fn bsearch(key: *const c_void, base: *const c_void, n: usize, size: usize, cmp: extern "C" fn(*const c_void, *const c_void) -> i32) -> *mut c_void;
+    pub fn sendfile(out: i32, inp: i32, off: *mut i64, cnt: usize) -> isize;
+    pub fn recvmsg(fd: i32, msg: *mut u8, flags: i32) -> isize;
+    pub fn sendmsg(fd: i32, msg: *const u8, flags: i32) -> isize;
+    pub fn socketpair(domain: i32, ty: i32, proto: i32, sv: *mut i32) -> i32;
+    pub fn pthread_sigmask(how: i32, set: *const u8, old: *mut u8) -> i32;
+    pub fn mach_absolute_time() -> u64;
+    pub fn clock_gettime(clk: i32, ts: *mut u8) -> i32;
+    pub fn sysctl(name: *const i32, namelen: u32, oldp: *mut c_void, oldlenp: *mut usize, newp: *const c_void, newlen: usize) -> i32;
+    pub fn gai_strerror(e: i32) -> *const u8;
+    pub fn cfmakeraw(t: *mut u8);
+    pub fn tcgetattr(fd: i32, t: *mut u8) -> i32;
+    pub fn tcsetattr(fd: i32, opt: i32, t: *const u8) -> i32;
+
+    pub fn munmap(addr: *mut c_void, len: usize) -> i32;
+    pub fn _exit(c: i32) -> !;
+    pub fn open(path: *const u8, flags: i32, ...) -> i32;
+    pub fn gettid() -> i32;
+    pub fn clock() -> i64;
+    pub fn freopen(path: *const u8, mode: *const u8, stream: *mut u8) -> *mut u8;
+    pub fn getsid(pid: i32) -> i32;
+    pub fn if_nametoindex(name: *const u8) -> u32;
+    pub fn localeconv() -> *mut u8;
+    pub fn mkstemp(t: *mut u8) -> i32;
+    pub fn mlock(addr: *mut c_void, len: usize) -> i32;
+    pub fn munlock(addr: *mut c_void, len: usize) -> i32;
+    pub fn pclose(stream: *mut u8) -> i32;
+    pub fn popen(cmd: *const u8, mode: *const u8) -> *mut u8;
+    pub fn setvbuf(stream: *mut u8, buf: *mut u8, mode: i32, sz: usize) -> i32;
+    pub fn shm_open(name: *const u8, flags: i32, mode: u32) -> i32;
+    pub fn shm_unlink(name: *const u8) -> i32;
+    pub fn strcoll(a: *const u8, b: *const u8) -> i32;
+    pub fn strpbrk(s: *const u8, accept: *const u8) -> *mut u8;
+    pub fn system(cmd: *const u8) -> i32;
+    pub fn tmpfile() -> *mut u8;
+    pub fn getpgid(pid: i32) -> i32;
+    pub fn mkfifo(path: *const u8, mode: u32) -> i32;
+    pub fn select(nfds: i32, rfds: *mut u8, wfds: *mut u8, efds: *mut u8, tv: *mut u8) -> i32;
+    pub fn linkat(od: i32, op: *const u8, nd: i32, np: *const u8, flags: i32) -> i32;
+    pub fn pthread_key_delete(key: u32) -> i32;
+    pub fn sleep(secs: u32) -> u32;
+    pub fn umask(mask: u32) -> u32;
+    pub fn flock(fd: i32, op: i32) -> i32;
+    pub fn chown(p: *const u8, uid: u32, gid: u32) -> i32;
+    pub fn utimes(p: *const u8, times: *const c_void) -> i32;
+    pub fn getpgrp() -> i32;
+    pub fn getrusage(who: i32, ru: *mut c_void) -> i32;
+    pub fn getgrgid_r(gid: u32, grp: *mut c_void, buf: *mut u8, len: usize, res: *mut *mut c_void) -> i32;
+    pub fn eventfd(initval: u32, flags: i32) -> i32;
+    pub fn pthread_cond_wait(c: *mut c_void, m: *mut c_void) -> i32;
+    }
+
+}
+
+// ---- threading/sleep bindings for the concurrency shims ----
+pub mod hostlibc3 {
+    use core::ffi::c_void;
+    extern "C" {
+        pub fn write(fd: i32, buf: *const u8, len: usize) -> isize;
+        pub fn usleep(usec: u32) -> i32;
+        pub fn clock_gettime(clk: i32, ts: *mut c_void) -> i32;
+        pub fn pthread_create(t: *mut usize, attr: *const c_void, start: extern "C" fn(*mut c_void) -> *mut c_void, arg: *mut c_void) -> i32;
+        pub fn pthread_detach(t: usize) -> i32;
+    }
+}

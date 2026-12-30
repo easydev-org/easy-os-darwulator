@@ -8,12 +8,9 @@
 use core::ffi::c_void;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
+use darwulator_hostsys::hostlibc3::*;
 
-extern "C" {
-    fn write(fd: i32, buf: *const u8, len: usize) -> isize;
-    fn usleep(usec: u32) -> i32;
-    fn clock_gettime(clk: i32, ts: *mut c_void) -> i32;
-}
+
 
 // ---- libdispatch C ABI with real worker threads -------------------------
 // dispatch_queue_create returns a real queue object (serial: one worker thread;
@@ -35,10 +32,7 @@ struct DwCQueue {
 unsafe impl Send for DwCQueue {}
 unsafe impl Sync for DwCQueue {}
 
-extern "C" {
-    fn pthread_create(t: *mut usize, attr: *const c_void, start: extern "C" fn(*mut c_void) -> *mut c_void, arg: *mut c_void) -> i32;
-    fn pthread_detach(t: usize) -> i32;
-}
+
 unsafe fn dw_spawn(f: extern "C" fn(*mut c_void) -> *mut c_void, arg: *mut c_void) {
     let mut t: usize = 0;
     if pthread_create(&mut t, core::ptr::null(), f, arg) == 0 {
