@@ -361,10 +361,10 @@ pub unsafe extern "C" fn _gethostbyname(name: *const u8) -> *mut c_void {
 }
 
 #[repr(C)]
-struct DarwinPollFd {
-    fd: i32,
-    events: i16,
-    revents: i16,
+pub struct DarwinPollFd {
+    pub fd: i32,
+    pub events: i16,
+    pub revents: i16,
 }
 
 #[no_mangle]

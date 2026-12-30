@@ -43616,6 +43616,182 @@
             ],
             "isFromExtension": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "moveItemToTrash",
+            "printedName": "moveItemToTrash(at:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int32",
+                "printedName": "Swift.Int32",
+                "usr": "s:s5Int32V"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13NSFileManagerC15moveItemToTrash2ats5Int32VAA3URLV_tF",
+            "mangledName": "$s10Foundation13NSFileManagerC15moveItemToTrash2ats5Int32VAA3URLV_tF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "DiscardableResult",
+              "RawDocComment"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "setExtendedAttribute",
+            "printedName": "setExtendedAttribute(_:value:atPath:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int32",
+                "printedName": "Swift.Int32",
+                "usr": "s:s5Int32V"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Data",
+                "printedName": "Foundation.Data",
+                "usr": "s:10Foundation4DataV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13NSFileManagerC20setExtendedAttribute_5value6atPaths5Int32VSS_AA4DataVSStF",
+            "mangledName": "$s10Foundation13NSFileManagerC20setExtendedAttribute_5value6atPaths5Int32VSS_AA4DataVSStF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "DiscardableResult",
+              "RawDocComment"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "extendedAttribute",
+            "printedName": "extendedAttribute(_:atPath:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.Data?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Data",
+                    "printedName": "Foundation.Data",
+                    "usr": "s:10Foundation4DataV"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13NSFileManagerC17extendedAttribute_6atPathAA4DataVSgSS_SStF",
+            "mangledName": "$s10Foundation13NSFileManagerC17extendedAttribute_6atPathAA4DataVSgSS_SStF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "extendedAttributeNames",
+            "printedName": "extendedAttributeNames(atPath:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Array",
+                "printedName": "[Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13NSFileManagerC22extendedAttributeNames6atPathSaySSGSS_tF",
+            "mangledName": "$s10Foundation13NSFileManagerC22extendedAttributeNames6atPathSaySSGSS_tF",
+            "moduleName": "Foundation",
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "removeExtendedAttribute",
+            "printedName": "removeExtendedAttribute(_:atPath:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Int32",
+                "printedName": "Swift.Int32",
+                "usr": "s:s5Int32V"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:10Foundation13NSFileManagerC23removeExtendedAttribute_6atPaths5Int32VSS_SStF",
+            "mangledName": "$s10Foundation13NSFileManagerC23removeExtendedAttribute_6atPaths5Int32VSS_SStF",
+            "moduleName": "Foundation",
+            "declAttributes": [
+              "DiscardableResult"
+            ],
+            "isFromExtension": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -736137,6 +736313,16 @@
             "usr": "s:St",
             "mangledName": "$sSt"
           }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "RawDocComment"
         ]
       },
       {

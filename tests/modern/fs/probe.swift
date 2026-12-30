@@ -4,6 +4,8 @@
 import Foundation
 
 @_silgen_name("strdup") func dw_strdup(_ s: UnsafePointer<CChar>) -> UnsafeMutablePointer<CChar>?
+@_silgen_name("dw_fs_exists") func dw_fs_exists(_ path: UnsafePointer<CChar>?) -> Int32
+@_silgen_name("getenv") func _dwGetenvP(_ name: UnsafePointer<CChar>?) -> UnsafePointer<CChar>?
 func cpath(_ s: String) -> UnsafePointer<CChar> { return UnsafePointer(dw_strdup(s)!) }
 
 @main
@@ -39,12 +41,43 @@ struct FsProbe {
         let rm = fm.removeItem(atPath: cpath(movedPath))
         print("ops=copy=\(cp) move=\(mv) movedSize=\(movedSize) remove=\(rm) gone=\(fm.fileExists(atPath: cpath(movedPath)) == 0)")
 
-        // attributes (NSDictionary) + cleanup
+        // attributes (NSDictionary)
         let attrs = fm.attributesOfItem(atPath: cpath(file))
         print("attrs=has=\(attrs != nil) count=\(attrs?.count() ?? -1)")
+        // ---- P3.4: extended attributes (xattr) ----
+        // Use a dir under $HOME/tmp: /tmp is a tmpfs without user xattrs in
+        // the zone sandbox.
+        let xdir = (ProcessInfo.processInfo.environment["HOME"] ?? "/tmp") + "/tmp/dw_modern_fs_x"
+        _ = fm.removeItem(atPath: cpath(xdir))
+        _ = fm.createDirectory(atPath: cpath(xdir), withIntermediateDirectories: 1)
+        let xfile = xdir + "/xattr.txt"
+        _ = NSString(utf8String: "xattr target").writeToFile(cpath(xfile))
+        let sx = fm.setExtendedAttribute("user.dw.test", value: Data(Array("hello-xattr".utf8)), atPath: xfile)
+        let gx = fm.extendedAttribute("user.dw.test", atPath: xfile)
+        let gxStr = gx.map { String(decoding: $0, as: UTF8.self) } ?? ""
+        let xnames = fm.extendedAttributeNames(atPath: xfile)
+        let hasName = xnames.contains("user.dw.test")
+        let rx = fm.removeExtendedAttribute("user.dw.test", atPath: xfile)
+        let gone = fm.extendedAttribute("user.dw.test", atPath: xfile) == nil
+        print("xattr=set=\(sx == 0) get=\(gxStr) listed=\(hasName) names=\(xnames.count) remove=\(rx == 0) gone=\(gone)")
+
+        // ---- P3.4: trashItem moves a file into DW_TRASH_DIR ----
+        let tf = xdir + "/to-trash.txt"
+        _ = NSString(utf8String: "bye").writeToFile(cpath(tf))
+        let trashed = fm.moveItemToTrash(at: URL(fileURLWithPath: tf))
+        let trashDir = _dwGetenvP("DW_TRASH_DIR").map { String(cString: $0) } ?? ""
+        var inTrash = false
+        if !trashDir.isEmpty {
+            let tp = trashDir + "/to-trash.txt"
+            inTrash = tp.withCString { dw_fs_exists($0) != 0 }
+        }
+        print("trash=moved=\(trashed == 1) gone=\(fm.fileExists(atPath: cpath(tf)) == 0) inTrash=\(inTrash)")
+        _ = fm.removeItem(atPath: cpath(xfile))
+        _ = fm.removeItem(atPath: cpath(xdir))
         _ = fm.removeItem(atPath: cpath(file))
         _ = fm.removeItem(atPath: cpath(dir))
         print("cleanup=dirGone=\(fm.fileExists(atPath: cpath(dir)) == 0)")
+
         print("FS_PROBE_DONE")
     }
 }

@@ -367,6 +367,31 @@ pass-through for TUI apps — zellij/yazi run).
 **Acceptance**: `tests/modern/fs` probe (change notification on create/rename,
 CopyFileWithProgress analog, final path).
 
+**Status (done, P3.4 slice — inotify FSEvents / xattr / trash)**: `tests/modern/fs/run.sh`
+→ `MODERN_FS_PASS` + `MODERN_FSEVENTS_PASS`:
+- `crates/libsystem/src/watch_shims.rs` (new): inotify-backed recursive
+  watch via dlopen of host libc (`inotify_init1` / `inotify_add_watch`):
+  `dw_fs_watch_open` / `_next` (272-byte records wd/mask/cookie/name) /
+  `_dirdesc` / `_add` / `_close` / `_available`; also the xattr shims
+  `dw_xattr_get/set/list/remove` (dlopen libc getxattr/setxattr/listxattr/
+  removexattr), wired into `_getxattr`/`_setxattr`/`_listxattr`/`_removexattr`.
+- `swift/CoreServices/FSEventsImpl.c`: `fw_inotify_thread` uses the watch when
+  available (falls back to the old polling thread otherwise): recursive
+  subtree watches (new dirs added via `dw_fs_watch_add`), IN_CREATE/DELETE/
+  MODIFY/CLOSE_WRITE/ATTRIB mapping, IN_MOVED_FROM+IN_MOVED_TO renamed pairing,
+  `ItemIsFile`/`ItemIsDir` flags.
+- `swift/Foundation/FoundationP34.swift` (new): `NSFileManager.moveItemToTrash(at:)`
+  (target `$DW_TRASH_DIR` or `~/.Trash`, unique name on collision),
+  `setExtendedAttribute`/`extendedAttribute`/`extendedAttributeNames`/
+  `removeExtendedAttribute`; added to `swift/Foundation/build.sh`.
+- New probes: `tests/modern/fs/fsevents.c` (`create=1 start=1`,
+  `events=1 created=1 modified=1 renamed=1 removed=1 isfile=1 last=ok`),
+  and `probe.swift` lines `xattr=set=true get=hello-xattr listed=true names=1
+  remove=true gone=true`, `trash=moved=true gone=true inTrash=true`.
+- Build notes: rebuild CoreServices only with `bash $HOME/work/build_coreservices.sh`;
+  rebuild Foundation with `swift/Foundation/build.sh`; copy dylibs to
+  `tests/tier2` and `tests/{foundation,swiftlibs,text/libs,ui/libs,metal/libs}`.
+
 ### P3.5 Packaging / bundle / launchd / Info.plist
 
 Done: `Info.plist`/`NSBundle` paths, `.app` bundle layout, `NSApplicationMain`

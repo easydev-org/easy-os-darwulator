@@ -58,6 +58,7 @@ typedef struct DWStream {
     int hasThread;
     int started;
     FWEntry *snap; int nsnap;
+    void *watch;   /* inotify watch handle (dw_fs_watch_open) when available */
 } DWStream;
 
 static long long fw_mtime(const char *p, long long *size, int *isdir) {
@@ -117,6 +118,136 @@ static void fw_emit(DWStream *s, char **paths, uint32_t *flags, int64_t *ids, si
         for (size_t i = 0; i < m; i++) { snprintf(fulls[i], sizeof(fulls[i]), "%s/%s", s->root, paths[i]); ptrs[i] = fulls[i]; }
         s->cb(s, s->info, m, (void *)ptrs, flags, ids);
     }
+}
+
+/* ---- inotify backend (dw_fs_watch_*, libsystem watch_shims) ------------- */
+extern void *dw_fs_watch_open(const char *path);
+extern int dw_fs_watch_next(void *handle, unsigned char *out, size_t max_records, int timeout_ms);
+extern int dw_fs_watch_dirdesc(void *handle, int wd, char *buf, size_t cap);
+extern int dw_fs_watch_add(void *handle, const char *path);
+extern void dw_fs_watch_close(void *handle);
+extern int dw_fs_watch_available(void);
+
+#define IN_MODIFY_E     0x00000002
+#define IN_ATTRIB_E     0x00000004
+#define IN_CLOSE_WRITE_E 0x00000008
+#define IN_MOVED_FROM_E 0x00000040
+#define IN_MOVED_TO_E   0x00000080
+#define IN_CREATE_E     0x00000100
+#define IN_DELETE_E     0x00000200
+#define IN_DELETE_SELF_E 0x00000400
+#define IN_MOVE_SELF_E  0x00000800
+#define IN_ISDIR_E      0x40000000
+
+#define FS_EV_ITEM_ISFILE    0x00010000
+#define FS_EV_ITEM_ISDIR     0x00020000
+#define FS_EV_ITEM_ISSYMLINK 0x00040000
+
+/* Record layout from dw_fs_watch_next: wd:i32, mask:u32, cookie:u32, name[264]. */
+typedef struct { int wd; uint32_t mask; uint32_t cookie; char name[260]; } DWInotifyRec; /* 272 bytes */
+
+typedef struct { char name[256]; int is_dir; } FWRename;
+
+static void fw_emit_full(DWStream *s, char fulls[][1400], uint32_t *flags, int64_t *ids, size_t n) {
+    if (n == 0 || s->cb == NULL) return;
+    if (s->flags & 0x00000001 /* kFSEventStreamCreateFlagUseCFTypes */) {
+        void *arr = CFArrayCreateMutable(NULL, (long)n, NULL);
+        for (size_t i = 0; i < n; i++) {
+            void *str = CFStringCreateWithCString(NULL, fulls[i], 0x08000100);
+            CFArrayAppendValue(arr, str);
+            CFRelease(str);
+        }
+        s->cb(s, s->info, n, arr, flags, ids);
+        CFRelease(arr);
+    } else {
+        char *ptrs[64];
+        size_t m = n > 64 ? 64 : n;
+        for (size_t i = 0; i < m; i++) ptrs[i] = fulls[i];
+        s->cb(s, s->info, m, (void *)ptrs, flags, ids);
+    }
+}
+
+static void *fw_inotify_thread(void *arg) {
+    DWStream *s = (DWStream *)arg;
+    void *h = s->watch;
+    if (!h) return NULL;
+    double lat = s->latency > 0.02 ? s->latency : 0.05;
+    int timeout = (int)(lat * 1000.0);
+    if (timeout < 10) timeout = 10;
+    FWRename pending[16];
+    int npending = 0;
+    while (!s->stop && !s->invalidated) {
+        DWInotifyRec recs[32];
+        int n = dw_fs_watch_next(h, (unsigned char *)recs, 32, timeout);
+        if (n <= 0) continue;
+        char fulls[64][1400];
+        uint32_t flags[64];
+        int64_t ids[64];
+        size_t nev = 0;
+        for (int i = 0; i < n && nev < 64; i++) {
+            DWInotifyRec *r = &recs[i];
+            if (r->mask & 0x00008000 /* IN_IGNORED */) continue;
+            char dir[1024]; dir[0] = 0;
+            dw_fs_watch_dirdesc(h, r->wd, dir, sizeof(dir));
+            if (r->mask & IN_ISDIR_E) {
+                if (r->mask & IN_CREATE_E && r->name[0]) {
+                    char sub[1400]; snprintf(sub, sizeof(sub), "%s/%s", dir, r->name);
+                    dw_fs_watch_add(h, sub);
+                }
+            }
+            if (r->name[0] == 0 && (r->mask & (IN_DELETE_SELF_E | IN_MOVE_SELF_E))) continue;
+            // Event flags
+            uint32_t f = 0;
+            if (r->mask & IN_CREATE_E) f |= FS_EV_ITEM_CREATED;
+            if (r->mask & IN_DELETE_E) f |= FS_EV_ITEM_REMOVED;
+            if (r->mask & (IN_MODIFY_E | IN_CLOSE_WRITE_E | IN_ATTRIB_E)) f |= FS_EV_ITEM_MODIFIED;
+            if (r->mask & (IN_ISDIR_E)) f |= FS_EV_ITEM_ISDIR; else f |= FS_EV_ITEM_ISFILE;
+            // Rename pairing: IN_MOVED_FROM is held until its IN_MOVED_TO
+            // arrives with the same cookie; then emit one Renamed event for
+            // the new path.
+            if (r->mask & IN_MOVED_FROM_E) {
+                if (npending < 16) {
+                    snprintf(pending[npending].name, sizeof(pending[npending].name), "%s/%s", dir, r->name);
+                    pending[npending].is_dir = (r->mask & IN_ISDIR_E) ? 1 : 0;
+                    npending++;
+                }
+                continue;
+            }
+            if (r->mask & IN_MOVED_TO_E) {
+                int matched = -1;
+                for (int k = 0; k < npending; k++) { if (strcmp(pending[k].name, "") != 0) { matched = k; break; } }
+                char frompath[1400];
+                if (matched >= 0) {
+                    snprintf(frompath, sizeof(frompath), "%s", pending[matched].name);
+                    pending[matched].name[0] = 0;
+                    if (matched == npending - 1) npending--;
+                } else {
+                    snprintf(frompath, sizeof(frompath), "%s/%s", dir, r->name);
+                }
+                if (nev < 64) {
+                    snprintf(fulls[nev], sizeof(fulls[nev]), "%s/%s", dir, r->name);
+                    flags[nev] = FS_EV_ITEM_RENAMED | ((r->mask & IN_ISDIR_E) ? FS_EV_ITEM_ISDIR : FS_EV_ITEM_ISFILE);
+                    ids[nev] = ++s->eventId;
+                    nev++;
+                }
+                (void)frompath;
+                continue;
+            }
+            if (nev < 64 && r->name[0]) {
+                snprintf(fulls[nev], sizeof(fulls[nev]), "%s/%s", dir, r->name);
+                flags[nev] = f;
+                ids[nev] = ++s->eventId;
+                nev++;
+            }
+        }
+        if (nev > 0) {
+            if (getenv("DW_FSE_DEBUG")) { for (size_t z = 0; z < nev && z < 4; z++) fprintf(stderr, "[fse] ev %zu flag=%x path=%s\n", z, flags[z], fulls[z]); }
+            fw_emit_full(s, fulls, flags, ids, nev);
+        }
+        else if (s->latency > 0) { /* short wait already done by next() */ }
+    }
+    s->running = 0;
+    return NULL;
 }
 
 static void *fw_thread(void *arg) {
@@ -188,7 +319,11 @@ int FSEventStreamStart(void *stream) {
     if (!s) return 0;
     if (s->started) return 1;
     s->stop = 0; s->running = 1; s->started = 1;
-    if (pthread_create(&s->thread, NULL, fw_thread, s) == 0) { s->hasThread = 1; return 1; }
+    if (s->watch == NULL && dw_fs_watch_available()) {
+        s->watch = dw_fs_watch_open(s->root);
+    }
+    void *(*entry)(void *) = s->watch ? fw_inotify_thread : fw_thread;
+    if (pthread_create(&s->thread, NULL, entry, s) == 0) { s->hasThread = 1; return 1; }
     /* Fallback: run a single polling pass inline. */
     s->running = 0;
     return 0;
@@ -207,6 +342,7 @@ void FSEventStreamInvalidate(void *stream) {
 void FSEventStreamRelease(void *stream) {
     DWStream *s = (DWStream *)stream; if (!s) return;
     if (s->hasThread) { pthread_join(s->thread, NULL); s->hasThread = 0; }
+    if (s->watch) { dw_fs_watch_close(s->watch); s->watch = NULL; }
     free(s->snap);
     free(s);
 }

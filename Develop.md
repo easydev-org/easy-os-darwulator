@@ -539,3 +539,44 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `specific=a=A b=B distinct=true`、`workitemWait=…`；三个 run 稳定 PASS。
 - 回归：run_all 101/101、corpus_real、host_gate、tier2、gui_apps、
   p22c dispatch/combine 全通过。
+
+## P3.4 fs / FSEvents：inotify 后端、xattr、trash
+
+- `crates/libsystem/src/watch_shims.rs`（新）：
+  - inotify 通过 dlopen `libc.so.6` 的 `inotify_init1`/`inotify_add_watch`
+    实现（非 hostsys 改动）；`dw_fs_watch_open(path)` 递归 watch 子树（目录
+    遍历走 `darwulator_hostsys::host().file_stat/file_opendir/file_readdir`）；
+    `dw_fs_watch_next(handle, out, max, timeout_ms)` 用 `_poll` 等事件并解析
+    成 **272 字节记录** `{wd:i32, mask:u32, cookie:u32, name[260]}`（name 最长
+    259 字节——别改大，否则记录错位）；`dw_fs_watch_dirdesc` 返回 wd 对应目录、
+    `dw_fs_watch_add` 动态加 watch（新建子目录时）、`dw_fs_watch_close`、
+    `dw_fs_watch_available`。
+  - xattr shims：`dw_xattr_get/set/list/remove`（dlopen libc 的 Linux
+    getxattr/setxattr/listxattr/removexattr，Darwin 的 6 参数签名含 position/
+    options 忽略）；`libc_extra.rs` 的 `_getxattr/_removexattr` 改走它们并新增
+    `_setxattr/_listxattr`。**命名坑**：不要叫 `_dw_xattr_*`，runtime 的符号
+    解析对 `_dw_` 前缀有特殊路径，间接调用会返回 -1；直接 `dw_xattr_*` 正常。
+- `swift/CoreServices/FSEventsImpl.c`：`DWStream.watch`；有 inotify 时起
+  `fw_inotify_thread`（IN_CREATE/IN_DELETE/IN_MODIFY/IN_CLOSE_WRITE/IN_ATTRIB →
+  ItemCreated/Removed/Modified(+IsFile|IsDir)、IN_MOVED_FROM+IN_MOVED_TO 同
+  cookie 配对成一条 ItemRenamed（新路径）、新建目录调 `dw_fs_watch_add`）；
+  否则仍用旧 `fw_thread` 轮询。**坑**：`fw_emit_full` 的参数必须是
+  `char fulls[][1400]` 而不是 `char **`——把栈上 `char*[]` 转 `char**` 传给
+  `eventPaths` 回调会崩在客户端 `snprintf`（`%s` 读到垃圾）。
+- `swift/Foundation/FoundationP34.swift`（新，`build.sh` 加入 Foundation 编译列表）：
+  `NSFileManager.moveItemToTrash(at:)`（`DW_TRASH_DIR` 或 `$HOME/.Trash`，重名
+  加后缀）、`setExtendedAttribute/extendedAttribute/extendedAttributeNames/
+  removeExtendedAttribute`。**坑**：`ProcessInfo.processInfo.environment` 只有
+  白名单键、`NSString.lastPathComponent` 在 FileManager 上是 fatalError——用
+  `@_silgen_name("getenv")` 和 `split(separator: "/")` 自己取；`probe` 里
+  `DW_TRASH_DIR` 也从 getenv 读。
+- 构建：`bash $HOME/work/build_coreservices.sh`（只编 CoreServices，5105 exports）；
+  Foundation 用 `swift/Foundation/build.sh`（约 1 万行 WMO 编译较慢）；产物复制到
+  `tests/tier2` 及 `tests/{foundation,swiftlibs,text/libs,ui/libs,metal/libs}`
+  （libFoundation）；libCoreServices 只需 `tests/tier2`。
+- 门禁：`tests/modern/fs/fsevents.c`（新，`fsevents.macho`）→ create/start +
+  `events=1 created=1 modified=1 renamed=1 removed=1 isfile=1 last=ok`；
+  `probe.swift` 加 xattr（注意 guest 的 `/tmp` 是 tmpfs 不支持 user xattr，
+  xattr 测试目录用 `$HOME/tmp/...`）+ trash 行；`run.sh` 现在产出
+  `MODERN_FS_PASS` 与 `MODERN_FSEVENTS_PASS`。
+- 回归：run_all 101/101、corpus_real、host_gate、tier2、gui_apps 全通过。

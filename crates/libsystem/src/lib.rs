@@ -20,6 +20,7 @@ pub mod text_shims;
 pub mod ft_shims;
 pub mod winsrv;
 pub mod net_shims;
+mod watch_shims;
 mod vulkan_shims;
 mod tlv;
 mod mach_ports;
@@ -335,6 +336,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("_fsctl", libc_extra::_fsctl as *const () as usize));
     t.push(("_getxattr", libc_extra::_getxattr as *const () as usize));
     t.push(("_removexattr", libc_extra::_removexattr as *const () as usize));
+    t.push(("_setxattr", libc_extra::_setxattr as *const () as usize));
+    t.push(("_listxattr", libc_extra::_listxattr as *const () as usize));
     t.push(("_mkdtemp", libc_extra::_mkdtemp as *const () as usize));
     t.push(("_statfs", libc_extra::_statfs as *const () as usize));
     t.push(("_statfs$INODE64", libc_extra::_statfs_inode64 as *const () as usize));
@@ -440,6 +443,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("__NSConcreteMallocBlock", &raw mut libc_extra::__NSConcreteMallocBlock as *const () as usize));
     t.extend(cxx_shims::symbol_table());
     t.extend(fs_shims::symbol_table());
+    t.extend(watch_shims::syscall_table());
     t.extend(fb_shims::symbol_table());
     t.extend(input_shims::symbol_table());
     t.extend(concurrency_shims::symbol_table());

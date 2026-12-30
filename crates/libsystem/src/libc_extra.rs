@@ -1394,8 +1394,10 @@ unsafe fn put_tm(tm: *mut u8, parts: &[i32; 9]) {
     _arc4random_buf(b.as_mut_ptr(), 4);
     u32::from_le_bytes(b) % upper
 }
-#[no_mangle] pub unsafe extern "C" fn _getxattr(_p: *const u8, _n: *const u8, _v: *mut u8, _s: usize, _pos: u32, _opts: i32) -> isize { -1 }
-#[no_mangle] pub unsafe extern "C" fn _removexattr(_p: *const u8, _n: *const u8, _opts: i32) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _getxattr(p: *const u8, n: *const u8, v: *mut u8, s: usize, pos: u32, opts: i32) -> isize { crate::watch_shims::dw_xattr_get(p, n, v, s, pos, opts) }
+#[no_mangle] pub unsafe extern "C" fn _removexattr(p: *const u8, n: *const u8, opts: i32) -> i32 { crate::watch_shims::dw_xattr_remove(p, n, opts) }
+#[no_mangle] pub unsafe extern "C" fn _setxattr(p: *const u8, n: *const u8, v: *const u8, s: usize, pos: u32, opts: i32) -> i32 { crate::watch_shims::dw_xattr_set(p, n, v, s, pos, opts) }
+#[no_mangle] pub unsafe extern "C" fn _listxattr(p: *const u8, buf: *mut u8, s: usize, opts: i32) -> isize { crate::watch_shims::dw_xattr_list(p, buf, s, opts) }
 #[no_mangle] pub unsafe extern "C" fn _mkdtemp(t: *mut u8) -> *mut u8 {
     if t.is_null() { return core::ptr::null_mut(); }
     let tmpl = core::ffi::CStr::from_ptr(t as *const i8).to_string_lossy().into_owned();
