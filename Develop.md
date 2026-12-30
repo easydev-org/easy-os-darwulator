@@ -507,3 +507,35 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `ec=…`（sigok=1，不比较 DER 签名长度——ECDSA DER 长度 70-72 随机）与
   `rsa=…`（siglen=256、blocksize=256、enc=1 dec=1 match=1）。
 - 回归：run_all 101/101、corpus_real、host_gate、gui_apps、tier2 全通过。
+
+## P3.2 dispatch/async 深度（DispatchData / DispatchIO / sources / queue-specific）
+
+- 新文件 `swift/Dispatch/DispatchExtra.swift`（`build_ui.sh` 的 `build_mod Dispatch`
+  用 `"$dir"/*.swift` 通配编入，无需改构建脚本）：
+  - `DispatchData`：bytes/`UnsafeRawBufferPointer`/Sequence 初始化、`append`、
+    `subdata(in:)`、`withUnsafeBytes`、`copyBytes(to:count:)`、`rawBytes`。
+  - `DispatchIO`：`.stream`/`.random` + `read(offset:length:queue:ioHandler:)` /
+    `write(offset:data:queue:ioHandler:)` / `close`，POSIX shim
+    `read/write/lseek/close`；random 类型按 offset `lseek` 后读写。
+    注意 probe 里读写同一 fd 要用 `type: .random` 才会回到 offset 0。
+  - `DispatchSourceRead` / `DispatchSourceWrite`（`makeReadSource(fileDescriptor:queue:)`
+    / `makeWriteSource`）：worker 线程每 40ms `poll` 一次，就绪则 `queue.async`
+    调 handler 并设 `.data = 1`；`cancel()` 停止并异步触发 cancelHandler。
+  - `DispatchSourceUserDataAdd`（`makeUserDataAddSource(queue:)`）：`add(data:)`
+    合并到 pending 的 handler 上，`.data` 返回累计值。
+  - 队列特定上下文：`_DwSpecificStore` 保存 per-queue 字典 + 每线程当前队列栈
+    （`_dwPthreadSelf()` 作 key），`_dwQueueRegistry` 按 ObjectIdentifier 记录队列。
+- `swift/Dispatch/Dispatch.swift`：
+  - `DispatchWorkItem` 增加 `done` semaphore + `stateLock`/`completed`：
+    `perform()` 只跑一次并在结束后 signal；`wait()/wait(timeout:)/wait(wallTimeout:)`
+    真正阻塞；已取消的 item wait 立即返回 `.success`；新增
+    `notify(queue:execute:)`（后台等完成后入队）。
+  - `DispatchQueue._submit`/`sync` 把每段执行包在
+    `pushCurrent(self)`/`popCurrent()` 里；`setSpecific` 存 per-queue 并保留
+    旧线程值；`getSpecific` / `DispatchSpecificKey.get()` 先查当前队列再回落。
+- 门禁：`tests/modern/async/probe.swift` + `run.sh` 新增
+  `data=…`、`io=w=true r=hello dispatchio rdone=true`、
+  `readsource=pipe=true byte=true cancelled=true`、`userdata=seen=7 total=7 merged=true`、
+  `specific=a=A b=B distinct=true`、`workitemWait=…`；三个 run 稳定 PASS。
+- 回归：run_all 101/101、corpus_real、host_gate、tier2、gui_apps、
+  p22c dispatch/combine 全通过。

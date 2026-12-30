@@ -297,6 +297,35 @@ async I/O semantics, `DispatchIO`, `OperationQueue` QoS.
 **Acceptance**: `tests/modern/async` probe; stress loop; `tests/tier2`
 dispatch_c.
 
+**Status (done, P3.2 slice — DispatchData / DispatchIO / sources / queue-specific)**:
+`tests/modern/async/run.sh` → `MODERN_ASYNC_PASS` (6 new probe lines):
+- `swift/Dispatch/DispatchExtra.swift` (new): `DispatchData` (init from
+  bytes/`UnsafeRawBufferPointer`/Sequence, `append`, `subdata(in:)`,
+  `withUnsafeBytes`, `copyBytes`, `count`/`isEmpty`, `empty`), `DispatchIO`
+  (`.stream`/`.random`, `read`/`write` with `ioHandler(done, data, error)`,
+  `close`, `cleanupHandler`; implemented with POSIX `read`/`write`/`lseek`/
+  `close`), poll-backed `DispatchSourceRead` / `DispatchSourceWrite`
+  (`DispatchSource.makeReadSource(fileDescriptor:queue:)` /
+  `makeWriteSource`, 40 ms `poll` loop on a worker thread, `.data`, cancel
+  handler), `DispatchSourceUserDataAdd` (`add(data:)` coalesces while a
+  handler is pending, `.data` returns the accumulated total).
+- `swift/Dispatch/Dispatch.swift`: `DispatchWorkItem.wait()/wait(timeout:)/
+  wait(wallTimeout:)` actually block on a semaphore until `perform()` (or
+  return immediately when cancelled); `DispatchQueue._submit`/`sync` register
+  the queue in `_dwQueueRegistry` and maintain a per-thread current-queue
+  stack (`_DwSpecificStore`); `setSpecific(key:value:)` is now per-queue and
+  `getSpecific` / `DispatchSpecificKey.get()` look up the currently executing
+  queue first (then the thread-local fallback).
+- New probe lines: `data=count=5 sum=15 sub=2,3,4 empty=true`,
+  `io=w=true r=hello dispatchio rdone=true` (temp file write then read at
+  offset 0), `readsource=pipe=true byte=true cancelled=true` (pipe + poll
+  read source), `userdata=seen=7 total=7 merged=true`,
+  `specific=a=A b=B distinct=true`,
+  `workitemWait=result=true ran=true cancelledRan=false cancelWait=true`.
+- Verified: run_all 101/101, corpus_real PASS, host_gate PASS, tier2 PASS,
+  gui_apps (Rectangle WINDOW_CREATED / KeyCastr LOAD_OK), p22c dispatch
+  tests unchanged PASS.
+
 ### P3.3 Crypto / certificates / keychain
 
 Done: `Security`/Keychain tier2 gate (SecItemAdd/Delete, SecTrust basic).

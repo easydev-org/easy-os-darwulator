@@ -13,6 +13,12 @@ group=wait=true sum=10
 barrier=entries=4 bad=0
 workitem=ran=true cancelled=false
 asyncAfter=fired=true
+data=count=5 sum=15 sub=2,3,4 empty=true
+io=w=true r=hello dispatchio rdone=true
+readsource=pipe=true byte=true cancelled=true
+userdata=seen=7 total=7 merged=true
+specific=a=A b=B distinct=true
+workitemWait=result=true ran=true cancelledRan=false cancelWait=true
 ASYNC_PROBE_DONE
 EXP
 )"

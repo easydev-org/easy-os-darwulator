@@ -309,18 +309,40 @@ public struct DispatchWorkItemFlags: OptionSet, Sendable {
 public final class DispatchWorkItem: @unchecked Sendable {
     let block: () -> Void
     var cancelled = false
+    let done = DispatchSemaphore(value: 0)
+    let stateLock = _DwLock()
+    var completed = false
     public init(qos: DispatchQoS = .unspecified, flags: DispatchWorkItemFlags = [], block: @escaping @convention(block) () -> Void) {
         self.block = block
     }
     public init(flags: DispatchWorkItemFlags = [], block: @escaping @convention(block) () -> Void) {
         self.block = block
     }
-    public func perform() { if !cancelled { block() } }
+    public func perform() {
+        let run: Bool = stateLock.withLock {
+            if completed { return false }
+            completed = true
+            return !cancelled
+        }
+        if run { block() }
+        done.signal()
+    }
     public func wait() { _ = wait(timeout: .distantFuture) }
-    public func wait(timeout: DispatchTime) -> DispatchTimeoutResult { return .success }
-    public func wait(wallTimeout: DispatchWallTime) -> DispatchTimeoutResult { return .success }
-    public func cancel() { cancelled = true }
-    public var isCancelled: Bool { return cancelled }
+    public func wait(timeout: DispatchTime) -> DispatchTimeoutResult {
+        let already: Bool = stateLock.withLock { completed }
+        if already || cancelled { return .success }
+        return done.wait(timeout: timeout)
+    }
+    public func wait(wallTimeout: DispatchWallTime) -> DispatchTimeoutResult {
+        let already: Bool = stateLock.withLock { completed }
+        if already || cancelled { return .success }
+        return done.wait(wallTimeout: wallTimeout)
+    }
+    public func notify(queue: DispatchQueue, execute work: @escaping @convention(block) () -> Void) {
+        _ = _dwStartWorker { _ = self.wait(); queue.async(execute: work) }
+    }
+    public func cancel() { stateLock.withLock { cancelled = true } }
+    public var isCancelled: Bool { return stateLock.withLock { cancelled } }
 }
 
 // ---- DispatchSemaphore -------------------------------------------------
@@ -446,14 +468,20 @@ public class DispatchQueue: @unchecked Sendable {
 
     /// Submit one work item to this queue (real worker threads when available).
     func _submit(_ work: @escaping () -> Void) {
+        _dwQueueRegister(self)
+        let wrapped: () -> Void = { [weak self] in
+            if let q = self { _DwSpecificStore.shared.pushCurrent(q) }
+            work()
+            _DwSpecificStore.shared.popCurrent()
+        }
         guard _dwUseThreads, let core = _core else {
-            _dwEnqueue(work: work)
+            _dwEnqueue(work: wrapped)
             return
         }
         if core.concurrent {
             // Concurrent: one short-lived thread per work item (a real thread
             // pool per queue is overkill for this facade).
-            core.lock.withLock { core.items.append(work) }
+            core.lock.withLock { core.items.append(wrapped) }
             _ = _dwStartWorker {
                 if let job = core.pop() { job() }
             }
@@ -461,7 +489,7 @@ public class DispatchQueue: @unchecked Sendable {
         }
         // Serial: append and wake/start the dedicated worker.
         let startWorker: Bool = core.lock.withLock {
-            core.items.append(work)
+            core.items.append(wrapped)
             if !core.workerStarted {
                 core.workerStarted = true
                 return true
@@ -524,12 +552,18 @@ public class DispatchQueue: @unchecked Sendable {
         asyncAndWait(execute: { workItem.perform() })
     }
     public func sync(execute work: @escaping @convention(block) () -> Void) {
+        _dwQueueRegister(self)
+        _DwSpecificStore.shared.pushCurrent(self)
         work()
+        _DwSpecificStore.shared.popCurrent()
     }
     public func sync(execute workItem: DispatchWorkItem) {
-        workItem.perform()
+        sync(execute: { workItem.perform() })
     }
     public func sync<T>(execute work: () throws -> T) rethrows -> T {
+        _dwQueueRegister(self)
+        _DwSpecificStore.shared.pushCurrent(self)
+        defer { _DwSpecificStore.shared.popCurrent() }
         return try work()
     }
     public func asyncAfter(deadline: DispatchTime, qos: DispatchQoS = .unspecified, flags: DispatchWorkItemFlags = [], execute work: @escaping @convention(block) () -> Void) {
@@ -561,9 +595,12 @@ public class DispatchQueue: @unchecked Sendable {
         return key.get()
     }
     public func setSpecific<T: Sendable>(key: DispatchSpecificKey<T>, value: T?) {
+        _dwQueueRegister(self)
+        key.set(queue: self, value)
         key.set(value)
     }
     public func getSpecific<T: Sendable>(key: DispatchSpecificKey<T>) -> T? {
+        if let v = _DwSpecificStore.shared.get(queue: self, key: key) { return v as? T }
         return key.get()
     }
     public func suspend() {}
@@ -572,9 +609,18 @@ public class DispatchQueue: @unchecked Sendable {
 
 public final class DispatchSpecificKey<T: Sendable> {
     var value: T? = nil
+    let lock = _DwLock()
     public init() {}
-    func get() -> T? { return value }
-    func set(_ v: T?) { value = v }
+    /// Per-queue lookup first (the queue currently executing on this thread),
+    /// then the thread-local value set via setSpecific on a foreign queue.
+    func get() -> T? {
+        if let q = _DwSpecificStore.shared.currentQueue(), let v = _DwSpecificStore.shared.get(queue: q, key: self) {
+            return v as? T
+        }
+        return lock.withLock { value }
+    }
+    func set(_ v: T?) { lock.withLock { value = v } }
+    func set(queue: AnyObject, _ v: T?) { _DwSpecificStore.shared.set(queue: queue, key: self, value: v) }
 }
 
 // ---- DispatchSourceTimer ----------------------------------------------
