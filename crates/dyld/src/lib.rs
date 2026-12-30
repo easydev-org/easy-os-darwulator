@@ -405,6 +405,8 @@ impl Host for LinuxHost {
     }
     fn is_host_lib(&self, name: &str) -> bool {
         if name.contains("CoreFoundation.framework") { return true; }
+        // Swift CoreFoundation overlay module dylib (libCoreFoundation.dylib)
+        if name.ends_with("libCoreFoundation.dylib") { return false; }
         let b = base_name(name);
         matches!(b.as_str(), "libSystem.B.dylib" | "libsystem.B.dylib" | "libobjc.A.dylib")
     }
@@ -421,6 +423,13 @@ impl Host for LinuxHost {
                 if p.is_file() { return Some(p.to_string_lossy().into_owned()); }
             }
             return None;
+        }
+        // libCoreFoundation.dylib is not a framework alias; find it by base name.
+        if name.ends_with("libCoreFoundation.dylib") {
+            for d in &self.lib_dirs {
+                let p = d.join("libCoreFoundation.dylib");
+                if p.is_file() { return Some(p.to_string_lossy().into_owned()); }
+            }
         }
         let b = base_name(name);
         for d in &self.lib_dirs {

@@ -41,9 +41,10 @@ cp "$OBJ_DIR/ObjectiveC.swiftmodule" "$HERE/../ObjectiveC/ObjectiveC.swiftmodule
 CLANG="${CLANG:-/usr/bin/clang}"
 "$CLANG" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -c "$HERE/FoundationConstC.c" -o "$OUT/FoundationConstC.o"
 "$CLANG" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -c "$HERE/FoundationC.c" -o "$OUT/FoundationC.o"
+"$CLANG" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -c "$HERE/FoundationAppleStubs.c" -o "$OUT/FoundationAppleStubs.o"
 "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
   -dylib -install_name /usr/lib/swift/libswiftFoundation.dylib -o "$HERE/libFoundation.dylib" \
-  "$OUT/Foundation.o" "$OUT/FoundationConstC.o" "$OUT/FoundationC.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$OBJ_DIR" -L "$HERE/../Combine" -needed_library "$HERE/../Combine/libCombine.dylib" -lSystem -lswiftCore -lObjectiveC
+  "$OUT/Foundation.o" "$HERE/../CoreFoundation/CoreFoundation.o" "$OUT/FoundationConstC.o" "$OUT/FoundationC.o" "$OUT/FoundationAppleStubs.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$OBJ_DIR" -L "$HERE/../Combine" -needed_library "$HERE/../Combine/libCombine.dylib" -lSystem -lswiftCore -lObjectiveC
 cp "$OUT/Foundation.swiftmodule" "$HERE/Foundation.swiftmodule"
 # P27.3z+4: Apple-ABI name aliases (Clang-bridged type names)
 if [ -f "$HERE/abi_aliases.s" ]; then
@@ -51,6 +52,6 @@ if [ -f "$HERE/abi_aliases.s" ]; then
   "$CLANG" -target x86_64-apple-macosx26.0 -c "$HERE/abi_aliases.s" -o "$OUT/FoundationAliases.o"
   "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
     -dylib -install_name /usr/lib/swift/libswiftFoundation.dylib -o "$HERE/libFoundation.dylib" \
-    "$OUT/Foundation.o" "$OUT/FoundationAliases.o" "$OUT/FoundationConstC.o" "$OUT/FoundationC.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$OBJ_DIR" -L "$HERE/../Combine" -needed_library "$HERE/../Combine/libCombine.dylib" -lSystem -lswiftCore -lObjectiveC
+    "$OUT/Foundation.o" "$HERE/../CoreFoundation/CoreFoundation.o" "$OUT/FoundationAliases.o" "$OUT/FoundationConstC.o" "$OUT/FoundationC.o" "$OUT/FoundationAppleStubs.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$OBJ_DIR" -L "$HERE/../Combine" -needed_library "$HERE/../Combine/libCombine.dylib" -lSystem -lswiftCore -lObjectiveC
 fi
 echo "built $HERE/libFoundation.dylib"

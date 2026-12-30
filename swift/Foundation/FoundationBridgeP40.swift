@@ -268,3 +268,86 @@ public func _dwNSObjectRawHash(_ o: NSObject, _ seed: Int) -> Int { return seed 
 public func _dwSwiftUIRoundedInsetMa() -> Int { return 0 }
 @_silgen_name("$s7SwiftUI16RoundedRectangleV6_InsetVMn")
 public func _dwSwiftUIRoundedInsetMn() -> Int { return 0 }
+
+// ---- Dispatch / Darwin / QuartzCore / OSLog Swift ABI thunks (Apple-SDK) ----
+// Apple's Dispatch overlay uses OS_dispatch_queue/Source/Semaphore ObjC class
+// names; the mangled spellings below are bound by Sparkle/Rectangle.
+public final class _DWSilent {}
+
+@_silgen_name("$s8Dispatch0A12TimeIntervalO12millisecondsyACSicACmFWC")
+public func _dwDispatchIntervalMs(_ ms: Int) -> Int { return ms }
+@_silgen_name("$s8Dispatch0A3QoSV0B6SClassO13userInitiatedyA2EmFWC")
+public func _dwQoSUserInitiated(_ x: Int) -> Int { return x }
+@_silgen_name("$s8Dispatch0A3QoSV0B6SClassO7utilityyA2EmFWC")
+public func _dwQoSUtility(_ x: Int) -> Int { return x }
+@_silgen_name("$s8Dispatch0A8WorkItemC6cancelyyFTj")
+public func _dwWorkItemCancel(_ x: UnsafeMutableRawPointer?) -> Void {}
+@_silgen_name("$s6Darwin4openys5Int32VSPys4Int8VG_ADs6UInt16VtF")
+public func _dwDarwinOpen(_ p: UnsafePointer<CChar>?, _ o: Int32, _ m: UInt16) -> Int32 { return 0 }
+@_silgen_name("$s6Darwin7S_IRUSRs6UInt16Vvg")
+public func _dwS_IRUSR() -> UInt16 { return 0o400 }
+@_silgen_name("$s6Darwin7S_IWUSRs6UInt16Vvg")
+public func _dwS_IWUSR() -> UInt16 { return 0o200 }
+@_silgen_name("$sSo16CAFrameRateRangeV10QuartzCoreE7minimum7maximum9preferredABSf_S2fSgtcfC")
+public func _dwCAFrameRateRange(_ mn: Float, _ mx: Float, _ pref: Float?) -> Int { return 0 }
+@_silgen_name("$s10ObjectiveC8SelectorV2eeoiySbAC_ACtFZ")
+public func _dwSelectorEq(_ a: OpaquePointer, _ b: OpaquePointer) -> Bool { return a == b }
+@_silgen_name("$sSo13os_log_type_ta0A0E5faultABvgZ")
+public func _dwOSLogTypeFault() -> UInt8 { return 16 }
+@_silgen_name("$sSo13os_log_type_ta0A0E7defaultABvgZ")
+public func _dwOSLogTypeDefault() -> UInt8 { return 0 }
+@_silgen_name("$sSo9OS_os_logC0B0E7defaultABvgZ")
+public func _dwOSLogDefault() -> UnsafeMutableRawPointer? { return nil }
+@_silgen_name("$s2os0A4_log_3dso0B0__ySo0a1_B7_type_ta_SVSo03OS_a1_B0Cs12StaticStringVs7CVarArg_pdtF")
+public func _dwOSLog(_ dso: OpaquePointer?, _ ty: UInt8, _ fmt: StaticString, _ args: CVarArg...) -> Void {}
+
+// ---- Dispatch overlay on OS_dispatch_queue/source/semaphore --------------
+// Apple's overlay extends the ObjC classes OS_dispatch_queue (So17...),
+// OS_dispatch_source (So18...), OS_dispatch_semaphore (So21...).  Expose the
+// dispatch_queue/source/semaphore API under those mangled spellings.
+@_silgen_name("$sSo17OS_dispatch_queueC8DispatchE10AttributesVMa")
+public func _dwDQAtrMa() -> Int { return 0 }
+@_silgen_name("$sSo17OS_dispatch_queueC8DispatchE10AttributesVMn")
+public func _dwDQAtrMn() -> Int { return 0 }
+@_silgen_name("$sSo17OS_dispatch_queueC8DispatchE10AttributesV10concurrentAEvgZ")
+public func _dwDQAtrConcurrent() -> UInt64 { return 0 }
+@_silgen_name("$sSo17OS_dispatch_queueC8DispatchE10AttributesVs10SetAlgebraACMc")
+public func _dwDQAtrMc() -> Int { return 0 }
+@_silgen_name("$sSo17OS_dispatch_queueC8DispatchE4mainABvgZ")
+public func _dwDQMain() -> UnsafeMutableRawPointer? { return nil }
+@_silgen_name("$sSo17OS_dispatch_queueC8DispatchE6global3qosAbC0D3QoSV0G6SClassO_tFZ")
+public func _dwDQGlobal() -> UnsafeMutableRawPointer? { return nil }
+@_silgen_name("$sSo17OS_dispatch_queueC8DispatchE20AutoreleaseFrequencyOMa")
+public func _dwDQAutoreleaseMa() -> Int { return 0 }
+@_silgen_name("$sSo17OS_dispatch_queueC8DispatchE20AutoreleaseFrequencyO7inherityA2EmFWC")
+public func _dwDQAutoreleaseInherit() -> Int { return 0 }
+@_silgen_name("$sSo18OS_dispatch_sourceC8DispatchE19MemoryPressureEventVMa")
+public func _dwDSMemPressMa() -> Int { return 0 }
+@_silgen_name("$sSo18OS_dispatch_sourceC8DispatchE19MemoryPressureEventVMn")
+public func _dwDSMemPressMn() -> Int { return 0 }
+@_silgen_name("$sSo18OS_dispatch_sourceC8DispatchE19MemoryPressureEventV7warningAEvgZ")
+public func _dwDSMemPressWarning() -> UInt64 { return 0 }
+@_silgen_name("$sSo18OS_dispatch_sourceC8DispatchE19MemoryPressureEventV8criticalAEvgZ")
+public func _dwDSMemPressCritical() -> UInt64 { return 0 }
+@_silgen_name("$sSo18OS_dispatch_sourceC8DispatchE19MemoryPressureEventVs10SetAlgebraACMc")
+public func _dwDSMemPressMc() -> Int { return 0 }
+@_silgen_name("$sSo18OS_dispatch_sourceC8DispatchE24makeMemoryPressureSource9eventMask5queueSo0a1_b1_C15_memorypressure_pAbCE0fG5EventV_So0a1_b1_K0CSgtFZ")
+public func _dwDSMakeMemPress(_ mask: UInt64, _ queue: UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer? { return nil }
+@_silgen_name("$sSo17OS_dispatch_queueC8DispatchE5label3qos10attributes20autoreleaseFrequency6targetABSS_AC0D3QoSVAbCE10AttributesVAbCE011AutoreleaseI0OABSgtcfC")
+public func _dwDQInit(_ label: String, _ qos: Int, _ attrs: UInt64, _ freq: Int, _ target: UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer? { return nil }
+@_silgen_name("$sSo17OS_dispatch_queueC8DispatchE5async5group3qos5flags7executeySo0a1_b1_F0CSg_AC0D3QoSVAC0D13WorkItemFlagsVyyXBtF")
+public func _dwDQAsync(_ q: UnsafeMutableRawPointer?, _ group: UnsafeMutableRawPointer?, _ qos: Int, _ flags: UInt64, _ work: @convention(block) () -> Void) {}
+@_silgen_name("$sSo17OS_dispatch_queueC8DispatchE10asyncAfter8deadline7executeyAC0D4TimeV_AC0D8WorkItemCtF")
+public func _dwDQAsyncAfterWI(_ q: UnsafeMutableRawPointer?, _ deadline: UInt64, _ work: UnsafeMutableRawPointer?) {}
+@_silgen_name("$sSo17OS_dispatch_queueC8DispatchE10asyncAfter8deadline3qos5flags7executeyAC0D4TimeV_AC0D3QoSVAC0D13WorkItemFlagsVyyXBtF")
+public func _dwDQAsyncAfter(_ q: UnsafeMutableRawPointer?, _ deadline: UInt64, _ qos: Int, _ flags: UInt64, _ work: @convention(block) () -> Void) {}
+@_silgen_name("$sSo18OS_dispatch_sourceP8DispatchE6cancelyyF")
+public func _dwDSSCancel(_ s: UnsafeMutableRawPointer?) {}
+@_silgen_name("$sSo18OS_dispatch_sourceP8DispatchE6resumeyyF")
+public func _dwDSSResume(_ s: UnsafeMutableRawPointer?) {}
+@_silgen_name("$sSo18OS_dispatch_sourceP8DispatchE15setEventHandler3qos5flags7handleryAC0D3QoSV_AC0D13WorkItemFlagsVyyXBSgtF")
+public func _dwDSSSetHandler(_ s: UnsafeMutableRawPointer?, _ qos: Int, _ flags: UInt64, _ handler: (@convention(block) () -> Void)?) {}
+@_silgen_name("$sSo21OS_dispatch_semaphoreC8DispatchE4waityyF")
+public func _dwDSSemWait(_ s: UnsafeMutableRawPointer?) {}
+@_silgen_name("$sSo21OS_dispatch_semaphoreC8DispatchE6signalSiyF")
+public func _dwDSSemSignal(_ s: UnsafeMutableRawPointer?) -> Int { return 0 }

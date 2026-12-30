@@ -15879,7 +15879,12 @@ public let NSAllRomanInputSourcesLocaleIdentifier: String = { fatalError() }()
 public let NSAnimationTriggerOrderIn: String = { fatalError() }()
 public let NSAnimationTriggerOrderOut: String = { fatalError() }()
 public var NSApp: NSApplication! { fatalError() }
-public func NSApplicationMain(_ argc: Int32, _ argv: UnsafeMutablePointer<UnsafeMutablePointer<CChar>?>) -> Int32 { fatalError() }
+public func NSApplicationMain(_ argc: Int32, _ argv: UnsafeMutablePointer<UnsafeMutablePointer<CChar>?>) -> Int32 {
+    _ = (argc, argv)
+    let app = NSApplication.sharedApplication()
+    app.run()
+    return 0
+}
 public var NSBackTabCharacter: Int { fatalError() }
 public var NSBackspaceCharacter: Int { fatalError() }
 public var NSBacktabTextMovement: Int { fatalError() }

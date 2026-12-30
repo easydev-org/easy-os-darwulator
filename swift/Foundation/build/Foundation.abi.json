@@ -739028,6 +739028,1316 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "_DWSilent",
+        "printedName": "_DWSilent",
+        "declKind": "Class",
+        "usr": "s:10Foundation9_DWSilentC",
+        "mangledName": "$s10Foundation9_DWSilentC",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "RawDocComment"
+        ],
+        "hasMissingDesignatedInitializers": true,
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDispatchIntervalMs",
+        "printedName": "_dwDispatchIntervalMs(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation21_dwDispatchIntervalMsyS2iF",
+        "mangledName": "$s8Dispatch0A12TimeIntervalO12millisecondsyACSicACmFWC",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwQoSUserInitiated",
+        "printedName": "_dwQoSUserInitiated(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation19_dwQoSUserInitiatedyS2iF",
+        "mangledName": "$s8Dispatch0A3QoSV0B6SClassO13userInitiatedyA2EmFWC",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwQoSUtility",
+        "printedName": "_dwQoSUtility(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation13_dwQoSUtilityyS2iF",
+        "mangledName": "$s8Dispatch0A3QoSV0B6SClassO7utilityyA2EmFWC",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwWorkItemCancel",
+        "printedName": "_dwWorkItemCancel(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation17_dwWorkItemCancelyySvSgF",
+        "mangledName": "$s8Dispatch0A8WorkItemC6cancelyyFTj",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDarwinOpen",
+        "printedName": "_dwDarwinOpen(_:_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int32",
+            "printedName": "Swift.Int32",
+            "usr": "s:s5Int32V"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafePointer<Swift.Int8>?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafePointer",
+                "printedName": "Swift.UnsafePointer<Swift.Int8>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Int8",
+                    "printedName": "Swift.Int8",
+                    "usr": "s:s4Int8V"
+                  }
+                ],
+                "usr": "s:SP"
+              }
+            ],
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int32",
+            "printedName": "Swift.Int32",
+            "usr": "s:s5Int32V"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "UInt16",
+            "printedName": "Swift.UInt16",
+            "usr": "s:s6UInt16V"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation13_dwDarwinOpenys5Int32VSPys4Int8VGSg_ADs6UInt16VtF",
+        "mangledName": "$s6Darwin4openys5Int32VSPys4Int8VG_ADs6UInt16VtF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwS_IRUSR",
+        "printedName": "_dwS_IRUSR()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "UInt16",
+            "printedName": "Swift.UInt16",
+            "usr": "s:s6UInt16V"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation10_dwS_IRUSRs6UInt16VyF",
+        "mangledName": "$s6Darwin7S_IRUSRs6UInt16Vvg",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwS_IWUSR",
+        "printedName": "_dwS_IWUSR()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "UInt16",
+            "printedName": "Swift.UInt16",
+            "usr": "s:s6UInt16V"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation10_dwS_IWUSRs6UInt16VyF",
+        "mangledName": "$s6Darwin7S_IWUSRs6UInt16Vvg",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwCAFrameRateRange",
+        "printedName": "_dwCAFrameRateRange(_:_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Float",
+            "printedName": "Swift.Float",
+            "usr": "s:Sf"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Float",
+            "printedName": "Swift.Float",
+            "usr": "s:Sf"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.Float?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Float",
+                "printedName": "Swift.Float",
+                "usr": "s:Sf"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation19_dwCAFrameRateRangeySiSf_S2fSgtF",
+        "mangledName": "$sSo16CAFrameRateRangeV10QuartzCoreE7minimum7maximum9preferredABSf_S2fSgtcfC",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwSelectorEq",
+        "printedName": "_dwSelectorEq(_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Bool",
+            "printedName": "Swift.Bool",
+            "usr": "s:Sb"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "OpaquePointer",
+            "printedName": "Swift.OpaquePointer",
+            "usr": "s:s13OpaquePointerV"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "OpaquePointer",
+            "printedName": "Swift.OpaquePointer",
+            "usr": "s:s13OpaquePointerV"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation13_dwSelectorEqySbs13OpaquePointerV_ADtF",
+        "mangledName": "$s10ObjectiveC8SelectorV2eeoiySbAC_ACtFZ",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwOSLogTypeFault",
+        "printedName": "_dwOSLogTypeFault()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "UInt8",
+            "printedName": "Swift.UInt8",
+            "usr": "s:s5UInt8V"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation17_dwOSLogTypeFaults5UInt8VyF",
+        "mangledName": "$sSo13os_log_type_ta0A0E5faultABvgZ",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwOSLogTypeDefault",
+        "printedName": "_dwOSLogTypeDefault()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "UInt8",
+            "printedName": "Swift.UInt8",
+            "usr": "s:s5UInt8V"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation19_dwOSLogTypeDefaults5UInt8VyF",
+        "mangledName": "$sSo13os_log_type_ta0A0E7defaultABvgZ",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwOSLogDefault",
+        "printedName": "_dwOSLogDefault()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation15_dwOSLogDefaultSvSgyF",
+        "mangledName": "$sSo9OS_os_logC0B0E7defaultABvgZ",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwOSLog",
+        "printedName": "_dwOSLog(_:_:_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.OpaquePointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "OpaquePointer",
+                "printedName": "Swift.OpaquePointer",
+                "usr": "s:s13OpaquePointerV"
+              }
+            ],
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "UInt8",
+            "printedName": "Swift.UInt8",
+            "usr": "s:s5UInt8V"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "StaticString",
+            "printedName": "Swift.StaticString",
+            "usr": "s:s12StaticStringV"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Array",
+            "printedName": "[any Swift.CVarArg]",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "CVarArg",
+                "printedName": "any Swift.CVarArg",
+                "usr": "s:s7CVarArgP"
+              }
+            ],
+            "usr": "s:Sa"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation8_dwOSLogyys13OpaquePointerVSg_s5UInt8Vs12StaticStringVs7CVarArg_pdtF",
+        "mangledName": "$s2os0A4_log_3dso0B0__ySo0a1_B7_type_ta_SVSo03OS_a1_B0Cs12StaticStringVs7CVarArg_pdtF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDQAtrMa",
+        "printedName": "_dwDQAtrMa()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation10_dwDQAtrMaSiyF",
+        "mangledName": "$sSo17OS_dispatch_queueC8DispatchE10AttributesVMa",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName",
+          "RawDocComment"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDQAtrMn",
+        "printedName": "_dwDQAtrMn()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation10_dwDQAtrMnSiyF",
+        "mangledName": "$sSo17OS_dispatch_queueC8DispatchE10AttributesVMn",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDQAtrConcurrent",
+        "printedName": "_dwDQAtrConcurrent()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "UInt64",
+            "printedName": "Swift.UInt64",
+            "usr": "s:s6UInt64V"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation18_dwDQAtrConcurrents6UInt64VyF",
+        "mangledName": "$sSo17OS_dispatch_queueC8DispatchE10AttributesV10concurrentAEvgZ",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDQAtrMc",
+        "printedName": "_dwDQAtrMc()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation10_dwDQAtrMcSiyF",
+        "mangledName": "$sSo17OS_dispatch_queueC8DispatchE10AttributesVs10SetAlgebraACMc",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDQMain",
+        "printedName": "_dwDQMain()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation9_dwDQMainSvSgyF",
+        "mangledName": "$sSo17OS_dispatch_queueC8DispatchE4mainABvgZ",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDQGlobal",
+        "printedName": "_dwDQGlobal()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation11_dwDQGlobalSvSgyF",
+        "mangledName": "$sSo17OS_dispatch_queueC8DispatchE6global3qosAbC0D3QoSV0G6SClassO_tFZ",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDQAutoreleaseMa",
+        "printedName": "_dwDQAutoreleaseMa()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation18_dwDQAutoreleaseMaSiyF",
+        "mangledName": "$sSo17OS_dispatch_queueC8DispatchE20AutoreleaseFrequencyOMa",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDQAutoreleaseInherit",
+        "printedName": "_dwDQAutoreleaseInherit()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation23_dwDQAutoreleaseInheritSiyF",
+        "mangledName": "$sSo17OS_dispatch_queueC8DispatchE20AutoreleaseFrequencyO7inherityA2EmFWC",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDSMemPressMa",
+        "printedName": "_dwDSMemPressMa()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation15_dwDSMemPressMaSiyF",
+        "mangledName": "$sSo18OS_dispatch_sourceC8DispatchE19MemoryPressureEventVMa",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDSMemPressMn",
+        "printedName": "_dwDSMemPressMn()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation15_dwDSMemPressMnSiyF",
+        "mangledName": "$sSo18OS_dispatch_sourceC8DispatchE19MemoryPressureEventVMn",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDSMemPressWarning",
+        "printedName": "_dwDSMemPressWarning()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "UInt64",
+            "printedName": "Swift.UInt64",
+            "usr": "s:s6UInt64V"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation20_dwDSMemPressWarnings6UInt64VyF",
+        "mangledName": "$sSo18OS_dispatch_sourceC8DispatchE19MemoryPressureEventV7warningAEvgZ",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDSMemPressCritical",
+        "printedName": "_dwDSMemPressCritical()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "UInt64",
+            "printedName": "Swift.UInt64",
+            "usr": "s:s6UInt64V"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation21_dwDSMemPressCriticals6UInt64VyF",
+        "mangledName": "$sSo18OS_dispatch_sourceC8DispatchE19MemoryPressureEventV8criticalAEvgZ",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDSMemPressMc",
+        "printedName": "_dwDSMemPressMc()",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation15_dwDSMemPressMcSiyF",
+        "mangledName": "$sSo18OS_dispatch_sourceC8DispatchE19MemoryPressureEventVs10SetAlgebraACMc",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDSMakeMemPress",
+        "printedName": "_dwDSMakeMemPress(_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "UInt64",
+            "printedName": "Swift.UInt64",
+            "usr": "s:s6UInt64V"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation17_dwDSMakeMemPressySvSgs6UInt64V_ACtF",
+        "mangledName": "$sSo18OS_dispatch_sourceC8DispatchE24makeMemoryPressureSource9eventMask5queueSo0a1_b1_C15_memorypressure_pAbCE0fG5EventV_So0a1_b1_K0CSgtFZ",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDQInit",
+        "printedName": "_dwDQInit(_:_:_:_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "String",
+            "printedName": "Swift.String",
+            "usr": "s:SS"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "UInt64",
+            "printedName": "Swift.UInt64",
+            "usr": "s:s6UInt64V"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation9_dwDQInitySvSgSS_Sis6UInt64VSiACtF",
+        "mangledName": "$sSo17OS_dispatch_queueC8DispatchE5label3qos10attributes20autoreleaseFrequency6targetABSS_AC0D3QoSVAbCE10AttributesVAbCE011AutoreleaseI0OABSgtcfC",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDQAsync",
+        "printedName": "_dwDQAsync(_:_:_:_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "UInt64",
+            "printedName": "Swift.UInt64",
+            "usr": "s:s6UInt64V"
+          },
+          {
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "() -> ()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "typeAttributes": [
+              "noescape"
+            ]
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation10_dwDQAsyncyySvSg_ACSis6UInt64VyyXBtF",
+        "mangledName": "$sSo17OS_dispatch_queueC8DispatchE5async5group3qos5flags7executeySo0a1_b1_F0CSg_AC0D3QoSVAC0D13WorkItemFlagsVyyXBtF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDQAsyncAfterWI",
+        "printedName": "_dwDQAsyncAfterWI(_:_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "UInt64",
+            "printedName": "Swift.UInt64",
+            "usr": "s:s6UInt64V"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation17_dwDQAsyncAfterWIyySvSg_s6UInt64VACtF",
+        "mangledName": "$sSo17OS_dispatch_queueC8DispatchE10asyncAfter8deadline7executeyAC0D4TimeV_AC0D8WorkItemCtF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDQAsyncAfter",
+        "printedName": "_dwDQAsyncAfter(_:_:_:_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "UInt64",
+            "printedName": "Swift.UInt64",
+            "usr": "s:s6UInt64V"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "UInt64",
+            "printedName": "Swift.UInt64",
+            "usr": "s:s6UInt64V"
+          },
+          {
+            "kind": "TypeFunc",
+            "name": "Function",
+            "printedName": "() -> ()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "typeAttributes": [
+              "noescape"
+            ]
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation15_dwDQAsyncAfteryySvSg_s6UInt64VSiAEyyXBtF",
+        "mangledName": "$sSo17OS_dispatch_queueC8DispatchE10asyncAfter8deadline3qos5flags7executeyAC0D4TimeV_AC0D3QoSVAC0D13WorkItemFlagsVyyXBtF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDSSCancel",
+        "printedName": "_dwDSSCancel(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation12_dwDSSCancelyySvSgF",
+        "mangledName": "$sSo18OS_dispatch_sourceP8DispatchE6cancelyyF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDSSResume",
+        "printedName": "_dwDSSResume(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation12_dwDSSResumeyySvSgF",
+        "mangledName": "$sSo18OS_dispatch_sourceP8DispatchE6resumeyyF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDSSSetHandler",
+        "printedName": "_dwDSSSetHandler(_:_:_:_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "UInt64",
+            "printedName": "Swift.UInt64",
+            "usr": "s:s6UInt64V"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "(() -> ())?",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ]
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation16_dwDSSSetHandleryySvSg_Sis6UInt64VyyXLSgtF",
+        "mangledName": "$sSo18OS_dispatch_sourceP8DispatchE15setEventHandler3qos5flags7handleryAC0D3QoSV_AC0D13WorkItemFlagsVyyXBSgtF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDSSemWait",
+        "printedName": "_dwDSSemWait(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Void",
+            "printedName": "()"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation12_dwDSSemWaityySvSgF",
+        "mangledName": "$sSo21OS_dispatch_semaphoreC8DispatchE4waityyF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "Function",
+        "name": "_dwDSSemSignal",
+        "printedName": "_dwDSSemSignal(_:)",
+        "children": [
+          {
+            "kind": "TypeNominal",
+            "name": "Int",
+            "printedName": "Swift.Int",
+            "usr": "s:Si"
+          },
+          {
+            "kind": "TypeNominal",
+            "name": "Optional",
+            "printedName": "Swift.UnsafeMutableRawPointer?",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UnsafeMutableRawPointer",
+                "printedName": "Swift.UnsafeMutableRawPointer",
+                "usr": "s:Sv"
+              }
+            ],
+            "usr": "s:Sq"
+          }
+        ],
+        "declKind": "Func",
+        "usr": "s:10Foundation14_dwDSSemSignalySiSvSgF",
+        "mangledName": "$sSo21OS_dispatch_semaphoreC8DispatchE6signalSiyF",
+        "moduleName": "Foundation",
+        "declAttributes": [
+          "AccessControl",
+          "SILGenName"
+        ],
+        "funcSelfKind": "NonMutating"
+      },
+      {
+        "kind": "TypeDecl",
         "name": "NSObject",
         "printedName": "NSObject",
         "children": [
