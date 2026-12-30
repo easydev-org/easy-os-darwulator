@@ -70,6 +70,13 @@ build_mod UniformTypeIdentifiers "$ROOT/swift/UniformTypeIdentifiers"
 build_mod UserNotifications "$ROOT/swift/UserNotifications"
 build_mod Observation "$ROOT/swift/Observation"
 build_mod CoreGraphics "$ROOT/swift/CoreGraphics"
+# CoreGraphics C shims (CGPathAddCurveToPoint, CGEventSource*, ...) are part of
+# the dylib: relink with CoreGraphicsC.o after the Swift module build.
+"${CLANG:-clang}" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -c "$ROOT/swift/CoreGraphics/CoreGraphicsC.c" -o "$OUT/CoreGraphicsC.o"
+"$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
+  -dylib -install_name "$(install_name_for CoreGraphics)" -o "$ROOT/swift/CoreGraphics/libCoreGraphics.dylib" \
+  "$OUT/CoreGraphics.o" "$OUT/CoreGraphicsC.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" \
+  -L "$ROOT/swift/Combine" -L "$ROOT/swift/Observation" -lSystem -lswiftCore -lObjectiveC -lFoundation
 build_mod QuartzCore "$ROOT/swift/QuartzCore"
 LINK_EXTRA="-needed_library $ROOT/swift/CoreGraphics/libCoreGraphics.dylib -needed_library $ROOT/swift/QuartzCore/libQuartzCore.dylib"
 # P27.3z+22: DeveloperToolsSupport module (ImageResource/ColorResource)
@@ -83,6 +90,14 @@ DTS_DIR="$ROOT/swift/DeveloperToolsSupport"
   -dylib -install_name /System/Library/Frameworks/DeveloperToolsSupport.framework/Versions/A/DeveloperToolsSupport -o "$DTS_DIR/libDeveloperToolsSupport.dylib" \
   "$OUT/DeveloperToolsSupport.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" -lSystem -lswiftCore -lObjectiveC -lFoundation
 build_mod AppKit "$ROOT/swift/AppKit"
+# AppKit C shims (NSBeep, AppKitC constants, NSApp) are part of the dylib.
+"${CLANG:-clang}" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -c "$ROOT/swift/AppKit/AppKitC.c" -o "$OUT/AppKitC.o"
+"${CLANG:-clang}" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -c "$ROOT/swift/AppKit/AppKitNSApp.c" -o "$OUT/AppKitNSApp.o"
+"$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
+  -dylib -install_name "$(install_name_for AppKit)" -o "$ROOT/swift/AppKit/libAppKit.dylib" \
+  "$OUT/AppKit.o" "$OUT/AppKitC.o" "$OUT/AppKitNSApp.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" \
+  -L "$ROOT/swift/Combine" -L "$ROOT/swift/Observation" -L "$ROOT/swift/CoreGraphics" -L "$ROOT/swift/QuartzCore" \
+  -lSystem -lswiftCore -lObjectiveC -lFoundation -needed_library "$ROOT/swift/CoreGraphics/libCoreGraphics.dylib" -needed_library "$ROOT/swift/QuartzCore/libQuartzCore.dylib"
 LINK_EXTRA=""
 build_mod CoreText "$ROOT/swift/CoreText"
 LINK_EXTRA="-needed_library $ROOT/swift/Observation/libObservation.dylib -needed_library $ROOT/swift/Combine/libCombine.dylib -needed_library $ROOT/swift/CoreGraphics/libCoreGraphics.dylib -needed_library $ROOT/swift/AppKit/libAppKit.dylib"

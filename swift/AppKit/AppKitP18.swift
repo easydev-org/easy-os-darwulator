@@ -2052,7 +2052,16 @@ extension NSWindow {
     public func performZoom(_ sender: AnyObject?) { zoom(sender) }
     public func setFrameUsingName(_ name: String) -> Bool { return false }
     public func saveFrame(usingName name: String) {}
-    public var backingScaleFactor: CGFloat { return 1.0 }
+    public var backingScaleFactor: CGFloat {
+        // Follow the screen whose frame matches the window's screenFrame
+        // (multi-monitor: 1.0 on a standard display, 2.0 on Retina).
+        let screens = NSScreen.screens
+        for s in screens where s.frame.size.width == screenFrame.size.width && s.frame.size.height == screenFrame.size.height {
+            return s.backingScaleFactor
+        }
+        if let first = screens.first { return first.backingScaleFactor }
+        return 1.0
+    }
     public var isSheet: Bool { return sheetParent != nil }
     @objc(setHasShadow:) public func setHasShadow(_ h: Bool) { hasShadow = h }
     @objc(setLevel:) public func setLevel(_ l: Int) { level = l }

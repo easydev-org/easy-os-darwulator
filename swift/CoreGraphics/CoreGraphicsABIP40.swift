@@ -63,11 +63,11 @@ public func _dwCGRectDictRep(_ dict: OpaquePointer?) -> CGRect? {
 @_cdecl("CGMainDisplayID")
 public func _dwCGMainDisplayID() -> UInt32 { return 1 }
 @_cdecl("CGDisplayPixelsWide")
-public func _dwCGDisplayPixelsWide(_ d: UInt32) -> Int { return 1920 }
+public func _dwCGDisplayPixelsWide(_ d: UInt32) -> Int { return _dwDisplayPixels(d).0 }
 @_cdecl("CGDisplayPixelsHigh")
-public func _dwCGDisplayPixelsHigh(_ d: UInt32) -> Int { return 1080 }
+public func _dwCGDisplayPixelsHigh(_ d: UInt32) -> Int { return _dwDisplayPixels(d).1 }
 @_cdecl("CGDisplayBounds")
-public func _dwCGDisplayBounds(_ d: UInt32) -> CGRect { return CGRect(x: 0, y: 0, width: 1920, height: 1080) }
+public func _dwCGDisplayBounds(_ d: UInt32) -> CGRect { return _dwDisplayBounds(d) }
 @_cdecl("CGDisplayModelNumber")
 public func _dwCGDisplayModelNumber(_ d: UInt32) -> UInt32 { return 1 }
 @_cdecl("CGDisplayModeGetRefreshRate")
@@ -82,9 +82,7 @@ public func _dwCGDisplayCreateUUIDFromDisplayID(_ d: UInt32) -> OpaquePointer? {
 public func _dwCGDisplayGetDisplayIDFromUUID(_ u: OpaquePointer?) -> UInt32 { return 1 }
 @_cdecl("CGGetActiveDisplayList")
 public func _dwCGGetActiveDisplayList(_ max: UInt32, _ list: UnsafeMutablePointer<UInt32>?, _ count: UnsafeMutablePointer<UInt32>?) -> Int32 {
-    if let list { list[0] = 1 }
-    if let count { count.pointee = 1 }
-    return 0
+    return Int32(_dwGetActiveDisplayList(max, list, count).rawValue)
 }
 @_cdecl("CGDisplayCapture")
 public func _dwCGDisplayCapture(_ d: UInt32) -> Int32 { return 0 }

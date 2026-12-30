@@ -661,8 +661,18 @@ public func CGBitmapContextCreate(
 }
 
 public func CGMainDisplayID() -> UInt32 { return 1 }
-public func CGDisplayPixelsWide(_ d: UInt32) -> Int { return 1920 }
-public func CGDisplayPixelsHigh(_ d: UInt32) -> Int { return 1080 }
+public func CGDisplayPixelsWide(_ d: UInt32) -> Int { return _dwDisplayPixels(d).0 }
+public func CGDisplayPixelsHigh(_ d: UInt32) -> Int { return _dwDisplayPixels(d).1 }
+@_silgen_name("dw_ws_display_count") private func _dwCgDispCount() -> Int32
+@_silgen_name("dw_ws_display_info") private func _dwCgDispInfo(_ i: Int32, _ out: UnsafeMutablePointer<Int64>?) -> Int32
+func _dwDisplayPixels(_ d: UInt32) -> (Int, Int) {
+    let n = Int(_dwCgDispCount())
+    if n <= 0 { return (1920, 1080) }
+    let i = max(0, min(n - 1, Int(d) - 1))
+    var info = [Int64](repeating: 0, count: 4)
+    if _dwCgDispInfo(Int32(i), &info) == 0 { return (Int(info[0]), Int(info[1])) }
+    return (1920, 1080)
+}
 public struct CGDisplayMode { public var width = 1920; public var height = 1080 }
 
 // ---- real Vulkan backend helpers (libvulkan / lavapipe) ----

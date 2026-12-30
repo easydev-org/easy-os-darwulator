@@ -3,7 +3,7 @@
 import Foundation
 import CoreGraphics
 
-public func CGAcquireDisplayFadeReservation(_ seconds: CGDisplayReservationInterval, _ token: UnsafeMutablePointer<CGDisplayFadeReservationToken>?) -> CGError { fatalError() }
+public func CGAcquireDisplayFadeReservation(_ seconds: CGDisplayReservationInterval, _ token: UnsafeMutablePointer<CGDisplayFadeReservationToken>?) -> CGError { if let token { token.pointee = 1 }; _ = seconds; return .success }
 public func CGBeginDisplayConfiguration(_ config: UnsafeMutablePointer<CGDisplayConfigRef?>?) -> CGError { fatalError() }
 public func CGCancelDisplayConfiguration(_ config: CGDisplayConfigRef?) -> CGError { fatalError() }
 public func CGCaptureAllDisplays() -> CGError { fatalError() }
@@ -15,12 +15,12 @@ public func CGConfigureDisplayMirrorOfDisplay(_ config: CGDisplayConfigRef?, _ d
 public func CGConfigureDisplayOrigin(_ config: CGDisplayConfigRef?, _ display: CGDirectDisplayID, _ x: Int32, _ y: Int32) -> CGError { fatalError() }
 public func CGConfigureDisplayWithDisplayMode(_ config: CGDisplayConfigRef?, _ display: CGDirectDisplayID, _ mode: CGDisplayMode?, _ options: CFDictionary?) -> CGError { fatalError() }
 public func CGConvertColorDataWithFormat(_ width: Int, _ height: Int, _ dst_data: UnsafeMutableRawPointer!, _ dst_format: CGColorDataFormat, _ src_data: UnsafeMutableRawPointer!, _ src_format: CGColorDataFormat, _ options: CFDictionary!) -> Bool { fatalError() }
-public func CGDisplayBounds(_ display: CGDirectDisplayID) -> CGRect { fatalError() }
-public func CGDisplayCapture(_ display: CGDirectDisplayID) -> CGError { fatalError() }
+public func CGDisplayBounds(_ display: CGDirectDisplayID) -> CGRect { return _dwDisplayBounds(display) }
+public func CGDisplayCapture(_ display: CGDirectDisplayID) -> CGError { _ = display; return .success }
 public func CGDisplayCaptureWithOptions(_ display: CGDirectDisplayID, _ options: CGCaptureOptions) -> CGError { fatalError() }
 public func CGDisplayCopyAllDisplayModes(_ display: CGDirectDisplayID, _ options: CFDictionary?) -> CFArray? { fatalError() }
 public func CGDisplayCopyColorSpace(_ display: CGDirectDisplayID) -> CGColorSpace { fatalError() }
-public func CGDisplayCopyDisplayMode(_ display: CGDirectDisplayID) -> CGDisplayMode? { fatalError() }
+public func CGDisplayCopyDisplayMode(_ display: CGDirectDisplayID) -> CGDisplayMode? { _ = display; return nil }
 public func CGDisplayGammaTableCapacity(_ display: CGDirectDisplayID) -> UInt32 { fatalError() }
 public func CGDisplayGetDrawingContext(_ display: CGDirectDisplayID) -> CGContext? { fatalError() }
 public func CGDisplayHideCursor(_ display: CGDirectDisplayID) -> CGError { fatalError() }
@@ -30,7 +30,7 @@ public func CGDisplayModelNumber(_ display: CGDirectDisplayID) -> UInt32 { fatal
 public func CGDisplayMoveCursorToPoint(_ display: CGDirectDisplayID, _ point: CGPoint) -> CGError { fatalError() }
 public func CGDisplayPrimaryDisplay(_ display: CGDirectDisplayID) -> CGDirectDisplayID { fatalError() }
 public func CGDisplayRegisterReconfigurationCallback(_ callback: CGDisplayReconfigurationCallBack?, _ userInfo: UnsafeMutableRawPointer?) -> CGError { fatalError() }
-public func CGDisplayRelease(_ display: CGDirectDisplayID) -> CGError { fatalError() }
+public func CGDisplayRelease(_ display: CGDirectDisplayID) -> CGError { _ = display; return .success }
 public func CGDisplayRemoveReconfigurationCallback(_ callback: CGDisplayReconfigurationCallBack?, _ userInfo: UnsafeMutableRawPointer?) -> CGError { fatalError() }
 public func CGDisplayRestoreColorSyncSettings() { fatalError() }
 public func CGDisplayRotation(_ display: CGDirectDisplayID) -> Double { fatalError() }
@@ -40,7 +40,7 @@ public func CGDisplaySetDisplayMode(_ display: CGDirectDisplayID, _ mode: CGDisp
 public func CGDisplayShowCursor(_ display: CGDirectDisplayID) -> CGError { fatalError() }
 public func CGDisplayUnitNumber(_ display: CGDirectDisplayID) -> UInt32 { fatalError() }
 public func CGDisplayVendorNumber(_ display: CGDirectDisplayID) -> UInt32 { fatalError() }
-public func CGGetActiveDisplayList(_ maxDisplays: UInt32, _ activeDisplays: UnsafeMutablePointer<CGDirectDisplayID>?, _ displayCount: UnsafeMutablePointer<UInt32>?) -> CGError { fatalError() }
+public func CGGetActiveDisplayList(_ maxDisplays: UInt32, _ activeDisplays: UnsafeMutablePointer<CGDirectDisplayID>?, _ displayCount: UnsafeMutablePointer<UInt32>?) -> CGError { return _dwGetActiveDisplayList(maxDisplays, activeDisplays, displayCount) }
 public func CGGetDisplayTransferByFormula(_ display: CGDirectDisplayID, _ redMin: UnsafeMutablePointer<CGGammaValue>?, _ redMax: UnsafeMutablePointer<CGGammaValue>?, _ redGamma: UnsafeMutablePointer<CGGammaValue>?, _ greenMin: UnsafeMutablePointer<CGGammaValue>?, _ greenMax: UnsafeMutablePointer<CGGammaValue>?, _ greenGamma: UnsafeMutablePointer<CGGammaValue>?, _ blueMin: UnsafeMutablePointer<CGGammaValue>?, _ blueMax: UnsafeMutablePointer<CGGammaValue>?, _ blueGamma: UnsafeMutablePointer<CGGammaValue>?) -> CGError { fatalError() }
 public func CGGetDisplayTransferByTable(_ display: CGDirectDisplayID, _ capacity: UInt32, _ redTable: UnsafeMutablePointer<CGGammaValue>?, _ greenTable: UnsafeMutablePointer<CGGammaValue>?, _ blueTable: UnsafeMutablePointer<CGGammaValue>?, _ sampleCount: UnsafeMutablePointer<UInt32>?) -> CGError { fatalError() }
 public func CGGetDisplaysWithOpenGLDisplayMask(_ mask: CGOpenGLDisplayMask, _ maxDisplays: UInt32, _ displays: UnsafeMutablePointer<CGDirectDisplayID>?, _ matchingDisplayCount: UnsafeMutablePointer<UInt32>?) -> CGError { fatalError() }
@@ -859,4 +859,31 @@ public extension CGScreenUpdateMoveDelta {
 }
 public extension CGShading {
     class var typeID: CFTypeID { fatalError() }
+}
+
+// P1.2: display table helpers shared with AppKit's NSScreen (winsrv display
+// list: width, height, scale, name).  Used by CGDisplayBounds / CGGetActiveDisplayList.
+@_silgen_name("dw_ws_display_count") private func _dwDispCount() -> Int32
+@_silgen_name("dw_ws_display_info") private func _dwDispInfo(_ i: Int32, _ out: UnsafeMutablePointer<Int64>?) -> Int32
+@_silgen_name("dw_ws_display_text") private func _dwDispText(_ i: Int32, _ buf: UnsafeMutablePointer<UInt8>?, _ cap: Int) -> Int32
+
+func _dwDisplaySize(_ display: CGDirectDisplayID) -> (Int, Int) {
+    let n = Int(_dwDispCount())
+    if n <= 0 { return (1920, 1080) }
+    let i = max(0, min(n - 1, Int(display) - 1))
+    var info = [Int64](repeating: 0, count: 4)
+    if _dwDispInfo(Int32(i), &info) == 0 { return (Int(info[0]), Int(info[1])) }
+    return (1920, 1080)
+}
+func _dwDisplayBounds(_ display: CGDirectDisplayID) -> CGRect {
+    let (w, h) = _dwDisplaySize(display)
+    return CGRect(x: 0, y: 0, width: CGFloat(w), height: CGFloat(h))
+}
+func _dwGetActiveDisplayList(_ maxDisplays: UInt32, _ activeDisplays: UnsafeMutablePointer<CGDirectDisplayID>?, _ displayCount: UnsafeMutablePointer<UInt32>?) -> CGError {
+    let n = min(Int(maxDisplays), max(1, Int(_dwDispCount())))
+    if let list = activeDisplays {
+        for i in 0..<n { list[i] = CGDirectDisplayID(i + 1) }
+    }
+    displayCount?.pointee = UInt32(n)
+    return .success
 }
