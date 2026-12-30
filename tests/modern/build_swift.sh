@@ -26,5 +26,8 @@ src="$1"; out="$2"; obj="${out%.macho}.o"
   -L swift/Foundation -L swift/ObjectiveC -L swift/AppKit -L swift/CoreGraphics \
   -L swift/Combine -L swift/Observation -L swift/QuartzCore -L swift/SwiftUI \
   -L swift/Dispatch \
-  -lFoundation -lObjectiveC -lAppKit -lSystem -lswiftCore
+  -F "$SDK/System/Library/Frameworks" \
+  -framework ImageIO -framework Security -framework CoreServices \
+  -framework CFNetwork -framework CoreFoundation \
+  -lFoundation -lObjectiveC -lAppKit -lDispatch -lSystem -lswiftCore
 rm -f "$obj"

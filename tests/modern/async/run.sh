@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# P3.2 async gate: Swift Dispatch — serial FIFO, concurrent DispatchGroup,
+# barrier ordering, DispatchWorkItem + semaphore, asyncAfter.
+set -eu
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$HERE/../../.." && pwd)"
+cd "$ROOT"
+out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 25 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+printf '%s\n' "$out"
+want="$(cat <<'EXP'
+serial=order=0,1,2,3,4,5
+group=wait=true sum=10
+barrier=entries=4 bad=0
+workitem=ran=true cancelled=false
+asyncAfter=fired=true
+ASYNC_PROBE_DONE
+EXP
+)"
+if [ "$out" = "$want" ]; then echo "MODERN_ASYNC_PASS"; else echo "MODERN_ASYNC_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi
