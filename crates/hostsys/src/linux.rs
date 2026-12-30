@@ -41,6 +41,24 @@ extern "C" {
     fn isatty(fd: i32) -> i32;
     fn sysconf(name: i32) -> i64;
     fn getenv(name: *const u8) -> *mut u8;
+    fn malloc(size: usize) -> *mut c_void;
+    fn calloc(n: usize, size: usize) -> *mut c_void;
+    fn realloc(p: *mut c_void, size: usize) -> *mut c_void;
+    fn free(p: *mut c_void);
+    fn malloc_usable_size(p: *mut c_void) -> usize;
+    fn posix_memalign(memptr: *mut *mut c_void, alignment: usize, size: usize) -> i32;
+    fn memcpy(dst: *mut c_void, src: *const c_void, n: usize) -> *mut c_void;
+    fn memmove(dst: *mut c_void, src: *const c_void, n: usize) -> *mut c_void;
+    fn memset(dst: *mut c_void, c: i32, n: usize) -> *mut c_void;
+    fn memcmp(a: *const c_void, b: *const c_void, n: usize) -> i32;
+    fn memchr(s: *const c_void, c: i32, n: usize) -> *mut c_void;
+    fn strlen(s: *const u8) -> usize;
+    fn strcmp(a: *const u8, b: *const u8) -> i32;
+    fn strncmp(a: *const u8, b: *const u8, n: usize) -> i32;
+    fn strchr(s: *const u8, c: i32) -> *mut u8;
+    fn strrchr(s: *const u8, c: i32) -> *mut u8;
+    fn strdup(s: *const u8) -> *mut u8;
+    fn strtoll(s: *const u8, end: *mut *mut i8, base: i32) -> i64;
     fn socket(domain: i32, ty: i32, proto: i32) -> i32;
     fn bind(fd: i32, addr: *const c_void, len: u32) -> i32;
     fn listen(fd: i32, backlog: i32) -> i32;
@@ -64,6 +82,7 @@ extern "C" {
     fn localtime_r(t: *const i64, tm: *mut u8) -> *mut u8;
     fn strftime(s: *mut u8, max: usize, fmt: *const u8, tm: *const u8) -> usize;
     fn syscall(num: i64, ...) -> i64;
+    fn gettimeofday(tv: *mut c_void, tz: *mut c_void) -> i32;
     fn __errno_location() -> *mut i32;
 }
 
@@ -240,6 +259,26 @@ impl HostSys for LinuxHostSys {
     fn math_sqrt(&self, x: f64) -> f64 { unsafe { sqrt(x) } }
     fn math_atan2(&self, y: f64, x: f64) -> f64 { unsafe { atan2(y, x) } }
     fn time_wall_seconds(&self) -> i64 { unsafe { time(core::ptr::null_mut()) } }
+    fn time_tm(&self, t: i64, utc: bool) -> [i32; 9] {
+        let mut raw = [0u8; 128];
+        let tp: *const i64 = &t;
+        unsafe {
+            let r = if utc { gmtime_r(tp, raw.as_mut_ptr()) } else { localtime_r(tp, raw.as_mut_ptr()) };
+            if r.is_null() { return [0; 9]; }
+        }
+        // glibc struct tm: 9 ints followed by long tm_gmtoff, char* tm_zone.
+        let p = raw.as_ptr() as *const i32;
+        let mut out = [0i32; 9];
+        for i in 0..9 { out[i] = unsafe { *p.add(i) }; }
+        out
+    }
+    fn time_gettimeofday(&self) -> (i64, i64) {
+        // Linux `struct timeval` is two i64 (tv_sec, tv_usec=64-bit).  Bytes 8..16
+        // hold the 64-bit usec; the high half (bytes 12..16) is zero on Linux.
+        let mut tv = [0i64; 2];
+        unsafe { gettimeofday(tv.as_mut_ptr() as *mut c_void, core::ptr::null_mut()); }
+        (tv[0], tv[1])
+    }
     fn time_format(&self, t: i64, fmt: &str, utc: bool) -> String {
         // Use the host libc strftime with a tm from gmtime_r/localtime_r.
         let mut tm = [0u8; 128];
@@ -252,6 +291,35 @@ impl HostSys for LinuxHostSys {
         let mut out = vec![0u8; 256];
         let n = unsafe { strftime(out.as_mut_ptr(), out.len(), f.as_ptr(), tm.as_ptr()) };
         String::from_utf8_lossy(&out[..n]).into_owned()
+    }
+
+    fn heap_alloc(&self, size: usize) -> *mut u8 { unsafe { malloc(size) as *mut u8 } }
+    fn heap_alloc_zeroed(&self, n: usize, size: usize) -> *mut u8 { unsafe { calloc(n, size) as *mut u8 } }
+    fn heap_realloc(&self, p: *mut u8, size: usize) -> *mut u8 { unsafe { realloc(p as *mut c_void, size) as *mut u8 } }
+    fn heap_free(&self, p: *mut u8) { unsafe { free(p as *mut c_void) } }
+    fn heap_usable_size(&self, p: *mut u8) -> usize { unsafe { malloc_usable_size(p as *mut c_void) } }
+    fn heap_alloc_aligned(&self, align: usize, size: usize) -> *mut u8 {
+        let mut out: *mut c_void = core::ptr::null_mut();
+        let r = unsafe { posix_memalign(&mut out, align, size) };
+        if r == 0 { out as *mut u8 } else { core::ptr::null_mut() }
+    }
+    fn mem_copy(&self, dst: *mut u8, src: *const u8, n: usize) -> *mut u8 { unsafe { memcpy(dst as *mut c_void, src as *const c_void, n) as *mut u8 } }
+    fn mem_move(&self, dst: *mut u8, src: *const u8, n: usize) -> *mut u8 { unsafe { memmove(dst as *mut c_void, src as *const c_void, n) as *mut u8 } }
+    fn mem_set(&self, dst: *mut u8, c: i32, n: usize) -> *mut u8 { unsafe { memset(dst as *mut c_void, c, n) as *mut u8 } }
+    fn mem_compare(&self, a: *const u8, b: *const u8, n: usize) -> i32 { unsafe { memcmp(a as *const c_void, b as *const c_void, n) } }
+    fn mem_find(&self, s: *const u8, c: i32, n: usize) -> *mut u8 { unsafe { memchr(s as *const c_void, c, n) as *mut u8 } }
+    fn cstr_len(&self, s: *const u8) -> usize { unsafe { strlen(s) } }
+    fn cstr_cmp(&self, a: *const u8, b: *const u8) -> i32 { unsafe { strcmp(a, b) } }
+    fn cstr_ncmp(&self, a: *const u8, b: *const u8, n: usize) -> i32 { unsafe { strncmp(a, b, n) } }
+    fn cstr_find(&self, s: *const u8, c: i32) -> *mut u8 { unsafe { strchr(s, c) as *mut u8 } }
+    fn cstr_rfind(&self, s: *const u8, c: i32) -> *mut u8 { unsafe { strrchr(s, c) as *mut u8 } }
+    fn cstr_dup(&self, s: *const u8) -> *mut u8 { unsafe { strdup(s) } }
+    fn cstr_to_i64(&self, s: *const u8, end: *mut *mut u8, base: i32) -> i64 {
+        unsafe { strtoll(s, end as *mut *mut u8 as *mut *mut i8, base) as i64 }
+    }
+    fn errno_ptr(&self) -> *mut i32 { unsafe { __errno_location() } }
+    fn raw_syscall(&self, num: i64, a0: i64, a1: i64, a2: i64, a3: i64, a4: i64, a5: i64) -> i64 {
+        unsafe { syscall(num, a0, a1, a2, a3, a4, a5) }
     }
 
     fn entropy(&self, buf: &mut [u8]) -> i32 {

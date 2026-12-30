@@ -144,9 +144,43 @@ pub trait HostSys: Send + Sync {
 
     // ---- time ----
     fn time_wall_seconds(&self) -> i64;
+    /// gettimeofday -> (sec, usec)
+    fn time_gettimeofday(&self) -> (i64, i64);
+    /// Broken-down time for Unix time `t`: [sec, min, hour, mday, mon, year-1900,
+    /// wday, yday, isdst] (local or UTC).
+    fn time_tm(&self, t: i64, utc: bool) -> [i32; 9];
     /// Format Unix time `t` with strftime-like fmt into a C buffer (HostSys
     /// helper for gmtime_r/localtime_r/strftime paths).
     fn time_format(&self, t: i64, fmt: &str, utc: bool) -> String;
+
+    // ---- heap / memory / string primitives ----
+    /// Host allocator: malloc / calloc / realloc / free (the same glibc heap
+    /// that backs Rust std in the runtime process).
+    fn heap_alloc(&self, size: usize) -> *mut u8;
+    fn heap_alloc_zeroed(&self, n: usize, size: usize) -> *mut u8;
+    fn heap_realloc(&self, p: *mut u8, size: usize) -> *mut u8;
+    fn heap_free(&self, p: *mut u8);
+    fn heap_usable_size(&self, p: *mut u8) -> usize;
+    /// posix_memalign-style aligned allocation: returns the pointer or null.
+    fn heap_alloc_aligned(&self, align: usize, size: usize) -> *mut u8;
+    fn mem_copy(&self, dst: *mut u8, src: *const u8, n: usize) -> *mut u8;
+    fn mem_move(&self, dst: *mut u8, src: *const u8, n: usize) -> *mut u8;
+    fn mem_set(&self, dst: *mut u8, c: i32, n: usize) -> *mut u8;
+    fn mem_compare(&self, a: *const u8, b: *const u8, n: usize) -> i32;
+    fn mem_find(&self, s: *const u8, c: i32, n: usize) -> *mut u8;
+    fn cstr_len(&self, s: *const u8) -> usize;
+    fn cstr_cmp(&self, a: *const u8, b: *const u8) -> i32;
+    fn cstr_ncmp(&self, a: *const u8, b: *const u8, n: usize) -> i32;
+    fn cstr_find(&self, s: *const u8, c: i32) -> *mut u8;
+    fn cstr_rfind(&self, s: *const u8, c: i32) -> *mut u8;
+    fn cstr_dup(&self, s: *const u8) -> *mut u8;
+    /// strtol/strtoll: parse with base (0 = auto), write the end pointer into
+    /// `end` when non-null.
+    fn cstr_to_i64(&self, s: *const u8, end: *mut *mut u8, base: i32) -> i64;
+    /// Pointer to the host errno slot (`__errno_location`).
+    fn errno_ptr(&self) -> *mut i32;
+    /// Raw host syscall (only used by the Linux syscall passthrough shim).
+    fn raw_syscall(&self, num: i64, a0: i64, a1: i64, a2: i64, a3: i64, a4: i64, a5: i64) -> i64;
 
     // ---- misc ----
     fn entropy(&self, buf: &mut [u8]) -> i32;
