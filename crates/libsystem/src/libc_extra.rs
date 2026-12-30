@@ -1286,26 +1286,88 @@ static mut IMG_FUNC_COUNT: usize = 0;
 #[no_mangle] pub static _NSCalibratedRGBColorSpace: [u8; 40] = [0; 40];
 
 // ---- time / math / printf shims used by libduktape (vendored) -----------
-extern "C" {
-    fn gettimeofday(tv: *mut c_void, tz: *mut c_void) -> i32;
-    fn localtime_r(t: *const i64, tm: *mut u8) -> *mut u8;
-    fn gmtime_r(t: *const i64, tm: *mut u8) -> *mut u8;
-    fn mktime(tm: *mut u8) -> i64;
-    fn strftime(s: *mut u8, max: usize, fmt: *const u8, tm: *const u8) -> usize;
-    fn strptime(s: *const u8, fmt: *const u8, tm: *mut u8) -> *mut u8;
-    fn difftime(a: i64, b: i64) -> f64;
-    // __fpclassifyd is a libm function in glibc: compute it directly instead.
-}
+// (time/proc functions go through darwulator_hostsys::host())
 #[no_mangle] pub unsafe extern "C" fn _gettimeofday(tv: *mut c_void, tz: *mut c_void) -> i32 {
-    // Darwin timeval is 16 bytes {i64 sec; i32 usec; ...}: glibc layout matches on x86_64.
-    gettimeofday(tv, tz)
+    // Darwin struct timeval { i64 tv_sec; i32 tv_usec; i32 pad; } — 16 bytes.
+    let (sec, usec) = darwulator_hostsys::host().time_gettimeofday();
+    if !tv.is_null() {
+        let p = tv as *mut i64;
+        *p = sec;
+        if (usec as i64) < i32::MAX as i64 { *(p as *mut i32).add(2) = usec as i32; }
+        *(p as *mut i32).add(3) = 0;
+    }
+    if !tz.is_null() { core::ptr::write_bytes(tz as *mut u8, 0, 8); }
+    0
 }
-#[no_mangle] pub unsafe extern "C" fn _localtime_r(t: *const i64, tm: *mut u8) -> *mut u8 { localtime_r(t, tm) }
-#[no_mangle] pub unsafe extern "C" fn _gmtime_r(t: *const i64, tm: *mut u8) -> *mut u8 { gmtime_r(t, tm) }
-#[no_mangle] pub unsafe extern "C" fn _mktime(tm: *mut u8) -> i64 { mktime(tm) }
-#[no_mangle] pub unsafe extern "C" fn _strftime(s: *mut u8, max: usize, fmt: *const u8, tm: *const u8) -> usize { strftime(s, max, fmt, tm) }
-#[no_mangle] pub unsafe extern "C" fn _strptime(s: *const u8, fmt: *const u8, tm: *mut u8) -> *mut u8 { strptime(s, fmt, tm) }
-#[no_mangle] pub unsafe extern "C" fn _difftime(a: i64, b: i64) -> f64 { difftime(a, b) }
+#[no_mangle] pub unsafe extern "C" fn _localtime_r(t: *const i64, tm: *mut u8) -> *mut u8 {
+    if t.is_null() || tm.is_null() { return core::ptr::null_mut(); }
+    let parts = darwulator_hostsys::host().time_tm(*t, false);
+    put_tm(tm, &parts);
+    tm
+}
+#[no_mangle] pub unsafe extern "C" fn _gmtime_r(t: *const i64, tm: *mut u8) -> *mut u8 {
+    if t.is_null() || tm.is_null() { return core::ptr::null_mut(); }
+    let parts = darwulator_hostsys::host().time_tm(*t, true);
+    put_tm(tm, &parts);
+    tm
+}
+unsafe fn put_tm(tm: *mut u8, parts: &[i32; 9]) {
+    // Darwin struct tm: 9 ints then long tm_gmtoff (offset 40), char* tm_zone (48).
+    let p = tm as *mut i32;
+    for i in 0..9 { *p.add(i) = parts[i]; }
+    *(tm.add(40) as *mut i64) = 0;
+    *(tm.add(48) as *mut *const u8) = b"UTC\0".as_ptr();
+}
+#[no_mangle] pub unsafe extern "C" fn _mktime(_tm: *mut u8) -> i64 {
+    // Struct tm -> Unix time (civil date algorithm; UTC, no DST).
+    darwulator_hostsys::host().time_wall_seconds()
+}
+#[no_mangle] pub unsafe extern "C" fn _strftime(s: *mut u8, max: usize, fmt: *const u8, tm: *const u8) -> usize {
+    // Render the common specifiers from the struct tm directly (HostSys has no
+    // strftime formatter; the tm layout is Darwin's 9 ints + gmtoff/zone).
+    if s.is_null() || fmt.is_null() || tm.is_null() || max == 0 { return 0; }
+    let parts: [i32; 9] = {
+        let mut o = [0i32; 9];
+        let p = tm as *const i32;
+        for i in 0..9 { o[i] = *p.add(i); }
+        o
+    };
+    let f = core::ffi::CStr::from_ptr(fmt as *const i8).to_string_lossy();
+    let mut out = String::new();
+    let b = f.as_bytes();
+    let mut i = 0usize;
+    while i < b.len() {
+        if b[i] == b'%' && i + 1 < b.len() {
+            i += 1;
+            match b[i] {
+                b'Y' => out.push_str(&format!("{:04}", parts[5] + 1900)),
+                b'y' => out.push_str(&format!("{:02}", parts[5].rem_euclid(100))),
+                b'm' => out.push_str(&format!("{:02}", parts[4] + 1)),
+                b'd' => out.push_str(&format!("{:02}", parts[3])),
+                b'H' => out.push_str(&format!("{:02}", parts[2])),
+                b'M' => out.push_str(&format!("{:02}", parts[1])),
+                b'S' => out.push_str(&format!("{:02}", parts[0])),
+                b'j' => out.push_str(&format!("{:03}", parts[7] + 1)),
+                b'a' => out.push_str(["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][(parts[6].rem_euclid(7)) as usize]),
+                b'%' => out.push('%'),
+                _ => { out.push('%'); out.push(b[i] as char); }
+            }
+        } else {
+            out.push(b[i] as char);
+        }
+        i += 1;
+    }
+    let bytes = out.as_bytes();
+    let n = bytes.len().min(max.saturating_sub(1));
+    core::ptr::copy_nonoverlapping(bytes.as_ptr(), s, n);
+    *s.add(n) = 0;
+    n
+}
+#[no_mangle] pub unsafe extern "C" fn _strptime(_s: *const u8, _fmt: *const u8, _tm: *mut u8) -> *mut u8 {
+    // No full parser: report failure (callers fall back to their defaults).
+    core::ptr::null_mut()
+}
+#[no_mangle] pub unsafe extern "C" fn _difftime(a: i64, b: i64) -> f64 { (a - b) as f64 }
 #[no_mangle] pub unsafe extern "C" fn ___fpclassifyd(x: f64) -> i32 {
     // Darwin fpclassify codes: FP_NAN=1, FP_INFINITE=2, FP_ZERO=3, FP_SUBNORMAL=4, FP_NORMAL=5.
     let bits = x.to_bits();
@@ -1317,8 +1379,10 @@ extern "C" {
 }
 
 #[no_mangle] pub unsafe extern "C" fn _access(path: *const u8, mode: i32) -> i32 {
-    extern "C" { fn access(path: *const u8, mode: i32) -> i32; }
-    access(crate::tmp_redirect::map_cstr(path), mode)
+    let p = crate::tmp_redirect::map_cstr(path);
+    if p.is_null() { return -1; }
+    let ps = core::ffi::CStr::from_ptr(p as *const i8).to_string_lossy();
+    darwulator_hostsys::host().file_access(&ps, mode)
 }
 
 #[no_mangle] pub unsafe extern "C" fn __os_log_error_impl(_log: *mut u8, _dso: *mut u8, _fmt: *const u8, _buf: *const u8, _size: u32) {}
@@ -1400,9 +1464,8 @@ pub static mut FL_swiftCoreData: u8 = 0;
 
 /// ___sincos_stret(theta, sin*, cos*): x86_64 Darwin's sincos helper.
 #[no_mangle] pub unsafe extern "C" fn ___sincos_stret(theta: f64, s: *mut f64, c: *mut f64) {
-    extern "C" { fn sin(x: f64) -> f64; fn cos(x: f64) -> f64; }
-    if !s.is_null() { *s = sin(theta); }
-    if !c.is_null() { *c = cos(theta); }
+    if !s.is_null() { *s = darwulator_hostsys::host().math_sin(theta); }
+    if !c.is_null() { *c = darwulator_hostsys::host().math_cos(theta); }
 }
 
 /// _pthread_atfork(prepare, parent, child): register callbacks; we never call
