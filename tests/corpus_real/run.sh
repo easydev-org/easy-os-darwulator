@@ -118,6 +118,15 @@ check ya-version "$(timeout 10 $RT "$HERE/bin/ya" --version 2>/dev/null | grep -
 check xh-version "$(timeout 10 $RT "$HERE/bin/xh" --version 2>/dev/null | head -1)" "xh 0.26.3"
 check xh-help "$(timeout 10 $RT "$HERE/bin/xh" --help 2>/dev/null | grep -c 'sending HTTP requests')" "1"
 
+# ---- ninth wave: typos 1.30.2 (spell checker) + diskus 0.9.0 (disk usage) ----
+check typos-version "$(timeout 10 $RT "$HERE/bin/typos" --version 2>/dev/null)" "typos-cli 1.30.2"
+mkdir -p "$TMP/typos_proj"
+printf 'The quick brown fox\n' > "$TMP/typos_proj/a.txt"
+printf 'teh quick brown fox\n' > "$TMP/typos_proj/b.txt"
+check typos-detect "$(timeout 15 $RT "$HERE/bin/typos" "$TMP/typos_proj" 2>/dev/null | grep -c 'should be `the`')" "1"
+check diskus-version "$(timeout 10 $RT "$HERE/bin/diskus" --version 2>/dev/null)" "diskus 0.9.0"
+check diskus-size "$(timeout 15 $RT "$HERE/bin/diskus" "$TMP/typos_proj" 2>/dev/null | grep -cE '^[0-9]+$')" "1"
+
 # ---- eighth wave: tokei 12.1.2 (Rust code counter; filesystem walk + JSON) ----
 check tokei-version "$(timeout 10 $RT "$HERE/bin/tokei" --version 2>/dev/null)" "tokei 12.1.2 compiled with serialization support: json, cbor, yaml"
 mkdir -p "$TMP/tk_proj"
