@@ -1107,8 +1107,14 @@ public struct StateObject<ObjectType: ObservableObject> {
 }
 
 @propertyWrapper
+@frozen
 public struct ObservedObject<ObjectType: ObservableObject> {
-    private let obj: ObjectType
+    // Apple ABI (@frozen SwiftUICore.ObservedObject): `_seed: Int` at +0, the
+    // observed object at +8 (16 bytes total).  Clients compiled against the
+    // Apple swiftinterface return/consume 16 bytes (rax:rdx), so the field
+    // order and the total size must match exactly.
+    @usableFromInline internal var _seed: Int = 0
+    @usableFromInline internal let obj: ObjectType
     public init(wrappedValue: ObjectType) { self.obj = wrappedValue }
     public init(initialValue: ObjectType) { self.obj = initialValue }
     public var wrappedValue: ObjectType { return obj }
