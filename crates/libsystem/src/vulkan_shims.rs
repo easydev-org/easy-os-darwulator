@@ -15,13 +15,13 @@ use core::ffi::c_void;
 
 type VkResult = i32;
 
-extern "C" {
-    fn dlopen(filename: *const u8, flags: i32) -> *mut c_void;
-    fn dlsym(handle: *mut c_void, symbol: *const u8) -> *mut c_void;
-    fn setenv(name: *const u8, value: *const u8, overwrite: i32) -> i32;
-    fn getenv(name: *const u8) -> *const u8;
-}
 const RTLD_NOW: i32 = 2;
+#[inline] unsafe fn dlopen(filename: *const u8, flags: i32) -> *mut c_void { darwulator_hostsys::host().dlopen_host(filename as *const core::ffi::c_char, flags) }
+#[inline] unsafe fn dlsym(handle: *mut c_void, symbol: *const u8) -> *mut c_void { darwulator_hostsys::host().dlsym_host(handle, symbol as *const core::ffi::c_char) }
+#[inline] unsafe fn getenv(name: *const u8) -> *const u8 { darwulator_hostsys::host().getenv(name) }
+extern "C" {
+    fn setenv(name: *const u8, value: *const u8, overwrite: i32) -> i32;
+}
 
 // ---- Vulkan structs (x86_64 C ABI layouts) ----
 #[repr(C)] struct VkApplicationInfo { s_type: i32, p_next: *const c_void, p_app: *const u8, app_ver: u32, p_engine: *const u8, engine_ver: u32, api_ver: u32 }

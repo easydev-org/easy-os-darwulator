@@ -13,11 +13,9 @@ use core::ffi::{c_char, c_int, c_long, c_void};
 use std::collections::HashMap;
 use std::sync::{Mutex, OnceLock};
 
-extern "C" {
-    fn dlopen(filename: *const c_char, flags: c_int) -> *mut c_void;
-    fn dlsym(handle: *mut c_void, symbol: *const c_char) -> *mut c_void;
-}
 const RTLD_NOW: c_int = 2;
+#[inline] unsafe fn dlopen(filename: *const c_char, flags: c_int) -> *mut c_void { darwulator_hostsys::host().dlopen_host(filename, flags) }
+#[inline] unsafe fn dlsym(handle: *mut c_void, symbol: *const c_char) -> *mut c_void { darwulator_hostsys::host().dlsym_host(handle, symbol) }
 
 #[repr(C)] #[derive(Clone, Copy)]
 struct FT_Generic { data: *mut c_void, finalizer: *mut c_void }
