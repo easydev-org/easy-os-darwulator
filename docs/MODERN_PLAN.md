@@ -490,3 +490,30 @@ archives beyond the storyboard subset needed by P1.0.
 dialogs; keep a "real app per stream" list (KeyCastr, Rectangle, zellij,
 yazi, tokei, typos, diskus, xh, jq, rg, …) as a hard constraint for every new
 stream; measure each stream before/after (symbol counts, gate outputs).
+
+### P2.3 CoreVideo CVDisplayLink (slice)
+
+**Status (done, P2.3 slice — real CVDisplayLink)**: new gate
+`tests/modern/corevideo/run.sh` → `MODERN_COREVIDEO_PASS` (run_all now 102):
+- `swift/CoreVideo/CoreVideoShim.c`: `CVDisplayLinkCreateWithActiveCGDisplays` /
+  `CreateWithCGDisplay` / `CreateWithCGDisplays`, `SetOutputCallback`,
+  `SetOutputHandler`, `Start` (returns `kCVReturnDisplayLinkCallbacksNotSet`
+  -6673 without a callback, `kCVReturnDisplayLinkAlreadyRunning` -6671 when
+  already started), `Stop` (`kCVReturnDisplayLinkNotRunning` -6672),
+  `IsRunning`, `Retain`/`Release`, `GetCurrentCGDisplay`/`SetCurrentCGDisplay`,
+  `GetNominalOutputVideoRefreshPeriod` (CVTime 1/60), `GetOutputVideoLatency`,
+  `GetActualOutputVideoRefreshPeriod`, `GetCurrentTime`; a worker thread fires
+  the callback every 16 ms with `CVTimeStamp` (80-byte layout verified against
+  the SDK header: `flags` @64, `reserved` @72; videoTimeScale 1e9 ns,
+  `kCVTimeStampVideoTimeValid|HostTimeValid|VideoRefreshPeriodValid|
+  RateScalarValid`), stopped via `pthread_cond_signal`.
+- Probe (`tests/modern/corevideo/probe.c`): `create=0 link=1`, `nominal=1`,
+  `startNoCb=-6673`, `setcb=0`, `start=0 running=1`, `startAgain=-6671`,
+  `stop=0 frames=1 valid=1 period=1 scalar=1 runningAfter=0`,
+  `stopAgain=-6672`, `setDisplay=0 cur=2`.
+- Build: `bash $HOME/work/build_corevideo.sh` (CoreVideo only, 473 exports);
+  copy `swift/CoreVideo/libCoreVideo.dylib` to `tests/tier2/`.
+- Gotcha: the callback must be declared with the exact `CVTimeStamp` layout
+  (the earlier 112-byte private struct misread `flags`); the thread must use
+  `pthread_cond_timedwait` with `CLOCK_REALTIME` and check `stop` after the
+  wait (not `while (!stop)` inside the lock, which delays stop by a frame).

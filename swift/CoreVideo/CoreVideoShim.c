@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdio.h>
 
 extern void *CFStringCreateWithCString(void *alloc, const char *s, uint32_t enc);
 extern int CFStringGetCString(void *s, char *buf, long n, uint32_t enc);
@@ -91,3 +92,208 @@ int CVPixelBufferGetLockCount(void *b) { return b ? ((CVPixBuf*)b)->locked : 0; 
 void *CVPixelBufferGetIOSurface(void *b) { return b ? ((CVPixBuf*)b)->iosurface : NULL; }
 void CVPixelBufferSetIOSurface(void *b, void *s) { if (b) ((CVPixBuf*)b)->iosurface = s; }
 void *CVPixelBufferCreateResolvedAttributesDictionary(void *alloc, void *attrs, void **out) { (void)alloc; (void)attrs; if (out) *out = NULL; return NULL; }
+
+// ---- CVDisplayLink (P2.3): real display-link timer -------------------------
+// A CVDisplayLink fires its output callback on a worker thread at the display
+// refresh interval (default 60 Hz).  The callback receives CVTimeStamps with
+// videoTime/hostTime/videoRefreshPeriod/rateScalar set, matching the
+// CoreVideo contract closely enough for render loops (e.g. Metal/CAMetalLayer
+// frame pacing, NSView display links).  A null callback + start returns
+// kCVReturnDisplayLinkCallbacksNotSet (-6673).
+
+#include <pthread.h>
+#include <unistd.h>
+
+#define DW_DL_TIMEBASE 1000000000LL /* videoTimeScale = 1e9 (nanoseconds) */
+#define DW_DL_FPS 60
+#define DW_DL_PERIOD_NS (DW_DL_TIMEBASE / DW_DL_FPS)
+
+typedef struct DWCVTimeStamp {
+    uint32_t version;
+    int32_t videoTimeScale;
+    int64_t videoTime;
+    uint64_t hostTime;
+    double rateScalar;
+    int64_t videoRefreshPeriod;
+    uint8_t smpte[24];   /* CVSMPTETime */
+    uint64_t flags;      /* offset 64 */
+    uint64_t reserved;   /* offset 72, sizeof 80 */
+} DWCVTimeStamp;
+
+typedef int (*CVDisplayLinkOutputCallback)(void *displayLink, const DWCVTimeStamp *inNow,
+                                           const DWCVTimeStamp *inOutputTime, void *flagsIn,
+                                           void *flagsOut, void *userInfo);
+typedef int (^DWCVDisplayLinkOutputHandler)(void *displayLink, const DWCVTimeStamp *inNow,
+                                            const DWCVTimeStamp *inOutputTime, void *flagsIn,
+                                            void *flagsOut);
+
+struct DWDisplayLink {
+    long rc;
+    unsigned int displayID;
+    CVDisplayLinkOutputCallback cb;
+    void *info;
+    DWCVDisplayLinkOutputHandler handler;
+    volatile int running;
+    volatile int stop;
+    volatile int started;
+    pthread_t thread;
+    int hasThread;
+    uint64_t frame;
+    pthread_mutex_t mu;
+    pthread_cond_t cv;
+};
+
+static const long DL_TYPE_ID = 0x44535644; /* 'DSVD' */
+
+static uint64_t dl_mono_ns(void) {
+    struct timespec ts;
+    clock_gettime(CLOCK_MONOTONIC, &ts);
+    return (uint64_t)ts.tv_sec * 1000000000ULL + (uint64_t)ts.tv_nsec;
+}
+
+static void *dl_thread(void *arg) {
+    struct DWDisplayLink *dl = (struct DWDisplayLink *)arg;
+    while (1) {
+        pthread_mutex_lock(&dl->mu);
+        if (dl->stop) { pthread_mutex_unlock(&dl->mu); break; }
+        struct timespec ts;
+        clock_gettime(CLOCK_REALTIME, &ts);
+        ts.tv_nsec += 16 * 1000000L;
+        if (ts.tv_nsec >= 1000000000L) { ts.tv_sec++; ts.tv_nsec -= 1000000000L; }
+        (void)pthread_cond_timedwait(&dl->cv, &dl->mu, &ts);
+        int stop = dl->stop;
+        pthread_mutex_unlock(&dl->mu);
+        if (stop) break;
+        DWCVTimeStamp now, out;
+        memset(&now, 0, sizeof(now));
+        memset(&out, 0, sizeof(out));
+        uint64_t t = dl_mono_ns();
+        now.version = 0; now.videoTimeScale = DW_DL_TIMEBASE; now.videoTime = (int64_t)t;
+        now.hostTime = t; now.rateScalar = 1.0; now.videoRefreshPeriod = DW_DL_PERIOD_NS;
+        now.flags = (1u << 0) | (1u << 1) | (1u << 3) | (1u << 4);
+        out = now;
+        out.videoTime = (int64_t)(t + DW_DL_PERIOD_NS);
+        out.hostTime = t + DW_DL_PERIOD_NS;
+        uint64_t flagsIn = 0, flagsOut = 0;
+        if (dl->cb) (void)dl->cb(dl, &now, &out, (void *)(uintptr_t)flagsIn, &flagsOut, dl->info);
+        else if (dl->handler) (void)dl->handler(dl, &now, &out, (void *)(uintptr_t)flagsIn, &flagsOut);
+        dl->frame++;
+    }
+    dl->running = 0;
+    return NULL;
+}
+
+int CVDisplayLinkCreateWithActiveCGDisplays(void **out) {
+    if (!out) return -6661;
+    struct DWDisplayLink *dl = (struct DWDisplayLink *)calloc(1, sizeof(struct DWDisplayLink));
+    if (!dl) return -6661;
+    dl->rc = 1; dl->displayID = 1;
+    pthread_mutex_init(&dl->mu, NULL);
+    pthread_cond_init(&dl->cv, NULL);
+    *out = dl;
+    return 0;
+}
+
+int CVDisplayLinkCreateWithCGDisplays(unsigned int *displayArray, long count, void **out) {
+    int rc = CVDisplayLinkCreateWithActiveCGDisplays(out);
+    if (rc == 0 && displayArray && count > 0) ((struct DWDisplayLink *)*out)->displayID = displayArray[0];
+    return rc;
+}
+
+int CVDisplayLinkCreateWithCGDisplay(unsigned int displayID, void **out) {
+    int rc = CVDisplayLinkCreateWithActiveCGDisplays(out);
+    if (rc == 0) ((struct DWDisplayLink *)*out)->displayID = displayID;
+    return rc;
+}
+
+int CVDisplayLinkSetCurrentCGDisplay(void *link, unsigned int displayID) {
+    if (!link) return -6661;
+    ((struct DWDisplayLink *)link)->displayID = displayID;
+    return 0;
+}
+unsigned int CVDisplayLinkGetCurrentCGDisplay(void *link) { return link ? ((struct DWDisplayLink *)link)->displayID : 1; }
+
+int CVDisplayLinkSetOutputCallback(void *link, void *cb, void *userInfo) {
+    if (!link) return -6661;
+    struct DWDisplayLink *dl = (struct DWDisplayLink *)link;
+    dl->cb = (CVDisplayLinkOutputCallback)cb;
+    dl->info = userInfo;
+    return 0;
+}
+
+int CVDisplayLinkSetOutputHandler(void *link, void *handler) {
+    if (!link) return -6661;
+    ((struct DWDisplayLink *)link)->handler = (DWCVDisplayLinkOutputHandler)handler;
+    return 0;
+}
+
+int CVDisplayLinkStart(void *link) {
+    if (!link) return -6661;
+    struct DWDisplayLink *dl = (struct DWDisplayLink *)link;
+    if (dl->started && dl->running) return -6671; /* already running */
+    if (!dl->cb && !dl->handler) return -6673;    /* callbacks not set */
+    dl->stop = 0;
+    dl->running = 1;
+    dl->started = 1;
+    if (pthread_create(&dl->thread, NULL, dl_thread, dl) == 0) { dl->hasThread = 1; return 0; }
+    dl->running = 0;
+    return -6661;
+}
+
+int CVDisplayLinkStop(void *link) {
+    if (!link) return -6661;
+    struct DWDisplayLink *dl = (struct DWDisplayLink *)link;
+    if (!dl->started) return -6672; /* not running */
+    pthread_mutex_lock(&dl->mu);
+    dl->stop = 1;
+    pthread_cond_signal(&dl->cv);
+    pthread_mutex_unlock(&dl->mu);
+    if (dl->hasThread) { pthread_join(dl->thread, NULL); dl->hasThread = 0; }
+    dl->started = 0;
+    return 0;
+}
+
+int CVDisplayLinkIsRunning(void *link) {
+    return (link && ((struct DWDisplayLink *)link)->running) ? 1 : 0;
+}
+
+void CVDisplayLinkRetain(void *link) { if (link) ((struct DWDisplayLink *)link)->rc++; }
+void CVDisplayLinkRelease(void *link) {
+    if (!link) return;
+    struct DWDisplayLink *dl = (struct DWDisplayLink *)link;
+    if (--dl->rc > 0) return;
+    CVDisplayLinkStop(link);
+    free(dl);
+}
+unsigned long CVDisplayLinkGetTypeID(void) { return (unsigned long)DL_TYPE_ID; }
+
+typedef struct { int64_t timeValue; int32_t timeScale; int32_t flags; } DWCVTime;
+
+DWCVTime CVDisplayLinkGetNominalOutputVideoRefreshPeriod(void *link) {
+    DWCVTime t = { 1, DW_DL_FPS, 0 }; /* 1/60 s = 16.67 ms */
+    (void)link;
+    return t;
+}
+DWCVTime CVDisplayLinkGetOutputVideoLatency(void *link) {
+    DWCVTime t = { 0, DW_DL_FPS, 0 };
+    (void)link;
+    return t;
+}
+double CVDisplayLinkGetActualOutputVideoRefreshPeriod(void *link) {
+    return (link && ((struct DWDisplayLink *)link)->running) ? (1.0 / (double)DW_DL_FPS) : 0.0;
+}
+int CVDisplayLinkGetCurrentTime(void *link, void *outTime) {
+    if (!link || !outTime) return -6661;
+    DWCVTimeStamp *ts = (DWCVTimeStamp *)outTime;
+    memset(ts, 0, sizeof(*ts));
+    uint64_t t = dl_mono_ns();
+    ts->videoTimeScale = DW_DL_TIMEBASE;
+    ts->videoTime = (int64_t)t;
+    ts->hostTime = t;
+    ts->rateScalar = 1.0;
+    ts->videoRefreshPeriod = DW_DL_PERIOD_NS;
+    ts->flags = (1u << 0) | (1u << 1) | (1u << 3) | (1u << 4);
+    return 0;
+}
+int CVDisplayLinkSetCurrentCGDisplayFromOpenGLContext(void *link, void *cgl, void *pf) { (void)link; (void)cgl; (void)pf; return 0; }
+void CVDisplayLinkSetDisplayCallback(void *link, void *cb) { (void)link; (void)cb; }

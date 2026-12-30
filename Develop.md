@@ -618,3 +618,26 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   caches=1 trash=1 exists=1`、`container=dir=1 file=1 defaults=1`、
   `strings=hello=Hello, Modern fallback=fallback` → `MODERN_SYS_PASS`。
 - 回归：run_all 101/101、corpus_real、host_gate、tier2、gui_apps 全通过。
+
+## P2.3 CoreVideo：真实 CVDisplayLink
+
+- `swift/CoreVideo/CoreVideoShim.c` 追加 CVDisplayLink 实现（此前只有
+  `CoreVideoStubs.c` 的 weak 空桩）：CreateWithActiveCGDisplays / CGDisplay /
+  CGDisplays、SetOutputCallback / SetOutputHandler、Start（无回调返回 -6673，
+  已启动返回 -6671）、Stop（未运行 -6672）、IsRunning、Retain/Release、
+  Get/SetCurrentCGDisplay、GetNominalOutputVideoRefreshPeriod（CVTime 1/60）、
+  GetOutputVideoLatency、GetActualOutputVideoRefreshPeriod、GetCurrentTime。
+  worker 线程用 `pthread_cond_timedwait(CLOCK_REALTIME, +16ms)` 循环触发回调，
+  stop 用 `pthread_cond_signal` 立即唤醒；回调收到 80 字节的 `CVTimeStamp`
+  （`smpte` 24 字节 @40、`flags` @64、`reserved` @72，用 SDK 头编译常量核对过：
+  `sizeof=80, flags=64, smpte=40, reserved=72`），flags 置
+  VideoTimeValid|HostTimeValid|VideoRefreshPeriodValid|RateScalarValid。
+  **坑**：自定义时间戳结构体各字段必须与 SDK 完全一致，早期 112 字节/错位
+  版本会让客户端读到的 flags=0；cond 等待循环要在 wait 之后再查 stop，否则
+  Stop 会多等一帧。
+- 构建：`bash $HOME/work/build_corevideo.sh`（只编 CoreVideo，473 exports），
+  产物复制到 `tests/tier2/libCoreVideo.dylib`。
+- 新门禁：`tests/modern/corevideo/{probe.c,run.sh}`（`MODERN_COREVIDEO_PASS`，
+  已加入 `tests/run_all.sh`，现为 102 项）：create/nominal/startNoCb/setcb/
+  start/startAgain/stop(frames>=3)/stopAgain/setDisplay。
+- 回归：run_all 102/102、corpus_real、host_gate、tier2、gui_apps 全通过。
