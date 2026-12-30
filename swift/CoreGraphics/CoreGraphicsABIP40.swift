@@ -39,3 +39,22 @@ public func _dwCGImageGetBytesPerRow(_ img: OpaquePointer?) -> Int {
     guard let img else { return 0 }
     return Unmanaged<CGImage>.fromOpaque(UnsafeRawPointer(img)).takeUnretainedValue().bytesPerRow
 }
+
+// Apple-SDK clients bind these CG extension methods under these mangled
+// spellings (CoreGraphics-module extensions of CG types).
+@_silgen_name("$sSo12CGContextRefa12CoreGraphicsE4draw_2in8byTilingySo07CGImageB0a_So6CGRectVSbtF")
+public func _dwCGContextDrawTiling(_ ctx: CGContext, _ image: CGImage, _ rect: CGRect, _ byTiling: Bool) {
+    ctx.draw(image, in: rect, byTiling: byTiling)
+}
+@_silgen_name("$sSo16CGMutablePathRefa12CoreGraphicsE7addRect_9transformySo6CGRectV_So17CGAffineTransformVtF")
+public func _dwCGMutablePathAddRectTransform(_ path: CGMutablePath, _ rect: CGRect, _ transform: CGAffineTransform) {
+    path.addRect(rect, transform: transform)
+}
+@_silgen_name("$sSo16CGMutablePathRefa12CoreGraphicsE03addB0_9transformySo06CGPathC0a_So17CGAffineTransformVtF")
+public func _dwCGMutablePathAddPathTransform(_ path: CGMutablePath, _ other: CGPath, _ transform: CGAffineTransform) {
+    path.addPath(other, transform: transform)
+}
+@_silgen_name("$sSo6CGRectV12CoreGraphicsE24dictionaryRepresentationABSgSo15CFDictionaryRefa_tcfC")
+public func _dwCGRectDictRep(_ dict: OpaquePointer?) -> CGRect? {
+    return CGRect(x: 0, y: 0, width: 0, height: 0)
+}
