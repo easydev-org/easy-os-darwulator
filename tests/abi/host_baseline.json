@@ -211,7 +211,7 @@
     },
     "crates/libsystem/src/varargs.rs": {
       "dlopen": 0,
-      "extern_c": 2,
+      "extern_c": 1,
       "proc_self": 0,
       "raw_syscall": 0,
       "std_fs": 0,
@@ -244,7 +244,7 @@
     },
     "crates/objc/src/lib.rs": {
       "dlopen": 0,
-      "extern_c": 9,
+      "extern_c": 2,
       "proc_self": 0,
       "raw_syscall": 0,
       "std_fs": 0,
@@ -255,7 +255,7 @@
     },
     "crates/objc/src/unwind.rs": {
       "dlopen": 0,
-      "extern_c": 10,
+      "extern_c": 9,
       "proc_self": 0,
       "raw_syscall": 0,
       "std_fs": 0,
@@ -278,7 +278,7 @@
   },
   "totals": {
     "dlopen": 10,
-    "extern_c": 48,
+    "extern_c": 39,
     "proc_self": 1,
     "raw_syscall": 0,
     "std_fs": 33,

@@ -4,13 +4,7 @@
 
 use core::ffi::c_void;
 
-extern "C" {
-    fn vsnprintf(buf: *mut u8, n: usize, fmt: *const u8, ap: *mut c_void) -> i32;
-    fn vsscanf(s: *const u8, fmt: *const u8, ap: *mut c_void) -> i32;
-    fn write(fd: i32, buf: *const u8, len: usize) -> isize;
-    fn malloc(n: usize) -> *mut u8;
-    fn free(p: *mut u8);
-}
+use darwulator_hostsys::hostlibc4::*;
 
 core::arch::global_asm!(
     ".text",

@@ -430,3 +430,25 @@ pub mod hostlibc3 {
         pub fn pthread_detach(t: usize) -> i32;
     }
 }
+
+// ---- printf/scanf libc bindings (host boundary: hostsys) ----
+pub mod hostlibc4 {
+    use core::ffi::c_void;
+    extern "C" {
+    pub fn vsnprintf(buf: *mut u8, n: usize, fmt: *const u8, ap: *mut c_void) -> i32;
+    pub fn vsscanf(s: *const u8, fmt: *const u8, ap: *mut c_void) -> i32;
+    pub fn write(fd: i32, buf: *const u8, len: usize) -> isize;
+    pub fn malloc(n: usize) -> *mut u8;
+    pub fn free(p: *mut u8);}
+}
+
+// ---- minimal heap/console bindings for the ObjC runtime ----
+pub mod hostlibc5 {
+    extern "C" {
+        pub fn calloc(n: usize, sz: usize) -> *mut u8;
+        pub fn free(p: *mut u8);
+        pub fn write(fd: i32, buf: *const u8, len: usize) -> isize;
+        pub fn abort() -> !;
+        pub fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8;
+    }
+}

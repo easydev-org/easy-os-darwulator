@@ -217,10 +217,7 @@ pub static mut swift_isaMask: usize = 0x0000_7fff_ffff_fff8;
 
 // ---- NSObject methods (C ABI) --------------------------------------------
 
-extern "C" {
-    fn calloc(n: usize, sz: usize) -> *mut u8;
-    fn free(p: *mut u8);
-}
+use darwulator_hostsys::hostlibc5::{calloc, free, write, abort, mmap};
 
 extern "C" fn ns_alloc(_self: *mut Class, _sel: *const u8) -> *mut u8 {
     objc_allocWithZone(_self)
@@ -579,9 +576,9 @@ pub extern "C" fn dw_objc_lookup(start: *const Class, sel: *const u8) -> usize {
                 msg[n] = c; n += 1; i += 1;
             }
             msg[n] = b'\n'; n += 1;
-            unsafe extern "C" { fn write(fd: i32, buf: *const u8, len: usize) -> isize; }
+            
             write(2, msg.as_ptr(), n);
-            unsafe extern "C" { fn abort() -> !; }
+            
             abort();
         }
         if let Some(imp) = lookup_method(start, sel) { return imp; }
@@ -619,9 +616,9 @@ pub extern "C" fn dw_objc_lookup(start: *const Class, sel: *const u8) -> usize {
             msg[n] = c; n += 1; i += 1;
         }
         msg[n] = b'\n'; n += 1;
-        unsafe extern "C" { fn write(fd: i32, buf: *const u8, len: usize) -> isize; }
+        
         write(2, msg.as_ptr(), n);
-        unsafe extern "C" { fn abort() -> !; }
+        
         abort()
     }
 }
@@ -1277,10 +1274,7 @@ pub extern "C" fn dw_assertion_failure(
     //   stack       = file StaticString (ptr,len,flags), line, flags
     // Print a readable diagnostic before aborting so crashes are actionable
     // without a debugger.
-    unsafe extern "C" {
-        fn write(fd: i32, buf: *const u8, len: usize) -> isize;
-        fn abort() -> !;
-    }
+    
     unsafe {
         if !prefix_ptr.is_null() && prefix_len > 0 {
             write(2, prefix_ptr, prefix_len);
@@ -1694,9 +1688,7 @@ static mut IMP_BLOCK_COUNT: usize = 0;
 
 #[no_mangle] pub extern "C" fn _imp_implementationWithBlock(block: *mut u8) -> usize {
     if block.is_null() { return 0; }
-    extern "C" {
-        fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8;
-    }
+    
     let code = unsafe { mmap(core::ptr::null_mut(), 64, 7, 0x22, -1, 0) };
     if code as isize == -1 || code.is_null() { return 0; }
     // Block invoke ABI: rdi = block, rsi = self, rdx = _cmd, rcx.. = args.

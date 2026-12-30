@@ -711,11 +711,7 @@ fn unwind_debug() -> bool {
 }
 macro_rules! udbg { ($($t:tt)*) => { if unwind_debug() { dbg(format_args!($($t)*)); } }; }
 
-extern "C" {
-    fn abort() -> !;
-    fn calloc(n: usize, sz: usize) -> *mut u8;
-    fn write(fd: i32, buf: *const u8, len: usize) -> isize;
-}
+use darwulator_hostsys::hostlibc5::{abort, calloc, write};
 
 static mut CURRENT_EXCEPTION: *mut UnwindException = core::ptr::null_mut();
 

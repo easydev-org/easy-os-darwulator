@@ -35,6 +35,9 @@ version = "0.1.0"
 [[package]]
 name = "darwulator-objc"
 version = "0.1.0"
+dependencies = [
+ "darwulator-hostsys",
+]
 
 [[package]]
 name = "darwulator-rt"
