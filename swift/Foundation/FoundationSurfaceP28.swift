@@ -10587,10 +10587,19 @@ public extension FileManager {
     public var ubiquityIdentityToken: (NSCoding & NSCopying & NSObjectProtocol)? { get { fatalError() } }
     public func unmountVolume(at url: URL, options mask: FileManager.UnmountOptions) async throws { fatalError() }
     public func unmountVolume(at url: URL, options mask: FileManager.UnmountOptions, completionHandler: @escaping @Sendable ((any Error)?) -> Void) { fatalError() }
-    public func url(for directory: FileManager.SearchPathDirectory, in domain: FileManager.SearchPathDomainMask, appropriateFor url: URL?, create shouldCreate: Bool) throws -> URL { fatalError() }
+    public func url(for directory: FileManager.SearchPathDirectory, in domain: FileManager.SearchPathDomainMask, appropriateFor url: URL?, create shouldCreate: Bool) throws -> URL {
+        let rawDir = _dwSearchDirRaw(directory)
+        let p = _dwSearchPath(rawDir, 0, appID: _dwBundleIdentifierPath())
+        if shouldCreate { _ = p.withCString { dw_fs_mkdir($0, 1) } }
+        return URL(fileURLWithPath: p)
+    }
     public func url(forPublishingUbiquitousItemAt url: URL, expiration outDate: AutoreleasingUnsafeMutablePointer<NSDate?>?) throws -> URL { fatalError() }
     public func url(forUbiquityContainerIdentifier containerIdentifier: String?) -> URL? { fatalError() }
-    public func urls(for directory: FileManager.SearchPathDirectory, in domainMask: FileManager.SearchPathDomainMask) -> [URL] { fatalError() }
+    public func urls(for directory: FileManager.SearchPathDirectory, in domainMask: FileManager.SearchPathDomainMask) -> [URL] {
+        let rawDir = _dwSearchDirRaw(directory)
+        let p = _dwSearchPath(rawDir, 0, appID: _dwBundleIdentifierPath())
+        return [URL(fileURLWithPath: p)]
+    }
 }
 
 public extension FileManager.DirectoryEnumerationOptions {

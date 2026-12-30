@@ -405,6 +405,42 @@ decode, `.strings`/`.xcstrings` localization.
 no-signature error path, `CreateProcess`-equivalent `posix_spawn` with
 attributes).
 
+**Status (done, P3.5 slice — search paths / containers / .strings)**: `tests/modern/sys/run.sh`
+→ `MODERN_SYS_PASS` (3 new probe lines):
+- `swift/Foundation/FoundationP34.swift`: `_dwSearchPath(directory, domain,
+  appID)` (NSPathUtilities numeric codes: 1 Applications, 5 Library, 6 Home,
+  9 Documents, 12 Desktop, 13 Caches, 14 Application Support, 15 Downloads,
+  17 Movies, 18 Music, 19 Pictures, 21 Public, 22 PreferencePanes, 23
+  Application Scripts/<bundle-id>, 99 ItemReplacement, 102 Trash),
+  `_dwSearchDirRaw(FileManager.SearchPathDirectory)` mapping the Swift enum,
+  `NSFileManager.standardDirectoryURL(_:_:create:)`,
+  `applicationContainerURL()` / `cachesContainerURL()` (per-app dirs under
+  `~/Library/Application Support/<bundle-id>` and `~/Library/Caches/<id>`,
+  created on demand), `_dwParseStrings` (classic `.strings` parser with
+  `//` and `/* */` comments, quoted keys/values, escapes) and
+  `NSBundle.localizedStringFromTable(_:table:value:language:)` (searches
+  `<lang>.lproj/<table>.strings` for `DW_APPLE_LANGUAGES` / `AppleLanguages`,
+  then `Base.lproj`, then `<table>.strings`, then `value`/key).
+- `swift/Foundation/Foundation.swift`: `NSBundle.localizedString(forKey:
+  value:table:)` now looks up the `.strings` tables; the NSFileManager int
+  flavour `URLForDirectory:inDomain:...`, `URLsForDirectory:inDomains:` and
+  `url(for:in:...)` return real paths instead of always `/tmp`.
+- `swift/Foundation/FoundationSurfaceP28.swift`: `FileManager.url(for:in:
+  appropriateFor:create:)` / `urls(for:in:)` implement real search paths
+  (previously `fatalError`).
+- Probe lines: `dirs=count=1 sup=1 caches=1 trash=1 exists=1` (Application
+  Support / Caches / Trash match `$HOME/Library/...`, dir created),
+  `container=dir=1 file=1 defaults=1` (container dir, NSUserDefaults persisted
+  to `$DW_DEFAULTS_PATH` and read back with string/int keys),
+  `strings=hello=Hello, Modern fallback=fallback` (`.strings` lookup from
+  `en.lproj/Localizable.strings` via `DW_APPLE_LANGUAGES=en`).
+- Gotchas: `String.trimmingCharacters(in:)` hits the `NSCharacterSet`
+  fatalError stubs — use `split`/manual trimming; in ObjC probes create dirs
+  with `system("mkdir -p ...")` and write text with C `fopen/fputs` (the
+  ObjC `writeToFile:atomically:encoding:error:` selector is not bridged).
+- Build: Foundation via `swift/Foundation/build.sh`, then copy
+  `libFoundation.dylib` into `tests/{foundation,swiftlibs,text/libs,ui/libs,metal/libs,tier2}`.
+
 ### P3.6 Media / WebKit / CoreData / ML (later)
 
 Per `docs/ROADMAP_MACOS_APPS.md` §6: AVFoundation (FFmpeg), WebKit (JSC),

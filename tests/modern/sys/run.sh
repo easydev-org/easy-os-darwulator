@@ -30,6 +30,9 @@ bundle=bid=com.example.modernsys name=ModernSys ver=2.1 res=1
 os=str=Version 26.0 (darwulator)
 spawn=rc=0 pid=1 out=spawned-ok
 codesign=create=0 code=1 check=-67062
+dirs=count=1 sup=1 caches=1 trash=1 exists=1
+container=dir=1 file=1 defaults=1
+strings=hello=Hello, Modern fallback=fallback
 SYS_PROBE_DONE
 EXP
 )"

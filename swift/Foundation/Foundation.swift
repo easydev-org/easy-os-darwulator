@@ -8990,18 +8990,22 @@ extension NSFileManager {
         return NSURL(filePath: "/tmp")
     }
     public func urls(for directory: Int, in domain: Int) -> [URL] {
-        return [URL(fileURLWithPath: "/tmp")]
+        return [URL(fileURLWithPath: _dwSearchPath(directory, domain, appID: _dwBundleIdentifierPath()))]
     }
     public func url(for directory: Int, in domain: Int, appropriateFor url: URL?, create: Bool) -> URL? {
-        return URL(fileURLWithPath: "/tmp")
+        let p = _dwSearchPath(directory, domain, appID: _dwBundleIdentifierPath())
+        if create { _ = p.withCString { dw_fs_mkdir($0, 1) } }
+        return URL(fileURLWithPath: p)
     }
     @objc(URLForDirectory:inDomain:appropriateForURL:create:error:)
     public func URLForDirectory(_ directory: Int, inDomain domain: Int, appropriateForURL url: NSURL?, create: Bool, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSURL? {
-        return NSURL(filePath: "/tmp")
+        let p = _dwSearchPath(directory, domain, appID: _dwBundleIdentifierPath())
+        if create { _ = p.withCString { dw_fs_mkdir($0, 1) } }
+        return NSURL(filePath: p)
     }
     @objc public func URLsForDirectory(_ directory: Int, inDomains domain: Int) -> NSArray {
         let a = NSArray()
-        a.addString(NSString(utf8String: "/tmp"))
+        a.addString(NSString(utf8String: _dwSearchPath(directory, domain, appID: _dwBundleIdentifierPath())))
         return a
     }
     @objc public func contentsOfDirectoryAtURL(_ url: NSURL, includingPropertiesForKeys keys: NSArray?, options: Int, error: UnsafeMutablePointer<UnsafeRawPointer?>?) -> NSArray? {
@@ -10337,9 +10341,11 @@ extension NSLocale {
 
 extension NSBundle {
     @objc public func localizedString(forKey key: NSString, value: NSString?, table: NSString?) -> NSString {
-        _ = table
-        if let v = value { return v }
-        return key
+        let k = String(cString: key.utf8String!)
+        let tbl = table?.utf8String.map { String(cString: $0) } ?? "Localizable"
+        let v = value?.utf8String.map { String(cString: $0) }
+        let out = localizedStringFromTable(k, table: tbl, value: v, language: nil)
+        return NSString(utf8String: out)
     }
     public var bundleURL: URL { return URL(fileURLWithPath: _rootPath) }
     public var resourceURL: URL? { return URL(fileURLWithPath: _resourcesPath) }

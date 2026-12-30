@@ -580,3 +580,41 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   xattr 测试目录用 `$HOME/tmp/...`）+ trash 行；`run.sh` 现在产出
   `MODERN_FS_PASS` 与 `MODERN_FSEVENTS_PASS`。
 - 回归：run_all 101/101、corpus_real、host_gate、tier2、gui_apps 全通过。
+
+## P3.5 packaging：搜索路径、容器目录、.strings 本地化
+
+- `swift/Foundation/FoundationP34.swift`（继续追加）：
+  - `_dwSearchPath(dir, domain, appID)`：NSPathUtilities 数字码映射
+    （1 Applications、5 Library、6 Home、9 Documents、12 Desktop、13 Caches、
+    14 Application Support、15 Downloads、17 Movies、18 Music、19 Pictures、
+    21 Public、22 PreferencePanes、23 Application Scripts/<bundle-id>、
+    99 ItemReplacement、102 Trash）；`_dwSearchDirRaw` 把 Swift
+    `FileManager.SearchPathDirectory` 枚举转数字码；`_dwBundleIdentifierPath()`
+    读 `DW_BUNDLE_ID` 或主 bundle 的 CFBundleIdentifier。
+  - `NSFileManager.standardDirectoryURL(_:_:create:)`、
+    `applicationContainerURL()`、`cachesContainerURL()`（按需 mkdir）。
+  - `_dwParseStrings(text)`：经典 `.strings` 解析（`//`、`/* */` 注释、引号
+    key/value、转义、分号）；`NSBundle.localizedStringFromTable(_:table:value:language:)`
+    依次查 `<lang>.lproj/<table>.strings`（语言来自 `DW_APPLE_LANGUAGES` 或
+    `AppleLanguages` 默认值）、`Base.lproj`、`<table>.strings`，最后回落
+    value/key。
+- `swift/Foundation/Foundation.swift`：`NSBundle.localizedString(forKey:value:table:)`
+  改为调用 `localizedStringFromTable`；NSFileManager 的 int 版
+  `URLForDirectory:inDomain:...`、`URLsForDirectory:inDomains:`、
+  `url(for:in:...)` 改用 `_dwSearchPath`（此前恒返 `/tmp`）。
+- `swift/Foundation/FoundationSurfaceP28.swift`：`FileManager.url(for:in:appropriateFor:create:)`
+  与 `urls(for:in:)` 从 fatalError 改为真实路径。
+- **坑**：
+  1. `String.trimmingCharacters(in:)` 会进 `NSCharacterSet` 的 fatalError
+     stub（SIGILL 在 FoundationSurfaceP28.swift:9305）；新增 Swift 代码里
+     别用它，用 `split`/手写 trim。
+  2. ObjC 探针（probe.m）里 NSData/NSString 没有
+     `writeToFile:atomically:encoding:error:` selector，建目录用
+     `system("mkdir -p ...")`、写文本用 C `fopen/fputs`。
+  3. 跑测试崩溃会在 repo 根留下 `core.<pid>`（每次 run_all 可能 2500+ 个），
+     提交前 `rm -f core.*`，并注意 git status 里奇怪的 `??` 文件名用 python
+     `git ls-files --others` 清掉。
+- 门禁：`tests/modern/sys/probe.m` + `run.sh` 新增 `dirs=count=1 sup=1
+  caches=1 trash=1 exists=1`、`container=dir=1 file=1 defaults=1`、
+  `strings=hello=Hello, Modern fallback=fallback` → `MODERN_SYS_PASS`。
+- 回归：run_all 101/101、corpus_real、host_gate、tier2、gui_apps 全通过。

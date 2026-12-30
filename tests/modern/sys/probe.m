@@ -57,6 +57,61 @@ int main(void) {
         // file; CheckValidity reports a non-zero (unsigned) status without
         // crashing.  Unimplemented weak stubs return 0; both are acceptable.
         (void)st;
+        // ---- P3.5: standard directory search paths + app containers ----
+        NSFileManager *fm = [NSFileManager defaultManager];
+        NSString *home = NSProcessInfo.processInfo.environment[@"HOME"];
+        if (!home) home = @"/tmp";
+        NSArray *urls = [fm URLsForDirectory:NSApplicationSupportDirectory inDomains:NSUserDomainMask];
+        NSString *dirPath = nil;
+        NSError *err = nil;
+        NSURL *appSup = [fm URLForDirectory:NSApplicationSupportDirectory inDomain:NSUserDomainMask
+                          appropriateForURL:nil create:YES error:&err];
+        NSURL *caches = [fm URLForDirectory:NSCachesDirectory inDomain:NSUserDomainMask
+                           appropriateForURL:nil create:YES error:&err];
+        NSURL *trash = [fm URLForDirectory:NSTrashDirectory inDomain:NSUserDomainMask
+                          appropriateForURL:nil create:NO error:&err];
+        NSString *wantSup = [home stringByAppendingPathComponent:@"Library/Application Support"];
+        NSString *wantCaches = [home stringByAppendingPathComponent:@"Library/Caches"];
+        NSString *wantTrash = [home stringByAppendingPathComponent:@".Trash"];
+        if (appSup) dirPath = [appSup path];
+        printf("dirs=count=%lu sup=%d caches=%d trash=%d exists=%d\n",
+               (unsigned long)[urls count],
+               dirPath && [dirPath isEqualToString:wantSup] ? 1 : 0,
+               caches && [[caches path] isEqualToString:wantCaches] ? 1 : 0,
+               trash && [[trash path] isEqualToString:wantTrash] ? 1 : 0,
+               dirPath ? [fm fileExistsAtPath:dirPath] : 0);
+
+        // ---- P3.5: per-app container + NSUserDefaults persistence ----
+        NSString *bid2 = [b bundleIdentifier];
+        NSString *container = [home stringByAppendingPathComponent:
+            [NSString stringWithFormat:@"Library/Application Support/%@", bid2]];
+        BOOL made = [fm createDirectoryAtPath:container withIntermediateDirectories:YES attributes:nil error:&err];
+        BOOL containerOk = made && [fm fileExistsAtPath:container];
+        NSString *defsPath = [NSString stringWithFormat:@"%@/dw-sys-defaults.plist", container];
+        setenv("DW_DEFAULTS_PATH", [defsPath UTF8String], 1);
+        NSUserDefaults *d = [NSUserDefaults standardUserDefaults];
+        [d setObject:@"persisted-value" forKey:@"dw.sys.key"];
+        [d setInteger:42 forKey:@"dw.sys.num"];
+        (void)[d synchronize];
+        BOOL wrote = [fm fileExistsAtPath:defsPath];
+        printf("container=dir=%d file=%d defaults=%d\n", containerOk ? 1 : 0, wrote ? 1 : 0,
+               [[d stringForKey:@"dw.sys.key"] isEqualToString:@"persisted-value"] && [d integerForKey:@"dw.sys.num"] == 42 ? 1 : 0);
+
+        // ---- P3.5: .strings localization (en.lproj / Base.lproj) ----
+        NSString *resDir = [[b resourcePath] stringByAppendingPathComponent:@"en.lproj"];
+        char mkcmd[1024];
+        snprintf(mkcmd, sizeof mkcmd, "mkdir -p '%s'", [resDir UTF8String]);
+        if (system(mkcmd) != 0) { /* ignore */ }
+        NSString *strings = [resDir stringByAppendingPathComponent:@"Localizable.strings"];
+        const char *table = "/* comment */\n\"hello\" = \"Hello, Modern\";\n\"bye\" = \"Bye\";\n";
+        FILE *sf = fopen([strings UTF8String], "wb");
+        if (sf) { fputs(table, sf); fclose(sf); }
+        setenv("DW_APPLE_LANGUAGES", "en", 1);
+        NSString *loc = [b localizedStringForKey:@"hello" value:nil table:nil];
+        NSString *locFallback = [b localizedStringForKey:@"missing_key" value:@"fallback" table:nil];
+        printf("strings=hello=%s fallback=%s\n",
+               loc ? [loc UTF8String] : "(nil)", locFallback ? [locFallback UTF8String] : "(nil)");
+
         printf("SYS_PROBE_DONE\n");
     }
     return 0;
