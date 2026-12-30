@@ -2053,6 +2053,9 @@ public class NSTimer: NSObject {
     var sel: UnsafePointer<CChar>?
     var interval: Double = 0
     var firedCount: Int = 0
+    var repeats: Bool = false
+    var invalidated: Bool = false
+    var block: AnyObject? = nil
 
     @objc public init(interval: Double, target: AnyObject, selector: UnsafePointer<CChar>?) {
         super.init()
@@ -2068,6 +2071,18 @@ public class NSTimer: NSObject {
     }
 
     @objc public func fire() {
+        if let blk = block {
+            firedCount += 1
+            // block is a heap block (^void(void)): call its invoke at +24.
+            let raw = UnsafeRawPointer(Unmanaged.passUnretained(blk).toOpaque())
+            let invoke = raw.assumingMemoryBound(to: UnsafeRawPointer?.self).advanced(by: 3).pointee
+            if let invoke {
+                typealias Fn = @convention(c) (UnsafeRawPointer?) -> Void
+                let f = unsafeBitCast(invoke, to: Fn.self)
+                f(raw)
+            }
+            return
+        }
         guard let target, let sel else { return }
         firedCount += 1
         var buf = [CChar](repeating: 0, count: 64)
@@ -2076,6 +2091,32 @@ public class NSTimer: NSObject {
     }
 
     @objc public func fired() -> Int { return firedCount }
+
+    // Block-based timers (used by AppKit/SwiftUI): schedule a one-shot /
+    // repeating timer that invokes a heap-copied block.  The block is stored
+    // in a side table keyed by the NSTimer object; the CFRunLoop timer
+    // callback runs it (repeats>0 re-arms).
+    @objc(scheduledTimerWithTimeInterval:repeats:block:)
+    public class func scheduledTimerWithTimeInterval(_ interval: Double, repeats: Bool, block: AnyObject?) -> NSTimer {
+        let t = NSTimer(interval: interval, target: NSNull(), selector: nil)
+        t.repeats = repeats
+        t.block = block
+        t.schedule()
+        return t
+    }
+    @objc(timerWithTimeInterval:repeats:block:)
+    public class func timerWithTimeInterval(_ interval: Double, repeats: Bool, block: AnyObject?) -> NSTimer {
+        return scheduledTimerWithTimeInterval(interval, repeats: repeats, block: block)
+    }
+    @objc(scheduledTimerWithTimeInterval:target:selector:userInfo:repeats:)
+    public class func scheduledTimerWithTimeInterval(_ interval: Double, target: AnyObject, selector: UnsafePointer<CChar>?, userInfo: AnyObject?, repeats: Bool) -> NSTimer {
+        let t = NSTimer(interval: interval, target: target, selector: selector)
+        t.repeats = repeats
+        t.schedule()
+        return t
+    }
+    @objc public func invalidate() { invalidated = true }
+    @objc public var isValid: Bool { return !invalidated }
 }
 
 @_cdecl("dw_foundation_timer_fire")

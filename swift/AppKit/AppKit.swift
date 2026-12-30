@@ -2710,3 +2710,60 @@ nonisolated(unsafe) private var _dwWindowFlagStore: [String: Any] = [:]
 nonisolated(unsafe) private var _dwWindowSizeStore: [String: CGSize] = [:]
 extension NSWindow {
 }
+
+// P1.0: NSMenu setters used by AppKit/SwiftUI menu assembly (kept in an
+// extension so the class vtable layout stays unchanged).
+extension NSMenu {
+    @objc(setAutoenablesItems:) public func setAutoenablesItems(_ v: Bool) { autoenablesItems = v }
+    @objc(autoenablesItems) public func autoenablesItemsValue() -> Bool { return autoenablesItems }
+    @objc(setTitle:) public func setTitle(_ t: String) { title = t }
+    @objc(setMinimumWidth:) public func setMinimumWidth(_ w: CGFloat) {}
+    @objc(setShowsStateColumn:) public func setShowsStateColumn(_ v: Bool) {}
+    @objc(setUserInterfaceLayoutDirection:) public func setUserInterfaceLayoutDirection(_ d: Int) {}
+    @objc(setFont:) public func setFont(_ f: NSFont?) {}
+}
+
+// P1.0: NSMenu itemArray (ObjC array of NSMenuItem) for Apple-built callers.
+extension NSMenu {
+    @objc(itemArray) public func itemArrayValue() -> NSArray {
+        let arr = NSArray()
+        for it in items { arr.addObject(it) }
+        return arr
+    }
+    @objc(setItemArray:) public func setItemArray(_ arr: NSArray?) {}
+}
+
+// P1.0: NSImage symbol / system image constructors (SF Symbols).  The symbol
+// image is an empty 24x24 image carrying the symbol name.
+extension NSImage {
+    @objc(imageWithSystemSymbolName:accessibilityDescription:)
+    public class func imageWithSystemSymbolName(_ name: String, accessibilityDescription: String?) -> NSImage? {
+        let img = NSImage(size: CGSize(width: 24, height: 24))
+        img.setSymbolName(name)
+        return img
+    }
+    @objc(imageWithSystemSymbolName:withConfiguration:)
+    public class func imageWithSystemSymbolName(_ name: String, withConfiguration cfg: AnyObject?) -> NSImage? {
+        return imageWithSystemSymbolName(name, accessibilityDescription: nil)
+    }
+    @objc public func setSymbolName(_ n: String) { _dwSymbolNameStore[UInt(bitPattern: UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque()))] = n }
+    @objc public func symbolName() -> String? { return _dwSymbolNameStore[UInt(bitPattern: UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque()))] }
+}
+nonisolated(unsafe) private var _dwSymbolNameStore: [UInt: String] = [:]
+
+// P1.0: NSView ObjC selectors used by SwiftUI/AppKit window assembly (kept
+// in an extension so the class vtable layout stays unchanged; subclasses
+// inherit them).
+extension NSView {
+    @objc(setHidden:) public func setHidden(_ v: Bool) { isHidden = v }
+    @objc(hidden) public func hiddenValue() -> Bool { return isHidden }
+    @objc(setWantsLayer:) public func setWantsLayer(_ v: Bool) { wantsLayer = v }
+    @objc(setLayer:) public func setLayer(_ l: AnyObject?) { layer = l as? CALayer }
+    @objc(setNeedsDisplay:) public func setNeedsDisplay(_ v: Bool) { needsDisplay = v }
+    @objc(setNeedsLayout:) public func setNeedsLayout(_ v: Bool) { needsLayout = v }
+    @objc(setAutoresizingMask:) public func setAutoresizingMask(_ m: Int) { autoresizingMask = m }
+    @objc(setIdentifier:) public func setIdentifier(_ i: String?) {}
+}
+extension NSMenuItem {
+    @objc(setRepresentedObject:) public func setRepresentedObject(_ o: AnyObject?) { representedObject = o }
+}

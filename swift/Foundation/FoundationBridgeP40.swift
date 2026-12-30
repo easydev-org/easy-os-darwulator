@@ -339,18 +339,23 @@ public func _dwDSMemPressMc() -> Int { return 0 }
 public func _dwDSMakeMemPress(_ mask: UInt64, _ queue: UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer? { return nil }
 @_silgen_name("$sSo17OS_dispatch_queueC8DispatchE5label3qos10attributes20autoreleaseFrequency6targetABSS_AC0D3QoSVAbCE10AttributesVAbCE011AutoreleaseI0OABSgtcfC")
 public func _dwDQInit(_ label: String, _ qos: Int, _ attrs: UInt64, _ freq: Int, _ target: UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer? { return nil }
+// NOTE: the `work` parameter is deliberately typed as an opaque pointer, not
+// `@convention(block)`: the Swift compiler would otherwise emit __Block_copy /
+// __Block_release calls around a block that is not ours to own (the guest's
+// block literal may be a non-block pointer after ABI mismatches, and copying
+// it crashes).  The overlay is a no-op, so an opaque pointer is sufficient.
 @_silgen_name("$sSo17OS_dispatch_queueC8DispatchE5async5group3qos5flags7executeySo0a1_b1_F0CSg_AC0D3QoSVAC0D13WorkItemFlagsVyyXBtF")
-public func _dwDQAsync(_ q: UnsafeMutableRawPointer?, _ group: UnsafeMutableRawPointer?, _ qos: Int, _ flags: UInt64, _ work: @convention(block) () -> Void) {}
+public func _dwDQAsync(_ q: UnsafeMutableRawPointer?, _ group: UnsafeMutableRawPointer?, _ qos: Int, _ flags: UInt64, _ work: UnsafeMutableRawPointer?) {}
 @_silgen_name("$sSo17OS_dispatch_queueC8DispatchE10asyncAfter8deadline7executeyAC0D4TimeV_AC0D8WorkItemCtF")
 public func _dwDQAsyncAfterWI(_ q: UnsafeMutableRawPointer?, _ deadline: UInt64, _ work: UnsafeMutableRawPointer?) {}
 @_silgen_name("$sSo17OS_dispatch_queueC8DispatchE10asyncAfter8deadline3qos5flags7executeyAC0D4TimeV_AC0D3QoSVAC0D13WorkItemFlagsVyyXBtF")
-public func _dwDQAsyncAfter(_ q: UnsafeMutableRawPointer?, _ deadline: UInt64, _ qos: Int, _ flags: UInt64, _ work: @convention(block) () -> Void) {}
+public func _dwDQAsyncAfter(_ q: UnsafeMutableRawPointer?, _ deadline: UInt64, _ qos: Int, _ flags: UInt64, _ work: UnsafeMutableRawPointer?) {}
 @_silgen_name("$sSo18OS_dispatch_sourceP8DispatchE6cancelyyF")
 public func _dwDSSCancel(_ s: UnsafeMutableRawPointer?) {}
 @_silgen_name("$sSo18OS_dispatch_sourceP8DispatchE6resumeyyF")
 public func _dwDSSResume(_ s: UnsafeMutableRawPointer?) {}
 @_silgen_name("$sSo18OS_dispatch_sourceP8DispatchE15setEventHandler3qos5flags7handleryAC0D3QoSV_AC0D13WorkItemFlagsVyyXBSgtF")
-public func _dwDSSSetHandler(_ s: UnsafeMutableRawPointer?, _ qos: Int, _ flags: UInt64, _ handler: (@convention(block) () -> Void)?) {}
+public func _dwDSSSetHandler(_ s: UnsafeMutableRawPointer?, _ qos: Int, _ flags: UInt64, _ handler: UnsafeMutableRawPointer?) {}
 @_silgen_name("$sSo21OS_dispatch_semaphoreC8DispatchE4waityyF")
 public func _dwDSSemWait(_ s: UnsafeMutableRawPointer?) {}
 @_silgen_name("$sSo21OS_dispatch_semaphoreC8DispatchE6signalSiyF")
