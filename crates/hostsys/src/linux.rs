@@ -43,6 +43,9 @@ extern "C" {
     fn isatty(fd: i32) -> i32;
     fn sysconf(name: i32) -> i64;
     fn getenv(name: *const u8) -> *mut u8;
+    fn dlopen(filename: *const core::ffi::c_char, flags: i32) -> *mut c_void;
+    fn dlsym(handle: *mut c_void, symbol: *const core::ffi::c_char) -> *mut c_void;
+    fn dlerror() -> *const core::ffi::c_char;
     fn malloc(size: usize) -> *mut c_void;
     fn calloc(n: usize, size: usize) -> *mut c_void;
     fn realloc(p: *mut c_void, size: usize) -> *mut c_void;
@@ -337,6 +340,15 @@ impl HostSys for LinuxHostSys {
         unsafe { syscall(num, a0, a1, a2, a3, a4, a5) }
     }
 
+    fn dlopen_host(&self, filename: *const core::ffi::c_char, flags: i32) -> *mut c_void {
+        unsafe { dlopen(filename, flags) }
+    }
+    fn dlsym_host(&self, handle: *mut c_void, symbol: *const core::ffi::c_char) -> *mut c_void {
+        unsafe { dlsym(handle, symbol) }
+    }
+    fn dlerror_host(&self) -> *const core::ffi::c_char {
+        unsafe { dlerror() }
+    }
     fn entropy(&self, buf: &mut [u8]) -> i32 {
         let r = unsafe { getrandom(buf.as_mut_ptr(), buf.len(), 0) };
         if r == buf.len() as isize { 0 } else { -1 }

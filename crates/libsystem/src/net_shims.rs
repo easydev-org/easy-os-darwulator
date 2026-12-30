@@ -373,12 +373,9 @@ pub unsafe extern "C" fn _poll(fds: *mut DarwinPollFd, nfds: u64, timeout: i32) 
     darwulator_hostsys::host().net_poll(fds as *mut c_void, nfds, timeout)
 }
 
-extern "C" {
-    #[link_name = "malloc"]
-    fn libc_malloc(n: usize) -> *mut u8;
-    #[link_name = "free"]
-    fn libc_free(p: *mut u8);
-}
+// (allocation goes through darwulator_hostsys::host().heap_alloc/heap_free)
+#[inline] unsafe fn libc_malloc(n: usize) -> *mut u8 { darwulator_hostsys::host().heap_alloc(n) }
+#[inline] unsafe fn libc_free(p: *mut u8) { darwulator_hostsys::host().heap_free(p) }
 
 /// 1 when AF_INET sockets work on this platform, 0 otherwise (easyos: no
 /// kernel INET stack in linuxserver).
@@ -491,24 +488,15 @@ pub struct NetHttpResult {
 /// Host-side dlopen/dlsym for guest dylibs that want to call an optional
 /// host library (libjpeg, libcurl, ...).  The guest `_dlopen` only searches
 /// loaded Mach-O images; this reaches the real host loader.
-extern "C" {
-    fn dlopen_inner(filename: *const core::ffi::c_char, flags: i32) -> *mut core::ffi::c_void;
-}
 #[no_mangle]
 pub unsafe extern "C" fn dw_host_dlopen(name: *const u8, flags: i32) -> *mut core::ffi::c_void {
-    extern "C" {
-        fn dlopen(filename: *const core::ffi::c_char, flags: i32) -> *mut core::ffi::c_void;
-    }
     if name.is_null() { return core::ptr::null_mut(); }
-    dlopen(name as *const core::ffi::c_char, flags)
+    darwulator_hostsys::host().dlopen_host(name as *const core::ffi::c_char, flags)
 }
 #[no_mangle]
 pub unsafe extern "C" fn dw_host_dlsym(handle: *mut core::ffi::c_void, name: *const u8) -> *mut core::ffi::c_void {
-    extern "C" {
-        fn dlsym(handle: *mut core::ffi::c_void, symbol: *const core::ffi::c_char) -> *mut core::ffi::c_void;
-    }
     if handle.is_null() || name.is_null() { return core::ptr::null_mut(); }
-    dlsym(handle, name as *const core::ffi::c_char)
+    darwulator_hostsys::host().dlsym_host(handle, name as *const core::ffi::c_char)
 }
 
 /// HTTPS support through the host libcurl (dlopen, optional).  Returns
@@ -516,20 +504,15 @@ pub unsafe extern "C" fn dw_host_dlsym(handle: *mut core::ffi::c_void, name: *co
 /// the transfer failed, None when libcurl is unavailable (easyos).
 unsafe fn https_via_curl(url: &str, method: &str, body: &[u8], out: *mut NetHttpResult) -> Option<i32> {
     use core::ffi::{c_char, c_int, c_long, c_void};
-    extern "C" {
-        fn dlopen(filename: *const c_char, flags: c_int) -> *mut c_void;
-        fn dlsym(handle: *mut c_void, symbol: *const c_char) -> *mut c_void;
-        fn dlerror() -> *const c_char;
-    }
-    let lib = dlopen(b"libcurl.so.4\0".as_ptr() as *const c_char, 2);
+    let lib = darwulator_hostsys::host().dlopen_host(b"libcurl.so.4\0".as_ptr() as *const c_char, 2);
     if lib.is_null() {
-        let e = dlerror();
+        let e = darwulator_hostsys::host().dlerror_host();
         if !e.is_null() { eprintln!("[https] dlopen failed: {}", std::ffi::CStr::from_ptr(e).to_string_lossy()); }
         else { eprintln!("[https] dlopen failed (no dlerror)"); }
         return None;
     }
     macro_rules! sym { ($n:expr, $t:ty) => {{
-        let p = dlsym(lib, concat!($n, "\0").as_ptr() as *const c_char);
+        let p = darwulator_hostsys::host().dlsym_host(lib, concat!($n, "\0").as_ptr() as *const c_char);
         if p.is_null() { eprintln!("[https] dlsym failed: {}", $n); return None; }
         core::mem::transmute::<*mut c_void, $t>(p)
     }}; }

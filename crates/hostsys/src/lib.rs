@@ -187,6 +187,11 @@ pub trait HostSys: Send + Sync {
     /// Raw host syscall (only used by the Linux syscall passthrough shim).
     fn raw_syscall(&self, num: i64, a0: i64, a1: i64, a2: i64, a3: i64, a4: i64, a5: i64) -> i64;
 
+    // ---- dynamic loading (host libc) ----
+    fn dlopen_host(&self, filename: *const core::ffi::c_char, flags: i32) -> *mut c_void;
+    fn dlsym_host(&self, handle: *mut c_void, symbol: *const core::ffi::c_char) -> *mut c_void;
+    fn dlerror_host(&self) -> *const core::ffi::c_char;
+
     // ---- misc ----
     fn entropy(&self, buf: &mut [u8]) -> i32;
     fn self_exe_path(&self) -> String;
