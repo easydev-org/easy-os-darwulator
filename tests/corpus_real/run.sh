@@ -118,6 +118,16 @@ check ya-version "$(timeout 10 $RT "$HERE/bin/ya" --version 2>/dev/null | grep -
 check xh-version "$(timeout 10 $RT "$HERE/bin/xh" --version 2>/dev/null | head -1)" "xh 0.26.3"
 check xh-help "$(timeout 10 $RT "$HERE/bin/xh" --help 2>/dev/null | grep -c 'sending HTTP requests')" "1"
 
+# ---- eighth wave: tokei 12.1.2 (Rust code counter; filesystem walk + JSON) ----
+check tokei-version "$(timeout 10 $RT "$HERE/bin/tokei" --version 2>/dev/null)" "tokei 12.1.2 compiled with serialization support: json, cbor, yaml"
+mkdir -p "$TMP/tk_proj"
+printf 'fn main() {\n    println!("hi");\n}\n' > "$TMP/tk_proj/a.rs"
+printf '# comment\nprint(1)\n' > "$TMP/tk_proj/b.py"
+check tokei-rust-lines "$(timeout 15 $RT "$HERE/bin/tokei" "$TMP/tk_proj" 2>/dev/null | grep -E '^ Rust' | awk '{print $3}')" "3"
+check tokei-python-comments "$(timeout 15 $RT "$HERE/bin/tokei" "$TMP/tk_proj" 2>/dev/null | grep -E '^ Python' | awk '{print $5}')" "1"
+check tokei-json "$(timeout 15 $RT "$HERE/bin/tokei" -o json "$TMP/tk_proj" 2>/dev/null | grep -c '"Rust"')" "1"
+check tokei-total-files "$(timeout 15 $RT "$HERE/bin/tokei" -o json "$TMP/tk_proj" 2>/dev/null | python3 -c 'import json,sys; d=json.load(sys.stdin); print(sum(len(v["reports"]) for v in d.values()))' 2>/dev/null)" "2"
+
 # ---- seventh wave: zellij 0.46.2 (large Rust TUI; OpenGL/CloudKit/libcurl stubs) ----
 check zellij-version "$(timeout 10 $RT "$HERE/bin/zellij" --version 2>/dev/null | grep -c 'zellij 0.46.2')" "1"
 check zellij-help "$(timeout 10 $RT "$HERE/bin/zellij" --help 2>/dev/null | grep -c 'A terminal workspace')" "1"
