@@ -534,6 +534,18 @@ pub extern "C" fn _objc_enumerationMutationWithState(_obj: *mut u8, _state: *mut
 #[no_mangle]
 pub extern "C" fn _objc_enumerationMutationWithStateFast(_obj: *mut u8, _state: *mut c_void) {}
 
+/// True when `cls` has a plausible class_ro_t (guards the walk against
+/// Swift metaclasses whose `data` slot is not a class_ro_t / garbage).
+unsafe fn ro_is_plausible(cls: *const Class) -> bool {
+    if cls.is_null() { return false; }
+    let d = (*cls).data as usize & !7usize;
+    if d < 0x10000 || d > 0x0000_7fff_ffff_f000 { return false; }
+    let ro = d as *const ClassRO;
+    let np = (*ro).name;
+    let na = np as usize;
+    na >= 0x10000 && na <= 0x0000_7fff_ffff_f000
+}
+
 pub unsafe fn lookup_method(start: *const Class, sel: *const u8) -> Option<usize> {
     // Swift class objects carry flag bits in the low 3 bits of the isa.
     let mut cls = (start as usize & !7usize) as *const Class;
@@ -548,8 +560,8 @@ pub unsafe fn lookup_method(start: *const Class, sel: *const u8) -> Option<usize
                 if let Some(imp) = lookup_in_list(c.methods, sel) { return Some(imp); }
             }
         }
-        let data = ((*cls).data as usize & !7) as *const ClassRO;
-        if !data.is_null() {
+        if ro_is_plausible(cls) {
+            let data = ((*cls).data as usize & !7) as *const ClassRO;
             let ml = (*data).base_methods;
             if !ml.is_null() {
                 if let Some(imp) = lookup_in_list(ml, sel) { return Some(imp); }
@@ -558,7 +570,39 @@ pub unsafe fn lookup_method(start: *const Class, sel: *const u8) -> Option<usize
         cls = (*cls).superclass;
         depth += 1;
     }
-    None
+    // Last-resort fallback: Swift subclass metadata can carry an unusable
+    // `superclass` pointer (Swift metadata layout), so inherited class
+    // methods such as +[NSWindow standardWindowButton:] are missed by the
+    // walk above.  Search every registered class's method lists (metaclass +
+    // class + categories) for the selector; pointer compares only.
+    let mut found_any = None;
+    unsafe {
+        for i in 0..CLASS_COUNT {
+            let k = (CLASS_PTRS[i] as usize & !7usize) as *const Class;
+            if k.is_null() { continue; }
+            let isa = (*(k as *const *const Class) as usize & !7usize) as *const Class;
+            for cand in [isa, k] {
+                if cand.is_null() { continue; }
+                if let Some(imp) = dyn_find(cand, sel) { found_any = Some(imp); break; }
+                for c in 0..CAT_COUNT {
+                    let cat = CATS[c];
+                    if cat.cls == cand {
+                        if let Some(imp) = lookup_in_list(cat.methods, sel) { found_any = Some(imp); break; }
+                    }
+                }
+                if found_any.is_some() { break; }
+                if ro_is_plausible(cand) {
+                    let data = ((*cand).data as usize & !7) as *const ClassRO;
+                    let ml = (*data).base_methods;
+                    if !ml.is_null() {
+                        if let Some(imp) = lookup_in_list(ml, sel) { found_any = Some(imp); break; }
+                    }
+                }
+            }
+            if found_any.is_some() { break; }
+        }
+    }
+    found_any
 }
 
 #[no_mangle]
