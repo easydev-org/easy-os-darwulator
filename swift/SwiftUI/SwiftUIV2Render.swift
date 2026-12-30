@@ -18,7 +18,18 @@ extension _SwiftUIRenderer {
             if kids.count > 0 { let s = _measure(kids[0], proposed: CGSize(width: -1, height: -1), env: env); lw = s.width; h = max(h, s.height) }
             if kids.count > 1 { let s = _measure(kids[1], proposed: CGSize(width: -1, height: -1), env: env); cw = s.width; h = max(h, s.height) }
             return CGSize(width: pw >= 0 ? pw : lw + 16 + cw, height: h)
-        case "ShareLink", "DisclosureGroup", "OutlineGroup", "PhaseAnimator", "KeyframeAnimator", "ViewRepresentable", "Tab", "ToolbarItem", "ToolbarItemGroup":
+        case "ViewRepresentable":
+            // NSViewRepresentable: measure from the materialized NSView's
+            // intrinsic/fitting size (proposal-aware if available).
+            if let v = n.nsView {
+                let fit = v.fittingSize
+                var w = fit.width, h = fit.height
+                if let iv = v as? NSControl, w <= 0 || h <= 0 { w = iv.intrinsicContentSize.width; h = iv.intrinsicContentSize.height }
+                if w <= 0 || h <= 0 { w = 10; h = 10 }
+                return CGSize(width: pw >= 0 ? min(pw, max(w, 0)) : w, height: ph >= 0 ? min(ph, max(h, 0)) : h)
+            }
+            return CGSize(width: 10, height: 10)
+        case "ShareLink", "DisclosureGroup", "OutlineGroup", "PhaseAnimator", "KeyframeAnimator", "Tab", "ToolbarItem", "ToolbarItemGroup":
             let kids = _flatten(n.children)
             if n.kind == "DisclosureGroup" {
                 let label = kids.first
@@ -145,7 +156,19 @@ extension _SwiftUIRenderer {
             }
             n.childRects = rects
             return
-        case "PhaseAnimator", "KeyframeAnimator", "ViewRepresentable", "ToolbarItem", "ToolbarItemGroup", "Tab":
+        case "ViewRepresentable":
+            // The representable's NSView is hosted by the AppKit tree
+            // (_buildAppKitView); record it for observability and draw a
+            // neutral placeholder box in the CGContext snapshot.
+            let name = n.props["repr"] ?? "Representable"
+            if !stats.representableCalls.contains(name) { stats.representableCalls.append(name) }
+            if let v = n.nsView {
+                ctx.setFillColor(CGColor(red: 0.93, green: 0.93, blue: 0.95, alpha: 1))
+                ctx.fill(rect)
+                _ = v
+            }
+            return
+        case "PhaseAnimator", "KeyframeAnimator", "ToolbarItem", "ToolbarItemGroup", "Tab":
             let kids = _flatten(n.children)
             if let k = kids.last ?? kids.first {
                 let s = _measure(k, proposed: CGSize(width: -1, height: -1), env: env)

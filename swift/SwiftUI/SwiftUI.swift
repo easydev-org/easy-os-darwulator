@@ -296,6 +296,7 @@ public final class _VNode {
     public var layoutSize: ((ProposedViewSize, [CGSize]) -> CGSize)? = nil
     public var layoutPlace: ((CGRect, ProposedViewSize, [CGSize]) -> Void)? = nil
     public var navTyped: [String: (Any) -> _VNode] = [:]
+    public var nsView: NSView? = nil
     public var tabValueAny: String? = nil
     public var transitionProgress: Double = 1
     public var transitionName: String = ""
@@ -331,6 +332,11 @@ public struct AnyView: View, _SwiftUIViewNode {
 func _renderAny<V: View>(_ view: V) -> _VNode {
     if let s = view as? any Shape { return _makeShapeNode(s) }
     if let n = view as? _SwiftUIViewNode { return n._makeNode() }
+    // NSViewRepresentable has an opaque body (Never): materialize its AppKit
+    // view through the wrapper instead of evaluating `body`.
+    if let rep = view as? any NSViewRepresentable {
+        return _dwOpenRepresentable(rep)
+    }
     return _renderAny(view.body)
 }
 
@@ -4161,6 +4167,14 @@ public struct _AlertView<Content: View>: View, _SwiftUIViewNode {
     }
 }
 
+/// Depth-first list of scene node kinds (WindowGroup / Settings / MenuBarExtra
+/// / Tuple ...) for observability of Scene trees.
+func _dwSceneKindList(_ s: _SceneNode) -> [String] {
+    var out: [String] = [s.kind]
+    for c in s.children { out.append(contentsOf: _dwSceneKindList(c)) }
+    return out
+}
+
 // MARK: - App / Scene / WindowGroup
 
 public struct _SceneInputs { public init() {} }
@@ -4360,6 +4374,8 @@ public struct _RenderStats {
     public var observationTracked = false
     public var viewTree: String = ""
     public var rerenders = 0
+    public var representableCalls: [String] = []
+    public var sceneKinds: [String] = []
     public var frames2: [CGRect] = []
     public var gestureKinds: [String] = []
     public var dragEvents = 0
@@ -4875,9 +4891,19 @@ public final class _SwiftUIRenderer {
         let rootRect = CGRect(x: 0, y: 0, width: min(width, max(0, rootSize.width)), height: min(height, max(0, rootSize.height)))
         _draw(node, rect: rootRect, env: env, ctx: ctx)
         for action in actions {
+            // Re-arm observation tracking for the action: reading an
+            // @Observable property inside `action()` must mark this renderer
+            // invalidated (Apple: the view re-evaluates after a mutation of a
+            // property it read during body evaluation).
             observationInvalidated = false
-            action()
-            if observationInvalidated {
+            _dwStateCaptureActive = true
+            _dwStateCaptureIndex = 0
+            let observed = withObservationTracking({ () -> Bool in
+                action()
+                return true
+            }, onChange: { [weak self] in self?.observationInvalidated = true })
+            _dwStateCaptureActive = false
+            if observed && observationInvalidated {
                 stats.rerenders += 1
                 _dwStateCaptureActive = true
                 _dwStateCaptureIndex = 0
@@ -4902,6 +4928,7 @@ public final class _SwiftUIRenderer {
     public func renderScene(_ scene: _SceneNode) -> NSWindow {
         _resetStats()
         observationInvalidated = false
+        stats.sceneKinds = _dwSceneKindList(scene)
         _dwStateCaptureActive = true
         _dwStateCaptureIndex = 0
         let root = _renderRootScene(scene)
@@ -8098,6 +8125,11 @@ public final class _SwiftUIRenderer {
             tf.target = t
             tf.action = "fire:"
             return tf
+        case "ViewRepresentable":
+            if let v = n.nsView { v.frame = rect; return v }
+            let v = NSView(frame: rect)
+            v.backgroundColor = NSColor.lightGray
+            return v
         case "ProgressView":
             let pi = NSProgressIndicator(); pi.frame = rect
             pi.minValue = 0

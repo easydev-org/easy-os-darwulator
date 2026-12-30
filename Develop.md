@@ -440,3 +440,39 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   CTFrameDraw（`tests/modern/build_swift.sh` 加 `-I swift/CoreText`）。run.sh 把 JPEG 字节数
   归一化为 `N`（libjpeg 输出大小每次差几字节）。
 - 回归：run_all 101/101、corpus_real、host_gate、gui_apps、tier2 全通过。
+
+## P2.2 SwiftUI depth（第一切片：NSViewRepresentable / Scene 树 / @Observable）
+
+- `swift/SwiftUI/SwiftUIV2.swift`：
+  - `_ViewRepresentableWrapper._makeNode()` 现在真正执行
+    `makeCoordinator()` → `makeNSView(context:)` → `updateNSView(_:context:)`，
+    把结果 NSView 存入 `_VNode.nsView`（`NSViewType: NSView` 约束使
+    `as NSView` 成立），并写 `props["repr"]`（类名经 `dw_objc_className`，
+    值类型用泛型名回落 `_dwReprName`）。
+  - 新增 `_dwOpenRepresentable<R: NSViewRepresentable>(_ r: R) -> _VNode`：
+    让 `_renderAny` 能打开 `any NSViewRepresentable`（Swift 5.7+ 隐式开存在）。
+    **不要**给 `NSViewRepresentable` 扩展再加 `dismantleNSView`/`sizeThatFits`
+    —— `SwiftUISurface2P27.swift` 已有同名扩展会重声明。
+  - `makeCoordinator()` 的默认实现改为 `return (() as! Coordinator)`（原
+    `where Coordinator == Void` 版本无法在泛型上下文调用）。
+- `swift/SwiftUI/SwiftUI.swift`：
+  - `_renderAny`：在 `_SwiftUIViewNode` 检查之后加
+    `if let rep = view as? any NSViewRepresentable { return _dwOpenRepresentable(rep) }`
+    （否则 representable 走 `view.body` → fatalError）。
+  - `_VNode.nsView: NSView?`；`_RenderStats.representableCalls` / `sceneKinds`。
+  - `_buildAppKitView` 的 `"ViewRepresentable"` 分支直接返回 `n.nsView`；
+    `renderScene` 填 `stats.sceneKinds = _dwSceneKindList(scene)`。
+  - `renderUntilStable`：每个 action 包在 `withObservationTracking({ action() },
+    onChange: { self?.observationInvalidated = true })` 里，@Observable 属性
+    被改 → `observationInvalidated` → `stats.rerenders += 1` 并重渲染。
+- `swift/SwiftUI/SwiftUIV2Render.swift`：`_v2Measure` 的 `"ViewRepresentable"`
+  用 `fittingSize`/`intrinsicContentSize`（最小 10x10，受 proposal 限制）；
+  `_v2Draw` 记录 `stats.representableCalls` 并画占位底色。
+- 门禁：`tests/modern/swiftui/probe.swift` + `run.sh` 新增
+  `repr=…`（makeNSView/updateNSView 各 1 次、view=Native、cls=NSTextField）、
+  `reprwin=title=RepWin hosted=true kinds=WindowGroup`（NSWindow 内容树里找到
+  NSTextField）、`scenes=kinds=Tuple+WindowGroup+Settings+MenuBarExtra
+  titles=Main,,Tray`、`observable=tracked=true rerenders=1 text=c=1,inc …`。
+- 回归：run_all 101/101、corpus_real、host_gate、gui_apps、p19/p273/run2、
+  swiftui_vm golden 均通过（`tests/swiftui_vm/run.sh` 需先以 `$HOME/work/env.sh`
+  设置 SWIFTC/SDK 再跑 build）。

@@ -4,6 +4,22 @@
 import Foundation
 import SwiftUI
 
+@Observable final class ObsModel {
+    var count = 0
+}
+nonisolated(unsafe) var _dwLastObsModel: ObsModel? = nil
+func _dwMakeObsModel() -> ObsModel { let m = ObsModel(); _dwLastObsModel = m; return m }
+
+struct ObsHost: View {
+    @State var model = _dwMakeObsModel()
+    var body: some View {
+        VStack {
+            Text("c=\(model.count)")
+            Button("inc") { model.count += 1 }
+        }
+    }
+}
+
 @main
 struct SwiftUIProbe {
     static func main() {
@@ -41,6 +57,74 @@ struct SwiftUIProbe {
         let m = Model()
         m.name = "updated"
         print("observed=name=\(m.name)")
+
+        // ---- NSViewRepresentable: makeNSView/updateNSView are called and the
+        // resulting AppKit view is hosted in the AppKit tree ----
+        final class Rep: NSViewRepresentable {
+            typealias NSViewType = NSTextField
+            var label: String
+            static var made = 0
+            static var updated = 0
+            init(label: String) { self.label = label }
+            func makeNSView(context: Context) -> NSTextField {
+                Rep.made += 1
+                return NSTextField.labelWithString(label)
+            }
+            func updateNSView(_ nsView: NSTextField, context: Context) {
+                Rep.updated += 1
+                nsView.stringValue = label
+            }
+        }
+        struct RepHost: View {
+            var body: some View {
+                VStack {
+                    Text("Host")
+                    Rep(label: "Native")
+                }
+            }
+        }
+        let rr = _SwiftUIRenderer(width: 200, height: 60)
+        _ = rr.render(RepHost())
+        func findRep(_ n: _VNode?) -> _VNode? {
+            guard let n = n else { return nil }
+            if n.kind == "ViewRepresentable" { return n }
+            for c in n.children { if let r = findRep(c) { return r } }
+            return nil
+        }
+        let repNode = findRep(rr.rootNode)
+        let hosted = repNode?.nsView as? NSTextField
+        let hostClass = repNode?.nsView.map { String(describing: type(of: $0)) } ?? "none"
+        print("repr=made=\(Rep.made) updated=\(Rep.updated) view=\(hosted?.stringValue ?? "nil") cls=\(hostClass) calls=\(rr.stats.representableCalls.count)")
+        let rwin = _SwiftUIRenderer(width: 200, height: 60)
+        let w = rwin.renderScene(WindowGroup("RepWin") { RepHost() }._sceneNode)
+        var tvFound = false
+        func walk(_ v: NSView) {
+            if let tf = v as? NSTextField, tf.stringValue == "Native" { tvFound = true }
+            for sub in v.subviews { walk(sub) }
+        }
+        walk(w.contentView)
+        print("reprwin=title=\(w.title) hosted=\(tvFound) kinds=\(rwin.stats.sceneKinds.joined(separator: "+"))")
+
+        // ---- Scene tree: WindowGroup + Settings + MenuBarExtra ----
+        struct SceneProbe: Scene {
+            var body: some Scene {
+                WindowGroup("Main") { Text("main") }
+                Settings { Text("settings") }
+                MenuBarExtra("Tray", systemImage: "star") { Text("tray") }
+            }
+        }
+        let sr = _SwiftUIRenderer(width: 100, height: 40)
+        let sn = SceneProbe().body._sceneNode
+        _ = sr.renderScene(sn)
+        print("scenes=kinds=\(sr.stats.sceneKinds.joined(separator: "+")) titles=\(sn.children.map { $0.title }.joined(separator: ","))")
+
+        // ---- @Observable + @State object + renderUntilStable invalidation ----
+        let or = _SwiftUIRenderer(width: 160, height: 60)
+        let ctx = or.render(ObsHost())
+        let before = or.stats.texts
+        let host = ObsHost()
+        let ctx2 = or.renderUntilStable(host, actions: [{ _dwLastObsModel?.count += 1 }])
+        print("observable=tracked=\(or.stats.observationTracked) rerenders=\(or.stats.rerenders) text=\(or.stats.texts.joined(separator: ",")) ctx=\(ctx.ops.count > 0) count=\(_dwLastObsModel?.count ?? -1) ctx2=\(ctx2.ops.count > 0) before=\(before.count)")
         print("SWIFTUI_PROBE_DONE")
     }
 }

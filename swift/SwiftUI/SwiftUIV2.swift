@@ -1460,7 +1460,7 @@ public protocol NSViewRepresentable: View {
 }
 public extension NSViewRepresentable {
     func updateNSView(_ nsView: NSViewType, context: Context) {}
-    func makeCoordinator() -> Coordinator where Coordinator == Void { return () }
+    func makeCoordinator() -> Coordinator { return (() as! Coordinator) }
 }
 public struct NSViewRepresentableContext<View: NSViewRepresentable> {
     public let coordinator: View.Coordinator
@@ -1476,9 +1476,18 @@ public struct _ViewRepresentableWrapper<R: NSViewRepresentable>: View, _SwiftUIV
     public var representable: R
     public init(_ representable: R) { self.representable = representable }
     public var body: Never { fatalError() }
+    /// Build the AppKit view from the representable: makeCoordinator() then
+    /// makeNSView(context:) then updateNSView(_:context:) — exactly the order
+    /// real SwiftUI uses when a representable enters the tree.
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "ViewRepresentable")
         n.viewRepresentable = representable
+        let coord = representable.makeCoordinator()
+        let ctx = NSViewRepresentableContext<R>(coordinator: coord, environment: EnvironmentValues.current)
+        let v: NSView = representable.makeNSView(context: ctx)
+        representable.updateNSView(v as! R.NSViewType, context: ctx)
+        n.nsView = v
+        n.props["repr"] = _dwReprName(representable, fallback: "\(R.self)")
         return n
     }
 }
@@ -1503,6 +1512,27 @@ public extension NSViewControllerRepresentable {
     func updateNSViewController(_ nsViewController: NSViewControllerType, context: Context) {}
     func makeCoordinator() -> Coordinator where Coordinator == Void { return () }
 }
+/// Open an existential NSViewRepresentable through a generic helper so the
+/// renderer can materialize arbitrary representables (Swift 5.7+ implicitly
+/// opens the existential for a single generic parameter).
+func _dwOpenRepresentable<R: NSViewRepresentable>(_ r: R) -> _VNode {
+    return _ViewRepresentableWrapper(r)._makeNode()
+}
+
+@_silgen_name("dw_objc_className")
+private func _dwReprClassObjcName(_ obj: UnsafeRawPointer?) -> UnsafePointer<CChar>?
+
+func _dwReprName<T>(_ obj: T, fallback: String) -> String {
+    // Value-type representables are not objects; box-free reflection via
+    // Mirror keeps this working for structs and classes alike.
+    let m = Mirror(reflecting: obj)
+    if m.displayStyle == .class {
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(obj as AnyObject).toOpaque())
+        if let p = _dwReprClassObjcName(raw) { return String(cString: p) }
+    }
+    return fallback
+}
+
 public struct NSViewControllerRepresentableContext<ViewController: NSViewControllerRepresentable> {
     public let coordinator: ViewController.Coordinator
     public var environment: EnvironmentValues

@@ -241,6 +241,28 @@ default implementations), `App`/`Scene` (`WindowGroup`, `Settings`,
 **Acceptance**: `tests/ui/run2.sh` + `tests/swiftui_vm` goldens; Apple-ABI
 client `swiftui_surface.swift` 100% symbol resolution.
 
+**Status (done, P2.2 slice)**: `tests/modern/swiftui/run.sh` →
+`MODERN_SWIFTUI_PASS` (symbol gates `swiftui_surface` 300/300 and
+`swiftui_types` 849/849 already 100%; `swiftui_vm` golden PASS):
+- **NSViewRepresentable for real**: `_renderAny` detects `any
+  NSViewRepresentable` (previously it evaluated the opaque `body` → fatalError)
+  via the generic `_dwOpenRepresentable`; `_ViewRepresentableWrapper._makeNode`
+  calls `makeCoordinator()` → `makeNSView(context:)` → `updateNSView(_:context:)`
+  and stores the NSView on `_VNode.nsView`; `_v2Measure` uses
+  `fittingSize`/`intrinsicContentSize`; `_buildAppKitView` returns the hosted
+  NSView (so the AppKit tree contains it); stats gain `representableCalls`.
+- **Scene trees**: `renderScene` records `stats.sceneKinds` (depth-first
+  WindowGroup/Settings/MenuBarExtra/Tuple via `_dwSceneKindList`); probe lines
+  `scenes=kinds=Tuple+WindowGroup+Settings+MenuBarExtra titles=Main,,Tray`.
+- **@Observable integration**: `renderUntilStable` wraps each action in
+  `withObservationTracking` so mutating an `@Observable` property read during
+  body evaluation sets `observationInvalidated` → `rerenders` increments and
+  the view is re-rendered with the new state.
+- New probe lines: `repr=made=1 updated=1 view=Native cls=NSTextField calls=1`,
+  `reprwin=title=RepWin hosted=true kinds=WindowGroup`,
+  `observable=tracked=true rerenders=1 text=c=1,inc ctx=true count=1 ctx2=true
+  before=2`.
+
 ### P2.3 Metal / QuartzCore / CoreVideo
 
 Done: Metal→Vulkan translator (`vulkan_shims`, lavapipe), `MTL*` object model,
