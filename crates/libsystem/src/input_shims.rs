@@ -5,12 +5,17 @@
 
 #![allow(non_snake_case)]
 
-extern "C" {
-    fn open(path: *const u8, flags: i32, ...) -> i32;
-    fn close(fd: i32) -> i32;
-    fn read(fd: i32, buf: *mut u8, len: usize) -> isize;
-    fn getenv(name: *const u8) -> *const u8;
+#[inline] unsafe fn open(path: *const u8, flags: i32) -> i32 {
+    let p = crate::tmp_redirect::map_cstr(path);
+    if p.is_null() { return -1; }
+    let ps = core::ffi::CStr::from_ptr(p as *const i8).to_string_lossy();
+    darwulator_hostsys::host().file_open(&ps, flags, 0)
 }
+#[inline] unsafe fn close(fd: i32) -> i32 { darwulator_hostsys::host().file_close(fd) }
+#[inline] unsafe fn read(fd: i32, buf: *mut u8, len: usize) -> isize {
+    darwulator_hostsys::host().file_read(fd, core::slice::from_raw_parts_mut(buf, len))
+}
+#[inline] unsafe fn getenv(name: *const u8) -> *const u8 { darwulator_hostsys::host().getenv(name) }
 
 unsafe fn ends_with(p: *const u8, suffix: &[u8]) -> bool {
     let mut n = 0usize;

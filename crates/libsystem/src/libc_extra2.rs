@@ -817,9 +817,7 @@ pub fn vm_page_size_addr() -> *mut u32 { unsafe { &raw mut _vm_page_size } }
 /// Darwin mach_absolute_time: nanoseconds (mach_absolute_time units on Intel
 /// are nanoseconds).  mach_timebase_info numer/denom = 1/1.
 #[no_mangle] pub unsafe extern "C" fn _mach_absolute_time() -> u64 {
-    let mut ts = [0u64; 2];
-    clock_gettime(1 /* CLOCK_MONOTONIC */, ts.as_mut_ptr() as *mut u8);
-    ts[0].wrapping_mul(1_000_000_000).wrapping_add(ts[1])
+    darwulator_hostsys::host().clock_now_ns(1)
 }
 #[repr(C)] pub struct MachTimebaseInfo { pub numer: u32, pub denom: u32 }
 #[no_mangle] pub unsafe extern "C" fn _mach_timebase_info(out: *mut MachTimebaseInfo) -> i32 {
@@ -901,10 +899,7 @@ fn kq_table() -> &'static std::sync::Mutex<Vec<KqState>> {
     T.get_or_init(|| std::sync::Mutex::new(Vec::new()))
 }
 fn mono_ns() -> u64 {
-    let mut ts = [0i64; 2];
-    extern "C" { fn clock_gettime(clk: i32, ts: *mut i64) -> i32; }
-    unsafe { clock_gettime(1 /* CLOCK_MONOTONIC */, ts.as_mut_ptr()); }
-    (ts[0] as u64).wrapping_mul(1_000_000_000).wrapping_add(ts[1] as u64)
+    darwulator_hostsys::host().clock_now_ns(1)
 }
 
 #[no_mangle] pub unsafe extern "C" fn _kqueue() -> i32 {
