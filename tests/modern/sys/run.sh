@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# P3.5 packaging gate: .app bundle + Info.plist (CFBundleIdentifier/name/
+# version/pathForResource via NSBundle.mainBundle from DW_GUEST_EXE),
+# NSProcessInfo OS version 26.x, posix_spawn child process, and the Security
+# code-signing API surface (SecStaticCodeCreateWithPath=0, unsigned check
+# returns errSecCSUnsigned -67062).
+set -eu
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$HERE/../../.." && pwd)"
+cd "$ROOT"
+export DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}"
+APP="${TMPDIR:-/tmp}/dw_modern_sys/ModernSys.app"
+rm -rf "$APP"
+mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
+cp "$HERE/probe.macho" "$APP/Contents/MacOS/ModernSys"
+printf 'hello' > "$APP/Contents/Resources/hello.txt"
+cat > "$APP/Contents/Info.plist" <<'PLIST'
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleIdentifier</key><string>com.example.modernsys</string>
+<key>CFBundleName</key><string>ModernSys</string>
+<key>CFBundleShortVersionString</key><string>2.1</string>
+<key>CFBundleExecutable</key><string>ModernSys</string>
+</dict></plist>
+PLIST
+out="$(TZ=UTC timeout 20 ./target/release/darwulator-rt "$APP/Contents/MacOS/ModernSys" 2>/dev/null)"
+printf '%s\n' "$out"
+want="$(cat <<'EXP'
+bundle=bid=com.example.modernsys name=ModernSys ver=2.1 res=1
+os=str=Version 26.0 (darwulator)
+spawn=rc=0 pid=1 out=spawned-ok
+codesign=create=0 code=1 check=-67062
+SYS_PROBE_DONE
+EXP
+)"
+if [ "$out" = "$want" ]; then echo "MODERN_SYS_PASS"; else echo "MODERN_SYS_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi
+rm -rf "${TMPDIR:-/tmp}/dw_modern_sys"

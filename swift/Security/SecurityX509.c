@@ -265,3 +265,37 @@ void *SecKeyCopyExternalRepresentation(void *key, void *error) {
     return CFDataCreate(NULL, k->data, k->len);
 }
 unsigned long SecKeyGetTypeID(void) { return TID_KEY; }
+
+/* ---- code signing (minimal): SecStaticCodeCreateWithPath /
+   SecStaticCodeCheckValidity.  CreateWithPath succeeds for any non-null
+   path (opaque carrier); CheckValidity reports errSecCSUnsigned (-67062)
+   for an unsigned binary — the permissive no-signature error path. ---- */
+typedef struct DWSecCode { long retain; unsigned long typeID; int valid; } DWSecCode;
+#define TID_SECCODE 0x53434F44  /* 'SCOD' */
+
+int SecStaticCodeCreateWithPath(void *path, unsigned int flags, void **out) {
+    (void)flags;
+    if (out) *out = NULL;
+    if (!path) return -50;
+    DWSecCode *c = (DWSecCode *)calloc(1, sizeof(DWSecCode));
+    if (!c) return -108;
+    c->retain = 0; c->typeID = TID_SECCODE; c->valid = 0;
+    if (out) *out = c;
+    return 0;
+}
+int SecStaticCodeCreateWithPathAndAttributes(void *path, unsigned int flags, void *attrs, void **out) {
+    (void)attrs;
+    return SecStaticCodeCreateWithPath(path, flags, out);
+}
+int SecStaticCodeCheckValidity(void *code, unsigned int flags, void *requirement) {
+    (void)flags; (void)requirement;
+    if (!code) return -50;
+    DWSecCode *c = (DWSecCode *)code;
+    if (c->typeID != TID_SECCODE) return -50;
+    return c->valid ? 0 : -67062; /* errSecCSUnsigned */
+}
+int SecStaticCodeCheckValidityWithErrors(void *code, unsigned int flags, void *requirement, void *errors) {
+    (void)errors;
+    return SecStaticCodeCheckValidity(code, flags, requirement);
+}
+unsigned long SecStaticCodeGetTypeID(void) { return TID_SECCODE; }

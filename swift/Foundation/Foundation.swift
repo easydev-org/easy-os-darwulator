@@ -2900,7 +2900,11 @@ extension NSBundle {
     public var _rootPath: String {
         let stored = _nsbPaths[_nsbKey(self)] ?? "/"
         if stored != "/" { return stored }
-        let exe = dw_argv(0).map { String(cString: $0) } ?? ""
+        // App-bundle executable: the runner exports the guest executable path
+        // in DW_GUEST_EXE (argv[0] is the runner itself).
+        var exe = ""
+        if let g = dw_getenv_c("DW_GUEST_EXE") { exe = String(cString: g) }
+        if exe.isEmpty { exe = dw_argv(0).map { String(cString: $0) } ?? "" }
         if let r = exe.range(of: "/Contents/MacOS/") {
             return String(exe[..<r.lowerBound])
         }
