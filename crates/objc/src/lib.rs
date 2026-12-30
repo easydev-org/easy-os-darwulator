@@ -1004,7 +1004,7 @@ fn lookup_in_list(ml: *const MethodList, sel: *const u8) -> Option<usize> {
 
 // ---- class registry (populated from loaded images' __objc_classlist) -----
 
-const MAX_CLASSES: usize = 512;
+const MAX_CLASSES: usize = 8192;
 static mut CLASS_NAMES: [*const u8; MAX_CLASSES] = [core::ptr::null(); MAX_CLASSES];
 static mut CLASS_PTRS: [*const Class; MAX_CLASSES] = [core::ptr::null(); MAX_CLASSES];
 static mut CLASS_COUNT: usize = 0;
