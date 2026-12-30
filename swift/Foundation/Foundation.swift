@@ -211,6 +211,9 @@ public class NSString: NSObject {
             let p = UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque()).assumingMemoryBound(to: UInt8.self)
             return p.advanced(by: 16).withMemoryRebound(to: UnsafePointer<CChar>?.self, capacity: 1) { $0.pointee }
         }
+        // Guard: `cf` is an UnsafeRawPointer? that may hold a non-CF value if
+        // the object was constructed through an unusual ObjC/bridge path;
+        // CFStringGetCStringPtr returns NULL for those (we never force-unwrap).
         return CFStringGetCStringPtr(cf, 0x08000100)
     }
     @objc public func isEqual(_ other: UnsafeRawPointer?) -> Int32 {
@@ -10048,7 +10051,9 @@ extension String: _ObjectiveCBridgeable {
         return true
     }
     @_effects(readonly) public static func _unconditionallyBridgeFromObjectiveC(_ source: NSString?) -> String {
-        return source.map { String(cString: $0.utf8String!) } ?? ""
+        guard let source else { return "" }
+        guard let p = source.utf8String else { return "" }
+        return String(cString: p)
     }
 }
 extension Array: _ObjectiveCBridgeable {

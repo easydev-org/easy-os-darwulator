@@ -156,9 +156,13 @@ public func _dwLocValInterp2(_ i: LocalizationValue.StringInterpolation) -> Loca
     return LocalizationValue(stringInterpolation: i)
 }
 @_silgen_name("$sSS10FoundationE17LocalizationValueVMa")
-public func _dwLocValMa() -> Int { return 0 }
+public func _dwLocValMa() -> UnsafeRawPointer? {
+    // Type metadata accessor: callers read the metadata record's VWT (-0x8)
+    // and a field at +0x40, so return the real Swift metadata pointer.
+    return unsafeBitCast(LocalizationValue.self, to: UnsafeRawPointer.self)
+}
 @_silgen_name("$sSS10FoundationE17LocalizationValueVMn")
-public func _dwLocValMn() -> Int { return 0 }
+public func _dwLocValMn() -> UnsafeRawPointer? { return unsafeBitCast(LocalizationValue.self, to: UnsafeRawPointer.self) }
 
 // Apple-ABI String.localized(defaultValue:table:bundle:locale:comment:)
 @_silgen_name("$sSS10FoundationE9localized12defaultValue5table6bundle6locale7commentSSs12StaticStringV_SSAAE012LocalizationD0VSSSgSo8NSBundleCSgAA6LocaleVAISgtcfC")

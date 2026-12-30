@@ -15882,6 +15882,11 @@ public var NSApp: NSApplication! { fatalError() }
 public func NSApplicationMain(_ argc: Int32, _ argv: UnsafeMutablePointer<UnsafeMutablePointer<CChar>?>) -> Int32 {
     _ = (argc, argv)
     let app = NSApplication.sharedApplication()
+    // P1.0: wire the app delegate (class name *AppDelegate) and a default main
+    // menu when the app has none; NSApplication.run() then registers the app
+    // and calls the delegate's applicationDidFinishLaunching.
+    _ = _dwWireAppDelegate()
+    _dwInstallDefaultMenu()
     app.run()
     return 0
 }

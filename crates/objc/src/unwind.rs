@@ -1741,6 +1741,10 @@ pub fn init_constant_string() {
         (*cls).superclass = base;
         (*cls).cache = core::ptr::null_mut();
         (*cls).data = &(*cs).ro as *const crate::RawClassRO as *const u8;
+        // Register NSConstantString in the ObjC class registry so
+        // objc_getClass("NSConstantString") / objc_lookUpClass finds it (the
+        // literal-string checks in Foundation/AppKit go through isKindOf).
+        crate::dw_objc_register_class((*cs).name.as_ptr(), cls as *const crate::Class);
         (*meta).isa = meta;
         (*meta).superclass = base;
         (*meta).cache = core::ptr::null_mut();

@@ -876,3 +876,51 @@ extension NSView {
         return _wsDragDrop(Int32(point.x), Int32(point.y))
     }
 }
+
+// ---- P1.0: application startup assembly -------------------------------
+@_silgen_name("dw_objc_find_class_suffix") func _objcFindClassSuffix(_ suffix: UnsafePointer<CChar>?) -> UnsafeMutableRawPointer?
+@_silgen_name("dw_objc_alloc_init") func _objcAllocInit(_ cls: UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer?
+
+/// Instantiate the app's main application delegate (a class whose name ends
+/// with "AppDelegate") and install it on the shared application.  Real macOS
+/// does this from the main storyboard / NSPrincipalClass; we look the class up
+/// in the ObjC registry, alloc+init it, and assign `NSApplication.delegate`.
+public func _dwWireAppDelegate() -> Bool {
+    let app = NSApplication.sharedApplication()
+    if app.delegate != nil { return true }
+    guard let cls = "AppDelegate".withCString({ _objcFindClassSuffix($0) }) else { return false }
+    guard let raw = _objcAllocInit(cls) else { return false }
+    let obj = Unmanaged<AnyObject>.fromOpaque(UnsafeRawPointer(raw)).takeUnretainedValue()
+    app.delegate = (obj as? any NSApplicationDelegate)
+    return true
+}
+
+/// Build a default main menu (app menu + Edit/Window/Help) when the app has
+/// none (storyboard MainMenu.nib decoding is a later step).
+public func _dwInstallDefaultMenu() {
+    let app = NSApplication.sharedApplication()
+    if app.mainMenu != nil { return }
+    let main = NSMenu(title: "MainMenu")
+    let appItem = NSMenuItem()
+    let appMenu = NSMenu(title: app.appName)
+    appMenu.addItemWithTitle("About \(app.appName)", action: "orderFrontStandardAboutPanel:", keyEquivalent: "")
+    appMenu.addItem(NSMenuItem.separator())
+    appMenu.addItemWithTitle("Quit \(app.appName)", action: "terminate:", keyEquivalent: "q")
+    appItem.submenu = appMenu
+    main.addItem(appItem)
+    let editItem = NSMenuItem()
+    let editMenu = NSMenu(title: "Edit")
+    editMenu.addItemWithTitle("Cut", action: "cut:", keyEquivalent: "x")
+    editMenu.addItemWithTitle("Copy", action: "copy:", keyEquivalent: "c")
+    editMenu.addItemWithTitle("Paste", action: "paste:", keyEquivalent: "v")
+    editMenu.addItemWithTitle("Select All", action: "selectAll:", keyEquivalent: "a")
+    editItem.submenu = editMenu
+    main.addItem(editItem)
+    let winItem = NSMenuItem()
+    let winMenu = NSMenu(title: "Window")
+    winMenu.addItemWithTitle("Minimize", action: "performMiniaturize:", keyEquivalent: "m")
+    winMenu.addItemWithTitle("Zoom", action: "performZoom:", keyEquivalent: "")
+    winItem.submenu = winMenu
+    main.addItem(winItem)
+    app.setMainMenu(main)
+}

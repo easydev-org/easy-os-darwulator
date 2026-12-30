@@ -2414,6 +2414,7 @@ open class NSMenu: NSObject {
     public override init() { super.init() }
     public init(title: String) { self.title = title; super.init() }
     public func addItem(_ item: NSMenuItem) { items.append(item) }
+    @objc(addItemWithTitle:action:keyEquivalent:)
     public func addItemWithTitle(_ title: String, action: String?, keyEquivalent: String) -> NSMenuItem {
         let it = NSMenuItem(title: title, action: action, keyEquivalent: keyEquivalent)
         items.append(it)
@@ -2463,6 +2464,7 @@ open class NSMenuItem: NSObject {
     public var tag: Int = 0
     public var representedObject: AnyObject? = nil
     public override init() { super.init() }
+    @objc(initWithTitle:action:keyEquivalent:)
     public init(title: String, action: String?, keyEquivalent: String) {
         self.title = title; self.action = action; self.keyEquivalent = keyEquivalent
         super.init()
@@ -2471,6 +2473,9 @@ open class NSMenuItem: NSObject {
         let it = NSMenuItem()
         it.isSeparatorItem = true
         return it
+    }
+    @objc(separatorItem) public class func separatorItem() -> NSMenuItem {
+        return separator()
     }
     public func setSubmenu(_ m: NSMenu) { submenu = m }
     public func setState(_ s: Int) { state = s }

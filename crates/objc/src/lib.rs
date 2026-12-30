@@ -852,15 +852,23 @@ pub extern "C" fn objc_release(obj: *mut u8) {
 pub extern "C" fn dw_objc_isKindOf(obj: *const u8, name: *const u8) -> i32 {
     if obj.is_null() || name.is_null() { return 0; }
     unsafe {
-        let mut cls = *(obj as *const *const Class);
+        // obj may be a C string / Swift String buffer (ASCII) passed as an
+        // AnyObject-like pointer; only proceed when the isa looks like a
+        // mapped class pointer (>= 0x10000 and page-aligned-ish readable).
+        let raw_isa = *(obj as *const *const Class) as usize;
+        if raw_isa < 0x10000 || raw_isa > 0x0000_7fff_ffff_f000 { return 0; }
+        // Accessing a non-canonical/garbage address would SIGBUS; require the
+        // first word's class name pointer to look mapped as well.
+        let mut cls = class_ptr(raw_isa as *const Class);
         let mut depth = 0;
         let nb = cstr_bytes(name);
         while !cls.is_null() && depth < 32 {
+            if (cls as usize) < 0x10000 { break; }
             let n = cls_name(cls);
             if n.as_bytes() == nb { return 1; }
             let sc = (*cls).superclass;
             if sc.is_null() || sc == cls { break; }
-            cls = sc;
+            cls = class_ptr(sc);
             depth += 1;
         }
     }
@@ -1907,6 +1915,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_NSStringFromClass", NSStringFromClass as *const () as usize),
         ("dw_objc_register_class", dw_objc_register_class as *const () as usize),
         ("dw_objc_class_name_by_name", dw_objc_class_name_by_name as *const () as usize),
+        ("dw_objc_find_class_suffix", dw_objc_find_class_suffix as *const () as usize),
+        ("dw_objc_alloc_init", dw_objc_alloc_init as *const () as usize),
         ("dw_objc_msg0", dw_objc_msg0 as *const () as usize),
         ("dw_objc_isKindOf", dw_objc_isKindOf as *const () as usize),
         ("dw_objc_className", dw_objc_className as *const () as usize),
@@ -2082,3 +2092,45 @@ pub extern "C" fn dw_objc_call_all_loads() {
 #[no_mangle] pub extern "C" fn _objc_allocateClassPair(_superclass: *const Class, _name: *const u8, _extra: usize) -> *const Class { core::ptr::null() }
 #[no_mangle] pub extern "C" fn _objc_disposeClassPair(_c: *const Class) {}
 #[no_mangle] pub extern "C" fn _objc_registerClassPair(_c: *const Class) {}
+
+unsafe fn cstr_len(p: *const u8) -> usize { let mut n = 0usize; while *p.add(n) != 0 { n += 1; } n }
+
+/// Find a registered class whose name ends with `suffix` (e.g. "AppDelegate").
+/// Used by the AppKit startup path to instantiate the main application
+/// delegate when it is declared in the app's own binary.
+#[no_mangle]
+pub extern "C" fn dw_objc_find_class_suffix(suffix: *const u8) -> *const Class {
+    if suffix.is_null() { return core::ptr::null(); }
+    unsafe {
+        let n = cstr_len(suffix);
+        for i in 0..CLASS_COUNT {
+            let nm = CLASS_NAMES[i];
+            if nm.is_null() { continue; }
+            let cl = cstr_len(nm);
+            if cl >= n {
+                let tail = nm.add(cl - n);
+                let mut ok = true;
+                for k in 0..n { if *tail.add(k) != *suffix.add(k) { ok = false; break; } }
+                if ok { return CLASS_PTRS[i]; }
+            }
+        }
+    }
+    core::ptr::null()
+}
+
+/// Allocate an instance of `cls` and run its `init` (objc_allocWithZone +
+/// objc_msgSend(init)).  Returns the instance or NULL.
+#[no_mangle]
+pub extern "C" fn dw_objc_alloc_init(cls: *const Class) -> *mut u8 {
+    if cls.is_null() { return core::ptr::null_mut(); }
+    unsafe {
+        let obj = objc_allocWithZone(cls);
+        if obj.is_null() { return obj; }
+        let sel = b"init\0".as_ptr();
+        let isa = (*(obj as *const *const Class) as usize & !7usize) as *const Class;
+        let imp = dw_objc_lookup(isa, sel);
+        let f: extern "C" fn(*mut u8, *const u8) -> usize = core::mem::transmute(imp);
+        let r = f(obj, sel);
+        r as *mut u8
+    }
+}

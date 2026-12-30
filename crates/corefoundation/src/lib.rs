@@ -57,7 +57,15 @@ pub(crate) struct CfObj {
 
 pub(crate) unsafe fn obj_of<'a>(p: *const c_void) -> Option<&'a CfObj> {
     if p.is_null() { return None; }
-    Some(&*(p as *const CfObj))
+    // Defensive: callers occasionally pass a C string / Swift buffer instead
+    // of a CF object.  A real CfObj starts with { type_id: 1..=11, rc } so
+    // requiring the type_id in range filters those out instead of faulting.
+    let addr = p as usize;
+    if addr < 0x10000 || addr > 0x0000_7fff_ffff_f000 { return None; }
+    let o = &*(p as *const CfObj);
+    let t = o.hdr.type_id;
+    if !(1..=11).contains(&t) { return None; }
+    Some(o)
 }
 
 pub(crate) fn str_obj(utf8: Vec<u8>) -> *mut c_void {
@@ -93,8 +101,7 @@ fn is_cfobject(p: *const c_void) -> bool {
 
 #[no_mangle] pub extern "C" fn CFRelease(p: *const c_void) {
     if p.is_null() { return; }
-    let o = unsafe { obj_of(p).unwrap() };
-    if o.hdr.type_id == 0 { return; }
+    let Some(o) = (unsafe { obj_of(p) }) else { return; };
     if o.hdr.rc.fetch_sub(1, Ordering::AcqRel) == 1 {
         // Release children of containers before freeing.
         unsafe {
