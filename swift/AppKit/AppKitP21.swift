@@ -338,6 +338,12 @@ open class NSWorkspace: NSObject {
     /// NSAppleEventManager's kAEGetURL handler when one is registered.
     @discardableResult
     public func open(_ url: URL) -> Bool {
+        // `.webloc` (web location) files are property lists with a `URL`
+        // string; opening one opens the URL it points at (Apple's behaviour),
+        // including through NSAppleEventManager's kAEGetURL path.
+        if url.pathExtension.lowercased() == "webloc", let target = _dwReadWebloc(url) {
+            return open(target)
+        }
         _openedURLs.append(url)
         let scheme = url.scheme ?? "file"
         if scheme == "http" || scheme == "https" {

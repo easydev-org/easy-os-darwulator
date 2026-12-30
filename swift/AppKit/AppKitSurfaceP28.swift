@@ -2442,6 +2442,8 @@ public enum NSSharingCollaborationMode: Int, Hashable {
 }
 
 @objc(NSSharingService) open class NSSharingService: NSObject {
+    // P1.1: minimal headless sharing service; storage is a side table keyed
+    // by object address so the class layout stays ABI-compatible.
 }
 
 public protocol NSSharingServiceDelegate: NSObjectProtocol {
@@ -12568,23 +12570,36 @@ public extension NSSharingCollaborationMode {
     public init?(rawValue: Int) { fatalError() }
 }
 
+nonisolated(unsafe) private var _dwSharingMeta: [UInt: (title: String, handler: (() -> Void)?)] = [:]
+private func _dwSharingKey(_ s: NSSharingService) -> UInt {
+    UInt(bitPattern: UnsafeRawPointer(Unmanaged.passUnretained(s).toOpaque()))
+}
+
 public extension NSSharingService {
-    public var accountName: String? { get { fatalError() } }
-    public var alternateImage: NSImage? { get { fatalError() } }
-    public var attachmentFileURLs: [URL]? { get { fatalError() } }
-    public func canPerform(withItems items: [Any]?) -> Bool { fatalError() }
-    public var delegate: (NSSharingServiceDelegate)? { get { fatalError() } set { fatalError() } }
-    public var image: NSImage { get { fatalError() } }
-    public convenience init?(named serviceName: NSSharingService.Name) { fatalError() }
-    public convenience init(title: String, image: NSImage, alternateImage: NSImage?, handler block: @escaping () -> Void) { fatalError() }
-    public var menuItemTitle: String { get { fatalError() } set { fatalError() } }
-    public var messageBody: String? { get { fatalError() } }
-    public func perform(withItems items: [Any]) { fatalError() }
-    public var permanentLink: URL? { get { fatalError() } }
-    public var recipients: [String]? { get { fatalError() } set { fatalError() } }
-    public class func sharingServices(forItems items: [Any]) -> [NSSharingService] { fatalError() }
-    public var subject: String? { get { fatalError() } set { fatalError() } }
-    public var title: String { get { fatalError() } }
+    public var accountName: String? { get { nil } }
+    public var alternateImage: NSImage? { get { nil } }
+    public var attachmentFileURLs: [URL]? { get { nil } }
+    public func canPerform(withItems items: [Any]?) -> Bool { return true }
+    public var delegate: (NSSharingServiceDelegate)? { get { nil } set { } }
+    public var image: NSImage { get { NSImage() } }
+    public convenience init?(named serviceName: NSSharingService.Name) {
+        self.init()
+        _dwSharingMeta[_dwSharingKey(self)] = (serviceName.rawValue, nil)
+    }
+    public convenience init(title: String, image: NSImage, alternateImage: NSImage?, handler block: @escaping () -> Void) {
+        self.init()
+        _dwSharingMeta[_dwSharingKey(self)] = (title, block)
+    }
+    public var menuItemTitle: String { get { _dwSharingMeta[_dwSharingKey(self)]?.title ?? "" } set { _dwSharingMeta[_dwSharingKey(self)]?.title = newValue } }
+    public var messageBody: String? { get { nil } }
+    public func perform(withItems items: [Any]) {
+        if let h = _dwSharingMeta[_dwSharingKey(self)]?.handler { h() }
+    }
+    public var permanentLink: URL? { get { nil } }
+    public var recipients: [String]? { get { nil } set { } }
+    public class func sharingServices(forItems items: [Any]) -> [NSSharingService] { return [] }
+    public var subject: String? { get { nil } set { } }
+    public var title: String { get { _dwSharingMeta[_dwSharingKey(self)]?.title ?? "" } }
 }
 
 public extension NSSharingService.CloudKitOptions {
@@ -12596,26 +12611,26 @@ public extension NSSharingService.CloudKitOptions {
 }
 
 public extension NSSharingService.Name {
-    public static var addToAperture: NSSharingService.Name { fatalError() }
-    public static var addToIPhoto: NSSharingService.Name { fatalError() }
-    public static var addToSafariReadingList: NSSharingService.Name { fatalError() }
-    public static var cloudSharing: NSSharingService.Name { fatalError() }
-    public static var composeEmail: NSSharingService.Name { fatalError() }
-    public static var composeMessage: NSSharingService.Name { fatalError() }
-    public static var postImageOnFlickr: NSSharingService.Name { fatalError() }
-    public static var postOnFacebook: NSSharingService.Name { fatalError() }
-    public static var postOnLinkedIn: NSSharingService.Name { fatalError() }
-    public static var postOnSinaWeibo: NSSharingService.Name { fatalError() }
-    public static var postOnTencentWeibo: NSSharingService.Name { fatalError() }
-    public static var postOnTwitter: NSSharingService.Name { fatalError() }
-    public static var postVideoOnTudou: NSSharingService.Name { fatalError() }
-    public static var postVideoOnVimeo: NSSharingService.Name { fatalError() }
-    public static var postVideoOnYouku: NSSharingService.Name { fatalError() }
-    public static var sendViaAirDrop: NSSharingService.Name { fatalError() }
-    public static var useAsDesktopPicture: NSSharingService.Name { fatalError() }
-    public static var useAsFacebookProfileImage: NSSharingService.Name { fatalError() }
-    public static var useAsLinkedInProfileImage: NSSharingService.Name { fatalError() }
-    public static var useAsTwitterProfileImage: NSSharingService.Name { fatalError() }
+    public static var addToAperture: NSSharingService.Name { NSSharingService.Name("com.apple.share.Aperture.add") }
+    public static var addToIPhoto: NSSharingService.Name { NSSharingService.Name("com.apple.share.iPhoto.add") }
+    public static var addToSafariReadingList: NSSharingService.Name { NSSharingService.Name("com.apple.share.Safari.ReadingList") }
+    public static var cloudSharing: NSSharingService.Name { NSSharingService.Name("com.apple.CloudSharing") }
+    public static var composeEmail: NSSharingService.Name { NSSharingService.Name("com.apple.share.Mail.compose") }
+    public static var composeMessage: NSSharingService.Name { NSSharingService.Name("com.apple.share.Messages.compose") }
+    public static var postImageOnFlickr: NSSharingService.Name { NSSharingService.Name("com.apple.share.Flickr.post") }
+    public static var postOnFacebook: NSSharingService.Name { NSSharingService.Name("com.apple.share.Facebook.post") }
+    public static var postOnLinkedIn: NSSharingService.Name { NSSharingService.Name("com.apple.share.LinkedIn.post") }
+    public static var postOnSinaWeibo: NSSharingService.Name { NSSharingService.Name("com.apple.share.SinaWeibo.post") }
+    public static var postOnTencentWeibo: NSSharingService.Name { NSSharingService.Name("com.apple.share.TencentWeibo.post") }
+    public static var postOnTwitter: NSSharingService.Name { NSSharingService.Name("com.apple.share.Twitter.post") }
+    public static var postVideoOnTudou: NSSharingService.Name { NSSharingService.Name("com.apple.share.Tudou.video") }
+    public static var postVideoOnVimeo: NSSharingService.Name { NSSharingService.Name("com.apple.share.Vimeo.post") }
+    public static var postVideoOnYouku: NSSharingService.Name { NSSharingService.Name("com.apple.share.Youku.video") }
+    public static var sendViaAirDrop: NSSharingService.Name { NSSharingService.Name("com.apple.share.AirDrop.send") }
+    public static var useAsDesktopPicture: NSSharingService.Name { NSSharingService.Name("com.apple.share.DesktopPicture") }
+    public static var useAsFacebookProfileImage: NSSharingService.Name { NSSharingService.Name("com.apple.share.Facebook.setProfileImage") }
+    public static var useAsLinkedInProfileImage: NSSharingService.Name { NSSharingService.Name("com.apple.share.LinkedIn.setProfileImage") }
+    public static var useAsTwitterProfileImage: NSSharingService.Name { NSSharingService.Name("com.apple.share.Twitter.setProfileImage") }
 }
 
 public extension NSSharingService.SharingContentScope {

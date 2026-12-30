@@ -1700,18 +1700,34 @@ open class NSSavePanel: NSObject {
     }
     public func begin(_ completionHandler: @escaping (Int) -> Void) {
         self.sheetCompletion = completionHandler
-        completionHandler(1)
+        let r = self.runModal()
+        completionHandler(r)
     }
     public func beginSheetModal(for window: NSWindow?, completionHandler handler: @escaping (Int) -> Void) {
         self.beginSheetModalWindow = window
         self.sheetCompletion = handler
-        handler(1)
+        handler(self.runModal())
     }
-    public func runModal() -> Int {
-        if url == nil, let dir = directoryURL {
-            url = dir.appendingPathComponent(nameFieldStringValue.isEmpty ? "Untitled" : nameFieldStringValue)
+    /// Presents the panel through the window server dialog table: the panel
+    /// state (title / directory / name field) is published to winsrv, and a
+    /// scripted response (dw_ws_dialog_script, or dw_ws_dialog_pick /
+    /// dw_ws_dialog_cancel by a test harness) decides the outcome.  Without a
+    /// script the panel accepts its current name field, like before.
+    @objc public func runModal() -> Int {
+        let (resp, paths) = _dwRunPanelDialog(self, kind: 1)
+        if resp == 1 {
+            if let p = paths.first {
+                url = URL(fileURLWithPath: p)
+                nameFieldStringValue = URL(fileURLWithPath: p).lastPathComponent
+            } else if url == nil, let dir = directoryURL {
+                let u = dir.appendingPathComponent(nameFieldStringValue.isEmpty ? "Untitled" : nameFieldStringValue)
+                url = u
+            }
+        } else {
+            url = nil
         }
-        return _modalResponse
+        _modalResponse = resp
+        return resp
     }
     public func cancel(_ sender: AnyObject?) { _modalResponse = 0 }
     public func ok(_ sender: AnyObject?) { _modalResponse = 1 }
@@ -1735,14 +1751,24 @@ open class NSOpenPanel: NSSavePanel {
         let p = NSOpenPanel()
         return p
     }
-    public override func runModal() -> Int {
-        if urls.isEmpty, let u = url { urls = [u] }
-        if urls.isEmpty, let dir = directoryURL {
-            let u = dir.appendingPathComponent(nameFieldStringValue.isEmpty ? "Untitled" : nameFieldStringValue)
-            url = u
-            urls = [u]
+    @objc public override func runModal() -> Int {
+        let (resp, paths) = _dwRunPanelDialog(self, kind: 0)
+        if resp == 1 && !paths.isEmpty {
+            urls = paths.map { URL(fileURLWithPath: $0) }
+            url = urls.first
+        } else if resp == 1 {
+            if urls.isEmpty, let u = url { urls = [u] }
+            if urls.isEmpty, let dir = directoryURL {
+                let u = dir.appendingPathComponent(nameFieldStringValue.isEmpty ? "Untitled" : nameFieldStringValue)
+                url = u
+                urls = [u]
+            }
+        } else {
+            urls = []
+            url = nil
         }
-        return super.runModal()
+        _modalResponse = resp
+        return resp
     }
 }
 
@@ -1793,13 +1819,14 @@ open class NSStatusItem: NSObject {
         let b = NSStatusBarButton()
         b.title = ""
         self.button = b
+        _dwStatusItemRegister(self)
     }
-    public func setLength(_ l: CGFloat) { length = l }
-    public func setVisible(_ v: Bool) { visible = v }
+    public func setLength(_ l: CGFloat) { length = l; _dwStatusItemSync(self) }
+    public func setVisible(_ v: Bool) { visible = v; _dwStatusItemSync(self) }
     public func setEnabled(_ e: Bool) { isEnabled = e }
-    public func setMenu(_ m: NSMenu?) { menu = m }
+    public func setMenu(_ m: NSMenu?) { menu = m; _dwStatusItemSync(self) }
     public func setToolTip(_ t: String?) { toolTip = t }
-    public func setButton(_ b: NSStatusBarButton?) { button = b }
+    public func setButton(_ b: NSStatusBarButton?) { button = b; _dwStatusItemSync(self) }
     public func popUpMenu(_ menu: NSMenu) {}
     public func sendAction(on mask: Int) -> Int { return 1 }
 }
@@ -1986,7 +2013,20 @@ open class NSDocumentController: NSObject {
         documents.append(d)
         return d
     }
-    open func openDocument(_ sender: AnyObject?) {}
+    /// Opens a document: an existing file URL (or open-panel result) is read
+    /// into a new document of `documentClass` (kind/creator nil, i.e. any
+    /// readable file) and added to the document list.  With no URL, a
+    /// NSOpenPanel picks one first (runModal through the window server dialog
+    /// table, so the harness can script the choice).
+    open func openDocument(_ sender: AnyObject?) {
+        let panel = NSOpenPanel.openPanel()
+        panel.allowsMultipleSelection = false
+        panel.canChooseFiles = true
+        panel.canChooseDirectories = false
+        if panel.runModal() == 1, let u = panel.url {
+            _ = self.openDocument(withContentsOf: u, display: true)
+        }
+    }
     public func addDocument(_ d: NSDocument) { if !documents.contains(where: { $0 === d }) { documents.append(d) } }
     public func removeDocument(_ d: NSDocument) { documents.removeAll { $0 === d } }
     public func document(for url: URL) -> NSDocument? { return documents.first { $0.fileURL == url } }
@@ -2223,12 +2263,12 @@ extension NSStatusBar {
     @objc(statusItemWithLength:) public func statusItemWithLength(_ length: CGFloat) -> NSStatusItem { return statusItem(withLength: length) }
 }
 extension NSStatusItem {
-    @objc(setLength:) public func setLengthObjc(_ l: CGFloat) { length = l }
-    @objc(setVisible:) public func setVisibleObjc(_ v: Bool) { visible = v }
+    @objc(setLength:) public func setLengthObjc(_ l: CGFloat) { length = l; _dwStatusItemSync(self) }
+    @objc(setVisible:) public func setVisibleObjc(_ v: Bool) { visible = v; _dwStatusItemSync(self) }
     @objc(setEnabled:) public func setEnabledObjc(_ e: Bool) { isEnabled = e }
-    @objc(setMenu:) public func setMenuObjc(_ m: NSMenu?) { menu = m }
+    @objc(setMenu:) public func setMenuObjc(_ m: NSMenu?) { menu = m; _dwStatusItemSync(self) }
     @objc(setToolTip:) public func setToolTipObjc(_ t: String?) { toolTip = t }
-    @objc(setButton:) public func setButtonObjc(_ b: NSStatusBarButton?) { button = b }
+    @objc(setButton:) public func setButtonObjc(_ b: NSStatusBarButton?) { button = b; _dwStatusItemSync(self) }
     @objc(button) public func buttonValue() -> NSStatusBarButton? { return button }
     @objc(popUpMenu:) public func popUpMenuObjc(_ menu: NSMenu) {}
     @objc(sendActionOn:) public func sendActionObjc(on mask: Int) -> Int { return 1 }
@@ -2242,4 +2282,25 @@ extension NSStatusItem {
 }
 private extension NSStatusItem {
     var _dwKey: UInt { return UInt(bitPattern: UnsafeRawPointer(Unmanaged.passUnretained(self).toOpaque())) }
+}
+
+// P1.1: NSDocumentController.openDocument(withContentsOf:display:) kept in an
+// extension so the NSDocumentController class vtable / ABI stays unchanged
+// for prebuilt clients.
+extension NSDocumentController {
+    /// Open a specific file URL as a document; returns it (or nil when the
+    /// file cannot be read).
+    @discardableResult
+    public func openDocument(withContentsOf url: URL, display displayDocument: Bool) -> NSDocument? {
+        if let existing = document(for: url) { return existing }
+        let d: NSDocument = NSDocument()
+        d.fileURL = url
+        d.displayName = url.lastPathComponent
+        d.fileType = url.pathExtension
+        do { try d.read(from: url, ofType: url.pathExtension) } catch { return nil }
+        addDocument(d)
+        if !recentDocumentURLs.contains(url) { recentDocumentURLs.insert(url, at: 0) }
+        if displayDocument { d.makeWindowControllers(); d.showWindows() }
+        return d
+    }
 }

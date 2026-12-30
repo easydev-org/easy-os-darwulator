@@ -320,3 +320,46 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   （注意：`tests/abi/run.sh` 会重新生成 `tests/abi/symbolgraphs/*.json`，其相对 baseline 的差异来自
   基线未随本轮 AppKit/Foundation 更新；不要提交重生成的图，`git checkout 9f4208e -- tests/abi/symbolgraphs`
   并确认 `PHASE15_ABI_SURFACE_PASS`）。
+
+## P1.1 shell / dialogs / tray（第一切片）
+
+- **窗口服务器表**（`crates/libsystem/src/winsrv.rs`）：
+  - 对话框：`dw_ws_dialog_create(kind,title,dir,name,multi,allowsDirs,allowsFiles)`
+    （`kind` 0=open/1=save），`dw_ws_dialog_script(kind,action,path)` 预排响应（0=cancel，
+    1=pick 路径（多选用 `\n` 分隔），2=default accept），`dw_ws_dialog_pick(id,path)` /
+    `dw_ws_dialog_cancel(id)` 手动应答，`dw_ws_dialog_result(kind,buf,cap,&count)` 取回
+    response+路径，`dw_ws_dialog_pending()` / `dw_ws_dialog_count()`。
+  - 托盘：`dw_ws_status_register/update/remove/count/text/clear_menu/add_menu/click/
+    menu_open/menu_select/rect/hit`；`dw_ws_status_rect(screenW,id,out)` 给出按钮矩形
+    （out=[x,y,w,h,title_len,menu_open]），`dw_ws_status_hit(screenW,x)` 命中测试。
+  - 合成器：活动对话框绘制居中面板（标题栏、文件名输入框、OK/Cancel 按钮）；托盘按钮
+    绘制在菜单栏右端（`fill_rounded` + 标题块；菜单打开时底色加深）。
+- **AppKit**（`swift/AppKit/AppKitShellP11.swift` + `AppKitP18.swift` 的方法体修改）：
+  - `NSSavePanel.runModal` / `NSOpenPanel.runModal` 把面板状态发布到 winsrv 对话框表并
+    阻塞轮询 `dw_ws_dialog_pending()`（1ms `_dw_sleep_ns`，最多 2000 次），脚本命中后
+    同步 `url`/`urls`/`nameFieldStringValue`；无脚本时 fallback 接受 name field
+    （保持 p18 的 `savepanel=url=/tmp/out.txt` 行为）。`begin`/`beginSheetModal` 复用
+    `runModal`。
+  - `NSStatusItem` 创建时 `_dwStatusItemRegister`，`setLength/setVisible/setMenu/setButton`
+    及 @objc 版本调用 `_dwStatusItemSync`（同步 title/length/visible + 菜单项到
+    `dw_ws_status_*`）；`NSButton.title` 没有 didSet（改类布局会破坏 ABI），改由
+    `NSStatusBarButton` 扩展的 `@objc(setTitle:)` → `_dwButtonTitleChanged` 触发同步。
+  - `_dwStatusItemClick(item)`：`dw_ws_status_click` 打开菜单，无菜单时派发 target/action；
+    `_dwStatusItemSelectMenu(item, idx)`：菜单项选择 + 派发 action。
+  - `NSWorkspace.open`：`.webloc`（plist 的 `URL` 键，回退扫描 `<string>…</string>`）解析出
+    目标 URL 后递归 `open`，经 `NSAppleEventManager` kAEGetURL 交给处理器。`_dwReadWebloc`
+    放在 `extension NSWorkspace`（不能加到类本体，vtable 会变）。
+  - `NSDocumentController.openDocument(_:)`：脚本化 NSOpenPanel → `openDocument(withContentsOf:
+    display:)`（在 extension 里，读文件入 `NSDocument`、加入 documents/recent）→
+    `currentDocument().fileURL` 可用。
+  - `NSSharingService(named:)` / `perform(withItems:)` / `NSSharingService.Name.*`：
+    `fatalError` 改为 side-table 最小实现（title 返回 service name，`canPerform` true）。
+- **门禁**（`tests/modern/shell/run.sh`，`MODERN_SHELL_PASS`，`tests/modern/shell/probe.swift`
+  用 `tests/modern/build_swift.sh` 重编）：tray 注册/合成像素/点击/菜单选择/命中；
+  tray target/action；脚本化 open panel pick/cancel/多选；save panel pick；`.webloc` 打开
+  并触发 kAEGetURL handler；`NSDocumentController.openDocument` + `NSSharingService`。
+- **回归**：`run_all.sh` 101/101、`corpus_real` PASS、`host_gate` PASS、`tests/ui/run_p18.sh`
+  与 `run_p21.sh` 通过（`savepanel=url=/tmp/out.txt` 等保持）。
+- **坑**：给 Swift `@objc` 类本体加成员/存储属性观察者（didSet）会改变 vtable/布局，
+  导致预编译客户端（p21.swift.macho、modern shell probe）在测试结束后 SIGSEGV；新增
+  API 一律放 extension（AppKitP18 末尾、AppKitShellP11.swift），已存在的方法只改方法体。

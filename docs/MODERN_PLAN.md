@@ -107,6 +107,36 @@ alias/apple-events open-file (`NSAppleEventManager` minimal),
 **Acceptance**: `tests/modern/shell` probe (scripted open panel returns a
 path); tray entry rendered by winsrv; `.webloc`/URL open.
 
+**Status (done, P1.1 first slice)**: `tests/modern/shell/run.sh` →
+`MODERN_SHELL_PASS` covers:
+- `crates/libsystem/src/winsrv.rs` owns a dialog table (`dw_ws_dialog_create`,
+  `_script`, `_pick`, `_cancel`, `_result`, `_pending`, `_count`) and a tray
+  table (`dw_ws_status_register/_update/_remove/_count/_text/_clear_menu/`
+  `_add_menu/_click/_menu_open/_menu_select/_rect/_hit`); the compositor draws
+  the active dialog panel (title bar, name field, OK/Cancel) and the tray
+  buttons at the right edge of the menu bar.
+- `AppKitShellP11.swift`: `NSSavePanel.runModal` / `NSOpenPanel.runModal` build
+  the dialog from the panel (title/directory/name field/multi-select/
+  directory choice), block until scripted pick/cancel (`dw_ws_dialog_script`
+  or harness `dw_ws_dialog_pick`), and publish `url`/`urls`; `NSStatusItem`
+  registers on creation and syncs title/length/visibility/menu on
+  `setTitle:`/`setLength:`/`setMenu:`/… (`NSStatusBarButton.setTitle:` goes
+  through `_dwButtonTitleChanged`); `_dwStatusItemClick` /
+  `_dwStatusItemSelectMenu` drive tray clicks and menu tracking (dispatches
+  target/action or the menu item action).
+- `NSWorkspace.open` resolves `.webloc` property lists to their URL and
+  delivers it through `NSAppleEventManager` (kAEGetURL); the probe verifies the
+  handler receives `https://example.com/from-webloc`.
+- `NSDocumentController.openDocument(_:)` runs a scripted `NSOpenPanel` and
+  opens the picked file (`openDocument(withContentsOf:display:)` in an
+  extension to keep the vtable stable); `NSSharingService(named:)` /
+  `perform(withItems:)` / `NSSharingService.Name.*` degrade cleanly (side
+  table, no fatalError).
+- **Gotcha**: do not add members or stored-property observers (`didSet`) to
+  existing AppKit class bodies (NSWorkspace/NSButton/NSDocumentController/…):
+  it shifts the vtable/layout and prebuilt clients (p21, modern shell) crash
+  with SIGSEGV.  New API goes in `extension`s (AppKitP18 end / AppKitShellP11).
+
 ### P1.2 DPI / multi-monitor / display config (mirrors P3.5)
 
 Already have: `dw_ws_display_*`, `CGDisplayBounds/PixelsWide/High/

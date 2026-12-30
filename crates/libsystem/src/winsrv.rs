@@ -42,6 +42,33 @@ pub struct Win {
 }
 
 #[derive(Clone)]
+pub struct StatusItem {
+    pub id: u32,
+    pub title: String,
+    pub length: i32,
+    pub visible: bool,
+    pub menu_items: Vec<MenuItem>,
+    pub menu_open: bool,
+    pub clicked: bool,
+}
+
+#[derive(Clone)]
+pub struct Dialog {
+    pub id: u32,
+    pub kind: i32, // 0 = open, 1 = save
+    pub title: String,
+    pub message: String,
+    pub dir: String,
+    pub name: String,
+    pub selected: Vec<String>,
+    pub multi: bool,
+    pub allows_dirs: bool,
+    pub allows_files: bool,
+    pub response: i32, // 0 = cancel, 1 = OK
+    pub active: bool,
+}
+
+#[derive(Clone)]
 pub struct App {
     pub pid: i32,
     pub name: String,
@@ -86,6 +113,11 @@ pub struct State {
     pub apps: Vec<App>,
     pub menu_app: String,
     pub menus: Vec<MenuItem>,
+    pub status_items: Vec<StatusItem>,
+    pub dialogs: Vec<Dialog>,
+    pub next_status_id: u32,
+    pub next_dialog_id: u32,
+    pub dialog_scripts: Vec<(i32, i32, String)>, // (kind, action 0=cancel 1=pick 2=default, path)
     pub clipboard: Vec<ClipEntry>,
     pub clip_change: i32,
     pub next_id: u64,
@@ -115,6 +147,11 @@ fn st() -> &'static Mutex<State> {
             apps: Vec::new(),
             menu_app: "App".into(),
             menus: Vec::new(),
+            status_items: Vec::new(),
+            dialogs: Vec::new(),
+            next_status_id: 1,
+            next_dialog_id: 1,
+            dialog_scripts: Vec::new(),
             clipboard: Vec::new(),
             clip_change: 0,
             next_id: 1,
@@ -166,6 +203,11 @@ pub extern "C" fn dw_ws_reset() {
         s.windows.clear();
         s.apps.clear();
         s.menus.clear();
+        s.status_items.clear();
+        s.dialogs.clear();
+        s.next_status_id = 1;
+        s.next_dialog_id = 1;
+        s.dialog_scripts.clear();
         s.menu_app = "App".into();
         s.clipboard.clear();
         s.clip_change = 0;
@@ -1372,6 +1414,48 @@ pub extern "C" fn dw_ws_composite(out: *mut u8, out_len: usize, w: i32, h: i32) 
         let an = s.menu_app.chars().count() as i32;
         fill_rect(&mut buf, ww, hh, 10, mbh / 2 - 4, (an * 7).max(12), 8, 0.1, 0.1, 0.12, 0.95);
     }
+    // Tray (status item) buttons at the right end of the menu bar.
+    {
+        let mut sx = w - 8;
+        for it in &s.status_items {
+            if !it.visible { continue; }
+            let sw = it.length.max(16);
+            sx -= sw;
+            let (br, bg, bb) = if it.menu_open { (0.72, 0.76, 0.86) } else { (0.86, 0.86, 0.88) };
+            fill_rounded(&mut buf, ww, hh, sx, 2, sw, (mbh - 4).max(8), 4.0, br, bg, bb, 1.0);
+            let tl = it.title.chars().count() as i32;
+            if tl > 0 {
+                let tw = (tl * 7).min(sw - 6).max(1);
+                fill_rect(&mut buf, ww, hh, sx + (sw - tw) / 2, mbh / 2 - 4, tw, 8, 0.12, 0.12, 0.15, 0.95);
+            } else {
+                fill_rect(&mut buf, ww, hh, sx + sw / 2 - 5, mbh / 2 - 5, 10, 10, 0.15, 0.15, 0.18, 0.9);
+            }
+            sx -= 6;
+        }
+    }
+    // Active open/save dialog (centered sheet-like panel).
+    if let Some(dlg) = s.dialogs.iter().rev().find(|d| d.active) {
+        let dw = (w * 2 / 3).min(420).max(200);
+        let dh = (h / 3).min(180).max(96);
+        let dx = (w - dw) / 2;
+        let dy = (h - dh) / 2;
+        fill_rect(&mut buf, ww, hh, dx + 4, dy + 6, dw, dh, 0.0, 0.0, 0.0, 0.3);
+        fill_rounded(&mut buf, ww, hh, dx, dy, dw, dh, 10.0, 0.97, 0.97, 0.98, 1.0);
+        fill_rect(&mut buf, ww, hh, dx, dy, dw, 28, 0.90, 0.90, 0.92, 1.0);
+        let tl = dlg.title.chars().count() as i32;
+        if tl > 0 {
+            fill_rect(&mut buf, ww, hh, dx + 12, dy + 10, (tl * 7).min(dw - 24), 8, 0.15, 0.15, 0.2, 0.95);
+        }
+        // File-name field.
+        fill_rounded(&mut buf, ww, hh, dx + 12, dy + dh - 46, dw - 24, 22, 4.0, 1.0, 1.0, 1.0, 1.0);
+        let nl = dlg.name.chars().count() as i32;
+        if nl > 0 {
+            fill_rect(&mut buf, ww, hh, dx + 18, dy + dh - 39, (nl * 7).min(dw - 48), 8, 0.15, 0.15, 0.2, 0.9);
+        }
+        // OK (blue) and Cancel buttons.
+        fill_rounded(&mut buf, ww, hh, dx + dw - 76, dy + dh - 20, 28, 12, 3.0, 0.2, 0.45, 0.95, 1.0);
+        fill_rounded(&mut buf, ww, hh, dx + dw - 40, dy + dh - 20, 28, 12, 3.0, 0.8, 0.8, 0.82, 1.0);
+    }
     // Cursor arrow (small white triangle-ish block).
     {
         let cx = s.cursor.0;
@@ -1424,6 +1508,383 @@ pub extern "C" fn dw_ws_title_bar_height() -> i32 {
 #[no_mangle]
 pub extern "C" fn dw_ws_dock_height() -> i32 {
     st().lock().map(|s| s.dock_h).unwrap_or(28)
+}
+
+// ---- open/save dialogs (NSOpenPanel / NSSavePanel controllers) ----
+//
+// The window server owns the modal dialog state so scripts / tests can drive
+// it (dw_ws_dialog_pick / dw_ws_dialog_cancel) while the app sits in
+// runModal().  A dialog is created with its kind (0 = open, 1 = save), title
+// and starting directory / name; pick commits a selection and returns 1,
+// cancel returns 0.
+
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_dialog_create(kind: i32, title: *const u8, dir: *const u8, name: *const u8, multi: i32, allows_dirs: i32, allows_files: i32) -> u32 {
+    if let Ok(mut s) = st().lock() {
+        let id = s.next_dialog_id;
+        s.next_dialog_id += 1;
+        let mut selected = Vec::new();
+        let nm = cstr(name);
+        let dr = cstr(dir);
+        if !nm.is_empty() && kind == 1 {
+            selected.push(join_path(&dr, &nm));
+        }
+        let mut dlg = Dialog {
+            id,
+            kind,
+            title: cstr(title),
+            message: String::new(),
+            dir: dr,
+            name: nm,
+            selected,
+            multi: multi != 0,
+            allows_dirs: allows_dirs != 0,
+            allows_files: allows_files != 0,
+            response: 0,
+            active: true,
+        };
+        // Apply a scripted response for this dialog kind, when present.
+        if let Some(pos) = s.dialog_scripts.iter().position(|(k, _, _)| *k == kind) {
+            let (_, action, path) = s.dialog_scripts.remove(pos);
+            match action {
+                0 => {
+                    dlg.response = 0;
+                    dlg.active = false;
+                }
+                1 => {
+                    let mut picks: Vec<String> = path.split('\n').filter(|x| !x.is_empty()).map(|x| x.to_string()).collect();
+                    if picks.is_empty() {
+                        if dlg.kind == 1 {
+                            let n: String = if dlg.name.is_empty() { "Untitled".to_string() } else { dlg.name.clone() };
+                            picks.push(join_path(&dlg.dir, &n));
+                        } else {
+                            picks = dlg.selected.clone();
+                            if picks.is_empty() && !dlg.name.is_empty() {
+                                picks.push(join_path(&dlg.dir, &dlg.name));
+                            }
+                        }
+                    }
+                    if !dlg.multi { picks.truncate(1); }
+                    if !picks.is_empty() {
+                        dlg.selected = picks;
+                        if dlg.kind == 1 {
+                            if let Some(first) = dlg.selected.first().cloned() {
+                                if let Some(p) = first.rfind('/') {
+                                    dlg.dir = first[..p].to_string();
+                                    dlg.name = first[p + 1..].to_string();
+                                } else {
+                                    dlg.name = first;
+                                }
+                            }
+                        }
+                        dlg.response = 1;
+                    }
+                    dlg.active = false;
+                }
+                _ => {
+                    // default accept: open panels without a selection pick
+                    // the current name field when set.
+                    if dlg.kind == 0 && dlg.selected.is_empty() && !dlg.name.is_empty() {
+                        dlg.selected.push(join_path(&dlg.dir, &dlg.name));
+                    }
+                    dlg.response = 1;
+                    dlg.active = false;
+                }
+            }
+        }
+        s.dialogs.push(dlg);
+        return id;
+    }
+    0
+}
+
+fn join_path(dir: &str, name: &str) -> String {
+    if name.starts_with('/') || dir.is_empty() {
+        return name.to_string();
+    }
+    if dir.ends_with('/') {
+        format!("{}{}", dir, name)
+    } else {
+        format!("{}/{}", dir, name)
+    }
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_dialog_update(id: u32, title: *const u8, dir: *const u8, name: *const u8) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        if let Some(d) = s.dialogs.iter_mut().find(|d| d.id == id) {
+            if !title.is_null() { d.title = cstr(title); }
+            if !dir.is_null() { d.dir = cstr(dir); }
+            if !name.is_null() { d.name = cstr(name); }
+            return 0;
+        }
+    }
+    -1
+}
+
+#[no_mangle]
+pub extern "C" fn dw_ws_dialog_count() -> i32 {
+    st().lock().map(|s| s.dialogs.iter().filter(|d| d.active).count() as i32).unwrap_or(0)
+}
+
+/// Scripted "user picks a path" on dialog `id`.  `path` may be empty to accept
+/// the current name field (save panels) or the first selected item; `path` can
+/// contain multiple newline-separated paths for multi-select open panels.
+/// Returns 1 when the dialog accepted the pick (response = 1).
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_dialog_pick(id: u32, path: *const u8) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        if let Some(d) = s.dialogs.iter_mut().find(|d| d.id == id) {
+            let p = cstr(path);
+            let mut picks: Vec<String> = p.split('\n').filter(|x| !x.is_empty()).map(|x| x.to_string()).collect();
+            if picks.is_empty() {
+                if d.kind == 1 {
+                    let n: String = if d.name.is_empty() { "Untitled".to_string() } else { d.name.clone() };
+                    picks.push(join_path(&d.dir, &n));
+                } else {
+                    picks = d.selected.clone();
+                }
+            }
+            if !d.multi { picks.truncate(1); }
+            if !picks.is_empty() {
+                d.selected = picks;
+                if d.kind == 1 {
+                    if let Some(first) = d.selected.first().cloned() {
+                        if let Some(pos) = first.rfind('/') {
+                            d.dir = first[..pos].to_string();
+                            d.name = first[pos + 1..].to_string();
+                        } else {
+                            d.name = first;
+                        }
+                    }
+                }
+                d.response = 1;
+                d.active = false;
+                return 1;
+            }
+        }
+    }
+    0
+}
+
+#[no_mangle]
+pub extern "C" fn dw_ws_dialog_cancel(id: u32) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        if let Some(d) = s.dialogs.iter_mut().find(|d| d.id == id) {
+            d.response = 0;
+            d.active = false;
+            return 0;
+        }
+    }
+    -1
+}
+
+/// Queue a scripted response for the next dialog of `kind`: action 0 =
+/// cancel, 1 = pick `path` (newline separated for multi-select open), 2 =
+/// default accept.
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_dialog_script(kind: i32, action: i32, path: *const u8) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        s.dialog_scripts.push((kind, action, cstr(path)));
+        return 0;
+    }
+    -1
+}
+
+/// Id of the active (unanswered) dialog, or 0.
+#[no_mangle]
+pub extern "C" fn dw_ws_dialog_pending() -> u32 {
+    st().lock().map(|s| s.dialogs.iter().rev().find(|d| d.active).map(|d| d.id).unwrap_or(0)).unwrap_or(0)
+}
+
+/// Result of the last finished dialog of `kind` (0 open / 1 save).
+/// out = [response]; returns the number of selected paths; the paths are
+/// fetched with dw_ws_dialog_result_path(i, buf, cap).
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_dialog_result(kind: i32, out_paths: *mut u8, paths_cap: usize, out_count: *mut i32) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        if let Some(d) = s.dialogs.iter().rev().find(|d| d.kind == kind) {
+            let joined = d.selected.join("\n");
+            if !out_paths.is_null() {
+                let n = joined.len().min(paths_cap);
+                std::ptr::copy_nonoverlapping(joined.as_ptr(), out_paths, n);
+                if n < paths_cap { *out_paths.add(n) = 0; }
+            }
+            if !out_count.is_null() { *out_count = d.selected.len() as i32; }
+            return d.response;
+        }
+    }
+    if !out_count.is_null() { *out_count = 0; }
+    0
+}
+
+// ---- status bar / tray items (NSStatusItem) ----
+
+/// Register (or update) a status item.  `id == 0` creates a new one and
+/// returns its id.  `menu_items` is handled via dw_ws_status_set_menu.
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_status_register(title: *const u8, length: i32, visible: i32) -> u32 {
+    if let Ok(mut s) = st().lock() {
+        let id = s.next_status_id;
+        s.next_status_id += 1;
+        s.status_items.push(StatusItem {
+            id,
+            title: cstr(title),
+            length,
+            visible: visible != 0,
+            menu_items: Vec::new(),
+            menu_open: false,
+            clicked: false,
+        });
+        return id;
+    }
+    0
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_status_update(id: u32, title: *const u8, length: i32, visible: i32) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        if let Some(it) = s.status_items.iter_mut().find(|x| x.id == id) {
+            if !title.is_null() { it.title = cstr(title); }
+            if length >= 0 { it.length = length; }
+            it.visible = visible != 0;
+            return 0;
+        }
+    }
+    -1
+}
+
+#[no_mangle]
+pub extern "C" fn dw_ws_status_remove(id: u32) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        let before = s.status_items.len();
+        s.status_items.retain(|x| x.id != id);
+        return if s.status_items.len() != before { 0 } else { -1 };
+    }
+    -1
+}
+
+#[no_mangle]
+pub extern "C" fn dw_ws_status_count() -> i32 {
+    st().lock().map(|s| s.status_items.iter().filter(|x| x.visible).count() as i32).unwrap_or(0)
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_status_text(id: u32, buf: *mut u8, cap: usize) -> i32 {
+    if let Ok(s) = st().lock() {
+        if let Some(it) = s.status_items.iter().find(|x| x.id == id) {
+            return copy_out(buf, cap, it.title.as_bytes());
+        }
+    }
+    -1
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_status_clear_menu(id: u32) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        if let Some(it) = s.status_items.iter_mut().find(|x| x.id == id) {
+            it.menu_items.clear();
+            return 0;
+        }
+    }
+    -1
+}
+
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_status_add_menu(id: u32, title: *const u8, action: *const u8, key: *const u8, flags: i32) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        if let Some(it) = s.status_items.iter_mut().find(|x| x.id == id) {
+            let sep = flags & 1 != 0;
+            it.menu_items.push(MenuItem {
+                title: if sep { String::new() } else { cstr(title) },
+                action: cstr(action),
+                key: cstr(key),
+                enabled: flags & 2 == 0,
+                separator: sep,
+                checked: flags & 4 != 0,
+                submenu: None,
+            });
+            return (it.menu_items.len() - 1) as i32;
+        }
+    }
+    -1
+}
+
+/// The tray button was clicked: opens the item's menu (if any) and returns
+/// 1.  When the item has no menu, marks `clicked` so the app can dispatch its
+/// action.
+#[no_mangle]
+pub extern "C" fn dw_ws_status_click(id: u32) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        if let Some(it) = s.status_items.iter_mut().find(|x| x.id == id) {
+            it.clicked = true;
+            if !it.menu_items.is_empty() { it.menu_open = true; }
+            return 1;
+        }
+    }
+    0
+}
+
+#[no_mangle]
+pub extern "C" fn dw_ws_status_menu_open(id: u32) -> i32 {
+    st().lock().map(|s| s.status_items.iter().find(|x| x.id == id).map(|x| if x.menu_open { 1 } else { 0 }).unwrap_or(-1)).unwrap_or(-1)
+}
+
+/// Simulate selecting tray menu item `idx` of status item `id`.  Returns 1
+/// when the item is enabled and not a separator; closes the menu either way.
+#[no_mangle]
+pub extern "C" fn dw_ws_status_menu_select(id: u32, idx: i32) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        if let Some(it) = s.status_items.iter_mut().find(|x| x.id == id) {
+            it.menu_open = false;
+            if idx < 0 || idx as usize >= it.menu_items.len() { return 0; }
+            let m = &mut it.menu_items[idx as usize];
+            if m.separator || !m.enabled { return 0; }
+            if !m.action.is_empty() && m.key.is_empty() { m.checked = !m.checked; }
+            return 1;
+        }
+    }
+    0
+}
+
+/// Compose the tray: returns the screen-x of the status item's button (tray
+/// buttons sit at the right end of the menu bar; the first item is the app
+/// name block, the rest are status items).  out = [x, y, w, h, title_len].
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_status_rect(screen_w: i32, id: u32, out: *mut i64) -> i32 {
+    if out.is_null() { return -1; }
+    let s = match st().lock() { Ok(s) => s, Err(_) => return -1 };
+    let mut x = screen_w - 8;
+    for it in s.status_items.iter().filter(|x| x.visible) {
+        let w = it.length.max(16);
+        x -= w;
+        if it.id == id {
+            *out.add(0) = x as i64;
+            *out.add(1) = (s.menubar_h / 2 - 8) as i64;
+            *out.add(2) = w as i64;
+            *out.add(3) = 16;
+            *out.add(4) = it.title.chars().count() as i64;
+            *out.add(5) = if it.menu_open { 1 } else { 0 };
+            return 0;
+        }
+        x -= 6;
+    }
+    -1
+}
+
+/// Find the visible status item under a menu-bar click at screen x; returns
+/// its id or 0.
+#[no_mangle]
+pub extern "C" fn dw_ws_status_hit(screen_w: i32, x: i32) -> u32 {
+    let s = match st().lock() { Ok(s) => s, Err(_) => return 0 };
+    let mut cx = screen_w - 8;
+    for it in s.status_items.iter().filter(|x| x.visible) {
+        let w = it.length.max(16);
+        cx -= w;
+        if x >= cx && x < cx + w { return it.id; }
+        cx -= 6;
+    }
+    0
 }
 
 pub fn symbol_table() -> Vec<(&'static str, usize)> {
@@ -1488,5 +1949,25 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_ws_menu_bar_height", dw_ws_menu_bar_height as *const () as usize),
         ("dw_ws_title_bar_height", dw_ws_title_bar_height as *const () as usize),
         ("dw_ws_dock_height", dw_ws_dock_height as *const () as usize),
+        ("dw_ws_dialog_create", dw_ws_dialog_create as *const () as usize),
+        ("dw_ws_dialog_update", dw_ws_dialog_update as *const () as usize),
+        ("dw_ws_dialog_count", dw_ws_dialog_count as *const () as usize),
+        ("dw_ws_dialog_pick", dw_ws_dialog_pick as *const () as usize),
+        ("dw_ws_dialog_cancel", dw_ws_dialog_cancel as *const () as usize),
+        ("dw_ws_dialog_result", dw_ws_dialog_result as *const () as usize),
+        ("dw_ws_dialog_script", dw_ws_dialog_script as *const () as usize),
+        ("dw_ws_dialog_pending", dw_ws_dialog_pending as *const () as usize),
+        ("dw_ws_status_register", dw_ws_status_register as *const () as usize),
+        ("dw_ws_status_update", dw_ws_status_update as *const () as usize),
+        ("dw_ws_status_remove", dw_ws_status_remove as *const () as usize),
+        ("dw_ws_status_count", dw_ws_status_count as *const () as usize),
+        ("dw_ws_status_text", dw_ws_status_text as *const () as usize),
+        ("dw_ws_status_clear_menu", dw_ws_status_clear_menu as *const () as usize),
+        ("dw_ws_status_add_menu", dw_ws_status_add_menu as *const () as usize),
+        ("dw_ws_status_click", dw_ws_status_click as *const () as usize),
+        ("dw_ws_status_menu_open", dw_ws_status_menu_open as *const () as usize),
+        ("dw_ws_status_menu_select", dw_ws_status_menu_select as *const () as usize),
+        ("dw_ws_status_rect", dw_ws_status_rect as *const () as usize),
+        ("dw_ws_status_hit", dw_ws_status_hit as *const () as usize),
     ]
 }
