@@ -118,4 +118,8 @@ check ya-version "$(timeout 10 $RT "$HERE/bin/ya" --version 2>/dev/null | grep -
 check xh-version "$(timeout 10 $RT "$HERE/bin/xh" --version 2>/dev/null | head -1)" "xh 0.26.3"
 check xh-help "$(timeout 10 $RT "$HERE/bin/xh" --help 2>/dev/null | grep -c 'sending HTTP requests')" "1"
 
+# ---- seventh wave: zellij 0.46.2 (large Rust TUI; OpenGL/CloudKit/libcurl stubs) ----
+check zellij-version "$(timeout 10 $RT "$HERE/bin/zellij" --version 2>/dev/null | grep -c 'zellij 0.46.2')" "1"
+check zellij-help "$(timeout 10 $RT "$HERE/bin/zellij" --help 2>/dev/null | grep -c 'A terminal workspace')" "1"
+
 if [ "$fail" = 0 ]; then echo "CORPUS_REAL_PASS"; else echo "CORPUS_REAL_FAIL"; exit 1; fi

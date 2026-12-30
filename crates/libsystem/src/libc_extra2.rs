@@ -593,6 +593,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_setitimer", _setitimer as *const () as usize),
         ("_sigwait", _sigwait as *const () as usize),
         ("_mach_vm_region", _mach_vm_region as *const () as usize),
+        ("_vm_page_size", vm_page_size_addr as *const () as usize),
         ("_proc_regionfilename", _proc_regionfilename as *const () as usize),
         ("_getpgid", _getpgid as *const () as usize),
         ("_mkfifo", _mkfifo as *const () as usize),
@@ -848,6 +849,8 @@ static mut IMG_COUNT: usize = 0;
     let _ = (set, sig);
     -1
 }
+#[no_mangle] pub static mut _vm_page_size: u32 = 4096;
+pub fn vm_page_size_addr() -> *mut u32 { unsafe { &raw mut _vm_page_size } }
 #[no_mangle] pub unsafe extern "C" fn _mach_vm_region(_task: u32, _addr: *mut u64, _size: *mut u64, _flavor: i32, _info: *mut u8, _icnt: *mut u32, _obj: *mut u32) -> i32 { 1 }
 #[no_mangle] pub unsafe extern "C" fn _proc_regionfilename(_pid: i32, _addr: u64, buf: *mut u8, sz: u32) -> i32 {
     if !buf.is_null() && sz > 0 { *buf = 0; }

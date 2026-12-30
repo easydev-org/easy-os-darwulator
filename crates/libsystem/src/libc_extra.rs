@@ -1416,3 +1416,81 @@ pub static mut FL_swiftCoreData: u8 = 0;
 #[no_mangle] pub extern "C" fn _atan(x: f64) -> f64 { x.atan() }
 #[no_mangle] pub extern "C" fn _asin(x: f64) -> f64 { x.asin() }
 #[no_mangle] pub extern "C" fn _acos(x: f64) -> f64 { x.acos() }
+
+#[no_mangle] pub unsafe extern "C" fn ___sincosf_stret(theta: f32, s: *mut f32, c: *mut f32) {
+    if !s.is_null() { *s = darwulator_hostsys::host().math_sin(theta as f64) as f32; }
+    if !c.is_null() { *c = darwulator_hostsys::host().math_cos(theta as f64) as f32; }
+}
+
+// fortified/checked string helpers (Darwin libSystem exports these; Rust's cc
+// crate forwards to __strlcat_chk/__strlcpy_chk/etc.)
+#[no_mangle] pub unsafe extern "C" fn ___strlcat_chk(dst: *mut u8, src: *const u8, dstsize: usize, _dstlen: usize) -> usize {
+    let mut dlen = 0usize; while dlen < dstsize && *dst.add(dlen) != 0 { dlen += 1; }
+    if dlen == dstsize { return dstsize + { let mut n = 0usize; while *src.add(n) != 0 { n += 1; } n }; }
+    let mut i = 0usize; while dstsize > dlen + 1 && *src.add(i) != 0 { *dst.add(dlen) = *src.add(i); dlen += 1; i += 1; }
+    *dst.add(dlen) = 0;
+    dlen + { let mut n = 0usize; while *src.add(i + n) != 0 { n += 1; } n }
+}
+#[no_mangle] pub unsafe extern "C" fn ___strlcpy_chk(dst: *mut u8, src: *const u8, dstsize: usize, _srcsize: usize) -> usize {
+    let mut n = 0usize; while *src.add(n) != 0 { n += 1; }
+    if dstsize > 0 {
+        let cpy = n.min(dstsize - 1);
+        core::ptr::copy_nonoverlapping(src, dst, cpy);
+        *dst.add(cpy) = 0;
+    }
+    n
+}
+
+#[no_mangle] pub extern "C" fn _acosf(x: f32) -> f32 { x.acos() }
+#[no_mangle] pub extern "C" fn _asinf(x: f32) -> f32 { x.asin() }
+#[no_mangle] pub extern "C" fn _atanf(x: f32) -> f32 { x.atan() }
+#[no_mangle] pub extern "C" fn _atan2f(y: f32, x: f32) -> f32 { y.atan2(x) }
+#[no_mangle] pub extern "C" fn _hypotf(x: f32, y: f32) -> f32 { (x * x + y * y).sqrt() }
+#[no_mangle] pub extern "C" fn _sinhf(x: f32) -> f32 { (x.exp() - (-x).exp()) / 2.0 }
+#[no_mangle] pub extern "C" fn _coshf(x: f32) -> f32 { (x.exp() + (-x).exp()) / 2.0 }
+
+// macOS filesystem control (clonefile/fcntl); zellij/tokio uses F_PREALLOCATE/GETPATH.
+#[no_mangle] pub unsafe extern "C" fn _fsctl(_fd: i32, _req: u64, _data: *mut u8, _flags: u32) -> i32 { -1 }
+
+#[no_mangle] pub unsafe extern "C" fn _fstatfs(_fd: i32, _buf: *mut u8) -> i32 { -1 }
+#[export_name = "_fstatfs$INODE64"]
+pub unsafe extern "C" fn _fstatfs_inode64(_fd: i32, _buf: *mut u8) -> i32 { -1 }
+
+#[no_mangle] pub unsafe extern "C" fn _futimes(_fd: i32, _times: *const c_void) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _tcdrain(_fd: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _tcflush(_fd: i32, _q: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _tcgetpgrp(_fd: i32) -> i32 { 1 }
+
+#[no_mangle] pub unsafe extern "C" fn _getgrnam(_name: *const u8) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn _gethostuuid(_buf: *mut u8, _ts: *const c_void) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _host_processor_info(_host: u32, _flavor: i32, _cnt: *mut u32, _info: *mut *mut u8, _oic: *mut u32) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _login_tty(_fd: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _openpty(_am: *mut i32, _as_: *mut i32, _name: *mut u8, _t: *const u8, _w: *const u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _malloc_create_zone(_start: usize, _flags: u32) -> *mut u8 { 1 as *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn _malloc_set_zone_name(_zone: *mut u8, _name: *const u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _malloc_zone_free(_zone: *mut u8, _p: *mut u8) { darwulator_hostsys::host().heap_free(_p); }
+#[no_mangle] pub unsafe extern "C" fn _malloc_zone_malloc(_zone: *mut u8, size: usize) -> *mut u8 { darwulator_hostsys::host().heap_alloc(size) }
+#[no_mangle] pub unsafe extern "C" fn _malloc_zone_realloc(_zone: *mut u8, _p: *mut u8, size: usize) -> *mut u8 { darwulator_hostsys::host().heap_realloc(_p, size) }
+#[no_mangle] pub extern "C" fn _random() -> i64 { 1 }
+#[no_mangle] pub extern "C" fn _srandomdev() -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _strcspn(s: *const u8, rej: *const u8) -> usize {
+    let mut i = 0usize;
+    while *s.add(i) != 0 {
+        let c = *s.add(i);
+        let mut j = 0usize;
+        loop {
+            let r = *rej.add(j);
+            if r == 0 { break; }
+            if r == c { return i; }
+            j += 1;
+        }
+        i += 1;
+    }
+    i
+}
+#[no_mangle] pub unsafe extern "C" fn _symlinkat(target: *const u8, dirfd: i32, linkpath: *const u8) -> i32 {
+    (target, dirfd, linkpath); -1
+}
+#[no_mangle] pub unsafe extern "C" fn _setattrlist(_p: *const u8, _a: *mut u8, _v: *mut u8, _l: usize, _o: u32) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _proc_listallpids(_buf: *mut i32, _n: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _proc_pidpath(_pid: i32, _buf: *mut u8, _size: u32) -> i32 { 0 }

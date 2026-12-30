@@ -152,3 +152,13 @@ __attribute__((constructor)) static void dw_foundation_stub_classes_init(void) {
     NSMapTable = stub_class("NSMapTable"); NSMapTable_meta = stub_meta_of(20);
     NSLayoutDimension = stub_class("NSLayoutDimension"); NSLayoutDimension_meta = stub_meta_of(21);
 }
+
+// ---- Additional AppKit/Foundation string constants (zellij/AppKit apps) ----
+void *NSFilenamesPboardType;
+void *NSPasteboardTypeString;
+void *NSViewFrameDidChangeNotification;
+__attribute__((constructor)) static void dw_foundation_constants_init2(void) {
+    NSFilenamesPboardType = mk("NSFilenamesPboardType");
+    NSPasteboardTypeString = mk("public.utf8-plain-text");
+    NSViewFrameDidChangeNotification = mk("NSViewFrameDidChangeNotification");
+}

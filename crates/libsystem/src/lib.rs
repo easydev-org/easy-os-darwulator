@@ -273,6 +273,8 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         libc_extra::_log10 => "_log10", libc_extra::_log10f => "_log10f", libc_extra::_log10l => "_log10l", libc_extra::_ceill => "_ceill", libc_extra::_floorl => "_floorl",
         libc_extra::_truncl => "_truncl", libc_extra::_roundl => "_roundl", libc_extra::_nearbyintl => "_nearbyintl", libc_extra::_rintl => "_rintl",
         libc_extra::_fmod => "_fmod",
+        libc_extra::_acosf => "_acosf", libc_extra::_asinf => "_asinf", libc_extra::_atanf => "_atanf", libc_extra::_atan2f => "_atan2f",
+        libc_extra::_hypotf => "_hypotf", libc_extra::_sinhf => "_sinhf", libc_extra::_coshf => "_coshf",
         libc_extra::_atan => "_atan", libc_extra::_asin => "_asin", libc_extra::_acos => "_acos", libc_extra::_atan2 => "_atan2",
         libc_extra::_round => "_round", libc_extra::_fmodf => "_fmodf", libc_extra::_fmodl => "_fmodl", libc_extra::_remainder => "_remainder",
         libc_extra::_remainderf => "_remainderf", libc_extra::_remainderl => "_remainderl",
@@ -353,16 +355,44 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("_os_log_type_enabled", libc_extra::_os_log_type_enabled as *const () as usize));
     t.push(("_arc4random_uniform", libc_extra::_arc4random_uniform as *const () as usize));
     t.push(("_pthread_atfork", libc_extra::_pthread_atfork as *const () as usize));
+    t.push(("_fsctl", libc_extra::_fsctl as *const () as usize));
     t.push(("_getxattr", libc_extra::_getxattr as *const () as usize));
     t.push(("_removexattr", libc_extra::_removexattr as *const () as usize));
     t.push(("_mkdtemp", libc_extra::_mkdtemp as *const () as usize));
     t.push(("_statfs", libc_extra::_statfs as *const () as usize));
     t.push(("_statfs$INODE64", libc_extra::_statfs_inode64 as *const () as usize));
+    t.push(("_fstatfs", libc_extra::_fstatfs as *const () as usize));
+    t.push(("_getgrnam", libc_extra::_getgrnam as *const () as usize));
+    t.push(("_gethostuuid", libc_extra::_gethostuuid as *const () as usize));
+    t.push(("_host_processor_info", libc_extra::_host_processor_info as *const () as usize));
+    t.push(("_login_tty", libc_extra::_login_tty as *const () as usize));
+    t.push(("_openpty", libc_extra::_openpty as *const () as usize));
+    t.push(("_malloc_create_zone", libc_extra::_malloc_create_zone as *const () as usize));
+    t.push(("_malloc_set_zone_name", libc_extra::_malloc_set_zone_name as *const () as usize));
+    t.push(("_malloc_zone_free", libc_extra::_malloc_zone_free as *const () as usize));
+    t.push(("_malloc_zone_malloc", libc_extra::_malloc_zone_malloc as *const () as usize));
+    t.push(("_malloc_zone_realloc", libc_extra::_malloc_zone_realloc as *const () as usize));
+    t.push(("_random", libc_extra::_random as *const () as usize));
+    t.push(("_srandomdev", libc_extra::_srandomdev as *const () as usize));
+    t.push(("_strcspn", libc_extra::_strcspn as *const () as usize));
+    t.push(("_symlinkat", libc_extra::_symlinkat as *const () as usize));
+    t.push(("_setattrlist", libc_extra::_setattrlist as *const () as usize));
+    t.push(("_proc_listallpids", libc_extra::_proc_listallpids as *const () as usize));
+    t.push(("_proc_pidpath", libc_extra::_proc_pidpath as *const () as usize));
+
+    t.push(("_futimes", libc_extra::_futimes as *const () as usize));
+    t.push(("_tcdrain", libc_extra::_tcdrain as *const () as usize));
+    t.push(("_tcflush", libc_extra::_tcflush as *const () as usize));
+    t.push(("_tcgetpgrp", libc_extra::_tcgetpgrp as *const () as usize));
+    t.push(("_fstatfs$INODE64", libc_extra::_fstatfs_inode64 as *const () as usize));
     t.push(("_SMJobSubmit", libc_extra::_SMJobSubmit as *const () as usize));
     t.push(("_SMJobRemove", libc_extra::_SMJobRemove as *const () as usize));
     t.push(("_kSMDomainSystemLaunchd", &raw const libc_extra::_kSMDomainSystemLaunchd as *const () as usize));
     t.push(("_kSMDomainUserLaunchd", &raw const libc_extra::_kSMDomainUserLaunchd as *const () as usize));
+    t.push(("___strlcat_chk", libc_extra::___strlcat_chk as *const () as usize));
+    t.push(("___strlcpy_chk", libc_extra::___strlcpy_chk as *const () as usize));
     t.push(("___sincos_stret", libc_extra::___sincos_stret as *const () as usize));
+    t.push(("___sincosf_stret", libc_extra::___sincosf_stret as *const () as usize));
     t.push(("__swift_FORCE_LOAD_$_swiftAVFoundation", &raw mut libc_extra::FL_swiftAVFoundation as *mut u8 as usize));
     t.push(("__swift_FORCE_LOAD_$_swiftCoreAudio", &raw mut libc_extra::FL_swiftCoreAudio as *mut u8 as usize));
     t.push(("__swift_FORCE_LOAD_$_swiftCoreFoundation", &raw mut libc_extra::FL_swiftCoreFoundation as *mut u8 as usize));

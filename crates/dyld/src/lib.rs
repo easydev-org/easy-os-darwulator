@@ -147,6 +147,8 @@ pub fn framework_alias(name: &str) -> Option<&'static str> {
         ("CoreServices.framework", "libCoreServices.dylib"),
         ("ApplicationServices.framework", "libApplicationServices.dylib"),
         ("Carbon.framework", "libCarbon.dylib"),
+        ("OpenGL.framework", "libOpenGL.dylib"),
+        ("CloudKit.framework", "libCloudKit.dylib"),
         ("Cocoa.framework", "libCocoa.dylib"),
         ("Quartz.framework", "libQuartz.dylib"),
         ("ScreenCaptureKit.framework", "libScreenCaptureKit.dylib"),

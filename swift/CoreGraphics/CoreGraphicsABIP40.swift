@@ -58,3 +58,70 @@ public func _dwCGMutablePathAddPathTransform(_ path: CGMutablePath, _ other: CGP
 public func _dwCGRectDictRep(_ dict: OpaquePointer?) -> CGRect? {
     return CGRect(x: 0, y: 0, width: 0, height: 0)
 }
+
+// ---- CGDisplay* C functions (zellij/AppKit display queries) ----
+@_cdecl("CGMainDisplayID")
+public func _dwCGMainDisplayID() -> UInt32 { return 1 }
+@_cdecl("CGDisplayPixelsWide")
+public func _dwCGDisplayPixelsWide(_ d: UInt32) -> Int { return 1920 }
+@_cdecl("CGDisplayPixelsHigh")
+public func _dwCGDisplayPixelsHigh(_ d: UInt32) -> Int { return 1080 }
+@_cdecl("CGDisplayBounds")
+public func _dwCGDisplayBounds(_ d: UInt32) -> CGRect { return CGRect(x: 0, y: 0, width: 1920, height: 1080) }
+@_cdecl("CGDisplayModelNumber")
+public func _dwCGDisplayModelNumber(_ d: UInt32) -> UInt32 { return 1 }
+@_cdecl("CGDisplayModeGetRefreshRate")
+public func _dwCGDisplayModeGetRefreshRate(_ m: OpaquePointer?) -> Double { return 60.0 }
+@_cdecl("CGDisplayModeRetain")
+public func _dwCGDisplayModeRetain(_ m: OpaquePointer?) -> OpaquePointer? { return m }
+@_cdecl("CGDisplayModeRelease")
+public func _dwCGDisplayModeRelease(_ m: OpaquePointer?) {}
+@_cdecl("CGDisplayCreateUUIDFromDisplayID")
+public func _dwCGDisplayCreateUUIDFromDisplayID(_ d: UInt32) -> OpaquePointer? { return nil }
+@_cdecl("CGDisplayGetDisplayIDFromUUID")
+public func _dwCGDisplayGetDisplayIDFromUUID(_ u: OpaquePointer?) -> UInt32 { return 1 }
+@_cdecl("CGGetActiveDisplayList")
+public func _dwCGGetActiveDisplayList(_ max: UInt32, _ list: UnsafeMutablePointer<UInt32>?, _ count: UnsafeMutablePointer<UInt32>?) -> Int32 {
+    if let list { list[0] = 1 }
+    if let count { count.pointee = 1 }
+    return 0
+}
+@_cdecl("CGDisplayCapture")
+public func _dwCGDisplayCapture(_ d: UInt32) -> Int32 { return 0 }
+@_cdecl("CGDisplayRelease")
+public func _dwCGDisplayRelease(_ d: UInt32) -> Int32 { return 0 }
+@_cdecl("CGDisplaySetDisplayMode")
+public func _dwCGDisplaySetDisplayMode(_ d: UInt32, _ m: OpaquePointer?, _ o: OpaquePointer?) -> Int32 { return 0 }
+@_cdecl("CGAcquireDisplayFadeReservation")
+public func _dwCGAcquireDisplayFadeReservation(_ secs: Double, _ token: UnsafeMutablePointer<UInt32>?) -> Int32 {
+    if let token { token.pointee = 1 }
+    return 0
+}
+@_cdecl("CGReleaseDisplayFadeReservation")
+public func _dwCGReleaseDisplayFadeReservation(_ token: UInt32) -> Int32 { return 0 }
+@_cdecl("CGDisplayFade")
+public func _dwCGDisplayFade(_ token: UInt32, _ dur: Double, _ mode: UInt32, _ start: Double, _ end: Double, _ sync: UInt32) -> Int32 { return 0 }
+@_cdecl("CGSMainConnectionID")
+public func _dwCGSMainConnectionID() -> UInt32 { return 1 }
+@_cdecl("CGSSetWindowBackgroundBlurRadius")
+public func _dwCGSSetWindowBackgroundBlurRadius(_ cid: UInt32, _ win: UInt32, _ r: UInt32) -> Int32 { return 0 }
+@_cdecl("CGShieldingWindowLevel")
+public func _dwCGShieldingWindowLevel() -> Int32 { return 2147 }
+@_cdecl("CGRestorePermanentDisplayConfiguration")
+public func _dwCGRestorePermanentDisplayConfiguration() -> Int32 { return 0 }
+@_cdecl("CGDisplayCopyDisplayMode")
+public func _dwCGDisplayCopyDisplayMode(_ d: UInt32) -> OpaquePointer? { return nil }
+@_cdecl("CGDisplayCopyAllDisplayModes")
+public func _dwCGDisplayCopyAllDisplayModes(_ d: UInt32, _ o: OpaquePointer?) -> OpaquePointer? { return nil }
+@_cdecl("CGDisplayModeGetWidth")
+public func _dwCGDisplayModeGetWidth(_ m: OpaquePointer?) -> Int { return 1920 }
+@_cdecl("CGDisplayModeGetHeight")
+public func _dwCGDisplayModeGetHeight(_ m: OpaquePointer?) -> Int { return 1080 }
+@_cdecl("CGDisplayModeGetPixelWidth")
+public func _dwCGDisplayModeGetPixelWidth(_ m: OpaquePointer?) -> Int { return 1920 }
+@_cdecl("CGDisplayModeGetPixelHeight")
+public func _dwCGDisplayModeGetPixelHeight(_ m: OpaquePointer?) -> Int { return 1080 }
+@_cdecl("CGDisplayModeGetIOFlags")
+public func _dwCGDisplayModeGetIOFlags(_ m: OpaquePointer?) -> UInt32 { return 0 }
+@_cdecl("CGDisplayModeGetIODisplayModeID")
+public func _dwCGDisplayModeGetIODisplayModeID(_ m: OpaquePointer?) -> Int32 { return 1 }

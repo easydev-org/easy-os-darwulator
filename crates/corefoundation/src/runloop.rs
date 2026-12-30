@@ -339,7 +339,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         CFRunLoopTimerInvalidate, CFRunLoopTimerSetNextFireDate,
         CFRunLoopSourceCreate, CFRunLoopAddSource, CFRunLoopRemoveSource,
         CFRunLoopSourceSignal, CFRunLoopSourceInvalidate, CFRunLoopWakeUp, CFRunLoopStop,
-        CFRunLoopRunInMode, CFRunLoopRun,
+        CFRunLoopRunInMode, CFRunLoopRun, CFRunLoopAddObserver, CFRunLoopObserverCreate, CFRunLoopObserverInvalidate, CFRunLoopPerformBlock, CFRunLoopTimerGetTypeID, CFRunLoopSourceGetTypeID, CFRunLoopObserverGetTypeID, CFRunLoopTimerSetTolerance, CFRunLoopTimerGetInterval, CFRunLoopTimerGetNextFireDate, CFRunLoopSourceGetOrder,
         CFNotificationCenterGetLocalCenter, CFNotificationCenterGetDefaultCenter,
         CFNotificationCenterGetDistributedCenter, CFNotificationCenterGetDarwinNotifyCenter,
         CFNotificationCenterAddObserver, CFNotificationCenterRemoveObserver,
@@ -355,3 +355,16 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
 
 /// CFRunLoopIsWaiting(rl): we never block inside CFRunLoopRun, so report false.
 #[no_mangle] pub extern "C" fn CFRunLoopIsWaiting(_rl: *const c_void) -> u8 { 0 }
+
+#[no_mangle] pub extern "C" fn CFRunLoopAddObserver(_rl: *const c_void, _obs: *const c_void, _mode: *const c_void) {}
+#[no_mangle] pub extern "C" fn CFRunLoopObserverCreate(_alloc: *const c_void, _activities: usize, _repeats: u8, _order: isize, _callout: usize, _context: *const c_void) -> *const c_void { 1 as *const c_void }
+#[no_mangle] pub extern "C" fn CFRunLoopObserverInvalidate(_obs: *const c_void) {}
+#[no_mangle] pub extern "C" fn CFRunLoopPerformBlock(_rl: *const c_void, _mode: *const c_void, _block: *const c_void) {}
+#[no_mangle] pub extern "C" fn CFRunLoopTimerGetTypeID() -> u64 { 102 }
+#[no_mangle] pub extern "C" fn CFRunLoopSourceGetTypeID() -> u64 { 103 }
+#[no_mangle] pub extern "C" fn CFRunLoopObserverGetTypeID() -> u64 { 104 }
+#[no_mangle] pub extern "C" fn CFRunLoopTimerSetTolerance(_t: *const c_void, _tol: f64) {}
+#[no_mangle] pub extern "C" fn CFRunLoopTimerGetInterval(_t: *const c_void) -> f64 { 0.0 }
+#[no_mangle] pub extern "C" fn CFRunLoopTimerGetNextFireDate(_t: *const c_void) -> f64 { 0.0 }
+#[no_mangle] pub extern "C" fn CFRunLoopSourceGetOrder(_s: *const c_void) -> isize { 0 }
+#[no_mangle] pub extern "C" fn CFRunLoopSourceInvalidate_hook(_s: *const c_void) {}

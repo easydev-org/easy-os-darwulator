@@ -1943,6 +1943,19 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_class_getInstanceSize", _class_getInstanceSize as *const () as usize),
         ("_class_getMethodImplementation", _class_getMethodImplementation as *const () as usize),
         ("_class_getName", _class_getName as *const () as usize),
+        ("_class_addIvar", _class_addIvar as *const () as usize),
+        ("_class_addProtocol", _class_addProtocol as *const () as usize),
+        ("_class_getInstanceVariable", _class_getInstanceVariable as *const () as usize),
+        ("_class_copyMethodList", _class_copyMethodList as *const () as usize),
+        ("_class_copyProtocolList", _class_copyProtocolList as *const () as usize),
+        ("_ivar_getName", _ivar_getName as *const () as usize),
+        ("_ivar_getTypeEncoding", _ivar_getTypeEncoding as *const () as usize),
+        ("_property_getName", _property_getName as *const () as usize),
+        ("_protocol_getMethodDescription", _protocol_getMethodDescription as *const () as usize),
+        ("_objc_getMetaClass", _objc_getMetaClass as *const () as usize),
+ ("_objc_allocateClassPair", _objc_allocateClassPair as *const () as usize),
+ ("_objc_disposeClassPair", _objc_disposeClassPair as *const () as usize),
+ ("_objc_registerClassPair", _objc_registerClassPair as *const () as usize),
         ("_class_getSuperclass", _class_getSuperclass as *const () as usize),
         ("_class_isMetaClass", _class_isMetaClass as *const () as usize),
         ("_class_respondsToSelector", _class_respondsToSelector as *const () as usize),
@@ -2058,3 +2071,22 @@ pub extern "C" fn dw_objc_call_all_loads() {
         }
     }
 }
+
+#[no_mangle] pub extern "C" fn _class_addIvar(_c: *const Class, _name: *const u8, _size: usize, _align: u8, _types: *const u8) -> i8 { 1 }
+#[no_mangle] pub extern "C" fn _class_addProtocol(_c: *const Class, _p: *const u8) -> i8 { 1 }
+#[no_mangle] pub extern "C" fn _class_getInstanceVariable(_c: *const Class, _name: *const u8) -> *const u8 { core::ptr::null() }
+#[no_mangle] pub unsafe extern "C" fn _class_copyMethodList(_c: *const Class, _n: *mut u32) -> *mut *const u8 { if !_n.is_null() { *_n = 0; } core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn _class_copyProtocolList(_c: *const Class, _n: *mut u32) -> *mut *const u8 { if !_n.is_null() { *_n = 0; } core::ptr::null_mut() }
+#[no_mangle] pub extern "C" fn _ivar_getName(_ivar: *const u8) -> *const u8 { core::ptr::null() }
+#[no_mangle] pub extern "C" fn _ivar_getTypeEncoding(_ivar: *const u8) -> *const u8 { core::ptr::null() }
+#[no_mangle] pub extern "C" fn _property_getName(_p: *const u8) -> *const u8 { core::ptr::null() }
+#[no_mangle] pub extern "C" fn _protocol_getMethodDescription(_p: *const u8, _sel: *const u8, _req: i8, _inst: i8) -> [*const u8; 2] { [core::ptr::null(), core::ptr::null()] }
+#[no_mangle] pub extern "C" fn _objc_getMetaClass(name: *const u8) -> *const Class {
+    let c = objc_getClass(name);
+    if c.is_null() { return core::ptr::null(); }
+    unsafe { *(c as *const *const Class) }
+}
+
+#[no_mangle] pub extern "C" fn _objc_allocateClassPair(_superclass: *const Class, _name: *const u8, _extra: usize) -> *const Class { core::ptr::null() }
+#[no_mangle] pub extern "C" fn _objc_disposeClassPair(_c: *const Class) {}
+#[no_mangle] pub extern "C" fn _objc_registerClassPair(_c: *const Class) {}

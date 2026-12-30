@@ -575,6 +575,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("_dispatch_main", _dispatch_main as *const () as usize),
         ("_dispatch_activate", _dispatch_activate as *const () as usize),
         ("_dispatch_release", _dispatch_release as *const () as usize),
+        ("_dispatch_retain", _dispatch_retain as *const () as usize),
         ("_dispatch_set_context", _dispatch_set_context as *const () as usize),
         ("_dispatch_source_create", _dispatch_source_create as *const () as usize),
         ("_dispatch_source_set_event_handler_f", _dispatch_source_set_event_handler_f as *const () as usize),
@@ -678,3 +679,5 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
 }
 #[no_mangle] pub unsafe extern "C" fn _dispatch_block_create(_flags: u64, _block: *mut u8) -> *mut u8 { core::ptr::null_mut() }
 #[no_mangle] pub unsafe extern "C" fn _dispatch_block_cancel(_b: *mut u8) {}
+
+#[no_mangle] pub unsafe extern "C" fn _dispatch_retain(o: *mut u8) -> *mut u8 { o }

@@ -966,6 +966,7 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         CFStringGetBytes, CFStringCreateExternalRepresentation, CFStringCreateWithBytesNoCopy,
         CFErrorGetTypeID, CFErrorGetCode, CFErrorCopyDescription, CFErrorGetDomain, CFErrorCreate,
         CFTimeZoneGetTypeID, CFTimeZoneCopySystem, CFTimeZoneResetSystem, CFTimeZoneGetName,
+        CFBundleGetBundleWithIdentifier, CFBundleGetFunctionPointerForName, CFBundleGetMainBundle, CFBundleCopyBundleURL, CFBundleGetIdentifier, CFBundleGetValueForInfoDictionaryKey, CFUUIDCreate, CFUUIDGetUUIDBytes, CFUUIDCreateString,
         CFArrayInsertValueAtIndex, CFArrayRemoveValueAtIndex, CFDictionaryGetValueIfPresent,
         CFAutorelease, CFMachPortCreateRunLoopSource, CFMachPortCreate, CFMachPortInvalidate,
         CFPreferencesCopyAppValue, CFPreferencesAppSynchronize, CFPreferencesSetAppValue,
@@ -995,3 +996,14 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.extend(json::symbol_table());
     t
 }
+
+// ---- CFBundle lookups (used by CFBundleGetBundleWithIdentifier / function lookup) ----
+#[no_mangle] pub extern "C" fn CFBundleGetBundleWithIdentifier(_ident: *const c_void) -> *const c_void { std::ptr::null() }
+#[no_mangle] pub extern "C" fn CFBundleGetFunctionPointerForName(_bundle: *const c_void, _name: *const c_void) -> *const c_void { std::ptr::null() }
+#[no_mangle] pub extern "C" fn CFBundleGetMainBundle() -> *const c_void { std::ptr::null() }
+#[no_mangle] pub extern "C" fn CFBundleCopyBundleURL(_bundle: *const c_void) -> *const c_void { std::ptr::null() }
+#[no_mangle] pub extern "C" fn CFBundleGetIdentifier(_bundle: *const c_void) -> *const c_void { std::ptr::null() }
+#[no_mangle] pub extern "C" fn CFBundleGetValueForInfoDictionaryKey(_bundle: *const c_void, _key: *const c_void) -> *const c_void { std::ptr::null() }
+#[no_mangle] pub extern "C" fn CFUUIDCreate(_alloc: *const c_void) -> *const c_void { std::ptr::null() }
+#[no_mangle] pub extern "C" fn CFUUIDGetUUIDBytes(_uuid: *const c_void) -> [u8; 16] { [0u8; 16] }
+#[no_mangle] pub extern "C" fn CFUUIDCreateString(_alloc: *const c_void, _uuid: *const c_void) -> *const c_void { std::ptr::null() }

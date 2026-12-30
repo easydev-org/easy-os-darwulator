@@ -192,6 +192,17 @@
       "license": "MIT",
       "level": "L2",
       "status": "pass"
+    },
+    {
+      "name": "zellij",
+      "version": "0.46.2",
+      "binary": "bin/zellij",
+      "source": "https://github.com/zellij-org/zellij/releases/download/v0.46.2/zellij-no-web-x86_64-apple-darwin.tar.gz",
+      "license": "MIT",
+      "level": "L2",
+      "status": "pass",
+      "gap": "",
+      "note": "runs --version/--help (OpenGL/CloudKit/libcurl.4 stubs; CGDisplay*/CFRunLoop*/CFBundle*/objc class_addIvar/_strlcat_chk etc.)"
     }
   ],
   "gui_apps": [
