@@ -38,9 +38,12 @@ pub static MAPS_DONE: std::sync::atomic::AtomicUsize = std::sync::atomic::Atomic
 pub static PROTECTS_DONE: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 pub static PROTECTS_FAILED: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
-extern "C" {
-    fn mprotect(addr: *mut u8, len: usize, prot: i32) -> i32;
-    fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8;
+#[inline] unsafe fn mprotect(addr: *mut u8, len: usize, prot: i32) -> i32 {
+    darwulator_hostsys::host().mem_protect(addr as usize, len, prot)
+}
+#[inline] unsafe fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8 {
+    let r = darwulator_hostsys::host().mem_map(addr as usize, len, prot, flags, fd, off);
+    if r == usize::MAX { (-1isize) as *mut u8 } else { r as *mut u8 }
 }
 const MAP_PRIVATE: i32 = 0x02;
 const MAP_FIXED: i32 = 0x10;

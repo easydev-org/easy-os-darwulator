@@ -221,10 +221,15 @@ pub fn parse(file0: &[u8]) -> Result<MachO, String> {
     Ok(MachO { filetype, segments, sections, entryoff, entry, chained_fixups, exports_trie, dyld_info, unixthread, dylibs, dylib_flags, rpaths, id_dylib, base })
 }
 
-extern "C" {
-    fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8;
-    fn mprotect(addr: *mut u8, len: usize, prot: i32) -> i32;
-    fn memcpy(dst: *mut u8, src: *const u8, n: usize) -> *mut u8;
+#[inline] unsafe fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8 {
+    let r = darwulator_hostsys::host().mem_map(addr as usize, len, prot, flags, fd, off);
+    if r == usize::MAX { (-1isize) as *mut u8 } else { r as *mut u8 }
+}
+#[inline] unsafe fn mprotect(addr: *mut u8, len: usize, prot: i32) -> i32 {
+    darwulator_hostsys::host().mem_protect(addr as usize, len, prot)
+}
+#[inline] unsafe fn memcpy(dst: *mut u8, src: *const u8, n: usize) -> *mut u8 {
+    darwulator_hostsys::host().mem_copy(dst, src, n)
 }
 const PROT_READ: i32 = 1;
 const PROT_WRITE: i32 = 2;

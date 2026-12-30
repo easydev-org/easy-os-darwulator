@@ -33,17 +33,6 @@
       "std_thread": 0,
       "std_time": 0
     },
-    "crates/darwinserver/src/vmm.rs": {
-      "dlopen": 0,
-      "extern_c": 1,
-      "proc_self": 0,
-      "raw_syscall": 0,
-      "std_fs": 0,
-      "std_net": 0,
-      "std_process": 0,
-      "std_thread": 0,
-      "std_time": 0
-    },
     "crates/dyld/src/lib.rs": {
       "dlopen": 0,
       "extern_c": 0,
@@ -198,17 +187,6 @@
       "std_thread": 0,
       "std_time": 0
     },
-    "crates/loader/src/lib.rs": {
-      "dlopen": 0,
-      "extern_c": 1,
-      "proc_self": 0,
-      "raw_syscall": 0,
-      "std_fs": 0,
-      "std_net": 0,
-      "std_process": 0,
-      "std_thread": 0,
-      "std_time": 0
-    },
     "crates/objc/src/lib.rs": {
       "dlopen": 0,
       "extern_c": 2,
@@ -245,7 +223,7 @@
   },
   "totals": {
     "dlopen": 6,
-    "extern_c": 22,
+    "extern_c": 20,
     "proc_self": 1,
     "raw_syscall": 0,
     "std_fs": 33,

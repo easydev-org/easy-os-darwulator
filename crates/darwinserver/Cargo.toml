@@ -10,6 +10,7 @@ path = "src/main.rs"
 [dependencies]
 darwulator-loader = { path = "../loader" }
 darwulator-libsystem = { path = "../libsystem" }
+darwulator-hostsys = { path = "../hostsys" }
 darwulator-objc = { path = "../objc" }
 darwulator-dyld = { path = "../dyld" }
 darwulator-corefoundation = { path = "../corefoundation" }
