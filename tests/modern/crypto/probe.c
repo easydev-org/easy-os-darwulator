@@ -8,6 +8,10 @@
 #include <CoreFoundation/CoreFoundation.h>
 
 static CFStringRef S(const char *s) { return CFStringCreateWithCString(NULL, s, kCFStringEncodingUTF8); }
+// deprecated-but-still-available RSA padding helpers (declared in SecKey.h only
+// inside SEC_OS_IPHONE / deprecated sections of the 26 SDK headers)
+int SecKeyEncrypt(void *key, unsigned int padding, const uint8_t *plainText, size_t plainTextLen, uint8_t *cipherText, size_t *cipherTextLen);
+int SecKeyDecrypt(void *key, unsigned int padding, const uint8_t *cipherText, size_t cipherTextLen, uint8_t *plainText, size_t *plainTextLen);
 
 // Self-signed DER certificate with subject CN=Darwulator Test (same shape as
 // the tier2 trust client).
@@ -96,6 +100,41 @@ int main(void) {
                    memcmp(CFDataGetBytePtr(ext), rawkey, sizeof(rawkey)) == 0;
         printf("key=created=%d blockSize=%ld roundtrip=%d\n",
                key != NULL, key ? (long)SecKeyGetBlockSize(key) : -1L, same);
+
+        // ---- 4) SecKey real crypto via OpenSSL (keygen/sign/verify/encrypt) ----
+        CFMutableDictionaryRef ecAttrs = CFDictionaryCreateMutable(NULL, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+        CFDictionarySetValue(ecAttrs, kSecAttrKeyType, kSecAttrKeyTypeECSECPrimeRandom);
+        int ecBits = 256;
+        CFDictionarySetValue(ecAttrs, kSecAttrKeySizeInBits, CFNumberCreate(NULL, kCFNumberIntType, &ecBits));
+        SecKeyRef ecKey = SecKeyCreateRandomKey(ecAttrs, NULL);
+        SecKeyRef ecPub = ecKey ? SecKeyCopyPublicKey(ecKey) : NULL;
+        CFDataRef msg = CFDataCreate(NULL, (const UInt8 *)"hello darwulator", 16);
+        CFDataRef tampered = CFDataCreate(NULL, (const UInt8 *)"hello darwulatoX", 16);
+        CFDataRef ecSig = ecKey ? SecKeyCreateSignature(ecKey, kSecKeyAlgorithmECDSASignatureMessageX962SHA256, msg, NULL) : NULL;
+        unsigned char ecOk = (ecKey && ecPub && ecSig) ? SecKeyVerifySignature(ecPub, kSecKeyAlgorithmECDSASignatureMessageX962SHA256, msg, ecSig, NULL) : 0;
+        unsigned char ecBad = (ecKey && ecPub && ecSig) ? SecKeyVerifySignature(ecPub, kSecKeyAlgorithmECDSASignatureMessageX962SHA256, tampered, ecSig, NULL) : 1;
+        printf("ec=keygen=%d pub=%d sign=%d verify=%d tamper=%d sigok=%d\n",
+               ecKey != NULL, ecPub != NULL, ecSig != NULL, (int)ecOk, (int)ecBad,
+               (ecSig && CFDataGetLength(ecSig) >= 64 && CFDataGetLength(ecSig) <= 80) ? 1 : 0);
+
+        CFMutableDictionaryRef rsaAttrs = CFDictionaryCreateMutable(NULL, 0, &kCFTypeDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+        CFDictionarySetValue(rsaAttrs, kSecAttrKeyType, kSecAttrKeyTypeRSA);
+        int rsaBits = 2048;
+        CFDictionarySetValue(rsaAttrs, kSecAttrKeySizeInBits, CFNumberCreate(NULL, kCFNumberIntType, &rsaBits));
+        SecKeyRef rsaKey = SecKeyCreateRandomKey(rsaAttrs, NULL);
+        SecKeyRef rsaPub = rsaKey ? SecKeyCopyPublicKey(rsaKey) : NULL;
+        CFDataRef rsaSig = rsaKey ? SecKeyCreateSignature(rsaKey, kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA256, msg, NULL) : NULL;
+        unsigned char rsaOk = (rsaKey && rsaPub && rsaSig) ? SecKeyVerifySignature(rsaPub, kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA256, msg, rsaSig, NULL) : 0;
+        unsigned char rsaBad = (rsaKey && rsaPub && rsaSig) ? SecKeyVerifySignature(rsaPub, kSecKeyAlgorithmRSASignatureMessagePKCS1v15SHA256, tampered, rsaSig, NULL) : 1;
+        unsigned char ct[512]; size_t ctl = sizeof ct;
+        int encOk = (rsaPub && SecKeyEncrypt(rsaPub, kSecPaddingPKCS1, (const UInt8 *)"secret message", 14, ct, &ctl) == 0) ? 1 : 0;
+        unsigned char pt[512]; size_t ptl = sizeof pt;
+        int decOk = encOk && SecKeyDecrypt(rsaKey, kSecPaddingPKCS1, ct, ctl, pt, &ptl) == 0 ? 1 : 0;
+        int decMatch = decOk && ptl == 14 && memcmp(pt, "secret message", 14) == 0;
+        printf("rsa=keygen=%d pub=%d sign=%d verify=%d tamper=%d siglen=%ld blocksize=%ld enc=%d dec=%d match=%d\n",
+               rsaKey != NULL, rsaPub != NULL, rsaSig != NULL, (int)rsaOk, (int)rsaBad,
+               rsaSig ? (long)CFDataGetLength(rsaSig) : -1L,
+               rsaKey ? (long)SecKeyGetBlockSize(rsaKey) : -1L, encOk, decOk, decMatch);
         printf("CRYPTO_PROBE_DONE\n");
     return 0;
 }

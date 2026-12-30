@@ -476,3 +476,34 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - 回归：run_all 101/101、corpus_real、host_gate、gui_apps、p19/p273/run2、
   swiftui_vm golden 均通过（`tests/swiftui_vm/run.sh` 需先以 `$HOME/work/env.sh`
   设置 SWIFTC/SDK 再跑 build）。
+
+## P3.3 crypto：真实 SecKey 加解密/签名（OpenSSL 后端）
+
+- `swift/Security/SecurityX509.c`（用主机 OpenSSL `libcrypto.so.3`，经
+  `dw_host_dlopen`/`dw_host_dlsym`，与 ImageIO 用 libjpeg/libwebp 同模式）：
+  - `DWKey` 增加 `kind`（0=opaque、1=RSA、2=EC P-256）、`isPublic`、`bits`。
+  - `SecKeyCreateRandomKey(attrs, error)`：读 `kSecAttrKeyType`（含 "EC" → EC
+    P-256，否则 RSA）与 `kSecAttrKeySizeInBits`（默认 2048）；`EVP_PKEY_CTX_new_id`
+    的 id 是 **EVP_PKEY_RSA=6 / EVP_PKEY_EC=408**（不是 NID；P-256 曲线 NID=415 给
+    `EVP_PKEY_CTX_set_ec_paramgen_curve_nid`）；`PEM_write_bio_PrivateKey` →
+    `BIO_ctrl(bio, BIO_CTRL_INFO=3, 0, &pem)` 取长度（**`BIO_get_mem_data` 在
+    OpenSSL 3 是宏，dlsym 不到**）→ `pem_decode` 存 DER 到 `k->data`。
+  - `SecKeyCopyPublicKey`：私钥 PEM 读入 OpenSSL → `PEM_write_bio_PUBKEY` →
+    SPKI DER 的公有 `DWKey`（`isPublic=1`）。
+  - `SecKeyCreateSignature` / `SecKeyVerifySignature`：`EVP_DigestSign/Verify` +
+    `EVP_sha256`（ECDSA P-256 或 RSA PKCS#1 v1.5，按算法名含 ecdsa/rsa 或 key.kind）。
+  - `SecKeyEncrypt`/`SecKeyDecrypt`（OSStatus + PKCS#1 padding，`EVP_PKEY_encrypt/decrypt`
+    + `EVP_PKEY_CTX_set_rsa_padding(ctx, 1)`）与 `SecKeyCreateEncryptedData`/
+    `SecKeyCreateDecryptedData`（CFData 返回）；`SecKeyGetBlockSize` 对真实
+    RSA/EC key 返回 `(bits+7)/8`。
+  - 头文件注意：26 SDK 的 `SecKey.h` 在 `#if SEC_OS_IPHONE` 里才声明旧式
+    `SecKeyEncrypt/SecKeyDecrypt`，C probe 里要自行前向声明；`kSecKeyAlgorithm*`
+    在 SecurityStubs.c 是 weak 符号，用 `strstr(name,"ecdsa"/"rsa")` 判断即可。
+- 构建：`bash $HOME/work/build_security.sh`（只编 Security：SecurityC/SecurityStubs/
+  SecurityX509 + Security.swift，~4378 exports），产物复制到
+  `tests/tier2/libSecurity.dylib`（只有这一处需要）。**不要**全量 `build_tier2.sh`。
+- 门禁：`tests/modern/crypto/probe.c` 新增 EC P-256 与 RSA-2048 的 keygen /
+  sign / verify / tamper（篡改数据必须验不过）/ RSA 加密解密回环；`run.sh` 增加
+  `ec=…`（sigok=1，不比较 DER 签名长度——ECDSA DER 长度 70-72 随机）与
+  `rsa=…`（siglen=256、blocksize=256、enc=1 dec=1 match=1）。
+- 回归：run_all 101/101、corpus_real、host_gate、gui_apps、tier2 全通过。

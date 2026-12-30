@@ -12,6 +12,9 @@
 #include <string.h>
 #include <stdio.h>
 
+extern void *dw_host_dlopen(const char *name, int flags);
+extern void *dw_host_dlsym(void *handle, const char *name);
+
 extern void *CFDataCreate(void *alloc, const uint8_t *bytes, long len);
 extern long CFDataGetLength(void *d);
 extern const uint8_t *CFDataGetBytePtr(void *d);
@@ -30,6 +33,15 @@ extern void *kCFBooleanTrue;
 extern void *kCFBooleanFalse;
 extern void *CFBooleanGetValue(void *b);
 
+extern void *kSecAttrKeyType;
+extern void *kSecAttrKeySizeInBits;
+extern void *kSecAttrKeyClass;
+extern void *kSecAttrKeyClassPrivate;
+extern void *kSecAttrKeyClassPublic;
+static void *dw_crypto(void);
+static uint8_t *pem_decode(const char *pem, long *outLen);
+static char *pem_encode(const char *label, const uint8_t *der, long len);
+
 typedef struct DWCert { long retain; uint8_t *data; long len; unsigned long typeID; } DWCert;
 typedef struct DWTrust {
     long retain;
@@ -39,7 +51,12 @@ typedef struct DWTrust {
     long verifyDate;
 } DWTrust;
 typedef struct DWPolicy { long retain; unsigned long typeID; int ssl; } DWPolicy;
-typedef struct DWKey { long retain; unsigned long typeID; uint8_t *data; long len; } DWKey;
+typedef struct DWKey {
+    long retain; unsigned long typeID; uint8_t *data; long len;
+    int kind;      // 0 = raw/opaque, 1 = RSA, 2 = EC P-256
+    int isPublic;  // 1 = public key (SecKeyCopyPublicKey / generated public half)
+    int bits;      // key size in bits
+} DWKey;
 
 #define TID_CERT  0x53434346  /* 'SCCF' */
 #define TID_TRUST 0x53545255  /* 'STRU' */
@@ -256,8 +273,13 @@ void *SecKeyCreateWithData(void *data, void *attrs, void *error) {
     if (b && n > 0) memcpy(k->data, b, (size_t)n);
     return k;
 }
-void *SecKeyCopyPublicKey(void *key) { return key ? CFRetain(key) : NULL; }
-long SecKeyGetBlockSize(void *key) { DWKey *k = (DWKey *)key; return (k && k->typeID == TID_KEY) ? k->len : 0; }
+long SecKeyGetBlockSize(void *key) {
+    DWKey *k = (DWKey *)key;
+    if (!k || k->typeID != TID_KEY) return 0;
+    /* RSA / EC: modulus (or field) size in bytes; opaque carrier: data length. */
+    if (k->kind == 1 || k->kind == 2) return k->bits > 0 ? (long)((k->bits + 7) / 8) : k->len;
+    return k->len;
+}
 void *SecKeyCopyExternalRepresentation(void *key, void *error) {
     (void)error;
     DWKey *k = (DWKey *)key;
@@ -265,6 +287,282 @@ void *SecKeyCopyExternalRepresentation(void *key, void *error) {
     return CFDataCreate(NULL, k->data, k->len);
 }
 unsigned long SecKeyGetTypeID(void) { return TID_KEY; }
+
+/* Load a DWKey into an OpenSSL EVP_PKEY (private or public PEM in k->data). */
+typedef struct { void *pkey; } DWLoadedKey;
+static void *dw_load_pkey(DWKey *k) {
+    void *lib = dw_crypto(); if (!lib) return NULL;
+    void *(*BIO_new_mem_buf)(const void *, int) = dw_host_dlsym(lib, "BIO_new_mem_buf");
+    void *(*PEM_read_bio_PrivateKey)(void *, void **, void *, void *) = dw_host_dlsym(lib, "PEM_read_bio_PrivateKey");
+    void *(*PEM_read_bio_PUBKEY)(void *, void **, void *, void *) = dw_host_dlsym(lib, "PEM_read_bio_PUBKEY");
+    if (!BIO_new_mem_buf) return NULL;
+    char *pem = pem_encode(k->isPublic ? "PUBLIC KEY" : "PRIVATE KEY", k->data, k->len);
+    if (!pem) return NULL;
+    void *bio = BIO_new_mem_buf(pem, -1);
+    void *pk = NULL;
+    if (bio) {
+        if (k->isPublic) { if (PEM_read_bio_PUBKEY) pk = PEM_read_bio_PUBKEY(bio, NULL, NULL, NULL); }
+        else { if (PEM_read_bio_PrivateKey) pk = PEM_read_bio_PrivateKey(bio, NULL, NULL, NULL); }
+    }
+    free(pem);
+    return pk;
+}
+
+/* SecKeyCopyPublicKey: derive the SPKI PEM from the private key via OpenSSL
+ * and return a public DWKey (the opaque carrier keeps PEM text in data). */
+void *SecKeyCopyPublicKey(void *key) {
+    DWKey *k = (DWKey *)key;
+    if (!k || k->typeID != TID_KEY) return NULL;
+    if (k->isPublic) return CFRetain(key);
+    if (k->kind == 0) return CFRetain(key);
+    void *lib = dw_crypto(); if (!lib) return CFRetain(key);
+    void *pk = dw_load_pkey(k);
+    if (!pk) return CFRetain(key);
+    void *(*BIO_new)(void *) = dw_host_dlsym(lib, "BIO_new");
+    void *(*BIO_s_mem)(void) = dw_host_dlsym(lib, "BIO_s_mem");
+    int (*PEM_write_bio_PUBKEY)(void *, void *) = dw_host_dlsym(lib, "PEM_write_bio_PUBKEY");
+    long (*BIO_ctrl)(void *, int, long, void *) = dw_host_dlsym(lib, "BIO_ctrl");
+    if (!BIO_new || !BIO_s_mem || !PEM_write_bio_PUBKEY || !BIO_ctrl) return CFRetain(key);
+    void *bio = BIO_new(BIO_s_mem());
+    if (!bio) return CFRetain(key);
+    if (PEM_write_bio_PUBKEY(bio, pk) == 1) {
+        char *pem = NULL;
+        long plen = BIO_ctrl(bio, 3, 0, &pem);
+        if (pem && plen > 0) {
+            uint8_t *der = pem_decode(pem, &plen);
+            if (der) {
+                DWKey *pub = (DWKey *)calloc(1, sizeof(DWKey));
+                pub->retain = 0; pub->typeID = TID_KEY; pub->kind = k->kind; pub->isPublic = 1;
+                pub->bits = k->bits; pub->data = der; pub->len = plen;
+                return pub;
+            }
+        }
+    }
+    return CFRetain(key);
+}
+
+/* ECDSA-SHA256 / RSA-SHA256 signature: algorithm string contains "ecdsa" or
+ * "rsa"; digest type is SHA256 for any algorithm containing "sha256"/"256". */
+void *SecKeyCreateSignature(void *key, void *algorithm, void *data, void *error) {
+    (void)error;
+    DWKey *k = (DWKey *)key;
+    if (!k || k->typeID != TID_KEY || !data) return NULL;
+    void *lib = dw_crypto(); if (!lib) return NULL;
+    extern int CFStringGetCString(void *s, char *buf, long n, uint32_t enc);
+    char alg[64] = {0};
+    if (algorithm) CFStringGetCString(algorithm, alg, sizeof alg, 0x08000100);
+    int isEC = strstr(alg, "ecdsa") || strstr(alg, "ECDSA") || k->kind == 2;
+    void *pk = dw_load_pkey(k);
+    if (!pk) return NULL;
+    void *(*EVP_MD_CTX_new)(void) = dw_host_dlsym(lib, "EVP_MD_CTX_new");
+    int (*EVP_DigestSignInit)(void *, void **, void *, void *, void *) = dw_host_dlsym(lib, "EVP_DigestSignInit");
+    int (*EVP_DigestSign)(void *, unsigned char *, size_t *, const unsigned char *, size_t) = dw_host_dlsym(lib, "EVP_DigestSign");
+    void *(*EVP_sha256)(void) = dw_host_dlsym(lib, "EVP_sha256");
+    void (*EVP_MD_CTX_free)(void *) = dw_host_dlsym(lib, "EVP_MD_CTX_free");
+    if (!EVP_MD_CTX_new || !EVP_DigestSignInit || !EVP_DigestSign || !EVP_sha256) return NULL;
+    (void)isEC;
+    void *mctx = EVP_MD_CTX_new();
+    if (!mctx || EVP_DigestSignInit(mctx, NULL, EVP_sha256(), NULL, pk) != 1) return NULL;
+    long dlen = CFDataGetLength(data); const uint8_t *db = CFDataGetBytePtr(data);
+    size_t siglen = 0;
+    if (EVP_DigestSign(mctx, NULL, &siglen, db, (size_t)dlen) != 1) { EVP_MD_CTX_free(mctx); return NULL; }
+    unsigned char *sig = (unsigned char *)malloc(siglen ? siglen : 1);
+    if (!sig) { EVP_MD_CTX_free(mctx); return NULL; }
+    if (EVP_DigestSign(mctx, sig, &siglen, db, (size_t)dlen) != 1) { free(sig); EVP_MD_CTX_free(mctx); return NULL; }
+    EVP_MD_CTX_free(mctx);
+    void *out = CFDataCreate(NULL, sig, (long)siglen);
+    free(sig);
+    return out;
+}
+
+unsigned char SecKeyVerifySignature(void *key, void *algorithm, void *data, void *signature, void *error) {
+    (void)error;
+    DWKey *k = (DWKey *)key;
+    if (!k || k->typeID != TID_KEY || !data || !signature) return 0;
+    void *lib = dw_crypto(); if (!lib) return 0;
+    void *pk = dw_load_pkey(k);
+    if (!pk) return 0;
+    void *(*EVP_MD_CTX_new)(void) = dw_host_dlsym(lib, "EVP_MD_CTX_new");
+    int (*EVP_DigestVerifyInit)(void *, void **, void *, void *, void *) = dw_host_dlsym(lib, "EVP_DigestVerifyInit");
+    int (*EVP_DigestVerify)(void *, const unsigned char *, size_t, const unsigned char *, size_t) = dw_host_dlsym(lib, "EVP_DigestVerify");
+    void *(*EVP_sha256)(void) = dw_host_dlsym(lib, "EVP_sha256");
+    void (*EVP_MD_CTX_free)(void *) = dw_host_dlsym(lib, "EVP_MD_CTX_free");
+    if (!EVP_MD_CTX_new || !EVP_DigestVerifyInit || !EVP_DigestVerify || !EVP_sha256) return 0;
+    void *mctx = EVP_MD_CTX_new();
+    if (!mctx || EVP_DigestVerifyInit(mctx, NULL, EVP_sha256(), NULL, pk) != 1) return 0;
+    long dlen = CFDataGetLength(data); const uint8_t *db = CFDataGetBytePtr(data);
+    long slen = CFDataGetLength(signature); const uint8_t *sb = CFDataGetBytePtr(signature);
+    int ok = EVP_DigestVerify(mctx, sb, (size_t)slen, db, (size_t)dlen);
+    EVP_MD_CTX_free(mctx);
+    return ok == 1 ? 1 : 0;
+}
+
+/* RSA PKCS#1 v1.5 encrypt with public key / decrypt with private key. */
+static void *dw_key_encrypt(DWKey *k, unsigned int padding, const uint8_t *plaintext, long plaintextLen, uint8_t *ciphertext, long *ciphertextLen) {
+    (void)padding;
+    if (!k || k->typeID != TID_KEY || !ciphertextLen) return NULL;
+    void *lib = dw_crypto(); if (!lib) return NULL;
+    void *pk = dw_load_pkey(k);
+    if (!pk) return NULL;
+    void *(*EVP_PKEY_CTX_new)(void *, void *) = dw_host_dlsym(lib, "EVP_PKEY_CTX_new");
+    int (*EVP_PKEY_encrypt_init)(void *) = dw_host_dlsym(lib, "EVP_PKEY_encrypt_init");
+    int (*EVP_PKEY_CTX_set_rsa_padding)(void *, int) = dw_host_dlsym(lib, "EVP_PKEY_CTX_set_rsa_padding");
+    int (*EVP_PKEY_encrypt)(void *, unsigned char *, size_t *, const unsigned char *, size_t) = dw_host_dlsym(lib, "EVP_PKEY_encrypt");
+    void (*EVP_PKEY_CTX_free)(void *) = dw_host_dlsym(lib, "EVP_PKEY_CTX_free");
+    void *ctx = EVP_PKEY_CTX_new ? EVP_PKEY_CTX_new(pk, NULL) : NULL;
+    if (!ctx || EVP_PKEY_encrypt_init(ctx) <= 0) return NULL;
+    if (EVP_PKEY_CTX_set_rsa_padding) EVP_PKEY_CTX_set_rsa_padding(ctx, 1); /* RSA_PKCS1_PADDING */
+    size_t outl = 0;
+    const uint8_t *pb = plaintext;
+    long plen = plaintextLen;
+    if (EVP_PKEY_encrypt(ctx, NULL, &outl, pb, (size_t)plen) <= 0) { EVP_PKEY_CTX_free(ctx); return NULL; }
+    if (outl > (size_t)*ciphertextLen) { *ciphertextLen = (long)outl; EVP_PKEY_CTX_free(ctx); return NULL; }
+    if (EVP_PKEY_encrypt(ctx, ciphertext, &outl, pb, (size_t)plen) <= 0) { EVP_PKEY_CTX_free(ctx); return NULL; }
+    EVP_PKEY_CTX_free(ctx);
+    *ciphertextLen = (long)outl;
+    return ciphertext;
+}
+
+static void *dw_key_decrypt(DWKey *k, unsigned int padding, const uint8_t *ciphertext, long ciphertextLen, uint8_t *plaintext, long *plaintextLen) {
+    (void)padding;
+    if (!k || k->typeID != TID_KEY || !plaintextLen) return NULL;
+    void *lib = dw_crypto(); if (!lib) return NULL;
+    void *pk = dw_load_pkey(k);
+    if (!pk) return NULL;
+    void *(*EVP_PKEY_CTX_new)(void *, void *) = dw_host_dlsym(lib, "EVP_PKEY_CTX_new");
+    int (*EVP_PKEY_decrypt_init)(void *) = dw_host_dlsym(lib, "EVP_PKEY_decrypt_init");
+    int (*EVP_PKEY_CTX_set_rsa_padding)(void *, int) = dw_host_dlsym(lib, "EVP_PKEY_CTX_set_rsa_padding");
+    int (*EVP_PKEY_decrypt)(void *, unsigned char *, size_t *, const unsigned char *, size_t) = dw_host_dlsym(lib, "EVP_PKEY_decrypt");
+    void (*EVP_PKEY_CTX_free)(void *) = dw_host_dlsym(lib, "EVP_PKEY_CTX_free");
+    void *ctx = EVP_PKEY_CTX_new ? EVP_PKEY_CTX_new(pk, NULL) : NULL;
+    if (!ctx || EVP_PKEY_decrypt_init(ctx) <= 0) return NULL;
+    if (EVP_PKEY_CTX_set_rsa_padding) EVP_PKEY_CTX_set_rsa_padding(ctx, 1);
+    size_t outl = 0;
+    if (EVP_PKEY_decrypt(ctx, NULL, &outl, ciphertext, (size_t)ciphertextLen) <= 0) { EVP_PKEY_CTX_free(ctx); return NULL; }
+    if (outl > (size_t)*plaintextLen) { *plaintextLen = (long)outl; EVP_PKEY_CTX_free(ctx); return NULL; }
+    if (EVP_PKEY_decrypt(ctx, plaintext, &outl, ciphertext, (size_t)ciphertextLen) <= 0) { EVP_PKEY_CTX_free(ctx); return NULL; }
+    EVP_PKEY_CTX_free(ctx);
+    *plaintextLen = (long)outl;
+    return plaintext;
+}
+
+/* ---- real crypto via the host's OpenSSL (libcrypto.so.3, dlopen) ----------
+ * Used for SecKeyCreateRandomKey / SecKeyCreateSignature / SecKeyVerifySignature
+ * / SecKeyEncrypt / SecKeyDecrypt (RSA PKCS#1 v1.5, EC P-256 ECDSA-SHA256).
+ * The dlsym'd EVP API is tiny: keygen, digest-sign/verify, public encrypt /
+ * private decrypt.  If libcrypto is absent the functions fail cleanly. */
+
+static void *dw_crypto(void) {
+    static void *lib = NULL; static int tried = 0;
+    if (!tried) { tried = 1; lib = dw_host_dlopen("libcrypto.so.3", 2); if (!lib) lib = dw_host_dlopen("libcrypto.so", 2); }
+    return lib;
+}
+
+/* PEM <-> DER (base64 with 64-col lines); enough for OpenSSL PEM_read_bio_*. */
+static const char B64[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+static char *pem_encode(const char *label, const uint8_t *der, long len) {
+    long lines = (len + 2) / 3;
+    long cap = 64 + lines * 65 + 32;
+    char *out = (char *)malloc((size_t)cap);
+    if (!out) return NULL;
+    long o = snprintf(out, (size_t)cap, "-----BEGIN %s-----\n", label);
+    long i = 0; int col = 0;
+    while (i < len) {
+        long n = len - i; if (n > 3) n = 3;
+        uint32_t v = ((uint32_t)der[i] << 16) | (n > 1 ? ((uint32_t)der[i+1] << 8) : 0) | (n > 2 ? der[i+2] : 0);
+        out[o++] = B64[(v >> 18) & 63]; out[o++] = B64[(v >> 12) & 63];
+        out[o++] = n > 1 ? B64[(v >> 6) & 63] : '='; out[o++] = n > 2 ? B64[v & 63] : '=';
+        col += 4; i += 3;
+        if (col >= 64) { out[o++] = '\n'; col = 0; }
+    }
+    if (col) out[o++] = '\n';
+    o += snprintf(out + o, (size_t)(cap - o), "-----END %s-----\n", label);
+    return out;
+}
+static int b64v(int c) {
+    if (c >= 'A' && c <= 'Z') return c - 'A';
+    if (c >= 'a' && c <= 'z') return c - 'a' + 26;
+    if (c >= '0' && c <= '9') return c - '0' + 52;
+    if (c == '+') return 62; if (c == '/') return 63;
+    return -1;
+}
+/* Returns malloc'd DER or NULL. */
+static uint8_t *pem_decode(const char *pem, long *outLen) {
+    const char *b = strstr(pem, "-----BEGIN ");
+    if (!b) return NULL;
+    b = strchr(b, '\n'); if (!b) return NULL;
+    b++;
+    const char *e = strstr(b, "-----END ");
+    if (!e) return NULL;
+    size_t cap = (size_t)(e - b) + 8, o = 0;
+    uint8_t *out = (uint8_t *)malloc(cap);
+    int v = 0, n = 0;
+    for (const char *p = b; p < e; p++) {
+        if (*p == '\n' || *p == '\r' || *p == ' ') continue;
+        if (*p == '=') { v <<= 6; n += 6; }
+        else { int x = b64v((unsigned char)*p); if (x < 0) continue; v = (v << 6) | x; n += 6; }
+        if (n >= 8) { n -= 8; out[o++] = (uint8_t)((v >> n) & 0xff); }
+    }
+    *outLen = (long)o;
+    return out;
+}
+
+/* Generate an RSA-2048 or EC P-256 keypair; returns a private DWKey whose
+ * PKCS#8 DER is stored in data (EC: SEC1 inner octets stripped to raw key);
+ * the public half is kept in the owner's public counterpart (created lazily
+ * by SecKeyCopyPublicKey). */
+void *SecKeyCreateRandomKey(void *attrs, void *error) {
+    (void)error;
+    void *lib = dw_crypto(); if (!lib) return NULL;
+    extern void *CFDictionaryGetValue(void *d, const void *k);
+    extern int CFStringGetCString(void *s, char *buf, long n, uint32_t enc);
+    extern int CFNumberGetValue(void *n, int type, void *out);
+    int isEC = 0, bits = 2048;
+    if (attrs) {
+        /* kSecAttrKeyType ("ktyp") = kSecAttrKeyTypeEC/"73EC" or RSA/"1RSA" */
+        const void *kt = CFDictionaryGetValue(attrs, (const void *)kSecAttrKeyType);
+        if (kt) { char t[32] = {0}; if (CFStringGetCString((void *)kt, t, sizeof t, 0x08000100) && (strstr(t, "EC") || strstr(t, "73"))) isEC = 1; }
+        const void *kb = CFDictionaryGetValue(attrs, (const void *)kSecAttrKeySizeInBits);
+        if (kb) { int v = 0; if (CFNumberGetValue((void *)kb, 9 /* SInt32 */, &v) && v > 0) bits = v; }
+        const void *kcls = CFDictionaryGetValue(attrs, (const void *)kSecAttrKeyClass);
+        if (kcls) { char t[32] = {0}; if (CFStringGetCString((void *)kcls, t, sizeof t, 0x08000100) && strstr(t, "pub")) { /* public attrs: still random private */ } }
+    }
+    void *(*EVP_PKEY_CTX_new_id)(int, void *) = dw_host_dlsym(lib, "EVP_PKEY_CTX_new_id");
+    void *(*EVP_PKEY_keygen_init)(void *) = dw_host_dlsym(lib, "EVP_PKEY_keygen_init");
+    int (*EVP_PKEY_CTX_set_rsa_keygen_bits)(void *, int) = dw_host_dlsym(lib, "EVP_PKEY_CTX_set_rsa_keygen_bits");
+    int (*EVP_PKEY_CTX_set_ec_paramgen_curve_nid)(void *, int) = dw_host_dlsym(lib, "EVP_PKEY_CTX_set_ec_paramgen_curve_nid");
+    int (*EVP_PKEY_keygen)(void *, void **) = dw_host_dlsym(lib, "EVP_PKEY_keygen");
+    void (*EVP_PKEY_CTX_free)(void *) = dw_host_dlsym(lib, "EVP_PKEY_CTX_free");
+    int (*EVP_PKEY_get_base_id)(const void *) = dw_host_dlsym(lib, "EVP_PKEY_get_base_id");
+    int (*EVP_PKEY_get_bits)(const void *) = dw_host_dlsym(lib, "EVP_PKEY_get_bits");
+    void *(*BIO_new)(void *) = dw_host_dlsym(lib, "BIO_new");
+    void *(*BIO_s_mem)(void) = dw_host_dlsym(lib, "BIO_s_mem");
+    int (*PEM_write_bio_PrivateKey)(void *, void *, void *, void *, int, void *, void *) = dw_host_dlsym(lib, "PEM_write_bio_PrivateKey");
+    long (*BIO_ctrl)(void *, int, long, void *) = dw_host_dlsym(lib, "BIO_ctrl");
+    if (!EVP_PKEY_CTX_new_id || !EVP_PKEY_keygen_init || !EVP_PKEY_keygen || !PEM_write_bio_PrivateKey || !BIO_new || !BIO_s_mem || !BIO_ctrl) return NULL;
+    int nid = isEC ? 408 /* EVP_PKEY_EC */ : 6 /* EVP_PKEY_RSA */;
+    void *ctx = EVP_PKEY_CTX_new_id(nid, NULL);
+    if (!ctx || EVP_PKEY_keygen_init(ctx) <= 0) { if (ctx) EVP_PKEY_CTX_free(ctx); return NULL; }
+    if (isEC) { if (EVP_PKEY_CTX_set_ec_paramgen_curve_nid) EVP_PKEY_CTX_set_ec_paramgen_curve_nid(ctx, 415); }
+    else if (EVP_PKEY_CTX_set_rsa_keygen_bits) EVP_PKEY_CTX_set_rsa_keygen_bits(ctx, bits);
+    void *pkey = NULL;
+    if (EVP_PKEY_keygen(ctx, &pkey) <= 0 || !pkey) { EVP_PKEY_CTX_free(ctx); return NULL; }
+    EVP_PKEY_CTX_free(ctx);
+    void *bio = BIO_new(BIO_s_mem());
+    if (!bio) return NULL;
+    if (PEM_write_bio_PrivateKey(bio, pkey, NULL, NULL, 0, NULL, NULL) != 1) return NULL;
+    char *pem = NULL;
+    long plen = BIO_ctrl(bio, 3 /* BIO_CTRL_INFO */, 0, &pem);
+    if (!pem || plen <= 0) return NULL;
+    uint8_t *der = NULL; long dlen = 0;
+    der = pem_decode(pem, &dlen);
+    if (!der) return NULL;
+    DWKey *k = (DWKey *)calloc(1, sizeof(DWKey));
+    k->retain = 0; k->typeID = TID_KEY; k->kind = isEC ? 2 : 1; k->isPublic = 0;
+    k->bits = (EVP_PKEY_get_bits && pkey) ? EVP_PKEY_get_bits(pkey) : bits;
+    k->data = der; k->len = dlen;
+    return k;
+}
 
 /* ---- code signing (minimal): SecStaticCodeCreateWithPath /
    SecStaticCodeCheckValidity.  CreateWithPath succeeds for any non-null
@@ -299,3 +597,33 @@ int SecStaticCodeCheckValidityWithErrors(void *code, unsigned int flags, void *r
     return SecStaticCodeCheckValidity(code, flags, requirement);
 }
 unsigned long SecStaticCodeGetTypeID(void) { return TID_SECCODE; }
+
+/* OSStatus-style deprecated API + modern CFData-returning API. */
+int SecKeyEncrypt(void *key, unsigned int padding, const uint8_t *plainText, size_t plainTextLen, uint8_t *cipherText, size_t *cipherTextLen) {
+    if (!cipherText || !cipherTextLen) return -50;
+    long cl = (long)*cipherTextLen;
+    if (!dw_key_encrypt((DWKey *)key, padding, plainText, (long)plainTextLen, cipherText, &cl)) return -50;
+    *cipherTextLen = (size_t)cl;
+    return 0;
+}
+int SecKeyDecrypt(void *key, unsigned int padding, const uint8_t *cipherText, size_t cipherTextLen, uint8_t *plainText, size_t *plainTextLen) {
+    if (!plainText || !plainTextLen) return -50;
+    long pl = (long)*plainTextLen;
+    if (!dw_key_decrypt((DWKey *)key, padding, cipherText, (long)cipherTextLen, plainText, &pl)) return -50;
+    *plainTextLen = (size_t)pl;
+    return 0;
+}
+void *SecKeyCreateEncryptedData(void *key, void *algorithm, void *plaintext, void *error) {
+    (void)algorithm; (void)error;
+    uint8_t buf[1024]; long len = sizeof buf;
+    const uint8_t *pb = CFDataGetBytePtr(plaintext); long plen = CFDataGetLength(plaintext);
+    if (!dw_key_encrypt((DWKey *)key, 1, pb, plen, buf, &len)) return NULL;
+    return CFDataCreate(NULL, buf, len);
+}
+void *SecKeyCreateDecryptedData(void *key, void *algorithm, void *ciphertext, void *error) {
+    (void)algorithm; (void)error;
+    uint8_t buf[1024]; long len = sizeof buf;
+    const uint8_t *cb = CFDataGetBytePtr(ciphertext); long clen = CFDataGetLength(ciphertext);
+    if (!dw_key_decrypt((DWKey *)key, 1, cb, clen, buf, &len)) return NULL;
+    return CFDataCreate(NULL, buf, len);
+}

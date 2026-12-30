@@ -305,6 +305,28 @@ Done: `Security`/Keychain tier2 gate (SecItemAdd/Delete, SecTrust basic).
 persistence to user dir.  **Acceptance**: `tests/modern/crypto` probe (RSA-2048,
 ECDSA P-256, PBKDF2 vector, X.509 self-signed decode).
 
+**Status (done, P3.3 slice — real SecKey crypto)**: `tests/modern/crypto/run.sh`
+→ `MODERN_CRYPTO_PASS` (adds two probe lines):
+- `swift/Security/SecurityX509.c`: `SecKeyCreateRandomKey` generates real
+  RSA-2048 / EC P-256 keypairs through the host OpenSSL (`libcrypto.so.3`,
+  dlopen + dlsym: `EVP_PKEY_CTX_new_id` (EVP_PKEY_RSA=6, EVP_PKEY_EC=408) +
+  `EVP_PKEY_keygen` + `PEM_write_bio_PrivateKey` → DER kept in `DWKey.data`);
+  `SecKeyCopyPublicKey` derives the SPKI public key; `SecKeyCreateSignature` /
+  `SecKeyVerifySignature` use `EVP_DigestSign/Verify` with SHA-256 (ECDSA P-256
+  or RSA PKCS#1 v1.5, chosen from the key kind / algorithm name);
+  `SecKeyEncrypt` / `SecKeyDecrypt` (PKCS#1 padding via
+  `EVP_PKEY_encrypt/decrypt`) and `SecKeyCreateEncryptedData` /
+  `SecKeyCreateDecryptedData`; `SecKeyGetBlockSize` returns bits/8 for real keys.
+- Probe: `ec=keygen=1 pub=1 sign=1 verify=1 tamper=0 sigok=1` and
+  `rsa=keygen=1 pub=1 sign=1 verify=1 tamper=0 siglen=256 blocksize=256 enc=1
+  dec=1 match=1` (tampered message fails verification, RSA decrypt round-trips).
+- Build note: rebuild Security only with `bash $HOME/work/build_security.sh`
+  (compiles SecurityC/SecurityStubs/SecurityX509 + Security.swift into
+  `swift/Security/libSecurity.dylib`; copy to `tests/tier2/libSecurity.dylib`).
+  **Gotcha**: declare `dw_host_dlopen`/`dw_host_dlsym` at the top of the file
+  before first use; `BIO_get_mem_data` is a macro in OpenSSL, use
+  `BIO_ctrl(bio, 3 /* BIO_CTRL_INFO */, 0, &pem)` (returns length) instead.
+
 ### P3.4 File system / console / FSEvents
 
 Done: `fs_shims` host-backed (all file ops via `host()`), stdio, `fs_session`,

@@ -16,6 +16,8 @@ cert=parsed=1 cn=Darwulator Test
 trust=create=0 eval=0 result=0 count=1
 cert=rejectBad=1
 key=created=1 blockSize=32 roundtrip=1
+ec=keygen=1 pub=1 sign=1 verify=1 tamper=0 sigok=1
+rsa=keygen=1 pub=1 sign=1 verify=1 tamper=0 siglen=256 blocksize=256 enc=1 dec=1 match=1
 CRYPTO_PROBE_DONE
 EXP
 )"
