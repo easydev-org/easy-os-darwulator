@@ -433,6 +433,29 @@ open class CALayer: NSObject {
         }
         let r = frame
         ctx.saveGState()
+        // Core Animation applies `transform` about the layer's anchor point
+        // (in the parent's coordinate space).
+        if !t.isIdentity {
+            let ax = r.minX + bounds.width * anchorPoint.x
+            let ay = r.minY + bounds.height * anchorPoint.y
+            ctx.translateBy(x: ax, y: ay)
+            ctx.concatenate(t)
+            ctx.translateBy(x: -ax, y: -ay)
+        }
+        // `mask`: an opaque-mask layer whose alpha clips this layer's content.
+        if let m = _dwLayerMask(self) {
+            let mframe = m.frame
+            let mctx = CGContext(width: max(1, Int(mframe.width)), height: max(1, Int(mframe.height)))
+            m._render(in: mctx, time: time)
+            let img = mctx.makeImage()
+            if let mi = img {
+                if mframe != CGRect(x: r.minX, y: r.minY, width: mframe.width, height: mframe.height) {
+                    ctx.clip(to: CGRect(x: r.minX, y: r.minY, width: mframe.width, height: mframe.height), mask: mi)
+                } else {
+                    ctx.clip(to: mframe, mask: mi)
+                }
+            }
+        }
         if op < 0.999 { ctx.setAlpha(CGFloat(op)) }
         if cornerRadius > 0 || masksToBounds {
             ctx.addRoundedRect(in: r, cornerWidth: cornerRadius, cornerHeight: cornerRadius)
@@ -518,6 +541,14 @@ open class CALayer: NSObject {
         }
         ctx.restoreGState()
     }
+}
+
+// Side table for CALayer.mask (stored outside the class so the CALayer
+// vtable/layout stays unchanged for prebuilt clients).
+nonisolated(unsafe) private var _dwLayerMasks: [ObjectIdentifier: CALayer] = [:]
+func _dwLayerMask(_ l: CALayer) -> CALayer? { return _dwLayerMasks[ObjectIdentifier(l)] }
+func _dwSetLayerMask(_ l: CALayer, _ m: CALayer?) {
+    if let m = m { _dwLayerMasks[ObjectIdentifier(l)] = m } else { _dwLayerMasks.removeValue(forKey: ObjectIdentifier(l)) }
 }
 
 @objc(CADisplayLink)

@@ -748,7 +748,17 @@ public extension CALayer {
     var filters: [Any]? { get { fatalError() } set { fatalError() } }
 }
 public extension CALayer {
-    func hitTest(_ p: CGPoint) -> CALayer? { fatalError() }
+    /// Hit-test `p` (in the receiver's superlayer coordinates): returns the
+    /// deepest visible sublayer whose frame contains the point, or `self`
+    /// when the point lies in this layer's frame (and this layer is drawn).
+    func hitTest(_ p: CGPoint) -> CALayer? {
+        if isHidden || opacity <= 0.001 { return nil }
+        for l in sublayers.sorted(by: { $0.zPosition > $1.zPosition }) {
+            if let hit = l.hitTest(p) { return hit }
+        }
+        if frame.contains(p) { return self }
+        return nil
+    }
 }
 public extension CALayer {
     var isDoubleSided: Bool { get { fatalError() } set { fatalError() } }
@@ -763,7 +773,10 @@ public extension CALayer {
     var magnificationFilter: CALayerContentsFilter { get { fatalError() } set { fatalError() } }
 }
 public extension CALayer {
-    var mask: CALayer? { get { fatalError() } set { fatalError() } }
+    var mask: CALayer? {
+        get { return _dwLayerMask(self) }
+        set { _dwSetLayerMask(self, newValue) }
+    }
 }
 public extension CALayer {
     var maskedCorners: CACornerMask { get { fatalError() } set { fatalError() } }

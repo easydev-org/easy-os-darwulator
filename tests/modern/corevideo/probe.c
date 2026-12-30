@@ -31,7 +31,9 @@ int main(void) {
     int stoprc = CVDisplayLinkStop(link);
     printf("stop=%d frames=%d valid=%d period=%d scalar=%d runningAfter=%d\n", stoprc, frames >= 3 ? 1 : 0, sawValid, sawPeriod, sawScalar, CVDisplayLinkIsRunning(link));
     printf("stopAgain=%d\n", CVDisplayLinkStop(link));
-    printf("setDisplay=%d cur=%u\n", CVDisplayLinkSetCurrentCGDisplay(link, 2), CVDisplayLinkGetCurrentCGDisplay(link));
+    int setDispRc = CVDisplayLinkSetCurrentCGDisplay(link, 2);
+    unsigned int curDisp = CVDisplayLinkGetCurrentCGDisplay(link);
+    printf("setDisplay=%d cur=%u\n", setDispRc, curDisp);
     CVDisplayLinkRelease(link);
     printf("CV_PROBE_DONE\n");
     return 0;

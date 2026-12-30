@@ -78,6 +78,14 @@ build_mod CoreGraphics "$ROOT/swift/CoreGraphics"
   "$OUT/CoreGraphics.o" "$OUT/CoreGraphicsC.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" \
   -L "$ROOT/swift/Combine" -L "$ROOT/swift/Observation" -lSystem -lswiftCore -lObjectiveC -lFoundation
 build_mod QuartzCore "$ROOT/swift/QuartzCore"
+# QuartzCore C shims (CACurrentMediaTime, CATransform3D*, kCA* keys) are part
+# of the dylib: relink with QuartzCoreC.o after the Swift module build.
+"${CLANG:-clang}" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -c "$ROOT/swift/QuartzCore/QuartzCoreC.c" -o "$OUT/QuartzCoreC.o"
+"$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
+  -dylib -install_name "$(install_name_for QuartzCore)" -o "$ROOT/swift/QuartzCore/libQuartzCore.dylib" \
+  "$OUT/QuartzCore.o" "$OUT/QuartzCoreC.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" \
+  -L "$ROOT/swift/Combine" -L "$ROOT/swift/Observation" \
+  -lSystem -lswiftCore -lObjectiveC -lFoundation -needed_library "$ROOT/swift/CoreGraphics/libCoreGraphics.dylib"
 LINK_EXTRA="-needed_library $ROOT/swift/CoreGraphics/libCoreGraphics.dylib -needed_library $ROOT/swift/QuartzCore/libQuartzCore.dylib"
 # P27.3z+22: DeveloperToolsSupport module (ImageResource/ColorResource)
 DTS_DIR="$ROOT/swift/DeveloperToolsSupport"

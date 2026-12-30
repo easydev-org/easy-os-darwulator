@@ -339,6 +339,15 @@ public class CGContext: NSObject {
     private var gstack: [[CGColor]] = []
     public var userSpaceTransform: CGAffineTransform = .identity
     public var flipped: Bool = false
+    /// Per-context gstate extras stored outside the instance (adding a stored
+    /// property would change the class layout and break prebuilt clients).
+    nonisolated(unsafe) private static var _extraStacks: [ObjectIdentifier: [(alpha: CGFloat, lineWidth: CGFloat, ctm: CGAffineTransform)]] = [:]
+    private static func _saveExtra(saveState s: (alpha: CGFloat, lineWidth: CGFloat, ctm: CGAffineTransform), for ctx: CGContext) {
+        _extraStacks[ObjectIdentifier(ctx), default: []].append(s)
+    }
+    private static func _popExtra(for ctx: CGContext) -> (alpha: CGFloat, lineWidth: CGFloat, ctm: CGAffineTransform)? {
+        return _extraStacks[ObjectIdentifier(ctx)]?.popLast()
+    }
 
     public init(width: Int, height: Int) {
         self.width = width
@@ -351,9 +360,14 @@ public class CGContext: NSObject {
         _rasterBuf = nil
     }
 
-    public func saveGState() { gstack.append([fillColor, strokeColor]); emit("saveGState", []) }
+    public func saveGState() {
+        gstack.append([fillColor, strokeColor])
+        CGContext._saveExtra(saveState: (alpha, lineWidth, userSpaceTransform), for: self)
+        emit("saveGState", [])
+    }
     public func restoreGState() {
         if let c = gstack.popLast() { fillColor = c[0]; strokeColor = c[1] }
+        if let e = CGContext._popExtra(for: self) { alpha = e.alpha; lineWidth = e.lineWidth; userSpaceTransform = e.ctm }
         emit("restoreGState", [])
     }
     public func setFillColor(_ color: CGColor) { fillColor = color; emit("setFillColor", color.components) }

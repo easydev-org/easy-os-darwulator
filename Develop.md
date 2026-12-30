@@ -641,3 +641,49 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   已加入 `tests/run_all.sh`，现为 102 项）：create/nominal/startNoCb/setcb/
   start/startAgain/stop(frames>=3)/stopAgain/setDisplay。
 - 回归：run_all 102/102、corpus_real、host_gate、tier2、gui_apps 全通过。
+
+## P2.3 CoreAnimation：CGContext 仿射 CTM / CALayer transform、mask、hitTest
+
+- `swift/CoreGraphics/CGRaster.swift`：`_RState` 增加仿射矩阵 `a,b,c,d`（默认
+  恒等）；`concat` 按 CGAffineTransform 规则组合 `old * t`；`translate` 平移由
+  矩阵作用；`scale`/`rotate` 更新线性部分。`fill`/`stroke`/`fillEllipse`/
+  `fillRoundedRect` 在线性部分非恒等时走 `fillPolygon`/`strokePolyline` 多边形
+  变换（恒等保持旧快路径 —— **必须保证 swiftui_vm golden 不变**）。
+  `addRect`/`addEllipse` 非恒等时把角点/椭圆点经矩阵变换后加入当前路径。
+- `swift/CoreGraphics/CoreGraphics.swift`：`saveGState`/`restoreGState` 额外
+  保存/恢复 `alpha`、`lineWidth`、`userSpaceTransform`。
+  **重要 ABI 坑**：不能给 `CGContext` 增加实例存储属性（预编译客户端按旧类布局
+  分配对象 → 段错误/`realize_class` 崩溃）；用 `static var _extraStacks:
+  [ObjectIdentifier: [...]]`（静态属性不影响实例布局）。同理 CGPath/CALayer 等
+  已有类的新状态都放侧表（如 `_dwLayerMasks`）。
+- `swift/QuartzCore/QuartzCore.swift`：`CALayer._render` 在 `saveGState` 后对
+  `transform` 做“绕 anchor point”的变换：
+  `translate(ax,ay) · concatenate(t) · translate(-ax,-ay)`；随后若
+  `_dwLayerMask(self)` 非空，离屏 `CGContext` 渲染 mask 层，`makeImage()` 后
+  `ctx.clip(to: maskFrame, mask: mi)`；`mask` 属性在
+  `QuartzCoreSurfaceP31.swift` 的 extension 改为读写侧表（原 `fatalError`）。
+  `hitTest(_:)`：按 zPosition 倒序递归子层，跳过 isHidden/opacity≈0，帧包含点
+  则返回；否则自身 frame 包含点返回 self。
+- `swift/build_ui.sh`：`build_mod QuartzCore` 后重新编译
+  `swift/QuartzCore/QuartzCoreC.c` 并重链 `QuartzCoreC.o`（与 CoreGraphicsC.o
+  同模式）。否则 C 符号 `CACurrentMediaTime`/`CATransform3D*`/`kCA*` 会从
+  dylib 里消失 → gui_apps 里 Rectangle 报
+  `unresolved symbol _CACurrentMediaTime`。
+- **重建同步纪律**：跑过 `swift/build_ui.sh` 之后，把每个重建模块的
+  `lib<Mod>.dylib` 复制到**所有** `tests/{ui/libs,text/libs,metal/libs,swiftlibs,
+  foundation,tier2}`；并把依赖它们的 modern 探针（如
+  `tests/modern/quartzcore`、`swiftui_vm` 的 `build/ours`）用
+  `tests/modern/build_swift.sh` / `tests/swiftui_vm/build.sh` 重新编译。
+  旧探针按不同类布局链接会在 `objc_allocWithZone`/`realize_class` 段错误。
+  非本切片模块（AppKit/SwiftUI/CoreText 等）重建产生的 dylib 用 `git checkout`
+  还原，避免混入无关二进制改动。
+- 门禁：`tests/modern/quartzcore/{probe.swift,run.sh}`（已加入 run_all，103 项）：
+  `ctm=red=255,0,0 green=0,255,0 blue=0,0,255 gap=0 restored=true`、
+  `scale=in=255,255 edge=0 orig=255,255`（anchor 0.5 缩放）、
+  `mask=left=255,255 right=0 set=true`、`hit=deep=b mid=a root=true out=true`。
+- 附带修复：`tests/modern/corevideo/probe.c` 的 `setDisplay` 一行原来在
+  `printf` 参数里嵌套调用有副作用，参数求值顺序未知导致偶发 `cur=13`；
+  已改为先取返回值再打印。
+- 回归：run_all 103/103、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）、swiftui_vm golden
+  PASS。

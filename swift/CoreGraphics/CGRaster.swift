@@ -69,6 +69,10 @@ private struct _RState {
     var lineWidth: Double = 1
     var tx: Double = 0
     var ty: Double = 0
+    var a: Double = 1
+    var b: Double = 0
+    var c: Double = 0
+    var d: Double = 1
     var clip: CGRect? = nil
     var clipPath: [_RSubpath]? = nil
     var blend: Int = 0
@@ -957,7 +961,8 @@ public final class _CGRaster {
             if args.count == 1 { return _RColor(r: Double(args[0]), g: Double(args[0]), b: Double(args[0]), a: 1) }
             return _RColor(r: 0, g: 0, b: 0, a: 1)
         }
-        func tx(_ x: Double, _ y: Double) -> _RPoint { return _RPoint(x: x + st.tx, y: y + st.ty) }
+        func tx(_ x: Double, _ y: Double) -> _RPoint { return _RPoint(x: st.a * x + st.c * y + st.tx, y: st.b * x + st.d * y + st.ty) }
+        func isLinearIdentity(_ s: _RState) -> Bool { return s.a == 1 && s.b == 0 && s.c == 0 && s.d == 1 }
         func commitCur() {
             if !cur.points.isEmpty { subs.append(cur) }
             cur = _RSubpath(); curHas = false
@@ -998,6 +1003,10 @@ public final class _CGRaster {
             }
             cur.closed = true
             commitCur()
+        }
+        func xform(_ x: Double, _ y: Double) -> _RPoint { return _RPoint(x: st.a * x + st.c * y + st.tx, y: st.b * x + st.d * y + st.ty) }
+        func rectPoly(_ x: Double, _ y: Double, _ w: Double, _ h: Double) -> [_RPoint] {
+            return [xform(x, y), xform(x + w, y), xform(x + w, y + h), xform(x, y + h)]
         }
         func addRoundedPath(_ x: Double, _ y: Double, _ w: Double, _ h: Double, _ cw: Double, _ ch: Double) {
             let r = max(0, min(cw, min(w, h) / 2))
@@ -1059,8 +1068,15 @@ public final class _CGRaster {
             case "setLineJoin": st.lineJoin = a.count > 0 ? Int(a[0]) : 0
             case "concat":
                 if a.count >= 6 {
-                    // Apply affine to subsequent ops via translation only (approx)
-                    st.tx += a[4]; st.ty += a[5]
+                    // Concatenate affine transform: new = old * t (CGAffineTransform order).
+                    let ta = a[0], tb = a[1], tc = a[2], td = a[3], ttx = a[4], tty = a[5]
+                    let na = st.a * ta + st.b * tc
+                    let nb = st.a * tb + st.b * td
+                    let nc = st.c * ta + st.d * tc
+                    let nd = st.c * tb + st.d * td
+                    let ntx = st.a * ttx + st.b * tty + st.tx
+                    let nty = st.c * ttx + st.d * tty + st.ty
+                    st.a = na; st.b = nb; st.c = nc; st.d = nd; st.tx = ntx; st.ty = nty
                 }
             case "setMiterLimit", "setShouldAntialias", "setPatternPhase", "addArcTangent":
                 break
@@ -1092,9 +1108,25 @@ public final class _CGRaster {
                         _activeClipPath = maskPts
                     }
                 }
-            case "translate": if a.count >= 2 { st.tx += a[0]; st.ty += a[1] }
-            case "scale": break
-            case "rotate": break
+            case "translate":
+                if a.count >= 2 {
+                    let dx = a[0], dy = a[1]
+                    st.tx += st.a * dx + st.c * dy
+                    st.ty += st.b * dx + st.d * dy
+                }
+            case "scale":
+                if a.count >= 2 {
+                    st.a *= a[0]; st.b *= a[0]; st.c *= a[1]; st.d *= a[1]
+                }
+            case "rotate":
+                if a.count >= 1 {
+                    let ang = a[0], cs = _rCos(ang), sn = _rSin(ang)
+                    let na = st.a * cs + st.b * sn
+                    let nb = st.a * sn - st.b * cs
+                    let nc = st.c * cs + st.d * sn
+                    let nd = st.c * sn - st.d * cs
+                    st.a = na; st.b = nb; st.c = nc; st.d = nd
+                }
             case "clip":
                 if a.count >= 4 {
                     let r = CGRect(x: CGFloat(a[0] + st.tx), y: CGFloat(a[1] + st.ty), width: CGFloat(a[2]), height: CGFloat(a[3]))
@@ -1115,8 +1147,12 @@ public final class _CGRaster {
             case "fill":
                 if a.count >= 4 {
                     _blendMode = st.blend
-                    if st.shadowBlur > 0 { drawShadowRect(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st, st.clip) }
-                    fillRectRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st.fill, st.alpha, st.clip)
+                    if isLinearIdentity(st) {
+                        if st.shadowBlur > 0 { drawShadowRect(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st, st.clip) }
+                        fillRectRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st.fill, st.alpha, st.clip)
+                    } else {
+                        fillPolygon([_RSubpath(points: rectPoly(a[0], a[1], a[2], a[3]), closed: true)], st.fill, st.alpha, st.clip)
+                    }
                 }
             case "clear":
                 if a.count >= 4 {
@@ -1134,9 +1170,23 @@ public final class _CGRaster {
                     }
                 }
             case "stroke":
-                if a.count >= 4 { strokeRectRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st.lineWidth, st.stroke, st.alpha, st.clip) }
+                if a.count >= 4 {
+                    if isLinearIdentity(st) { strokeRectRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st.lineWidth, st.stroke, st.alpha, st.clip) }
+                    else {
+                        var pts = rectPoly(a[0], a[1], a[2], a[3]); pts.append(pts[0])
+                        strokePolyline([_RSubpath(points: pts, closed: false)], st.lineWidth, st.stroke, st.alpha, st.clip)
+                    }
+                }
             case "fillEllipse":
-                if a.count >= 4 { fillEllipseRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st.fill, st.alpha, st.clip) }
+                if a.count >= 4 {
+                    if isLinearIdentity(st) { fillEllipseRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], st.fill, st.alpha, st.clip) }
+                    else {
+                        let cx = a[0] + a[2] / 2, cy = a[1] + a[3] / 2, rx = a[2] / 2, ry = a[3] / 2
+                        var pts: [_RPoint] = []
+                        for i in 0..<32 { let ang = Double(i) * 6.283185307179586 / 32.0; pts.append(xform(cx + _rCos(ang) * rx, cy + _rSin(ang) * ry)) }
+                        fillPolygon([_RSubpath(points: pts, closed: true)], st.fill, st.alpha, st.clip)
+                    }
+                }
             case "strokeEllipse":
                 if a.count >= 4 {
                     let subs2 = [_RSubpath(points: (0..<32).map { i -> _RPoint in
@@ -1146,7 +1196,13 @@ public final class _CGRaster {
                     strokePolyline(subs2, st.lineWidth, st.stroke, st.alpha, st.clip)
                 }
             case "fillRoundedRect":
-                if a.count >= 5 { fillRoundedRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], a[4], a.count > 5 ? a[5] : a[4], st.fill, st.alpha, st.clip) }
+                if a.count >= 5 {
+                    if isLinearIdentity(st) { fillRoundedRaw(a[0] + st.tx, a[1] + st.ty, a[2], a[3], a[4], a.count > 5 ? a[5] : a[4], st.fill, st.alpha, st.clip) }
+                    else {
+                        let x = a[0], y = a[1], w = a[2], h = a[3]
+                        fillPolygon([_RSubpath(points: rectPoly(x, y, w, h), closed: true)], st.fill, st.alpha, st.clip)
+                    }
+                }
             case "beginPath":
                 subs = []; cur = _RSubpath(); curHas = false
             case "moveTo":
@@ -1173,12 +1229,22 @@ public final class _CGRaster {
             case "addRect":
                 if a.count >= 4 {
                     commitCur()
-                    addRectPath(a[0] + st.tx, a[1] + st.ty, a[2], a[3])
+                    if isLinearIdentity(st) { addRectPath(a[0] + st.tx, a[1] + st.ty, a[2], a[3]) }
+                    else {
+                        let ps = rectPoly(a[0], a[1], a[2], a[3])
+                        cur.points.append(contentsOf: ps); cur.closed = true; commitCur()
+                    }
                 }
             case "addEllipse":
                 if a.count >= 4 {
                     commitCur()
-                    addEllipsePath(a[0] + st.tx, a[1] + st.ty, a[2], a[3])
+                    if isLinearIdentity(st) { addEllipsePath(a[0] + st.tx, a[1] + st.ty, a[2], a[3]) }
+                    else {
+                        let cx = a[0] + a[2] / 2, cy = a[1] + a[3] / 2, rx = a[2] / 2, ry = a[3] / 2
+                        var first = true
+                        for i in 0..<32 { let ang = Double(i) * 6.283185307179586 / 32.0; let p = xform(cx + _rCos(ang) * rx, cy + _rSin(ang) * ry); if first { cur.points.append(p); first = false } else { cur.points.append(p) } }
+                        cur.closed = true; commitCur()
+                    }
                 }
             case "addRoundedRect":
                 if a.count >= 5 {

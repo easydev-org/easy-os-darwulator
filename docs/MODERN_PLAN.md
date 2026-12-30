@@ -517,3 +517,39 @@ stream; measure each stream before/after (symbol counts, gate outputs).
   (the earlier 112-byte private struct misread `flags`); the thread must use
   `pthread_cond_timedwait` with `CLOCK_REALTIME` and check `stop` after the
   wait (not `while (!stop)` inside the lock, which delays stop by a frame).
+
+### P2.3 CoreAnimation slices: CGContext affine CTM, CALayer transform / mask / hitTest
+
+**Status (done, P2.3 slice — CoreAnimation)**: new gate
+`tests/modern/quartzcore/run.sh` → `MODERN_QUARTZCORE_PASS` (run_all 103):
+- `swift/CoreGraphics/CGRaster.swift`: `_RState` carries a full affine CTM
+  (`a,b,c,d,tx,ty`); `concat`/`translate`/`scale`/`rotate` compose it like
+  `CGAffineTransform`; `fill`/`stroke`/`fillEllipse`/`fillRoundedRect`/
+  `addRect`/`addEllipse` transform through polygons when the linear part is
+  non-identity (identity path keeps the original fast path so the
+  `swiftui_vm` goldens are unchanged).
+- `swift/CoreGraphics/CoreGraphics.swift`: `saveGState`/`restoreGState` also
+  save/restore `alpha`, `lineWidth`, `userSpaceTransform` (stored in a static
+  side table keyed by context — **never add stored properties to CGContext**,
+  prebuilt Swift clients crash on the changed layout).
+- `swift/QuartzCore/QuartzCore.swift`: `CALayer._render` applies `transform`
+  about the anchor point (`translate(anchor) · transform · translate(-anchor)`)
+  and `mask` by rendering the mask layer offscreen into a `CGImage` and
+  clipping (`ctx.clip(to:mask:)`); `mask` is stored in a side table
+  (`_dwLayerMask`/`_dwSetLayerMask`) exposed via the extension in
+  `QuartzCoreSurfaceP31.swift` (was `fatalError`).
+- `swift/QuartzCore/QuartzCoreSurfaceP31.swift`: `hitTest(_:)` returns the
+  topmost visible sublayer containing the point (skipping hidden/transparent
+  layers), else `self` when the frame contains it.
+- `swift/build_ui.sh`: QuartzCore now relinks with `QuartzCoreC.o` (like
+  CoreGraphicsC.o), restoring the C symbols `CACurrentMediaTime`,
+  `CATransform3D*`, `kCA*` (their loss made Rectangle fail with
+  `unresolved symbol _CACurrentMediaTime`).
+- Probe (`tests/modern/quartzcore/probe.swift`): `ctm=red=255,0,0
+  green=0,255,0 blue=0,0,255 gap=0 restored=true`,
+  `scale=in=255,255 edge=0 orig=255,255`,
+  `mask=left=255,255 right=0 set=true`, `hit=deep=b mid=a root=true out=true`.
+- Gotchas: after any `build_ui.sh` run copy **every** rebuilt module's dylib
+  into all `tests/{ui/libs,text/libs,metal/libs,swiftlibs,foundation,tier2}`
+  dirs and rebuild the modern probes that link them — a probe built against a
+  different class layout crashes in `objc_allocWithZone`/realize_class.
