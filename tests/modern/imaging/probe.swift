@@ -4,6 +4,7 @@
 // is covered by imageio.macho in the same run.sh.
 import Foundation
 import CoreGraphics
+import CoreText
 
 @main
 struct ImagingProbe {
@@ -33,6 +34,37 @@ struct ImagingProbe {
         c3.draw(raw, in: CGRect(x: 0, y: 0, width: 2, height: 2))
         let b3 = c3._rasterBuffer()
         print("raw=w=\(raw.width) h=\(raw.height) px=\(b3[0]),\(b3[1]),\(b3[2]),\(b3[3])")
+
+        // CoreText depth: CTFont -> CTLine -> CTLineDraw into a CGContext and
+        // verify glyph ink pixels; CTFramesetter -> CTFrame -> CTFrameDraw.
+        let font = CTFontCreateWithName("DejaVuSans", 32, nil)
+        let line = CTLineCreateWithString("Hello", font)
+        let tb = CTLineGetTypographicBounds(line)
+        let tc = CGContext(width: 120, height: 56)
+        CTLineDraw(line, in: tc, at: CGPoint(x: 4, y: 40))
+        let tbuf = tc._rasterBuffer()
+        var ink = 0
+        var minX = 120, maxX = -1
+        for y in 0..<56 {
+            for x in 0..<120 {
+                let i = (y * 120 + x) * 4
+                if tbuf[i + 3] > 32 {
+                    ink += 1
+                    if x < minX { minX = x }
+                    if x > maxX { maxX = x }
+                }
+            }
+        }
+        print("ct=glyphs=\(CTLineGetGlyphCount(line)) width=\(Int(tb.width)) asc=\(Int(tb.ascent)) ink=\(ink > 100) bbox=\(minX >= 0 && maxX < 120 && maxX - minX > 30)")
+
+        let fs = CTFramesetterCreateWithAttributedString(NSAttributedString(string: "The quick brown fox jumps over the lazy dog"), font: font)
+        let frame = CTFramesetterCreateFrame(fs, NSRange(location: 0, length: 43), CGRect(x: 0, y: 0, width: 150, height: 200), nil)
+        let fc = CGContext(width: 160, height: 200)
+        CTFrameDraw(frame, in: fc)
+        let fbuf = fc._rasterBuffer()
+        var fink = 0
+        for i in stride(from: 3, to: fbuf.count, by: 4) { if fbuf[i] > 32 { fink += 1 } }
+        print("ctframe=lines=\(CTFrameGetLines(frame).count > 1) origins=\(CTFrameGetLineOrigins(frame).count) ink=\(fink > 300)")
         print("IMAGING_PROBE_DONE")
     }
 }

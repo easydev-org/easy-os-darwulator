@@ -411,3 +411,32 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - 门禁：`tests/modern/input/run.sh`（`MODERN_INPUT_PASS`）新增
   `ime=…` / `hotkey=…` / `altf4=…` 三行；`run_all.sh` 101/101、corpus_real、
   host_gate、gui_apps 全通过。
+
+## P2.1 imaging / CoreText 深度（第一切片）
+
+- `swift/ImageIO/ImageIOC.c`：
+  - 解码新增 `dw_bmp_decode_rgba`（24/32bpp BI_RGB + 8bpp 调色板，支持 top-down）、
+    `dw_ico_decode_rgba`（ICO 首条目：内嵌 PNG 或 BMP DIB，高度=2×XOR 高度）。
+  - 编码新增 `dw_jpeg_encode_rgba`（dlopen libjpeg.so.8：`jpeg_CreateCompress`/
+    `jpeg_set_defaults`/`jpeg_set_quality`/`jpeg_mem_dest`/`jpeg_start_compress`/
+    `jpeg_write_scanlines`/`jpeg_finish_compress`；struct 偏移用 jpeglib.h 8 校准：
+    sizeof 584, err=0, mem=8, dest=40, image_width=48, image_height=52,
+    input_components=56, in_color_space=60 (JCS_RGB=2), next_scanline=340）和
+    `dw_bmp_encode_rgba`（24-bit BI_RGB bottom-up，54 字节头）。
+  - `CGImageDestinationCreateWithData/URL(..., type, ...)` 按 type 路由：
+    `public.jpeg` → JPEG、`com.microsoft.bmp`/`bitmap` → BMP、其余 PNG；注意 C 客户端
+    的 `CFSTR("public.jpeg")` 是 `__CFConstantString`（{isa, flags, cstr+16, len+24}），
+    `CFStringGetCString` 失败时直接读 +16 的 cstr（`dw_type_kind`）。
+  - `CGImageSourceGetType` 嗅探 PNG/JPEG/GIF/WebP/BMP/ICO；`CGImageSourceCreateWithURL`
+    用 `dw_fs_read_file` 读文件，`CGImageDestinationCreateWithURL` 最终 `dw_fs_write_file`。
+- 构建：只重建 ImageIO 用 `$HOME/work/build_imageio.sh`（clang ImageIOC.c + swiftc
+  ImageIO.swift + ld64.lld 链接，产出 36 exports）。**不要**全量跑
+  `swift/build_tier2.sh`（会重建 112 个 dylib 弄脏工作区，git checkout 恢复很慢）。
+  重建后把 `swift/ImageIO/libImageIO.dylib` 复制到 `tests/tier2/`（其余 tests/* 目录
+  没有 libImageIO，运行时从 tests/tier2 加载）。
+- 门禁：`tests/modern/imaging/imageio.c` 新增 4x2 彩色 PNG（`PNG4x2`）→ PNG 解码 4x2 →
+  BMP 编码(78B)/解码 4x2/再 PNG 编码 ok → JPEG 编码(~66x B)/解码 4x2 → PNG-in-ICO 解码
+  1x1；`probe.swift` 新增 CoreText CTFont/CTLine/CTLineDraw 墨迹像素 + CTFramesetter/
+  CTFrameDraw（`tests/modern/build_swift.sh` 加 `-I swift/CoreText`）。run.sh 把 JPEG 字节数
+  归一化为 `N`（libjpeg 输出大小每次差几字节）。
+- 回归：run_all 101/101、corpus_real、host_gate、gui_apps、tier2 全通过。

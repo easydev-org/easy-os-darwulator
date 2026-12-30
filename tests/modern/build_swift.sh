@@ -18,7 +18,7 @@ src="$1"; out="$2"; obj="${out%.macho}.o"
   -I swift/Combine -I swift/Observation -I swift/Dispatch -I swift/OSLog \
   -I swift/UniformTypeIdentifiers -I swift/UserNotifications \
   -I swift/CoreTransferable -I swift/DeveloperToolsSupport \
-  -I swift/QuartzCore -I swift/Metal -I swift/SwiftUI \
+  -I swift/QuartzCore -I swift/Metal -I swift/SwiftUI -I swift/CoreText \
   -emit-object -o "$obj" "$src"
 "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
   -o "$out" "$obj" \

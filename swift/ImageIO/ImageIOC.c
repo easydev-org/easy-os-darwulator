@@ -234,10 +234,214 @@ uint8_t *dw_png_encode_rgba(const uint8_t *rgba, int w, int h, int *outLen) {
 }
 
 
+extern void *dw_host_dlopen(const char *name, int flags);
+extern void *dw_host_dlsym(void *handle, const char *name);
+static void *dw_jpeg_lib(void);
+static jmp_buf *dw_jpeg_jmp;
+static void dw_jpeg_error_exit(void *cinfo);
+
+// ---- BMP decode (24/32 bpp BI_RGB, bottom-up or top-down; 8bpp palette) ----
+uint8_t *dw_bmp_decode_rgba(const uint8_t *data, int len, int *outW, int *outH, int *outLen) {
+    if (len < 54 || data[0] != 'B' || data[1] != 'M') return NULL;
+    uint32_t off = (uint32_t)data[10] | ((uint32_t)data[11] << 8) | ((uint32_t)data[12] << 16) | ((uint32_t)data[13] << 24);
+    uint32_t hdr = (uint32_t)data[14] | ((uint32_t)data[15] << 8) | ((uint32_t)data[16] << 16) | ((uint32_t)data[17] << 24);
+    if (hdr < 40) return NULL;
+    int w = (int)((uint32_t)data[18] | ((uint32_t)data[19] << 8) | ((uint32_t)data[20] << 16) | ((uint32_t)data[21] << 24));
+    int hraw = (int)((uint32_t)data[22] | ((uint32_t)data[23] << 8) | ((uint32_t)data[24] << 16) | ((uint32_t)data[25] << 24));
+    int topdown = 0;
+    int h = hraw;
+    if (h < 0) { h = -h; topdown = 1; }
+    int bpp = data[28] | (data[29] << 8);
+    uint32_t comp = (uint32_t)data[30] | ((uint32_t)data[31] << 8) | ((uint32_t)data[32] << 16) | ((uint32_t)data[33] << 24);
+    if (w <= 0 || h <= 0 || w > 32768 || h > 32768) return NULL;
+    if (comp != 0 && comp != 3) return NULL;
+    if (bpp != 24 && bpp != 32 && bpp != 8) return NULL;
+    int bytespp = bpp / 8;
+    size_t stride = ((size_t)w * bytespp + 3) & ~(size_t)3;
+    if ((size_t)off + stride * (size_t)h > (size_t)len) {
+        // tolerate truncated tail for 24bpp
+        if ((size_t)off >= (size_t)len) return NULL;
+    }
+    uint8_t *rgba = (uint8_t*)malloc((size_t)w * h * 4);
+    if (!rgba) return NULL;
+    const uint8_t *pal = (bpp == 8) ? (data + 54) : NULL;
+    for (int y = 0; y < h; y++) {
+        int sy = topdown ? y : (h - 1 - y);
+        const uint8_t *row = data + off + (size_t)sy * stride;
+        const uint8_t *src = row;
+        size_t avail = (off + (size_t)(sy + 1) * stride <= (size_t)len) ? stride : ((size_t)len > off + (size_t)sy * stride ? (size_t)len - off - (size_t)sy * stride : 0);
+        for (int x = 0; x < w; x++) {
+            uint8_t *o = rgba + ((size_t)y * w + x) * 4;
+            if (bpp == 24) {
+                size_t i = (size_t)x * 3;
+                if (i + 2 < avail) { o[0] = src[i + 2]; o[1] = src[i + 1]; o[2] = src[i]; }
+                else { o[0] = o[1] = o[2] = 0; }
+                o[3] = 255;
+            } else if (bpp == 32) {
+                size_t i = (size_t)x * 4;
+                if (i + 3 < avail) { o[0] = src[i + 2]; o[1] = src[i + 1]; o[2] = src[i]; o[3] = src[i + 3]; }
+                else { o[0] = o[1] = o[2] = 0; o[3] = 255; }
+            } else {
+                size_t i = (size_t)x;
+                int idx = (i < avail) ? src[i] : 0;
+                if (pal && 54 + idx * 4 + 2 < len) { o[0] = pal[idx*4+2]; o[1] = pal[idx*4+1]; o[2] = pal[idx*4]; }
+                else { o[0] = o[1] = o[2] = 0; }
+                o[3] = 255;
+            }
+        }
+    }
+    *outW = w; *outH = h; *outLen = w * h * 4;
+    return rgba;
+}
+
+// ---- ICO decode (first entry; PNG-compressed or BMP DIB) ----
+uint8_t *dw_ico_decode_rgba(const uint8_t *data, int len, int *outW, int *outH, int *outLen) {
+    if (len < 22 || data[0] != 0 || data[1] != 0 || data[2] != 1 || data[3] != 0) return NULL;
+    int count = data[4] | (data[5] << 8);
+    if (count < 1) return NULL;
+    // entry 0 at offset 6
+    int e = 6;
+    uint32_t size = (uint32_t)data[e+8] | ((uint32_t)data[e+9] << 8) | ((uint32_t)data[e+10] << 16) | ((uint32_t)data[e+11] << 24);
+    uint32_t off = (uint32_t)data[e+12] | ((uint32_t)data[e+13] << 8) | ((uint32_t)data[e+14] << 16) | ((uint32_t)data[e+15] << 24);
+    if (off + size > (uint32_t)len || size < 8) return NULL;
+    const uint8_t *p = data + off;
+    // PNG inside ICO
+    if (p[0] == 0x89 && p[1] == 'P' && p[2] == 'N' && p[3] == 'G') {
+        return dw_png_decode_rgba(p, (int)size, outW, outH, outLen);
+    }
+    // BMP DIB without the BITMAPFILEHEADER: 40-byte header, height is doubled (XOR+AND masks)
+    if (size < 40) return NULL;
+    uint32_t hdr = (uint32_t)p[0] | ((uint32_t)p[1] << 8) | ((uint32_t)p[2] << 16) | ((uint32_t)p[3] << 24);
+    if (hdr < 40) return NULL;
+    int w = (int)((uint32_t)p[4] | ((uint32_t)p[5] << 8) | ((uint32_t)p[6] << 16) | ((uint32_t)p[7] << 24));
+    int hraw = (int)((uint32_t)p[8] | ((uint32_t)p[9] << 8) | ((uint32_t)p[10] << 16) | ((uint32_t)p[11] << 24));
+    int bpp = p[14] | (p[15] << 8);
+    int h = hraw / 2;
+    if (w <= 0 || h <= 0 || w > 1024 || h > 1024) return NULL;
+    if (bpp != 32 && bpp != 24) return NULL;
+    int bytespp = bpp / 8;
+    size_t stride = ((size_t)w * bytespp + 3) & ~(size_t)3;
+    uint8_t *rgba = (uint8_t*)calloc((size_t)w * h, 4);
+    if (!rgba) return NULL;
+    const uint8_t *src0 = p + hdr;
+    for (int y = 0; y < h; y++) {
+        const uint8_t *row = src0 + (size_t)(h - 1 - y) * stride;
+        for (int x = 0; x < w; x++) {
+            uint8_t *o = rgba + ((size_t)y * w + x) * 4;
+            if (bpp == 32) { o[0] = row[x*4+2]; o[1] = row[x*4+1]; o[2] = row[x*4]; o[3] = row[x*4+3]; }
+            else { o[0] = row[x*3+2]; o[1] = row[x*3+1]; o[2] = row[x*3]; o[3] = 255; }
+        }
+    }
+    *outW = w; *outH = h; *outLen = w * h * 4;
+    return rgba;
+}
+
+// ---- BMP encode (24-bit BI_RGB, bottom-up) ----
+uint8_t *dw_bmp_encode_rgba(const uint8_t *rgba, int w, int h, int *outLen) {
+    if (w <= 0 || h <= 0) return NULL;
+    size_t stride = ((size_t)w * 3 + 3) & ~(size_t)3;
+    size_t remap = stride * (size_t)h;
+    size_t total = 54 + remap;
+    uint8_t *out = (uint8_t*)calloc(1, total);
+    if (!out) return NULL;
+    out[0] = 'B'; out[1] = 'M';
+    uint32_t fsz = (uint32_t)total;
+    out[2] = fsz & 0xff; out[3] = (fsz >> 8) & 0xff; out[4] = (fsz >> 16) & 0xff; out[5] = (fsz >> 24) & 0xff;
+    out[10] = 54;
+    out[14] = 40;
+    out[18] = w & 0xff; out[19] = (w >> 8) & 0xff; out[20] = (w >> 16) & 0xff; out[21] = (w >> 24) & 0xff;
+    out[22] = h & 0xff; out[23] = (h >> 8) & 0xff; out[24] = (h >> 16) & 0xff; out[25] = (h >> 24) & 0xff;
+    out[26] = 1; out[28] = 24;
+    out[34] = (uint8_t)(remap & 0xff); out[35] = (uint8_t)((remap >> 8) & 0xff); out[36] = (uint8_t)((remap >> 16) & 0xff); out[37] = (uint8_t)((remap >> 24) & 0xff);
+    for (int y = 0; y < h; y++) {
+        uint8_t *row = out + 54 + (size_t)(h - 1 - y) * stride;
+        for (int x = 0; x < w; x++) {
+            const uint8_t *s = rgba + ((size_t)y * w + x) * 4;
+            row[x*3] = s[2]; row[x*3+1] = s[1]; row[x*3+2] = s[0];
+        }
+    }
+    *outLen = (int)total;
+    return out;
+}
+
+// ---- JPEG encode via dlopen(libjpeg.so.8) (compress API) ----
+// struct jpeg_compress_struct offsets (libjpeg 8 / x86_64, sizeof 584).
+#define JC_SIZEOF 584
+#define JC_ERR 0
+#define JC_MEM 8
+#define JC_DEST 40
+#define JC_IMAGE_WIDTH 48
+#define JC_IMAGE_HEIGHT 52
+#define JC_INPUT_COMPONENTS 56
+#define JC_IN_COLOR_SPACE 60
+#define JC_NEXT_SCANLINE 340
+
+uint8_t *dw_jpeg_encode_rgba(const uint8_t *rgba, int w, int h, int quality, int *outLen) {
+    void *lib = dw_jpeg_lib();
+    if (!lib) return NULL;
+    void (*create)(void *, int, size_t) = (void (*)(void *, int, size_t))dw_host_dlsym(lib, "jpeg_CreateCompress");
+    void (*dtor)(void *) = (void (*)(void *))dw_host_dlsym(lib, "jpeg_destroy_compress");
+    void (*set_defaults)(void *) = (void (*)(void *))dw_host_dlsym(lib, "jpeg_set_defaults");
+    void (*set_quality)(void *, int, int) = (void (*)(void *, int, int))dw_host_dlsym(lib, "jpeg_set_quality");
+    void (*out_dest)(void *, unsigned char **, unsigned long *) = (void (*)(void *, unsigned char **, unsigned long *))dw_host_dlsym(lib, "jpeg_mem_dest");
+    void (*start)(void *, int) = (void (*)(void *, int))dw_host_dlsym(lib, "jpeg_start_compress");
+    unsigned int (*write_lines)(void *, void **, unsigned int) = (unsigned int (*)(void *, void **, unsigned int))dw_host_dlsym(lib, "jpeg_write_scanlines");
+    void (*finish)(void *) = (void (*)(void *))dw_host_dlsym(lib, "jpeg_finish_compress");
+    void *(*std_err)(void *) = (void *(*)(void *))dw_host_dlsym(lib, "jpeg_std_error");
+    if (!create || !set_defaults || !set_quality || !out_dest || !start || !write_lines || !finish || !std_err) return NULL;
+    unsigned char cinfo[JC_SIZEOF];
+    unsigned char jerr[256];
+    jmp_buf jb;
+    memset(cinfo, 0, sizeof(cinfo));
+    memset(jerr, 0, sizeof(jerr));
+    std_err(jerr);
+    *(void **)(jerr + 0) = dw_jpeg_error_exit;
+    *(void **)cinfo = jerr;
+    dw_jpeg_jmp = &jb;
+    if (setjmp(jb) != 0) { dw_jpeg_jmp = NULL; return NULL; }
+    create(cinfo, 80, sizeof(cinfo));
+    *(int *)(cinfo + JC_IMAGE_WIDTH) = w;
+    *(int *)(cinfo + JC_IMAGE_HEIGHT) = h;
+    *(int *)(cinfo + JC_INPUT_COMPONENTS) = 3;
+    *(int *)(cinfo + JC_IN_COLOR_SPACE) = 2; // JCS_RGB
+    set_defaults(cinfo);
+    set_quality(cinfo, quality, 1);
+    unsigned char *volatile outbuf = NULL;
+    unsigned long outsize = 0;
+    out_dest(cinfo, &outbuf, &outsize);
+    start(cinfo, 1);
+    unsigned char *row = (unsigned char *)malloc((size_t)w * 3);
+    if (!row) { dw_jpeg_jmp = NULL; return NULL; }
+    while (*(int *)(cinfo + JC_NEXT_SCANLINE) < h) {
+        int y = *(int *)(cinfo + JC_NEXT_SCANLINE);
+        for (int x = 0; x < w; x++) {
+            const uint8_t *s = rgba + ((size_t)y * w + x) * 4;
+            row[x*3] = s[0]; row[x*3+1] = s[1]; row[x*3+2] = s[2];
+        }
+        unsigned char *rp = row;
+        void *rpp = &rp;
+        write_lines(cinfo, &rpp, 1);
+    }
+    free(row);
+    finish(cinfo);
+    dw_jpeg_jmp = NULL;
+    if (dtor) dtor(cinfo);
+    if (!outbuf || outsize == 0) return NULL;
+    uint8_t *res = (uint8_t *)malloc(outsize);
+    if (res) memcpy(res, outbuf, outsize);
+    free(outbuf);
+    *outLen = (int)outsize;
+    return res;
+}
+
 // ---- CGImage handle + C ABI surface ----
 typedef struct DWImage { int w, h; uint8_t *rgba; } DWImage;
 typedef struct DWImageSource { uint8_t *data; size_t len; } DWImageSource;
-typedef struct DWImageDest { uint8_t *data; size_t len, cap; int count; const void *out; } DWImageDest;
+typedef struct DWImageDest { uint8_t *data; size_t len, cap; int count; const void *out; int kind; char path[1024]; } DWImageDest;
+// destination kinds
+#define DW_ENC_PNG 0
+#define DW_ENC_JPEG 1
+#define DW_ENC_BMP 2
 
 typedef const void *CFTypeRef;
 typedef const void *CFDataRef;
@@ -262,9 +466,58 @@ void *CGImageSourceCreateWithData(CFDataRef data, void *options) {
     s->len = (size_t)(n > 0 ? n : 0);
     return s;
 }
-void *CGImageSourceCreateWithURL(CFURLRef url, void *options) { return NULL; }
+// File-path helpers via the fs shims (works in guest and on the host runner).
+extern int dw_fs_write_file(const char *path, const uint8_t *data, size_t len);
+extern uint8_t *dw_fs_read_file(const char *path, size_t *out_len);
+extern void dw_fs_free(uint8_t *p);
+extern int CFURLCopyFileSystemPath(CFURLRef url, char *buf, long n);
+extern int CFStringGetCString(CFStringRef s, char *buf, long n, uint32_t enc);
+extern CFTypeRef CFURLGetString(CFURLRef url);
+
+static void dw_url_path(CFURLRef url, char *buf, int cap) {
+    buf[0] = 0;
+    if (!url) return;
+    // file:// URLs: ask CFURL for the filesystem path; fall back to stripping file://.
+    if (CFURLCopyFileSystemPath(url, buf, cap) && buf[0]) return;
+    char tmp[1024];
+    if (CFURLGetString(url) && CFStringGetCString((CFStringRef)CFURLGetString(url), tmp, sizeof(tmp), 0x08000100)) {
+        const char *p = tmp;
+        if (!strncmp(p, "file://", 7)) p += 7;
+        snprintf(buf, cap, "%s", p);
+    }
+}
+
+void *CGImageSourceCreateWithURL(CFURLRef url, void *options) {
+    (void)options;
+    char path[1024];
+    dw_url_path(url, path, sizeof(path));
+    if (!path[0]) return NULL;
+    size_t len = 0;
+    uint8_t *data = dw_fs_read_file(path, &len);
+    if (!data || len == 0) return NULL;
+    DWImageSource *s = (DWImageSource*)calloc(1, sizeof(DWImageSource));
+    s->data = data;
+    s->len = len;
+    return s;
+}
 long CGImageSourceGetCount(void *src) { return src ? 1 : 0; }
-void *CGImageSourceGetType(void *src) { return NULL; }
+// Format sniffing: returns a static CFStringRef-like tag ("public.png", ...).
+static const char *dw_sniff_type(const uint8_t *d, size_t n) {
+    if (!d || n < 4) return NULL;
+    if (n >= 8 && d[0] == 0x89 && d[1] == 'P' && d[2] == 'N' && d[3] == 'G') return "public.png";
+    if (d[0] == 0xFF && d[1] == 0xD8) return "public.jpeg";
+    if (n >= 6 && (!memcmp(d, "GIF87a", 6) || !memcmp(d, "GIF89a", 6))) return "com.compuserve.gif";
+    if (n >= 12 && !memcmp(d, "RIFF", 4) && !memcmp(d + 8, "WEBP", 4)) return "org.webmproject.webp";
+    if (n >= 2 && d[0] == 'B' && d[1] == 'M') return "com.microsoft.bmp";
+    if (n >= 6 && d[0] == 0 && d[1] == 0 && d[2] == 1 && d[3] == 0) return "com.microsoft.ico";
+    return NULL;
+}
+static CFTypeRef dw_intern(const char *s) { return s ? CFStringCreateWithCString(NULL, s, 0x08000100) : NULL; }
+void *CGImageSourceGetType(void *src) {
+    DWImageSource *s = (DWImageSource*)src;
+    if (!s) return NULL;
+    return (void*)dw_intern(dw_sniff_type(s->data, s->len));
+}
 int CGImageSourceGetStatus(void *src) { return src ? 0 : 4; }
 int CGImageSourceGetStatusAtIndex(void *src, long idx) { return src ? 0 : 4; }
 void *CGImageSourceCopyPropertiesAtIndex(void *src, long idx, void *options) { return NULL; }
@@ -277,7 +530,6 @@ void *CGImageSourceCopyProperties(void *src, void *options) { return NULL; }
 extern void *dw_host_dlopen(const char *name, int flags);
 extern void *dw_host_dlsym(void *handle, const char *name);
 
-static jmp_buf *dw_jpeg_jmp = NULL;
 static void dw_jpeg_error_exit(void *cinfo) {
     (void)cinfo;
     if (dw_jpeg_jmp) longjmp(*dw_jpeg_jmp, 1);
@@ -544,6 +796,8 @@ void *CGImageSourceCreateImageAtIndex(void *src, long idx, void *options) {
     if (!rgba) rgba = dw_gif_decode_rgba(s->data, (int)s->len, &w, &h, &n);
     if (!rgba) rgba = dw_webp_decode_rgba(s->data, (int)s->len, &w, &h, &n);
     if (!rgba) rgba = dw_jpeg_decode_rgba(s->data, (int)s->len, &w, &h, &n);
+    if (!rgba) rgba = dw_bmp_decode_rgba(s->data, (int)s->len, &w, &h, &n);
+    if (!rgba) rgba = dw_ico_decode_rgba(s->data, (int)s->len, &w, &h, &n);
     if (!rgba) return NULL;
     DWImage *img = (DWImage*)calloc(1, sizeof(DWImage));
     img->w = w; img->h = h; img->rgba = rgba;
@@ -551,25 +805,67 @@ void *CGImageSourceCreateImageAtIndex(void *src, long idx, void *options) {
 }
 unsigned long CGImageSourceGetTypeID(void) { return 0x49494F53; }
 
+static int dw_type_kind(CFStringRef type) {
+    char t[128];
+    t[0] = 0;
+    if (type) {
+        if (!CFStringGetCString(type, t, sizeof(t), 0x08000100) || !t[0]) {
+            // CFSTR("public.jpeg") literals in C clients are __CFConstantString
+            // records ({isa, flags, cstr (+16), length (+24)}) rather than
+            // runtime CFString objects; read the cstr pointer directly.
+            const unsigned long *w = (const unsigned long *)type;
+            const char *c = (const char *)w[2];
+            if (c) {
+                int i = 0;
+                while (i < 127 && c[i]) { t[i] = c[i]; i++; }
+                t[i] = 0;
+            }
+        }
+    }
+    if (strstr(t, "jpeg") || strstr(t, "jpg")) return DW_ENC_JPEG;
+    if (strstr(t, "bmp") || strstr(t, "bitmap")) return DW_ENC_BMP;
+    return DW_ENC_PNG; // ico: fall back to PNG (PNG-in-ICO expected by readers)
+}
+
 void *CGImageDestinationCreateWithData(CFDataRef data, CFStringRef type, long count, void *options) {
     DWImageDest *d = (DWImageDest*)calloc(1, sizeof(DWImageDest));
     d->count = (int)count; d->out = data;
+    d->kind = dw_type_kind(type);
     return d;
 }
-void *CGImageDestinationCreateWithURL(CFURLRef url, CFStringRef type, long count, void *options) { return NULL; }
+void *CGImageDestinationCreateWithURL(CFURLRef url, CFStringRef type, long count, void *options) {
+    DWImageDest *d = (DWImageDest*)calloc(1, sizeof(DWImageDest));
+    d->count = (int)count; d->kind = dw_type_kind(type);
+    dw_url_path(url, d->path, sizeof(d->path));
+    return d;
+}
 void CGImageDestinationAddImage(void *dst, void *image, void *props) {
     DWImageDest *d = (DWImageDest*)dst; DWImage *img = (DWImage*)image;
     if (!d || !img) return;
     int n = 0;
-    uint8_t *png = dw_png_encode_rgba(img->rgba, img->w, img->h, &n);
-    if (!png) return;
-    d->data = png; d->len = (size_t)n;
+    uint8_t *enc = NULL;
+    if (d->kind == DW_ENC_JPEG) {
+        int q = 90;
+        if (props) {
+            // kCGImageDestinationLossyCompressionQuality = 1 (CFNumber); ignore if absent.
+        }
+        enc = dw_jpeg_encode_rgba(img->rgba, img->w, img->h, q, &n);
+    } else if (d->kind == DW_ENC_BMP) {
+        enc = dw_bmp_encode_rgba(img->rgba, img->w, img->h, &n);
+    }
+    if (!enc) enc = dw_png_encode_rgba(img->rgba, img->w, img->h, &n);
+    if (!enc) return;
+    if (d->data) free(d->data);
+    d->data = enc; d->len = (size_t)n;
 }
 int CGImageDestinationFinalize(void *dst) {
     DWImageDest *d = (DWImageDest*)dst;
     if (!d || !d->data) return 0;
-    if (d->out) CFDataAppendBytes((void*)d->out, d->data, (long)d->len);
-    return 1;
+    if (d->out) { CFDataAppendBytes((void*)d->out, d->data, (long)d->len); return 1; }
+    if (d->path[0]) {
+        if (dw_fs_write_file(d->path, d->data, d->len) == 0) return 1;
+    }
+    return 0;
 }
 unsigned long CGImageDestinationGetTypeID(void) { return 0x49494F44; }
 

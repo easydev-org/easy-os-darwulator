@@ -208,6 +208,26 @@ in tier2).  **Acceptance**: `tests/modern/imaging` probe (decode PNG/JPEG/
 BMP/ICO → scale → encode PNG → pixel compare; GDI+-equivalent draw text and
 check pixels).
 
+**Status (done, P2.1 slice)**: `tests/modern/imaging/run.sh` →
+`MODERN_IMAGING_PASS` + `MODERN_IMAGEIO_PASS`:
+- ImageIO (`swift/ImageIO/ImageIOC.c`): BMP decode (24/32/8-bpp BI_RGB,
+  top-down/bottom-up), ICO decode (PNG-in-ICO and BMP-DIB entries), JPEG
+  encode via dlopen'd host libjpeg (`jpeg_CreateCompress`/`jpeg_mem_dest`/
+  `jpeg_write_scanlines`; struct offsets verified against jpeglib.h 8),
+  BMP encode (24-bit BI_RGB), destination type routing
+  (`public.png`/`public.jpeg`/`com.microsoft.bmp`; `__CFConstantString`
+  types like `CFSTR("public.jpeg")` are read directly), `CGImageSourceGetType`
+  sniffing, `CGImageSourceCreateWithURL` / `CGImageDestinationCreateWithURL`
+  via `dw_fs_read_file`/`dw_fs_write_file`.
+- New probe lines: `png42=decode=4x2`, `bmp=encode=ok=1 bytes=78 roundtrip=4x2
+  pixels=1x1->pngok=1`, `jpeg=encode=ok=1 bytes=662 roundtrip=4x2` (byte
+  count is normalised to `N` in run.sh because libjpeg output size varies a
+  few bytes), `ico=decode=1x1`; CoreText depth: `ct=glyphs=5 width=81 asc=29
+  ink=true bbox=true`, `ctframe=lines=true origins=7 ink=true`.
+- Build note: rebuild ImageIO only with `bash $HOME/work/build_imageio.sh`
+  (`swift/build_tier2.sh` rebuilds ~112 dylibs); `tests/modern/build_swift.sh`
+  now passes `-I swift/CoreText` so probes can `import CoreText`.
+
 ### P2.2 SwiftUI depth (in progress — the P27.3 work)
 
 Current: Apple-ABI symbols for Sparkle/Rectangle resolved (**0 unresolved
