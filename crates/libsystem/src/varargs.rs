@@ -122,7 +122,6 @@ core::arch::global_asm!(
 );
 
 extern "C" {
-    fn vswprintf(buf: *mut i32, n: usize, fmt: *const i32, ap: *mut c_void) -> i32;
     pub fn dw_snprintf_tramp();
     pub fn dw_fprintf_tramp();
     pub fn dw_asprintf_tramp();

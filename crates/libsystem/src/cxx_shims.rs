@@ -392,8 +392,7 @@ struct DarwinLconv {
         if cur != val { return 0; }
         let us = if timeout_us == 0 { 1000 } else { timeout_us.min(100_000) as u64 };
         let ts = Timespec { tv_sec: (us / 1_000_000) as i64, tv_nsec: ((us % 1_000_000) * 1000) as i64 };
-        extern "C" { fn nanosleep(req: *const Timespec, rem: *mut Timespec) -> i32; }
-        nanosleep(&ts, core::ptr::null_mut());
+        darwulator_hostsys::host().host_nanosleep(ts.tv_sec, ts.tv_nsec);
         0
     }
 }

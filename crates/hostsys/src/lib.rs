@@ -77,6 +77,8 @@ pub trait HostSys: Send + Sync {
     fn file_closedir(&self, dir: usize) -> i32;
 
     // ---- time ----
+    /// `nanosleep(secs, nsecs)` (Linux timespec semantics); returns 0 or -1.
+    fn host_nanosleep(&self, secs: i64, nsecs: i64) -> i32;
     /// `clock_gettime(clock, &ts)` -> nanoseconds (0 on error).
     fn clock_now_ns(&self, clock: i32) -> u64;
     fn sleep_us(&self, us: u32);
@@ -440,6 +442,7 @@ pub mod hostlibc3 {
 pub mod hostlibc4 {
     use core::ffi::c_void;
     extern "C" {
+        pub fn vswprintf(buf: *mut i32, n: usize, fmt: *const i32, ap: *mut c_void) -> i32;
     pub fn vsnprintf(buf: *mut u8, n: usize, fmt: *const u8, ap: *mut c_void) -> i32;
     pub fn vsscanf(s: *const u8, fmt: *const u8, ap: *mut c_void) -> i32;
     pub fn write(fd: i32, buf: *const u8, len: usize) -> isize;

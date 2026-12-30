@@ -25,6 +25,7 @@ extern "C" {
     fn getcwd(buf: *mut u8, size: usize) -> *mut u8;
     fn clock_gettime(clk: i32, ts: *mut u8) -> i32;
     fn usleep(us: u32) -> i32;
+    fn nanosleep(req: *const u8, rem: *mut u8) -> i32;
     fn getpid() -> i32;
     fn kill(pid: i32, sig: i32) -> i32;
     fn raise(sig: i32) -> i32;
@@ -177,6 +178,10 @@ impl HostSys for LinuxHostSys {
         unsafe { closedir(dir as *mut c_void) }
     }
 
+    fn host_nanosleep(&self, secs: i64, nsecs: i64) -> i32 {
+        let ts = [secs, nsecs];
+        unsafe { nanosleep(ts.as_ptr() as *const u8, core::ptr::null_mut()) }
+    }
     fn clock_now_ns(&self, clock: i32) -> u64 {
         let mut ts = [0u64; 2];
         if unsafe { clock_gettime(clock, ts.as_mut_ptr() as *mut u8) } != 0 { return 0; }
