@@ -11,11 +11,9 @@ use crate::{str_obj, obj_of, str_bytes, Obj, CFRetain, CFRelease, CF_TYPE_STRING
             CFDictionarySetValue, CFNumberCreate, CFBooleanGetValue, CFStringGetCStringPtr,
             kCFBooleanTrue, kCFBooleanFalse, kCFNull, CF_TYPE_DATA};
 
-extern "C" {
-    fn malloc(n: usize) -> *mut u8;
-    fn free(p: *mut u8);
-    fn memcpy(d: *mut u8, s: *const u8, n: usize) -> *mut u8;
-}
+#[inline] unsafe fn malloc(n: usize) -> *mut u8 { darwulator_hostsys::host().heap_alloc(n) }
+#[inline] unsafe fn free(p: *mut u8) { darwulator_hostsys::host().heap_free(p) }
+#[inline] unsafe fn memcpy(d: *mut u8, s: *const u8, n: usize) -> *mut u8 { darwulator_hostsys::host().mem_copy(d, s, n) }
 
 fn cstr_ptr(p: *const c_void) -> *const u8 {
     if p.is_null() { return std::ptr::null(); }

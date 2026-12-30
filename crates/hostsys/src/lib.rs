@@ -455,5 +455,9 @@ pub mod hostlibc5 {
         pub fn write(fd: i32, buf: *const u8, len: usize) -> isize;
         pub fn abort() -> !;
         pub fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8;
+        pub fn objc_retain(o: *mut u8) -> *mut u8;
+        pub fn objc_release(o: *mut u8);
+        static environ: *const *const u8;
     }
+    pub fn environ_ptr() -> *const *const u8 { unsafe { environ } }
 }

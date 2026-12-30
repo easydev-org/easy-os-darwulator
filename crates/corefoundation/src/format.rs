@@ -3,11 +3,7 @@
 use std::ffi::c_void;
 use crate::{str_obj, obj_of, str_bytes, Obj};
 
-extern "C" {
-    fn vsnprintf(buf: *mut u8, n: usize, fmt: *const u8, ap: *mut c_void) -> i32;
-    fn malloc(n: usize) -> *mut u8;
-    fn free(p: *mut u8);
-}
+use darwulator_hostsys::hostlibc4::{vsnprintf, malloc, free};
 
 /// Darwin: CFStringRef CFStringCreateWithFormatAndArguments(CFAllocatorRef alloc,
 /// CFDictionaryRef formatOptions, CFStringRef format, va_list arguments).

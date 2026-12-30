@@ -212,7 +212,7 @@ pub fn init_args(args: &[String]) {
         // Real envp array built from the host environment, so getenv()/posix_spawn
         // /Rust std::env all see PATH, HOME, TMPDIR, ... (Darwin _environ points
         // at this NULL-terminated array).
-        extern "C" { static environ: *const *const u8; }
+        let environ = darwulator_hostsys::hostlibc5::environ_ptr();
         let mut cnt = 0usize;
         while !environ.is_null() && !(*environ.add(cnt)).is_null() { cnt += 1; }
         let ev = darwulator_hostsys::host().heap_alloc((cnt + 1) * core::mem::size_of::<*mut u8>()) as *mut *mut u8;
@@ -602,8 +602,7 @@ unsafe fn block_is_heap(b: *const BlockHeader) -> bool {
     let _ = is_byref;
     if !obj.is_null() && (is_obj || is_block) {
         // objc_retain is a no-op for non-ObjC pointers in our runtime.
-        extern "C" { fn objc_retain(o: *mut u8) -> *mut u8; }
-        objc_retain(obj);
+        darwulator_hostsys::hostlibc5::objc_retain(obj);
     }
     *dest = obj;
 }
@@ -611,8 +610,7 @@ unsafe fn block_is_heap(b: *const BlockHeader) -> bool {
     let is_obj = (flags & 3) != 0 || (flags & 16) != 0;
     let is_block = (flags & 7) == 7 || (flags & 32) != 0;
     if !obj.is_null() && (is_obj || is_block) {
-        extern "C" { fn objc_release(o: *mut u8); }
-        objc_release(obj);
+        darwulator_hostsys::hostlibc5::objc_release(obj);
     }
 }
 
