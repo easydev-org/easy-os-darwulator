@@ -4273,7 +4273,18 @@ extension Scene {
     public func commandsReplaced<Content: Commands>(@CommandsBuilder content: () -> Content) -> some Scene { return self }
 }
 extension App {
-    public static func main() { let app = Self(); _ = app.body }
+    /// SwiftUI App entry point: construct the app, render its scene into an
+    /// NSWindow (registered with the window server), show it and run.
+    public static func main() {
+        let app = Self()
+        let scene = app.body._sceneNode
+        let r = _SwiftUIRenderer(width: 480, height: 360)
+        let w = r.renderScene(scene)
+        w.makeKeyAndOrderFront(nil)
+        let nsapp = NSApplication.sharedApplication()
+        nsapp.activateIgnoringOtherApps(1)
+        nsapp.run()
+    }
 }
 
 @resultBuilder
