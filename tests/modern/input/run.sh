@@ -15,6 +15,9 @@ keyequiv=handled=true menu=1
 tracking=areas=1 entered=true
 cursor=kind=2
 window=key=true count=2 firstResponder=true
+ime=marked1=にほ marked2=にほん text=日本 markedAfter= committed=1 last=日本 pendingMarked=true
+hotkey=id=true count=1 fire=true fired=1 none=true unreg=true countAfter=0
+altf4=before=3 after=2 closed=true
 INPUT_PROBE_DONE
 EXP
 )"

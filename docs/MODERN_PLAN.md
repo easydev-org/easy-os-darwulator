@@ -161,7 +161,7 @@ window `backingScaleFactor`, `CGDisplayBounds` for both.
   cgB1=1024,1440x900 px1=2880x1800 px2=3840x2160` and `winscreen=name=Built-in
   Retina scale=2.0 toB=20,40,60x80 fromB=10,20,30x40`.
 
-### P1.3 Input / IME / hotkeys (mirrors P3.6)
+### P1.3 Input / IME / hotkeys (mirrors windulator P3.6)
 
 Already have: `input_shims` evdev reader, `NSApplication.inputPump` event
 pump, `NSEvent` typed constructors, `_wsPumpEvents`.
@@ -171,6 +171,26 @@ equivalent → `NSEvent` `WM_HOTKEY`-like dispatch, menu key equivalents
 (`NSTextInputClient`), `NSApplication.activate`/foreground window.
 **Acceptance**: `tests/modern/input` probe: hover/leave, hotkey fires, Alt+F4
 closes window, IME composition string delivered.
+
+**Status (done, P1.3 slice)**: `tests/modern/input/run.sh` → `MODERN_INPUT_PASS`:
+- winsrv: IME composition/commit — `dw_ws_ime_set_marked(text)` posts input
+  kind 11, `dw_ws_ime_commit(text)` posts kind 12 (clears the composition);
+  payload in `State.ime_marked` / `ime_committed`, read via
+  `dw_ws_ime_text(kind)` / `dw_ws_ime_committed_count()`.  Global hot keys:
+  `dw_ws_hotkey_register(keycode, modifiers)` / `_unregister` / `_fire` /
+  `_count` / `_info` (RegisterHotKey equivalent; `fired` counter per key).
+- AppKit (`AppKitShellP13.swift`, `AppKitP21.swift`'s `_wsPumpEvents`): kind
+  11/12 events are delivered to the key window's first responder via
+  `_dwDeliverIME` (`NSTextView.markedText` while composing, `insertText` on
+  commit; `NSTextInputClient` setMarkedText/insertText for conformers);
+  `dwRegisterHotKey(keycode:modifiers:handler:)` / `dwUnregisterHotKey`
+  dispatch on keyDown before normal key handling; Alt+F4 (keyCode 0x3d +
+  option) closes the key window.  `NSEvent` keyDown/keyUp Cmd+Q key equivalent
+  and evdev pump unchanged.
+- New probe lines: `ime=marked1=にほ marked2=にほん text=日本 markedAfter=
+  committed=1 last=日本 pendingMarked=true`, `hotkey=id=true count=1 fire=true
+  fired=1 none=true unreg=true countAfter=0`, `altf4=before=3 after=2
+  closed=true`.
 
 ---
 

@@ -9,6 +9,14 @@ import CoreGraphics
 func _dwWrite(_ path: UnsafePointer<CChar>?, _ data: UnsafeRawPointer?, _ len: Int) -> Int32
 @_silgen_name("open")
 func _dwOpen(_ path: UnsafePointer<CChar>?, _ flags: Int32, _ mode: Int32) -> Int32
+@_silgen_name("dw_ws_ime_set_marked") func wsIMESetMarked(_ text: UnsafePointer<CChar>?) -> Int32
+@_silgen_name("dw_ws_ime_commit") func wsIMECommit(_ text: UnsafePointer<CChar>?) -> Int32
+@_silgen_name("dw_ws_ime_committed_count") func wsIMECommittedCount() -> Int32
+@_silgen_name("dw_ws_ime_text") func wsIMEText(_ kind: Int32, _ buf: UnsafeMutablePointer<UInt8>?, _ cap: Int) -> Int32
+@_silgen_name("dw_ws_hotkey_fire") func wsHotKeyFire(_ keycode: Int32, _ modifiers: Int32) -> UInt32
+@_silgen_name("dw_ws_hotkey_count") func wsHotKeyCount() -> Int32
+@_silgen_name("dw_ws_hotkey_info") func wsHotKeyInfo(_ i: Int32, _ out: UnsafeMutablePointer<Int64>?) -> Int32
+@_silgen_name("dw_ws_input") func wsInput(_ kind: Int32, _ gx: Double, _ gy: Double, _ code: Int32, _ flags: Int32, _ ch: UInt32) -> Int64
 func openFile(_ path: String) -> Int32 { return path.withCString { _dwOpen($0, 0, 0) } }
 
 func writeEvdev(_ path: String, _ recs: [(UInt16, UInt16, Int32)]) {
@@ -100,6 +108,57 @@ struct InputProbe {
         w2.title = "Second"
         w2.makeKeyAndOrderFront(nil)
         print("window=key=\(app.keyWindow === w2) count=\(app.windows.count) firstResponder=\(win.firstResponder != nil)")
+
+        // ---- IME composition (marked text) -> commit into the NSTextView ----
+        let tv = NSTextView(frame: CGRect(x: 0, y: 0, width: 180, height: 40), textContainer: nil)
+        tv.isEditable = true
+        win.contentView.addSubview(tv)
+        win.makeKeyAndOrderFront(nil)
+        _ = win.makeFirstResponder(tv)
+        app.inputPump = nil
+        let mark1 = "にほ".withCString { wsIMESetMarked($0) }
+        _ = app.pumpAndDispatch(window: win)
+        let marked1 = tv.markedText
+        let mark2 = "にほん".withCString { wsIMESetMarked($0) }
+        _ = app.pumpAndDispatch(window: win)
+        let marked2 = tv.markedText
+        _ = (mark1, mark2)
+        let committed = "日本".withCString { wsIMECommit($0) }
+        _ = app.pumpAndDispatch(window: win)
+        var ibuf = [UInt8](repeating: 0, count: 64)
+        let inN = ibuf.withUnsafeMutableBufferPointer { p in wsIMEText(0, p.baseAddress, p.count) }
+        var cbuf = [UInt8](repeating: 0, count: 64)
+        let cN = cbuf.withUnsafeMutableBufferPointer { p in wsIMEText(1, p.baseAddress, p.count) }
+        let lastCommitted = cN > 0 ? String(decoding: cbuf[0..<Int(cN)], as: UTF8.self) : ""
+        print("ime=marked1=\(marked1) marked2=\(marked2) text=\(tv.string) markedAfter=\(tv.markedText) committed=\(wsIMECommittedCount()) last=\(lastCommitted) pendingMarked=\(inN == 0)")
+
+        // ---- global hot keys (RegisterHotKey equivalent) ----
+        final class HotTarget: NSObject {
+            var hits = 0
+            @objc func onHot(_ sender: AnyObject?) { hits += 1 }
+        }
+        let hotTarget = HotTarget()!
+        var fired = 0
+        let hkID = dwRegisterHotKey(keycode: 2, modifiers: [.control, .option]) { fired += 1 }
+        let hkCount = wsHotKeyCount()
+        let hkMods = Int32(bitPattern: UInt32(truncatingIfNeeded: NSEvent.ModifierFlags([.control, .option]).rawValue))
+        let hkFire = wsHotKeyFire(2, hkMods)
+        var hinfo = [Int64](repeating: 0, count: 4)
+        _ = wsHotKeyInfo(0, &hinfo)
+        let hkNone = wsHotKeyFire(3, 0)
+        _dwHotKeyFiredLog.removeAll()
+        let hkOK = hkFire == hkID && hinfo[3] == 1 && hkNone == 0
+        _ = hotTarget
+        print("hotkey=id=\(hkID != 0) count=\(hkCount) fire=\(hkOK) fired=\(hinfo[3]) none=\(hkNone == 0) unreg=\(dwUnregisterHotKey(hkID)) countAfter=\(wsHotKeyCount())")
+
+        // ---- Alt+F4 closes the key window ----
+        let w3 = NSWindow(contentRect: CGRect(x: 20, y: 20, width: 90, height: 70), styleMask: 1, backing: 0, defer: false)
+        w3.title = "Closer"
+        w3.makeKeyAndOrderFront(nil)
+        let before = app.windows.count
+        _ = wsInput(7, 0, 0, 0x3d, Int32(bitPattern: UInt32(truncatingIfNeeded: NSEvent.ModifierFlags([.option]).rawValue)), 0)
+        _ = app._wsPumpEvents()
+        print("altf4=before=\(before) after=\(app.windows.count) closed=\(!app.windows.contains { $0 === w3 })")
         print("INPUT_PROBE_DONE")
     }
 }

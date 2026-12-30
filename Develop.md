@@ -384,3 +384,30 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `run_all.sh` 101/101、corpus_real、host_gate、gui_apps 均通过。
 - 注意：`NSScreen.screens` 的 `frame` 现为虚拟桌面坐标（副屏可带 origin），
   `NSWindow.center()`/`screenFrame` 仍按 frame 尺寸工作。
+
+## P1.3 input / IME / 热键
+
+- `crates/libsystem/src/winsrv.rs`：
+  - IME：`dw_ws_ime_set_marked(text)` → 输入事件 kind 11（组字中），
+    `dw_ws_ime_commit(text)` → kind 12（提交并清空组字）；文本存在
+    `State.ime_marked` / `ime_committed`，`dw_ws_ime_text(kind)` 读取，
+    `dw_ws_ime_committed_count()` 计数。事件目标是 key window（kind 11/12 走
+    key window 选择分支）。
+  - 热键：`dw_ws_hotkey_register(keycode, modifiers)` / `_unregister(id)` /
+    `_fire(keycode, modifiers)`（返回命中 id 并递增 fired）/ `_count()` /
+    `_info(i, out[id,keycode,modifiers,fired])`；`dw_ws_reset` 清空。
+- `swift/AppKit/AppKitShellP13.swift`：
+  - `_dwDeliverIME(kind:text:)`：把 IME 更新交给 key window 的 firstResponder
+    （`NSTextView`：kind 11 记 `markedText`，kind 12 清 marked 并
+    `insertText`；`NSTextInputClient`：`setMarkedText`/`insertText`；兜底
+    `insertText:` selector）；`_dwIMEEvents` 记录投递日志。
+  - `dwRegisterHotKey(keycode:modifiers:handler:)` / `dwUnregisterHotKey(id)`：
+    winsrv 热键表 + handler 表；`_dwHotKeyFired(id)` 触发 handler。
+  - `NSTextView.markedText` / `NSTextField.markedText`（extension 侧表）。
+- `swift/AppKit/AppKitP21.swift` 的 `_wsPumpEvents`：kind 11/12 → `_dwDeliverIME`
+  （`_P21RawEvent.imeKind/imeText`，imeText 用 `_dwIMEGetText(0/1)` 取 marked/last
+  commit）；keyDown 时先查 hotkey（`_dwHotKeyFire`），命中则派发并吞掉事件；
+  Alt+F4（keyCode 0x3d + option）关闭 key window。
+- 门禁：`tests/modern/input/run.sh`（`MODERN_INPUT_PASS`）新增
+  `ime=…` / `hotkey=…` / `altf4=…` 三行；`run_all.sh` 101/101、corpus_real、
+  host_gate、gui_apps 全通过。

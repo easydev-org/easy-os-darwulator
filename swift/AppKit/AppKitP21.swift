@@ -700,9 +700,27 @@ extension NSApplication {
         var n = 0
         while _wsEventPopRaw() {
             let e = _p21LastEvent
+            if e.imeKind == 11 || e.imeKind == 12 {
+                // IME composition / commit from the input method: deliver to the
+                // key window's first responder (NSTextInputClient or NSTextView).
+                _ = _dwDeliverIME(kind: e.imeKind, text: e.imeText)
+                n += 1
+                continue
+            }
             let winObj = windows.first { $0.windowNumber == Int(e.winNum) } ?? keyWindow
             let ev = NSEvent(type: e.type, location: e.local, modifierFlags: e.flags, windowNumber: e.winNum, characters: e.chars, charactersIgnoringModifiers: e.chars, keyCode: e.keyCode)
             ev.windowRef = winObj
+            // Alt+F4 closes the key window (windowing hot key).
+            if e.type == .keyDown && e.keyCode == 0x3d && e.flags.contains(.option) {
+                keyWindow?.performClose(nil)
+                n += 1
+                continue
+            }
+            // Global hot keys (RegisterHotKey equivalent) fire on keyDown.
+            if e.type == .keyDown {
+                let hk = _dwHotKeyFire(Int32(e.keyCode), Int32(bitPattern: UInt32(truncatingIfNeeded: e.flags.rawValue)))
+                if hk != 0 { _dwHotKeyFired(hk); n += 1; continue }
+            }
             postEvent(ev)
             sendEvent(ev)
             n += 1
@@ -719,6 +737,8 @@ public struct _P21RawEvent {
     public var keyCode: UInt16 = 0
     public var flags: NSEvent.ModifierFlags = []
     public var chars: String = ""
+    public var imeKind: Int = 0 // 11 = marked (composing), 12 = commit
+    public var imeText: String = ""
 }
 public var _p21LastEvent = _P21RawEvent()
 
@@ -756,6 +776,10 @@ private func _wsEventPopRaw() -> Bool {
     case 8: e.type = .keyUp
     case 9: e.type = .scrollWheel
     case 10: e.type = .flagsChanged
+    case 11, 12:
+        e.type = .applicationDefined
+        e.imeKind = kind
+        e.imeText = _dwIMEGetText(kind == 11 ? 0 : 1)
     default: e.type = .applicationDefined
     }
     // map winsrv window id to AppKit windowNumber

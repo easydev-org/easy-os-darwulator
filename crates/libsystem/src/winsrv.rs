@@ -53,6 +53,14 @@ pub struct StatusItem {
 }
 
 #[derive(Clone)]
+pub struct HotKey {
+    pub id: u32,
+    pub keycode: i32,
+    pub modifiers: i32,
+    pub fired: u32,
+}
+
+#[derive(Clone)]
 pub struct Dialog {
     pub id: u32,
     pub kind: i32, // 0 = open, 1 = save
@@ -119,6 +127,10 @@ pub struct State {
     pub next_status_id: u32,
     pub next_dialog_id: u32,
     pub dialog_scripts: Vec<(i32, i32, String)>, // (kind, action 0=cancel 1=pick 2=default, path)
+    pub hotkeys: Vec<HotKey>, // global hot keys (RegisterHotKey equivalent)
+    pub next_hotkey_id: u32,
+    pub ime_marked: String,   // current IME composition (marked) text
+    pub ime_committed: Vec<String>,
     pub clipboard: Vec<ClipEntry>,
     pub clip_change: i32,
     pub next_id: u64,
@@ -154,6 +166,10 @@ fn st() -> &'static Mutex<State> {
             next_status_id: 1,
             next_dialog_id: 1,
             dialog_scripts: Vec::new(),
+            hotkeys: Vec::new(),
+            next_hotkey_id: 1,
+            ime_marked: String::new(),
+            ime_committed: Vec::new(),
             clipboard: Vec::new(),
             clip_change: 0,
             next_id: 1,
@@ -211,6 +227,10 @@ pub extern "C" fn dw_ws_reset() {
         s.next_status_id = 1;
         s.next_dialog_id = 1;
         s.dialog_scripts.clear();
+        s.hotkeys.clear();
+        s.next_hotkey_id = 1;
+        s.ime_marked.clear();
+        s.ime_committed.clear();
         s.menu_app = "App".into();
         s.clipboard.clear();
         s.clip_change = 0;
@@ -886,6 +906,108 @@ pub extern "C" fn dw_ws_menu_select(i: i32) -> i32 {
     0
 }
 
+// ---- IME composition / commit (NSTextInputClient path) ----
+
+/// Post an IME marked (composing) text update to the key window (kind 11).
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_ime_set_marked(text: *const u8) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        s.ime_marked = cstr(text);
+        drop(s);
+        dw_ws_input(11, 0.0, 0.0, 0, 0, 0);
+        return 0;
+    }
+    -1
+}
+
+/// Commit composed IME text to the key window (kind 12), clearing the marked
+/// composition.
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_ime_commit(text: *const u8) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        let t = cstr(text);
+        s.ime_marked.clear();
+        s.ime_committed.push(t);
+        drop(s);
+        dw_ws_input(12, 0.0, 0.0, 0, 0, 0);
+        return 0;
+    }
+    -1
+}
+
+/// Last marked (kind 0) or last committed (kind 1) IME text.
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_ime_text(kind: i32, buf: *mut u8, cap: usize) -> i32 {
+    let s = match st().lock() { Ok(s) => s, Err(_) => return -1 };
+    let t = if kind == 0 {
+        s.ime_marked.clone()
+    } else {
+        s.ime_committed.last().cloned().unwrap_or_default()
+    };
+    copy_out(buf, cap, t.as_bytes())
+}
+
+#[no_mangle]
+pub extern "C" fn dw_ws_ime_committed_count() -> i32 {
+    st().lock().map(|s| s.ime_committed.len() as i32).unwrap_or(0)
+}
+
+// ---- global hot keys (RegisterHotKey equivalent) ----
+
+/// Register a global hot key (keycode + modifier flags).  Returns its id;
+/// `dw_ws_hotkey_fire(keycode, modifiers)` reports which hot key matched.
+#[no_mangle]
+pub extern "C" fn dw_ws_hotkey_register(keycode: i32, modifiers: i32) -> u32 {
+    if let Ok(mut s) = st().lock() {
+        let id = s.next_hotkey_id;
+        s.next_hotkey_id += 1;
+        s.hotkeys.push(HotKey { id, keycode, modifiers, fired: 0 });
+        return id;
+    }
+    0
+}
+
+#[no_mangle]
+pub extern "C" fn dw_ws_hotkey_unregister(id: u32) -> i32 {
+    if let Ok(mut s) = st().lock() {
+        let before = s.hotkeys.len();
+        s.hotkeys.retain(|h| h.id != id);
+        return if s.hotkeys.len() != before { 0 } else { -1 };
+    }
+    -1
+}
+
+/// Match a key event against the registered hot keys; returns the id of the
+/// matching hot key (and increments its `fired` counter), or 0.
+#[no_mangle]
+pub extern "C" fn dw_ws_hotkey_fire(keycode: i32, modifiers: i32) -> u32 {
+    if let Ok(mut s) = st().lock() {
+        if let Some(h) = s.hotkeys.iter_mut().find(|h| h.keycode == keycode && h.modifiers == modifiers) {
+            h.fired += 1;
+            return h.id;
+        }
+    }
+    0
+}
+
+#[no_mangle]
+pub extern "C" fn dw_ws_hotkey_count() -> i32 {
+    st().lock().map(|s| s.hotkeys.len() as i32).unwrap_or(0)
+}
+
+/// out = [id, keycode, modifiers, fired].
+#[no_mangle]
+pub unsafe extern "C" fn dw_ws_hotkey_info(i: i32, out: *mut i64) -> i32 {
+    let s = match st().lock() { Ok(s) => s, Err(_) => return -1 };
+    if i < 0 || i as usize >= s.hotkeys.len() || out.is_null() { return -1; }
+    let h = &s.hotkeys[i as usize];
+    *out.add(0) = h.id as i64;
+    *out.add(1) = h.keycode as i64;
+    *out.add(2) = h.modifiers as i64;
+    *out.add(3) = h.fired as i64;
+    0
+}
+
 // ---- clipboard ----
 
 #[no_mangle]
@@ -1122,6 +1244,20 @@ pub extern "C" fn dw_ws_input(kind: i32, gx: f64, gy: f64, code: i32, flags: i32
                     s.focused_pid = pid;
                 }
             }
+        } else if kind == 11 || kind == 12 {
+            // IME composition (11) / commit (12) events target the key window;
+            // the event's payload (marked/committed text) is kept in State
+            // (ime_marked / ime_committed) and fetched with dw_ws_ime_text.
+            target = s.windows.iter().find(|w| w.key).map(|w| w.id).unwrap_or(0);
+            if target == 0 {
+                target = s.windows.iter().filter(|w| w.visible && !w.minimized).max_by_key(|w| w.z).map(|w| w.id).unwrap_or(0);
+            }
+            let (lx, ly) = (0.0, 0.0);
+            let mut chars = [0u8; 8];
+            chars[0] = (ch & 0xff) as u8;
+            chars[1] = ((ch >> 8) & 0xff) as u8;
+            s.events.push(InputEvent { win: target, kind, x: lx, y: ly, gx: 0.0, gy: 0.0, code, flags, chars });
+            return target as i64;
         } else if kind == 7 || kind == 8 || kind == 10 {
             target = s.windows.iter().find(|w| w.key).map(|w| w.id).unwrap_or(0);
             if target == 0 {
@@ -1981,6 +2117,15 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
         ("dw_ws_drag_data", dw_ws_drag_data as *const () as usize),
         ("dw_ws_drag_target", dw_ws_drag_target as *const () as usize),
         ("dw_ws_input", dw_ws_input as *const () as usize),
+        ("dw_ws_ime_set_marked", dw_ws_ime_set_marked as *const () as usize),
+        ("dw_ws_ime_commit", dw_ws_ime_commit as *const () as usize),
+        ("dw_ws_ime_text", dw_ws_ime_text as *const () as usize),
+        ("dw_ws_ime_committed_count", dw_ws_ime_committed_count as *const () as usize),
+        ("dw_ws_hotkey_register", dw_ws_hotkey_register as *const () as usize),
+        ("dw_ws_hotkey_unregister", dw_ws_hotkey_unregister as *const () as usize),
+        ("dw_ws_hotkey_fire", dw_ws_hotkey_fire as *const () as usize),
+        ("dw_ws_hotkey_count", dw_ws_hotkey_count as *const () as usize),
+        ("dw_ws_hotkey_info", dw_ws_hotkey_info as *const () as usize),
         ("dw_ws_event_count", dw_ws_event_count as *const () as usize),
         ("dw_ws_event_pop", dw_ws_event_pop as *const () as usize),
         ("dw_ws_composite", dw_ws_composite as *const () as usize),
