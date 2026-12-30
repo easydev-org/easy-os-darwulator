@@ -18336,7 +18336,7 @@ public let NSLocalizedFailureErrorKey: String = { fatalError() }()
 public let NSLocalizedFailureReasonErrorKey: String = { fatalError() }()
 public let NSLocalizedRecoveryOptionsErrorKey: String = { fatalError() }()
 public let NSLocalizedRecoverySuggestionErrorKey: String = { fatalError() }()
-public func NSLocalizedString(_ key: String, tableName: String?, bundle: Bundle, value: String, comment: String) -> String { fatalError() }
+public func NSLocalizedString(_ key: String, tableName: String?, bundle: Bundle, value: String, comment: String) -> String { return key }
 public func NSLocationInRange(_ loc: Int, _ range: NSRange) -> Bool { fatalError() }
 public func NSLogPageSize() -> Int { fatalError() }
 public func NSLogv(_ format: String, _ args: CVaListPointer) { fatalError() }

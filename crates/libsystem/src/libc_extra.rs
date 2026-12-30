@@ -913,11 +913,11 @@ unsafe fn cpp_string_insert(s: *mut [u64; 3], pos: usize, c: *const u8, n: usize
     unsafe { if *pred == 0 { f(ctx); *pred = 1; } }
 }
 /// dispatch_once(pred, block): libdispatch calls the block (^void(void)).
-/// A block's invoke pointer sits at +24 in the block header.
+/// Block layout: isa(+0), flags(+8), reserved(+12), invoke(+16), descriptor(+24).
 #[no_mangle] pub unsafe extern "C" fn _dispatch_once(pred: *mut usize, block: *mut u8) {
     if pred.is_null() || block.is_null() { return; }
     if *pred == 0 {
-        let invoke = *(block.add(24) as *const usize);
+        let invoke = *(block.add(16) as *const usize);
         if invoke != 0 {
             let f: extern "C" fn(*mut u8) = core::mem::transmute(invoke);
             f(block);
@@ -1076,12 +1076,12 @@ unsafe fn xpc_dict_get<'a>(d: *const XpcVal, key: &[u8]) -> Option<*mut XpcVal> 
 #[no_mangle] pub unsafe extern "C" fn _xpc_connection_suspend(_c: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn _xpc_connection_cancel(_c: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn _xpc_connection_send_message(conn: *mut u8, msg: *mut u8) {
-    // Deliver to the event handler block (block invoke at +24: fn(block, arg)).
+    // Deliver to the event handler block (block invoke at +16: fn(block, arg)).
     if conn.is_null() { return; }
     if let XpcVal::Connection { handler, .. } = &*(conn as *mut XpcVal) {
         let b = *handler as *mut u8;
         if !b.is_null() {
-            let invoke = *(b.add(24) as *const usize);
+            let invoke = *(b.add(16) as *const usize);
             if invoke != 0 { let f: extern "C" fn(*mut u8, *mut u8) = core::mem::transmute(invoke); f(b, msg); }
         }
     }

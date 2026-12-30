@@ -106,7 +106,7 @@ struct Method {
 
 // Methods: selector name, types, imp. Built at runtime in `objc_init` so the
 // static can be zero-initialized (no relocations in Rust statics).
-const NS_METHOD_CAP: usize = 20;
+const NS_METHOD_CAP: usize = 32;
 /// Raw method list: 8-byte header followed by `Method` entries (method_list_t
 /// requires the entries to be contiguous with the header).
 const NS_LIST_SIZE: usize = 8 + NS_METHOD_CAP * 24;
@@ -260,6 +260,17 @@ extern "C" fn ns_isKindOf(self_: *mut u8, _sel: *const u8, other: *const Class) 
 extern "C" fn ns_class_alloc(_self: *const Class, _sel: *const u8) -> *mut u8 {
     objc_allocWithZone(_self)
 }
+extern "C" fn ns_isEqual(self_: *mut u8, _sel: *const u8, other: *mut u8) -> i8 {
+    if self_ == other { 1 } else { 0 }
+}
+extern "C" fn ns_hash(self_: *mut u8, _sel: *const u8) -> usize {
+    (self_ as usize) >> 4
+}
+extern "C" fn ns_description(self_: *mut u8, _sel: *const u8) -> *mut u8 {
+    self_
+}
+extern "C" fn ns_noop(_self_: *mut u8, _sel: *const u8) {}
+extern "C" fn ns_noop1(_self_: *mut u8, _sel: *const u8, _a: *mut u8) {}
 
 extern "C" fn generic_class_imp(self_: *mut Class, _sel: *const u8) -> *mut Class {
     unsafe {
@@ -292,7 +303,7 @@ pub fn objc_init() {
         (*ns).meta_ro.instance_start = 40;
         (*ns).meta_ro.name = (*ns).name.as_ptr();
 
-        let inst: [(&[u8], &[u8], usize); 12] = [
+        let inst: [(&[u8], &[u8], usize); 20] = [
             (b"init\0", b"@16@0:8\0", ns_init as *const () as usize),
             (b"dealloc\0", b"v16@0:8\0", ns_dealloc as *const () as usize),
             (b"class\0", b"#16@0:8\0", ns_class as *const () as usize),
@@ -305,11 +316,20 @@ pub fn objc_init() {
             (b"self\0", b"@16@0:8\0", ns_self as *const () as usize),
             (b"copy\0", b"@16@0:8\0", ns_copy as *const () as usize),
             (b"mutableCopy\0", b"@16@0:8\0", ns_mutableCopy as *const () as usize),
+            (b"isEqual:\0", b"c24@0:8@16\0", ns_isEqual as *const () as usize),
+            (b"isEqualTo:\0", b"c24@0:8@16\0", ns_isEqual as *const () as usize),
+            (b"hash\0", b"Q16@0:8\0", ns_hash as *const () as usize),
+            (b"description\0", b"@16@0:8\0", ns_description as *const () as usize),
+            (b"willChangeValueForKey:\0", b"v24@0:8@16\0", ns_noop1 as *const () as usize),
+            (b"didChangeValueForKey:\0", b"v24@0:8@16\0", ns_noop1 as *const () as usize),
+            (b"willChangeValueForKey:withSetMutation:usingObjects:\0", b"v40@0:8@16Q24@32\0", ns_noop as *const () as usize),
+            (b"didChangeValueForKey:withSetMutation:usingObjects:\0", b"v40@0:8@16Q24@32\0", ns_noop as *const () as usize),
         ];
         // static type strings
-        static TYPES: [&[u8]; 12] = [b"@16@0:8\0", b"v16@0:8\0", b"#16@0:8\0", b"@16@0:8\0",
+        static TYPES: [&[u8]; 20] = [b"@16@0:8\0", b"v16@0:8\0", b"#16@0:8\0", b"@16@0:8\0",
             b"v16@0:8\0", b"@16@0:8\0", b"c24@0:8:16\0", b"c24@0:8#16\0", b"@16@0:8\0", b"@16@0:8\0",
-            b"@16@0:8\0", b"@16@0:8\0"];
+            b"@16@0:8\0", b"@16@0:8\0", b"c24@0:8@16\0", b"c24@0:8@16\0", b"Q16@0:8\0", b"@16@0:8\0",
+            b"v24@0:8@16\0", b"v24@0:8@16\0", b"v40@0:8@16Q24@32\0", b"v40@0:8@16Q24@32\0"];
         for i in 0..inst.len() {
             set_sel(&mut (*ns).sel_names[i], inst[i].0);
             let name_ptr = (*ns).sel_names[i].as_ptr();
@@ -318,14 +338,16 @@ pub fn objc_init() {
         set_method_count(&mut (*ns).method_list, inst.len() as u32);
         (*ns).ro.base_methods = (*ns).method_list.as_ptr() as *const MethodList;
 
-        // metaclass methods: class-level alloc/class/self
+        // metaclass methods: class-level alloc/class/self.  Use selector
+        // slots beyond the instance method count so the two lists do not
+        // alias each other (NS_METHOD_CAP = 20, instance uses 0..16).
         static MTYPES: [&[u8]; 3] = [b"@16@0:8\0", b"#16@0:8\0", b"@16@0:8\0"];
-        set_sel(&mut (*ns).sel_names[12], b"alloc\0");
-        set_sel(&mut (*ns).sel_names[13], b"class\0");
-        set_sel(&mut (*ns).sel_names[14], b"self\0");
-        write_method(&mut (*ns).meta_method_list, 0, (*ns).sel_names[12].as_ptr(), MTYPES[0].as_ptr(), ns_class_alloc as *const () as usize);
-        write_method(&mut (*ns).meta_method_list, 1, (*ns).sel_names[13].as_ptr(), MTYPES[1].as_ptr(), ns_meta_class as *const () as usize);
-        write_method(&mut (*ns).meta_method_list, 2, (*ns).sel_names[14].as_ptr(), MTYPES[2].as_ptr(), ns_self as *const () as usize);
+        set_sel(&mut (*ns).sel_names[24], b"alloc\0");
+        set_sel(&mut (*ns).sel_names[25], b"class\0");
+        set_sel(&mut (*ns).sel_names[26], b"self\0");
+        write_method(&mut (*ns).meta_method_list, 0, (*ns).sel_names[24].as_ptr(), MTYPES[0].as_ptr(), ns_class_alloc as *const () as usize);
+        write_method(&mut (*ns).meta_method_list, 1, (*ns).sel_names[25].as_ptr(), MTYPES[1].as_ptr(), ns_meta_class as *const () as usize);
+        write_method(&mut (*ns).meta_method_list, 2, (*ns).sel_names[26].as_ptr(), MTYPES[2].as_ptr(), ns_self as *const () as usize);
         set_method_count(&mut (*ns).meta_method_list, 3);
         (*ns).meta_ro.base_methods = (*ns).meta_method_list.as_ptr() as *const MethodList;
 
@@ -690,10 +712,69 @@ pub extern "C" fn objc_alloc(cls0: *const Class) -> *mut u8 {
 /// witness table size if present, else 8 bytes.
 unsafe fn swift_type_size(_meta: *const u8) -> usize { 8 }
 
+/// Realize a class the way objc4's realizeClassWithoutSwift /
+/// reconcileInstanceVariables does: make sure the superclass is realized and
+/// slide this class's ivars (class_ro_t instanceStart/instanceSize) if the
+/// superclass has grown.  Swift subclasses of ObjC classes carry a relative
+/// instanceSize (just their own fields, e.g. 8) and need the superclass size
+/// added before allocation; otherwise `allocWithZone` under-allocates and
+/// field stores overwrite neighbouring heap chunks.
+pub unsafe fn realize_class(cls0: *const Class) {
+    let cls = class_ptr(cls0);
+    if cls.is_null() { return; }
+    let data = (*cls).data as usize;
+    let is_swift = data & 2 != 0;
+    let ro = (data & !7) as *mut ClassRO;
+    if ro.is_null() { return; }
+    let sup = (*cls).superclass as *const Class;
+    if !sup.is_null() { realize_class(sup); }
+    let start = (*ro).instance_start as usize;
+    // Only slide when the superclass is a real ObjC class (its `data` points
+    // to a plausible class_ro_t). Swift classes' `data` is the Swift
+    // metadata descriptor field, not a class_ro_t, and SwiftObject-rooted
+    // classes already carry absolute sizes from the Swift compiler.
+    let sup_size = if sup.is_null() {
+        0
+    } else {
+        let sdata = (*(sup as *const Class)).data as usize;
+        let sro = (sdata & !7) as *const ClassRO;
+        // Plausible class_ro_t: name points into the loaded image range and
+        // starts with a printable character.  Swift runtime classes (e.g.
+        // SwiftObject) store a different structure in `data`; reading it as
+        // class_ro_t yields garbage and must be skipped.
+        if sro.is_null() {
+            0
+        } else {
+            let nm = (*sro).name as usize;
+            let plausible = nm >= 0x10000
+                && nm <= 0x0000_7fff_ffff_f000
+                && (nm & 0xfff) != 0xfff
+                && unsafe { *((nm) as *const u8) } >= 0x20;
+            if plausible && ((*sro).instance_size as usize) < 0x10000 {
+                (*sro).instance_size as usize
+            } else {
+                0
+            }
+        }
+    };
+    if sup_size > start {
+        let delta = sup_size - start;
+        (*ro).instance_size = (*ro).instance_size.wrapping_add(delta as u32);
+        (*ro).instance_start = sup_size as u32;
+    }
+    if is_swift {
+        let isz = ((*ro).instance_size as usize).max(8);
+        let meta_sz = *((cls as *const u8).add(0x30) as *const u32) as usize;
+        let final_sz = isz.max(meta_sz);
+        *((cls as *const u8).add(0x30) as *mut u32) = final_sz as u32;
+    }
+}
+
 #[no_mangle]
 pub extern "C" fn objc_allocWithZone(cls0: *const Class) -> *mut u8 {
     unsafe {
         let cls = (cls0 as usize & !7usize) as *const Class;
+        realize_class(cls);
         let data = ((*cls).data as usize & !7) as *const ClassRO;
         let is_swift = ((*cls).data as usize & 2) != 0;
         if is_swift { init_swift_class(cls); }
@@ -743,7 +824,10 @@ pub extern "C" fn objc_allocWithZone(cls0: *const Class) -> *mut u8 {
 
 
 #[no_mangle]
-pub extern "C" fn objc_opt_self(cls: *const Class) -> *const Class { cls }
+pub extern "C" fn objc_opt_self(cls: *const Class) -> *const Class {
+    unsafe { realize_class(cls); }
+    cls
+}
 
 #[no_mangle] pub extern "C" fn objc_opt_class(obj: *const c_void) -> *const Class {
     if obj.is_null() { return core::ptr::null(); }
@@ -1600,6 +1684,7 @@ fn class_ro(c: *const Class) -> *const ClassRO {
     let c = class_ptr(c);
     if c.is_null() { return 0; }
     unsafe {
+        realize_class(c);
         let data = (*c).data as usize;
         if data & 2 != 0 {
             // Swift class metadata: InstanceSize at +0x48.

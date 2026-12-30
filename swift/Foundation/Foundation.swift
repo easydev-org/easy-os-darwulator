@@ -264,6 +264,18 @@ public class NSString: NSObject {
     @objc(stringWithFormat:) public class func stringWithFormatC(_ fmt: UnsafePointer<CChar>?) -> NSString {
         return NSString(utf8String: fmt)
     }
+    // Used by +[NSString localizedStringWithFormat:] / NSBundle localized
+    // format lookups.  Our runtime does not implement full printf varargs
+    // here; return the format string as-is when no arguments are supplied.
+    @objc(initWithFormat:arguments:) public convenience init(format: NSString?, arguments: UnsafeMutableRawPointer?) {
+        self.init(utf8String: format?.utf8String)
+    }
+    @objc(initWithFormat:) public convenience init(format: NSString?) {
+        self.init(utf8String: format?.utf8String)
+    }
+    @objc(stringWithFormat:arguments:) public class func stringWithFormatArgs(_ fmt: NSString?, arguments: UnsafeMutableRawPointer?) -> NSString {
+        return NSString(utf8String: fmt?.utf8String)
+    }
     @objc(stringWithCString:encoding:) public class func stringWithCStringC(_ s: UnsafePointer<CChar>?, _ enc: UInt) -> NSString? {
         return NSString(utf8String: s)
     }
@@ -473,6 +485,40 @@ public class NSDictionary: NSObject {
     }
 
     @objc public func count() -> Int { CFDictionaryGetCount(cf) + extras.count }
+    @objc(dictionaryWithObjects:forKeys:count:) public class func dictionaryWithObjectsForKeysCount(_ objects: UnsafeMutablePointer<UnsafeRawPointer?>?, _ keys: UnsafeMutablePointer<UnsafeRawPointer?>?, _ count: Int) -> NSDictionary {
+        let d = NSDictionary()
+        if let objects, let keys {
+            for i in 0..<count {
+                guard let ko = keys[i], let vo = objects[i] else { continue }
+                // These are raw `id` slots.  Inspect the isa word directly and
+                // avoid Swift object casts/retains on non-object entries.
+                if !dw_objc_isKindOf(ko, "NSString") { continue }
+                let ks = unsafeBitCast(ko, to: NSString.self)
+                if dw_objc_isKindOf(vo, "NSString") {
+                    d.setString(ks, unsafeBitCast(vo, to: NSString.self))
+                } else if dw_objc_isKindOf(vo, "NSNumber") {
+                    d.setNumber(ks, unsafeBitCast(vo, to: NSNumber.self))
+                } else if dw_objc_isKindOf(vo, "NSArray") {
+                    d.setObject(unsafeBitCast(vo, to: NSObject.self), forKey: ks)
+                } else if dw_objc_isKindOf(vo, "NSDictionary") {
+                    d.setObject(unsafeBitCast(vo, to: NSObject.self), forKey: ks)
+                } else if dw_objc_isKindOf(vo, "NSData") {
+                    d.setObject(unsafeBitCast(vo, to: NSObject.self), forKey: ks)
+                } else if dw_objc_isKindOf(vo, "NSObject") {
+                    d.setObject(unsafeBitCast(vo, to: NSObject.self), forKey: ks)
+                }
+            }
+        }
+        return d
+    }
+    @objc(dictionaryWithObject:forKey:) public class func dictionaryWithObjectForKey(_ obj: NSObject, _ key: NSString) -> NSDictionary {
+        let d = NSDictionary(); d.setObject(obj, forKey: key); return d
+    }
+    @objc(dictionaryWithDictionary:) public class func dictionaryWithDictionary(_ other: NSDictionary) -> NSDictionary {
+        let d = NSDictionary()
+        for k in other.allKeys { if let ks = k as? NSString, let v = other.objectForKey(ks) { d.setObject(v, forKey: ks) } }
+        return d
+    }
     @objc public func setString(_ key: NSString, _ value: NSString) {
         registerCFWrapper(value.cfValue(), value)
         CFDictionarySetValue(cf, key.cfValue(), value.cfValue())
@@ -891,6 +937,15 @@ public class NSFileManager: NSObject {
     }
 
     @objc public func fileExists(atPath path: UnsafePointer<CChar>?) -> Int32 { dw_fs_exists(path) }
+    @objc(displayNameAtPath:) public func displayNameAtPath(_ path: NSString?) -> NSString {
+        guard let s = path?.utf8String else { return NSString(utf8String: "") }
+        let str = String(cString: s)
+        let base = str.split(separator: "/").last.map(String.init) ?? str
+        return NSString(utf8String: base)
+    }
+    @objc public func isReadableFile(atPath path: UnsafePointer<CChar>?) -> Bool { return dw_fs_exists(path) != 0 }
+    @objc public func isWritableFile(atPath path: UnsafePointer<CChar>?) -> Bool { return dw_fs_exists(path) != 0 }
+    @objc public func isExecutableFile(atPath path: UnsafePointer<CChar>?) -> Bool { return dw_fs_exists(path) != 0 }
     @objc public func isDirectory(atPath path: UnsafePointer<CChar>?) -> Int32 { dw_fs_is_dir(path) }
 
     @objc public func createDirectory(atPath path: UnsafePointer<CChar>?, withIntermediateDirectories flag: Int32) -> Int32 {
@@ -2778,6 +2833,15 @@ public class NSSet: NSObject {
         for i in 0..<n { if let o = a.objectAt(i) { s.add(o) } }
         return s
     }
+    @objc(setWithObject:) public class func setWithObject(_ o: NSObject) -> NSSet {
+        let s = NSSet()
+        s.add(o)
+        return s
+    }
+    @objc(set) public class func setC() -> NSSet { return NSSet() }
+    @objc(setWithObjects:) public class func setWithObjects(_ first: NSObject) -> NSSet {
+        let s = NSSet(); s.add(first); return s
+    }
     @objc public func add(_ o: NSObject) {
         let key = NSSet.keyOf(o)
         for x in items { if NSSet.keyOf(x) == key { return } }
@@ -2908,6 +2972,15 @@ extension NSBundle {
         let m = NSBundle(path: "/")
         _nsbMain = m
         return m
+    }
+    @objc(bundleForClass:) public class func bundleForClass(_ cls: AnyClass) -> NSBundle {
+        return mainBundle()
+    }
+    @objc(bundleWithPath:) public class func bundleWithPath(_ path: NSString) -> NSBundle? {
+        return NSBundle(path: String(cString: path.utf8String!))
+    }
+    @objc(bundleWithURL:) public class func bundleWithURL(_ url: NSURL) -> NSBundle? {
+        return NSBundle(path: url.path ?? "/")
     }
     @objc public var bundlePath: String { return _rootPath }
     @objc public var resourcePath: String? { return _resourcesPath }
@@ -7995,6 +8068,38 @@ extension NSString {
         let b = String(cString: other.utf8String!)
         return NSString(utf8String: a + b)
     }
+    @objc(stringByDeletingPathExtension) public func stringByDeletingPathExtensionC() -> NSString {
+        let a = String(cString: utf8String!)
+        let slash = a.lastIndex(of: "/")
+        let base = slash.map { String(a[a.index(after: $0)...]) } ?? a
+        let dir = slash.map { String(a[...$0]) } ?? ""
+        if let dot = base.lastIndex(of: ".") {
+            return NSString(utf8String: dir + String(base[..<dot]))
+        }
+        return NSString(utf8String: a)
+    }
+    @objc(stringByDeletingLastPathComponent) public func stringByDeletingLastPathComponentC() -> NSString {
+        let a = String(cString: utf8String!)
+        guard let slash = a.lastIndex(of: "/") else { return NSString(utf8String: a) }
+        if slash == a.startIndex { return NSString(utf8String: "/") }
+        return NSString(utf8String: String(a[..<slash]))
+    }
+    @objc(lastPathComponent) public func lastPathComponentC() -> NSString {
+        let a = String(cString: utf8String!)
+        let base = a.split(separator: "/").last.map(String.init) ?? a
+        return NSString(utf8String: base)
+    }
+    @objc(pathExtension) public func pathExtensionC() -> NSString {
+        let a = String(cString: utf8String!)
+        let base = a.split(separator: "/").last.map(String.init) ?? a
+        if let dot = base.lastIndex(of: ".") { return NSString(utf8String: String(base[base.index(after: dot)...])) }
+        return NSString(utf8String: "")
+    }
+    @objc(stringByAppendingPathExtension:) public func stringByAppendingPathExtensionC(_ ext: NSString) -> NSString {
+        let a = String(cString: utf8String!)
+        let e = String(cString: ext.utf8String!)
+        return NSString(utf8String: a + "." + e)
+    }
     @objc public func stringByAppendingPathComponent(_ comp: NSString) -> NSString {
         let a = String(cString: utf8String!)
         let b = String(cString: comp.utf8String!)
@@ -8371,6 +8476,10 @@ private func _dwStringBytes(_ s: NSString) -> [UInt8] {
 
 extension NSString {
     @objc public func dataUsingEncoding(_ encoding: Int) -> NSData? {
+        let bytes = _dwStringBytes(self)
+        return NSData(bytes: bytes, count: bytes.count)
+    }
+    @objc(dataUsingEncoding:allowLossyConversion:) public func dataUsingEncodingLossy(_ encoding: Int, allowLossyConversion: Bool) -> NSData? {
         let bytes = _dwStringBytes(self)
         return NSData(bytes: bytes, count: bytes.count)
     }
@@ -10097,6 +10206,15 @@ extension String: _ObjectiveCBridgeable {
     }
     @_effects(readonly) public static func _unconditionallyBridgeFromObjectiveC(_ source: NSString?) -> String {
         guard let source else { return "" }
+        // Defensive: callers sometimes pass a raw C string (e.g. a selector
+        // name produced by NSStringFromSelector / sel_getName) where the ABI
+        // expects an NSString.  Detect a non-object pointer and treat it as
+        // a UTF-8 C string instead of sending -utf8String to it.
+        let raw = UnsafeRawPointer(Unmanaged.passUnretained(source).toOpaque())
+        let first = raw.loadUnaligned(as: UInt64.self)
+        if first < 0x100000000 || first > 0x7fff_ffff_ffff {
+            return String(cString: raw.assumingMemoryBound(to: CChar.self))
+        }
         guard let p = source.utf8String else { return "" }
         return String(cString: p)
     }
@@ -10214,8 +10332,8 @@ extension NSBundle {
     }
     public var bundleURL: URL { return URL(fileURLWithPath: _rootPath) }
     public var resourceURL: URL? { return URL(fileURLWithPath: _resourcesPath) }
-    @objc public func bundleURLValue() -> NSURL { return NSURL(filePath: _rootPath) }
-    @objc public func resourceURLValue() -> NSURL? { return NSURL(filePath: _resourcesPath) }
+    @objc(bundleURL) public func bundleURLValue2() -> NSURL { return NSURL(filePath: _rootPath) }
+    @objc(resourceURL) public func resourceURLValue2() -> NSURL? { return NSURL(filePath: _resourcesPath) }
     @objc public func load() -> Int32 { return 1 }
     @objc public var isLoaded: Bool { return false }
     @objc public var executablePath: String? {

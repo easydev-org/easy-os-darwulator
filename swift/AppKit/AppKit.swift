@@ -2425,7 +2425,7 @@ open class NSMenu: NSObject {
     public var autoenablesItems: Bool = true
     public weak var delegate: (any NSMenuDelegate)? = nil
     public override init() { super.init() }
-    public init(title: String) { self.title = title; super.init() }
+    @objc(initWithTitle:) public init(title: String) { self.title = title; super.init() }
     @objc(addItem:) public func addItem(_ item: NSMenuItem) { items.append(item) }
     @objc(addItemWithTitle:action:keyEquivalent:)
     public func addItemWithTitle(_ title: String, action: String?, keyEquivalent: String) -> NSMenuItem {
@@ -2731,6 +2731,26 @@ extension NSMenu {
         return arr
     }
     @objc(setItemArray:) public func setItemArray(_ arr: NSArray?) {}
+    @objc(insertItem:atIndex:) public func insertItemObjc(_ item: NSMenuItem, at index: Int) {
+        if index >= 0 && index <= items.count { items.insert(item, at: index) } else { items.append(item) }
+    }
+    @objc(insertItem:at:) public func insertItemObjc2(_ item: NSMenuItem, at index: Int) {
+        insertItemObjc(item, at: index)
+    }
+    @objc(setSubmenu:) public func setSubmenu(_ m: NSMenu?) {}
+    @objc(submenu) public func submenuValue() -> NSMenu? { return nil }
+    @objc(update) public func updateMenu() {}
+    @objc(indexOfItem:) public func indexOfItem(_ item: NSMenuItem) -> Int {
+        for (i, it) in items.enumerated() where it === item { return i }
+        return -1
+    }
+    @objc(itemAtIndex:) public func itemAtIndex(_ i: Int) -> NSMenuItem? {
+        return (i >= 0 && i < items.count) ? items[i] : nil
+    }
+    @objc(removeItem:) public func removeItemObjc(_ item: NSMenuItem) { items.removeAll { $0 === item } }
+    @objc(removeItemAtIndex:) public func removeItemAtIndex(_ i: Int) { if i >= 0 && i < items.count { items.remove(at: i) } }
+    @objc(numberOfItems) public func numberOfItemsValue() -> Int { return items.count }
+    @objc(setSubmenu:forItem:) public func setSubmenuForItem(_ m: NSMenu?, for item: NSMenuItem) { item.submenu = m }
 }
 
 // P1.0: NSImage symbol / system image constructors (SF Symbols).  The symbol
@@ -2766,4 +2786,18 @@ extension NSView {
 }
 extension NSMenuItem {
     @objc(setRepresentedObject:) public func setRepresentedObject(_ o: AnyObject?) { representedObject = o }
+    @objc(setTag:) public func setTag(_ t: Int) { tag = t }
+    @objc(tag) public func tagValue() -> Int { return tag }
+    @objc(setTitle:) public func setTitle(_ t: String) { title = t }
+    @objc(title) public func titleValue() -> String { return title }
+    @objc(setKeyEquivalent:) public func setKeyEquivalent(_ k: String) { keyEquivalent = k }
+    @objc(setKeyEquivalentModifierMask:) public func setKeyEquivalentModifierMask(_ m: Int) { keyEquivalentModifierMask = NSEvent.ModifierFlags(rawValue: UInt(m)) }
+    @objc(setToolTip:) public func setToolTip(_ t: String?) {}
+    @objc(setImage:) public func setImage(_ i: NSImage?) {}
+    @objc(setOnStateImage:) public func setOnStateImage(_ i: NSImage?) {}
+    @objc(setOffStateImage:) public func setOffStateImage(_ i: NSImage?) {}
+    @objc(setMixedStateImage:) public func setMixedStateImage(_ i: NSImage?) {}
+    @objc(setIndentationLevel:) public func setIndentationLevel(_ n: Int) {}
+    @objc(setAttributedTitle:) public func setAttributedTitle(_ t: String?) {}
+    @objc(setAllowsKeyEquivalentWhenHidden:) public func setAllowsKeyEquivalentWhenHidden(_ v: Bool) {}
 }

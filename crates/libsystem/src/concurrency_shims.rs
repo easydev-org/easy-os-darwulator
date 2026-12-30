@@ -631,11 +631,11 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
 }
 
 // ---- block-taking libdispatch entry points (dispatch_async(q, ^{...})) ----
-// A block's invoke pointer sits at +24 (BlockHeader: isa, flags, reserved,
+// A block's invoke pointer sits at +16 (BlockHeader: isa, flags, reserved,
 // invoke, descriptor).
 #[inline] unsafe fn dw_block_invoke(block: *mut u8) -> Option<extern "C" fn(*mut u8)> {
     if block.is_null() { return None; }
-    let inv = *(block.add(24) as *const usize);
+    let inv = *(block.add(16) as *const usize);
     if inv == 0 { return None; }
     Some(core::mem::transmute(inv))
 }

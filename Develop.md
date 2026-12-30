@@ -263,3 +263,29 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
        （SF Pro wght 字重轴、文本样式行高/字重表、VStack flex 修复、换行容差、_ctRasterize wght、
         ABI 符号图刷新、自产 golden 刷新、Develop.md 开发者文档）
 
+## P1.0 运行时修复（objc / block / Foundation / AppKit）
+
+- **Swift 类元数据 realize（crates/objc）**：Swift 子类（如 `CustomAccessibilityWindow : NSWindow`）的
+  `class_ro_t` 里 `instanceStart/instanceSize` 只是相对占位（8 字节）；`objc_allocWithZone` 直接按
+  `InstanceSize` 分配会只给 8 字节，字段写入越界破坏相邻堆块（曾把 libswiftCore `MetadataCache`
+  的 indices 数组 `capacityLog2` 清零，导致 `MetadataCache::find` 死循环）。现在
+  `realize_class()` 递归 realize 超类并按 objc4 `reconcileInstanceVariables` 语义做 ivar slide
+  （`delta = super.ro.instanceSize - ro.instanceStart`），在 `objc_allocWithZone` / `objc_opt_self`
+  / `_class_getInstanceSize` 调用。SwiftObject 等非 class_ro_t 的 `data` 用 `name` 指针 + size
+  上界做 plausibility 检查跳过。
+- **NSObject 根类 selector 表（crates/objc）**：`sel_names` 只有 20 槽；instance 方法占用 0..15，
+  原 meta 方法复用 12..14 会覆盖 `mutableCopy/alloc/class/self` 的选择器名。现 `NS_METHOD_CAP=32`，
+  meta 用 24..26；instance 表新增 `isEqualTo:`、`isEqual:`、`hash`、`description`、
+  `willChangeValueForKey:` / `didChangeValueForKey:`（KVC no-op，含 withSetMutation 变体）。
+- **block invoke 偏移（crates/libsystem）**：BlockHeader 为 `{isa, flags, reserved, invoke(+16),
+  descriptor(+24)}`；`_dispatch_once` 与 `_dispatch_async` 等取 invoke 的偏移原为 +24，已改 +16。
+- **Foundation 桥接/selector**：`NSLocalizedString` 返回 key；`String._unconditionallyBridgeFromObjectiveC`
+  对裸 C 字符串指针（如 selector 名）兜底；补 `NSSet.setWithObject:`/`set`、`NSString` 路径方法
+  （`stringByDeletingPathExtension` 等）、`NSBundle.bundleURL`/`bundleForClass:`、
+  `NSString.dataUsingEncoding:allowLossyConversion:`、`NSDictionary.dictionaryWithObjects:forKeys:count:`
+  （纯 isa 判断避免 Swift dynamic cast）、`NSFileManager.displayNameAtPath:`。
+- **AppKit selector**：`NSMenu.initWithTitle:`/`insertItem:atIndex:`/`indexOfItem:`/`itemAtIndex:`、
+  `NSMenuItem.setTag:`/`setTitle:`/`setKeyEquivalent:` 等。
+- **metal 测试环境**：`tests/metal/run_vk_backend.sh` 与 `run_p20.sh` 在未设置 `VK_ICD_FILENAMES`
+  时默认使用 `/usr/share/vulkan/icd.d/lvp_icd.json`（lavapipe），避免重启后环境变量丢失导致 2 个
+  metal 测试失败。
