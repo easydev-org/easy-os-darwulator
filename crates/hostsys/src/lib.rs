@@ -65,6 +65,9 @@ pub trait HostSys: Send + Sync {
     fn file_unlink(&self, path: &str) -> i32;
     fn file_rename(&self, from: &str, to: &str) -> i32;
     fn file_access(&self, path: &str, mode: i32) -> i32;
+    fn file_chdir(&self, path: &str) -> i32;
+    /// getcwd(buffer) -> length (0 on error)
+    fn file_getcwd(&self, buf: &mut [u8]) -> usize;
     /// Read a whole file into memory (None on error).
     fn file_read_all(&self, path: &str) -> Option<Vec<u8>>;
     /// Create a unique temporary directory from a template ending in "XXXXXX".
@@ -116,6 +119,8 @@ pub trait HostSys: Send + Sync {
     fn net_connect(&self, fd: i32, addr: *const c_void, len: u32) -> i32;
     fn net_send(&self, fd: i32, buf: *const u8, len: usize, flags: i32) -> isize;
     fn net_recv(&self, fd: i32, buf: *mut u8, len: usize, flags: i32) -> isize;
+    fn net_sendto(&self, fd: i32, buf: *const u8, len: usize, flags: i32, addr: *const c_void, alen: u32) -> isize;
+    fn net_recvfrom(&self, fd: i32, buf: *mut u8, len: usize, flags: i32, addr: *mut c_void, alen: *mut u32) -> isize;
     fn net_shutdown(&self, fd: i32, how: i32) -> i32;
     fn net_setsockopt(&self, fd: i32, level: i32, name: i32, val: *const c_void, len: u32) -> i32;
     fn net_getsockopt(&self, fd: i32, level: i32, name: i32, val: *mut c_void, len: *mut u32) -> i32;
@@ -203,3 +208,76 @@ pub fn install(h: &'static dyn HostSys) {
 
 /// `fstatat` flags used by callers.
 pub const AT_SYMLINK_NOFOLLOW: i32 = 0x100;
+
+// ---- host libc bindings used by the C/C++ shims (single host boundary) ----
+pub mod hostlibc {
+    use core::ffi::c_void;
+    pub type Timespec = [i64; 2];
+    extern "C" {
+    pub fn malloc(n: usize) -> *mut u8;
+    pub fn calloc(n: usize, sz: usize) -> *mut u8;
+    pub fn free(p: *mut u8);
+    pub fn write(fd: i32, buf: *const u8, len: usize) -> isize;
+    pub fn abort() -> !;
+    pub fn open(path: *const u8, flags: i32, ...) -> i32;
+    pub fn close(fd: i32) -> i32;
+    pub fn read(fd: i32, buf: *mut u8, len: usize) -> isize;
+    pub fn lseek(fd: i32, off: i64, whence: i32) -> i64;
+    pub fn chdir(path: *const u8) -> i32;
+    pub fn getcwd(buf: *mut u8, size: usize) -> *mut u8;
+    pub fn mkdir(path: *const u8, mode: u32) -> i32;
+    pub fn rmdir(path: *const u8) -> i32;
+    pub fn unlink(path: *const u8) -> i32;
+    pub fn remove(path: *const u8) -> i32;
+    pub fn rename(a: *const u8, b: *const u8) -> i32;
+    pub fn link(a: *const u8, b: *const u8) -> i32;
+    pub fn symlink(a: *const u8, b: *const u8) -> i32;
+    pub fn readlink(p: *const u8, buf: *mut u8, n: usize) -> isize;
+    pub fn chmod(p: *const u8, mode: u32) -> i32;
+    pub fn fchmod(fd: i32, mode: u32) -> i32;
+    pub fn fchmodat(dirfd: i32, p: *const u8, mode: u32, flags: i32) -> i32;
+    pub fn ftruncate(fd: i32, len: i64) -> i32;
+    pub fn truncate(p: *const u8, len: i64) -> i32;
+    pub fn utimensat(dirfd: i32, p: *const u8, times: *const c_void, flags: i32) -> i32;
+    pub fn openat(dirfd: i32, p: *const u8, flags: i32, ...) -> i32;
+    pub fn unlinkat(dirfd: i32, p: *const u8, flags: i32) -> i32;
+    pub fn statvfs(p: *const u8, buf: *mut c_void) -> i32;
+    pub fn sysconf(name: i32) -> i64;
+    pub fn setlocale(cat: i32, loc: *const u8) -> *mut u8;
+    pub fn strtod(s: *const u8, end: *mut *mut u8) -> f64;
+    pub fn strtof(s: *const u8, end: *mut *mut u8) -> f32;
+    pub fn strtold(s: *const u8, end: *mut *mut u8) -> f64;
+    pub fn strtol(s: *const u8, end: *mut *mut u8, base: i32) -> i64;
+    pub fn strtoul(s: *const u8, end: *mut *mut u8, base: i32) -> u64;
+    pub fn strtoll(s: *const u8, end: *mut *mut u8, base: i32) -> i64;
+    pub fn strtoull(s: *const u8, end: *mut *mut u8, base: i32) -> u64;
+    pub fn wcstod(s: *const i32, end: *mut *mut i32) -> f64;
+    pub fn wcstof(s: *const i32, end: *mut *mut i32) -> f32;
+    pub fn wcstold(s: *const i32, end: *mut *mut i32) -> f64;
+    pub fn wcstol(s: *const i32, end: *mut *mut i32, base: i32) -> i64;
+    pub fn wcstoul(s: *const i32, end: *mut *mut i32, base: i32) -> u64;
+    pub fn wcstoll(s: *const i32, end: *mut *mut i32, base: i32) -> i64;
+    pub fn wcstoull(s: *const i32, end: *mut *mut i32, base: i32) -> u64;
+    pub fn wcslen(s: *const i32) -> usize;
+    pub fn wmemchr(s: *const i32, c: i32, n: usize) -> *mut i32;
+    pub fn wmemcmp(a: *const i32, b: *const i32, n: usize) -> i32;
+    pub fn wcscoll(a: *const i32, b: *const i32) -> i32;
+    pub fn wcsxfrm(d: *mut i32, s: *const i32, n: usize) -> usize;
+    pub fn strcoll(a: *const u8, b: *const u8) -> i32;
+    pub fn strxfrm(d: *mut u8, s: *const u8, n: usize) -> usize;
+    pub fn strftime(d: *mut u8, max: usize, fmt: *const u8, tm: *const c_void) -> usize;
+    pub fn mbrtowc(pwc: *mut i32, s: *const u8, n: usize, ps: *mut c_void) -> usize;
+    pub fn mbtowc(pwc: *mut i32, s: *const u8, n: usize) -> i32;
+    pub fn mbrlen(s: *const u8, n: usize, ps: *mut c_void) -> usize;
+    pub fn mbsrtowcs(dst: *mut i32, src: *mut *const u8, n: usize, ps: *mut c_void) -> usize;
+    pub fn wcsrtombs(dst: *mut u8, src: *mut *const i32, n: usize, ps: *mut c_void) -> usize;
+    pub fn wcrtomb(s: *mut u8, wc: i32, ps: *mut c_void) -> usize;
+    pub fn btowc(c: i32) -> i32;
+    pub fn wctob(c: i32) -> i32;
+    pub fn __xpg_strerror_r(err: i32, buf: *mut u8, len: usize) -> i32;
+    pub fn aligned_alloc(align: usize, size: usize) -> *mut u8;
+    pub fn posix_memalign(out: *mut *mut u8, align: usize, size: usize) -> i32;
+    pub fn arc4random() -> u32;
+    pub fn pthread_self() -> usize;
+}
+}

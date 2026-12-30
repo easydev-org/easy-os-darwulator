@@ -243,19 +243,15 @@ pub struct LinuxVmm;
 
 impl Vmm for LinuxVmm {
     fn map(&mut self, va: u64, len: u64) -> bool {
-        extern "C" {
-            fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8;
-        }
-        let p = unsafe { mmap(va as *mut u8, len as usize, 3, 2 | 0x20 | 0x10, -1, 0) };
-        p as u64 == va
+        let r = darwulator_hostsys::host().mem_map(va as usize, len as usize, 3, 2 | 0x20 | 0x10, -1, 0);
+        r == va as usize
     }
     fn protect(&mut self, va: u64, len: u64, prot: u32) -> bool {
-        extern "C" { fn mprotect(addr: *mut u8, len: usize, prot: i32) -> i32; }
         let mut p = 0i32;
         if prot & 1 != 0 { p |= 1; }
         if prot & 2 != 0 { p |= 2; }
         if prot & 4 != 0 { p |= 4; }
-        unsafe { mprotect(va as *mut u8, len as usize, p) == 0 }
+        darwulator_hostsys::host().mem_protect(va as usize, len as usize, p) == 0
     }
     fn copy(&mut self, va: u64, data: &[u8]) {
         unsafe { core::ptr::copy_nonoverlapping(data.as_ptr(), va as *mut u8, data.len()); }
@@ -368,24 +364,15 @@ impl LinuxHost {
 
 impl Host for LinuxHost {
     fn map(&mut self, va: u64, len: u64) -> bool {
-        extern "C" {
-            fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8;
-        }
-        const PROT_READ: i32 = 1;
-        const PROT_WRITE: i32 = 2;
-        const MAP_PRIVATE: i32 = 2;
-        const MAP_ANONYMOUS: i32 = 0x20;
-        const MAP_FIXED: i32 = 0x10;
-        let p = unsafe { mmap(va as *mut u8, len as usize, PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0) };
-        p as u64 == va
+        let r = darwulator_hostsys::host().mem_map(va as usize, len as usize, 1 | 2, 2 | 0x20 | 0x10, -1, 0);
+        r == va as usize
     }
     fn protect(&mut self, va: u64, len: u64, prot: u32) -> bool {
-        extern "C" { fn mprotect(addr: *mut u8, len: usize, prot: i32) -> i32; }
         let mut p = 0i32;
         if prot & 1 != 0 { p |= 1; }
         if prot & 2 != 0 { p |= 2; }
         if prot & 4 != 0 { p |= 4; }
-        unsafe { mprotect(va as *mut u8, len as usize, p) == 0 }
+        darwulator_hostsys::host().mem_protect(va as usize, len as usize, p) == 0
     }
     fn copy(&mut self, va: u64, data: &[u8]) {
         unsafe { core::ptr::copy_nonoverlapping(data.as_ptr(), va as *mut u8, data.len()); }

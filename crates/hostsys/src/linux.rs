@@ -21,6 +21,8 @@ extern "C" {
     fn unlink(path: *const u8) -> i32;
     fn rename(from: *const u8, to: *const u8) -> i32;
     fn access(path: *const u8, mode: i32) -> i32;
+    fn chdir(path: *const u8) -> i32;
+    fn getcwd(buf: *mut u8, size: usize) -> *mut u8;
     fn clock_gettime(clk: i32, ts: *mut u8) -> i32;
     fn usleep(us: u32) -> i32;
     fn getpid() -> i32;
@@ -66,6 +68,8 @@ extern "C" {
     fn connect(fd: i32, addr: *const c_void, len: u32) -> i32;
     fn send(fd: i32, buf: *const u8, len: usize, flags: i32) -> isize;
     fn recv(fd: i32, buf: *mut u8, len: usize, flags: i32) -> isize;
+    fn sendto(fd: i32, buf: *const u8, len: usize, flags: i32, addr: *const c_void, alen: u32) -> isize;
+    fn recvfrom(fd: i32, buf: *mut u8, len: usize, flags: i32, addr: *mut c_void, alen: *mut u32) -> isize;
     fn shutdown(fd: i32, how: i32) -> i32;
     fn setsockopt(fd: i32, level: i32, name: i32, val: *const c_void, len: u32) -> i32;
     fn getsockopt(fd: i32, level: i32, name: i32, val: *mut c_void, len: *mut u32) -> i32;
@@ -125,6 +129,11 @@ impl HostSys for LinuxHostSys {
         unsafe { rename(a.as_ptr(), b.as_ptr()) }
     }
     fn file_access(&self, path: &str, mode: i32) -> i32 { let p = cstr(path); unsafe { access(p.as_ptr(), mode) } }
+    fn file_chdir(&self, path: &str) -> i32 { let p = cstr(path); unsafe { chdir(p.as_ptr()) } }
+    fn file_getcwd(&self, buf: &mut [u8]) -> usize {
+        let r = unsafe { getcwd(buf.as_mut_ptr(), buf.len()) };
+        if r.is_null() { 0 } else { let mut n = 0usize; while n < buf.len() && buf[n] != 0 { n += 1; } n }
+    }
     fn file_read_all(&self, path: &str) -> Option<Vec<u8>> {
         std::fs::read(path).ok()
     }
@@ -234,6 +243,12 @@ impl HostSys for LinuxHostSys {
     fn net_connect(&self, fd: i32, addr: *const c_void, len: u32) -> i32 { unsafe { connect(fd, addr, len) } }
     fn net_send(&self, fd: i32, buf: *const u8, len: usize, flags: i32) -> isize { unsafe { send(fd, buf, len, flags) } }
     fn net_recv(&self, fd: i32, buf: *mut u8, len: usize, flags: i32) -> isize { unsafe { recv(fd, buf, len, flags) } }
+    fn net_sendto(&self, fd: i32, buf: *const u8, len: usize, flags: i32, addr: *const c_void, alen: u32) -> isize {
+        unsafe { sendto(fd, buf, len, flags, addr, alen) }
+    }
+    fn net_recvfrom(&self, fd: i32, buf: *mut u8, len: usize, flags: i32, addr: *mut c_void, alen: *mut u32) -> isize {
+        unsafe { recvfrom(fd, buf, len, flags, addr, alen) }
+    }
     fn net_shutdown(&self, fd: i32, how: i32) -> i32 { unsafe { shutdown(fd, how) } }
     fn net_setsockopt(&self, fd: i32, level: i32, name: i32, val: *const c_void, len: u32) -> i32 { unsafe { setsockopt(fd, level, name, val, len) } }
     fn net_getsockopt(&self, fd: i32, level: i32, name: i32, val: *mut c_void, len: *mut u32) -> i32 { unsafe { getsockopt(fd, level, name, val, len) } }

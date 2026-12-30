@@ -2,73 +2,8 @@
 #![allow(non_snake_case, dead_code, improper_ctypes_definitions, clashing_extern_declarations)]
 use core::ffi::c_void;
 
-extern "C" {
-    fn malloc(n: usize) -> *mut u8;
-    fn calloc(n: usize, sz: usize) -> *mut u8;
-    fn free(p: *mut u8);
-    fn write(fd: i32, buf: *const u8, len: usize) -> isize;
-    fn abort() -> !;
-    fn open(path: *const u8, flags: i32, ...) -> i32;
-    fn close(fd: i32) -> i32;
-    fn read(fd: i32, buf: *mut u8, len: usize) -> isize;
-    fn lseek(fd: i32, off: i64, whence: i32) -> i64;
-    fn chdir(path: *const u8) -> i32;
-    fn getcwd(buf: *mut u8, size: usize) -> *mut u8;
-    fn mkdir(path: *const u8, mode: u32) -> i32;
-    fn rmdir(path: *const u8) -> i32;
-    fn unlink(path: *const u8) -> i32;
-    fn remove(path: *const u8) -> i32;
-    fn rename(a: *const u8, b: *const u8) -> i32;
-    fn link(a: *const u8, b: *const u8) -> i32;
-    fn symlink(a: *const u8, b: *const u8) -> i32;
-    fn readlink(p: *const u8, buf: *mut u8, n: usize) -> isize;
-    fn chmod(p: *const u8, mode: u32) -> i32;
-    fn fchmod(fd: i32, mode: u32) -> i32;
-    fn fchmodat(dirfd: i32, p: *const u8, mode: u32, flags: i32) -> i32;
-    fn ftruncate(fd: i32, len: i64) -> i32;
-    fn truncate(p: *const u8, len: i64) -> i32;
-    fn utimensat(dirfd: i32, p: *const u8, times: *const Timespec, flags: i32) -> i32;
-    fn openat(dirfd: i32, p: *const u8, flags: i32, ...) -> i32;
-    fn unlinkat(dirfd: i32, p: *const u8, flags: i32) -> i32;
-    fn statvfs(p: *const u8, buf: *mut LinuxStatvfs) -> i32;
-    fn sysconf(name: i32) -> i64;
-    fn setlocale(cat: i32, loc: *const u8) -> *mut u8;
-    fn strtod(s: *const u8, end: *mut *mut u8) -> f64;
-    fn strtof(s: *const u8, end: *mut *mut u8) -> f32;
-    fn strtold(s: *const u8, end: *mut *mut u8) -> f64;
-    fn strtol(s: *const u8, end: *mut *mut u8, base: i32) -> i64;
-    fn strtoul(s: *const u8, end: *mut *mut u8, base: i32) -> u64;
-    fn strtoll(s: *const u8, end: *mut *mut u8, base: i32) -> i64;
-    fn strtoull(s: *const u8, end: *mut *mut u8, base: i32) -> u64;
-    fn wcstod(s: *const i32, end: *mut *mut i32) -> f64;
-    fn wcstof(s: *const i32, end: *mut *mut i32) -> f32;
-    fn wcstold(s: *const i32, end: *mut *mut i32) -> f64;
-    fn wcstol(s: *const i32, end: *mut *mut i32, base: i32) -> i64;
-    fn wcstoul(s: *const i32, end: *mut *mut i32, base: i32) -> u64;
-    fn wcstoll(s: *const i32, end: *mut *mut i32, base: i32) -> i64;
-    fn wcstoull(s: *const i32, end: *mut *mut i32, base: i32) -> u64;
-    fn wcslen(s: *const i32) -> usize;
-    fn wmemchr(s: *const i32, c: i32, n: usize) -> *mut i32;
-    fn wmemcmp(a: *const i32, b: *const i32, n: usize) -> i32;
-    fn wcscoll(a: *const i32, b: *const i32) -> i32;
-    fn wcsxfrm(d: *mut i32, s: *const i32, n: usize) -> usize;
-    fn strcoll(a: *const u8, b: *const u8) -> i32;
-    fn strxfrm(d: *mut u8, s: *const u8, n: usize) -> usize;
-    fn strftime(d: *mut u8, max: usize, fmt: *const u8, tm: *const c_void) -> usize;
-    fn mbrtowc(pwc: *mut i32, s: *const u8, n: usize, ps: *mut c_void) -> usize;
-    fn mbtowc(pwc: *mut i32, s: *const u8, n: usize) -> i32;
-    fn mbrlen(s: *const u8, n: usize, ps: *mut c_void) -> usize;
-    fn mbsrtowcs(dst: *mut i32, src: *mut *const u8, n: usize, ps: *mut c_void) -> usize;
-    fn wcsrtombs(dst: *mut u8, src: *mut *const i32, n: usize, ps: *mut c_void) -> usize;
-    fn wcrtomb(s: *mut u8, wc: i32, ps: *mut c_void) -> usize;
-    fn btowc(c: i32) -> i32;
-    fn wctob(c: i32) -> i32;
-    fn __xpg_strerror_r(err: i32, buf: *mut u8, len: usize) -> i32;
-    fn aligned_alloc(align: usize, size: usize) -> *mut u8;
-    fn posix_memalign(out: *mut *mut u8, align: usize, size: usize) -> i32;
-    fn arc4random() -> u32;
-    fn pthread_self() -> usize;
-}
+use darwulator_hostsys::hostlibc::*;
+
 
 #[repr(C)]
 #[derive(Clone, Copy)]
@@ -232,7 +167,12 @@ pub fn darwin_open_flags(f: i32) -> i32 {
 }
 
 // ---- fs wrappers ----
-#[no_mangle] pub unsafe extern "C" fn _chdir(p: *const u8) -> i32 { chdir(crate::tmp_redirect::map_cstr(p)) }
+#[no_mangle] pub unsafe extern "C" fn _chdir(p: *const u8) -> i32 {
+    let c = crate::tmp_redirect::map_cstr(p);
+    if c.is_null() { return -1; }
+    let cs = core::ffi::CStr::from_ptr(c as *const i8).to_string_lossy();
+    darwulator_hostsys::host().file_chdir(&cs)
+}
 #[no_mangle] pub unsafe extern "C" fn _getcwd(buf: *mut u8, size: usize) -> *mut u8 { getcwd(buf, size) }
 #[no_mangle] pub unsafe extern "C" fn _mkdir(p: *const u8, mode: u32) -> i32 { mkdir(crate::tmp_redirect::map_cstr(p), mode) }
 #[no_mangle] pub unsafe extern "C" fn _rmdir(p: *const u8) -> i32 { rmdir(crate::tmp_redirect::map_cstr(p)) }
@@ -259,13 +199,13 @@ pub fn darwin_open_flags(f: i32) -> i32 {
 #[no_mangle] pub unsafe extern "C" fn _ftruncate(fd: i32, len: i64) -> i32 { ftruncate(fd, len) }
 #[no_mangle] pub unsafe extern "C" fn _truncate(p: *const u8, len: i64) -> i32 { truncate(crate::tmp_redirect::map_cstr(p), len) }
 #[no_mangle] pub unsafe extern "C" fn _utimensat(dirfd: i32, p: *const u8, times: *const Timespec, flags: i32) -> i32 {
-    utimensat(dirfd, crate::tmp_redirect::map_cstr(p), times, flags)
+    utimensat(dirfd, crate::tmp_redirect::map_cstr(p), times as *const c_void, flags)
 }
 #[no_mangle] pub unsafe extern "C" fn _realpath(p: *const u8, resolved: *mut u8) -> *mut u8 {
     let s = match core::ffi::CStr::from_ptr(p as *const i8).to_str() { Ok(s) => s, Err(_) => return core::ptr::null_mut() };
     let canon = match std::fs::canonicalize(crate::tmp_redirect::map_str(s)) { Ok(c) => c, Err(_) => return core::ptr::null_mut() };
     let bytes = canon.to_string_lossy().into_owned().into_bytes();
-    let dst = if resolved.is_null() { malloc(bytes.len() + 1) } else { resolved };
+    let dst = if resolved.is_null() { darwulator_hostsys::host().heap_alloc(bytes.len() + 1) } else { resolved };
     if dst.is_null() { return core::ptr::null_mut(); }
     core::ptr::copy_nonoverlapping(bytes.as_ptr(), dst, bytes.len());
     *dst.add(bytes.len()) = 0;
@@ -273,7 +213,7 @@ pub fn darwin_open_flags(f: i32) -> i32 {
 }
 #[no_mangle] pub unsafe extern "C" fn _statvfs(p: *const u8, out: *mut u8) -> i32 {
     let mut s: LinuxStatvfs = core::mem::zeroed();
-    if statvfs(crate::tmp_redirect::map_cstr(p), &mut s) != 0 { return -1; }
+    if statvfs(crate::tmp_redirect::map_cstr(p), &mut s as *mut _ as *mut c_void) != 0 { return -1; }
     core::ptr::write_bytes(out, 0, 64);
     *(out as *mut u64) = s.f_bsize;
     *(out.add(8) as *mut u64) = s.f_frsize;
@@ -291,7 +231,7 @@ pub fn darwin_open_flags(f: i32) -> i32 {
 
 // ---- stdio ----
 #[no_mangle] pub unsafe extern "C" fn _fputc(c: i32, stream: *mut u8) -> i32 {
-    let b = c as u8; write(crate::libc_extra::dw_file_fd(stream), &b, 1); c & 0xff
+    let b = c as u8; darwulator_hostsys::host().file_write(crate::libc_extra::dw_file_fd(stream), core::slice::from_raw_parts(&b, 1)); c & 0xff
 }
 #[no_mangle] pub unsafe extern "C" fn _fgetc(stream: *mut u8) -> i32 {
     let fd = crate::libc_extra::dw_file_fd(stream);
@@ -462,7 +402,7 @@ struct DarwinLconv {
     let msg = b"Assertion failed\n";
     write(2, msg.as_ptr(), msg.len());
     let _ = (func, file, line, expr);
-    abort()
+    darwulator_hostsys::host().proc_abort()
 }
 #[no_mangle] pub extern "C" fn __ulock_wait(_op: u32, addr: *mut u64, val: u64, timeout_us: u32) -> i32 {
     unsafe {
@@ -518,7 +458,7 @@ struct DarwinLconv {
     }
     0
 }
-#[no_mangle] pub extern "C" fn dyld_stub_binder() -> ! { unsafe { abort() } }
+#[no_mangle] pub extern "C" fn dyld_stub_binder() -> ! { darwulator_hostsys::host().proc_abort() }
 
 // trampoline targets (see varargs.rs)
 extern "C" {

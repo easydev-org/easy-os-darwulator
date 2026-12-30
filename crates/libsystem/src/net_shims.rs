@@ -142,9 +142,7 @@ pub unsafe extern "C" fn _sendto(fd: i32, buf: *const u8, len: usize, flags: i32
         Some(a) => a,
         None => { set_errno(22); return -1; }
     };
-    // Linux sendto has 6 args; call via raw syscall-free wrapper by declaring below.
-    extern "C" { fn sendto(fd: i32, buf: *const u8, len: usize, flags: i32, addr: *const c_void, alen: u32) -> isize; }
-    let r = sendto(fd, buf, len, flags, &la as *const _ as *const c_void, 16);
+    let r = darwulator_hostsys::host().net_sendto(fd, buf, len, flags, &la as *const _ as *const c_void, 16);
     if r < 0 { set_errno(d_err()); -1 } else { r }
 }
 
@@ -152,8 +150,7 @@ pub unsafe extern "C" fn _sendto(fd: i32, buf: *const u8, len: usize, flags: i32
 pub unsafe extern "C" fn _recvfrom(fd: i32, buf: *mut u8, len: usize, flags: i32, addr: *mut u8, alen: *mut u32) -> isize {
     let mut la = LinuxSockaddrIn { sin_family: 0, sin_port: 0, sin_addr: 0, sin_zero: [0u8; 8] };
     let mut ll: u32 = 16;
-    extern "C" { fn recvfrom(fd: i32, buf: *mut u8, len: usize, flags: i32, addr: *mut c_void, alen: *mut u32) -> isize; }
-    let r = recvfrom(fd, buf, len, flags, &mut la as *mut _ as *mut c_void, &mut ll);
+    let r = darwulator_hostsys::host().net_recvfrom(fd, buf, len, flags, &mut la as *mut _ as *mut c_void, &mut ll);
     if r < 0 { set_errno(d_err()); -1 } else {
         write_darwin_sockaddr(addr, alen, &la);
         r
