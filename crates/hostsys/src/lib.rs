@@ -461,3 +461,22 @@ pub mod hostlibc5 {
     }
     pub fn environ_ptr() -> *const *const u8 { unsafe { environ } }
 }
+
+// ---- stat/nanosleep bindings for the C shims ----
+#[repr(C)]
+pub struct LinuxStat {
+    pub st_dev: u64, pub st_ino: u64, pub st_nlink: u64, pub st_mode: u32, pub st_uid: u32, pub st_gid: u32,
+    pub __pad0: u32, pub st_rdev: u64, pub st_size: i64, pub st_blksize: i64, pub st_blocks: i64,
+    pub st_atime: i64, pub st_atime_nsec: i64, pub st_mtime: i64, pub st_mtime_nsec: i64,
+    pub st_ctime: i64, pub st_ctime_nsec: i64, pub __unused: [i64; 3],
+}
+pub mod hostlibc6 {
+    use super::LinuxStat;
+    extern "C" {
+        #[link_name = "stat"] pub fn host_stat(p: *const u8, buf: *mut LinuxStat) -> i32;
+        #[link_name = "lstat"] pub fn host_lstat(p: *const u8, buf: *mut LinuxStat) -> i32;
+        #[link_name = "fstat"] pub fn host_fstat(fd: i32, buf: *mut LinuxStat) -> i32;
+        #[link_name = "fstatat"] pub fn host_fstatat(dfd: i32, p: *const u8, buf: *mut LinuxStat, flags: i32) -> i32;
+        pub fn nanosleep(req: *const [i64; 2], rem: *mut [i64; 2]) -> i32;
+    }
+}

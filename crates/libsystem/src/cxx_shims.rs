@@ -16,29 +16,14 @@ struct LinuxStatvfs {
     __pad: [i32; 6],
 }
 
-#[repr(C)]
-struct LinuxStat {
-    st_dev: u64, st_ino: u64, st_nlink: u64, st_mode: u32, st_uid: u32, st_gid: u32,
-    __pad0: u32, st_rdev: u64, st_size: i64, st_blksize: i64, st_blocks: i64,
-    st_atime: i64, st_atime_nsec: i64, st_mtime: i64, st_mtime_nsec: i64,
-    st_ctime: i64, st_ctime_nsec: i64, __unused: [i64; 3],
-}
+type LinuxStat = darwulator_hostsys::LinuxStat;
 
+use darwulator_hostsys::hostlibc6::{host_stat, host_lstat, host_fstat};
 extern "C" {
-    #[link_name = "stat"]
-    fn host_stat(p: *const u8, buf: *mut LinuxStat) -> i32;
-    #[link_name = "lstat"]
-    fn host_lstat(p: *const u8, buf: *mut LinuxStat) -> i32;
-    #[link_name = "fstat"]
-    fn host_fstat(fd: i32, buf: *mut LinuxStat) -> i32;
-    #[link_name = "opendir"]
-    fn host_opendir(p: *const u8) -> *mut c_void;
-    #[link_name = "fdopendir"]
-    fn host_fdopendir(fd: i32) -> *mut c_void;
-    #[link_name = "readdir"]
-    fn host_readdir(d: *mut c_void) -> *mut LinuxDirent;
-    #[link_name = "closedir"]
-    fn host_closedir(d: *mut c_void) -> i32;
+    #[link_name = "opendir"] fn host_opendir(p: *const u8) -> *mut c_void;
+    #[link_name = "fdopendir"] fn host_fdopendir(fd: i32) -> *mut c_void;
+    #[link_name = "readdir"] fn host_readdir(d: *mut c_void) -> *mut LinuxDirent;
+    #[link_name = "closedir"] fn host_closedir(d: *mut c_void) -> i32;
 }
 
 #[repr(C)]
@@ -84,10 +69,7 @@ fn fill_darwin_stat(src: &LinuxStat, out: *mut u8) {
     if host_fstat(fd, &mut s) != 0 { return -1; }
     fill_darwin_stat(&s, out); 0
 }
-extern "C" {
-    #[link_name = "fstatat"]
-    fn host_fstatat(dfd: i32, p: *const u8, buf: *mut LinuxStat, flags: i32) -> i32;
-}
+use darwulator_hostsys::hostlibc6::host_fstatat;
 #[no_mangle] pub unsafe extern "C" fn _fstatat(dfd: i32, p: *const u8, out: *mut u8, flags: i32) -> i32 {
     let mut s: LinuxStat = core::mem::zeroed();
     if host_fstatat(dfd, crate::tmp_redirect::map_cstr(p), &mut s, flags) != 0 { return -1; }
