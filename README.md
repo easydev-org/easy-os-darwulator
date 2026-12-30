@@ -33,7 +33,7 @@ swift/             Swift modules (NS*/AppKit/SwiftUI/Metal ObjC surfaces)
 tests/hello        Phase 0/1: Swift + @objc + real libswiftCore + CoreFoundation tests
 tests/abi          ABI contract checks against Apple SDK metadata
 tools/sdkgen       generates our MacOSX.sdk (headers/modulemaps/tbd) from Rust exports
-docs/              plan, status, findings
+docs/              MODERN_PLAN.md (P0-P3 priority plan), ROADMAP_MACOS_APPS.md (P27.3-P28), PLAN.md, COMPATIBILITY, ABI_NOTES, FINDINGS
 ```
 
 ## Status

@@ -1,0 +1,266 @@
+# Modern macOS Application Compatibility Plan (P0–P3)
+
+This plan is the condensed, priority-ordered companion to
+`docs/ROADMAP_MACOS_APPS.md` (the long P27.3→P28 roadmap).  It was written
+after reviewing windulator's `docs/MODERN_PLAN.md` (P3.0–P3.12, commit
+`03a50c2`), and borrows its structure: every workstream has goal, concrete
+API/ABI surface (measured against this repo's current state), acceptance
+probe/gate, dependencies, and explicit non-goals.
+
+Scope: **x86_64-apple-macosx26.x** "modern macOS" apps = Swift/SwiftUI/AppKit
+desktop apps, modern ObjC apps, C/C++ apps, CLI tools (Rust/Go/C), and
+SwiftPM/`.app` bundles.  Out of scope stays: arm64/Rosetta, 32-bit, Carbon,
+ObjC GC, kernel extensions, Apple cloud/DRM (iCloud, StoreKit, FairPlay),
+GPU-specific DirectX-level fidelity.
+
+State at time of writing: hosts `tests/run_all.sh` **89/89**, `host_gate`
+`extern_c=20`, `corpus_real` **25 real binaries**, GUI matrix
+**KeyCastr + Rectangle LOAD_OK (rc=0)**.
+
+---
+
+## P0 — Foundation: ABI / loader / runtime hardening (mostly DONE)
+
+**Goal**: modern app imports never hit `fatalError`/stubs at the ABI level;
+dyld/ObjC/CF/Swift ABI edge cases are complete enough for third-party apps.
+
+- **dyld/loader** (DONE): Swift `…Tj` dynamic-thunk → `…F/vg/vs/vM/Ma/Mn/N`
+  alias resolution; flat namespace includes main's own exports
+  (`__mh_execute_header`); `parse_exports` truncation bounds-check (fuzz 33
+  cases bad=0); `libCoreFoundation.dylib` resolved as its own overlay dylib;
+  `framework_alias` for OpenGL/CloudKit + stub dylibs.
+- **ObjC runtime** (DONE): `objc_msgSend/Super2`, class/metadata lookup,
+  `class_addMethod/addIvar/addProtocol`, `class_copyMethodList/copyProtocolList`,
+  `ivar_getName/getTypeEncoding`, `objc_getMetaClass`, `objc_allocate/dispose/
+  registerClassPair`, ARC retain/release, `$sBOWV` value-witness correctness.
+- **CoreFoundation overlay** (DONE): `_CFObject` protocol in
+  `libCoreFoundation.dylib` and linked into `libFoundation`; `CFBundle*`,
+  `CFRunLoop*`, `CFUUID*`, `CFString*`.
+- **libSystem/CRT** (DONE, hostsys boundary): `hosts` is the only host OS
+  boundary (`host_gate` extern_c 76 → 20); `os_unfair_lock` real atomic lock;
+  blocks copy/dispose; dladdr image registry; asm va_list printf family;
+  `_pthread_atfork`; `__strlcat_chk/__strlcpy_chk`; `___sincos_stret/f`; kqueue
+  real subset (EVFILT_READ/WRITE/TIMER/USER, NOTE_TRIGGER, dup clone);
+  `_vm_page_size`, `_fsctl`, `_fstatfs`, `_futimes`, `_random`, `_strcspn`,
+  `_symlinkat`, `_proc_*`, `_malloc_zone_*`.
+- **Swift ABI bridges** (DONE): FoundationBridgeP40 (bridge `Data/Date/
+  Notification/Locale/Calendar`, `LocalizationValue`, `String.localized`,
+  `NSNumber`, `NSNotificationCenter.Publisher`, `NSRunLoop.SchedulerOptions`,
+  `CGFloat/Int32/UInt32(truncating:)`, `NSObject ==/_rawHashValue`,
+  `KeyValueCodingAndObserving.observe`, `URL CustomStringConvertible`),
+  `abi_aliases.s` for `So…`/`AC…` spellings, CoreGraphics/AppKit `ABIP40`
+  (`CGImageGet*` C ABI, `CGRect` debugDescription, `NSImage` literal,
+  `CGSound` beep).
+- **Gates**: `tests/abi` baseline + symbolgraphs sync (`DW_ABI_REGEN=1`);
+  `host_gate`; `oracle/fuzz.py`; `tests/corpus_real/scan.py` (0 missing).
+- **Remaining (small)**: 20 `extern_c` are same-crate symbol-address externs
+  (`objc/unwind.rs`, `lib.rs` `__setjmp/__longjmp`, `tlv.rs`
+  `__tlv_bootstrap`) — migration value is low; keep them documented.
+
+---
+
+## P1 — Framework breadth for real apps (IN PROGRESS — this is the next priority)
+
+**Goal**: real `.app` bundles (KeyCastr/Rectangle class: AppKit + SwiftUI +
+Foundation + storyboard/delegate assembly) actually create windows, menus and
+run their logic — not just `LOAD_OK`.
+
+### P1.0 App assembly (storyboard / delegate / App.main) — **blocks Rectangle**
+
+Current state (measured): `SwiftUI.App.main` renders the scene
+(`_SwiftUIRenderer(480x360).renderScene(app.body._sceneNode)` →
+`NSWindow` → `makeKeyAndOrderFront` → `NSApplication.run()`), but Rectangle's
+`LC_MAIN` calls `AppKit.NSApplicationMain` directly (Apple SwiftUI inlines
+`App.main` into `NSApplicationMain`), so it only registers with the window
+server (`dw_ws_register_app`, pid name `darwulator`) and **creates no window**.
+Root cause: Rectangle is a storyboard app (`Info.plist`
+`NSMainStoryboardFile=Main`); `AppKit.NSStoryboard` `init(name:bundle:)` /
+`instantiateController` are still `fatalError()` stubs, and
+`objc_getClass("AppDelegate")` / `NSApplication` class lookup returns NULL
+(Swift class registration path).
+- **Do**: implement `NSStoryboard` minimal decoding (`Main.storyboardc` is a
+  keyed-archive plist: `NSKeyedUnarchiver` on `objects` → `NSWindowController`
+  / `NSViewController` / `NSApplicationDelegate` wiring), real `NSApplication`
+  delegate instantiation from `NSPrincipalClass`/storyboard, `NSApp` global.
+  Also audit AppKit `fatalError()` stubs along Rectangle/KeyCastr's paths and
+  degrade them to defaults/`nil` (windulator P3.12 principle: clean degrade).
+- **Acceptance**: `tests/gui_apps/run.sh` logs `Rectangle: WINDOW_CREATED
+  title=…` (via `dw_ws_window_create`/`dw_ws_window_title`); KeyCastr still
+  `LOAD_OK`; screenshot/structure golden of the window tree.
+
+### P1.1 Shell / dialogs / tray / drag-drop (mirrors windulator P3.4)
+
+Already have: `NSMenu`/`NSStatusItem`/`NSOpenPanel`/`NSPasteboard`/
+`NSWorkspace`/`NSApplicationDelegate`, `dw_ws_menu_*`/`clipboard_*`/`drag_*`
+(tests/ui/p21, p12).
+**Do**: real `NSOpenPanel`/`NSSavePanel` controller (driven by scripted
+clicks), `NSStatusItem` real status-bar button + menu tracking, `.lnk`-style
+alias/apple-events open-file (`NSAppleEventManager` minimal),
+`NSDocumentController` open/save, `NSSharingService` minimal.
+**Acceptance**: `tests/modern/shell` probe (scripted open panel returns a
+path); tray entry rendered by winsrv; `.webloc`/URL open.
+
+### P1.2 DPI / multi-monitor / display config (mirrors P3.5)
+
+Already have: `dw_ws_display_*`, `CGDisplayBounds/PixelsWide/High/
+GetActiveDisplayList`, `NSWindow.screenFrame`.
+**Do**: `NSScreen` scale/DPI from display table, `CGDisplay*` for secondary
+monitors, `NSWindow.backingScaleFactor`, `NSView.convertToBacking`.
+**Acceptance**: `tests/modern/dpi` probe: 2 monitors (1024x768 + 1920x1080),
+window `backingScaleFactor`, `CGDisplayBounds` for both.
+
+### P1.3 Input / IME / hotkeys (mirrors P3.6)
+
+Already have: `input_shims` evdev reader, `NSApplication.inputPump` event
+pump, `NSEvent` typed constructors, `_wsPumpEvents`.
+**Do**: `NSTrackingArea`, `NSCursor` (real cursor state), `RegisterHotKey`
+equivalent → `NSEvent` `WM_HOTKEY`-like dispatch, menu key equivalents
+(`performKeyEquivalent` exists), IME composition events scripted
+(`NSTextInputClient`), `NSApplication.activate`/foreground window.
+**Acceptance**: `tests/modern/input` probe: hover/leave, hotkey fires, Alt+F4
+closes window, IME composition string delivered.
+
+---
+
+## P2 — Graphics / Media / SwiftUI depth
+
+### P2.1 CoreGraphics / CoreText / ImageIO (partly DONE)
+
+Done: CGContext recording backend + CGRaster software rasterizer, text
+AA/opsz alignment, `CGImage*` C ABI, `CGImageSource/Destination` ImageIO
+tier2 gates, `CGRect/CGPoint/CGSize` extensions, display APIs.
+**Do**: `CGFont`/`CTFont`/`CTLine`/`CTFrame` full (HarfBuzz/FreeType-backed,
+like `ft_shims`), `CGImageDestination` PNG/JPEG/WebP/HEIC, PDF context
+subset, `NSImage`/`NSBitmapImageRep` completeness (PNG encode/decode already
+in tier2).  **Acceptance**: `tests/modern/imaging` probe (decode PNG/JPEG/
+BMP/ICO → scale → encode PNG → pixel compare; GDI+-equivalent draw text and
+check pixels).
+
+### P2.2 SwiftUI depth (in progress — the P27.3 work)
+
+Current: Apple-ABI symbols for Sparkle/Rectangle resolved (**0 unresolved
+Swift symbols**); `App.main` now renders scene→NSWindow.
+**Do**: (per `docs/ROADMAP_MACOS_APPS.md` §3) finish `View` modifiers
+(`popoverCore`, `accessibilityElement`, `help`, `ForEach`/`Section`/
+`TextField`/`LazyState`/`Bindable`), `NSViewRepresentable` protocol table
+stubs (44 C stubs in `FoundationAppleStubs.c` today — replace with real
+default implementations), `App`/`Scene` (`WindowGroup`, `Settings`,
+`MenuBarExtra`), `@Observable` integration.
+**Acceptance**: `tests/ui/run2.sh` + `tests/swiftui_vm` goldens; Apple-ABI
+client `swiftui_surface.swift` 100% symbol resolution.
+
+### P2.3 Metal / QuartzCore / CoreVideo
+
+Done: Metal→Vulkan translator (`vulkan_shims`, lavapipe), `MTL*` object model,
+`CALayer` tree + render, `CVPixelBuffer`/`IOSurface` tier2.
+**Do**: Vulkan-backed render path for real GPU, `MTLComputeCommandEncoder`
+dispatch, MSL→SPIR-V minimal, `CALayer` masks/transforms, `CVDisplayLink`.
+**Acceptance**: `tests/metal` + `tests/quartzcore` goldens; screenshot diff.
+
+---
+
+## P3 — System services / distribution / runtime breadth
+
+### P3.1 Networking / TLS / XPC
+
+Done: `net_shims` (socket/bind/listen/accept/connect/send/recv/sendto/
+recvfrom/poll), `NSURLSession`/`Network.framework` tier2, XPC in-process
+dictionary/array/connection loopback, Mach port IPC (`mach_msg` send/rcv,
+timeout, LARGE, bootstrap, reply ports).
+**Do**: `NSXPCConnection` over real XPC transport; `SecTrust`/`Certificate`
+chain verification (OpenSSL/rustls); `NSURLSession` HTTPS via TLS; WinHTTP
+analog = `NSURLSession` real network.  **Acceptance**: `tests/modern/net`
+against local Python HTTP/HTTPS server; `tests/tier2` keychain/xpc/mach.
+
+### P3.2 Threads / dispatch / async I/O
+
+Done: `concurrency_shims` (dispatch queues serial/concurrent with worker
+threads), `pthread_shim`, `DispatchSourceTimer`, real kqueue for tokio
+(yazi/zellij/xh).
+**Do**: full `libdispatch` (sources, groups, barriers, `DispatchWorkItem`
+cancel), Swift Concurrency executor depth (MainActor ↔ runloop), overlapped/
+async I/O semantics, `DispatchIO`, `OperationQueue` QoS.
+**Acceptance**: `tests/modern/async` probe; stress loop; `tests/tier2`
+dispatch_c.
+
+### P3.3 Crypto / certificates / keychain
+
+Done: `Security`/Keychain tier2 gate (SecItemAdd/Delete, SecTrust basic).
+**Do**: `SecKey` RSA/ECDSA sign/verify, `SecCertificate` X.509 decode,
+`SecTrust` chain verify, `CryptoKit` shim (SHA/ECDSA/AES-GCM), Keychain
+persistence to user dir.  **Acceptance**: `tests/modern/crypto` probe (RSA-2048,
+ECDSA P-256, PBKDF2 vector, X.509 self-signed decode).
+
+### P3.4 File system / console / FSEvents
+
+Done: `fs_shims` host-backed (all file ops via `host()`), stdio, `fs_session`,
+`NSFileManager` breadth, FSEvents tier2.
+**Do**: real inotify-backed FSEvents (currently snapshot/placeholder),
+`NSFilePresenter`/`NSFileCoordinator`, trash, xattr, extended attributes
+`setxattr/getxattr`, `NSFileHandle` async, console VT (already host terminal
+pass-through for TUI apps — zellij/yazi run).
+**Acceptance**: `tests/modern/fs` probe (change notification on create/rename,
+CopyFileWithProgress analog, final path).
+
+### P3.5 Packaging / bundle / launchd / Info.plist
+
+Done: `Info.plist`/`NSBundle` paths, `.app` bundle layout, `NSApplicationMain`
+real impl, `appName`/`NSStatusItem` register.
+**Do**: `.app` launch via `open`/URL scheme, `LSMinimumSystemVersion`,
+single-instance, `SMAppService` minimal, `CodeSign`/`SecStaticCode` permissive
+verify, container dirs (`~/Library/Application Support`, Caches),
+`NSUserDefaults` persistence to `~/Library/Preferences`, `Assets.car` minimal
+decode, `.strings`/`.xcstrings` localization.
+**Acceptance**: `tests/modern/sys` probe (version 26/26.x, bundle id,
+no-signature error path, `CreateProcess`-equivalent `posix_spawn` with
+attributes).
+
+### P3.6 Media / WebKit / CoreData / ML (later)
+
+Per `docs/ROADMAP_MACOS_APPS.md` §6: AVFoundation (FFmpeg), WebKit (JSC),
+CoreData/SwiftData (SQLite), CoreML/Vision.  **Acceptance**: per-framework
+symbol gate + behavioral sample; this is explicitly the lowest priority
+after P1/P2.
+
+---
+
+## Gates and sequencing
+
+| Order | Stream | Depends on | New gate | Status |
+|---|---|---|---|---|
+| 1 | P0 ABI/loader/runtime | — | `tests/abi` + `host_gate` + fuzz | DONE (89/89) |
+| 2 | P1.0 app assembly (storyboard/delegate) | P0 | `tests/gui_apps` window check | NEXT |
+| 3 | P1.1 shell/dialogs/tray | P0 | `tests/modern/shell` | TODO |
+| 4 | P1.2 DPI/monitors | P1.1 | `tests/modern/dpi` | TODO |
+| 5 | P1.3 input/IME/hotkeys | P0 | `tests/modern/input` | TODO |
+| 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART |
+| 7 | P2.2 SwiftUI depth | P1.0 | `tests/ui` + `swiftui_vm` | PART |
+| 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART |
+| 9 | P3.1 net/TLS/XPC | P0 | `tests/modern/net` | PART |
+| 10 | P3.2 threads/dispatch/async | P0 | `tests/modern/async` | PART |
+| 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART |
+| 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART |
+| 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | LATER |
+
+**Global acceptance for every stream**
+1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate
+   wired into `tests/run_all.sh`; existing 89 gates stay green.
+2. `tests/abi` baseline + symbolgraphs consistent (`DW_ABI_REGEN=1`);
+   `host_gate` never grows (`extern_c` ≤ 20).
+3. Real corpus / GUI matrix stays green (`tests/corpus_real` 25 binaries,
+   KeyCastr + Rectangle LOAD_OK).
+4. Every new exported symbol is either a real implementation or an explicit
+   clean-degrade stub returning 0/nil/error — never a `fatalError`.
+5. Docs updated (`DEVELOP.md`, `docs/PLAN.md`, this file) and pushed.
+
+**Explicit non-goals**: arm64/Rosetta; 32-bit; Carbon/ObjC GC/OpenGL/QtKit;
+kernel extensions; Apple cloud/DRM (iCloud/StoreKit/FairPlay/Apple Pay);
+pixel-identical rendering (tolerance-based goldens instead); full `.nib`
+archives beyond the storyboard subset needed by P1.0.
+
+**Revised sequencing note (from windulator review)**: put *app assembly*
+(P1.0 storyboard/delegate — the "COM/IStorage base" analog) before shell
+dialogs; keep a "real app per stream" list (KeyCastr, Rectangle, zellij,
+yazi, tokei, typos, diskus, xh, jq, rg, …) as a hard constraint for every new
+stream; measure each stream before/after (symbol counts, gate outputs).
