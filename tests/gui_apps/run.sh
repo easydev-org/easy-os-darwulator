@@ -8,7 +8,8 @@
 # Usage: tests/gui_apps/run.sh [dir-with-.app-bundles]
 #        (default: $DW_GUI_APPS_DIR, or $TMPDIR/gui_apps)
 # Exit: 0 always (a matrix tool); prints one summary line per app:
-#   <app>: LOAD_OK | <first gap>
+#   <app>: WINDOW_CREATED title=... (window server dw_ws_window_create called)
+#        | LOAD_OK | CRASH | <first gap>
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
@@ -31,10 +32,13 @@ for app in "$DIR"/*.app; do
   fi
   [ -f "$exe" ] || { echo "$name: NO_EXECUTABLE"; continue; }
   libdirs="$BASE:$app/Contents/Frameworks:$app/Contents/MacOS"
-  raw="$(DARWULATOR_LIBDIRS="$libdirs" timeout 15 "$RT" "$exe" 2>&1)"
+  raw="$(DW_WS_TRACE=1 DARWULATOR_LIBDIRS="$libdirs" timeout 15 "$RT" "$exe" 2>&1)"
   rc=$?
-  out="$(printf '%s\n' "$raw" | grep -vE 'loaded image|initializer\(s\)' | head -1)"
-  if [ -n "$out" ]; then
+  win="$(printf '%s\n' "$raw" | grep -m1 '^WINDOW_CREATE ' || true)"
+  out="$(printf '%s\n' "$raw" | grep -vE 'loaded image|initializer\(s\)|^WINDOW_CREATE |^WINDOW_TITLE ' | head -1)"
+  if [ -n "$win" ]; then
+    echo "$name: WINDOW_CREATED ${win#WINDOW_CREATE }"
+  elif [ -n "$out" ]; then
     echo "$name: ${out#\[darwulator\] error: }"
   elif [ "$rc" = 0 ] || [ "$rc" = 124 ]; then
     echo "$name: LOAD_OK (ran, no immediate error; rc=$rc)"

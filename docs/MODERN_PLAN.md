@@ -87,6 +87,13 @@ Root cause: Rectangle is a storyboard app (`Info.plist`
 - **Acceptance**: `tests/gui_apps/run.sh` logs `Rectangle: WINDOW_CREATED
   title=…` (via `dw_ws_window_create`/`dw_ws_window_title`); KeyCastr still
   `LOAD_OK`; screenshot/structure golden of the window tree.
+- **Status (done)**: Rectangle now runs to `WINDOW_CREATED` (via
+  `DW_WS_TRACE=1`: `WINDOW_CREATE id=1 title="" 320x380 style=0x8003`).
+  `NSWindow` registers with the window server at init time (`_wsSync()` in
+  both `init`s) and `title` assignment syncs via `didSet`; `NSWorkspace`'s
+  ObjC `sharedWorkspace` lives in an extension (adding members to a Swift
+  class body shifts its vtable and breaks prebuilt clients). Gate:
+  `tests/modern/window/run.sh` (MODERN_WINDOW_PASS). KeyCastr: LOAD_OK.
 
 ### P1.1 Shell / dialogs / tray / drag-drop (mirrors windulator P3.4)
 

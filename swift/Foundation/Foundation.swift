@@ -1870,6 +1870,11 @@ public class NSNotificationCenter: NSObject {
         CFNotificationCenterPostNotification(cf, name.cfValue(), nil, nil, 1)
         NSNotificationCenter.deliver(note, name: String(cString: name.utf8String!), object: object)
     }
+    @objc(postNotificationName:object:userInfo:) public func postNotificationNameUserInfo(_ name: NSString, object: NSObject?, userInfo: NSDictionary?) {
+        let note = NSNotification(name: name, object: object, userInfo: userInfo)
+        CFNotificationCenterPostNotification(cf, name.cfValue(), nil, nil, 1)
+        NSNotificationCenter.deliver(note, name: String(cString: name.utf8String!), object: object)
+    }
     @objc public func postNotification(_ note: NSNotification) {
         let n = note.nameValue()
         CFNotificationCenterPostNotification(cf, n.cfValue(), nil, nil, 1)
@@ -1895,7 +1900,7 @@ public class NSNotificationCenter: NSObject {
 
     @objc public func addObserver(_ observer: NSObject, selector: UnsafePointer<CChar>?, name: NSString?, object: NSObject?) {
         let sel = selector.map { String(cString: $0) }
-        let nm = name.map { String(cString: $0.utf8String!) }
+        let nm: String? = name.flatMap { $0.utf8String }.map { String(cString: $0) }
         let raw: AnyObject = observer
         NSNotificationCenter.entries.append(ObserverEntry(owner: observer, ownerRaw: raw, name: nm, selector: sel, block: nil))
         // Also wire the Rust CFNotificationCenter so native posts are delivered.
@@ -1915,6 +1920,12 @@ public class NSNotificationCenter: NSObject {
         NSNotificationCenter.entries.removeAll { $0.owner === observer }
         CFNotificationCenterRemoveObserver(cf, UnsafeRawPointer(Unmanaged.passUnretained(observer).toOpaque()), nil, nil)
     }
+    @objc(removeObserver:name:object:) public func removeObserverNameObject(_ observer: NSObject, name: NSString?, object: NSObject?) {
+        let nm: String? = name.flatMap { $0.utf8String }.map { String(cString: $0) }
+        NSNotificationCenter.entries.removeAll { $0.owner === observer && (nm == nil || $0.name == nm) }
+        CFNotificationCenterRemoveObserver(cf, UnsafeRawPointer(Unmanaged.passUnretained(observer).toOpaque()), name?.cfValue(), nil)
+    }
+
 
     @objc public static func resetForTests() { entries.removeAll() }
 }
@@ -2846,6 +2857,11 @@ public class NSSet: NSObject {
         let key = NSSet.keyOf(o)
         for x in items { if NSSet.keyOf(x) == key { return } }
         items.append(o)
+    }
+    @objc(addObject:) public func addObject(_ o: NSObject) { add(o) }
+    @objc(removeObject:) public func removeObject(_ o: NSObject) {
+        let key = NSSet.keyOf(o)
+        items.removeAll { NSSet.keyOf($0) == key }
     }
     static func keyOf(_ o: NSObject) -> String {
         let raw = UnsafeRawPointer(Unmanaged.passUnretained(o).toOpaque())
@@ -9855,11 +9871,6 @@ extension String {
 
 
 extension NSMutableSet {
-    @objc public func addObject(_ o: NSObject) { add(o) }
-    @objc public func removeObject(_ o: NSObject) {
-        let k = NSSet.keyOf(o)
-        items.removeAll { NSSet.keyOf($0) == k }
-    }
     @objc public func removeAllObjects() { items.removeAll() }
     @objc public func addObjectsFromArray(_ a: NSArray) {
         for i in 0..<a.count() { if let o = a.objectAt(i) { add(o) } }

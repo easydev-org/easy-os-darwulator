@@ -2094,7 +2094,9 @@ public extension NSWindowDelegate {
 open class NSWindow: NSResponder {
     private static var _nextNumber = 1
     public var frame: CGRect
-    public var title: String = ""
+    public var title: String = "" {
+        didSet { _wsSync() }
+    }
     public var contentView: NSView
     public var isVisible: Bool = false
     public var isReleasedWhenClosed: Bool = true
@@ -2123,6 +2125,14 @@ open class NSWindow: NSResponder {
         self.windowNumber = NSWindow._nextNumber
         NSWindow._nextNumber += 1
         self.contentView.window = self
+        // A real NSWindow is registered with the window server as soon as it
+        // is created (it gets a window number immediately, even before it is
+        // ordered front).  Mirror that so apps which keep a window hidden /
+        // show it later still surface it in the window server.  NOTE: only the
+        // method body changes here; no class/vtable members are added so
+        // prebuilt clients keep ABI compatibility (add new members only in
+        // extensions at the end of the file).
+        self._wsSync()
     }
     public override init() {
         self.frame = CGRect(x: 0, y: 0, width: 400, height: 300)
@@ -2131,6 +2141,7 @@ open class NSWindow: NSResponder {
         self.windowNumber = NSWindow._nextNumber
         NSWindow._nextNumber += 1
         self.contentView.window = self
+        self._wsSync()
     }
     public var isKeyWindow: Bool { return NSApplication.sharedApplication().keyWindow === self }
     public var isMainWindow: Bool { return NSApplication.sharedApplication().mainWindow === self }
@@ -2138,7 +2149,7 @@ open class NSWindow: NSResponder {
     open var canBecomeMain: Bool { return true }
     open override var acceptsFirstResponder: Bool { return true }
 
-    @objc(setTitle:) public func setTitle(_ t: String?) { title = t ?? ""; _wsSync() }
+    @objc(setTitle:) public func setTitle(_ t: String?) { title = t ?? "" }
     public func titleString() -> String { return title }
     @objc(setContentView:) public func setContentView(_ v: NSView) {
         v.removeFromSuperview()
@@ -2630,6 +2641,12 @@ func _safeSendSelector(_ target: AnyObject?, _ name: String, _ arg: AnyObject? =
 // the classes' existing Swift vtable layouts stay ABI-compatible with
 // prebuilt clients (extension methods are appended after the class's own
 // vtable entries).
+// Keep class-level AppKit additions in extensions (not in the class body) so
+// the prebuilt clients' Swift metadata/vtable expectations stay valid.
+extension NSWorkspace {
+    @objc(sharedWorkspace) public class func sharedWorkspaceObjc() -> NSWorkspace { return sharedWorkspace() }
+}
+
 extension NSMenu {
     @objc(setDelegate:) public func setDelegate(_ d: AnyObject?) { delegate = d as? NSMenuDelegate }
     @objc(delegate) public func delegateValue() -> AnyObject? { return delegate }

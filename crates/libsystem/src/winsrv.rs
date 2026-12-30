@@ -354,10 +354,14 @@ pub unsafe extern "C" fn dw_ws_window_create(
         s.next_id += 1;
         let z = s.z_counter;
         s.z_counter += 1;
+        let title_s = cstr(title);
+        if std::env::var_os("DW_WS_TRACE").is_some() {
+            eprintln!("WINDOW_CREATE id={} title={:?} {}x{} style={:#x}", id, title_s, w.max(1), h.max(1), style);
+        }
         s.windows.push(Win {
             id,
             pid,
-            title: cstr(title),
+            title: title_s,
             x,
             y,
             w: w.max(1),
@@ -387,7 +391,11 @@ pub unsafe extern "C" fn dw_ws_window_update(id: u64, title: *const u8, x: i32, 
     if let Ok(mut s) = st().lock() {
         if let Some(win) = s.windows.iter_mut().find(|w| w.id == id) {
             if !title.is_null() {
-                win.title = cstr(title);
+                let ts = cstr(title);
+                if std::env::var_os("DW_WS_TRACE").is_some() && ts != win.title {
+                    eprintln!("WINDOW_TITLE id={} title={:?}", id, ts);
+                }
+                win.title = ts;
             }
             win.x = x;
             win.y = y;

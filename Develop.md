@@ -289,3 +289,34 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - **metal 测试环境**：`tests/metal/run_vk_backend.sh` 与 `run_p20.sh` 在未设置 `VK_ICD_FILENAMES`
   时默认使用 `/usr/share/vulkan/icd.d/lvp_icd.json`（lavapipe），避免重启后环境变量丢失导致 2 个
   metal 测试失败。
+
+## P1.0 收口：Rectangle WINDOW_CREATED
+
+- **App 启动链**（gdb 实测）：`Rectangle` LC_MAIN（0x1002094a0）= `__CommandLine.argc/argv` →
+  `AppKit.NSApplicationMain`（AppKit 在 full env 的基址是 `0x1000000000`，不是 `0x500000000`） →
+  `NSApplication.sharedApplication` → `_dwLoadMainMenuNib`（解析 `Main.storyboardc/MainMenu.nib`，
+  装配 NSMenu 并连接 `delegate` outlet）→ `app.run()` → `_wsRegister` → `finishLaunching` 派发
+  `applicationWillFinishLaunching:` / `applicationDidFinishLaunching:` / `applicationDidBecomeActive:`
+  到 `_TtC9Rectangle11AppDelegate`（类由 nib 里的 NSClassSwapper + `dw_objc_alloc_init` 实例化）。
+  AppDelegate 的 `applicationDidFinishLaunching:` 会建 NSStatusItem、CustomAccessibilityWindow、
+  NSWindowController 等（窗口构造但未调用 makeKeyAndOrderFront/orderFront）。
+- **根因修复**：`NSWindow` 在真实 AppKit 中创建即向窗口服务器注册并拿到 window number。我们的
+  `NSWindow.init(contentRect:styleMask:backing:defer:)` / `init()` 末尾补 `self._wsSync()`；
+  `title` 属性加 `didSet { _wsSync() }`（Swift 直接赋值不走 `@objc(setTitle:)`）。
+  结果：`DW_WS_TRACE=1` 下 `Rectangle` 输出
+  `WINDOW_CREATE id=1 title="" 320x380 style=0x8003`；`tests/gui_apps/run.sh`
+  报告 `Rectangle: WINDOW_CREATED id=1 title="" 320x380 style=0x8003`，KeyCastr 仍 `LOAD_OK`。
+- **注意（踩坑）**：给 Swift 类（如 `NSWorkspace`）本体加新成员会改变 vtable/ABI，导致预编译
+  `tests/ui/p21.swift.macho`、`tests/modern/shell/probe.macho` 崩溃（rc=139 / SIGILL）。
+  新增 `@objc` 成员一律放 `extension`（文件末尾，追加在类 vtable 之后）；只改现有方法体/属性
+  实现（如 `didSet`）是安全的。
+- **窗口服务器追踪**：`crates/libsystem/src/winsrv.rs` 的 `dw_ws_window_create` /
+  `dw_ws_window_update` 在 `DW_WS_TRACE` 环境变量存在时向 stderr 打 `WINDOW_CREATE ...` /
+  `WINDOW_TITLE ...`（默认静默，不影响其他测试）。
+- **新门禁**：`tests/modern/window/run.sh`（`tests/modern/window/probe.swift` → `probe.macho`：
+  NSWindow 创建即注册、`title` 赋值同步、close 后窗口数归零）输出 `MODERN_WINDOW_PASS`，已接入
+  `tests/run_all.sh`（现为 101 项）。
+- **回归**：`run_all.sh` 101/101、`tests/gui_apps/run.sh`、`corpus_real` PASS、`host_gate.py` PASS
+  （注意：`tests/abi/run.sh` 会重新生成 `tests/abi/symbolgraphs/*.json`，其相对 baseline 的差异来自
+  基线未随本轮 AppKit/Foundation 更新；不要提交重生成的图，`git checkout 9f4208e -- tests/abi/symbolgraphs`
+  并确认 `PHASE15_ABI_SURFACE_PASS`）。
