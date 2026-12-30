@@ -303,6 +303,8 @@ impl Host for VmmHost {
     }
     fn is_host_lib(&self, name: &str) -> bool {
         if name.contains("CoreFoundation.framework") { return true; }
+        // Swift CoreFoundation overlay module dylib (libCoreFoundation.dylib)
+        if name.ends_with("libCoreFoundation.dylib") { return false; }
         let b = base_name(name);
         matches!(b.as_str(), "libSystem.B.dylib" | "libsystem.B.dylib" | "libobjc.A.dylib")
     }
