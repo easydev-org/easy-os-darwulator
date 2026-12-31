@@ -111,3 +111,18 @@ WRITER_PROBE_DONE
 EXP
 )"
 if [ "$out_writer" = "$want_writer" ]; then echo "MODERN_WRITER_PASS"; else echo "MODERN_WRITER_FAIL"; diff <(printf '%s\n' "$want_writer") <(printf '%s\n' "$out_writer") || true; exit 1; fi
+
+# ---- P3.6 AVFAudio codecs: AVAudioFile WAV/MP3 + AVAudioConverter ----
+out_codec="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 30 ./target/release/darwulator-rt "$HERE/audioprobe3.macho" 2>/dev/null)"
+printf '%s\n' "$out_codec"
+want_codec="$(cat <<'EXP'
+wav=write=1 read=1 len=22050 rate=44100 ch=1
+wavread=ok=1 frames=22050
+mp3=write=1 bytes=N magic=1
+mp3read=ok=1 len=N
+conv=ok=1 frames=11025
+AUDIO_CODEC_PROBE_DONE
+EXP
+)"
+out_codec="$(printf '%s\n' "$out_codec" | sed -E 's/^(mp3=write=1 bytes=)[0-9]+/\1N/; s/^(mp3read=ok=1 len=)[0-9]+/\1N/')"
+if [ "$out_codec" = "$want_codec" ]; then echo "MODERN_AUDIO_CODEC_PASS"; else echo "MODERN_AUDIO_CODEC_FAIL"; diff <(printf '%s\n' "$want_codec") <(printf '%s\n' "$out_codec") || true; exit 1; fi

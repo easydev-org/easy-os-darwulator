@@ -1297,6 +1297,24 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   gate reports 7 new drifts).  Probe (`tests/modern/pdf/pdfkitprobe.m`):
   `pdfobj=scan=1 ops=6 nums=3` (re/f/rg/S/w callbacks; 4 numbers popped for
   the first `re`, 3 for `rg`, 3 more callbacks).
+- **AVAudioFile / AVAudioConverter real codecs (done, P3.6 slice)**: new
+  `swift/AVFAudio/AVAudioCodecImpl.m` (linked into `libAVFAudio.dylib`)
+  implements `AVAudioFile` (`initForReading:error:` / `initForReading:
+  commonFormat:interleaved:error:`, `initForWriting:settings:error:`,
+  `format`, `fileFormat`, `processingFormat`, `length`, `framePosition`,
+  `readIntoBuffer:error:`, `writeFromBuffer:error:`, `close`) and
+  `AVAudioConverter` (`initFromFormat:toFormat:`, `convertToBuffer:fromBuffer:error:`,
+  `convertToBuffer:error:withInputFromBlock:`, input/output formats, reset,
+  prime info).  Backends loaded at runtime: libsndfile for WAV/AIFF/FLAC PCM
+  (SF_INFO layout `{frames(8), samplerate(4), channels(4), format(4)}`),
+  libmp3lame for PCM→MP3 (16-bit interleaved input, 128 kbps, quality 5,
+  flushed at `close`), libmpg123 for MP3→float PCM (format forced to
+  `MPG123_ENC_SIGNED_16 = 0xD0`).  `AVAudioConverter` resamples by linear
+  interpolation.  `AVAudioEngineImpl.m` exports `dw_pcm_planes` for the
+  buffer planes.  Probe (`tests/modern/media/audioprobe3.m`):
+  `wav=write=1 read=1 len=22050 rate=44100 ch=1`, `wavread=ok=1 frames=22050`,
+  `mp3=write=1 bytes=N magic=1`, `mp3read=ok=1 len=N`, `conv=ok=1
+  frames=11025` → `MODERN_AUDIO_CODEC_PASS`.
 - **WebKit CSS block layout + painting in snapshots (done, P3.6 slice)**:
   `WebKitImpl.m` adds `dw_render_html_boxes(html, px, w, h)` — a tiny block
   layout engine for `div`/`p`/`h1`/`h2`/`header`/`footer`/`section`/`body`:
@@ -1538,7 +1556,7 @@ this document:
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
 | 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART (`modern/fs`, `modern/sys`: FSEvents, session trash/xattr, search paths, NSUserDefaults, .strings) |
 | 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART (`modern/sys`: app container, launchd/plist, localization) |
-| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + relationships (NSRelationshipDescription/relationshipsByName) + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer + AVAudioEngine offline manual rendering (format/PCM buffer/time/player node), AVAssetExportSession, AVAssetReader/AVAssetReaderTrackOutput (chunked sample buffers + status machine) + AVAssetWriter/AVAssetWriterInput (WAV mux + status machine), WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF + CSS block-box layout/painting, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters (color matrix/controls/blur/compositing/mono + invert/sepia/exposure/hue/posterize/monochrome) + CIContext PNG/JPEG/HEIF export; remaining: native neural face detectors, full WebKit CSS layout engine, real video codecs — OCR is now real via tesseract) |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + relationships (NSRelationshipDescription/relationshipsByName) + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer + AVAudioEngine offline manual rendering (format/PCM buffer/time/player node), AVAudioFile WAV/MP3 codecs + AVAudioConverter (libsndfile/libmp3lame/libmpg123), AVAssetExportSession, AVAssetReader/AVAssetReaderTrackOutput (chunked sample buffers + status machine) + AVAssetWriter/AVAssetWriterInput (WAV mux + status machine), WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF + CSS block-box layout/painting, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters (color matrix/controls/blur/compositing/mono + invert/sepia/exposure/hue/posterize/monochrome) + CIContext PNG/JPEG/HEIF export; remaining: native neural face detectors, full WebKit CSS layout engine, real video codecs — OCR is now real via tesseract) |
 
 **Global acceptance for every stream**
 1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate

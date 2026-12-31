@@ -2388,3 +2388,40 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_WEBKIT_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 AVFAudio：AVAudioFile / AVAudioConverter 真实音频编解码
+
+- `swift/AVFAudio/AVAudioCodecImpl.m`（新，链入 libAVFAudio.dylib）：
+  - 运行时 dlopen：`libsndfile.so.1`（sf_open/sf_readf_float/sf_writef_float/
+    sf_close/sf_format_check/sf_command/sf_strerror）、`libmp3lame.so.0`
+    （lame_init/close/set_in_samplerate/set_num_channels/set_brate/set_quality/
+    init_params/encode_buffer/encode_flush）、`libmpg123.so.0`（mpg123_init/new/
+    delete/open/getformat/read/close/format_none/format/strerror）。
+  - `AVAudioFile`（side table `AFileRec{writing, path, rate, channels, kind,
+    sf, cache, cacheFrames, fileFrames, pos}`）：`initForWriting:settings:error:`、
+    `initForReading:error:` / `initForReading:commonFormat:interleaved:error:`、
+    `fileFormat`/`processingFormat`/`length`/`framePosition`/`setFramePosition:`、
+    `readIntoBuffer:error:`（WAV/FLAC 走 sf_readf_float 交错再拆平面；MP3 走
+    预先解码的 cache）、`writeFromBuffer:error:`（WAV/FLAC 写 sf_writef_float；
+    MP3 累积 PCM 在 `close` 时 lame 编码）、`close`/`dealloc`。
+  - `AVAudioConverter`（`AConvRec{from, to}`）：`initFromFormat:toFormat:`、
+    `convertToBuffer:fromBuffer:error:` 与 `convertToBuffer:error:withInputFromBlock:`
+    （采样率不同时线性插值；声道数不同时复制/截断）、`reset`、`primeInfo`、
+    `sampleRateConverterQuality`。
+  - **坑**：`AVAudioConverterInputBlock` 的签名是
+    `(AVAudioPacketCount inNumberOfPackets, AVAudioConverterInputStatus *outStatus)`
+    → 第一个参数传计数、第二个传状态指针（写反编译报 int-conversion）。
+  - **坑**：此 libc 没有 `strcasecmp` → 扩展名判断用 `d[1]` 首字母。
+  - **坑**：mpg123 输出格式常量 `MPG123_ENC_SIGNED_16 = 0x040|0x080|0x10 = 0xD0`
+    （在 fmt123.h，不在 mpg123.h 正文）。
+  - `AVAudioEngineImpl.m` 导出 `dw_pcm_planes(void *buf, int *outCh, int *outCap)`
+    供编解码文件访问 AVAudioPCMBuffer 的 float 平面。
+  - 构建：手动重链 `libAVFAudio.dylib`（AVAudioCodecImpl.o + AVAudioEngineImpl.o
+    + AVAudioPlayerImpl.m.o + AVFAudioShim.c.o + AVFAudioStubs.c.o），同步到
+    tests/{tier2,swiftlibs,foundation,ui/libs}。
+- 门禁：`tests/modern/media/audioprobe3.m`（run.sh 里 `out_codec`/`want_codec`，
+  MP3 字节数归一化为 N）：`wav=write=1 read=1 len=22050 rate=44100 ch=1`、
+  `wavread=ok=1 frames=22050`、`mp3=write=1 bytes=N magic=1`、
+  `mp3read=ok=1 len=N`、`conv=ok=1 frames=11025` → `MODERN_AUDIO_CODEC_PASS`
+  3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

@@ -155,6 +155,15 @@ static EngineRec *engRec(id o) {
 - (id)mutableCopyWithZone:(void *)zone { (void)zone; return self; }
 @end
 
+// C accessor for the AVFAudioCodecImpl file: float channel planes + count.
+float **dw_pcm_planes(void *buf, int *outCh, int *outCap) {
+    if (!buf) return NULL;
+    BufRec *b = bufRec((__bridge id)buf);
+    if (outCh) *outCh = fmtRec(b->format)->channels > 0 ? (int)fmtRec(b->format)->channels : 1;
+    if (outCap) *outCap = (int)b->frameCapacity;
+    return b->data;
+}
+
 @implementation AVAudioPCMBuffer
 - (instancetype)initWithPCMFormat:(AVAudioFormat *)format frameCapacity:(AVAudioFrameCount)frameCapacity {
     self = [super init];
