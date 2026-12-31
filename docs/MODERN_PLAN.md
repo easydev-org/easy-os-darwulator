@@ -883,6 +883,25 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   passthrough=1`, `session=created=1 preset=1 status=1`, `types=8 hasMpeg4=1
   hasQTMovie=1`, `compat=1`, `export=finished=1 status=3 progress=1.0
   size=2048`, `cancel=status=5`, `fail=done=1 status=4`.
+- **WKWebView navigation + delegate + user scripts/messages (done, P3.6
+  slice)**: new gate `tests/modern/webkit/run.sh` → `MODERN_WEBKIT_PASS`
+  (run_all 111): `swift/WebKit/WebKitImpl.m` adds `WKBackForwardList`/
+  `WKBackForwardListItem` (real history: loadHTMLString/loadRequest push an
+  item, `goBack`/`goForward`/`goToBackForwardListItem:` restore url/title/html,
+  `canGoBack`/`canGoForward`, `backList`/`forwardList`/`itemAtIndex:`),
+  `WKNavigation`/`WKNavigationAction`/`WKFrameInfo` (delegate lifecycle:
+  `decidePolicyForNavigationAction:decisionHandler:` can cancel a load,
+  `didStartProvisionalNavigation:`/`didCommitNavigation:`/`didFinishNavigation:`),
+  `WKUserScript`/`WKContentWorld` (documentStart/documentEnd scripts injected
+  into `evaluateJavaScript`), `WKScriptMessage` + script message handlers
+  (`window.webkit.messageHandlers.<name>.postMessage` → native
+  `userContentController:didReceiveScriptMessage:`), `WKFindConfiguration`/
+  `WKFindResult` (`findString:withConfiguration:completionHandler:`), and
+  `WKUserContentController.userScripts`/`addScriptMessageHandler:name:`.
+  Probe: `nav=start=2 commit=2 finish=2 title=Page B canBack=1 canFwd=0`,
+  `back=title=Page A url=https://example.com/a canBack=0 canFwd=1 js=Page A|Page Aalpha hello`,
+  `userscript=js=start:end`, `message=count=1 name=native body=ping-42`,
+  `find=hit=1 miss=0`, `cancel=nav=1 title=Page A policy=0`.
 - **AVAudioPlayer state machine (done)**: `swift/AVFAudio/AVAudioPlayerImpl.m`
   (new; linked with `AVFAudioShim.o AVFAudioStubs.o` into `libAVFAudio.dylib`):
   `initWithContentsOfURL:error:` / `initWithData:error:` (duration from the
@@ -917,7 +936,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
 | 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART (`modern/fs`, `modern/sys`: FSEvents, session trash/xattr, search paths, NSUserDefaults, .strings) |
 | 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART (`modern/sys`: app container, launchd/plist, localization) |
-| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`: CoreData typed model + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer, WKWebView DOM+JS, MLModel JSON prediction, Vision request/handler/observation objects, CoreImage pixel filters; remaining: CoreML/Vision native detectors, WebKit layout, AVAssetExport) |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer, AVAssetExportSession, WKWebView DOM+JS + navigation history/delegate/user scripts/messages, MLModel JSON prediction, Vision request/handler/observation objects, CoreImage pixel filters; remaining: CoreML/Vision native detectors, WebKit layout/rendering, real media codecs) |
 
 **Global acceptance for every stream**
 1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate

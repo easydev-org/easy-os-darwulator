@@ -1295,3 +1295,51 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   仍 PASS。
 - 回归：run_all 110/110、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+## P3.6 WebKit 行为深度：导航历史 + WKNavigationDelegate + user scripts/messages（切片）
+
+- `swift/WebKit/WebKitImpl.m`（与 `WebKitShim.o WebKitStubs.o WebKit_duktape.o` 链成
+  `libWebKit.dylib`；15 个 ObjC 类）：
+  - `WKBackForwardListItem`（url/title/initialURL + html 供回放）与
+    `WKBackForwardList`（currentItem/backItem/forwardItem/itemAtIndex:/backList/
+    forwardList，通过 side table 关联 WKWebView）。`WKWebView.loadHTMLString:` /
+    `loadRequest:` 成功时 `dw_history_push` 压栈（清掉 forward），`goBack`/
+    `goForward`/`goToBackForwardListItem:` 恢复 url/title/html 并返回 WKNavigation。
+  - 导航代理：`dw_nav_begin` 构造 `WKNavigationAction`（`WKFrameInfo` mainFrame、
+    request）并调用 `webView:decidePolicyForNavigationAction:decisionHandler:`
+    （policy != Allow 则返回 nil 取消加载）；随后 `didStartProvisionalNavigation:`
+    / `didCommitNavigation:`；`dw_nav_finish` 压历史 + `didFinishNavigation:`。
+    代理调用用 `class_respondsToSelector(object_getClass(del), sel)` +
+    `objc_msgSend`，所以可选方法不实现也行。
+  - `WKUserScript`（source/injectionTime/forMainFrameOnly）、`WKContentWorld`
+    （pageWorld/defaultClientWorld/worldWithName:）、`WKFrameInfo`、
+    `WKNavigation`、`WKFindConfiguration`/`WKFindResult`（`findString:...` 用
+    去标签后的正文做子串匹配）、`WKScriptMessage`。
+  - `WKUserContentController`：`addUserScript:`/`userScripts`/`removeAllUserScripts`、
+    `addScriptMessageHandler:name:`（+contentWorld 变体）/remove…/removeAll…。
+  - `evaluateJavaScript`：prelude 先注入 documentStart 脚本 + `window.webkit
+    .messageHandlers[name].postMessage`（`__dw_postMessage` 把 `name\x01body\n`
+    追加到 `__dw_msgs`），再注入 documentEnd 脚本，最后执行调用方脚本
+    （evaluateJavaScript 时文档已完成，所以 end 脚本也在调用方脚本前可见）；
+    执行后解析 `__dw_msgs` 回调原生 handler 的
+    `userContentController:didReceiveScriptMessage:`。
+  - **坑**：
+    - `WKWebViewConfiguration` 原来在 `@implementation WKWebView` 上方，重写文件时
+      很容易把它的 `@implementation` 删掉 → 运行时
+      `unresolved symbol _OBJC_CLASS_$_WKWebViewConfiguration`（因为
+      `@implementation WKWebView` 会引用它）。
+    - `WKBackForwardListItem` 的 `-init` 在 SDK 头里是 `NS_UNAVAILABLE` →
+      用 `objc_msgSend(objc_getClass("WKBackForwardListItem"), "alloc")` + `init`
+      绕过编译检查。
+    - `objc/runtime.h`/`objc/message.h` 必须在 duktape include 之后、且文件顶部
+      之前 import（曾因替换 import 段时丢失导致 class_respondsToSelector 未声明）。
+    - Foundation 的 `NSString stringWithFormat:` 不是 ObjC 可用选择器 →
+      用 `stringByAppendingString:` 拼接；`NSURL.path` 在 ObjC 侧不可用，用
+      `[url pathCString]`。
+- 门禁：`tests/modern/webkit/{probe.m,run.sh}` → `MODERN_WEBKIT_PASS`（3 次，
+  加入 run_all 共 111 项）。探针输出：`nav=start=2 commit=2 finish=2 title=Page B
+  canBack=1 canFwd=0`、`back=title=Page A ... js=Page A|Page Aalpha hello`、
+  `goto=title=Page A canFwd=1`、`userscript=js=start:end`、
+  `message=count=1 name=native body=ping-42`、`find=hit=1 miss=0`、
+  `cancel=nav=1 title=Page A policy=0`。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
