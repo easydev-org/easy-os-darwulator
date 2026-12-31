@@ -25,6 +25,7 @@ cancel=nav=1 title=Page A policy=0
 world=1 name=1
 snapshot=1 size=64x32 ok=1
 pdf=ok=1 len=N magic=1
+csslayout=red=255,0,0 green=0,255,0 white=255,255,255
 WEBKIT_PROBE_DONE
 EXP
 )"

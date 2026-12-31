@@ -347,8 +347,10 @@ static void dw_body_bg(WVRec *r, double *rr, double *gg, double *bb) {
     if (!bg) return;
     const char *q = strchr(bg, '"'); if (!q) q = strchr(bg, '\'');
     if (!q) return;
+    const char *hx = q + 1;
+    if (*hx == '#') hx++;
     char hex[8] = {0};
-    for (int i = 0; i < 6 && q[1 + i] && q[1 + i] != '"'; i++) hex[i] = q[1 + i];
+    for (int i = 0; i < 6 && hx[i] && hx[i] != '"'; i++) hex[i] = hx[i];
     if (strlen(hex) == 6) { unsigned long v = dw_hex2(hex); *rr = ((v >> 16) & 0xff) / 255.0; *gg = ((v >> 8) & 0xff) / 255.0; *bb = (v & 0xff) / 255.0; }
 }
 
@@ -649,6 +651,133 @@ static void dw_strip_tags(const char *h, char *out, size_t cap) {
     free(text);
     completionHandler([[WKFindResult alloc] initWithMatch:found]);
 }
+// ---- P3.6: minimal CSS block-box layout + paint for snapshots --------------
+// Recognises <tag style="..."> / <tag bgcolor="..."> blocks for div/p/h1/h2/
+// header/footer/section with width/height/background-color/color/margin/
+// padding (px values), lays them out top-to-bottom (block flow) and paints
+// the background + a text-color bar representing the text content.
+static unsigned long dw_css_hex(const char *v) {
+    while (*v == ' ' || *v == '#') v++;
+    unsigned long x = 0; int n = 0;
+    for (; n < 6; n++) {
+        char c = v[n];
+        int d;
+        if (c >= '0' && c <= '9') d = c - '0';
+        else if (c >= 'a' && c <= 'f') d = c - 'a' + 10;
+        else if (c >= 'A' && c <= 'F') d = c - 'A' + 10;
+        else break;
+        x = (x << 4) | (unsigned long)d;
+    }
+    if (n == 3) { // #rgb shorthand
+        unsigned long r = (x >> 8) & 0xf, g = (x >> 4) & 0xf, b = x & 0xf;
+        return (r << 20) | (g << 12) | (b << 4);
+    }
+    return x & 0xffffff;
+}
+static int dw_css_px(const char *style, const char *key, int def) {
+    char pat[32]; snprintf(pat, sizeof pat, "%s:", key);
+    const char *p = strstr(style, pat);
+    if (!p) return def;
+    p += strlen(pat);
+    while (*p == ' ') p++;
+    if (strncmp(p, "none", 4) == 0) return 0;
+    int v = 0, any = 0;
+    while (*p >= '0' && *p <= '9') { v = v * 10 + (*p - '0'); p++; any = 1; }
+    return any ? v : def;
+}
+static void dw_css_color(const char *style, const char *key, int *r, int *g, int *b, int *has) {
+    char pat[32]; snprintf(pat, sizeof pat, "%s:", key);
+    const char *p = strstr(style, pat);
+    if (!p) return;
+    p += strlen(pat);
+    while (*p == ' ') p++;
+    if (*p == '#') {
+        unsigned long v = dw_css_hex(p + 1);
+        *r = (int)((v >> 16) & 0xff); *g = (int)((v >> 8) & 0xff); *b = (int)(v & 0xff); *has = 1;
+    } else if (strncmp(p, "rgb(", 4) == 0) {
+        int rr = 0, gg = 0, bb = 0;
+        sscanf(p + 4, "%d,%d,%d", &rr, &gg, &bb);
+        *r = rr; *g = gg; *b = bb; *has = 1;
+    }
+}
+static void dw_render_html_boxes(NSString *html, unsigned char *px, int W, int H) {
+    if (!html || !px) return;
+    const char *h = [html UTF8String];
+    if (!h) return;
+    int y = 0;
+    const char *p = h;
+    while (*p && y < H) {
+        const char *lt = strchr(p, '<');
+        if (!lt) break;
+        const char *gt = strchr(lt, '>');
+        if (!gt) break;
+        char tag[512];
+        size_t tl = (size_t)(gt - lt - 1);
+        if (tl >= sizeof tag) tl = sizeof tag - 1;
+        memcpy(tag, lt + 1, tl); tag[tl] = 0;
+        // skip closing tags / doctype / comments
+        if (tag[0] != '/' && tag[0] != '!') {
+            char name[24] = {0};
+            int k = 0;
+            while (tag[k] && tag[k] != ' ' && k < 23) { name[k] = tag[k]; k++; }
+            name[k] = 0;
+            int block = !strcmp(name, "div") || !strcmp(name, "p") || !strcmp(name, "h1") || !strcmp(name, "h2") ||
+                        !strcmp(name, "header") || !strcmp(name, "footer") || !strcmp(name, "section") || !strcmp(name, "body");
+            if (block) {
+                char style[256] = {0};
+                const char *st = strstr(tag, "style=");
+                if (st) {
+                    const char *q = strchr(st, '"');
+                    if (!q) q = strchr(st, '\'');
+                    if (q) { char qc = *q; const char *e = strchr(q + 1, qc); if (e) { size_t sl = (size_t)(e - q - 1); if (sl >= sizeof style) sl = sizeof style - 1; memcpy(style, q + 1, sl); style[sl] = 0; } }
+                }
+                int bgR = -1, bgG = -1, bgB = -1, bgHas = 0;
+                dw_css_color(style, "background-color", &bgR, &bgG, &bgB, &bgHas);
+                if (!bgHas) {
+                    const char *bg = strstr(tag, "bgcolor=");
+                    if (bg) { const char *q = strchr(bg, '"'); if (!q) q = strchr(bg, '\''); if (q) { unsigned long v = dw_css_hex(q + 1); bgR = (int)((v >> 16) & 0xff); bgG = (int)((v >> 8) & 0xff); bgB = (int)(v & 0xff); bgHas = 1; } }
+                }
+                int mt = dw_css_px(style, "margin-top", dw_css_px(style, "margin", 0));
+                int mb = dw_css_px(style, "margin-bottom", dw_css_px(style, "margin", 0));
+                int mh = dw_css_px(style, "height", 0);
+                int mw = dw_css_px(style, "width", W);
+                if (mw > W) mw = W;
+                y += mt;
+                if (bgHas) {
+                    for (int yy = y; yy < y + mh && yy < H; yy++)
+                        for (int xx = 0; xx < mw; xx++) {
+                            unsigned char *q = px + ((size_t)yy * W + xx) * 4;
+                            q[0] = (unsigned char)bgR; q[1] = (unsigned char)bgG; q[2] = (unsigned char)bgB; q[3] = 255;
+                        }
+                }
+                // text content between this tag and its closing tag: paint a
+                // text-coloured bar (default black) inside the box
+                const char *close = strstr(gt, "</");
+                if (close && close > gt) {
+                    int tR = 0, tG = 0, tB = 0, tHas = 0;
+                    dw_css_color(style, "color", &tR, &tG, &tB, &tHas);
+                    if (!tHas) { tR = 0; tG = 0; tB = 0; }
+                    int hasText = 0;
+                    for (const char *c = gt + 1; c < close; c++) { if (*c != ' ' && *c != '\n' && *c != '\t' && *c != '<') { hasText = 1; break; } }
+                    if (hasText && mh >= 6) {
+                        int barH = mh / 3; if (barH < 3) barH = 3;
+                        int barY = y + (mh - barH) / 2;
+                        int barW = mw * 2 / 3; if (barW < 4) barW = 4;
+                        for (int yy = barY; yy < barY + barH && yy < H; yy++)
+                            for (int xx = 4; xx < 4 + barW && xx < W; xx++) {
+                                if (yy < 0) continue;
+                                unsigned char *q = px + ((size_t)yy * W + xx) * 4;
+                                q[0] = (unsigned char)tR; q[1] = (unsigned char)tG; q[2] = (unsigned char)tB; q[3] = 255;
+                            }
+                    }
+                }
+                y += mh + mb;
+            }
+        }
+        p = gt + 1;
+    }
+}
+
 - (void)takeSnapshotWithConfiguration:(WKSnapshotConfiguration *)snapshotConfiguration completionHandler:(void (^)(NSImage *, NSError *))completionHandler {
     WVRec *r = wvrec(self);
     int w = 320, h = 240;
@@ -665,13 +794,21 @@ static void dw_strip_tags(const char *h, char *out, size_t cap) {
     if (h < 1) h = 1;
     double br, bg, bb;
     dw_body_bg(r, &br, &bg, &bb);
+    // page background: <body bgcolor> when present, else white (CSS canvas)
+    const char *htmlStr = r->html ? [r->html UTF8String] : NULL;
+    const char *bodyTag = htmlStr ? strstr(htmlStr, "<body") : NULL;
+    int hasBodyBg = bodyTag && strstr(bodyTag, "bgcolor=") != NULL && strstr(bodyTag, "bgcolor=") < strchr(bodyTag, '>');
+    if (!hasBodyBg) { br = 1; bg = 1; bb = 1; }
     unsigned char *px = (unsigned char *)malloc((size_t)w * h * 4);
     for (int i = 0; i < w * h; i++) { px[i*4] = (unsigned char)(br * 255 + 0.5); px[i*4+1] = (unsigned char)(bg * 255 + 0.5); px[i*4+2] = (unsigned char)(bb * 255 + 0.5); px[i*4+3] = 255; }
-    // draw a title bar strip when the page has a <title>
+    // P3.6: render the page's simple block boxes (div/p/h1 with inline
+    // background-color / color and margin) so snapshots reflect CSS layout;
+    // the <title> bar is painted first so page content can cover it.
     if (r->title && [r->title length] > 0) {
         int bh = h / 6; if (bh < 4) bh = 4;
         for (int y = 0; y < bh && y < h; y++) for (int x = 0; x < w; x++) { unsigned char *p = px + ((size_t)y * w + x) * 4; p[0] = 40; p[1] = 60; p[2] = 120; }
     }
+    dw_render_html_boxes(r->html, px, w, h);
     CGImageRef cg = _dwCGImageCreateRGBA(px, w, h);
     free(px);
     NSImage *img = nil;

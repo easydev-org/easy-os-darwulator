@@ -126,6 +126,26 @@ int main(void) {
         [wv createPDFWithConfiguration:pc completionHandler:^(NSData *d, NSError *e) { pdf = d; }];
         const char *pb = pdf ? (const char *)[pdf bytes] : NULL;
         printf("pdf=ok=%d len=%d magic=%d\n", pdf != nil, pdf ? (int)[pdf length] : 0, pb && [pdf length] >= 5 && memcmp(pb, "%PDF-", 5) == 0 ? 1 : 0);
+        // ---- P3.6: CSS block layout rendering in snapshots ----
+        {
+            extern const unsigned char *_dwCGImageCopyPixels(void *img, int *w, int *h);
+            extern void *_dwNSImageGetCGImage(void *img);
+            WKWebView *cw = [[WKWebView alloc] initWithFrame:CGRectMake(0, 0, 100, 80) configuration:cfg];
+            [cw loadHTMLString:@"<html><body bgcolor=\"#ffffff\"><div style=\"background-color:#ff0000;height:30px;width:100px\">Red</div><div style=\"background-color:#00ff00;height:20px;margin-top:5px;width:80px\">Green</div></body></html>" baseURL:u1];
+            WKSnapshotConfiguration *cs = [[WKSnapshotConfiguration alloc] init];
+            cs.rect = CGRectMake(0, 0, 100, 80);
+            __block NSImage *csnap = nil;
+            [cw takeSnapshotWithConfiguration:cs completionHandler:^(NSImage *img, NSError *e) { csnap = img; }];
+            void *ccg = csnap ? _dwNSImageGetCGImage((__bridge void *)csnap) : NULL;
+            const unsigned char *cp = ccg ? _dwCGImageCopyPixels(ccg, NULL, NULL) : NULL;
+            if (cp) {
+                int i10 = (10 * 100 + 50) * 4, i40 = (40 * 100 + 50) * 4, i70 = (70 * 100 + 50) * 4;
+                printf("csslayout=red=%d,%d,%d green=%d,%d,%d white=%d,%d,%d\n",
+                       cp[i10], cp[i10+1], cp[i10+2], cp[i40], cp[i40+1], cp[i40+2], cp[i70], cp[i70+1], cp[i70+2]);
+            } else {
+                printf("csslayout=nil\n");
+            }
+        }
         printf("WEBKIT_PROBE_DONE\n");
     }
     return 0;

@@ -16171,3 +16171,12 @@ func _dwNSImageName(_ img: NSImage) -> String? { return _dwNSImageNames[ObjectId
 
 func _nsImgReps(_ img: NSImage) -> [NSImageRep] { return _dwNSImageReps[ObjectIdentifier(img)] ?? [] }
 func _nsImgSetReps(_ img: NSImage, _ r: [NSImageRep]) { _dwNSImageReps[ObjectIdentifier(img)] = r }
+
+// ---- P3.6: NSImage cgImage accessor for C/ObjC clients (WebKit snapshot) ----
+@_cdecl("_dwNSImageGetCGImage")
+public func _dwNSImageGetCGImage(_ img: UnsafeMutableRawPointer?) -> UnsafeMutableRawPointer? {
+    guard let p = img else { return nil }
+    let image = Unmanaged<NSImage>.fromOpaque(p).takeUnretainedValue()
+    guard let cg = image.cgImage else { return nil }
+    return Unmanaged.passUnretained(cg).toOpaque()
+}

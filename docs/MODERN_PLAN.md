@@ -1297,6 +1297,20 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   gate reports 7 new drifts).  Probe (`tests/modern/pdf/pdfkitprobe.m`):
   `pdfobj=scan=1 ops=6 nums=3` (re/f/rg/S/w callbacks; 4 numbers popped for
   the first `re`, 3 for `rg`, 3 more callbacks).
+- **WebKit CSS block layout + painting in snapshots (done, P3.6 slice)**:
+  `WebKitImpl.m` adds `dw_render_html_boxes(html, px, w, h)` — a tiny block
+  layout engine for `div`/`p`/`h1`/`h2`/`header`/`footer`/`section`/`body`:
+  reads inline `style="…"` (`background-color:#rrggbb`/`rgb(…)`,
+  `color:#…`, `width`, `height`, `margin`, `margin-top`, `margin-bottom`) and
+  `bgcolor`, stacks the blocks top-to-bottom and paints each box's background
+  plus a text-coloured bar for its text content.  `takeSnapshotWithConfiguration:`
+  now paints the title bar first, then the boxes on the page canvas (white
+  when no `<body bgcolor>` is present; `<body bgcolor>` is parsed with the
+  leading `#` skipped — it previously produced 15,255,255 for `#ffffff`).
+  `AppKitSurfaceP28.swift` exports `_dwNSImageGetCGImage` (C/ObjC accessor for
+  `NSImage.cgImage`).  Probe (`tests/modern/webkit`):
+  `csslayout=red=255,0,0 green=0,255,0 white=255,255,255` (a red 30px box at
+  y=0, a green 20px box at y=35 after a 5px margin, white canvas below).
 - **CIImage initializers/methods (done, P3.6 slice)**: `CoreImageImpl.m` adds
   `initWithCGImage:` / `initWithColor:` (instance forms),
   `imageByApplyingOrientation:` (EXIF 1..8 pixel remap) +
@@ -1524,7 +1538,7 @@ this document:
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
 | 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART (`modern/fs`, `modern/sys`: FSEvents, session trash/xattr, search paths, NSUserDefaults, .strings) |
 | 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART (`modern/sys`: app container, launchd/plist, localization) |
-| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + relationships (NSRelationshipDescription/relationshipsByName) + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer + AVAudioEngine offline manual rendering (format/PCM buffer/time/player node), AVAssetExportSession, AVAssetReader/AVAssetReaderTrackOutput (chunked sample buffers + status machine) + AVAssetWriter/AVAssetWriterInput (WAV mux + status machine), WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters (color matrix/controls/blur/compositing/mono + invert/sepia/exposure/hue/posterize/monochrome) + CIContext PNG/JPEG/HEIF export; remaining: native neural face detectors, full WebKit CSS layout engine, real video codecs — OCR is now real via tesseract) |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + relationships (NSRelationshipDescription/relationshipsByName) + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer + AVAudioEngine offline manual rendering (format/PCM buffer/time/player node), AVAssetExportSession, AVAssetReader/AVAssetReaderTrackOutput (chunked sample buffers + status machine) + AVAssetWriter/AVAssetWriterInput (WAV mux + status machine), WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF + CSS block-box layout/painting, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters (color matrix/controls/blur/compositing/mono + invert/sepia/exposure/hue/posterize/monochrome) + CIContext PNG/JPEG/HEIF export; remaining: native neural face detectors, full WebKit CSS layout engine, real video codecs — OCR is now real via tesseract) |
 
 **Global acceptance for every stream**
 1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate

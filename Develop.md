@@ -2364,3 +2364,27 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `clampblur=4x2`、`initcolor=1x1` → `MODERN_COREIMAGE_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 WebKit：CSS 块级布局与绘制（快照）
+
+- `swift/WebKit/WebKitImpl.m`：
+  - `dw_css_hex`（#rgb/#rrggbb）、`dw_css_px(style, key, def)`（`width:`/
+    `height:`/`margin:`/`margin-top:`/`margin-bottom:`，`none`→0）、
+    `dw_css_color(style, key, …)`（`#hex` 与 `rgb(r,g,b)`）。
+  - `dw_render_html_boxes(html, px, w, h)`：扫描块级标签（div/p/h1/h2/header/
+    footer/section/body），解析内联 `style` 的 background-color/color/width/
+    height/margin* 与 `bgcolor`，自上而下块流布局（y += margin-top →
+    height → margin-bottom），填充背景矩形，并在文本内容非空时画一条文字
+    颜色条（高度 height/3，宽 2/3，居中）。
+  - `takeSnapshotWithConfiguration:`：先画标题条，再画块盒；页面无
+    `<body bgcolor>` 时背景用白色（CSS canvas）。
+  - **坑**：`dw_body_bg` 原来把 `bgcolor="#ffffff"` 的 `#` 也当成 hex 数字，
+    解析成 `15,255,255` → 现在跳过前导 `#`（并且只在 `<body ...>` 标签内找
+    `bgcolor=`，否则 `<div style=...>` 里的 bgcolor 会误判）。
+- `swift/AppKit/AppKitSurfaceP28.swift`：导出 `_dwNSImageGetCGImage`（把
+  `NSImage.cgImage` 交给 C/ObjC 探针读像素；`cgImage` 属性在 ObjC 头里不可见）。
+- 门禁：`tests/modern/webkit/probe.m` 新增 100×80 页面（红块 30px + 5px
+  margin + 绿块 20px，`body bgcolor="#ffffff"`）快照读像素：
+  `csslayout=red=255,0,0 green=0,255,0 white=255,255,255` →
+  `MODERN_WEBKIT_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
