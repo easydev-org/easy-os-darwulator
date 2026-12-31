@@ -94,6 +94,22 @@ struct ImagingProbe {
         var nsrt = 0, nsw = 0, nsh = 0
         if let t = nsTiff, let r = NSBitmapImageRep(data: t) { nsrt = 1; nsw = r.pixelsWide; nsh = r.pixelsHigh }
         print("nsimg=tiff=\(nsTiff != nil) rt=\(nsrt) \(nsw)x\(nsh)")
+        // NSImage lockFocus drawing → cgImage, data: from TIFF, representations
+        let fimg = NSImage(size: CGSize(width: 8, height: 6))
+        fimg.lockFocus()
+        NSGraphicsContext.current()?.cg.setFillColor(CGColor(red: 1, green: 0, blue: 0, alpha: 1))
+        NSGraphicsContext.current()?.cg.fill(CGRect(x: 0, y: 0, width: 4, height: 6))
+        fimg.unlockFocus()
+        let fcg = fimg.cgImage
+        let fpx = fcg?.pixels.count ?? 0
+        let img2 = NSImage(data: tiff!)
+        img2?.addRepresentation(rep)
+        img2?.addRepresentation(rep)
+        img2?.removeRepresentation(rep)
+        let bestOK = img2?.bestRepresentation(for: CGRect(x: 0, y: 0, width: 1, height: 1), context: nil, hints: nil) != nil
+        fimg.isTemplate = true
+        let named = fimg.setName("dwtest")
+        print("nsimg2=focus=\(fcg != nil) \(fcg?.width ?? 0)x\(fcg?.height ?? 0) px=\(fpx) data=\(img2 != nil) reps=\(img2?.representations.count ?? -1) best=\(bestOK) template=\(fimg.isTemplate) name=\(fimg.name() ?? "nil") set=\(named)")
         print("IMAGING_PROBE_DONE")
     }
 }

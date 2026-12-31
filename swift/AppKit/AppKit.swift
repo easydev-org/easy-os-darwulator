@@ -1795,7 +1795,7 @@ open class NSImage: NSObject {
     public var size: CGSize
     public var cgImage: CGImage?
     private var _name: String
-    public func name() -> String? { return _name.isEmpty ? nil : _name }
+    public func name() -> String? { if let n = _dwNSImageName(self), !n.isEmpty { return n }; return _name.isEmpty ? nil : _name }
     public init(size: CGSize) { self.size = size; self._name = ""; super.init() }
     public override init() { self.size = CGSize(width: 24, height: 24); self._name = ""; super.init() }
     public init?(named name: String) { self.size = CGSize(width: 24, height: 24); self._name = name; super.init() }

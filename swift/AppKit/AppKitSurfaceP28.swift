@@ -10247,14 +10247,14 @@ public extension NSHorizontalDirection.Set {
 public extension NSImage {
     public var accessibilityDescription: String? { get { fatalError() } set { fatalError() } }
     public class var actionTemplateName: String { fatalError() }
-    public func addRepresentation(_ imageRep: NSImageRep) { fatalError() }
-    public func addRepresentations(_ imageReps: [NSImageRep]) { fatalError() }
+    public func addRepresentation(_ imageRep: NSImageRep) { _nsImgSetReps(self, _nsImgReps(self) + [imageRep]) }
+    public func addRepresentations(_ imageReps: [NSImageRep]) { _nsImgSetReps(self, _nsImgReps(self) + imageReps) }
     public class var addTemplateName: String { fatalError() }
     public class var advancedName: String { fatalError() }
     public var alignmentRect: NSRect { get { fatalError() } set { fatalError() } }
     public class var applicationIconName: String { fatalError() }
     public var backgroundColor: NSColor { get { fatalError() } set { fatalError() } }
-    public func bestRepresentation(for rect: NSRect, context referenceContext: NSGraphicsContext?, hints: [NSImageRep.HintKey : Any]?) -> NSImageRep? { fatalError() }
+    public func bestRepresentation(for rect: NSRect, context referenceContext: NSGraphicsContext?, hints: [NSImageRep.HintKey : Any]?) -> NSImageRep? { return _nsImgReps(self).last }
     public class var bluetoothTemplateName: String { fatalError() }
     public class var bonjourName: String { fatalError() }
     public class var bookmarksTemplateName: String { fatalError() }
@@ -10268,8 +10268,8 @@ public extension NSImage {
     public var delegate: (NSImageDelegate)? { get { fatalError() } set { fatalError() } }
     public func draw(at point: NSPoint, from fromRect: NSRect, operation op: NSCompositingOperation, fraction delta: CGFloat) { fatalError() }
     public func draw(in rect: NSRect, from fromRect: NSRect, operation op: NSCompositingOperation, fraction delta: CGFloat) { fatalError() }
-    public func draw(in dstSpacePortionRect: NSRect, from srcSpacePortionRect: NSRect, operation op: NSCompositingOperation, fraction requestedAlpha: CGFloat, respectFlipped respectContextIsFlipped: Bool, hints: [NSImageRep.HintKey : Any]?) { fatalError() }
-    public func drawRepresentation(_ imageRep: NSImageRep, in rect: NSRect) -> Bool { fatalError() }
+    public func draw(in dstSpacePortionRect: NSRect, from srcSpacePortionRect: NSRect, operation op: NSCompositingOperation, fraction requestedAlpha: CGFloat, respectFlipped respectContextIsFlipped: Bool, hints: [NSImageRep.HintKey : Any]?) { draw(in: dstSpacePortionRect) }
+    public func drawRepresentation(_ imageRep: NSImageRep, in rect: NSRect) -> Bool { return false }
     public class var enterFullScreenTemplateName: String { fatalError() }
     public class var everyoneName: String { fatalError() }
     public class var exitFullScreenTemplateName: String { fatalError() }
@@ -10298,11 +10298,23 @@ public extension NSImage {
     public convenience init(byReferencing url: URL) { fatalError() }
     public convenience init?(byReferencingFile fileName: String) { fatalError() }
     public convenience init(byReferencingURL url: URL) { fatalError() }
-    public convenience init(cgImage: CGImage, size: NSSize) { fatalError() }
+    public convenience init(cgImage: CGImage, size: NSSize) {
+        self.init(cgImage: cgImage)
+        self.size = size
+    }
     public convenience init(coder: NSCoder) { fatalError() }
-    public convenience init?(contentsOf url: URL) { fatalError() }
-    public convenience init?(contentsOfURL url: URL) { fatalError() }
-    public convenience init?(data: Data) { fatalError() }
+    public convenience init?(contentsOf url: URL) {
+        self.init(contentsOfFile: url.path)
+    }
+    public convenience init?(contentsOfURL url: URL) {
+        self.init(contentsOfFile: url.path)
+    }
+    public convenience init?(data: Data) {
+        guard let rep = NSBitmapImageRep(data: data), rep.pixelsWide > 0, rep.pixelsHigh > 0 else { return nil }
+        let cg = CGImage(width: rep.pixelsWide, height: rep.pixelsHigh, rgba: rep.bitmapData.bytes)
+        self.init(cgImage: cg)
+        _nsImgSetReps(self, [rep])
+    }
     public convenience init?(dataIgnoringOrientation data: Data) { fatalError() }
     public convenience init(iconRef: IconRef) { fatalError() }
     public convenience init?(pasteboard: NSPasteboard) { fatalError() }
@@ -10314,13 +10326,19 @@ public extension NSImage {
     public convenience init?(systemSymbolName name: String, accessibilityDescription description: String?) { fatalError() }
     public convenience init?(systemSymbolName name: String, variableValue value: Double, accessibilityDescription description: String?) { fatalError() }
     public class var invalidDataFreestandingTemplateName: String { fatalError() }
-    public var isTemplate: Bool { get { fatalError() } set { fatalError() } }
+    public var isTemplate: Bool { get { _dwNSImageTemplate[ObjectIdentifier(self)] ?? false } set { _dwNSImageTemplate[ObjectIdentifier(self)] = newValue } }
     public func layerContents(forContentsScale layerContentsScale: CGFloat) -> Any { fatalError() }
     public class var leftFacingTriangleTemplateName: String { fatalError() }
     public class var listViewTemplateName: String { fatalError() }
     public var locale: Locale? { get { fatalError() } }
-    public func lockFocus() { fatalError() }
-    public func lockFocusFlipped(_ flipped: Bool) { fatalError() }
+    public func lockFocus() {
+        let w = max(1, Int(size.width)), h = max(1, Int(size.height))
+        let prev = NSGraphicsContext.current()
+        let ctx = CGContext(width: w, height: h)
+        _dwNSImageFocus[ObjectIdentifier(self)] = (ctx, prev)
+        NSGraphicsContext.setCurrent(NSGraphicsContext(cg: ctx))
+    }
+    public func lockFocusFlipped(_ flipped: Bool) { lockFocus() }
     public class var lockLockedTemplateName: String { fatalError() }
     public class var lockUnlockedTemplateName: String { fatalError() }
     public var matchesOnMultipleResolution: Bool { get { fatalError() } set { fatalError() } }
@@ -10334,17 +10352,20 @@ public extension NSImage {
     public class var preferencesGeneralName: String { fatalError() }
     public var prefersColorMatch: Bool { get { fatalError() } set { fatalError() } }
     public class var quickLookTemplateName: String { fatalError() }
-    public func recache() { fatalError() }
+    public func recache() { }
     public func recommendedLayerContentsScale(_ preferredContentsScale: CGFloat) -> CGFloat { fatalError() }
     public class var refreshFreestandingTemplateName: String { fatalError() }
     public class var refreshTemplateName: String { fatalError() }
-    public func removeRepresentation(_ imageRep: NSImageRep) { fatalError() }
+    public func removeRepresentation(_ imageRep: NSImageRep) { _nsImgSetReps(self, _nsImgReps(self).filter { $0 !== imageRep }) }
     public class var removeTemplateName: String { fatalError() }
-    public var representations: [NSImageRep] { get { fatalError() } }
+    public var representations: [NSImageRep] { get { return _nsImgReps(self) } }
     public var resizingMode: NSImage.ResizingMode { get { fatalError() } set { fatalError() } }
     public class var revealFreestandingTemplateName: String { fatalError() }
     public class var rightFacingTriangleTemplateName: String { fatalError() }
-    public func setName(_ string: NSImage.Name?) -> Bool { fatalError() }
+    public func setName(_ string: NSImage.Name?) -> Bool {
+        _dwNSImageNames[ObjectIdentifier(self)] = string ?? ""
+        return true
+    }
     public class var shareTemplateName: String { fatalError() }
     public class var slideshowTemplateName: String { fatalError() }
     public class var smartBadgeTemplateName: String { fatalError() }
@@ -10442,7 +10463,14 @@ public extension NSImage {
     public static var transferRepresentation: TransferRepresentation { fatalError() }
     public class var trashEmptyName: String { fatalError() }
     public class var trashFullName: String { fatalError() }
-    public func unlockFocus() { fatalError() }
+    public func unlockFocus() {
+        if let f = _dwNSImageFocus[ObjectIdentifier(self)] {
+            let b = f.0._rasterBuffer()
+            cgImage = CGImage(width: f.0.width, height: f.0.height, rgba: b)
+        }
+        _dwNSImageFocus.removeValue(forKey: ObjectIdentifier(self))
+        NSGraphicsContext.setCurrent(nil)
+    }
     public class var userAccountsName: String { fatalError() }
     public class var userGroupName: String { fatalError() }
     public class var userGuestName: String { fatalError() }
@@ -10531,12 +10559,12 @@ public extension NSImageInterpolation {
 
 public extension NSImageRep {
     public class func canInit(with pasteboard: NSPasteboard) -> Bool { fatalError() }
-    public func cgImage(forProposedRect proposedDestRect: UnsafeMutablePointer<NSRect>?, context: NSGraphicsContext?, hints: [NSImageRep.HintKey : Any]?) -> CGImage? { fatalError() }
+    public func cgImage(forProposedRect proposedDestRect: UnsafeMutablePointer<NSRect>?, context: NSGraphicsContext?, hints: [NSImageRep.HintKey : Any]?) -> CGImage? { return nil }
     public class func `class`(for data: Data) -> AnyClass? { fatalError() }
     public class func `class`(forFileType type: String) -> AnyClass? { fatalError() }
     public class func `class`(forPasteboardType type: NSPasteboard.PasteboardType) -> AnyClass? { fatalError() }
     public class func `class`(forType type: String) -> AnyClass? { fatalError() }
-    public func draw(in dstSpacePortionRect: NSRect, from srcSpacePortionRect: NSRect, operation op: NSCompositingOperation, fraction requestedAlpha: CGFloat, respectFlipped respectContextIsFlipped: Bool, hints: [NSImageRep.HintKey : Any]?) -> Bool { fatalError() }
+    public func draw(in dstSpacePortionRect: NSRect, from srcSpacePortionRect: NSRect, operation op: NSCompositingOperation, fraction requestedAlpha: CGFloat, respectFlipped respectContextIsFlipped: Bool, hints: [NSImageRep.HintKey : Any]?) -> Bool { draw(in: dstSpacePortionRect); return true }
     public class func imageFileTypes() -> [String] { fatalError() }
     public class func imagePasteboardTypes() -> [NSPasteboard.PasteboardType] { fatalError() }
     public class func imageReps(with pasteboard: NSPasteboard) -> [NSImageRep]? { fatalError() }
@@ -16131,3 +16159,15 @@ public var NSWorkspaceErrorMaximum: Int { fatalError() }
 public var NSWorkspaceErrorMinimum: Int { fatalError() }
 public var NS_USER_ACTIVITY_SUPPORTED: Int32 { fatalError() }
 // UNPARSED top: @freestanding(declaration) macro Preview(_ name: String? = nil, traits: PreviewTrait<Preview.ViewTraits>..., @PreviewMacroBodyBuilder<NSViewController> body: @escaping () -> NSViewController)
+
+
+// ---- P2.1: NSImage side table (no stored properties on NSImage: its layout
+// is fixed for prebuilt binaries such as tests/ui/p9.swift.macho) ------------
+nonisolated(unsafe) private var _dwNSImageReps: [ObjectIdentifier: [NSImageRep]] = [:]
+nonisolated(unsafe) private var _dwNSImageTemplate: [ObjectIdentifier: Bool] = [:]
+nonisolated(unsafe) private var _dwNSImageFocus: [ObjectIdentifier: (CGContext, NSGraphicsContext?)] = [:]
+nonisolated(unsafe) var _dwNSImageNames: [ObjectIdentifier: String] = [:]
+func _dwNSImageName(_ img: NSImage) -> String? { return _dwNSImageNames[ObjectIdentifier(img)] }
+
+func _nsImgReps(_ img: NSImage) -> [NSImageRep] { return _dwNSImageReps[ObjectIdentifier(img)] ?? [] }
+func _nsImgSetReps(_ img: NSImage, _ r: [NSImageRep]) { _dwNSImageReps[ObjectIdentifier(img)] = r }

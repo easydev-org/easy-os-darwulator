@@ -17,6 +17,7 @@ ct=glyphs=5 width=81 asc=29 ink=true bbox=true
 ctframe=lines=true origins=7 ink=true
 rep=tiff=true magic=1 rt=1 2x2 g=255 png=true jpeg=1 rgb=true
 nsimg=tiff=true rt=1 4x4
+nsimg2=focus=true 8x6 px=192 data=true reps=1 best=true template=true name=dwtest set=true
 IMAGING_PROBE_DONE
 EXP
 )"

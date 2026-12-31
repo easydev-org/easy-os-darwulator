@@ -46,7 +46,7 @@ public extension NSFont {
     class func systemFontSize(for controlSize: NSControl.ControlSize) -> CGFloat { fatalError() }
 }
 public extension NSImage {
-    func cgImage(forProposedRect proposedDestRect: UnsafeMutablePointer<NSRect>?, context referenceContext: NSGraphicsContext?, hints: [NSImageRep.HintKey : Any]?) -> CGImage? { fatalError() }
+    func cgImage(forProposedRect proposedDestRect: UnsafeMutablePointer<NSRect>?, context referenceContext: NSGraphicsContext?, hints: [NSImageRep.HintKey : Any]?) -> CGImage? { return cgImage }
 }
 public extension NSMatrix {
     func cell(withTag tag: Int) -> NSCell? { fatalError() }

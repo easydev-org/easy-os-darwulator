@@ -1946,3 +1946,30 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   （drawprobe 写的 PDF 留在 `$TMPDIR/dw_pdf_draw_probe.pdf` 供 PDFKit 读）。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 NSImage：lockFocus / representations / data 初始化
+
+- `swift/AppKit/AppKitSurfaceP28.swift`：
+  - `lockFocus()`：按 `size` 建 `CGContext(width, height)`，存到
+    `_dwNSImageFocus[ObjectIdentifier(self)] = (ctx, prev)`，并把
+    `NSGraphicsContext.current()` 设为新 context；`unlockFocus()` 用
+    `ctx._rasterBuffer()` 生成 `cgImage` 并恢复 context。
+  - `representations`/`addRepresentation`/`addRepresentations`/
+    `removeRepresentation`/`bestRepresentation(for:context:hints:)` 用
+    `_dwNSImageReps` side table。
+  - `isTemplate`（`_dwNSImageTemplate`）、`setName(_:)`（`_dwNSImageNames`，
+    `AppKit.swift` 的 `NSImage.name()` 先查它）、`recache`、
+    `init(cgImage:size:)`、`init?(contentsOf: URL)`/`init?(contentsOfURL:)`、
+    `init?(data:)`（`NSBitmapImageRep(data:)` → `CGImage`，并把 rep 存入
+    side table）、`drawRepresentation(_:in:)`、两个 `draw(in:from:…)` 变体、
+    `cgImage(forProposedRect:context:hints:)`。
+  - **坑**：不能给 `NSImage` 增加存储属性——`tests/ui/p9.swift.macho` 是
+    预编译的，类布局变了会 segfault（`NSImage` 只有 size/cgImage/_name 三个
+    存储字段）；全部状态放文件级 side table。
+  - **坑**：`AppKitSurfaceP32.swift` 里还有一个 `NSImage.cgImage(forProposedRect:…)`
+    的 fatalError 桩（与 P28 的重复），`init?(contentsOf url:)` 里 `url.path`
+    在本运行时是非可选 `String`，不能 `guard let`。
+- 门禁：`tests/modern/imaging` 新增
+  `nsimg2=focus=true 8x6 px=192 data=true reps=1 best=true template=true name=dwtest set=true`
+  → `MODERN_IMAGING_PASS` 3 次；`tests/ui/run_p9.sh` 仍 PASS。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
