@@ -1,5 +1,7 @@
 #import <Foundation/Foundation.h>
 #import <AVFoundation/AVFoundation.h>
+#import <objc/runtime.h>
+#import <objc/message.h>
 
 #import <CoreMedia/CoreMedia.h>
 
@@ -15,6 +17,7 @@ static double dw_time_secs(CMTime t) {
 @property (nonatomic, strong) NSURL *URL;
 @property (nonatomic) CMTime duration;
 @property (nonatomic) BOOL playableFlag;
+@property (nonatomic) BOOL readableFlag;
 @end
 @interface NSURL (DWAV)
 - (const char *)pathCString;
@@ -95,6 +98,8 @@ static CMTime *dw_asset_dur_slot(id o) {
 @implementation AVURLAsset
 - (void)setDuration:(CMTime)d { *dw_asset_dur_slot(self) = d; }
 - (CMTime)duration { return *dw_asset_dur_slot(self); }
+- (BOOL)isPlayable { return YES; }   // compat: facade reports playable (tier2)
+- (BOOL)readable { return self.readableFlag; }
 - (instancetype)initWithURL:(NSURL *)URL options:(NSDictionary<NSString *, id> *)options {
     self = [super init];
     if (self) {
@@ -102,11 +107,15 @@ static CMTime *dw_asset_dur_slot(id o) {
         self.playableFlag = YES;
         const char *pc = [self.URL pathCString];
         double dur = 0.0;
+        BOOL readable = NO;
         if (pc) {
             NSString *path = [NSString stringWithUTF8String:pc];
             NSData *d = [[NSData alloc] initWithContentsOfFile:path];
+            if (d && d.length > 0) readable = YES;
             dur = dw_media_duration(d);
         }
+        self.playableFlag = readable;
+        self.readableFlag = readable;
         self.duration = dw_make_time(dur);
     }
     return self;
@@ -123,30 +132,208 @@ static CMTime *dw_asset_dur_slot(id o) {
 @end
 @implementation AVPlayerItem
 - (instancetype)init { self = [super init]; if (self) { _status = AVPlayerItemStatusReadyToPlay; } return self; }
-- (instancetype)initWithAsset:(AVURLAsset *)asset { self = [self init]; if (self) _asset = asset; return self; }
+- (instancetype)initWithAsset:(AVURLAsset *)asset {
+    self = [self init];
+    if (self) {
+        _asset = asset;
+        _status = (asset && ![asset readable]) ? AVPlayerItemStatusFailed : AVPlayerItemStatusReadyToPlay;
+    }
+    return self;
+}
 - (instancetype)initWithURL:(NSURL *)URL { return [self initWithAsset:[[AVURLAsset alloc] initWithURL:URL options:nil]]; }
 + (instancetype)playerItemWithURL:(NSURL *)URL { return [[self alloc] initWithURL:URL]; }
 + (instancetype)playerItemWithAsset:(AVURLAsset *)asset { return [[self alloc] initWithAsset:asset]; }
 - (CMTime)duration { return _asset ? _asset.duration : dw_make_time(0); }
+- (BOOL)isPlaybackLikelyToKeepUp { return YES; }
+- (BOOL)isPlaybackBufferEmpty { return NO; }
 @end
 
 @interface AVPlayer ()
 @property (nonatomic) float rate;
 @property (nonatomic, strong) AVPlayerItem *currentItem;
-@property (nonatomic) double currentTime;
+@property (nonatomic) CMTime currentTime;
 @property (nonatomic) AVPlayerStatus status;
 @property (nonatomic) float volume;
 @property (nonatomic) BOOL muted;
 @property (nonatomic) AVPlayerActionAtItemEnd actionAtItemEnd;
 @end
+
+// P3.6: playback state side table — seeks, time observers, item status/error.
+typedef struct AVPlaybackRec {
+    id obj;
+    AVPlayerItem *item;
+    CMTime time;
+    float rate;
+    int ended;
+    AVPlayerActionAtItemEnd action;
+    void *periodicBlock;      // (^)(CMTime) cast to void*
+    CMTime periodicInterval;
+    int hasPeriodic;
+    void *boundaryBlock;      // (^)(void)
+    double boundaryTimes[16];
+    int nBoundary;
+    int token;
+} AVPlaybackRec;
+static AVPlaybackRec gPB[128]; static int gPBN;
+static AVPlaybackRec *pbrec(id o) {
+    for (int i = 0; i < gPBN; i++) if (gPB[i].obj == o) return &gPB[i];
+    if (gPBN < 128) { AVPlaybackRec *r = &gPB[gPBN++]; memset(r, 0, sizeof(*r)); r->obj = o; r->rate = 0; r->action = AVPlayerActionAtItemEndPause; r->token = 100 + gPBN; return r; }
+    return &gPB[0];
+}
+
+/* The generated Stubs.c declares notification constants as weak functions;
+ * define the real NSNotificationName constant here (strong data symbol wins)
+ * so postNotificationName:object:/addObserver:...name: see an NSString. */
+NSNotificationName const AVPlayerItemDidPlayToEndTimeNotification = @"AVPlayerItemDidPlayToEndTimeNotification";
+NSNotificationName const AVPlayerItemTimeJumpedNotification = @"AVPlayerItemTimeJumpedNotification";
+
+static void dw_av_post_item_ended(AVPlayerItem *item) {
+    Class nc = objc_getClass("NSNotificationCenter");
+    if (!nc) return;
+    SEL dc = sel_registerName("defaultCenter");
+    id center = ((id (*)(id, SEL))objc_msgSend)((id)nc, dc);
+    NSString *name = AVPlayerItemDidPlayToEndTimeNotification;
+    if (!name) name = @"AVPlayerItemDidPlayToEndTimeNotification";
+    SEL post = sel_registerName("postNotificationName:object:");
+    ((void (*)(id, SEL, id, id))objc_msgSend)(center, post, name, item);
+}
+
 @implementation AVPlayer
-- (instancetype)init { self = [super init]; if (self) { _rate = 0; _volume = 1.0f; _status = AVPlayerStatusReadyToPlay; _actionAtItemEnd = AVPlayerActionAtItemEndPause; } return self; }
-- (instancetype)initWithPlayerItem:(AVPlayerItem *)item { self = [self init]; if (self) _currentItem = item; return self; }
+- (instancetype)init {
+    self = [super init];
+    if (self) {
+        AVPlaybackRec *r = pbrec(self);
+        r->item = nil;
+        r->time = dw_make_time(0);
+        r->rate = 0;
+        r->ended = 0;
+        r->action = AVPlayerActionAtItemEndPause;
+        _volume = 1.0f;
+        _status = AVPlayerStatusReadyToPlay;
+    }
+    return self;
+}
+- (instancetype)initWithPlayerItem:(AVPlayerItem *)item {
+    self = [self init];
+    if (self) { pbrec(self)->item = item; }
+    return self;
+}
 - (instancetype)initWithURL:(NSURL *)URL { return [self initWithPlayerItem:[[AVPlayerItem alloc] initWithURL:URL]]; }
 + (instancetype)playerWithURL:(NSURL *)URL { return [[self alloc] initWithURL:URL]; }
 + (instancetype)playerWithPlayerItem:(AVPlayerItem *)item { return [[self alloc] initWithPlayerItem:item]; }
-- (void)play { self.rate = 1.0f; }
-- (void)pause { self.rate = 0.0f; }
-- (void)seekToTime:(double)time { self.currentTime = time; }
-- (AVPlayerTimeControlStatus)timeControlStatus { return self.rate > 0 ? AVPlayerTimeControlStatusPlaying : AVPlayerTimeControlStatusPaused; }
+
+- (AVPlayerItem *)currentItem { return pbrec(self)->item; }
+- (void)setCurrentItem:(AVPlayerItem *)item { pbrec(self)->item = item; }
+
+- (float)rate { return pbrec(self)->rate; }
+- (void)setRate:(float)r {
+    AVPlaybackRec *rec = pbrec(self);
+    CMTime dur = rec->item ? [rec->item duration] : dw_make_time(0);
+    double dsec = dw_time_secs(dur);
+    if (r > 0 && dsec > 0 && dw_time_secs(rec->time) >= dsec - 1e-6) {
+        rec->time = dw_make_time(0);    // replay from the start after end
+        rec->ended = 0;
+    }
+    rec->rate = r;
+    if (r > 0) rec->ended = 0;
+}
+- (void)play { [self setRate:1.0f]; }
+- (void)playImmediatelyAtRate:(float)r { [self setRate:r]; }
+- (void)pause { [self setRate:0.0f]; }
+- (AVPlayerTimeControlStatus)timeControlStatus {
+    return pbrec(self)->rate > 0 ? AVPlayerTimeControlStatusPlaying : AVPlayerTimeControlStatusPaused;
+}
+- (AVPlayerStatus)status { return AVPlayerStatusReadyToPlay; }
+
+// ---- time ----
+- (CMTime)currentTime { return pbrec(self)->time; }
+- (void)_dwSetTime:(CMTime)t { pbrec(self)->time = t; }
+- (void)seekToTimeCMTime:(CMTime)time {
+    AVPlaybackRec *rec = pbrec(self);
+    rec->time = time;
+    rec->ended = 0;
+}
+- (void)seekToTime:(CMTime)time toleranceBefore:(CMTime)b toleranceAfter:(CMTime)a {
+    (void)b; (void)a; [self seekToTimeCMTime:time];
+}
+- (void)seekToTime:(CMTime)time completionHandler:(void (^)(BOOL))handler {
+    [self seekToTimeCMTime:time];
+    if (handler) handler(YES);
+}
+
+// ---- advance simulated playback (used by tests and by time observers) ----
+- (void)_dwAdvanceBy:(double)seconds {
+    AVPlaybackRec *rec = pbrec(self);
+    if (rec->rate <= 0) return;
+    double now = dw_time_secs(rec->time) + seconds * rec->rate;
+    CMTime dur = rec->item ? [rec->item duration] : dw_make_time(0);
+    double dsec = dw_time_secs(dur);
+    int hitEnd = 0;
+    if (dsec > 0 && now >= dsec) { now = dsec; hitEnd = 1; }
+    rec->time = dw_make_time(now);
+    // periodic observers
+    if (rec->hasPeriodic && rec->periodicBlock) {
+        void (^blk)(CMTime) = (__bridge void (^)(CMTime))rec->periodicBlock;
+        blk(rec->time);
+    }
+    if (hitEnd) {
+        double prev = now - seconds * rec->rate;
+        // boundary observers: fire when a threshold is crossed
+        if (rec->boundaryBlock) {
+            void (^blk)(void) = (__bridge void (^)(void))rec->boundaryBlock;
+            for (int i = rec->nBoundary - 1; i >= 0; i--) {
+                double bt = rec->boundaryTimes[i];
+                if (prev < bt && now >= bt) { if (getenv("DW_AV_DEBUG")) fprintf(stderr, "[av] boundary hit\n"); blk(); break; }
+            }
+        }
+        if (!rec->ended) {
+            rec->ended = 1;
+            if (rec->action == AVPlayerActionAtItemEndPause) rec->rate = 0;
+            dw_av_post_item_ended(rec->item);
+        }
+    }
+}
+
+// ---- observers ----
+- (id)addPeriodicTimeObserverForInterval:(CMTime)interval queue:(id)queue usingBlock:(void (^)(CMTime))block {
+    (void)queue;
+    AVPlaybackRec *rec = pbrec(self);
+    rec->hasPeriodic = 1;
+    rec->periodicBlock = (__bridge void *)block;   // caller owns the block for the player's lifetime
+    rec->periodicInterval = interval;
+    return [NSNumber numberWithInt:rec->token];
+}
+- (id)addBoundaryTimeObserverForTimes:(NSArray *)times queue:(id)queue usingBlock:(void (^)(void))block {
+    (void)queue;
+    AVPlaybackRec *rec = pbrec(self);
+    rec->nBoundary = 0;
+    // NOTE: do not send objectAtIndex: to the array here — the Foundation
+    // ObjC bridge resolves it to a stale selector; the array has a fast
+    // enumeration helper `objectAt:`.  Use `for (id o in times)` instead.
+    for (id o in times) {
+        if (rec->nBoundary >= 16) break;
+        if ([o isKindOfClass:[NSNumber class]]) rec->boundaryTimes[rec->nBoundary++] = [(NSNumber *)o doubleValue];
+    }
+    rec->boundaryBlock = (__bridge void *)block;
+    return [NSNumber numberWithInt:rec->token + 1];
+}
+- (void)removeTimeObserver:(id)observer {
+    (void)observer;
+    AVPlaybackRec *rec = pbrec(self);
+    if (rec->periodicBlock == rec->boundaryBlock) { rec->hasPeriodic = 0; rec->periodicBlock = NULL; rec->boundaryBlock = NULL; }
+}
+- (void)replaceCurrentItemWithPlayerItem:(AVPlayerItem *)item {
+    AVPlaybackRec *rec = pbrec(self);
+    rec->item = item;
+    rec->time = dw_make_time(0);
+    rec->ended = 0;
+}
+- (void)setActionAtItemEnd:(AVPlayerActionAtItemEnd)a { pbrec(self)->action = a; }
+- (AVPlayerActionAtItemEnd)actionAtItemEnd { return pbrec(self)->action; }
+@end
+
+// ---- AVQueuePlayer -------------------------------------------------------
+@implementation AVQueuePlayer
++ (instancetype)queuePlayerWithItems:(NSArray *)items { (void)items; return [[self alloc] init]; }
+- (instancetype)initWithItems:(NSArray *)items { (void)items; return [super init]; }
 @end

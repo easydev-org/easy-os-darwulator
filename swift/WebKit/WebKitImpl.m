@@ -139,18 +139,58 @@ static void dw_set_title_from_html(WVRec *r, NSString *h) {
     r->loading = NO;
     r->progress = 1.0;
 }
+// Strip tags from HTML to approximate document.body.textContent.
+static void dw_strip_tags(const char *h, char *out, size_t cap) {
+    size_t o = 0;
+    int inTag = 0;
+    for (const char *p = h; *p && o + 1 < cap; p++) {
+        if (*p == '<') { inTag = 1; continue; }
+        if (*p == '>') { inTag = 0; continue; }
+        if (!inTag && *p != '\n' && *p != '\r' && *p != '\t') out[o++] = *p;
+    }
+    out[o] = 0;
+}
+
 - (void)evaluateJavaScript:(NSString *)script completionHandler:(void (^)(id, NSError *))handler {
     if (!handler) return;
     duk_context *ctx = duk_create_heap_default();
     if (!ctx) { handler(nil, nil); return; }
-    // Expose a minimal DOM: document.title / document.body.innerHTML / document.documentElement.outerHTML
+    // Expose a DOM: document.title / document.body.innerHTML/ textContent /
+    // document.documentElement.outerHTML / document.getElementById (by id or
+    // name) with innerHTML/textContent/value attributes read from the HTML.
     NSString *title = wvrec(self)->title ?: @"";
     NSString *html = wvrec(self)->html ?: @"";
+    char *text = (char *)malloc([html length] + 8);
+    dw_strip_tags([html UTF8String] ?: "", text, [html length] + 8);
     duk_push_string(ctx, [title UTF8String]);
     duk_put_global_string(ctx, "__dw_title");
     duk_push_string(ctx, [html UTF8String]);
     duk_put_global_string(ctx, "__dw_html");
-    duk_eval_string(ctx, "var document = { title: __dw_title, body: { innerHTML: __dw_html }, documentElement: { outerHTML: __dw_html } };");
+    duk_push_string(ctx, text);
+    duk_put_global_string(ctx, "__dw_text");
+    free(text);
+    duk_eval_string(ctx,
+        "var __dw_doc = { title: __dw_title, body: { innerHTML: __dw_html, textContent: __dw_text, innerText: __dw_text, style: {} }, documentElement: { outerHTML: __dw_html, innerHTML: __dw_html }, readyState: 'complete', cookie: '', URL: 'about:blank' };"
+        "function __dw_find(id) {"
+        "  var h = __dw_doc.body.innerHTML;"
+        "  var keys = ['id', 'name'];"
+        "  for (var ki = 0; ki < keys.length; ki++) {"
+        "    var needle = keys[ki] + '=';"
+        "    var pos = 0;"
+        "    while (true) {"
+        "      var p = h.indexOf(needle, pos); if (p < 0) break;"
+        "      var q = p + needle.length; var ch = h.charAt(q);"
+        "      if (ch === '\"' || ch === \"'\") { var v = h.substring(q + 1, h.indexOf(ch, q + 1)); if (v === id) {"
+        "        var s = h.indexOf('>', p); var e = h.indexOf('<', s + 1); if (s < 0) return null; if (e < 0) e = h.length;"
+        "        var inner = h.substring(s + 1, e);"
+        "        return { id: id, innerHTML: inner, innerText: inner, textContent: inner, value: inner, style: {} };"
+        "      } }"
+        "      pos = q;"
+        "    }"
+        "  }"
+        "  return null;"
+        "}"
+        "var document = { get title() { return __dw_doc.title; }, get body() { return __dw_doc.body; }, get documentElement() { return __dw_doc.documentElement; }, get readyState() { return 'complete'; }, getElementById: __dw_find, querySelector: function(sel) { return __dw_find(sel.replace('#', '').replace('.', '')); }, addEventListener: function() {}, cookie: '', URL: 'about:blank' };");
     duk_pop(ctx);
     duk_eval_string(ctx, script ? [script UTF8String] : "");
     const char *res = duk_safe_to_string(ctx, -1);

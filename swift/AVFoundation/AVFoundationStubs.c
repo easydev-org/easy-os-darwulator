@@ -1794,7 +1794,6 @@ __attribute__((weak)) void AVPlayerInterstitialEventNoCue(void) {}
 __attribute__((weak)) void AVPlayerInterstitialPlayerDidChangeNotification(void) {}
 __attribute__((weak)) void AVPlayerItemAudibleDRMInfoGroupID(void) {}
 __attribute__((weak)) void AVPlayerItemBecameCurrentNotification(void) {}
-__attribute__((weak)) void AVPlayerItemDidPlayToEndTimeNotification(void) {}
 __attribute__((weak)) void AVPlayerItemFailedToPlayToEndTimeErrorKey(void) {}
 __attribute__((weak)) void AVPlayerItemFailedToPlayToEndTimeNotification(void) {}
 __attribute__((weak)) void AVPlayerItemGaplessInfoDurationInFramesKey(void) {}

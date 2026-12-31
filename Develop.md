@@ -969,3 +969,53 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - 门禁：`tests/modern/imaging` 期望改为
   `webp=encode=ok=1 magic=1 vib=1 bytes=N roundtrip=4x2`、`heic=encode=ok=1
   bytes=N ftyp=1 png=0`（bytes 归一化），3 次 PASS。
+
+## P3.6 AVFoundation 播放时间线 + WebKit DOM（切片）
+
+- `swift/AVFoundation/AVFoundationImpl.m`（单独编链：clang -fobjc-arc 编译 +
+  ld64.lld 链 `AVFoundationImpl.o AVFoundationShim.o AVFoundationStubs.o`，
+  产物同步到 `swift/AVFoundation/`、`tests/tier2/`、`tests/swiftlibs/` 等）：
+  - `AVPlaybackRec` 侧表按 `AVPlayer` 存 item/CMTime time/rate/ended/action/
+    periodic block+interval/boundary block+times/token。`-currentTime` 改成
+    真正的 `CMTime` 方法（以前是 `double` 属性）；`setRate:` 在结尾后重新
+    播放时把时间归零；`seekToTime:` 及 tolerance/完成回调变体；`play`/
+    `pause`/`playImmediatelyAtRate:`/`replaceCurrentItemWithPlayerItem:`/
+    `actionAtItemEnd`。`AVQueuePlayer`（`queuePlayerWithItems:`/`initWithItems:`）。
+  - `-_dwAdvanceBy:`（非 Apple API，测试与观察者驱动用）：按
+    `seconds*rate` 推进时间，先调 periodic block，再在跨过 boundary 阈值时
+    调 boundary block；到达 item 时长时 `AVPlayerActionAtItemEndPause` →
+    rate=0、标记 ended、用 NSNotificationCenter（objc_msgSend 动态查找
+    defaultCenter/postNotificationName:object:）发
+    `AVPlayerItemDidPlayToEndTimeNotification`（object=item）。
+  - **通知常量**：`AVFoundationStubs.c` 生成的常量是 weak **函数**桩，
+    直接把 `AVPlayerItemDidPlayToEndTimeNotification` 当对象用会崩；在
+    Impl.m 里定义真正的
+    `NSNotificationName const AVPlayerItemDidPlayToEndTimeNotification = @"…"`
+    （并在 Stubs.c 删除对应的 weak 函数桩）。用 `NSNotificationCenter`
+    的 selector 观察者（`addObserver:selector:name:object:`）验证收到。
+  - 不可读文件：`AVURLAsset` 读文件失败时 `readable=NO`；`AVPlayerItem`
+    的 `status` 为 `AVPlayerItemStatusFailed`(2)，否则 ReadyToPlay(1)。
+    **`isPlayable` 必须保持 YES**（tier2 avfoundation 断言 `playable=1`）。
+  - `AVFoundationShim.c` 追加 CoreMedia C 助手：`CMTimeMake`、
+    `CMTimeMakeWithSeconds`、`CMTimeGetSeconds`、`CMTimeCompare`、
+    `CMTimeIsValid`（运行库没有 CoreMedia dylib，客户端链接 CMTimeMake
+    由 libAVFoundation 解析；**不要 include CMTime.h 再重复定义**，签名用
+    局部 `DWCMTime` 与 `int64_t/int32_t/uint32_t/int64_t` 对应）。
+  - **踩坑**：Foundation 的 `NSMutableArray` 在 ObjC 侧没有可用的
+    `objectAtIndex:`（objc_method lookup 返回 0x10 → SIGSEGV 在 0x10）；
+    ObjC 代码用 `for (id o in array)` 快速枚举，或调用 `objectAt:`/`atIndexedSubscript:` 的桥接层。边界观察者
+    最初用 `[times objectAtIndex:i]` 导致探针崩，改 `for (id o in times)` 后正常。
+- `swift/WebKit/WebKitImpl.m`（`evaluateJavaScript:`，重编需链
+  `WebKitImpl.o WebKitShim.o WebKitStubs.o WebKit_duktape.o`）：
+  - 注入 Duktape 的 DOM：`document.title`、`document.body.innerHTML`、
+    `body.textContent`/`innerText`（C 侧 `dw_strip_tags` 去标签）、
+    `documentElement.outerHTML`、`readyState`；`getElementById(id)` /
+    `querySelector` 用纯 JS 扫描 `id="…"`/`name="…"`（不用 Proxy），返回
+    `{id, innerHTML, innerText, textContent, value}`。
+- 门禁：`tests/modern/media/{probe.m,run.sh}`（`MODERN_MEDIA_PASS`，加入
+  run_all 共 108 项）：2 秒 WAV → 播放/时间推进/periodic 观察者/seek 完成/
+  boundary 观察者/到结尾暂停+通知/缺失文件 status=2；WKWebView 加载 HTML 后
+  JS 读 `title`、`getElementById('msg').innerHTML`、`body.textContent`、
+  `getElementById('n1')`。
+- 回归：run_all 108/108、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

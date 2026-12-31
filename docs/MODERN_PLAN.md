@@ -675,6 +675,50 @@ new gate `tests/modern/coredata/run.sh` → `MODERN_COREDATA_PASS` (run_all 107)
   `tests/tier2` coredata client (insert/fetch/delete + JSON/SQLite file
   round trip) still passes (`persisted name=Carol age=41`).
 
+**Status (done, P3.6 slice — AVFoundation playback timeline + WebKit DOM)**:
+new gate `tests/modern/media/run.sh` → `MODERN_MEDIA_PASS` (run_all 108):
+- `swift/AVFoundation/AVFoundationImpl.m`:
+  - `AVPlayer` state moved to a side table (`AVPlaybackRec`): `rate`
+    (setting a positive rate after the end restarts from 0), `currentTime`
+    as a `CMTime` (real `-currentTime` replaces the old `double` property),
+    `seekToTime:` / `seekToTime:toleranceBefore:toleranceAfter:` /
+    `seekToTime:completionHandler:`, `playImmediatelyAtRate:`,
+    `replaceCurrentItemWithPlayerItem:`, `actionAtItemEnd`.
+  - `addPeriodicTimeObserverForInterval:queue:usingBlock:` and
+    `addBoundaryTimeObserverForTimes:queue:usingBlock:` (block observers),
+    `removeTimeObserver:`; a driving method `-_dwAdvanceBy:` advances the
+    simulated clock by `seconds * rate`, fires the periodic block, fires
+    boundary blocks when a threshold is crossed, and on reaching the item
+    duration pauses (`AVPlayerActionAtItemEndPause` → rate 0) and posts
+    `AVPlayerItemDidPlayToEndTimeNotification` with the item as object; an
+    explicit `AVPlayerItemDidPlayToEndTimeNotification` NSString constant is
+    defined here (the generated Stubs.c had a weak function stub).
+  - `AVURLAsset`: readability probe (`readable`); `AVPlayerItem.status` is
+    `AVPlayerItemStatusFailed` (2) for a missing file and ReadyToPlay (1)
+    otherwise.  `AVURLAsset.isPlayable` stays YES (tier2 compat).
+  - `AVQueuePlayer` (`queuePlayerWithItems:`, `initWithItems:`) added.
+- `swift/AVFoundation/AVFoundationShim.c`: CoreMedia `CMTime` C helpers
+  (`CMTimeMake`, `CMTimeMakeWithSeconds`, `CMTimeGetSeconds`, `CMTimeCompare`,
+  `CMTimeIsValid`) — the runtime has no CoreMedia dylib, so clients that link
+  `CMTimeMake` resolve from libAVFoundation.
+- `swift/WebKit/WebKitImpl.m` (`evaluateJavaScript:`): the DOM injected into
+  Duktape is now real: `document.title`, `document.body.innerHTML` /
+  `textContent` / `innerText` (tags stripped from the HTML),
+  `document.documentElement.outerHTML`, `document.readyState`, and
+  `document.getElementById(id)` / `querySelector` find the element by
+  `id="…"` or `name="…"` and return `{id, innerHTML, innerText, textContent,
+  value}` (plain JS helpers instead of a Proxy — no trap support needed).
+- Probe (`tests/modern/media/probe.m`): writes a 2 s WAV, then
+  `media=asset=1 item=1 player=1 playable=1`, `duration=2.00 status=1`,
+  `play=rate=1 tcs=2`, `advance=periodic=1 t=0.5`, `advance2=periodic=2
+  t=1.5`, `seek=time=0.5 done=1`, `end=rate=0 tcs=0 ended=1 boundary=1
+  notify=1`, `missing=asset=1 status=2`, `webkit=title=DOM Page`,
+  `dom=DOM Page|Hello DOM text=has-text`, `dom2=byid=Para text`.
+- Gotcha (cost a crash): Foundation's `NSMutableArray` has no working ObjC
+  `objectAtIndex:` (lookup returned 0x10 → SIGSEGV); in ObjC code enumerate
+  with `for (id o in array)` or use `objectAt:`.  The boundary observer used
+  `objectAtIndex:` and crashed the probe until switched to fast enumeration.
+
 ---
 
 ## Gates and sequencing
