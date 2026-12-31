@@ -1080,6 +1080,17 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   w=82`, `run=count=5 g0=true pos=true adv=true tw=82 asc=29 range=5`,
   `caret=idx=true count=6`, `typeids=true`; imaging `nsimg=tiff=true rt=1
   4x4`.
+- **CTParagraphStyle specifiers (done, P2.1 slice)**: `CTParagraphStyleCreate`
+  now decodes the real CoreText specifier raw values (0 alignment, 1
+  firstLineHeadIndent, 2 headIndent, 3 tailIndent, 5 defaultTabInterval,
+  6 lineBreakMode, 7 lineHeightMultiple, 8 maximumLineHeight,
+  9 minimumLineHeight, 10 lineSpacing, 11 paragraphSpacing,
+  12 paragraphSpacingBefore, 13 baseWritingDirection) instead of the old
+  off-by-one mapping; `CTParagraphStyle` gains `paragraphSpacingBefore`,
+  `lineHeightMultiple`, `defaultTabInterval`, `baseWritingDirection` and
+  `copyStyle()`; `CTParagraphStyleCreateCopy` is implemented (stub removed).
+  Probe (`tests/modern/coretext`): `para=align=2 indent=12 break=4 mult=1.5
+  min=20 max=40 psp=6 psb=3 copy=true`.
 - **NSImage completeness (done, P2.1 slice)**: `lockFocus`/`unlockFocus` render
   into a fresh `CGContext` exposed through `NSGraphicsContext.current()` and
   turn the raster buffer into `cgImage` on unlock; `representations`,
@@ -1243,7 +1254,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 3 | P1.1 shell/dialogs/tray | P0 | `tests/modern/shell` | DONE slice (`tests/modern/shell`, `tests/modern/window`, `tests/modern/dpi`) |
 | 4 | P1.2 DPI/monitors | P1.1 | `tests/modern/dpi` | DONE slice (`tests/modern/dpi`, CGDisplay* table, backingScaleFactor) |
 | 5 | P1.3 input/IME/hotkeys | P0 | `tests/modern/input` | DONE slice (`tests/modern/input`, global hotkeys via CGEventTap) |
-| 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART (CG raster/CTFont/CGFont/ImageIO PNG/JPEG/BMP/GIF/WebP/HEIC, PDF 1.4 write+read (+ version/encrypted/rotation info) + CGContextDrawPDFPage content-stream replay, PDFKit PDFDocument/PDFPage (pageCount/bounds/draw/thumbnail), CGPath.applyWithBlock + rect/ellipse/roundedRect initializers, CTLine truncation/justification/ranges + CTFrame info + CTRun/CTTypesetter/caret, NSImage TIFF/lockFocus/representations, ImageIO source properties + thumbnails + destination quality/AddImageFromSource/CopyImageSource, NSBitmapImageRep TIFF/JPEG — gates `modern/imaging`, `modern/coretext`, `modern/pdf`) |
+| 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART (CG raster/CTFont/CGFont/ImageIO PNG/JPEG/BMP/GIF/WebP/HEIC, PDF 1.4 write+read (+ version/encrypted/rotation info) + CGContextDrawPDFPage content-stream replay, PDFKit PDFDocument/PDFPage (pageCount/bounds/draw/thumbnail), CGPath.applyWithBlock + rect/ellipse/roundedRect initializers, CTLine truncation/justification/ranges + CTFrame info + CTRun/CTTypesetter/caret + CTParagraphStyle specifiers, NSImage TIFF/lockFocus/representations, ImageIO source properties + thumbnails + destination quality/AddImageFromSource/CopyImageSource, NSBitmapImageRep TIFF/JPEG — gates `modern/imaging`, `modern/coretext`, `modern/pdf`) |
 | 7 | P2.2 SwiftUI depth | P1.0 | `tests/ui` + `swiftui_vm` | PART (`modern/swiftui`: help/accessibilityElement/popoverCore/containerRelativeFrame(length:)/contentTransition/geometryGroup/overlay(ShapeStyle); remaining style/Animation surface) |
 | 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART (`modern/metal`: MSL interpreter for vertex-struct shaders (varyings/uniforms/textures/if/discard), real GLES3 3D backend via EGL surfaceless + Mesa llvmpipe (MVP matrix, depth test, texture sampling, FBO readback into MTLTexture), `useGLBackend` pipelines routed through GLES3 from the Metal command path (MSL→GLSL conversion, uniform/texture mapping, readback; identical to software), real GLES3.1 compute via `MTLComputePipelineDescriptor.useGLBackend` (SSBO + `glMapBufferRange` readback), GL indexed (`glDrawElements`) and instanced (`glDrawArraysInstanced`, `instance_id` → `gl_InstanceID`) draws, GL sampler state (nearest/linear, repeat/mirror/clamp, mipmap generation) wired from `MTLSamplerDescriptor`, GL blend/cull/depth-compare state with cross-draw persistent colour+depth targets (additive blend, back/front culling, multi-draw depth test), GL multiple render targets (`dwGLRender3DMRT`, up to 4 colour attachments), GL stencil test (`dwGLRender3DStencil`: mask pass + colour pass with `GL_EQUAL`), MTLDevice/MTLBuffer/MTLTexture/pipelines/compute/blit, Vulkan command recorder; CVDisplayLink, CGContext CTM, CALayer transform/mask/hitTest — `modern/corevideo`, `modern/quartzcore`; real-GPU Vulkan render still software/llvmpipe) |
 | 9 | P3.1 net/TLS/XPC | P0 | `tests/modern/net` | PART (`modern/net`: CFHTTPMessage + HTTPS with DW_TLS_CAINFO + hostname verify; `modern/xpc`: NSXPCConnection/Listener/Interface; `modern/crypto`: OpenSSL SecTrust chain) |

@@ -125,6 +125,19 @@ struct CoreTextProbe {
         CTLineEnumerateCaretOffsets(line3) { _, _, _, stop in caret += 1; if caret > 100 { stop.pointee = true } }
         print("caret=idx=\(idx3 > 0) count=\(caret)")
         print("typeids=\(CTFrameGetTypeID() != 0 && CTLineGetTypeID() != 0 && CTRunGetTypeID() != 0 && CTTypesetterGetTypeID() != 0)")
+        // ---- P2.1: CTParagraphStyle settings (specifier raw values) ----
+        let pst = CTParagraphStyleCreate([
+            CTParagraphStyleSetting(spec: 0, value: 2),      // alignment center
+            CTParagraphStyleSetting(spec: 1, value: 12),     // firstLineHeadIndent
+            CTParagraphStyleSetting(spec: 6, value: 4),      // lineBreakMode truncatingTail
+            CTParagraphStyleSetting(spec: 7, value: 1.5),    // lineHeightMultiple
+            CTParagraphStyleSetting(spec: 8, value: 40),     // max line height
+            CTParagraphStyleSetting(spec: 9, value: 20),     // min line height
+            CTParagraphStyleSetting(spec: 11, value: 6),     // paragraphSpacing
+            CTParagraphStyleSetting(spec: 12, value: 3),     // paragraphSpacingBefore
+        ], 8)
+        let pstCopy = CTParagraphStyleCreateCopy(pst)
+        print("para=align=\(pst.alignment.rawValue) indent=\(Int(pst.firstLineHeadIndent)) break=\(pst.lineBreakMode) mult=\(pst.lineHeightMultiple) min=\(Int(pst.minimumLineHeight)) max=\(Int(pst.maximumLineHeight)) psp=\(Int(pst.paragraphSpacing)) psb=\(Int(pst.paragraphSpacingBefore)) copy=\(pstCopy.alignment.rawValue == pst.alignment.rawValue && pstCopy.lineBreakMode == pst.lineBreakMode)")
         print("CORETEXT_PROBE_DONE")
     }
 }

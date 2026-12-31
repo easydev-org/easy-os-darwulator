@@ -26,6 +26,7 @@ typesetter=n=5 glyphs=5 w=82
 run=count=5 g0=true pos=true adv=true tw=82 asc=29 range=5
 caret=idx=true count=6
 typeids=true
+para=align=2 indent=12 break=4 mult=1.5 min=20 max=40 psp=6 psb=3 copy=true
 CORETEXT_PROBE_DONE
 EXP
 )"

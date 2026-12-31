@@ -199,7 +199,6 @@ public enum CTLineTruncationType: Int, Hashable {
 public class CTMutableFontCollection: NSObject {
     public override init() { super.init() }
 }
-public func CTParagraphStyleCreateCopy(_ paragraphStyle: CTParagraphStyle) -> CTParagraphStyle { fatalError() }
 public func CTParagraphStyleGetValueForSpecifier(_ paragraphStyle: CTParagraphStyle, _ spec: CTParagraphStyleSpecifier, _ valueBufferSize: Int, _ valueBuffer: UnsafeMutableRawPointer) -> Bool { fatalError() }
 public enum CTParagraphStyleSpecifier: Int, Hashable {
     case alignment

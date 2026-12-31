@@ -1973,3 +1973,20 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   → `MODERN_IMAGING_PASS` 3 次；`tests/ui/run_p9.sh` 仍 PASS。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 CoreText：CTParagraphStyle 规格符（真实 raw value）
+
+- `swift/CoreText/CoreText.swift`：`CTParagraphStyle` 增加
+  `paragraphSpacingBefore`、`lineHeightMultiple`、`defaultTabInterval`、
+  `baseWritingDirection` 与 `copyStyle()`；`CTParagraphStyleCreate` 按
+  CTParagraphStyle.h 的真实枚举值解码（0 alignment、1 firstLineHeadIndent、
+  2 headIndent、3 tailIndent、4 tabStops（忽略）、5 defaultTabInterval、
+  6 lineBreakMode、7 lineHeightMultiple、8 maximumLineHeight、
+  9 minimumLineHeight、10 lineSpacing、11 paragraphSpacing、
+  12 paragraphSpacingBefore、13 baseWritingDirection）。**坑**：旧实现把
+  spec 1..6 当成 lineSpacing/paragraphSpacing/...，与真实枚举错位。
+- `swift/CoreText/CoreTextSurfaceP31.swift`：删除 `CTParagraphStyleCreateCopy`
+  的 fatalError 桩（实现放在 CoreText.swift）。
+- 门禁：`tests/modern/coretext` 新增 `para=align=2 indent=12 break=4
+  mult=1.5 min=20 max=40 psp=6 psb=3 copy=true` → `MODERN_CORETEXT_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

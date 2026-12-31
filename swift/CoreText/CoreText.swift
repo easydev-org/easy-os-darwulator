@@ -425,17 +425,32 @@ public final class CTParagraphStyle: NSObject {
     public var alignment: CTTextAlignment = .natural
     public var lineSpacing: CGFloat = 0
     public var paragraphSpacing: CGFloat = 0
+    public var paragraphSpacingBefore: CGFloat = 0
     public var firstLineHeadIndent: CGFloat = 0
     public var headIndent: CGFloat = 0
     public var tailIndent: CGFloat = 0
     public var lineBreakMode: Int = 0 // 0 word wrap, 1 char wrap, 2 truncate tail
+    public var lineHeightMultiple: CGFloat = 0
     public var minimumLineHeight: CGFloat = 0
     public var maximumLineHeight: CGFloat = 0
+    public var defaultTabInterval: CGFloat = 0
+    public var baseWritingDirection: Int = 0 // 0 natural, 1 LTR, 2 RTL
     public override init() { super.init() }
     public init(alignment: CTTextAlignment, lineSpacing: CGFloat = 0) {
         self.alignment = alignment
         self.lineSpacing = lineSpacing
         super.init()
+    }
+    /// Copy with the same settings (CTParagraphStyleCreateCopy).
+    public func copyStyle() -> CTParagraphStyle {
+        let c = CTParagraphStyle()
+        c.alignment = alignment; c.lineSpacing = lineSpacing
+        c.paragraphSpacing = paragraphSpacing; c.paragraphSpacingBefore = paragraphSpacingBefore
+        c.firstLineHeadIndent = firstLineHeadIndent; c.headIndent = headIndent; c.tailIndent = tailIndent
+        c.lineBreakMode = lineBreakMode; c.lineHeightMultiple = lineHeightMultiple
+        c.minimumLineHeight = minimumLineHeight; c.maximumLineHeight = maximumLineHeight
+        c.defaultTabInterval = defaultTabInterval; c.baseWritingDirection = baseWritingDirection
+        return c
     }
 }
 
@@ -447,14 +462,22 @@ public struct CTParagraphStyleSetting {
 public func CTParagraphStyleCreate(_ settings: [CTParagraphStyleSetting], _ count: Int) -> CTParagraphStyle {
     let s = CTParagraphStyle()
     for st in settings.prefix(count) {
+        // CTParagraphStyleSpecifier raw values (CTParagraphStyle.h)
         switch st.spec {
         case 0: s.alignment = CTTextAlignment(rawValue: Int32(st.value))
-        case 1: s.lineSpacing = st.value
-        case 2: s.paragraphSpacing = st.value
-        case 3: s.firstLineHeadIndent = st.value
-        case 4: s.headIndent = st.value
-        case 5: s.tailIndent = st.value
+        case 1: s.firstLineHeadIndent = st.value
+        case 2: s.headIndent = st.value
+        case 3: s.tailIndent = st.value
+        case 4: break // tab stops
+        case 5: s.defaultTabInterval = st.value
         case 6: s.lineBreakMode = Int(st.value)
+        case 7: s.lineHeightMultiple = st.value
+        case 8: s.maximumLineHeight = st.value
+        case 9: s.minimumLineHeight = st.value
+        case 10: s.lineSpacing = st.value
+        case 11: s.paragraphSpacing = st.value
+        case 12: s.paragraphSpacingBefore = st.value
+        case 13: s.baseWritingDirection = Int(st.value)
         default: break
         }
     }
@@ -1029,4 +1052,9 @@ public func CTTypesetterSuggestClusterBreak(_ typesetter: CTTypesetter, _ startI
 }
 public func CTTypesetterSuggestClusterBreakWithOffset(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double, _ offset: Double) -> CFIndex {
     return CTTypesetterSuggestLineBreak(typesetter, startIndex, width)
+}
+
+
+public func CTParagraphStyleCreateCopy(_ paragraphStyle: CTParagraphStyle) -> CTParagraphStyle {
+    return paragraphStyle.copyStyle()
 }
