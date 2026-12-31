@@ -1046,6 +1046,18 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   passthrough=1`, `session=created=1 preset=1 status=1`, `types=8 hasMpeg4=1
   hasQTMovie=1`, `compat=1`, `export=finished=1 status=3 progress=1.0
   size=2048`, `cancel=status=5`, `fail=done=1 status=4`.
+- **WKWebView snapshot + PDF (done, P3.6 slice)**: `WebKitImpl.m` adds
+  `WKSnapshotConfiguration` (rect/snapshotWidth/afterScreenUpdates) and
+  `WKPDFConfiguration` (rect/allowTransparentBackground); `takeSnapshotWithConfiguration:`
+  renders the page's background (`<body bgcolor="#rrggbb">`), plus a title bar
+  when `<title>` exists, into an RGBA bitmap wrapped in an `NSImage` sized by
+  the config rect / snapshotWidth; `createPDFWithConfiguration:` writes a
+  real PDF 1.4 via `CGPDFContextCreateWithURL` (CFURL built with
+  `CFURLCreateWithFileSystemPath` — the ObjC `NSURL` path lookup is not used by
+  the PDF writer), fills the page with the body background and strokes a
+  border, reads the file back as `NSData` and removes it.  Probe:
+  `snapshot=1 size=64x32 ok=1`, `pdf=ok=1 len=N magic=1` (PDF length
+  normalised in run.sh).
 - **WKWebView navigation + delegate + user scripts/messages (done, P3.6
   slice)**: new gate `tests/modern/webkit/run.sh` → `MODERN_WEBKIT_PASS`
   (run_all 111): `swift/WebKit/WebKitImpl.m` adds `WKBackForwardList`/
@@ -1099,7 +1111,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
 | 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART (`modern/fs`, `modern/sys`: FSEvents, session trash/xattr, search paths, NSUserDefaults, .strings) |
 | 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART (`modern/sys`: app container, launchd/plist, localization) |
-| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer, AVAssetExportSession, WKWebView DOM+JS + navigation history/delegate/user scripts/messages, MLModel JSON linear/MLP/classifier prediction + modelDescription, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency computed from image pixels, CoreImage pixel filters; remaining: native neural detectors (OCR/face), WebKit layout/rendering, real media codecs) |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer, AVAssetExportSession, WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF, MLModel JSON linear/MLP/classifier prediction + modelDescription, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency computed from image pixels, CoreImage pixel filters; remaining: native neural detectors (OCR/face), WebKit layout/rendering, real media codecs) |
 
 **Global acceptance for every stream**
 1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate

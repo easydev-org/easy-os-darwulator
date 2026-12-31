@@ -1655,3 +1655,32 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `thumb=1 1x1` → `MODERN_IMAGEIO_PASS` / `MODERN_IMAGING_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 WebKit：WKWebView 快照与 PDF（布局/渲染切片）
+
+- `swift/WebKit/WebKitImpl.m`：
+  - `WKSnapshotConfiguration`（rect/snapshotWidth/afterScreenUpdates，side table
+    `SnapCfgRec`）与 `WKPDFConfiguration`（rect/allowTransparentBackground，
+    `PDFCfgRec`）。
+  - `takeSnapshotWithConfiguration:completionHandler:`：输出尺寸取 config.rect
+    或 320×240；`snapshotWidth` 等比缩放；背景色来自 `<body bgcolor="#rrggbb">`
+    （`dw_body_bg` 解析 6 位十六进制）；有 `<title>` 时顶部画一条 1/6 高度的
+    标题栏；像素经 `_dwCGImageCreateRGBA` 生成 CGImage，再 `NSImage
+    initWithCGImage:size:`；回调 `(img, nil)`。
+  - `createPDFWithConfiguration:completionHandler:`：`CGPDFContextCreateWithURL`
+    写临时文件 `$TMPDIR/dw_webkit_<ptr>.pdf`（页面框取 config.rect 或
+    320×240），`CGPDFContextBeginPage` → 背景填充 + 标题边框 → `EndPage` →
+    `Close`，用 `NSData dataWithContentsOfFile:` 读回后删除临时文件。
+  - **坑**：`CGPDFContextCreateWithURL` 的 Swift 实现用
+    `CFURLCopyFileSystemPath(url, 0)` 取路径，而 ObjC `NSURL fileURLWithPath:`
+    对象在这里取不到路径（ctx=nil）→ 改用
+    `CFStringCreateWithCString` + `CFURLCreateWithFileSystemPath` 构造 CFURL
+    （`tests/modern/pdf` 探针也是这么做的）。
+  - **坑**：ObjC 里 `_dwCGImageCreateRGBA` 的返回值声明为 `CGImageRef`（不是
+    `void *`），否则 `initWithCGImage:` 的 `__bridge` 转换报 incompatible types；
+    `snprintf("%p", (__bridge void *)self)` 需要桥接转换。
+  - 编译链接：`WebKitImpl.m` 需要 `-framework AppKit`（NSImage）。
+- 门禁：`tests/modern/webkit` 新增 `snapshot=1 size=64x32 ok=1`、
+  `pdf=ok=1 len=N magic=1`（run.sh 归一化 PDF 字节数）→ `MODERN_WEBKIT_PASS`
+  3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
