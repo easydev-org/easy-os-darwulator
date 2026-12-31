@@ -335,6 +335,24 @@ two new `modern/imaging` lines:
   - Self-golden updates: `tests/ui/run_p273.sh` `ops=273 → 282` (the new
     modifier nodes emit real draw ops), `tests/ui/run_p273e.sh` `events=75 →
     74` (coordinateSpace no longer lands in the eventModifiers bucket).
+  - **Private/internal modifiers + `menu` (slice 4)**: the previously unhandled
+    `_Mod` names now have `_drawP19Modifier` cases that record stats and draw
+    the child: `_statusBarHidden`/`_statusBar` (`stats.statusBarHiddenCount`),
+    `_safeAreaInsets` (`safeAreaInsetModifiers`), `_tightPadding`
+    (`tightPaddingCount`), `_automaticPadding`/`_ignoresAutomaticPadding`
+    (`automaticPaddingCount`/`automaticPaddingIgnored`), `_listLinkedGroup`
+    (`listLinkedGroups`), `_colorMatrix` (`colorMatrixModifiers`),
+    `_backdropEffect` (`backdropEffects`), `_lineHeightMultiple`
+    (`lineHeightMultiples`), `_trait` (`traitModifiers`),
+    `_addingBackgroundGroup`/`_addingBackgroundLayer`
+    (`addingBackgroundGroups`/`addingBackgroundLayers`), `_defaultContext`
+    (`defaultContextCount`), `_detached` (`detachedCount`),
+    `_texturedSegmentedControlStyle` (`texturedSegmentedStyles`), `_untagged`
+    (`untaggedCount`); all are also appended to `stats.privateModifiers`.
+    `menu` (VNode kind "Modified") renders the child and emits
+    `[menu:<label>]` into `stats.texts`.  Probe: `mods4=private=true count=15
+    statusBar=1 safe=1 tight=1 menu=true` (note `_lineHeightMultiple` is
+    `internal` in SwiftUI so the probe cannot call it).
 - Gotcha: CGFont is a prebuilt class → state lives in the side table;
     CoreGraphics cannot import CoreText, so CGFont uses its own resolver +
     `_cgFontMake(handle:name:)` / `_cgFontHandle` / `_cgFontNameFor` which

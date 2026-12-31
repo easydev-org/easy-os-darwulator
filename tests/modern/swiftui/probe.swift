@@ -164,6 +164,31 @@ struct SwiftUIProbe {
         let m3 = _SwiftUIRenderer(width: 200, height: 100)
         let _ = m3.render(Mod3Probe())
         print("mods3=rel=\(m3.stats.containerRelativeFrames >= 3) trans=\(m3.stats.contentTransitions.contains("opacity")) group=\(m3.stats.geometryGroups >= 1) overlay=\(m3.stats.overlays >= 1)")
+
+        // ---- P2.2 slice 4: internal/private modifiers + menu ----
+        struct PrivProbe: View {
+            var body: some View {
+                VStack {
+                    Text("p1")._statusBarHidden(true)
+                    Text("p2")._safeAreaInsets(EdgeInsets(top: 4, leading: 0, bottom: 0, trailing: 0))
+                    Text("p3")._tightPadding()
+                    Text("p4")._automaticPadding()._ignoresAutomaticPadding(true)
+                    Text("p5")._listLinkedGroup(true)
+                    Text("p6")._colorMatrix(_ColorMatrix())._backdropEffect { _ in Text("be") }
+                    Text("p8")._trait(_ZIndexTraitKey.self, 1.0)
+                    Text("p9")._addingBackgroundGroup()._addingBackgroundLayer()
+                    Text("p10")._defaultContext()._detached { _ in Text("det") }
+                    Text("p11")._texturedSegmentedControlStyle()._untagged()
+                    Menu("File") { Button("New") {} }
+                }.frame(width: 200, height: 200)
+            }
+        }
+        let m4 = _SwiftUIRenderer(width: 200, height: 200)
+        let _ = m4.render(PrivProbe())
+        let expected: Set<String> = ["_statusBarHidden", "_safeAreaInsets", "_tightPadding", "_automaticPadding", "_ignoresAutomaticPadding", "_listLinkedGroup", "_colorMatrix", "_backdropEffect", "_trait", "_addingBackgroundGroup", "_addingBackgroundLayer", "_defaultContext", "_detached", "_texturedSegmentedControlStyle", "_untagged"]
+        let got = Set(m4.stats.privateModifiers)
+        let allPrivate = expected.isSubset(of: got)
+        print("mods4=private=\(allPrivate) count=\(got.count) statusBar=\(m4.stats.statusBarHiddenCount) safe=\(m4.stats.safeAreaInsetModifiers.count) tight=\(m4.stats.tightPaddingCount) menu=\(m4.stats.texts.contains("[menu:File]") || m4.stats.texts.contains("[menu:New]"))")
         print("SWIFTUI_PROBE_DONE")
     }
 }

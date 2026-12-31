@@ -1177,3 +1177,27 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   加入 run_all 共 110 项）。
 - 回归：run_all 110/110、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+
+## P2.2 SwiftUI 私有修饰符 + menu（第四批）
+
+- `swift/SwiftUI/SwiftUI.swift`：`_drawP19Modifier` 新增 16 个私有修饰符的
+  case（`_statusBarHidden`/`_statusBar`/`_safeAreaInsets`/`_tightPadding`/
+  `_automaticPadding`/`_ignoresAutomaticPadding`/`_listLinkedGroup`/
+  `_colorMatrix`/`_backdropEffect`/`_lineHeightMultiple`/`_trait`/
+  `_addingBackgroundGroup`/`_addingBackgroundLayer`/`_defaultContext`/
+  `_detached`/`_texturedSegmentedControlStyle`/`_untagged`）以及
+  `menu`（走 `m.menuBuilder`，输出 `[menu:<label>]`），并给 `_RenderStats` 加
+  对应字段（`privateModifiers`、`statusBarHiddenCount`、`safeAreaInsetModifiers`、
+  `tightPaddingCount`、`listLinkedGroups`、`colorMatrixModifiers`、
+  `backdropEffects`、`lineHeightMultiples`、`traitModifiers`、
+  `automaticPaddingCount`、`addingBackgroundGroups`、`addingBackgroundLayers`、
+  `defaultContextCount`、`detachedCount`、`texturedSegmentedStyles`、
+  `untaggedCount`、`automaticPaddingIgnored`）。
+- 坑：`_lineHeightMultiple` 在 SwiftUIPrivModifiers.swift 是 `internal`，探针里
+  调不到（只能由模块内使用）；`_trait` 有多个重载，probe 用
+  `_trait(_ZIndexTraitKey.self, 1.0)`（`_trait(_:value:)` 返回 self 不建节点，
+  `_trait(_:_:)` 才建节点）；`DefaultFocusTraitKey` 不存在。
+- 门禁：`tests/modern/swiftui` 新增 `mods4=private=true count=15 statusBar=1
+  safe=1 tight=1 menu=true` → `MODERN_SWIFTUI_PASS`（3 次）。
+- 回归：run_all 110/110、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

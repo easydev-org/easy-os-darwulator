@@ -4444,6 +4444,23 @@ public struct _RenderStats {
     public var containerRelativeFrames = 0
     public var contentTransitions: [String] = []
     public var geometryGroups = 0
+    public var privateModifiers: [String] = []
+    public var statusBarHiddenCount = 0
+    public var safeAreaInsetModifiers: [String] = []
+    public var tightPaddingCount = 0
+    public var listLinkedGroups: [String] = []
+    public var colorMatrixModifiers = 0
+    public var backdropEffects = 0
+    public var lineHeightMultiples: [String] = []
+    public var traitModifiers = 0
+    public var automaticPaddingCount = 0
+    public var addingBackgroundGroups = 0
+    public var addingBackgroundLayers = 0
+    public var defaultContextCount = 0
+    public var detachedCount = 0
+    public var texturedSegmentedStyles = 0
+    public var untaggedCount = 0
+    public var automaticPaddingIgnored = 0
     public var containerBackgrounds = 0
     public var transformOps = 0
     public var textScales: [String] = []
@@ -7596,6 +7613,111 @@ public final class _SwiftUIRenderer {
                 n.childRects = [rect]
                 _draw(child, rect: rect, env: env, ctx: ctx)
                 ctx.restoreGState()
+                return true
+            }
+            return false
+        case "_statusBarHidden", "_statusBar":
+            if m.name == "_statusBarHidden" || m.args["hidden"] != "0" { stats.statusBarHiddenCount += 1 }
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_safeAreaInsets":
+            stats.safeAreaInsetModifiers.append(m.args["top"] ?? "0")
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_tightPadding":
+            stats.tightPaddingCount += 1
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_automaticPadding":
+            stats.automaticPaddingCount += 1
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_ignoresAutomaticPadding":
+            stats.automaticPaddingIgnored += 1
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_listLinkedGroup":
+            stats.listLinkedGroups.append(m.args["linked"] ?? "0")
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_colorMatrix":
+            stats.colorMatrixModifiers += 1
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_backdropEffect":
+            stats.backdropEffects += 1
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_lineHeightMultiple":
+            stats.lineHeightMultiples.append(m.args["multiple"] ?? "1")
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_trait":
+            stats.traitModifiers += 1
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_addingBackgroundGroup":
+            stats.addingBackgroundGroups += 1
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_addingBackgroundLayer":
+            stats.addingBackgroundLayers += 1
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_defaultContext":
+            stats.defaultContextCount += 1
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_detached":
+            stats.detachedCount += 1
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_texturedSegmentedControlStyle":
+            stats.texturedSegmentedStyles += 1
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "_untagged":
+            stats.untaggedCount += 1
+            stats.privateModifiers.append(m.name)
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "menu":
+            if let mb = m.menuBuilder {
+                let mn = mb()
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                stats.texts.append("[menu:\(_labelText(mn))]")
                 return true
             }
             return false

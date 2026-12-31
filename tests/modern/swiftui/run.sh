@@ -19,6 +19,7 @@ scenes=kinds=Tuple+WindowGroup+Settings+MenuBarExtra titles=Main,,Tray
 observable=tracked=true rerenders=1 text=c=1,inc ctx=true count=1 ctx2=true before=2
 mods=help=true element=true popover=true popText=true
 mods3=rel=true trans=true group=true overlay=true
+mods4=private=true count=15 statusBar=1 safe=1 tight=1 menu=true
 SWIFTUI_PROBE_DONE
 EXP
 )"
