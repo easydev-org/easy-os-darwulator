@@ -97,3 +97,17 @@ READER_PROBE_DONE
 EXP
 )"
 if [ "$out_reader" = "$want_reader" ]; then echo "MODERN_READER_PASS"; else echo "MODERN_READER_FAIL"; diff <(printf '%s\n' "$want_reader") <(printf '%s\n' "$out_reader") || true; exit 1; fi
+
+# ---- P3.6 AVFoundation: AVAssetWriter / AVAssetWriterInput ----
+out_writer="$(TZ=UTC DW_OUT="${TMPDIR:-/tmp}/dw_writer_probe.wav" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/writerprobe.macho" 2>/dev/null)"
+printf '%s\n' "$out_writer"
+rm -f "${TMPDIR:-/tmp}/dw_writer_probe.wav"
+want_writer="$(cat <<'EXP'
+writer=ok=1 canAdd=1
+write=started=1 ready=1 append=1 status=1
+finish=done=1 status=2 len=1044 riff=1 wave=1
+cancel=status=4 missing=1
+WRITER_PROBE_DONE
+EXP
+)"
+if [ "$out_writer" = "$want_writer" ]; then echo "MODERN_WRITER_PASS"; else echo "MODERN_WRITER_FAIL"; diff <(printf '%s\n' "$want_writer") <(printf '%s\n' "$out_writer") || true; exit 1; fi

@@ -77,3 +77,9 @@ void CMSampleBufferRelease(void *sb) {
     if (bb) { void *data = ((void **)bb)[0]; if (data) free(data); free(bb); }
     free(sb);
 }
+
+/* kCMTimeZero / kCMTimeInvalid / kCMTimePositiveInfinity constants (CoreMedia). */
+typedef struct { long long value; int timescale; unsigned int flags; long long epoch; } DWCMTime2;
+const DWCMTime2 kCMTimeZero = { 0, 1, 1, 0 };
+const DWCMTime2 kCMTimeInvalid = { 0, 0, 0, 0 };
+const DWCMTime2 kCMTimePositiveInfinity = { 9223372036854775807LL, 1000000000, 1, 0 };

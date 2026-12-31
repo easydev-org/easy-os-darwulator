@@ -1261,6 +1261,25 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   Probe (`tests/modern/coredata`): `rel=count=1 attrs=0 toMany=1 dest=Employee
   inv=department rule=2 max=100 ordered=0` (Department.employees → Employee,
   inverse department, NSCascadeDeleteRule).
+- **AVAssetWriter / AVAssetWriterInput (done, P3.6 slice)**:
+  `AVFoundationImpl.m` adds `AVAssetWriter` (`assetWriterWithURL:fileType:error:`
+  / `initWithURL:fileType:error:` — nil URL/type → nil + NSError, `outputURL`,
+  `outputFileType`, `status` Unknown→Writing(1)→Completed(2)/Failed(3)/Cancelled(4),
+  `inputs`, `canAddInput:`, `addInput:`, `startWriting`,
+  `startSessionAtSourceTime:`/`endSessionAtSourceTime:`, `cancelWriting`,
+  `finishWriting` — for `AVFileTypeWAVE` wraps the appended bytes in a
+  44-byte RIFF/WAVE header (8 kHz mono 16-bit), writes the file and sets
+  Completed, `finishWritingWithCompletionHandler:`),
+  `AVAssetWriterInput` (`assetWriterInputWithMediaType:outputSettings:`,
+  `mediaType`, `isReadyForMoreMediaData`, `appendSampleBuffer:` appends the
+  CMBlockBuffer payload to the writer's data, `markAsFinished`,
+  `requestMediaDataWhenReadyOnQueue:usingBlock:` invokes the block) and
+  `AVAssetWriterInputPixelBufferAdaptor` (`appendPixelBuffer:withPresentationTime:`
+  counts frames).  `AVFoundationShim.c` exports `kCMTimeZero`,
+  `kCMTimeInvalid`, `kCMTimePositiveInfinity`.  Probe
+  (`tests/modern/media/writerprobe.m`): `writer=ok=1 canAdd=1`, `write=started=1
+  ready=1 append=1 status=1`, `finish=done=1 status=2 len=1044 riff=1 wave=1`,
+  `cancel=status=4 missing=1` → `MODERN_WRITER_PASS`.
 - **AVAssetReader / AVAssetReaderTrackOutput (done, P3.6 slice)**:
   `AVFoundationImpl.m` adds `AVAssetTrack`, `AVAssetReaderOutput`,
   `AVAssetReaderTrackOutput` (`assetReaderTrackOutputWithTrack:outputSettings:`,
@@ -1385,7 +1404,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
 | 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART (`modern/fs`, `modern/sys`: FSEvents, session trash/xattr, search paths, NSUserDefaults, .strings) |
 | 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART (`modern/sys`: app container, launchd/plist, localization) |
-| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + relationships (NSRelationshipDescription/relationshipsByName) + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer + AVAudioEngine offline manual rendering (format/PCM buffer/time/player node), AVAssetExportSession, AVAssetReader/AVAssetReaderTrackOutput (chunked sample buffers + status machine), WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters (color matrix/controls/blur/compositing/mono + invert/sepia/exposure/hue/posterize/monochrome); remaining: native neural detectors (OCR/face), WebKit layout/rendering, real media codecs) |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + relationships (NSRelationshipDescription/relationshipsByName) + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer + AVAudioEngine offline manual rendering (format/PCM buffer/time/player node), AVAssetExportSession, AVAssetReader/AVAssetReaderTrackOutput (chunked sample buffers + status machine) + AVAssetWriter/AVAssetWriterInput (WAV mux + status machine), WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters (color matrix/controls/blur/compositing/mono + invert/sepia/exposure/hue/posterize/monochrome); remaining: native neural detectors (OCR/face), WebKit layout/rendering, real media codecs) |
 
 **Global acceptance for every stream**
 1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate

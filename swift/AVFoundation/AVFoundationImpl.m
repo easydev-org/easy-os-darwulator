@@ -639,3 +639,182 @@ static TrackOutRec *toutRec(id o) {
     if (r->status == 1) r->status = 4; // Cancelled
 }
 @end
+
+// ---- P3.6: AVAssetWriter / AVAssetWriterInput / pixel-buffer adaptor -------
+// Minimal but real writer: startWriting → status Writing; inputs append sample
+// buffers (CMBlockBuffer payload) or pixel buffers (counted frames); finishWriting
+// assembles the bytes (WAV header for AVFileTypeWAVE, raw otherwise), writes
+// them to outputURL and sets status Completed; cancelWriting → Cancelled.
+
+typedef struct {
+    id obj; NSURL *url; NSString *fileType; int status; NSMutableArray *inputs; NSMutableData *data;
+    int sessionStarted; int frameCount; int sampleCount;
+} WriterRec;
+static WriterRec gWriter[32]; static int gWriterN;
+static WriterRec *writerRec(id o) {
+    for (int i = 0; i < gWriterN; i++) if ((id)gWriter[i].obj == o) return &gWriter[i];
+    if (gWriterN < 32) { WriterRec *r = &gWriter[gWriterN++]; memset(r, 0, sizeof(*r)); r->obj = o; r->inputs = [NSMutableArray array]; r->data = [[NSMutableData alloc] init]; return r; }
+    return &gWriter[0];
+}
+
+typedef struct {
+    id obj; AVAssetWriter *writer; AVMediaType mediaType; NSDictionary *settings; int finished; int appended;
+} WriterInputRec;
+static WriterInputRec gWIn[64]; static int gWInN;
+static WriterInputRec *winRec(id o) {
+    for (int i = 0; i < gWInN; i++) if ((id)gWIn[i].obj == o) return &gWIn[i];
+    if (gWInN < 64) { WriterInputRec *r = &gWIn[gWInN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; }
+    return &gWIn[0];
+}
+
+typedef struct { id obj; AVAssetWriterInput *input; int frames; } AdaptorRec;
+static AdaptorRec gAdapt[16]; static int gAdaptN;
+static AdaptorRec *adaptRec(id o) {
+    for (int i = 0; i < gAdaptN; i++) if ((id)gAdapt[i].obj == o) return &gAdapt[i];
+    if (gAdaptN < 16) { AdaptorRec *r = &gAdapt[gAdaptN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; }
+    return &gAdapt[0];
+}
+
+@implementation AVAssetWriter
++ (instancetype)assetWriterWithURL:(NSURL *)outputURL fileType:(AVFileType)outputFileType error:(NSError **)outError {
+    return [[self alloc] initWithURL:outputURL fileType:outputFileType error:outError];
+}
+- (instancetype)initWithURL:(NSURL *)outputURL fileType:(AVFileType)outputFileType error:(NSError **)outError {
+    self = [super init];
+    if (!self) return nil;
+    if (outError) *outError = nil;
+    if (!outputURL || !outputFileType) { if (outError) *outError = [NSError errorWithDomain:@"AVFoundation" code:-11800 userInfo:nil]; return nil; }
+    WriterRec *r = writerRec(self);
+    r->url = outputURL; r->fileType = outputFileType; r->status = 0;
+    return self;
+}
+- (NSURL *)outputURL { return writerRec(self)->url; }
+- (AVFileType)outputFileType { return writerRec(self)->fileType; }
+- (AVAssetWriterStatus)status { return (AVAssetWriterStatus)writerRec(self)->status; }
+- (NSError *)error { return nil; }
+- (NSArray<AVAssetWriterInput *> *)inputs { return writerRec(self)->inputs; }
+- (BOOL)canApplyOutputSettings:(NSDictionary<NSString *, id> *)outputSettings forMediaType:(AVMediaType)mediaType {
+    (void)outputSettings;
+    return mediaType != nil;
+}
+- (BOOL)canAddInput:(AVAssetWriterInput *)input { return input != nil && writerRec(self)->status == 0; }
+- (void)addInput:(AVAssetWriterInput *)input {
+    if (!input) return;
+    WriterRec *r = writerRec(self);
+    [r->inputs addObject:input];
+    winRec(input)->writer = self;
+}
+- (BOOL)startWriting {
+    WriterRec *r = writerRec(self);
+    if (r->status != 0) return NO;
+    r->status = 1; // Writing
+    return YES;
+}
+- (void)startSessionAtSourceTime:(CMTime)startTime { (void)startTime; writerRec(self)->sessionStarted = 1; }
+- (void)endSessionAtSourceTime:(CMTime)endTime { (void)endTime; }
+- (void)cancelWriting {
+    WriterRec *r = writerRec(self);
+    if (r->status == 1) r->status = 4; // Cancelled
+}
+- (BOOL)finishWriting {
+    WriterRec *r = writerRec(self);
+    if (r->status != 1) return NO;
+    NSData *out = nil;
+    if ([r->fileType isEqualToString:AVFileTypeWAVE]) {
+        // wrap the accumulated PCM bytes in a RIFF/WAVE header (8 kHz mono 16-bit)
+        unsigned long dataLen = (unsigned long)r->data.length;
+        unsigned long sr = 8000, byteRate = sr * 2;
+        unsigned char hdr[44];
+        memcpy(hdr, "RIFF", 4);
+        unsigned long riff = 36 + dataLen;
+        hdr[4] = riff & 255; hdr[5] = (riff >> 8) & 255; hdr[6] = (riff >> 16) & 255; hdr[7] = (riff >> 24) & 255;
+        memcpy(hdr + 8, "WAVEfmt ", 8);
+        hdr[16] = 16; hdr[17] = 0; hdr[18] = 0; hdr[19] = 0;
+        hdr[20] = 1; hdr[21] = 0; hdr[22] = 1; hdr[23] = 0;
+        hdr[24] = sr & 255; hdr[25] = (sr >> 8) & 255; hdr[26] = 0; hdr[27] = 0;
+        hdr[28] = byteRate & 255; hdr[29] = (byteRate >> 8) & 255; hdr[30] = 0; hdr[31] = 0;
+        hdr[32] = 2; hdr[33] = 0; hdr[34] = 16; hdr[35] = 0;
+        memcpy(hdr + 36, "data", 4);
+        hdr[40] = dataLen & 255; hdr[41] = (dataLen >> 8) & 255; hdr[42] = (dataLen >> 16) & 255; hdr[43] = (dataLen >> 24) & 255;
+        NSMutableData *w = [[NSMutableData alloc] init];
+        [w appendBytes:hdr length:44];
+        [w appendData:r->data];
+        out = w;
+    } else {
+        out = r->data;
+    }
+    const char *pc = [r->url pathCString];
+    if (pc && out) {
+        const unsigned char *bp = (const unsigned char *)[out bytes];
+        NSUInteger bl = out.length;
+        FILE *f = fopen(pc, "wb");
+        BOOL ok = NO;
+        if (f) { if (bl == 0 || fwrite(bp, 1, bl, f) == bl) ok = YES; fclose(f); }
+        r->status = ok ? 2 : 3; // Completed / Failed
+    } else {
+        r->status = 3;
+    }
+    return r->status == 2;
+}
+- (void)finishWritingWithCompletionHandler:(void (^)(void))handler {
+    [self finishWriting];
+    if (handler) handler();
+}
+@end
+
+@implementation AVAssetWriterInput
++ (instancetype)assetWriterInputWithMediaType:(AVMediaType)mediaType outputSettings:(NSDictionary<NSString *, id> *)outputSettings {
+    return [[self alloc] initWithMediaType:mediaType outputSettings:outputSettings];
+}
+- (instancetype)initWithMediaType:(AVMediaType)mediaType outputSettings:(NSDictionary<NSString *, id> *)outputSettings {
+    self = [super init];
+    if (self) { WriterInputRec *r = winRec(self); r->mediaType = mediaType; r->settings = outputSettings; }
+    return self;
+}
+- (AVMediaType)mediaType { return winRec(self)->mediaType; }
+- (NSDictionary<NSString *, id> *)outputSettings { return winRec(self)->settings; }
+- (BOOL)isReadyForMoreMediaData { return winRec(self)->writer ? writerRec(winRec(self)->writer)->status == 1 : NO; }
+- (BOOL)expectsMediaDataInRealTime { return NO; }
+- (void)setExpectsMediaDataInRealTime:(BOOL)b { (void)b; }
+- (void)requestMediaDataWhenReadyOnQueue:(dispatch_queue_t)queue usingBlock:(void (^)(void))block {
+    (void)queue;
+    if (block) block();
+}
+- (BOOL)appendSampleBuffer:(CMSampleBufferRef)sampleBuffer {
+    WriterInputRec *r = winRec(self);
+    if (!r->writer || !sampleBuffer) return NO;
+    WriterRec *w = writerRec(r->writer);
+    if (w->status != 1) return NO;
+    void *bb = ((void **)sampleBuffer)[0];
+    if (bb) {
+        void *data = ((void **)bb)[0];
+        size_t len = ((size_t *)bb)[1];
+        if (data && len > 0) [w->data appendBytes:data length:len];
+    }
+    r->appended++;
+    w->sampleCount++;
+    return YES;
+}
+- (void)markAsFinished { winRec(self)->finished = 1; }
+@end
+
+@implementation AVAssetWriterInputPixelBufferAdaptor
++ (instancetype)assetWriterInputPixelBufferAdaptorWithAssetWriterInput:(AVAssetWriterInput *)input sourcePixelBufferAttributes:(NSDictionary<NSString *, id> *)sourcePixelBufferAttributes {
+    return [[self alloc] initWithAssetWriterInput:input sourcePixelBufferAttributes:sourcePixelBufferAttributes];
+}
+- (instancetype)initWithAssetWriterInput:(AVAssetWriterInput *)input sourcePixelBufferAttributes:(NSDictionary<NSString *, id> *)sourcePixelBufferAttributes {
+    self = [super init];
+    if (self) { adaptRec(self)->input = input; (void)sourcePixelBufferAttributes; }
+    return self;
+}
+- (AVAssetWriterInput *)assetWriterInput { return adaptRec(self)->input; }
+- (CVPixelBufferPoolRef)pixelBufferPool { return NULL; }
+- (BOOL)appendPixelBuffer:(CVPixelBufferRef)pixelBuffer withPresentationTime:(CMTime)presentationTime {
+    (void)presentationTime;
+    if (!pixelBuffer) return NO;
+    adaptRec(self)->frames++;
+    WriterInputRec *ir = winRec(adaptRec(self)->input);
+    if (ir->writer) writerRec(ir->writer)->frameCount++;
+    return YES;
+}
+@end

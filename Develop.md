@@ -2197,3 +2197,35 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   after=4`、`missing=reader=1` → `MODERN_READER_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 AVFoundation：AVAssetWriter / AVAssetWriterInput / 像素缓冲适配器
+
+- `swift/AVFoundation/AVFoundationImpl.m`：
+  - `AVAssetWriter`（side table `WriterRec{url, fileType, status, inputs, data,
+    sessionStarted, frameCount, sampleCount}`）：`assetWriterWithURL:fileType:error:` /
+    `initWithURL:fileType:error:`（缺 URL/fileType → nil + NSError）、
+    `outputURL`/`outputFileType`/`status`/`error`/`inputs`、`canAddInput:`、
+    `addInput:`、`startWriting`（status=1 Writing）、
+    `startSessionAtSourceTime:`/`endSessionAtSourceTime:`、`cancelWriting`
+    （Writing→4 Cancelled）、`finishWriting`（`AVFileTypeWAVE` 时加 44 字节
+    RIFF/WAVE 头：8 kHz 单声道 16-bit，再 `fopen/fwrite` 写文件；成功 status=2
+    Completed，失败 3 Failed）、`finishWritingWithCompletionHandler:`。
+  - `AVAssetWriterInput`（`WriterInputRec{writer, mediaType, settings, finished,
+    appended}`）：`assetWriterInputWithMediaType:outputSettings:`、
+    `mediaType`/`outputSettings`、`isReadyForMoreMediaData`（writer 在 Writing
+    时 YES）、`appendSampleBuffer:`（取 `((void**)sb)[0]` 的 CMBlockBuffer
+    `{data,len}` 追加到 writer 的 NSMutableData）、`markAsFinished`、
+    `requestMediaDataWhenReadyOnQueue:usingBlock:`（直接调用 block）。
+  - `AVAssetWriterInputPixelBufferAdaptor`：`appendPixelBuffer:withPresentationTime:`
+    计帧。
+  - **坑**：`[NSMutableData data]` 在这个 Foundation 里会报 unrecognized
+    selector `data` → 用 `[[NSMutableData alloc] init]`；`[out writeToFile:path
+    atomically:YES]` 也不可用 → 用 `fopen/fwrite` 直接写。
+- `swift/AVFoundation/AVFoundationShim.c`：`kCMTimeZero`（{0,1,1,0}）、
+  `kCMTimeInvalid`、`kCMTimePositiveInfinity` 常量（否则链接报
+  unresolved `_kCMTimeZero`）。
+- 门禁：`tests/modern/media/writerprobe.m`（run.sh 里 `out_writer`/`want_writer`）：
+  `writer=ok=1 canAdd=1`、`write=started=1 ready=1 append=1 status=1`、
+  `finish=done=1 status=2 len=1044 riff=1 wave=1`、`cancel=status=4 missing=1`
+  → `MODERN_WRITER_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
