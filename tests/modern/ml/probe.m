@@ -95,6 +95,25 @@ int main(void) {
         VNRecognizedTextObservation *obs = [[VNRecognizedTextObservation alloc] init];
         NSArray *cands = [obs topCandidates:3];
         printf("vnobs=candidates=%d\n", (int)[cands count]);
+
+        // ---- Vision face / barcode request objects ----
+        VNDetectFaceRectanglesRequest *freq = [[VNDetectFaceRectanglesRequest alloc] init];
+        VNDetectBarcodesRequest *breq = [[VNDetectBarcodesRequest alloc] init];
+        __block int fDone = 0, bDone = 0;
+        VNDetectFaceRectanglesRequest *freq2 = [[VNDetectFaceRectanglesRequest alloc] initWithCompletionHandler:^(VNRequest *r, NSError *e) { fDone = (e == nil) ? 1 : 0; }];
+        VNDetectBarcodesRequest *breq2 = [[VNDetectBarcodesRequest alloc] initWithCompletionHandler:^(VNRequest *r, NSError *e) { bDone = (e == nil) ? 1 : 0; }];
+        VNImageRequestHandler *h2 = [[VNImageRequestHandler alloc] initWithCGImage:NULL options:@{}];
+        BOOL ok2 = [h2 performRequests:@[freq, freq2, breq, breq2] error:NULL];
+        printf("face_req=rev=%lu res=%d done=%d ok=%d\n", (unsigned long)[freq revision], (int)[[freq results] count], fDone, ok2 ? 1 : 0);
+        [breq setSymbologies:@[@"VNBarcodeSymbologyQR"]];
+        printf("barcode_req=res=%d done=%d supported=%d set=%d\n", (int)[[breq results] count], bDone,
+               (int)[[VNDetectBarcodesRequest supportedSymbologies] count],
+               (int)[[breq symbologies] count]);
+        VNFaceObservation *fo = [VNFaceObservation faceObservationWithRequestRevision:3 boundingBox:CGRectMake(0.25, 0.25, 0.5, 0.5) roll:@0.1 yaw:@(-0.2) pitch:@0.05];
+        printf("face_obs=roll=%.1f yaw=%.1f pitch=%.2f lm=%d\n",
+               [[fo roll] doubleValue], [[fo yaw] doubleValue], [[fo pitch] doubleValue], [fo landmarks] == nil ? 1 : 0);
+        VNBarcodeObservation *bo = [[VNBarcodeObservation alloc] init];
+        printf("barcode_obs=payload=%d desc=%d data=%d\n", [bo payloadStringValue] == nil ? 1 : 0, [bo barcodeDescriptor] == nil ? 1 : 0, [bo payloadData] == nil ? 1 : 0);
         printf("ML_PROBE_DONE\n");
     }
     return 0;

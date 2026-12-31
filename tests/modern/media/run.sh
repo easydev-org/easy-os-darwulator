@@ -26,3 +26,25 @@ MEDIA_PROBE_DONE
 EXP
 )"
 if [ "$out" = "$want" ]; then echo "MODERN_MEDIA_PASS"; else echo "MODERN_MEDIA_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi
+
+# ---- P3.6 AVFAudio: AVAudioPlayer state machine on a 2 s WAV ----
+out_audio="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/audioprobe.macho" 2>/dev/null)"
+printf '%s\n' "$out_audio"
+rm -f "${TMPDIR:-/tmp}/dw_audio_probe.wav"
+want_audio="$(cat <<'EXP'
+audio=loaded=1 err=1 dur=2.0 channels=1
+prep=1 playing=0 time=0.0
+play=playing=1
+adv=time=0.5 playing=1
+pause=playing=0 time=0.5
+seek=time=0.5
+end=time=2.0 playing=0 finished=1 ok=1
+replay=time=0.1 playing=1
+stop=time=0.0 playing=0
+loop1=time=0.0 playing=1 loops=0
+loop2=time=2.0 playing=0 finished=1
+data=loaded=1 dur=2.0
+AUDIO_PROBE_DONE
+EXP
+)"
+if [ "$out_audio" = "$want_audio" ]; then echo "MODERN_AUDIO_PASS"; else echo "MODERN_AUDIO_FAIL"; diff <(printf '%s\n' "$want_audio") <(printf '%s\n' "$out_audio") || true; exit 1; fi

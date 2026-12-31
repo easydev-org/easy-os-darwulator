@@ -153,6 +153,104 @@ static VNObsRec *vnobs(id o) {
 }
 @end
 
+// ---- VNDetectFaceRectanglesRequest / VNDetectBarcodesRequest ---------------
+// No face/barcode detector on the host: both requests complete with empty
+// result arrays (typed result properties, symbology configuration, revisions
+// and observation classes are real).
+@implementation VNDetectFaceRectanglesRequest
+- (instancetype)init { self = [super init]; if (self) { vnreq(self)->revision = 3; } return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)completionHandler {
+    self = [super initWithCompletionHandler:completionHandler];
+    if (self) vnreq(self)->revision = 3;
+    return self;
+}
+- (NSArray<VNFaceObservation *> *)results { return (NSArray<VNFaceObservation *> *)[super results]; }
+@end
+
+static NSArray *gBarcodeSymbologies = nil;
+static NSArray *dw_vn_all_symbologies(void) {
+    if (!gBarcodeSymbologies) {
+        NSMutableArray *a = [NSMutableArray array];
+        NSArray *names = @[@"VNBarcodeSymbologyQR", @"VNBarcodeSymbologyCode128", @"VNBarcodeSymbologyCode39",
+            @"VNBarcodeSymbologyCode93", @"VNBarcodeSymbologyEAN13", @"VNBarcodeSymbologyEAN8",
+            @"VNBarcodeSymbologyAztec", @"VNBarcodeSymbologyPDF417", @"VNBarcodeSymbologyDataMatrix",
+            @"VNBarcodeSymbologyI2of5", @"VNBarcodeSymbologyITF14", @"VNBarcodeSymbologyCodabar",
+            @"VNBarcodeSymbologyUPCE", @"VNBarcodeSymbologyMicroQR", @"VNBarcodeSymbologyGS1DataBar",
+            @"VNBarcodeSymbologyGS1DataBarExpanded", @"VNBarcodeSymbologyGS1DataBarLimited",
+            @"VNBarcodeSymbologyMicroPDF417"];
+        for (id n in names) [(NSMutableArray *)a addObject:n];
+        gBarcodeSymbologies = a;
+    }
+    return gBarcodeSymbologies;
+}
+typedef struct { id obj; NSArray *symbologies; int coalesce; } VNBarcodeReqRec;
+static VNBarcodeReqRec gBReq[32]; static int gBReqN;
+static VNBarcodeReqRec *vnbreq(id o) {
+    for (int i = 0; i < gBReqN; i++) if ((id)gBReq[i].obj == o) return &gBReq[i];
+    if (gBReqN < 32) { VNBarcodeReqRec *r = &gBReq[gBReqN++]; memset(r, 0, sizeof(*r)); r->obj = o; r->symbologies = dw_vn_all_symbologies(); return r; }
+    return &gBReq[0];
+}
+@implementation VNDetectBarcodesRequest
+- (instancetype)init { self = [super init]; if (self) { vnreq(self)->revision = 2; vnbreq(self); } return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)completionHandler {
+    self = [super initWithCompletionHandler:completionHandler];
+    if (self) { vnreq(self)->revision = 2; vnbreq(self); }
+    return self;
+}
++ (NSArray<VNBarcodeSymbology> *)supportedSymbologies { return dw_vn_all_symbologies(); }
+- (NSArray<VNBarcodeSymbology> *)supportedSymbologiesAndReturnError:(NSError **)error { (void)error; return dw_vn_all_symbologies(); }
+- (NSArray<VNBarcodeSymbology> *)symbologies { return vnbreq(self)->symbologies; }
+- (void)setSymbologies:(NSArray<VNBarcodeSymbology> *)s { vnbreq(self)->symbologies = [s copy]; }
+- (BOOL)coalesceCompositeSymbologies { return vnbreq(self)->coalesce ? YES : NO; }
+- (void)setCoalesceCompositeSymbologies:(BOOL)b { vnbreq(self)->coalesce = b ? 1 : 0; }
+- (NSArray<VNBarcodeObservation *> *)results { return (NSArray<VNBarcodeObservation *> *)[super results]; }
+@end
+
+// ---- VNFaceObservation / VNBarcodeObservation -----------------------------
+typedef struct { id obj; id faceJSON; id barcode; id descriptor; } VNMoreRec;
+static VNMoreRec gMore[128]; static int gMoreN;
+static VNMoreRec *vnmore(id o) {
+    for (int i = 0; i < gMoreN; i++) if ((id)gMore[i].obj == o) return &gMore[i];
+    if (gMoreN < 128) { VNMoreRec *r = &gMore[gMoreN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; }
+    return &gMore[0];
+}
+@implementation VNFaceObservation
++ (instancetype)faceObservationWithRequestRevision:(NSUInteger)revision boundingBox:(CGRect)boundingBox roll:(NSNumber *)roll yaw:(NSNumber *)yaw pitch:(NSNumber *)pitch {
+    VNFaceObservation *o = [[self alloc] init];
+    vnobs(o)->box = boundingBox;
+    vnobs(o)->confidence = 1.0f;
+    vnreq(nil);
+    NSMutableArray *arr = [NSMutableArray array];
+    [arr addObject:roll ?: [NSNumber numberWithDouble:0.0]];
+    [arr addObject:yaw ?: [NSNumber numberWithDouble:0.0]];
+    [arr addObject:pitch ?: [NSNumber numberWithDouble:0.0]];
+    vnmore(o)->faceJSON = arr;
+    (void)revision;
+    return o;
+}
+- (VNFaceLandmarks2D *)landmarks { return nil; }
+- (NSNumber *)faceCaptureQuality { return nil; }
+- (NSNumber *)roll {
+    NSArray *a = (NSArray *)vnmore(self)->faceJSON;
+    return a ? (NSNumber *)[a objectAtIndexedSubscript:0] : nil;
+}
+- (NSNumber *)yaw {
+    NSArray *a = (NSArray *)vnmore(self)->faceJSON;
+    return a ? (NSNumber *)[a objectAtIndexedSubscript:1] : nil;
+}
+- (NSNumber *)pitch {
+    NSArray *a = (NSArray *)vnmore(self)->faceJSON;
+    return a ? (NSNumber *)[a objectAtIndexedSubscript:2] : nil;
+}
+@end
+
+@implementation VNBarcodeObservation
+- (VNBarcodeSymbology)symbology { return (VNBarcodeSymbology)vnmore(self)->barcode; }
+- (CIBarcodeDescriptor *)barcodeDescriptor { return (CIBarcodeDescriptor *)vnmore(self)->descriptor; }
+- (NSString *)payloadStringValue { return (NSString *)vnmore(self)->descriptor; }
+- (NSData *)payloadData { return nil; }
+@end
+
 // ---- VNImageRequestHandler -------------------------------------------------
 @implementation VNImageRequestHandler {
     id _image;

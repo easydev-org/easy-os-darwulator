@@ -783,6 +783,32 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   `async=2.5`, `batch=count=2 v=2.5,10.5`, `fail=model=1 err=1`,
   `vnreq=level=0 corr=1 langs=1 rev=2`, `vn=ok=1 completed=1 results=0`,
   `vnobs=candidates=0`.
+  - **Vision face/barcode objects (done)**: `VNDetectFaceRectanglesRequest`
+    (revision 3, `results`), `VNDetectBarcodesRequest` (`supportedSymbologies`
+    — 18 standard symbology names, `symbologies`/`setSymbologies:`,
+    `coalesceCompositeSymbologies`, `results`), `VNFaceObservation`
+    (`faceObservationWithRequestRevision:boundingBox:roll:yaw:pitch:`,
+    `roll`/`yaw`/`pitch`/`landmarks`/`faceCaptureQuality`) and
+    `VNBarcodeObservation` (`symbology`, `payloadStringValue`,
+    `payloadData`, `barcodeDescriptor`).  Both requests complete with empty
+    results on `performRequests:` (no detector on the host).  Probe adds
+    `face_req=rev=3 res=0 done=1 ok=1`, `barcode_req=res=0 done=1 supported=18
+    set=1`, `face_obs=roll=0.1 yaw=-0.2 pitch=0.05 lm=1`,
+    `barcode_obs=payload=1 desc=1 data=1`.
+- **AVAudioPlayer state machine (done)**: `swift/AVFAudio/AVAudioPlayerImpl.m`
+  (new; linked with `AVFAudioShim.o AVFAudioStubs.o` into `libAVFAudio.dylib`):
+  `initWithContentsOfURL:error:` / `initWithData:error:` (duration from the
+  RIFF/WAVE header), `prepareToPlay`, `play`/`playAtTime:`/`pause`/`stop`,
+  `isPlaying`, `currentTime` (settable), `duration`, `numberOfChannels`,
+  `volume`/`rate`/`pan`, `enableRate`, `numberOfLoops` (0 = play once, >0 =
+  count down and restart, <0 = infinite), `delegate` + the
+  `audioPlayerDidFinishPlaying:successfully:` callback on natural end, and
+  `-_dwAdvanceBy:` driving the clock.  `tests/modern/media/audioprobe.m`
+  (new; in `tests/modern/media/run.sh`) → `MODERN_AUDIO_PASS`: `audio=loaded=1
+  err=1 dur=2.0 channels=1`, `adv=time=0.5`, `pause=playing=0 time=0.5`,
+  `end=time=2.0 playing=0 finished=1 ok=1`, `replay=time=0.1 playing=1`,
+  `loop1=time=0.0 playing=1 loops=0`, `loop2=time=2.0 playing=0 finished=1`,
+  `data=loaded=1 dur=2.0`.
 
 ---
 

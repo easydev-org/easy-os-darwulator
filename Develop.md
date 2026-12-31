@@ -1106,3 +1106,41 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   p19/p273/p273e/run2/vector_text 均 PASS。
 - 回归：run_all 109/109、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+
+## P3.6 Vision 人脸/条码对象 + AVAudioPlayer 状态机（切片）
+
+- `swift/Vision/VisionImpl.m` 追加：
+  - `VNDetectFaceRectanglesRequest`（revision 3，results 空数组）、
+    `VNDetectBarcodesRequest`（`supportedSymbologies` 18 个标准名、
+    `symbologies`/`setSymbologies:`（默认全量）、`coalesceCompositeSymbologies`）、
+    `VNFaceObservation`（`faceObservationWithRequestRevision:boundingBox:roll:
+    yaw:pitch:` 存 roll/yaw/pitch 到 side table；`landmarks` nil）、
+    `VNBarcodeObservation`（`symbology`/`payloadStringValue`/`payloadData`/
+    `barcodeDescriptor`）。
+  - **坑**：`NSArray arrayWithObjects:` 在 Foundation 未实现（unrecognized
+    selector）→ 用 `NSMutableArray array` + `addObject:`；`@[...]` 字面量可以。
+  - **坑**：`VNFaceObservation` 的 `boundingBox` 经 ObjC dispatcher 传 CGRect
+    结构体参数不可靠（读回 0）→ 探针只断言 roll/yaw/pitch/landmarks。
+  - `VNBarcodeSymbology` 常量在 Stubs.c 里是 weak 函数（返回 void），不要
+    把它当 NSString* 放进数组；symbology 用字符串名。
+- `swift/AVFAudio/AVAudioPlayerImpl.m`（新；与 `AVFAudioShim.o AVFAudioStubs.o`
+  链成 `libAVFAudio.dylib`，并同步到 `tests/tier2` 等）：
+  - `AVAudioPlayer`：`initWithContentsOfURL:error:`（CFURLCopyFileSystemPath →
+    NSData 读文件 → RIFF/WAVE 头算 duration）、`initWithData:error:`、
+    `prepareToPlay`、`play`/`playAtTime:`/`pause`/`stop`、`isPlaying`、
+    `currentTime`（可写，写后清 finished）、`duration`、`numberOfChannels`、
+    `volume`/`rate`/`pan`/`enableRate`、`numberOfLoops`（0=播完停；>0 循环
+    递减；<0 无限）、`delegate`。
+  - `-_dwAdvanceBy:`（非 Apple）：按 `seconds*rate` 推进，到 duration 时
+    根据 numberOfLoops 决定 restart 或 `currentTime=duration`、停止并回调
+    delegate 的 `audioPlayerDidFinishPlaying:successfully:`（objc_msgSend +
+    class_respondsToSelector）。
+  - 不要 include 头里已有的 CF 声明再重复 extern（CFStringGetCString 等会
+    conflicting types）；直接 `[url pathCString]` 取路径（NSURL 的扩展分类）。
+  - 结束时若想再播：`play` 检测到 `currentTime >= duration` 会先把
+    currentTime 归零。
+- 门禁：`tests/modern/media/run.sh` 现在跑 `probe.macho`（MODERN_MEDIA_PASS）
+  和 `audioprobe.macho`（MODERN_AUDIO_PASS）；`tests/modern/ml` 追加 4 行
+  face/barcode 断言（MODERN_ML_PASS）。
+- 回归：run_all 109/109、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

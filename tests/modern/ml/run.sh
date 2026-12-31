@@ -22,6 +22,10 @@ fail=model=1 err=1
 vnreq=level=0 corr=1 langs=1 rev=2
 vn=ok=1 completed=1 results=0
 vnobs=candidates=0
+face_req=rev=3 res=0 done=1 ok=1
+barcode_req=res=0 done=1 supported=18 set=1
+face_obs=roll=0.1 yaw=-0.2 pitch=0.05 lm=1
+barcode_obs=payload=1 desc=1 data=1
 ML_PROBE_DONE
 EXP
 )"
