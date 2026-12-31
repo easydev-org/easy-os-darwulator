@@ -4,6 +4,16 @@
 #import <objc/message.h>
 
 #import <CoreMedia/CoreMedia.h>
+#import <CoreVideo/CoreVideo.h>
+
+// P3.6: libvpx-backed VP8/VP9 codec helpers (AVVideoCodec.m)
+extern int dw_vpx_available(void);
+extern void *dw_vpx_enc_create(const char *codec, int w, int h, int kbps, int fps);
+extern int dw_vpx_enc_frame(void *h, const unsigned char *rgba, int w, int hh, long pts, unsigned char *out, int cap);
+extern void dw_vpx_enc_destroy(void *h);
+extern void *dw_vpx_dec_create(const char *codec);
+extern int dw_vpx_dec_frame(void *h, const unsigned char *data, int len, unsigned char *rgba, int w, int hh);
+extern void dw_vpx_dec_destroy(void *h);
 
 static CMTime dw_make_time(double secs) {
     CMTime t; t.value = (CMTimeValue)(secs * 1000.0); t.timescale = 1000; t.flags = kCMTimeFlags_Valid; t.epoch = 0; return t;
@@ -533,6 +543,8 @@ static ReaderRec *readerRec(id o) {
 typedef struct {
     id obj; AVAssetTrack *track; NSDictionary *settings; int mediaKind; // 0 audio, 1 video
     NSData *data; NSUInteger offset; int done; int *readerStatus; // points at ReaderRec.status
+    // P3.6 video (IVF/VP8/VP9) state
+    int isIvf; char vpxCodec[8]; int vpxW, vpxH; void *vpxDec; int vpxFrameIdx;
 } TrackOutRec;
 static TrackOutRec gTOut[32]; static int gTOutN;
 static TrackOutRec *toutRec(id o) {
@@ -563,10 +575,39 @@ static TrackOutRec *toutRec(id o) {
 }
 - (AVAssetTrack *)track { return toutRec(self)->track; }
 - (NSDictionary<NSString *, id> *)outputSettings { return toutRec(self)->settings; }
-- (AVMediaType)mediaType { return toutRec(self)->track ? [toutRec(self)->track mediaType] : AVMediaTypeAudio; }
+- (AVMediaType)mediaType { return toutRec(self)->isIvf ? AVMediaTypeVideo : (toutRec(self)->track ? [toutRec(self)->track mediaType] : AVMediaTypeAudio); }
 - (CMSampleBufferRef)copyNextSampleBuffer {
     TrackOutRec *r = toutRec(self);
     if (!r->data || r->done) return NULL;
+    if (r->isIvf) {
+        // IVF: 32-byte file header already skipped; records = u32 size, u64 pts, data
+        const unsigned char *base = (const unsigned char *)[r->data bytes];
+        if (r->offset + 12 > r->data.length) { r->done = 1; if (r->readerStatus && *r->readerStatus == 1) *r->readerStatus = 2; return NULL; }
+        unsigned int sz = (unsigned int)base[r->offset] | ((unsigned int)base[r->offset+1] << 8) |
+                          ((unsigned int)base[r->offset+2] << 16) | ((unsigned int)base[r->offset+3] << 24);
+        unsigned long long pts = 0;
+        for (int i = 0; i < 8; i++) pts |= (unsigned long long)base[r->offset + 4 + i] << (8 * i);
+        if (r->offset + 12 + sz > r->data.length) { r->done = 1; return NULL; }
+        const unsigned char *fdata = base + r->offset + 12;
+        r->offset += 12 + sz;
+        if (!r->vpxDec) r->vpxDec = dw_vpx_dec_create(r->vpxCodec);
+        CVPixelBufferRef pb = NULL;
+        if (!r->vpxDec || CVPixelBufferCreate(NULL, (size_t)r->vpxW, (size_t)r->vpxH, 0x52474241 /* 'RGBA' */, NULL, (void **)&pb) != 0 || !pb) return NULL;
+        CVPixelBufferLockBaseAddress(pb, 0);
+        unsigned char *dst = (unsigned char *)CVPixelBufferGetBaseAddress(pb);
+        int ok = dw_vpx_dec_frame(r->vpxDec, fdata, (int)sz, dst, r->vpxW, r->vpxH);
+        CVPixelBufferUnlockBaseAddress(pb, 0);
+        if (!ok) { CVPixelBufferRelease(pb); return NULL; }
+        void *sb = malloc(48);
+        memset(sb, 0, 48);
+        ((void **)sb)[0] = NULL;
+        ((double *)sb)[1] = (double)pts / 30.0;
+        ((double *)sb)[2] = 1.0 / 30.0;
+        ((void **)sb)[3] = (void *)pb;
+        r->vpxFrameIdx++;
+        if (r->offset >= r->data.length) { r->done = 1; if (r->readerStatus && *r->readerStatus == 1) *r->readerStatus = 2; }
+        return (CMSampleBufferRef)sb;
+    }
     NSUInteger remaining = r->data.length - r->offset;
     if (remaining == 0) { r->done = 1; if (r->readerStatus && *r->readerStatus == 1) *r->readerStatus = 2; return NULL; }
     NSUInteger chunk = remaining > 16384 ? 16384 : remaining;
@@ -625,6 +666,17 @@ static TrackOutRec *toutRec(id o) {
             tr->offset = 0;
             tr->done = 0;
             tr->readerStatus = &r->status;
+            tr->isIvf = 0; tr->vpxDec = NULL;
+            if (tr->data && tr->data.length >= 32) {
+                const unsigned char *hb = (const unsigned char *)[tr->data bytes];
+                if (hb[0] == 'D' && hb[1] == 'K' && hb[2] == 'I' && hb[3] == 'F') {
+                    tr->isIvf = 1;
+                    tr->vpxCodec[0] = 'v'; tr->vpxCodec[1] = 'p'; tr->vpxCodec[2] = hb[10] == '9' ? '9' : '8'; tr->vpxCodec[3] = 0;
+                    tr->vpxW = hb[12] | (hb[13] << 8); tr->vpxH = hb[14] | (hb[15] << 8);
+                    tr->offset = 32;
+                    tr->vpxFrameIdx = 0;
+                }
+            }
         }
     }
 }
@@ -649,6 +701,8 @@ static TrackOutRec *toutRec(id o) {
 typedef struct {
     id obj; NSURL *url; NSString *fileType; int status; NSMutableArray *inputs; NSMutableData *data;
     int sessionStarted; int frameCount; int sampleCount;
+    // P3.6 video (IVF/VP8/VP9) state
+    int isIvf; char vpxCodec[8]; int vpxW, vpxH; int vpxFrames; void *vpxEnc; int vpxInit;
 } WriterRec;
 static WriterRec gWriter[32]; static int gWriterN;
 static WriterRec *writerRec(id o) {
@@ -702,7 +756,22 @@ static AdaptorRec *adaptRec(id o) {
     if (!input) return;
     WriterRec *r = writerRec(self);
     [r->inputs addObject:input];
-    winRec(input)->writer = self;
+    WriterInputRec *ir = winRec(input);
+    ir->writer = self;
+    // P3.6: if the input's media type is video and the output settings name a
+    // VP8/VP9 codec (or the file type is an IVF one), record the encoder setup.
+    NSDictionary *st = ir->settings;
+    if (st && [st objectForKey:@"AVVideoCodecKey"]) {
+        id cv = [st objectForKey:@"AVVideoCodecKey"];
+        const char *cs = [cv respondsToSelector:@selector(UTF8String)] ? [cv UTF8String] : NULL;
+        if (cs && (strstr(cs, "vp8") || strstr(cs, "vp08") || strstr(cs, "vp09") || strstr(cs, "vp9") || strstr(cs, "VP8") || strstr(cs, "VP9"))) {
+            r->isIvf = 1;
+            snprintf(r->vpxCodec, sizeof r->vpxCodec, "%s", (strstr(cs, "9")) ? "vp9" : "vp8");
+            id wv = [st objectForKey:@"AVVideoWidthKey"]; id hv = [st objectForKey:@"AVVideoHeightKey"];
+            r->vpxW = (wv && [wv respondsToSelector:@selector(intValue)]) ? (int)[wv intValue] : 64;
+            r->vpxH = (hv && [hv respondsToSelector:@selector(intValue)]) ? (int)[hv intValue] : 48;
+        }
+    }
 }
 - (BOOL)startWriting {
     WriterRec *r = writerRec(self);
@@ -740,6 +809,25 @@ static AdaptorRec *adaptRec(id o) {
         [w appendBytes:hdr length:44];
         [w appendData:r->data];
         out = w;
+    } else if (r->isIvf) {
+        // IVF header (32 bytes) + the appended frame records
+        unsigned char hdr[32];
+        memset(hdr, 0, sizeof hdr);
+        memcpy(hdr, "DKIF", 4);
+        hdr[4] = 0; hdr[5] = 0;
+        hdr[6] = 32; hdr[7] = 0;
+        memcpy(hdr + 8, r->vpxCodec[2] == '9' ? "VP90" : "VP80", 4);
+        hdr[12] = r->vpxW & 255; hdr[13] = (r->vpxW >> 8) & 255;
+        hdr[14] = r->vpxH & 255; hdr[15] = (r->vpxH >> 8) & 255;
+        hdr[16] = 30; hdr[17] = 0; hdr[18] = 0; hdr[19] = 0; // rate (den)
+        hdr[20] = 1; hdr[21] = 0; hdr[22] = 0; hdr[23] = 0;  // scale (num) => 30 fps
+        unsigned int fc = (unsigned int)r->vpxFrames;
+        hdr[24] = fc & 255; hdr[25] = (fc >> 8) & 255; hdr[26] = (fc >> 16) & 255; hdr[27] = (fc >> 24) & 255;
+        NSMutableData *w = [[NSMutableData alloc] init];
+        [w appendBytes:hdr length:32];
+        [w appendData:r->data];
+        out = w;
+        if (r->vpxEnc) { dw_vpx_enc_destroy(r->vpxEnc); r->vpxEnc = NULL; }
     } else {
         out = r->data;
     }
@@ -810,11 +898,52 @@ static AdaptorRec *adaptRec(id o) {
 - (AVAssetWriterInput *)assetWriterInput { return adaptRec(self)->input; }
 - (CVPixelBufferPoolRef)pixelBufferPool { return NULL; }
 - (BOOL)appendPixelBuffer:(CVPixelBufferRef)pixelBuffer withPresentationTime:(CMTime)presentationTime {
-    (void)presentationTime;
     if (!pixelBuffer) return NO;
     adaptRec(self)->frames++;
     WriterInputRec *ir = winRec(adaptRec(self)->input);
-    if (ir->writer) writerRec(ir->writer)->frameCount++;
+    WriterRec *w = ir->writer ? writerRec(ir->writer) : NULL;
+    if (!w) return YES;
+    w->frameCount++;
+    if (!w->isIvf) return YES;
+    // P3.6: encode the pixel buffer with libvpx and append an IVF frame record
+    if (!dw_vpx_available()) return NO;
+    int pw = (int)CVPixelBufferGetWidth(pixelBuffer);
+    int ph = (int)CVPixelBufferGetHeight(pixelBuffer);
+    if (pw <= 0 || ph <= 0) return NO;
+    if (!w->vpxEnc) {
+        w->vpxEnc = dw_vpx_enc_create(w->vpxCodec, w->vpxW, w->vpxH, 500, 30);
+        if (!w->vpxEnc) return NO;
+    }
+    CVPixelBufferLockBaseAddress(pixelBuffer, 0);
+    const unsigned char *src = (const unsigned char *)CVPixelBufferGetBaseAddress(pixelBuffer);
+    size_t bpr = CVPixelBufferGetBytesPerRow(pixelBuffer);
+    // repack to tight RGBA at the encoder's dimensions (nearest scaling)
+    unsigned char *rgba = (unsigned char *)malloc((size_t)w->vpxW * w->vpxH * 4);
+    for (int y = 0; y < w->vpxH; y++) for (int x = 0; x < w->vpxW; x++) {
+        int sx = x * pw / w->vpxW, sy = y * ph / w->vpxH;
+        const unsigned char *sp = src + (size_t)sy * bpr + (size_t)sx * 4;
+        unsigned char *dp = rgba + ((size_t)y * w->vpxW + x) * 4;
+        // 32RGBA is R,G,B,A; 32BGRA is B,G,R,A — detect by pixel format
+        uint32_t fmt = CVPixelBufferGetPixelFormatType(pixelBuffer);
+        if (fmt == 0x42475241 /* 'BGRA' */) { dp[0] = sp[2]; dp[1] = sp[1]; dp[2] = sp[0]; dp[3] = sp[3]; }
+        else { dp[0] = sp[0]; dp[1] = sp[1]; dp[2] = sp[2]; dp[3] = sp[3]; }
+    }
+    CVPixelBufferUnlockBaseAddress(pixelBuffer, 0);
+    int cap = w->vpxW * w->vpxH * 4 + 4096;
+    unsigned char *pkt = (unsigned char *)malloc((size_t)cap);
+    long pts = (long)w->vpxFrames;
+    int n = dw_vpx_enc_frame(w->vpxEnc, rgba, w->vpxW, w->vpxH, pts, pkt, cap);
+    free(rgba);
+    if (n < 0) { free(pkt); return NO; }
+    // IVF frame record: u32 size, u64 pts, payload
+    unsigned char rec[12];
+    rec[0] = n & 255; rec[1] = (n >> 8) & 255; rec[2] = (n >> 16) & 255; rec[3] = (n >> 24) & 255;
+    unsigned long long p = (unsigned long long)pts;
+    for (int i = 0; i < 8; i++) rec[4 + i] = (p >> (8 * i)) & 255;
+    [w->data appendBytes:rec length:12];
+    if (n > 0) [w->data appendBytes:pkt length:(NSUInteger)n];
+    free(pkt);
+    w->vpxFrames++;
     return YES;
 }
 @end

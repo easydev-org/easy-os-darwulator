@@ -2442,3 +2442,53 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `face=ok=1 count=1 box=0.30,0.25,0.40,0.50` → `MODERN_ML_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 AVFoundation：真实视频编解码 VP8/VP9（libvpx，IVF）
+
+- 安装：`apt-get install -y libvpx-dev`（共享 pod 已有 libvpx12 运行库）。
+- `swift/AVFoundation/AVVideoCodec.m`（新，链入 libAVFoundation.dylib）：
+  - `dw_host_dlopen("libvpx.so.12")` + `dw_host_dlsym` 绑定：
+    `vpx_codec_enc_config_default`/`vpx_codec_enc_init_ver`/`vpx_codec_encode`/
+    `vpx_codec_get_cx_data`/`vpx_codec_dec_init_ver`/`vpx_codec_decode`/
+    `vpx_codec_get_frame`/`vpx_codec_destroy`/`vpx_codec_vp8_cx`/`vp9_cx`/
+    `vp8_dx`/`vp9_dx`/`vpx_img_alloc`/`vpx_img_free`/`vpx_codec_error`。
+  - 结构体按 ABI 偏移硬编码（用 C 探针验证：`sizeof(vpx_codec_enc_cfg_t)=504`，
+    `g_threads@4 g_profile@8 g_w@12 g_h@16 g_bit_depth@20 g_input_bit_depth@24
+    g_timebase@28 g_error_resilient@36 g_pass@40 g_lag_in_frames@44
+    rc_end_usage@72 rc_target_bitrate@112 rc_min_quantizer@116
+    rc_max_quantizer@120 rc_buf_sz@132 rc_buf_initial_sz@136 kf_mode@160
+    kf_min_dist@164 kf_max_dist@168`；`vpx_image_t=136`：`fmt@0 w@12 h@16
+    d_w@24 d_h@28 planes@48(4×ptr) stride@80(4×int)`；`vpx_codec_ctx_t=56`；
+    `vpx_codec_cx_pkt_t=136`：`kind@0 frame.buf@8 frame.sz@16 frame.pts@24`；
+    ABI：enc=39 dec=12 image=5 codec=9；`VPX_IMG_FMT_I420=0x102`）。
+  - `dw_vpx_enc_create(codec,w,h,kbps,fps)` / `dw_vpx_enc_frame(handle,rgba,w,h,pts,out,cap)`
+    （RGBA→I420 BT.601 full-range；`vpx_codec_encode` REALTIME；
+    只取 `VPX_CODEC_CX_FRAME_PKT` kind=0）/ `dw_vpx_enc_destroy`；
+    `dw_vpx_dec_create(codec)` / `dw_vpx_dec_frame(handle,data,len,rgba,w,h)`
+    （I420→RGBA；尺寸不同时最近邻缩放）/ `dw_vpx_dec_destroy`。
+  - **坑**：`vpx_codec_enc_init_ver` 用宏 `vpx_codec_enc_init` 的 ABI 常量；
+    直接 dlopen 时要传 39（编码器）/12（解码器），否则 init 返回非 0。
+- `swift/AVFoundation/AVFoundationImpl.m`：
+  - `WriterRec` 增加 `isIvf/vpxCodec/vpxW/vpxH/vpxFrames/vpxEnc`；`addInput:`
+    检测 `AVVideoCodecKey`（`vp08`/`vp09`/`vp8`/`vp9`，**注意 vp08 不含 "9"**，
+    先匹配 `vp08` 再判 9）与宽高；`appendPixelBuffer:withPresentationTime:`
+    把 CVPixelBuffer（'RGBA'/'BGRA' 自动交换 R/B）重排到编码尺寸，调
+    `dw_vpx_enc_frame`，把 `u32 size + u64 pts + payload` 追加到 writer data；
+    `finishWriting` 为 `isIvf` 加 32 字节 IVF 头（`DKIF`、版本 0、头长 32、
+    `VP80`/`VP90`、w/h、rate=30、scale=1、帧数）再写文件。
+  - `TrackOutRec` 增加 `isIvf/vpxCodec/vpxW/vpxH/vpxDec`；`addOutput:` 检查
+    文件头 `DKIF`（fourcc 在 `hb[8..11]`，**vp9 判断用 hb[10]=='9'**，之前
+    错用 hb[9] 导致 VP8 被当成 VP9 解码失败）、跳过 32 字节头；
+    `copyNextSampleBuffer` 读 `u32 size + u64 pts + payload`，用
+    `dw_vpx_dec_frame` 解到 `CVPixelBufferCreate('RGBA')`，返回
+    CMSampleBuffer（slot 0 为 NULL、slot 3 为像素缓冲）；读完置 status=2。
+  - `AVFoundationShim.c` 增加 `CMSampleBufferGetImageBuffer`（slot 0 为空时
+    返回 slot 3 的像素缓冲）。
+  - 链接：`libAVFoundation.dylib` 加 `-L swift/CoreVideo -needed_library
+    swift/CoreVideo/libCoreVideo.dylib`；同步到 tests/{tier2,swiftlibs,
+    foundation,ui/libs}。
+- 门禁：`tests/modern/media/vpxprobe.m`（run.sh 里 `out_vpx`/`want_vpx`，
+  bytes/lastB 归一化为 N）：VP8 与 VP9 各 `writer=1 appended=3 finished=1
+  ivf=1 fourcc=1 bytes=N reader=1 frames=3 match=3 lastB=N status=2` →
+  `MODERN_VPX_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

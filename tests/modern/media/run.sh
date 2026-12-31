@@ -126,3 +126,15 @@ EXP
 )"
 out_codec="$(printf '%s\n' "$out_codec" | sed -E 's/^(mp3=write=1 bytes=)[0-9]+/\1N/; s/^(mp3read=ok=1 len=)[0-9]+/\1N/')"
 if [ "$out_codec" = "$want_codec" ]; then echo "MODERN_AUDIO_CODEC_PASS"; else echo "MODERN_AUDIO_CODEC_FAIL"; diff <(printf '%s\n' "$want_codec") <(printf '%s\n' "$out_codec") || true; exit 1; fi
+
+# ---- P3.6 AVFoundation video codecs: VP8/VP9 (libvpx) via AVAssetWriter/Reader ----
+out_vpx="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 30 ./target/release/darwulator-rt "$HERE/vpxprobe.macho" 2>/dev/null)"
+printf '%s\n' "$out_vpx"
+want_vpx="$(cat <<'EXP'
+vpx=vp8 writer=1 appended=3 finished=1 ivf=1 fourcc=1 bytes=N reader=1 frames=3 match=3 lastB=N status=2
+vpx=vp9 writer=1 appended=3 finished=1 ivf=1 fourcc=1 bytes=N reader=1 frames=3 match=3 lastB=N status=2
+VPX_PROBE_DONE
+EXP
+)"
+out_vpx="$(printf '%s\n' "$out_vpx" | sed -E 's/ bytes=[0-9]+/ bytes=N/; s/ lastB=-?[0-9]+/ lastB=N/')"
+if [ "$out_vpx" = "$want_vpx" ]; then echo "MODERN_VPX_PASS"; else echo "MODERN_VPX_FAIL"; diff <(printf '%s\n' "$want_vpx") <(printf '%s\n' "$out_vpx") || true; exit 1; fi

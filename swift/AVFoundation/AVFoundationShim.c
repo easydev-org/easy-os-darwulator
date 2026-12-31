@@ -66,6 +66,13 @@ void *CMSampleBufferGetDataBuffer(void *sb) {
     if (!sb) return NULL;
     return ((void **)sb)[0];
 }
+/* P3.6: video sample buffers carry a CVPixelBuffer in slot 3 (see
+ * AVAssetReaderTrackOutput's IVF path); audio ones have slot 0 = block buffer. */
+void *CMSampleBufferGetImageBuffer(void *sb) {
+    if (!sb) return NULL;
+    if (((void **)sb)[0] == NULL) return ((void **)sb)[3];
+    return NULL;
+}
 size_t CMSampleBufferGetTotalSampleSize(void *sb) {
     void *bb = CMSampleBufferGetDataBuffer(sb);
     return CMBlockBufferGetDataLength(bb);
