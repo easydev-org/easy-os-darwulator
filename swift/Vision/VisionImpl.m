@@ -12,6 +12,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#include <unistd.h>
 #import <objc/runtime.h>
 #import <objc/message.h>
 extern const unsigned char *_dwCGImageCopyPixels(void *img, int *outW, int *outH);
@@ -521,6 +522,173 @@ static CRec *crrec(id o) { for (int i = 0; i < gCRN; i++) if ((id)gCR[i].obj == 
 - (NSArray<VNFaceObservation *> *)results { return (NSArray<VNFaceObservation *> *)[super results]; }
 @end
 
+extern void *dw_host_dlopen(const char *name, int flags);
+extern void *dw_host_dlsym(void *handle, const char *name);
+
+// ---- real OCR via tesseract (dlopen libtesseract.so.5) ---------------------
+typedef void *(*FnTessCreate)(void);
+typedef int (*FnTessInit3)(void *, const char *, const char *);
+typedef int (*FnTessSetVar)(void *, const char *, const char *);
+typedef void (*FnTessSetImage)(void *, const unsigned char *, int, int, int, int);
+typedef int (*FnTessRecognize)(void *, void *);
+typedef char *(*FnTessGetUTF8)(void *);
+typedef void (*FnTessDeleteText)(char *);
+typedef void *(*FnTessGetIterator)(void *);
+typedef int (*FnTessIterNext)(void *, int);
+typedef char *(*FnTessIterGetUTF8)(void *, int);
+typedef int (*FnTessIterConf)(void *, int);
+typedef void (*FnTessIterDelete)(void *);
+typedef int (*FnTessPageBBox)(void *, int, int *, int *, int *, int *);
+typedef void (*FnTessBaseDelete)(void *);
+typedef void (*FnTessBaseEnd)(void *);
+
+typedef struct {
+    int tried, ok;
+    void *lib;
+    FnTessCreate create;
+    FnTessInit3 init3;
+    FnTessSetVar setvar;
+    FnTessSetImage setimage;
+    FnTessRecognize recognize;
+    FnTessGetUTF8 getutf8;
+    FnTessDeleteText deltext;
+    FnTessGetIterator getiter;
+    FnTessIterNext iternext;
+    FnTessIterGetUTF8 itergetutf8;
+    FnTessIterConf iterconf;
+    FnTessIterDelete iterdelete;
+    FnTessPageBBox bbox;
+    FnTessBaseDelete basedelete;
+    FnTessBaseEnd baseend;
+} DwOcrApi;
+static DwOcrApi gOcr;
+static void dw_ocr_load(void) {
+    if (gOcr.tried) return;
+    gOcr.tried = 1;
+    void *h = dw_host_dlopen("libtesseract.so.5", 2);
+    if (!h) h = dw_host_dlopen("libtesseract.so", 2);
+    if (!h) return;
+    gOcr.lib = h;
+#define DW_SYM(field, name) gOcr.field = (void *)dw_host_dlsym(h, name); if (!gOcr.field) return;
+    DW_SYM(create, "TessBaseAPICreate");
+    DW_SYM(init3, "TessBaseAPIInit3");
+    DW_SYM(setvar, "TessBaseAPISetVariable");
+    DW_SYM(setimage, "TessBaseAPISetImage");
+    DW_SYM(recognize, "TessBaseAPIRecognize");
+    DW_SYM(getutf8, "TessBaseAPIGetUTF8Text");
+    DW_SYM(deltext, "TessDeleteText");
+    DW_SYM(getiter, "TessBaseAPIGetIterator");
+    DW_SYM(iternext, "TessResultIteratorNext");
+    DW_SYM(itergetutf8, "TessResultIteratorGetUTF8Text");
+    DW_SYM(iterconf, "TessResultIteratorConfidence");
+    DW_SYM(iterdelete, "TessResultIteratorDelete");
+    DW_SYM(bbox, "TessPageIteratorBoundingBox");
+    DW_SYM(basedelete, "TessBaseAPIDelete");
+    DW_SYM(baseend, "TessBaseAPIEnd");
+#undef DW_SYM
+    gOcr.ok = 1;
+}
+
+// Run OCR on an RGBA image; fills `out` with VNRecognizedTextObservation objects
+// (one per text line, bounding box in Vision normalised bottom-left coords).
+static void dw_ocr_run(const unsigned char *px, int w, int h, NSMutableArray *out) {
+    if (!px || w <= 0 || h <= 0 || !out) return;
+    dw_ocr_load();
+    if (!gOcr.ok) return;
+    void *api = gOcr.create();
+    if (!api) return;
+    // tessdata dir: env TESSDATA_PREFIX or the system default
+    const char *dd = getenv("TESSDATA_PREFIX");
+    char ddbuf[512];
+    if (!dd || !*dd) {
+        dd = "/usr/share/tesseract-ocr/5/tessdata";
+        if (access(dd, 0) != 0) { dd = "/usr/share/tesseract-ocr/4.00/tessdata"; if (access(dd, 0) != 0) dd = "/usr/share/tessdata"; }
+    }
+    snprintf(ddbuf, sizeof ddbuf, "%s", dd);
+    if (gOcr.init3(api, ddbuf, "eng") != 0) {
+        // fall back to no explicit datapath (tesseract's compiled-in default)
+        if (gOcr.init3(api, NULL, "eng") != 0) { gOcr.basedelete(api); return; }
+    }
+    gOcr.setvar(api, "tessedit_do_invert", "0");
+    gOcr.setvar(api, "user_defined_dpi", "300");
+    // tesseract wants tightly packed RGB (3 bytes/px) here: convert RGBA → RGB
+    unsigned char *rgb = (unsigned char *)malloc((size_t)w * (size_t)h * 3);
+    for (int i = 0; i < w * h; i++) {
+        rgb[i*3] = px[i*4]; rgb[i*3+1] = px[i*4+1]; rgb[i*3+2] = px[i*4+2];
+    }
+    gOcr.setimage(api, rgb, w, h, 3, w * 3);
+    free(rgb);
+    int rc = gOcr.recognize(api, NULL);
+    if (rc != 0) { gOcr.basedelete(api); return; }
+    // Collect per-line observations with the result iterator: RIL_PARA(4)
+    // visits the lines in the block hierarchy (RIL_TEXTLINE(2) returned 0
+    // for single-line images in this tesseract build); RIL_WORD(1) gives
+    // per-word boxes and confidences which are merged into lines below.
+    void *it = gOcr.getiter(api);
+    if (it) {
+        // pass 1: word-level boxes + confidences (RIL_WORD = 1)
+        // group words into lines by vertical overlap of their boxes.
+        typedef struct { char text[512]; int x1, y1, x2, y2; float conf; } DwOcrLine;
+        DwOcrLine *lines = (DwOcrLine *)calloc(64, sizeof(DwOcrLine));
+        int nlines = 0;
+        while (gOcr.iternext(it, 4)) {
+            char *txt = gOcr.itergetutf8(it, 4);
+            int x1 = 0, y1 = 0, x2 = 0, y2 = 0;
+            gOcr.bbox(it, 4, &x1, &y1, &x2, &y2);
+            float conf = gOcr.iterconf(it, 4) / 100.0f;
+            if (txt && *txt) {
+                int li = -1;
+                for (int k = 0; k < nlines; k++) {
+                    // same line if vertical centres are close (within half a line height)
+                    int cy = (y1 + y2) / 2, lcy = (lines[k].y1 + lines[k].y2) / 2;
+                    int lh = lines[k].y2 - lines[k].y1;
+                    if (lh < 4) lh = 4;
+                    if (cy >= lines[k].y1 - lh / 2 && cy <= lines[k].y2 + lh / 2) { li = k; break; }
+                }
+                if (li < 0 && nlines < 64) {
+                    li = nlines++;
+                    lines[li].x1 = x1; lines[li].y1 = y1; lines[li].x2 = x2; lines[li].y2 = y2;
+                    lines[li].conf = conf;
+                    lines[li].text[0] = 0;
+                }
+                if (li >= 0) {
+                    DwOcrLine *L = &lines[li];
+                    size_t cur = strlen(L->text);
+                    if (cur + strlen(txt) + 2 < sizeof L->text) {
+                        if (cur > 0) L->text[cur++] = ' ';
+                        strcpy(L->text + cur, txt);
+                    }
+                    if (x1 < L->x1) L->x1 = x1;
+                    if (y1 < L->y1) L->y1 = y1;
+                    if (x2 > L->x2) L->x2 = x2;
+                    if (y2 > L->y2) L->y2 = y2;
+                    if (conf > L->conf) L->conf = conf;
+                }
+            }
+            if (txt) gOcr.deltext(txt);
+        }
+        for (int k = 0; k < nlines; k++) {
+            DwOcrLine *L = &lines[k];
+            if (!L->text[0]) continue;
+            NSString *str = [NSString stringWithUTF8String:L->text];
+            float conf = L->conf > 0 ? L->conf : 0.5f;
+            VNRecognizedText *rt = [[VNRecognizedText alloc] initWithString:str confidence:conf];
+            NSMutableArray *cands = [NSMutableArray array];
+            [cands addObject:rt];
+            VNRecognizedTextObservation *obs = [[VNRecognizedTextObservation alloc] init];
+            vnobs(obs)->text = cands;
+            vnobs(obs)->confidence = conf;
+            // Vision coordinates: origin bottom-left
+            vnobs(obs)->box = CGRectMake((double)L->x1 / w, 1.0 - (double)L->y2 / h,
+                                         (double)(L->x2 - L->x1) / w, (double)(L->y2 - L->y1) / h);
+            [out addObject:obs];
+        }
+        free(lines);
+        gOcr.iterdelete(it);
+    }
+    gOcr.basedelete(api);
+}
+
 @implementation VNImageRequestHandler {
     id _image;
     int _w, _h;
@@ -559,7 +727,9 @@ static CRec *crrec(id o) { for (int i = 0; i < gCRN; i++) if ((id)gCR[i].obj == 
         if (!r) continue;
         VNReqRec *rec = vnreq(r);
         NSMutableArray *res = [NSMutableArray array];
-        if ([r isKindOfClass:[VNGenerateImageFeaturePrintRequest class]]) {
+        if ([r isKindOfClass:[VNRecognizeTextRequest class]]) {
+            if (_px && _w > 0 && _h > 0) dw_ocr_run(_px, _w, _h, res);
+        } else if ([r isKindOfClass:[VNGenerateImageFeaturePrintRequest class]]) {
             VNFeaturePrintObservation *o = [[VNFeaturePrintObservation alloc] init];
             FPRec *fr = fprec(o);
             vn_feature_print(_px, _w, _h, fr->feat);

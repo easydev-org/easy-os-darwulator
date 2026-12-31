@@ -2296,3 +2296,28 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   （run.sh 的 `kwant` 同步）→ `MODERN_PDFKIT_PASS` 3 次；run_all 111/111。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 Vision：原生 OCR（tesseract，运行时 dlopen）
+
+- 安装：`apt-get install -y tesseract-ocr tesseract-ocr-eng`（共享 pod；
+  `libtesseract.so.5`、`/usr/share/tesseract-ocr/5/tessdata/eng.traineddata`）。
+- `swift/Vision/VisionImpl.m`：
+  - `DwOcrApi` + `dw_ocr_load()`：`dw_host_dlopen("libtesseract.so.5")`（回退
+    `libtesseract.so`）+ `dw_host_dlsym` 取 `TessBaseAPICreate`/`Init3`/
+    `SetVariable`/`SetImage`/`Recognize`/`GetUTF8Text`/`GetIterator`/
+    `TessResultIteratorNext`/`GetUTF8Text`/`Confidence`/`Delete`/
+    `TessPageIteratorBoundingBox`/`TessBaseAPIDelete`/`TessBaseAPIEnd`。
+  - `dw_ocr_run(px, w, h, out)`：RGBA→RGB 打包，`TessBaseAPISetImage(api,
+    rgb, w, h, 3, w*3)`；`tessedit_do_invert=0`、`user_defined_dpi=300`；
+    `TessBaseAPIInit3(api, tessdata, "eng")`（失败时再试 NULL 路径）。
+  - 结果遍历：`TessResultIteratorNext(it, 4)` + `itergetutf8/bbox/conf`，
+    按垂直中心重叠把词合并成行，生成 `VNRecognizedTextObservation`（text
+    候选数组 + confidence + Vision 归一化左下原点 box）。
+  - **关键坑**：这个 tesseract 5.5 构建里 `TessResultIteratorNext` 只有
+    `RIL_PARA`(4) 返回 true，`RIL_TEXTLINE`(2)/`RIL_WORD`(1)/`RIL_BLOCK`(3)
+    全返回 0（用 level 1/2/3 时 count=0，level 4 才能拿到文字与包围盒）。
+  - `performRequests:` 里 `VNRecognizeTextRequest` 分支：`_px && _w > 0`
+    时调用 `dw_ocr_run`，否则结果为空（保持旧 `vn=results=0` 用例）。
+- 门禁：`tests/modern/ml/probe.m` 新增 200×80 黑白块状字母图（H 形）→
+  `ocr=ok=1 count=1 text=H conf=0.50 box=1` → `MODERN_ML_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

@@ -212,6 +212,30 @@ int main(void) {
                    lm2 && [lm2 allPoints] ? (unsigned long)[[lm2 allPoints] pointCount] : 0UL,
                    ao && [ao labels] ? (long)[[ao labels] count] : 0L);
         }
+        // ---- P3.6: real OCR (tesseract) on a synthetic block-letter image ----
+        {
+            extern void *_dwCGImageCreateRGBA(const unsigned char *px, int w, int h);
+            int w = 200, h = 80;
+            unsigned char opx[200 * 80 * 4];
+            for (int i = 0; i < w * h; i++) { opx[i*4]=255; opx[i*4+1]=255; opx[i*4+2]=255; opx[i*4+3]=255; }
+            #define O_SET(x, y) { int _i = ((y) * w + (x)) * 4; opx[_i]=0; opx[_i+1]=0; opx[_i+2]=0; }
+            for (int y = 15; y < 65; y++) { for (int x = 30; x < 38; x++) O_SET(x, y); for (int x = 62; x < 70; x++) O_SET(x, y); }
+            for (int y = 36; y < 44; y++) { for (int x = 38; x < 62; x++) O_SET(x, y); }
+            for (int y = 15; y < 65; y++) { for (int x = 90; x < 98; x++) O_SET(x, y); }
+            for (int y = 36; y < 44; y++) { for (int x = 98; x < 112; x++) O_SET(x, y); }
+            for (int y = 15; y < 65; y++) { for (int x = 112; x < 120; x++) O_SET(x, y); }
+            void *ocg = _dwCGImageCreateRGBA(opx, w, h);
+            VNImageRequestHandler *oh = [[VNImageRequestHandler alloc] initWithCGImage:(CGImageRef)ocg options:@{}];
+            VNRecognizeTextRequest *oreq = [[VNRecognizeTextRequest alloc] init];
+            NSError *oerr = nil;
+            BOOL ook = [oh performRequests:@[oreq] error:&oerr];
+            NSArray *oobs = [oreq results];
+            VNRecognizedTextObservation *oo = oobs.count ? [oobs objectAtIndexedSubscript:0] : nil;
+            VNRecognizedText *ot = oo ? [[oo topCandidates:1] firstObject] : nil;
+            printf("ocr=ok=%d count=%d text=%s conf=%.2f box=%d\n", ook ? 1 : 0, (int)oobs.count,
+                   ot ? [[ot string] UTF8String] : "(null)", ot ? [ot confidence] : 0.0,
+                   oo && [oo boundingBox].size.width > 0.05 ? 1 : 0);
+        }
         printf("ML_PROBE_DONE\n");
     }
     return 0;

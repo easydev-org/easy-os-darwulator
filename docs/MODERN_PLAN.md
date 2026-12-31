@@ -1240,6 +1240,24 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   ui/libs,tier2,text/libs,metal/libs}` and rebuild `tests/modern/imaging/
   probe.macho`.  Probe (`tests/modern/imaging`): `cgextra=curve=true cmyk=true
   fill=2 stroke=true shadow=true rule=true`.
+- **Native OCR (done, P3.6 slice)**: `VisionImpl.m` now runs real text
+  recognition for `VNRecognizeTextRequest` through tesseract (installed into
+  the shared pod via `apt-get install tesseract-ocr tesseract-ocr-eng`;
+  `libtesseract.so.5` + `eng.traineddata`), loaded at runtime with
+  `dw_host_dlopen("libtesseract.so.5")` + `dw_host_dlsym` (TessBaseAPICreate/
+  Init3/SetVariable/SetImage/Recognize/GetUTF8Text/GetIterator/
+  TessResultIteratorNext/GetUTF8Text/Confidence/Delete/TessPageIteratorBoundingBox/
+  TessBaseAPIDelete).  The handler's RGBA copy is converted to packed RGB and
+  passed to `TessBaseAPISetImage(api, rgb, w, h, 3, w*3)`; word-level results
+  are merged into line observations (vertical-overlap grouping) and turned
+  into `VNRecognizedTextObservation`s (text + confidence + Vision-normalised
+  bottom-left bounding box).  **Gotcha**: in this tesseract build
+  `TessResultIteratorNext` only returns true for `RIL_PARA` (4) — TEXTLINE(2)/
+  WORD(1)/BLOCK(3) return 0 — so the iterator is driven at level 4 (each
+  paragraph is one line for single-line images).  Probe (`tests/modern/ml`):
+  `ocr=ok=1 count=1 text=H conf=0.50 box=1` (a 200×80 synthetic block-letter
+  image; the "H" is recognised with a bounding box).  The old empty-result
+  OCR probe (`vn=ok=1 completed=1 results=0` with a NULL image) is unchanged.
 - **CGPDF object model + content scanner (done, P2.1 slice)**: new
   `swift/CoreGraphics/CoreGraphicsPDFObjects.swift` implements the PDF object
   API on a tiny PDF tokenizer/parser (`_DwPDFLexer`/`_dwPDFParseVal`):
@@ -1474,7 +1492,7 @@ this document:
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
 | 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART (`modern/fs`, `modern/sys`: FSEvents, session trash/xattr, search paths, NSUserDefaults, .strings) |
 | 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART (`modern/sys`: app container, launchd/plist, localization) |
-| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + relationships (NSRelationshipDescription/relationshipsByName) + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer + AVAudioEngine offline manual rendering (format/PCM buffer/time/player node), AVAssetExportSession, AVAssetReader/AVAssetReaderTrackOutput (chunked sample buffers + status machine) + AVAssetWriter/AVAssetWriterInput (WAV mux + status machine), WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters (color matrix/controls/blur/compositing/mono + invert/sepia/exposure/hue/posterize/monochrome) + CIContext PNG/JPEG/HEIF export; remaining: native neural detectors (OCR/face), WebKit layout/rendering, real media codecs) |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + relationships (NSRelationshipDescription/relationshipsByName) + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer + AVAudioEngine offline manual rendering (format/PCM buffer/time/player node), AVAssetExportSession, AVAssetReader/AVAssetReaderTrackOutput (chunked sample buffers + status machine) + AVAssetWriter/AVAssetWriterInput (WAV mux + status machine), WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters (color matrix/controls/blur/compositing/mono + invert/sepia/exposure/hue/posterize/monochrome) + CIContext PNG/JPEG/HEIF export; remaining: native neural face detectors, full WebKit CSS layout engine, real video codecs — OCR is now real via tesseract) |
 
 **Global acceptance for every stream**
 1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate

@@ -31,6 +31,7 @@ classifier=loaded=1 label=dog probCount=2 predName=classLabel
 vision2=ok=1 fp=32 type=1 dist=1,0.0 cls=4,dark rect=1 hor=1 sal=1
 multiarray=count=3 shape=1 v0=0.0 v1=7.5 vec=1 n=2 out=8.5,2.5
 vision3=ok=1 contours=1 texts=1 humans=1 animals=1 lm=1 pts=5 labels=1
+ocr=ok=1 count=1 text=H conf=0.50 box=1
 ML_PROBE_DONE
 EXP
 )"
