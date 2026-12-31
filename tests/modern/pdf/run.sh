@@ -18,6 +18,7 @@ magic=%PDF-1.4 eof=1
 doc=1 pages=2
 page2=200x100
 page1=200x100 nil=1
+info=ver=1.4 enc=0 unlocked=1 rot=0
 missing=1
 PDF_PROBE_DONE
 EXP

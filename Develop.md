@@ -1822,3 +1822,16 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   animals=1 lm=1 pts=5 labels=1` → `MODERN_ML_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 PDF：文档版本 / 加密标志 / 页面旋转
+
+- `swift/CoreGraphics/CoreGraphicsPDF.swift`：
+  - `_DwPDFDocState` 增加 `versionMajor/versionMinor/encrypted/pageRotations`；
+    `_pdfParse` 解析 `%PDF-M.m` 头、全文中 `/Encrypt`、每个页面对象里的
+    `/Rotate N`；`_dwPDFPages` 值改为 `(CGRect, pageNumber, rotation)`。
+  - 新导出：`CGPDFDocumentGetVersion(doc, &major, &minor)`（Int32）、
+    `CGPDFDocumentIsEncrypted`、`CGPDFDocumentIsUnlocked`（= !encrypted）、
+    `CGPDFPageGetRotationAngle`。
+- 门禁：`tests/modern/pdf/probe.c` 新增 `info=ver=1.4 enc=0 unlocked=1 rot=0`
+  → `MODERN_PDF_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

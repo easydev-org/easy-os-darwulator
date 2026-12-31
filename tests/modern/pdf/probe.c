@@ -13,6 +13,10 @@ extern void CGPDFContextClose(CGContextRef ctx);
 extern CGPDFDocumentRef CGPDFDocumentCreateWithURL(CFURLRef url);
 extern size_t CGPDFDocumentGetNumberOfPages(CGPDFDocumentRef doc);
 extern CGPDFPageRef CGPDFDocumentGetPage(CGPDFDocumentRef doc, size_t pageNumber);
+extern void CGPDFDocumentGetVersion(CGPDFDocumentRef doc, int *major, int *minor);
+extern bool CGPDFDocumentIsEncrypted(CGPDFDocumentRef doc);
+extern bool CGPDFDocumentIsUnlocked(CGPDFDocumentRef doc);
+extern int CGPDFPageGetRotationAngle(CGPDFPageRef page);
 extern CGRect CGPDFPageGetBoxRect(CGPDFPageRef page, int box);
 extern void CGContextFillRect(CGContextRef c, CGRect r);
 extern void CGContextSetRGBFillColor(CGContextRef c, CGFloat r, CGFloat g, CGFloat b, CGFloat a);
@@ -48,6 +52,10 @@ int main(void) {
         CGPDFPageRef pg1 = CGPDFDocumentGetPage(doc, 1);
         CGRect b1 = CGPDFPageGetBoxRect(pg1, 0);
         printf("page1=%.0fx%.0f nil=%d\n", (double)b1.size.width, (double)b1.size.height, CGPDFDocumentGetPage(doc, 3) == NULL ? 1 : 0);
+        int vmaj = 0, vmin = 0;
+        CGPDFDocumentGetVersion(doc, &vmaj, &vmin);
+        printf("info=ver=%d.%d enc=%d unlocked=%d rot=%d\n", vmaj, vmin, CGPDFDocumentIsEncrypted(doc) ? 1 : 0,
+               CGPDFDocumentIsUnlocked(doc) ? 1 : 0, CGPDFPageGetRotationAngle(pg));
     }
     { CFStringRef bad = CFStringCreateWithCString(NULL, "/nonexistent/x.pdf", kCFStringEncodingUTF8);
       CFURLRef burl = CFURLCreateWithFileSystemPath(NULL, bad, 0, 0);

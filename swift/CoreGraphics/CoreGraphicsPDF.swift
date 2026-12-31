@@ -219,14 +219,40 @@ public func _dwCGDataConsumerCreateWithCFData(_ data: UnsafeMutableRawPointer?) 
 
 final class _DwPDFDocState {
     var pageBoxes: [CGRect] = []
+    var pageRotations: [Int] = []
     var data: [UInt8] = []
+    var versionMajor: Int = 1
+    var versionMinor: Int = 4
+    var encrypted: Bool = false
 }
 nonisolated(unsafe) private var _dwPDFDocs: [ObjectIdentifier: _DwPDFDocState] = [:]
-nonisolated(unsafe) private var _dwPDFPages: [ObjectIdentifier: (CGRect, Int)] = [:]
+nonisolated(unsafe) private var _dwPDFPages: [ObjectIdentifier: (CGRect, Int, Int)] = [:]
 
 private func _pdfParse(_ bytes: [UInt8]) -> _DwPDFDocState {
     let st = _DwPDFDocState()
     st.data = bytes
+    // %PDF-M.m header version
+    if bytes.count >= 8 && bytes[0] == 0x25 && bytes[1] == 0x50 && bytes[2] == 0x44 && bytes[3] == 0x46 && bytes[4] == 0x2D {
+        var v = 5
+        var maj = 0, min = 0
+        while v < bytes.count && bytes[v] >= 48 && bytes[v] <= 57 { maj = maj * 10 + Int(bytes[v] - 48); v += 1 }
+        if v < bytes.count && bytes[v] == 46 {
+            v += 1
+            while v < bytes.count && bytes[v] >= 48 && bytes[v] <= 57 { min = min * 10 + Int(bytes[v] - 48); v += 1 }
+        }
+        st.versionMajor = maj; st.versionMinor = min
+    }
+    // "/Encrypt" in the trailer means the document is encrypted
+    do {
+        let patEnc: [UInt8] = Array("/Encrypt".utf8)
+        var e = 0
+        while e + patEnc.count <= bytes.count {
+            var ok = true
+            for k in 0..<patEnc.count where bytes[e + k] != patEnc[k] { ok = false; break }
+            if ok { st.encrypted = true; break }
+            e += 1
+        }
+    }
     // Byte-level scanner: find "/Type /Page" (not "/Pages"), then the next
     // "/MediaBox [ a b c d ]" and parse the four numbers ASCII-style.
     let patPage: [UInt8] = Array("/Type /Page".utf8)
@@ -283,6 +309,20 @@ private func _pdfParse(_ bytes: [UInt8]) -> _DwPDFDocState {
                 j += 1
             }
             st.pageBoxes.append(box)
+            // /Rotate N in the same page object
+            var rot = 0
+            var r = i + patPage.count
+            let patRot: [UInt8] = Array("/Rotate".utf8)
+            while r + patRot.count <= bytes.count && !match(patEnd, at: r) {
+                if match(patRot, at: r) {
+                    var k = r + patRot.count
+                    while k < bytes.count && (bytes[k] == 32 || bytes[k] == 10 || bytes[k] == 13) { k += 1 }
+                    if let v = parseNum(&k) { rot = Int(v) }
+                    break
+                }
+                r += 1
+            }
+            st.pageRotations.append(rot)
             i = j
         } else { i += 1 }
     }
@@ -316,7 +356,7 @@ public func _dwCGPDFDocumentGetPage(_ doc: UnsafeRawPointer?, _ pageNumber: Int)
     let o = Unmanaged<CGPDFDocument>.fromOpaque(d).takeUnretainedValue()
     guard let st = _dwPDFDocs[ObjectIdentifier(o)], pageNumber >= 1, pageNumber <= st.pageBoxes.count else { return nil }
     let page = CGPDFPage()
-    _dwPDFPages[ObjectIdentifier(page)] = (st.pageBoxes[pageNumber - 1], pageNumber)
+    _dwPDFPages[ObjectIdentifier(page)] = (st.pageBoxes[pageNumber - 1], pageNumber, st.pageRotations[pageNumber - 1])
     return OpaquePointer(Unmanaged.passRetained(page).toOpaque())
 }
 
@@ -349,6 +389,34 @@ public func _dwCGPDFPageRelease(_ page: UnsafeRawPointer?) {
 public func _dwCGPDFDocumentGetTypeID() -> UInt { return 0x50444644 }
 @_cdecl("CGPDFPageGetTypeID")
 public func _dwCGPDFPageGetTypeID() -> UInt { return 0x50444650 }
+
+@_cdecl("CGPDFDocumentGetVersion")
+public func _dwCGPDFDocumentGetVersion(_ doc: UnsafeRawPointer?, _ major: UnsafeMutablePointer<Int32>?, _ minor: UnsafeMutablePointer<Int32>?) {
+    guard let d = doc else { return }
+    let o = Unmanaged<CGPDFDocument>.fromOpaque(d).takeUnretainedValue()
+    guard let st = _dwPDFDocs[ObjectIdentifier(o)] else { return }
+    major?.pointee = Int32(st.versionMajor)
+    minor?.pointee = Int32(st.versionMinor)
+}
+@_cdecl("CGPDFDocumentIsEncrypted")
+public func _dwCGPDFDocumentIsEncrypted(_ doc: UnsafeRawPointer?) -> Bool {
+    guard let d = doc else { return false }
+    let o = Unmanaged<CGPDFDocument>.fromOpaque(d).takeUnretainedValue()
+    return _dwPDFDocs[ObjectIdentifier(o)]?.encrypted ?? false
+}
+@_cdecl("CGPDFDocumentIsUnlocked")
+public func _dwCGPDFDocumentIsUnlocked(_ doc: UnsafeRawPointer?) -> Bool {
+    guard let d = doc else { return false }
+    let o = Unmanaged<CGPDFDocument>.fromOpaque(d).takeUnretainedValue()
+    guard let st = _dwPDFDocs[ObjectIdentifier(o)] else { return false }
+    return !st.encrypted
+}
+@_cdecl("CGPDFPageGetRotationAngle")
+public func _dwCGPDFPageGetRotationAngle(_ page: UnsafeRawPointer?) -> Int32 {
+    guard let p = page else { return 0 }
+    let o = Unmanaged<CGPDFPage>.fromOpaque(p).takeUnretainedValue()
+    return Int32(_dwPDFPages[ObjectIdentifier(o)]?.2 ?? 0)
+}
 
 // ---- CGContext C-ABI drawing entry points (used by C/ObjC clients) --------
 
