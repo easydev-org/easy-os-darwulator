@@ -687,3 +687,55 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - 回归：run_all 103/103、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）、swiftui_vm golden
   PASS。
+
+## P2.1 PDF context / document + ImageIO WebP/HEIC（收尾切片）
+
+- 新文件 `swift/CoreGraphics/CoreGraphicsPDF.swift`（`swift/build_ui.sh` 的
+  `build_mod CoreGraphics` 自动编入）：
+  - PDF 1.4 写入：`CGPDFContextCreateWithURL(url, &mediaBox, NULL)` /
+    `CGPDFContextCreate(consumer, ...)` 创建带 `_DwPDFState`（页列表/MediaBox/
+    路径/CFData）的 CGContext；`CGPDFContextBeginPage` 记下 `ops.count` 作为
+    游标；`CGPDFContextEndPage` 把这一页的 CGContext ops 序列化为 PDF 内容流
+    （`rg`/`RG`/`re f`/`re S`/贝塞尔椭圆/`BT /F1 … Tf … Td (…) Tj ET`）；
+    `CGPDFContextClose` 生成 catalog/pages tree/字体/page 对象（含
+    `/MediaBox`）/content stream/xref/trailer 并用 `dw_fs_write_file` 写出
+    （或 `CFDataAppendBytes` 追加到 consumer 的 CFData）。
+  - PDF 读取：`CGPDFDocumentCreateWithURL`（校验 `%PDF` 魔数 → 字节级扫描
+    `/Type /Page`（排除 `/Pages`）和 `/MediaBox [a b c d]`，每个 page 的
+    MediaBox 只在本页对象内找，遇到 `endobj` 停）、`GetNumberOfPages`、
+    `GetPage`、`CGPDFPageGetBoxRect`、Retain/Release/GetTypeID。
+  - 同时补齐 C ABI 的 `CGContext*` 绘制入口（`@_cdecl`）：
+    `CGContextFillRect`/`StrokeRect`/`SetRGBFillColor`/`SetRGBStrokeColor`/
+    `SetLineWidth`/`TranslateCTM`/`ScaleCTM`/`RotateCTM`/`SaveGState`/
+    `RestoreGState`/`FillEllipseInRect`/`StrokeEllipseInRect`/`AddRect`/
+    `BeginPath`/`MoveToPoint`/`AddLineToPoint`/`ClosePath`/`FillPath`/
+    `StrokePath`/`Clip`/`ClipToRect`/`SetAlpha`。
+  - **坑 1**：`CGContext` 的 Swift 实例方法不会以 C 符号导出，C/ObjC 探针
+    需要 `@_cdecl("CGContextFillRect")` 之类的入口。
+  - **坑 2**：本仓库 Foundation 的 `String.split(whereSeparator:)` +
+    `Double(Substring)` 对 ASCII 数字返回空、`range(of:range:)` 也不可用 →
+    PDF 解析直接用 `[UInt8]` 字节扫描手写数字解析（别改回 String 子串）。
+- `swift/ImageIO/ImageIOC.c`：
+  - `dw_type_kind` 判断顺序：**webp/heic 必须在 bmp 之前**——
+    `org.webmproject.webp` 里含 `bmp` 子串（`webm|p`），先判 bmp 会把 WebP
+    误送到 BMP 编码器（文件头是 `BM`）。
+  - `dw_webp_encode_rgba`：`WebPEncodeRGBA(data,w,h,stride,quality,out)` /
+    `WebPEncodeLosslessRGBA(data,w,h,stride,out)`，**不要**对 libwebp 返回的
+    缓冲区调 `free`/`WebPFree`（host dlopen 库分配的内存在 host 堆，guest free
+    会 `free(): invalid pointer`；踩过：参数错位把 quality 当 stride 也会崩）。
+    本机 libwebp.so.7 的 WebPEncodeRGBA 独立进程也返回垃圾/segfault，因此默认
+    不调用（仅 `DW_IMG_WEBP=1` 时尝试），失败返回 NULL → 调用方回落 PNG。
+  - `dw_heic_encode_rgba`：libheif（heif_context_alloc →
+    heif_context_get_encoder_for_format(1=HEVC) → heif_image_create(w,h,1,11)
+    → heif_image_add_plane(img,10,w,h,8) → heif_context_encode_image →
+    heif_context_write_to_file 到 `$TMPDIR/dw_heic_<pid>_<seq>.heic` 再读回；
+    不要用 `mkstemps`——ddarwulator 未实现该符号，会导致 libImageIO 加载失败）。
+    本机 libheif 没有 HEVC 编码插件（get_encoder 返回错误码 3），自然回落 PNG。
+- 门禁：新 `tests/modern/pdf/{probe.c,run.sh}`（`MODERN_PDF_PASS`，已加入
+  run_all，共 104 项）：`ctx=1`/`closed=1`/`magic=%PDF-1.4 eof=1`/
+  `doc=1 pages=2`/`page2=200x100`/`page1=200x100 nil=1`/`missing=1`。
+  `tests/modern/imaging` 新增 webp/heic 两行（bytes 用 N 归一化），期望
+  `webp=encode=ok=1 magic=0 bytes=N roundtrip=4x2`、`heic=encode=ok=1 bytes=N
+  ftyp=0 png=1`。
+- 回归：run_all 104/104、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

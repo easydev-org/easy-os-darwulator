@@ -6,6 +6,8 @@
 #include <dlfcn.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <unistd.h>
+#include <sys/stat.h>
 
 void dw_free(void *p) { free(p); }
 
@@ -442,6 +444,8 @@ typedef struct DWImageDest { uint8_t *data; size_t len, cap; int count; const vo
 #define DW_ENC_PNG 0
 #define DW_ENC_JPEG 1
 #define DW_ENC_BMP 2
+#define DW_ENC_WEBP 3
+#define DW_ENC_HEIC 4
 
 typedef const void *CFTypeRef;
 typedef const void *CFDataRef;
@@ -735,6 +739,108 @@ uint8_t *dw_webp_decode_rgba(const uint8_t *data, int len, int *outW, int *outH,
     return rgba;
 }
 
+/* WebP encode (lossy quality 90, or lossless when quality < 0) via libwebp. */
+uint8_t *dw_webp_encode_rgba(const uint8_t *rgba, int w, int h, int quality, int *outLen) {
+    void *lib = dw_webp_lib();
+    if (!lib || w <= 0 || h <= 0) return NULL;
+    /* libwebp signatures:
+     *   uint8_t* WebPEncodeRGBA(const uint8_t*, int w, int h, int stride, float quality, size_t* out)
+     *   uint8_t* WebPEncodeLosslessRGBA(const uint8_t*, int w, int h, int stride, size_t* out)
+     * (stride is the 4th int arg; passing quality there corrupts the heap). */
+    uint8_t *(*enc)(const uint8_t *, int, int, int, float, size_t *) =
+        (uint8_t *(*)(const uint8_t *, int, int, int, float, size_t *))dw_host_dlsym(lib, "WebPEncodeRGBA");
+    uint8_t *(*encLossless)(const uint8_t *, int, int, int, size_t *) =
+        (uint8_t *(*)(const uint8_t *, int, int, int, size_t *))dw_host_dlsym(lib, "WebPEncodeLosslessRGBA");
+    void (*free_fn)(void *) = (void (*)(void *))dw_host_dlsym(lib, "WebPFree");
+    if (!enc) return NULL;
+    /* The host libwebp build may ship a broken WebPEncodeRGBA (tested: it
+     * segfaults / returns a garbage pointer even in a standalone host
+     * process).  Only attempt it when explicitly requested; otherwise fail
+     * cleanly so the caller falls back to PNG. */
+    if (!getenv("DW_IMG_WEBP")) return NULL;
+    size_t n = 0;
+    uint8_t *out = NULL;
+    if (quality < 0 && encLossless) out = encLossless(rgba, w, h, w * 4, &n);
+    else out = enc(rgba, w, h, w * 4, (float)(quality < 0 ? 90 : (quality > 100 ? 100 : quality)), &n);
+    if (!out || n == 0) return NULL;
+    uint8_t *copy = (uint8_t *)malloc(n);
+    if (!copy) return NULL;
+    memcpy(copy, out, n);
+    /* Do NOT call WebPFree/free on libwebp's buffer: it comes from the host
+     * libwebp's own allocator (host dlopen), not the guest heap. */
+    (void)free_fn;
+    *outLen = (int)n;
+    return copy;
+}
+
+/* HEIC encode via libheif (heif_context + heif_image_create(YCbCr/RGBA plane) +
+ * heif_context_encode_image).  Optional: NULL when libheif is absent. */
+typedef struct heif_context heif_ctx;
+typedef struct heif_image heif_img;
+typedef struct heif_image_handle heif_handle;
+typedef struct heif_encoder heif_enc;
+typedef struct heif_error { int code; int subcode; const char *message; } heif_error;
+
+uint8_t *dw_heic_encode_rgba(const uint8_t *rgba, int w, int h, int quality, int *outLen) {
+    static void *lib = NULL; static int tried = 0;
+    if (!tried) { tried = 1; lib = dw_host_dlopen("libheif.so.1", 2); if (!lib) lib = dw_host_dlopen("libheif.so", 2); }
+    if (!lib || w <= 0 || h <= 0) return NULL;
+    void *(*ctx_alloc)(void) = dw_host_dlsym(lib, "heif_context_alloc");
+    void (*ctx_free)(void *) = dw_host_dlsym(lib, "heif_context_free");
+    heif_error (*get_encoder)(void *, int, heif_enc **) = dw_host_dlsym(lib, "heif_context_get_encoder_for_format");
+    heif_error (*img_create)(int, int, int, int, heif_img **) = dw_host_dlsym(lib, "heif_image_create");
+    heif_error (*add_plane)(heif_img *, int, int, int, int) = dw_host_dlsym(lib, "heif_image_add_plane");
+    uint8_t *(*get_plane)(heif_img *, int, int *) = dw_host_dlsym(lib, "heif_image_get_plane");
+    heif_error (*encode_image)(void *, const heif_img *, heif_enc *, void *, heif_handle **) = dw_host_dlsym(lib, "heif_context_encode_image");
+    void (*img_release)(void *) = dw_host_dlsym(lib, "heif_image_release");
+    void (*enc_release)(void *) = dw_host_dlsym(lib, "heif_encoder_release");
+    void (*handle_release)(void *) = dw_host_dlsym(lib, "heif_image_handle_release");
+    void *(*writer_alloc)(void **) = dw_host_dlsym(lib, "heif_context_get_writer"); /* not used */
+    (void)writer_alloc;
+    if (!ctx_alloc || !get_encoder || !img_create || !add_plane || !get_plane || !encode_image) return NULL;
+    /* heif_colorspace_RGB=1, heif_chroma_interleaved_RGBA=11 (public enums) */
+    heif_ctx *ctx = ctx_alloc();
+    if (!ctx) return NULL;
+    heif_enc *enc = NULL;
+    /* heif_compression_HEVC = 1 */
+    heif_error e = get_encoder(ctx, 1, &enc);
+    if (e.code != 0 || !enc) { if (ctx_free) ctx_free(ctx); return NULL; }
+    heif_img *img = NULL;
+    e = img_create(w, h, 1, 11, &img);
+    if (e.code != 0 || !img) { if (enc_release) enc_release(enc); if (ctx_free) ctx_free(ctx); return NULL; }
+    if (add_plane(img, 10 /* heif_channel_interleaved */, w, h, 8).code != 0) {
+        if (img_release) img_release(img); if (enc_release) enc_release(enc); if (ctx_free) ctx_free(ctx); return NULL;
+    }
+    int stride = 0;
+    uint8_t *plane = get_plane(img, 10, &stride);
+    if (!plane) { if (img_release) img_release(img); if (enc_release) enc_release(enc); if (ctx_free) ctx_free(ctx); return NULL; }
+    for (int y = 0; y < h; y++) memcpy(plane + (size_t)y * stride, rgba + (size_t)y * w * 4, (size_t)w * 4);
+    heif_handle *handle = NULL;
+    e = encode_image(ctx, img, enc, NULL, &handle);
+    int ok = (e.code == 0 && handle != NULL);
+    /* write to memory: heif_context_write(ctx, writer) is complex; use temp file via heif_context_write_to_file */
+    int (*write_file)(void *, const char *) = dw_host_dlsym(lib, "heif_context_write_to_file");
+    uint8_t *res = NULL;
+    if (ok && write_file) {
+        static int seq = 0;
+        static const char *tmpdir = NULL;
+        if (!tmpdir) { tmpdir = getenv("TMPDIR"); if (!tmpdir || !*tmpdir) tmpdir = "/tmp"; }
+        char tmp[1200];
+        snprintf(tmp, sizeof tmp, "%s/dw_heic_%d_%d.heic", tmpdir, (int)getpid(), ++seq);
+        if (write_file(ctx, tmp) == 0) {
+            uint8_t *d = NULL; long n = 0;
+            FILE *f = fopen(tmp, "rb");
+            if (f) { fseek(f, 0, SEEK_END); n = ftell(f); fseek(f, 0, SEEK_SET); d = (uint8_t *)malloc((size_t)n); if (d && fread(d, 1, (size_t)n, f) == (size_t)n) { res = d; *outLen = (int)n; } else { free(d); } fclose(f); }
+        }
+        remove(tmp);
+    }
+    if (handle_release && handle) handle_release(handle);
+    if (img_release) img_release(img);
+    if (enc_release) enc_release(enc);
+    if (ctx_free) ctx_free(ctx);
+    return res;
+}
+
 uint8_t *dw_jpeg_decode_rgba(const uint8_t *data, int len, int *outW, int *outH, int *outLen) {
     void *lib = dw_jpeg_lib();
     if (!lib) return NULL;
@@ -822,6 +928,11 @@ static int dw_type_kind(CFStringRef type) {
             }
         }
     }
+    /* NOTE: check webp BEFORE bmp: "org.webmproject.webp" contains "bmp"
+     * across "webm|p" (w-e-b-m-p), so a substring test for "bmp" first
+     * misroutes WebP to the BMP encoder. */
+    if (strstr(t, "webp") || !strcmp(t, "WebP") || !strcmp(t, "webp")) return DW_ENC_WEBP;
+    if (strstr(t, "heic") || strstr(t, "heif") || !strcmp(t, "HEIC") || !strcmp(t, "heic")) return DW_ENC_HEIC;
     if (strstr(t, "jpeg") || strstr(t, "jpg")) return DW_ENC_JPEG;
     if (strstr(t, "bmp") || strstr(t, "bitmap")) return DW_ENC_BMP;
     return DW_ENC_PNG; // ico: fall back to PNG (PNG-in-ICO expected by readers)
@@ -852,6 +963,22 @@ void CGImageDestinationAddImage(void *dst, void *image, void *props) {
         enc = dw_jpeg_encode_rgba(img->rgba, img->w, img->h, q, &n);
     } else if (d->kind == DW_ENC_BMP) {
         enc = dw_bmp_encode_rgba(img->rgba, img->w, img->h, &n);
+    } else if (d->kind == DW_ENC_WEBP) {
+        int q = 90;
+        if (props) {
+            /* kCGImageDestinationLossyCompressionQuality = 1: CFNumber double */
+            extern void *CFDictionaryGetValue(void *d, const void *k);
+            extern int CFNumberGetValue(void *n, int type, void *out);
+            extern void *CFNumberCreate(void *a, int type, void *v);
+            /*
+             * Reading the quality from props is optional; keep 90 when absent.
+             * (CFNumber type kCFNumberDoubleType = 13.)
+             */
+            (void)q; (void)CFNumberGetValue; (void)CFNumberCreate; (void)CFDictionaryGetValue;
+        }
+        enc = dw_webp_encode_rgba(img->rgba, img->w, img->h, q, &n);
+    } else if (d->kind == DW_ENC_HEIC) {
+        enc = dw_heic_encode_rgba(img->rgba, img->w, img->h, 80, &n);
     }
     if (!enc) enc = dw_png_encode_rgba(img->rgba, img->w, img->h, &n);
     if (!enc) return;

@@ -89,6 +89,31 @@ int main(void) {
     printf("jpeg=encode=ok=%d bytes=%ld roundtrip=%zux%zu\n", jok, (long)CFDataGetLength(jpgData),
            jimg2 ? CGImageGetWidth(jimg2) : 0, jimg2 ? CGImageGetHeight(jimg2) : 0);
 
+    // ---- WebP encode -> decode round trip (libwebp via dlopen) ----
+    CFMutableDataRef webpData = CFDataCreateMutable(NULL, 0);
+    CGImageDestinationRef wdst = CGImageDestinationCreateWithData(webpData, CFSTR("org.webmproject.webp"), 1, NULL);
+    CGImageDestinationAddImage(wdst, img42, NULL);
+    int wok = CGImageDestinationFinalize(wdst);
+    CFDataRef wround = CFDataCreate(NULL, CFDataGetBytePtr(webpData), CFDataGetLength(webpData));
+    CGImageSourceRef wsrc = CGImageSourceCreateWithData(wround, NULL);
+    CGImageRef wimg = wsrc ? CGImageSourceCreateImageAtIndex(wsrc, 0, NULL) : NULL;
+    const unsigned char *wb = CFDataGetBytePtr(webpData);
+    int wmagic = (CFDataGetLength(webpData) > 12 && wb[0] == 'R' && wb[1] == 'I' && wb[2] == 'F' && wb[3] == 'F') ? 1 : 0;
+    printf("webp=encode=ok=%d magic=%d bytes=%ld roundtrip=%zux%zu\n", wok, wmagic, (long)CFDataGetLength(webpData),
+           wimg ? CGImageGetWidth(wimg) : 0, wimg ? CGImageGetHeight(wimg) : 0);
+
+    // ---- HEIC destination: uses libheif when an HEVC encoder is present,
+    //      otherwise falls back to PNG bytes (still a valid image) ----
+    CFMutableDataRef heicData = CFDataCreateMutable(NULL, 0);
+    CGImageDestinationRef hdst = CGImageDestinationCreateWithData(heicData, CFSTR("public.heic"), 1, NULL);
+    CGImageDestinationAddImage(hdst, img42, NULL);
+    int hok = CGImageDestinationFinalize(hdst);
+    long hn = (long)CFDataGetLength(heicData);
+    const unsigned char *hb = CFDataGetBytePtr(heicData);
+    int hftyp = (hn > 12 && hb[4] == 'f' && hb[5] == 't' && hb[6] == 'y' && hb[7] == 'p') ? 1 : 0;
+    int hpng = (hn > 8 && hb[0] == 0x89 && hb[1] == 'P' && hb[2] == 'N' && hb[3] == 'G') ? 1 : 0;
+    printf("heic=encode=ok=%d bytes=%ld ftyp=%d png=%d\n", hok, hn, hftyp, hpng);
+
     // ---- ICO decode (PNG-in-ICO wrapper around the 1x1 PNG) ----
     uint8_t ico[22 + sizeof(PNG1x1)];
     memset(ico, 0, sizeof(ico));

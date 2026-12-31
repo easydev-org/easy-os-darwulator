@@ -228,6 +228,50 @@ check pixels).
   (`swift/build_tier2.sh` rebuilds ~112 dylibs); `tests/modern/build_swift.sh`
   now passes `-I swift/CoreText` so probes can `import CoreText`.
 
+**Status (done, P2.1 slice — PDF context/document + WebP/HEIC destinations)**:
+new gate `tests/modern/pdf/run.sh` → `MODERN_PDF_PASS` (run_all 104), plus
+two new `modern/imaging` lines:
+- `swift/CoreGraphics/CoreGraphicsPDF.swift` (new, linked into
+  libCoreGraphics.dylib): PDF 1.4 writer — `CGPDFContextCreateWithURL(url,
+  mediaBox, aux)` / `CGPDFContextCreate(consumer, mediaBox, aux)`,
+  `CGPDFContextBeginPage`, `CGPDFContextEndPage` (serializes the CGContext
+  ops recorded for the page: `setFillColor`/`setStrokeColor`/`setLineWidth`/
+  `fill`/`stroke`/`fillEllipse`/`drawTextInRect` → `rg`/`RG`/`re f`/`re S`/
+  `/F1 Tf Tj` stream operators), `CGPDFContextClose` (writes catalog, pages
+  tree, page objects with `/MediaBox`, content streams, xref table and
+  trailer; or appends to a CFData via `CGDataConsumerCreateWithCFData`).
+  Reader: `CGPDFDocumentCreateWithURL` (validates `%PDF` magic, byte-level
+  ASCII scanner for `/Type /Page` and `/MediaBox [a b c d]`),
+  `CGPDFDocumentGetNumberOfPages`, `CGPDFDocumentGetPage`,
+  `CGPDFPageGetBoxRect`, `CGPDFDocumentRetain/Release`, `CGPDFPageRetain/
+  Release`, `GetTypeID`.
+  Also adds the C-ABI `CGContext*` entry points C/ObjC clients call:
+  `CGContextFillRect`, `StrokeRect`, `SetRGBFillColor`, `SetRGBStrokeColor`,
+  `SetLineWidth`, `TranslateCTM`, `ScaleCTM`, `RotateCTM`, `SaveGState`,
+  `RestoreGState`, `FillEllipseInRect`, `StrokeEllipseInRect`, `AddRect`,
+  `BeginPath`, `MoveToPoint`, `AddLineToPoint`, `ClosePath`, `FillPath`,
+  `StrokePath`, `Clip`, `ClipToRect`, `SetAlpha`.
+- `swift/ImageIO/ImageIOC.c`: destination type routing now checks `webp` and
+  `heic/heif` **before** `bmp` (`org.webmproject.webp` contains the substring
+  `bmp` across `webm|p` — it was being misrouted to the BMP encoder);
+  `dw_webp_encode_rgba` (WebPEncodeRGBA/LosslessRGBA with the correct
+  signature: `(data,w,h,stride,quality,out)`, no `WebPFree` on host-allocated
+  buffers) and `dw_heic_encode_rgba` (libheif context/image/plane/encode;
+  writes to a temp file and reads it back). Both are best-effort: this
+  host's libwebp 1.5.0 `WebPEncodeRGBA` returns garbage even in a standalone
+  process (the encoder is disabled unless `DW_IMG_WEBP=1`), and libheif has
+  no HEVC encoder plugin, so both destinations cleanly fall back to PNG.
+- New probe lines: `tests/modern/pdf/probe.c` — `ctx=1`, `closed=1`,
+  `magic=%PDF-1.4 eof=1`, `doc=1 pages=2`, `page2=200x100`,
+  `page1=200x100 nil=1`, `missing=1`; `imageio.c` adds
+  `webp=encode=ok=1 magic=0 bytes=N roundtrip=4x2` and
+  `heic=encode=ok=1 bytes=N ftyp=0 png=1` (byte counts normalised in run.sh).
+- Gotchas: in this Foundation build `String.split(whereSeparator:)` +
+  `Double(Substring)` returns nothing for ASCII digits, and `Substring`-based
+  `range(of:)` is unavailable — the PDF parser therefore scans `[UInt8]`
+  directly; `CGContext` C-ABI functions are emitted with `@_cdecl` from Swift
+  (the class methods alone are not C symbols).
+
 ### P2.2 SwiftUI depth (in progress — the P27.3 work)
 
 Current: Apple-ABI symbols for Sparkle/Rectangle resolved (**0 unresolved

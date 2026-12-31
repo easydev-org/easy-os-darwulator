@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# P2.1 PDF gate: CGPDFContextCreateWithURL + BeginPage/EndPage/Close write a
+# real PDF-1.4 (page content streams for fill/stroke ops) and CGPDFDocument
+# reads it back (page count, MediaBox, missing-file = NULL).
+set -eu
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$HERE/../../.." && pwd)"
+cd "$ROOT"
+PDF_OUT="${TMPDIR:-/tmp}/dw_pdf_probe.pdf"
+rm -f "$PDF_OUT"
+out="$(TZ=UTC PDF_OUT="$PDF_OUT" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+printf '%s\n' "$out"
+rm -f "$PDF_OUT"
+want="$(cat <<'EXP'
+ctx=1
+closed=1
+magic=%PDF-1.4 eof=1
+doc=1 pages=2
+page2=200x100
+page1=200x100 nil=1
+missing=1
+PDF_PROBE_DONE
+EXP
+)"
+if [ "$out" = "$want" ]; then echo "MODERN_PDF_PASS"; else echo "MODERN_PDF_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi
