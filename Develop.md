@@ -1750,3 +1750,23 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 ImageIO：目标属性 / AddImageFromSource / CopyImageSource
+
+- `swift/ImageIO/ImageIOC.c`：
+  - `DWImageDest` 增加 `quality`/`hasQuality`；`CGImageDestinationAddImage`
+    从 `props` 读 `kCGImageDestinationLossyCompressionQuality`（`CFNumber`
+    double，type 13）作为 JPEG/WebP/HEIC 质量（0.9 默认）。
+  - `CGImageDestinationSetProperties` 把质量存到 destination。
+  - `CGImageDestinationAddImageFromSource(dst, src, idx, props)`：用
+    `CGImageSourceCreateImageAtIndex` 解码后转给 `AddImage`。
+  - `CGImageDestinationCopyImageSource(dst, src, opts, err)`：AddImageFromSource
+    + Finalize；**坑**：`CGImageDestinationFinalize` 定义在后面，需要先
+    前向声明，否则 C99 implicit declaration 报错（编译失败导致 dylib 没更新，
+    运行时 unresolved symbol `_CGImageDestinationCopyImageSource`）。
+  - 重建 ImageIO 用 `bash $HOME/work/build_imageio.sh`，并同步到
+    `tests/{swiftlibs,foundation,ui/libs,tier2}`。
+- 门禁：`tests/modern/imaging` 的 imageio C 探针新增
+  `dest=lo=N hi=N copy=1`（质量 0.2 的 JPEG 字节数小于默认 0.9；run.sh 归一化
+  两个字节数）→ `MODERN_IMAGEIO_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

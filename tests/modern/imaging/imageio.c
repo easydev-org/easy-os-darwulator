@@ -145,6 +145,21 @@ int main(void) {
         CFDictionaryRef opts = CFDictionaryCreate(NULL, (const void **)&kCGImageSourceThumbnailMaxPixelSize, (const void **)&maxpx, 1, NULL, NULL);
         CGImageRef th = CGImageSourceCreateThumbnailAtIndex(psrc, 0, opts);
         printf("thumb=%d %ldx%ld\n", th != NULL, th ? (long)CGImageGetWidth(th) : 0L, th ? (long)CGImageGetHeight(th) : 0L);
+        // P2.1: destination quality + AddImageFromSource + CopyImageSource
+        CFMutableDataRef jq = CFDataCreateMutable(NULL, 0);
+        CGImageDestinationRef jdst = CGImageDestinationCreateWithData(jq, CFSTR("public.jpeg"), 1, NULL);
+        CFNumberRef qv = CFNumberCreate(NULL, 13, &(double){0.2});
+        CFDictionaryRef qprops = CFDictionaryCreate(NULL, (const void **)&kCGImageDestinationLossyCompressionQuality, (const void **)&qv, 1, NULL, NULL);
+        CGImageDestinationAddImage(jdst, img42, qprops);
+        CGImageDestinationFinalize(jdst);
+        CFMutableDataRef jq2 = CFDataCreateMutable(NULL, 0);
+        CGImageDestinationRef jdst2 = CGImageDestinationCreateWithData(jq2, CFSTR("public.jpeg"), 1, NULL);
+        CGImageDestinationAddImageFromSource(jdst2, psrc, 0, NULL);
+        CGImageDestinationFinalize(jdst2);
+        CFMutableDataRef cp = CFDataCreateMutable(NULL, 0);
+        CGImageDestinationRef cdst = CGImageDestinationCreateWithData(cp, CFSTR("public.png"), 1, NULL);
+        int cok = CGImageDestinationCopyImageSource(cdst, psrc, NULL, NULL);
+        printf("dest=lo=%d hi=%d copy=%d\n", (int)CFDataGetLength(jq), (int)CFDataGetLength(jq2), cok);
     }
     printf("IMAGING_C_PROBE_DONE\n");
     return 0;

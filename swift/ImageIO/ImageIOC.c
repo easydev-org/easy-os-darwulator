@@ -439,7 +439,7 @@ uint8_t *dw_jpeg_encode_rgba(const uint8_t *rgba, int w, int h, int quality, int
 // ---- CGImage handle + C ABI surface ----
 typedef struct DWImage { int w, h; uint8_t *rgba; } DWImage;
 typedef struct DWImageSource { uint8_t *data; size_t len; } DWImageSource;
-typedef struct DWImageDest { uint8_t *data; size_t len, cap; int count; const void *out; int kind; char path[1024]; } DWImageDest;
+typedef struct DWImageDest { uint8_t *data; size_t len, cap; int count; const void *out; int kind; char path[1024]; double quality; int hasQuality; } DWImageDest;
 // destination kinds
 #define DW_ENC_PNG 0
 #define DW_ENC_JPEG 1
@@ -1092,35 +1092,60 @@ void CGImageDestinationAddImage(void *dst, void *image, void *props) {
     if (!d || !img) return;
     int n = 0;
     uint8_t *enc = NULL;
+    double qd = d->hasQuality ? d->quality : 0.9;
+    if (props) {
+        /* kCGImageDestinationLossyCompressionQuality = 1 (CFNumber double) */
+        extern void *CFDictionaryGetValue(void *d, const void *k);
+        extern int CFNumberGetValue(void *n, int type, void *out);
+        void *k = dw_intern("kCGImageDestinationLossyCompressionQuality");
+        void *v = k ? CFDictionaryGetValue(props, k) : NULL;
+        double qv = 0;
+        if (v && CFNumberGetValue(v, 13 /* kCFNumberDoubleType */, &qv) && qv > 0) qd = qv;
+    }
     if (d->kind == DW_ENC_JPEG) {
-        int q = 90;
-        if (props) {
-            // kCGImageDestinationLossyCompressionQuality = 1 (CFNumber); ignore if absent.
-        }
+        int q = (int)(qd * 100.0 + 0.5);
+        if (q < 1) q = 1;
+        if (q > 100) q = 100;
         enc = dw_jpeg_encode_rgba(img->rgba, img->w, img->h, q, &n);
     } else if (d->kind == DW_ENC_BMP) {
         enc = dw_bmp_encode_rgba(img->rgba, img->w, img->h, &n);
     } else if (d->kind == DW_ENC_WEBP) {
-        int q = 90;
-        if (props) {
-            /* kCGImageDestinationLossyCompressionQuality = 1: CFNumber double */
-            extern void *CFDictionaryGetValue(void *d, const void *k);
-            extern int CFNumberGetValue(void *n, int type, void *out);
-            extern void *CFNumberCreate(void *a, int type, void *v);
-            /*
-             * Reading the quality from props is optional; keep 90 when absent.
-             * (CFNumber type kCFNumberDoubleType = 13.)
-             */
-            (void)q; (void)CFNumberGetValue; (void)CFNumberCreate; (void)CFDictionaryGetValue;
-        }
+        int q = (int)(qd * 100.0 + 0.5);
+        if (q < 1) q = 1;
+        if (q > 100) q = 100;
         enc = dw_webp_encode_rgba(img->rgba, img->w, img->h, q, &n);
     } else if (d->kind == DW_ENC_HEIC) {
-        enc = dw_heic_encode_rgba(img->rgba, img->w, img->h, 80, &n);
+        enc = dw_heic_encode_rgba(img->rgba, img->w, img->h, (int)(qd * 100.0 + 0.5), &n);
     }
     if (!enc) enc = dw_png_encode_rgba(img->rgba, img->w, img->h, &n);
     if (!enc) return;
     if (d->data) free(d->data);
     d->data = enc; d->len = (size_t)n;
+}
+void CGImageDestinationSetProperties(void *dst, void *properties) {
+    DWImageDest *d = (DWImageDest*)dst;
+    if (!d || !properties) return;
+    extern void *CFDictionaryGetValue(void *d, const void *k);
+    extern int CFNumberGetValue(void *n, int type, void *out);
+    void *k = dw_intern("kCGImageDestinationLossyCompressionQuality");
+    void *v = k ? CFDictionaryGetValue(properties, k) : NULL;
+    double qv = 0;
+    if (v && CFNumberGetValue(v, 13, &qv) && qv > 0) { d->quality = qv; d->hasQuality = 1; }
+}
+void CGImageDestinationAddImageFromSource(void *dst, void *src, long idx, void *props) {
+    if (!dst || !src) return;
+    void *img = CGImageSourceCreateImageAtIndex(src, idx, NULL);
+    if (!img) return;
+    if (props) CGImageDestinationSetProperties(dst, props);
+    CGImageDestinationAddImage(dst, img, props);
+    free(img);
+}
+int CGImageDestinationFinalize(void *dst);
+int CGImageDestinationCopyImageSource(void *dst, void *src, void *options, void *err) {
+    (void)options; (void)err;
+    if (!dst || !src) return 0;
+    CGImageDestinationAddImageFromSource(dst, src, 0, NULL);
+    return CGImageDestinationFinalize(dst);
 }
 int CGImageDestinationFinalize(void *dst) {
     DWImageDest *d = (DWImageDest*)dst;
