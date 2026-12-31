@@ -795,6 +795,26 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
     `face_req=rev=3 res=0 done=1 ok=1`, `barcode_req=res=0 done=1 supported=18
     set=1`, `face_obs=roll=0.1 yaw=-0.2 pitch=0.05 lm=1`,
     `barcode_obs=payload=1 desc=1 data=1`.
+- **CoreImage pixel pipeline (done, P3.6 slice)**: new gate
+  `tests/modern/coreimage/run.sh` → `MODERN_COREIMAGE_PASS` (run_all 110):
+  `swift/CoreImage/CoreImageImpl.m` (new; linked with `CoreImageShim.o
+  CoreImageStubs.o` into `libCoreImage.dylib`) implements `CIImage` (RGBA8
+  buffer + extent; `imageWithCGImage:` reads the CGImage pixels through
+  `_dwCGImageCopyPixels`, `imageWithColor:`, `emptyImage`,
+  `imageByCroppingToRect:`, `imageByApplyingTransform:`,
+  `imageByCompositingOverImage:`, `imageByApplyingFilter:`),
+  `CIVector`/`CIColor`, `CIFilter` (`filterWithName:` for `CIColorMatrix`,
+  `CIColorControls`, `CIGaussianBlur`, `CISourceOverCompositing`,
+  `CISourceInCompositing`, `CISourceAtopCompositing`, `CIPhotoEffectMono/Noir`;
+  unknown names → nil; `setValue:forKey:`/`outputImage`) and `CIContext`
+  (`createCGImage:fromRect:` → CGImage via `_dwCGImageCreateRGBA`).
+  `swift/CoreGraphics/CoreGraphicsABIP40.swift` adds the two `@_cdecl`
+  helpers (`_dwCGImageCopyPixels` with int32 out params — Swift `Int*` is 8
+  bytes on x86_64 and mismatches C `int*`; `_dwCGImageCreateRGBA`).
+  Probe: `image=extent=4x2`, `matrix=red=128,0,0,255 blue=0,0,255,255`,
+  `controls=gray=1 red=76 blue=29`, `bright=blue=128,128,255`,
+  `blur=edge=red179 blue179`, `crop=size=2x2 red=255`,
+  `transform=size=8x4`, `composite=red=127,64,0,255`, `unknown=nil`.
 - **AVAudioPlayer state machine (done)**: `swift/AVFAudio/AVAudioPlayerImpl.m`
   (new; linked with `AVFAudioShim.o AVFAudioStubs.o` into `libAVFAudio.dylib`):
   `initWithContentsOfURL:error:` / `initWithData:error:` (duration from the
@@ -817,19 +837,19 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | Order | Stream | Depends on | New gate | Status |
 |---|---|---|---|---|
 | 1 | P0 ABI/loader/runtime | — | `tests/abi` + `host_gate` + fuzz | DONE (89/89) |
-| 2 | P1.0 app assembly (storyboard/delegate) | P0 | `tests/gui_apps` window check | NEXT |
-| 3 | P1.1 shell/dialogs/tray | P0 | `tests/modern/shell` | TODO |
-| 4 | P1.2 DPI/monitors | P1.1 | `tests/modern/dpi` | TODO |
-| 5 | P1.3 input/IME/hotkeys | P0 | `tests/modern/input` | TODO |
-| 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART |
-| 7 | P2.2 SwiftUI depth | P1.0 | `tests/ui` + `swiftui_vm` | PART |
-| 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART |
-| 9 | P3.1 net/TLS/XPC | P0 | `tests/modern/net` | PART |
-| 10 | P3.2 threads/dispatch/async | P0 | `tests/modern/async` | PART |
-| 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART |
-| 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART |
-| 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART |
-| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | LATER |
+| 2 | P1.0 app assembly (storyboard/delegate) | P0 | `tests/gui_apps` window check | DONE slice (`tests/gui_apps`: KeyCastr LOAD_OK, Rectangle WINDOW_CREATED; run_all) |
+| 3 | P1.1 shell/dialogs/tray | P0 | `tests/modern/shell` | DONE slice (`tests/modern/shell`, `tests/modern/window`, `tests/modern/dpi`) |
+| 4 | P1.2 DPI/monitors | P1.1 | `tests/modern/dpi` | DONE slice (`tests/modern/dpi`, CGDisplay* table, backingScaleFactor) |
+| 5 | P1.3 input/IME/hotkeys | P0 | `tests/modern/input` | DONE slice (`tests/modern/input`, global hotkeys via CGEventTap) |
+| 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART (CG raster/CTFont/CGFont/ImageIO PNG/JPEG/BMP/GIF/WebP/HEIC, PDF 1.4 write+read — gates `modern/imaging`, `modern/coretext`, `modern/pdf`) |
+| 7 | P2.2 SwiftUI depth | P1.0 | `tests/ui` + `swiftui_vm` | PART (`modern/swiftui`: help/accessibilityElement/popoverCore/containerRelativeFrame(length:)/contentTransition/geometryGroup/overlay(ShapeStyle); remaining style/Animation surface) |
+| 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART (CVDisplayLink, CGContext CTM, CALayer transform/mask/hitTest — `modern/metal`, `modern/corevideo`, `modern/quartzcore`; renderer is software) |
+| 9 | P3.1 net/TLS/XPC | P0 | `tests/modern/net` | PART (`modern/net`: CFHTTPMessage + HTTPS with DW_TLS_CAINFO + hostname verify; `modern/xpc`: NSXPCConnection/Listener/Interface; `modern/crypto`: OpenSSL SecTrust chain) |
+| 10 | P3.2 threads/dispatch/async | P0 | `tests/modern/async` | PART (`modern/async`: GCD/async/await behaviour) |
+| 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
+| 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART (`modern/fs`, `modern/sys`: FSEvents, session trash/xattr, search paths, NSUserDefaults, .strings) |
+| 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART (`modern/sys`: app container, launchd/plist, localization) |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`: CoreData typed model + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer, WKWebView DOM+JS, MLModel JSON prediction, Vision request/handler/observation objects, CoreImage pixel filters; remaining: CoreML/Vision native detectors, WebKit layout, AVAssetExport) |
 
 **Global acceptance for every stream**
 1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate

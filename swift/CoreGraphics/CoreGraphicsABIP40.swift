@@ -123,3 +123,28 @@ public func _dwCGDisplayModeGetPixelHeight(_ m: OpaquePointer?) -> Int { return 
 public func _dwCGDisplayModeGetIOFlags(_ m: OpaquePointer?) -> UInt32 { return 0 }
 @_cdecl("CGDisplayModeGetIODisplayModeID")
 public func _dwCGDisplayModeGetIODisplayModeID(_ m: OpaquePointer?) -> Int32 { return 1 }
+
+// ---- CoreImage bridge: raw RGBA8 pixel access on CGImage ----------------
+// CoreImage (ObjC) moves pixels in/out of CGImage through these helpers; the
+// CGImage class stores `pixels: [UInt8]` (top-left origin, RGBA).
+@_cdecl("_dwCGImageCopyPixels")
+public func _dwCGImageCopyPixels(_ img: OpaquePointer?, _ outW: UnsafeMutablePointer<Int32>?, _ outH: UnsafeMutablePointer<Int32>?) -> UnsafePointer<UInt8>? {
+    guard let img else { return nil }
+    let g = Unmanaged<CGImage>.fromOpaque(UnsafeRawPointer(img)).takeUnretainedValue()
+    outW?.pointee = Int32(g.width)
+    outH?.pointee = Int32(g.height)
+    if g.pixels.isEmpty { return nil }
+    let buf = UnsafeMutablePointer<UInt8>.allocate(capacity: g.pixels.count)
+    g.pixels.withUnsafeBufferPointer { src in
+        if let base = src.baseAddress { for i in 0..<g.pixels.count { buf[i] = base[i] } }
+    }
+    return UnsafePointer(buf)
+}
+@_cdecl("_dwCGImageCreateRGBA")
+public func _dwCGImageCreateRGBA(_ pixels: UnsafePointer<UInt8>?, _ w: Int, _ h: Int) -> OpaquePointer? {
+    guard let pixels, w > 0, h > 0 else { return nil }
+    var arr = [UInt8](repeating: 0, count: w * h * 4)
+    for i in 0..<(w * h * 4) { arr[i] = pixels[i] }
+    let img = CGImage(width: w, height: h, rgba: arr)
+    return OpaquePointer(Unmanaged.passRetained(img).toOpaque())
+}

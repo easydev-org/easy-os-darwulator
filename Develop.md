@@ -1144,3 +1144,36 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   face/barcode 断言（MODERN_ML_PASS）。
 - 回归：run_all 109/109、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+
+## P3.6 CoreImage 像素滤镜链（切片）
+
+- `swift/CoreImage/CoreImageImpl.m`（新；与 `CoreImageShim.o CoreImageStubs.o`
+  链成 `libCoreImage.dylib`；注意 CoreImageShim.c 里还有旧的
+  `CIFilterCreate/CIContextCreateCGImage` C 桩，ObjC 类走新实现）：
+  - `CIImage`：side table 存 RGBA8 像素缓冲 + extent；
+    `imageWithCGImage:` 通过 CoreGraphics 的 `_dwCGImageCopyPixels` 读取
+    CGImage 的 `pixels`；`imageWithColor:`、`emptyImage`、
+    `imageByCroppingToRect:`、`imageByApplyingTransform:`（仿射逆变换）、
+    `imageByCompositingOverImage:`（source-over）、`imageByApplyingFilter:`
+    （委托 `CIFilter`）。
+  - `CIFilter`：`filterWithName:` 只认支持列表（CIColorMatrix /
+    CIColorControls / CIGaussianBlur / CISourceOverCompositing /
+    CISourceInCompositing / CISourceAtopCompositing / CIPhotoEffectMono/Noir），
+    未知名返回 nil；`setValue:forKey:` 解析 inputImage/backgroundImage/
+    inputRVector/GVector/BVector/AVector/BiasVector/brightness/contrast/
+    saturation/radius；`outputImage` 做真实像素运算（CIColorControls 公式：
+    `(v-0.5)*contrast+0.5+brightness`，再按 luminance 0.299/0.587/0.114 调
+    saturation；CIGaussianBlur 用 2R+1 高斯核分离卷积，边界 clamp）。
+  - `CIContext`：`createCGImage:fromRect:` 裁剪后调用
+    `_dwCGImageCreateRGBA` 生成 CGImage。
+- `swift/CoreGraphics/CoreGraphicsABIP40.swift` 追加两个 `@_cdecl`：
+  `_dwCGImageCopyPixels(img, int32_t *w, int32_t *h)`（**out 参数必须是
+  Int32**——Swift 的 `Int*` 在 x86_64 是 8 字节，C 侧 `int*` 只写 4 字节，
+  crop/transform 会读到高位残值变成 0x…0002）、`_dwCGImageCreateRGBA`。
+  改 CoreGraphics 后要 `build_ui.sh` 并同步 dylib。
+- **坑**：CoreGraphics 的 `CGAffineTransformMakeScale` 是 Swift 符号，C/ObjC
+  客户端链接不到 → 探针用 `CGAffineTransformMake(a,b,c,d,tx,ty)`。
+- 门禁：`tests/modern/coreimage/{probe.m,run.sh}`（`MODERN_COREIMAGE_PASS`，
+  加入 run_all 共 110 项）。
+- 回归：run_all 110/110、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
