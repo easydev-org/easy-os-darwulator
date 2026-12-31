@@ -298,10 +298,16 @@ extension View {
     public func keyframeAnimator<Value: Animatable>(initialValue: Value, repeating: Bool = true, @ViewBuilder content: @escaping @Sendable (PlaceholderContentView<Self>, Value) -> some View, @KeyframesBuilder<Value> keyframes: @escaping (Value) -> some Keyframes<Value>) -> some View {
         var m = _Mod(name: "keyframeAnimator")
         m.keyframeValue = "\(initialValue)"
+        let tl = KeyframeTimeline(initialValue: initialValue) { keyframes(initialValue) }
+        m.keyframeDuration = tl.duration
         _ = keyframes(initialValue)
         m.keyframeContent = { child in
             var ph = PlaceholderContentView(self); ph._override = child
-            return _renderAny(content(ph, initialValue))
+            return _renderAny(content(ph, tl.value(time: _dwKeyframeTime * tl.duration)))
+        }
+        m.keyframeEval = { t in
+            var ph = PlaceholderContentView(self); ph._override = _VNode(kind: "Empty")
+            return _renderAny(content(ph, tl.value(time: t)))
         }
         return _ModifiedView(self, m)
     }

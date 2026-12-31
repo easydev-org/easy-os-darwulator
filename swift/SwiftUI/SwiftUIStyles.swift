@@ -1379,10 +1379,19 @@ public struct _ResolvedKeyframeTrackContent<Value: Animatable> {
     public init(value: Value) { self.value = value }
     public var initialValue: Value { return value }
     public var track: [Double] = []
-    public var keyframes: [(Double, Value)] { return [] }
+    /// Resolved keyframes as (time, value) pairs in timeline order.
+    public var keyframes: [(Double, Value)] = []
+    /// Append a keyframe at `duration` seconds after the previous one.
+    public mutating func add(_ v: Value, duration: Double) {
+        let t = (keyframes.last?.0 ?? 0) + max(0, duration)
+        keyframes.append((t, v))
+    }
+    /// Total duration (time of the last keyframe).
+    public var duration: Double { return keyframes.last?.0 ?? 0 }
 }
 public struct _ResolvedKeyframes<Value> {
     public init() {}
+    public var keyframes: [(Double, Value)] = []
 }
 
 public protocol KeyframeTrackContent<Value> {
@@ -1392,7 +1401,9 @@ public protocol KeyframeTrackContent<Value> {
     func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Self.Value>)
 }
 extension KeyframeTrackContent where Self.Value == Self.Body.Value {
-    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Self.Value>) {}
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Self.Value>) {
+        body._resolve(into: &resolved)
+    }
 }
 @resultBuilder public struct KeyframeTrackContentBuilder<Value: Animatable> {
     public struct Conditional<ConditionalValue: Animatable, First: KeyframeTrackContent, Second: KeyframeTrackContent>: KeyframeTrackContent where ConditionalValue == First.Value, First.Value == Second.Value {
@@ -1430,6 +1441,8 @@ extension Keyframes where Self.Value == Self.Body.Value {
     public static func buildExpression<Content: Keyframes>(_ expression: Content) -> Content where Value == Content.Value { return expression }
     public static func buildBlock<K: KeyframeTrackContent>(_ content: K) -> K where Value == K.Value { return content }
     public static func buildFinalResult<Content: KeyframeTrackContent>(_ component: Content) -> KeyframeTrack<Value, Value, Content> where Value == Content.Value { return KeyframeTrack<Value, Value, Content>(component) }
+    public static func buildFinalResult<Content: Keyframes>(_ component: Content) -> Content where Value == Content.Value { return component }
+    public static func buildPartialBlock<Content: Keyframes>(first: Content) -> Content where Value == Content.Value { return first }
     public static func buildEither<First: KeyframeTrackContent, Second: KeyframeTrackContent>(first component: First) -> KeyframeTrackContentBuilder<Value>.Conditional<Value, First, Second> where Value == First.Value, First.Value == Second.Value { return KeyframeTrackContentBuilder<Value>.Conditional(first: component) }
     public static func buildBlock() -> EmptyKeyframeTrackContent<Value> { return EmptyKeyframeTrackContent<Value>() }
     public static func buildPartialBlock<K: KeyframeTrackContent>(first: K) -> K where Value == K.Value { return first }
@@ -1437,10 +1450,35 @@ extension Keyframes where Self.Value == Self.Body.Value {
 }
 public struct KeyframeTimeline<Value: Animatable> {
     private let initial: Value
-    public init(initialValue: Value, @KeyframesBuilder<Value> content: () -> some Keyframes<Value>) { self.initial = initialValue }
-    public var duration: TimeInterval { return 1.0 }
-    public func value(time: Double) -> Value { return initial }
-    public func value(progress: Double) -> Value { return initial }
+    private var resolved: [Value] = []
+    private var times: [Double] = []
+    public init(initialValue: Value, @KeyframesBuilder<Value> content: () -> some Keyframes<Value>) {
+        self.initial = initialValue
+        let kf = content()
+        var r = _ResolvedKeyframes<Value>()
+        kf._resolve(into: &r, initialValue: initialValue, initialVelocity: nil)
+        times = [0.0]
+        resolved = [initialValue]
+        for (t, v) in r.keyframes {
+            times.append(t)
+            resolved.append(v)
+        }
+    }
+    public var duration: TimeInterval { return times.last ?? 0 }
+    public func value(time: Double) -> Value {
+        guard resolved.count > 1 else { return initial }
+        if time <= 0 { return resolved[0] }
+        if time >= duration { return resolved[resolved.count - 1] }
+        for i in 1..<times.count where time <= times[i] {
+            let t0 = times[i - 1], t1 = times[i]
+            let f = t1 > t0 ? (time - t0) / (t1 - t0) : 1.0
+            var v = resolved[i - 1]
+            v.animatableData.interpolate(towards: resolved[i].animatableData, amount: f)
+            return v
+        }
+        return resolved[resolved.count - 1]
+    }
+    public func value(progress: Double) -> Value { return value(time: max(0, min(1, progress)) * duration) }
 }
 extension KeyframeTimeline: Sendable {}
 
@@ -2997,7 +3035,9 @@ public struct MoveKeyframe<Value: Animatable>: KeyframeTrackContent {
     public var toValue: Value
     public var initialValue: Value
     public init(to: Value, initialValue: Value) { self.toValue = to; self.initialValue = initialValue }
-    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {}
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {
+        resolved.add(toValue, duration: 0)
+    }
 }
 public struct ScaleKeyframe: KeyframeTrackContent {
     public typealias Value = UnitPoint

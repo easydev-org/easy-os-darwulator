@@ -1256,3 +1256,42 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   export `SWIFTC/MACOSX_SDK/SWIFT_RESOURCE_DIR`（`run_all.sh` 已在 env 下跑）。
 - 回归：run_all 110/110、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+
+## P2.2 SwiftUI 动画深度：PhaseAnimator / KeyframeAnimator / KeyframeTimeline（第六批）
+
+- `swift/SwiftUI/SwiftUIStyles.swift`：
+  - `_ResolvedKeyframeTrackContent<Value>` 增加 `keyframes: [(Double, Value)]` 与
+    `add(_:duration:)`（时间累加）、`duration`；`_ResolvedKeyframes<Value>` 增加
+    `keyframes`。
+  - `KeyframeTrackContent._resolve` 默认实现调 `body._resolve`；
+    `MoveKeyframe._resolve` 写入自身值（duration 0）。
+  - `KeyframeTimeline(initialValue:content:)`：`content()._resolve(...)` 收集
+    关键帧，`value(time:)` 在相邻关键帧间用 `animatableData.interpolate` 线性
+    插值，`value(progress:)` 映射到 `progress*duration`，`duration` 为末关键帧时间。
+  - `KeyframesBuilder` 增加 `buildFinalResult<Content: Keyframes>` 与
+    `buildPartialBlock<Content: Keyframes>(first:)` 重载（否则
+    `KeyframeTimeline { KeyframePath }` 编译报 `buildPartialBlock requires
+    KeyframeTrackContent`）；这些都是 ABI-additive。
+- `swift/SwiftUI/SwiftUIV2.swift`：
+  - `LinearKeyframe/CubicKeyframe/SpringKeyframe._resolve` → `resolved.add(toValue, duration:)`；
+    `KeyframeTrack._resolve` 把 `content._resolve` 的结果并入 `_ResolvedKeyframes`。
+  - `PhaseAnimator._makeNode` 设 `n.phaseBuilder`（按 phase 索引渲染）；
+    `KeyframeAnimator._makeNode` 建 `KeyframeTimeline` 并设 `n.keyframeBuilder`
+    + `n.keyframeDuration`。
+- `swift/SwiftUI/SwiftUI.swift`：
+  - `_VNode.keyframeBuilder/keyframeDuration`；`_Mod.keyframeEval/keyframeDuration`；
+    `_RenderStats.phaseAnimatorTexts/keyframeEvaluated`；顶层
+    `public var _dwPhaseIndex: Int`、`_dwKeyframeTime: Double` 供探针步进。
+  - `_draw` 在 `PhaseAnimator`/`KeyframeAnimator` 的 kind case 里处理（这两个
+    kind 之前直接落到 `_v2Draw` 只画第一个 child）；modifier 分支
+    `phaseAnimator/keyframeAnimator` 同样按 `phaseContent`/`keyframeEval` 采样
+    0/0.5/1.0 并画当前 phase/time。
+  - `SwiftUIAppleOverloads.swift` 的 `keyframeAnimator(initialValue:repeating:content:keyframes:)`
+    也建 `KeyframeTimeline` 并设 `keyframeDuration`/`keyframeEval`。
+- 自 golden：`tests/ui/run_p273.sh` 的 `anim=texts=phase,p1,kf,k,K1,k2` →
+  `anim=texts=phase,p0,k,k2`（现在只画选中的 phase/时间值）。
+- 门禁：`tests/modern/swiftui` 新增 `mods6=phase=true all=true kf=true
+  trail=true tl=0.0/5.0/10.0 dur=2.0`（3 次 PASS）；`swiftui_vm` golden、p273 族
+  仍 PASS。
+- 回归：run_all 110/110、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

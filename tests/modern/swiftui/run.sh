@@ -21,6 +21,7 @@ mods=help=true element=true popover=true popText=true
 mods3=rel=true trans=true group=true overlay=true
 mods4=private=true count=15 statusBar=1 safe=1 tight=1 menu=true
 mods5=styles=true count=9 text=true other=true
+mods6=phase=true all=true kf=true trail=true tl=0.0/5.0/10.0 dur=2.0
 SWIFTUI_PROBE_DONE
 EXP
 )"

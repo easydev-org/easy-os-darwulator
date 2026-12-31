@@ -344,6 +344,30 @@ two new `modern/imaging` lines:
     (Label nodes are `[icon, title]`, so title = `children.last`), enabling
     custom styles that render the label as text.  Probe: `mods5=styles=true
     count=9 text=true other=true`.
+  - **Animation depth (slice 6 — PhaseAnimator / KeyframeAnimator)**: new probe
+    line `mods6=phase=true all=true kf=true trail=true tl=0.0/5.0/10.0 dur=2.0`:
+    - `KeyframeTimeline` evaluates for real: `_ResolvedKeyframeTrackContent`
+      collects `(time, value)` pairs (`add(_:duration:)`), `LinearKeyframe` /
+      `CubicKeyframe` / `SpringKeyframe` / `MoveKeyframe` implement `_resolve`,
+      `KeyframeTrack._resolve` forwards its content, `KeyframeTimeline.value(time:)`
+      linearly interpolates via `Animatable.animatableData.interpolate(towards:amount:)`
+      and `value(progress:)` maps to `progress * duration`; `KeyframesBuilder`
+      gains `buildFinalResult(Keyframes)` / `buildPartialBlock(first: Keyframes)`
+      overloads (ABI-additive).  Note: multi-keyframe tracks are limited by the
+      recorded ABI of `KeyframesBuilder.buildPartialBlock(accumulated:next:) -> A`
+      (the second track is dropped); single-keyframe tracks are complete.
+    - `PhaseAnimator._makeNode` stores a `phaseBuilder`; drawing emits
+      `stats.phaseAnimatorPhases` (all phases) + `stats.phaseAnimatorTexts`
+      (each phase's text) and draws the phase at public `_dwPhaseIndex`
+      (default 0).
+    - `KeyframeAnimator._makeNode` resolves a `KeyframeTimeline` and stores
+      `keyframeBuilder` + `keyframeDuration`; the `keyframeAnimator` modifier
+      (all 4 overloads) stores `keyframeEval`/`keyframeDuration`; drawing samples
+      0 / 0.5 / 1.0 into `stats.keyframeEvaluated` (e.g.
+      `kf=0.0,kf=5.0,kf=10.0`) and draws the value at public `_dwKeyframeTime`.
+    - Self-golden: `tests/ui/run_p273.sh` `anim=` line is now
+      `anim=texts=phase,p0,k,k2` (PhaseAnimator/KeyframeAnimator draw only the
+      selected phase / time value instead of concatenating every phase node).
   - **Private/internal modifiers + `menu` (slice 4)**: the previously unhandled
     `_Mod` names now have `_drawP19Modifier` cases that record stats and draw
     the child: `_statusBarHidden`/`_statusBar` (`stats.statusBarHiddenCount`),

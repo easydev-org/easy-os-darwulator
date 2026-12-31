@@ -56,6 +56,13 @@ extension View {
     @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(initialValue: Value, trigger: some Equatable, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> some View {
         var m = _Mod(name: "keyframeAnimator")
         m.keyframeValue = "\(initialValue)"
+        let tl = KeyframeTimeline(initialValue: initialValue) { keyframes(initialValue) }
+        m.keyframeDuration = tl.duration
+        m.keyframeEval = { t in
+            var ph = PlaceholderContentView(self)
+            ph._override = _VNode(kind: "Empty")
+            return _renderAny(content(ph))
+        }
         let kf = keyframes(initialValue)
         m.keyframeContent = { child in { var ph = PlaceholderContentView(self); ph._override = child; return _renderAny(content(ph)) }() }
         _ = kf
@@ -64,6 +71,13 @@ extension View {
     @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(initialValue: Value, repeating: Bool = true, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> some View {
         var m = _Mod(name: "keyframeAnimator")
         m.keyframeValue = "\(initialValue)"
+        let tl = KeyframeTimeline(initialValue: initialValue) { keyframes(initialValue) }
+        m.keyframeDuration = tl.duration
+        m.keyframeEval = { t in
+            var ph = PlaceholderContentView(self)
+            ph._override = _VNode(kind: "Empty")
+            return _renderAny(content(ph))
+        }
         let kf = keyframes(initialValue)
         m.keyframeContent = { child in { var ph = PlaceholderContentView(self); ph._override = child; return _renderAny(content(ph)) }() }
         _ = kf
@@ -72,6 +86,13 @@ extension View {
     @_disfavoredOverload public func keyframeAnimator<Value: Animatable>(trigger: some Equatable, initialValue: Value, content: @escaping @Sendable (PlaceholderContentView<Self>) -> some View, keyframes: @escaping @Sendable (Value) -> some Keyframes<Value>) -> some View {
         var m = _Mod(name: "keyframeAnimator")
         m.keyframeValue = "\(initialValue)"
+        let tl = KeyframeTimeline(initialValue: initialValue) { keyframes(initialValue) }
+        m.keyframeDuration = tl.duration
+        m.keyframeEval = { t in
+            var ph = PlaceholderContentView(self)
+            ph._override = _VNode(kind: "Empty")
+            return _renderAny(content(ph))
+        }
         let kf = keyframes(initialValue)
         m.keyframeContent = { child in { var ph = PlaceholderContentView(self); ph._override = child; return _renderAny(content(ph)) }() }
         _ = kf

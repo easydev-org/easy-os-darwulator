@@ -1091,7 +1091,13 @@ public struct PhaseAnimator<Phase: Equatable, Content: View>: View, _SwiftUIView
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "PhaseAnimator", props: ["phases": "\(phases.count)"])
-        if let p = phases.first { n.add(_renderAny(content(p))) }
+        // Store all phases so renderers/tests can step through them; draw the
+        // first phase initially.
+        n.phaseBuilder = { i in
+            let idx = max(0, min(i, self.phases.count - 1))
+            return self.phases.isEmpty ? _VNode(kind: "Empty") : _renderAny(self.content(self.phases[idx]))
+        }
+        if !phases.isEmpty { n.add(_renderAny(content(phases[0]))) }
         return n
     }
 }
@@ -1108,7 +1114,12 @@ public struct KeyframeAnimator<Value: Animatable, KeyframePath: Keyframes, Conte
     public var body: Never { fatalError() }
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "KeyframeAnimator")
-        n.add(_renderAny(content(initialValue)))
+        // Resolve the keyframe timeline and expose an evaluator so renderers
+        // can sample any time (and stats can record 0 / 0.5 / 1.0 values).
+        let timeline = KeyframeTimeline(initialValue: initialValue) { keyframes(initialValue) }
+        n.keyframeDuration = timeline.duration
+        n.keyframeBuilder = { t in _renderAny(self.content(timeline.value(time: t))) }
+        n.add(_renderAny(content(timeline.value(time: _dwKeyframeTime * timeline.duration))))
         return n
     }
 }
@@ -1119,7 +1130,11 @@ public struct KeyframeTrack<Root, Value, Content>: Keyframes where Content: Keyf
     public init(_ content: Content) where Root == Value { self.content = content }
     public init(_ keyPath: WritableKeyPath<Root, Value>, _ content: Content) { self.content = content }
     public init(_ keyPath: KeyPath<Root, Value>, _ content: Content) { self.content = content }
-    public func _resolve(into resolved: inout _ResolvedKeyframes<Value>, initialValue: Value, initialVelocity: Value?) {}
+    public func _resolve(into resolved: inout _ResolvedKeyframes<Value>, initialValue: Value, initialVelocity: Value?) {
+        var rc = _ResolvedKeyframeTrackContent<Value>(value: initialValue)
+        content._resolve(into: &rc)
+        for pair in rc.keyframes { resolved.keyframes.append(pair) }
+    }
 }
 public struct CubicKeyframe<Value: Animatable>: KeyframeTrackContent {
     public typealias Body = CubicKeyframe<Value>
@@ -1127,7 +1142,9 @@ public struct CubicKeyframe<Value: Animatable>: KeyframeTrackContent {
     public var toValue: Value
     public var duration: Double
     public init(_ value: Value, duration: Double) { self.toValue = value; self.duration = duration }
-    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {}
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {
+        resolved.add(toValue, duration: duration)
+    }
 }
 public struct LinearKeyframe<Value: Animatable>: KeyframeTrackContent {
     public typealias Body = LinearKeyframe<Value>
@@ -1138,7 +1155,9 @@ public struct LinearKeyframe<Value: Animatable>: KeyframeTrackContent {
     public init(_ value: Value, duration: Double, timingCurve: UnitCurve = .linear) {
         self.toValue = value; self.duration = duration; self.timingCurve = timingCurve
     }
-    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {}
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {
+        resolved.add(toValue, duration: duration)
+    }
 }
 public struct SpringKeyframe<Value: Animatable>: KeyframeTrackContent {
     public typealias Body = SpringKeyframe<Value>
@@ -1146,7 +1165,9 @@ public struct SpringKeyframe<Value: Animatable>: KeyframeTrackContent {
     public var toValue: Value
     public var duration: Double
     public init(_ value: Value, duration: Double, spring: Spring = Spring()) { self.toValue = value; self.duration = duration }
-    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {}
+    public func _resolve(into resolved: inout _ResolvedKeyframeTrackContent<Value>) {
+        resolved.add(toValue, duration: duration)
+    }
 }
 
 // ---- ViewThatFits --------------------------------------------------------

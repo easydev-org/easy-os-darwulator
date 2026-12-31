@@ -222,6 +222,30 @@ struct SwiftUIProbe {
         let s5 = Set(m5.stats.styleApplications.map { $0.split(separator: ":").first.map(String.init) ?? "" })
         let want5: Set<String> = ["buttonStyle", "toggleStyle", "labelStyle", "formStyle", "groupBoxStyle", "menuStyle", "tabViewStyle", "pickerStyle", "textFieldStyle"]
         print("mods5=styles=\(want5.isSubset(of: s5)) count=\(s5.count) text=\(t5.contains("B:b1") && t5.contains("T:on") && t5.contains("L:l1")) other=\(t5.contains("Tab") && t5.contains("P") && t5.contains("TF"))")
+
+        // ---- P2.2 slice 6: PhaseAnimator phase stepping + KeyframeAnimator value evaluation ----
+        struct PhProbe: View {
+            var body: some View {
+                PhaseAnimator([0, 1, 2]) { p in Text("ph=\(p)") }.frame(width: 100, height: 20)
+            }
+        }
+        struct KfProbe: View {
+            var body: some View {
+                KeyframeAnimator(initialValue: 0.0) { v in Text("kf=\(v)") } keyframes: { _ in
+                    LinearKeyframe(10.0, duration: 2.0)
+                }.frame(width: 100, height: 20)
+            }
+        }
+        _dwPhaseIndex = 2
+        let ph = _SwiftUIRenderer(width: 100, height: 20)
+        let _ = ph.render(PhProbe())
+        _dwPhaseIndex = 0
+        _dwKeyframeTime = 0.5
+        let kf = _SwiftUIRenderer(width: 100, height: 20)
+        let _ = kf.render(KfProbe())
+        _dwKeyframeTime = 0.0
+        let tl = KeyframeTimeline(initialValue: 0.0) { LinearKeyframe(10.0, duration: 2.0) }
+        print("mods6=phase=\(ph.stats.texts.contains("ph=2") && ph.stats.phaseAnimatorPhases == [0, 1, 2]) all=\(ph.stats.phaseAnimatorTexts == ["ph=0", "ph=1", "ph=2"]) kf=\(kf.stats.texts.contains("kf=5.0")) trail=\(kf.stats.keyframeEvaluated == ["kf=0.0,kf=5.0,kf=10.0"]) tl=\(tl.value(time: 0.0))/\(tl.value(time: 1.0))/\(tl.value(time: 2.0)) dur=\(tl.duration)")
         print("SWIFTUI_PROBE_DONE")
     }
 }

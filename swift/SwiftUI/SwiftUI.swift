@@ -221,6 +221,8 @@ public struct _Mod {
     public var phaseCount: Int = 0
     public var keyframeContent: ((_VNode) -> _VNode)? = nil
     public var keyframeValue: String = ""
+    public var keyframeEval: ((Double) -> _VNode)? = nil
+    public var keyframeDuration: Double = 0
     // P27.3z+23: real state for visual effects / transforms / container chrome
     public var affineTransform: CGAffineTransform? = nil
     public var projection: ProjectionTransform? = nil
@@ -304,6 +306,8 @@ public final class _VNode {
     public var viewRepresentable: Any? = nil
     public var timelineBuilder: ((Date) -> _VNode)? = nil
     public var phaseBuilder: ((Int) -> _VNode)? = nil
+    public var keyframeBuilder: ((Double) -> _VNode)? = nil
+    public var keyframeDuration: Double = 0
     public var disclosureContent: (() -> _VNode)? = nil
     public var outlineChildren: ((Any?) -> [(Any, Int)])? = nil
 
@@ -4431,6 +4435,8 @@ public struct _RenderStats {
     public var toolbarBackgrounds = 0
     public var presentationBackgrounds = 0
     public var phaseAnimatorCalls = 0
+    public var phaseAnimatorTexts: [String] = []
+    public var keyframeEvaluated: [String] = []
     public var phaseAnimatorPhases: [Int] = []
     public var keyframeAnimatorCalls = 0
     public var keyframeValues: [String] = []
@@ -4786,6 +4792,20 @@ func _flatten(_ nodes: [_VNode]) -> [_VNode] {
     }
     return out
 }
+
+/// Phase index selected for the next PhaseAnimator draw (tests advance it to
+/// step through phases).
+public var _dwPhaseIndex: Int = 0
+/// Normalized keyframe time [0,1] used for the next keyframeAnimator draw.
+public var _dwKeyframeTime: Double = 0.0
+
+/// Best-effort text content of a rendered node (for phase/keyframe stats).
+func _renderStatsTexts(_ n: _VNode) -> String {
+    if n.kind == "Text" { return n.props["text"] ?? "" }
+    for c in n.children { let t = _renderStatsTexts(c); if !t.isEmpty { return t } }
+    return ""
+}
+func _dwEvalText(_ n: _VNode) -> String { return _renderStatsTexts(n) }
 
 func _labelText(_ n: _VNode) -> String {
     if n.kind == "Text" { return n.props["text"] ?? "" }
@@ -6080,7 +6100,42 @@ public final class _SwiftUIRenderer {
                 _draw(k, rect: r, env: env, ctx: ctx)
             }
             return
-        case "Menu", "ShareLink", "LabeledContent", "Tab", "Table", "DisclosureGroup", "OutlineGroup", "AsyncImage", "TimelineView", "PhaseAnimator", "KeyframeAnimator", "ViewRepresentable":
+        case "PhaseAnimator":
+            stats.phaseAnimatorCalls += 1
+            if let pb = n.phaseBuilder {
+                let count = max(1, Int(_swDouble(n.props["phases"] ?? "1", 1)))
+                var nodes: [_VNode] = []
+                for i in 0..<count {
+                    let node = pb(i)
+                    nodes.append(node)
+                    stats.phaseAnimatorPhases.append(i)
+                    let txt = _renderStatsTexts(node)
+                    if !txt.isEmpty { stats.phaseAnimatorTexts.append(txt) }
+                }
+                let idx = _dwPhaseIndex % count
+                n.childRects = [rect]
+                _draw(nodes[max(0, min(idx, count - 1))], rect: rect, env: env, ctx: ctx)
+                return
+            }
+            let kids = _flatten(n.children)
+            if let k = kids.first { n.childRects = [rect]; _draw(k, rect: rect, env: env, ctx: ctx) }
+            return
+        case "KeyframeAnimator":
+            stats.keyframeAnimatorCalls += 1
+            if let kb = n.keyframeBuilder {
+                let dur = n.keyframeDuration
+                var samples: [String] = []
+                for f in [0.0, 0.5, 1.0] { samples.append(_dwEvalText(kb(dur * f))) }
+                stats.keyframeEvaluated.append(samples.joined(separator: ","))
+                let t = max(0, min(1, _dwKeyframeTime)) * dur
+                n.childRects = [rect]
+                _draw(kb(t), rect: rect, env: env, ctx: ctx)
+                return
+            }
+            let kids = _flatten(n.children)
+            if let k = kids.first { n.childRects = [rect]; _draw(k, rect: rect, env: env, ctx: ctx) }
+            return
+        case "Menu", "ShareLink", "LabeledContent", "Tab", "Table", "DisclosureGroup", "OutlineGroup", "AsyncImage", "TimelineView", "ViewRepresentable":
             _v2Draw(n, rect: rect, env: env, ctx: ctx)
             return
         default:
@@ -7815,14 +7870,20 @@ public final class _SwiftUIRenderer {
         case "phaseAnimator":
             stats.phaseAnimatorCalls += 1
             if let pc = m.phaseContent {
-                // Evaluate all phases in sequence; the last (final) phase is drawn.
-                var last: _VNode = child
+                // Evaluate all phases in sequence (recording each), draw the
+                // phase selected by the global probe index (default: linear
+                // 0 -> 1 -> ... -> n-1 -> 0 cycle based on _dwPhaseIndex).
+                var nodes: [_VNode] = []
                 for i in 0..<max(1, m.phaseCount) {
-                    last = pc(child, i)
+                    let node = pc(child, i)
+                    nodes.append(node)
                     stats.phaseAnimatorPhases.append(i)
+                    let txt = _renderStatsTexts(node)
+                    if !txt.isEmpty { stats.phaseAnimatorTexts.append(txt) }
                 }
+                let idx = _dwPhaseIndex % max(1, nodes.count)
                 n.childRects = [rect]
-                _draw(last, rect: rect, env: env, ctx: ctx)
+                _draw(nodes[max(0, min(idx, nodes.count - 1))], rect: rect, env: env, ctx: ctx)
                 return true
             }
             n.childRects = [rect]
@@ -7831,6 +7892,18 @@ public final class _SwiftUIRenderer {
         case "keyframeAnimator":
             stats.keyframeAnimatorCalls += 1
             stats.keyframeValues.append(m.keyframeValue)
+            if let ke = m.keyframeEval {
+                let dur = m.keyframeDuration
+                // Sample the resolved keyframes at 0, mid and end for the
+                // stats trail, then draw the value at the probe time.
+                var samples: [String] = []
+                for f in [0.0, 0.5, 1.0] { samples.append(_dwEvalText(ke(dur * f))) }
+                stats.keyframeEvaluated.append(samples.joined(separator: ","))
+                let t = max(0, min(1, _dwKeyframeTime)) * dur
+                n.childRects = [rect]
+                _draw(ke(t), rect: rect, env: env, ctx: ctx)
+                return true
+            }
             if let kc = m.keyframeContent {
                 let kf = kc(child)
                 n.childRects = [rect]
