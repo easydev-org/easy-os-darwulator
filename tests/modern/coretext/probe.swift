@@ -138,6 +138,28 @@ struct CoreTextProbe {
         ], 8)
         let pstCopy = CTParagraphStyleCreateCopy(pst)
         print("para=align=\(pst.alignment.rawValue) indent=\(Int(pst.firstLineHeadIndent)) break=\(pst.lineBreakMode) mult=\(pst.lineHeightMultiple) min=\(Int(pst.minimumLineHeight)) max=\(Int(pst.maximumLineHeight)) psp=\(Int(pst.paragraphSpacing)) psb=\(Int(pst.paragraphSpacingBefore)) copy=\(pstCopy.alignment.rawValue == pst.alignment.rawValue && pstCopy.lineBreakMode == pst.lineBreakMode)")
+        // ---- P2.1: CTFontDescriptor creation/copy + CTFontCollection + paragraph specifier ----
+        let dAttrs = NSDictionary()
+        dAttrs.setString(NSString(utf8String: "NSFontNameAttribute"), NSString(utf8String: "DejaVuSans-Bold"))
+        dAttrs.setNumber(NSString(utf8String: "NSFontSizeAttribute"), NSNumber(double: 20))
+        let descA = CTFontDescriptorCreateWithAttributes(dAttrs)
+        let dAttrs2 = NSDictionary()
+        dAttrs2.setString(NSString(utf8String: "NSFontNameAttribute"), NSString(utf8String: "DejaVuSansMono"))
+        let descB = CTFontDescriptorCreateCopyWithAttributes(descA, dAttrs2)
+        let coll = CTFontCollectionCreateFromAvailableFonts(nil)
+        let collA = CTFontCollectionCreateMatchingFontDescriptors(coll)
+        let collFam = CTFontCollectionCreateMatchingFontDescriptorsForFamily(coll, NSString(utf8String: "DejaVuSans-Bold"), nil)
+        let mutable = CTFontCollectionCreateMutableCopy(coll)
+        let mArr = NSMutableArray()
+        mArr.addObject(descA); mArr.addObject(descB)
+        CTFontCollectionSetQueryDescriptors(mutable, mArr)
+        let collM = CTFontCollectionCreateWithFontDescriptors(mArr, nil)
+        let collMDescs = CTFontCollectionCreateMatchingFontDescriptors(collM)
+        var specVal: CGFloat = 0
+        let okSpec = CTParagraphStyleGetValueForSpecifier(pst, CTParagraphStyleSpecifier(rawValue: 1)!, MemoryLayout<CGFloat>.size, &specVal)
+        let okSpec2 = CTParagraphStyleGetValueForSpecifier(pst, CTParagraphStyleSpecifier(rawValue: 8)!, MemoryLayout<CGFloat>.size, &specVal)
+        print("fontdesc=name=\(descA.name) size=\(Int(descA.size)) copy=\(descB.name) family=\(CTFontDescriptorCreateCopyWithFamily(descA, NSString(utf8String: "DejaVuSans"))?.name ?? "nil")")
+        print("fontcoll=avail=\(collA?.count ?? -1) fam=\(collFam?.count ?? -1) query=\(collMDescs?.count ?? -1) spec=\(okSpec && specVal == 40) spec2=\(okSpec2)")
         print("CORETEXT_PROBE_DONE")
     }
 }

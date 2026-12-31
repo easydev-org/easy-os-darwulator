@@ -2119,3 +2119,27 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   后 `CGImageSourceCreateImageAtIndex` 得到 4×2）→ `MODERN_IMAGEIO_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 CoreText：CTFontDescriptor 创建/复制 + CTFontCollection + 段落样式取值
+
+- `swift/CoreText/CoreText.swift`（并删除 GlobalsP32/SurfaceP31 中的同名桩）：
+  - `CTFontDescriptorCreateWithAttributes`（读 `NSFontNameAttribute`/
+    `NSFontFamilyAttribute`/`NSFontSizeAttribute`）、
+    `CTFontDescriptorCreateCopyWithAttributes`/`CopyWithFamily`/
+    `CopyWithFeature`/`CopyWithSymbolicTraits`/`CopyWithVariation`、
+    `CreateMatchingFontDescriptor(s)`、`CopyLocalizedAttribute`。
+  - `CTFontCollection`：side table `_dwCTCollections`/`_dwCTCollectionQuery`；
+    `CreateFromAvailableFonts`（DejaVuSans/DejaVuSans-Bold/DejaVuSansMono 三个
+    descriptor）、`CreateWithFontDescriptors`、`CreateCopyWithFontDescriptors`、
+    `CopyQueryDescriptors`、`CopyExclusionDescriptors`（nil）、
+    `CreateMatchingFontDescriptors`、`…ForFamily`、`…WithOptions`、
+    `…SortedWithCallback`、`CopyFontAttribute(s)`、`CreateMutableCopy`、
+    `SetQueryDescriptors`/`SetExclusionDescriptors`、`GetTypeID`。
+  - `CTParagraphStyleGetValueForSpecifier`：按 `spec.rawValue` 取
+    `CTParagraphStyle` 字段，缓冲区 ≥ CGFloat 写 CGFloat，否则写 Int32。
+  - **坑**：`queryDescriptors` 是 `CFArray`，用 `as? [Any]` 转换得到空数组
+    （query=0）→ 用 `(arr as NSArray).count` + `objectAt(i)` 遍历（query=2）。
+- 门禁：`tests/modern/coretext` 新增 `fontdesc=name=DejaVuSans-Bold size=20
+  copy=DejaVuSansMono family=DejaVuSans`、`fontcoll=avail=3 fam=1 query=2
+  spec=true spec2=true` → `MODERN_CORETEXT_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

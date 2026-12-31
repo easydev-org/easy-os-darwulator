@@ -1058,3 +1058,175 @@ public func CTTypesetterSuggestClusterBreakWithOffset(_ typesetter: CTTypesetter
 public func CTParagraphStyleCreateCopy(_ paragraphStyle: CTParagraphStyle) -> CTParagraphStyle {
     return paragraphStyle.copyStyle()
 }
+
+
+// ---- P2.1: CTFontDescriptor creation + CTFontCollection + paragraph value ---
+
+private func _ctAttrString(_ attrs: NSDictionary?, _ key: String) -> String? {
+    guard let attrs = attrs else { return nil }
+    guard let v = attrs.objectForKey(NSString(utf8String: key)) else { return nil }
+    if let s = v as? NSString { return s.utf8String.map { String(cString: $0) } }
+    return nil
+}
+private func _ctAttrNumber(_ attrs: NSDictionary?, _ key: String) -> Double? {
+    guard let attrs = attrs else { return nil }
+    guard let v = attrs.objectForKey(NSString(utf8String: key)) else { return nil }
+    if let n = v as? NSNumber { return n.doubleValue }
+    return nil
+}
+
+public func CTFontDescriptorCreateWithAttributes(_ attributes: CFDictionary) -> CTFontDescriptor {
+    let d = attributes as NSDictionary
+    let name = _ctAttrString(d, "NSFontNameAttribute") ?? _ctAttrString(d, "NSFontFamilyAttribute") ?? "Helvetica"
+    let size = CGFloat(_ctAttrNumber(d, "NSFontSizeAttribute") ?? 12)
+    let desc = CTFontDescriptor(name: name, size: size)
+    if let fam = _ctAttrString(d, "NSFontFamilyAttribute") { desc.attributes["family"] = fam }
+    return desc
+}
+
+public func CTFontDescriptorCreateCopyWithAttributes(_ original: CTFontDescriptor, _ attributes: CFDictionary) -> CTFontDescriptor {
+    let d = attributes as NSDictionary
+    let name = _ctAttrString(d, "NSFontNameAttribute") ?? _ctAttrString(d, "NSFontFamilyAttribute") ?? original.name
+    let size = CGFloat(_ctAttrNumber(d, "NSFontSizeAttribute") ?? Double(original.size))
+    let out = CTFontDescriptor(name: name, size: size)
+    out.attributes = original.attributes
+    if let fam = _ctAttrString(d, "NSFontFamilyAttribute") { out.attributes["family"] = fam }
+    return out
+}
+
+public func CTFontDescriptorCreateCopyWithFamily(_ original: CTFontDescriptor, _ family: CFString) -> CTFontDescriptor? {
+    let fam = family.utf8String.map { String(cString: $0) } ?? original.name
+    let out = CTFontDescriptor(name: fam, size: original.size)
+    out.attributes = original.attributes
+    out.attributes["family"] = fam
+    return out
+}
+public func CTFontDescriptorCreateCopyWithFeature(_ original: CTFontDescriptor, _ featureTypeIdentifier: CFNumber, _ featureSelectorIdentifier: CFNumber) -> CTFontDescriptor {
+    return original.copy(withName: original.name, size: original.size)
+}
+public func CTFontDescriptorCreateCopyWithSymbolicTraits(_ original: CTFontDescriptor, _ symTraitValue: CTFontSymbolicTraits, _ symTraitMask: CTFontSymbolicTraits) -> CTFontDescriptor? {
+    return original.copy(withName: original.name, size: original.size)
+}
+public func CTFontDescriptorCreateCopyWithVariation(_ original: CTFontDescriptor, _ variationIdentifier: CFNumber, _ variationValue: CGFloat) -> CTFontDescriptor {
+    return original.copy(withName: original.name, size: original.size)
+}
+public func CTFontDescriptorCreateMatchingFontDescriptor(_ descriptor: CTFontDescriptor, _ mandatoryAttributes: CFSet?) -> CTFontDescriptor? {
+    return descriptor
+}
+public func CTFontDescriptorCreateMatchingFontDescriptors(_ descriptor: CTFontDescriptor, _ mandatoryAttributes: CFSet?) -> CFArray? {
+    let a = NSMutableArray()
+    a.addObject(descriptor)
+    return a
+}
+public func CTFontDescriptorCopyLocalizedAttribute(_ descriptor: CTFontDescriptor, _ attribute: CFString, _ language: UnsafeMutablePointer<Unmanaged<CFString>?>?) -> CFTypeRef? {
+    return CTFontDescriptorCopyAttribute(descriptor, attribute)
+}
+
+// ---- CTFontCollection ------------------------------------------------------
+
+nonisolated(unsafe) private var _dwCTCollections: [ObjectIdentifier: [CTFontDescriptor]] = [:]
+nonisolated(unsafe) private var _dwCTCollectionQuery: [ObjectIdentifier: NSArray] = [:]
+
+private func _ctCollKey(_ c: CTFontCollection) -> ObjectIdentifier { return ObjectIdentifier(c) }
+private func _ctAvailableDescriptors() -> [CTFontDescriptor] {
+    return [
+        CTFontDescriptor(name: "DejaVuSans", size: 12),
+        CTFontDescriptor(name: "DejaVuSans-Bold", size: 12),
+        CTFontDescriptor(name: "DejaVuSansMono", size: 12),
+    ]
+}
+public func CTFontCollectionCreateFromAvailableFonts(_ options: CFDictionary?) -> CTFontCollection {
+    let c = CTFontCollection()
+    _dwCTCollections[_ctCollKey(c)] = _ctAvailableDescriptors()
+    return c
+}
+public func CTFontCollectionCreateWithFontDescriptors(_ queryDescriptors: CFArray?, _ options: CFDictionary?) -> CTFontCollection {
+    let c = CTFontCollection()
+    var out: [CTFontDescriptor] = []
+    if let arr = queryDescriptors {
+        // CFArray → NSArray bridging: use the NSArray count/objectAtIndex:
+        // accessors (a plain `as? [Any]` cast yields an empty array here).
+        let ns = arr as NSArray
+        let n = ns.count
+        for i in 0..<n {
+            if let d = ns.objectAt(i) as? CTFontDescriptor { out.append(d) }
+        }
+    }
+    _dwCTCollections[_ctCollKey(c)] = out
+    if let q = queryDescriptors { _dwCTCollectionQuery[_ctCollKey(c)] = q }
+    return c
+}
+public func CTFontCollectionCreateCopyWithFontDescriptors(_ original: CTFontCollection, _ queryDescriptors: CFArray?, _ options: CFDictionary?) -> CTFontCollection {
+    return CTFontCollectionCreateWithFontDescriptors(queryDescriptors, options)
+}
+public func CTFontCollectionCopyQueryDescriptors(_ collection: CTFontCollection) -> CFArray? {
+    return _dwCTCollectionQuery[_ctCollKey(collection)]
+}
+public func CTFontCollectionCopyExclusionDescriptors(_ collection: CTFontCollection) -> CFArray? { return nil }
+public func CTFontCollectionCreateMatchingFontDescriptors(_ collection: CTFontCollection) -> CFArray? {
+    let a = NSMutableArray()
+    for d in _dwCTCollections[_ctCollKey(collection)] ?? [] { a.addObject(d) }
+    return a
+}
+public func CTFontCollectionCreateMatchingFontDescriptorsForFamily(_ collection: CTFontCollection, _ familyName: CFString, _ options: CFDictionary?) -> CFArray? {
+    let fam = familyName.utf8String.map { String(cString: $0) } ?? ""
+    let a = NSMutableArray()
+    for d in _dwCTCollections[_ctCollKey(collection)] ?? [] where d.name.hasPrefix(fam) || fam.isEmpty { a.addObject(d) }
+    return a
+}
+public func CTFontCollectionCreateMatchingFontDescriptorsWithOptions(_ collection: CTFontCollection, _ options: CFDictionary?) -> CFArray? {
+    return CTFontCollectionCreateMatchingFontDescriptors(collection)
+}
+public func CTFontCollectionCreateMatchingFontDescriptorsSortedWithCallback(_ collection: CTFontCollection, _ sortCallback: CTFontCollectionSortDescriptorsCallback?, _ refCon: UnsafeMutableRawPointer?) -> CFArray? {
+    return CTFontCollectionCreateMatchingFontDescriptors(collection)
+}
+public func CTFontCollectionCopyFontAttributes(_ collection: CTFontCollection, _ attributeNames: CFSet, _ options: CTFontCollectionCopyOptions) -> CFArray {
+    let a = NSMutableArray()
+    for d in _dwCTCollections[_ctCollKey(collection)] ?? [] { a.addObject(CTFontDescriptorCopyAttributes(d)) }
+    return a
+}
+public func CTFontCollectionCopyFontAttribute(_ collection: CTFontCollection, _ attributeName: CFString, _ options: CTFontCollectionCopyOptions) -> CFArray {
+    let key = attributeName.utf8String.map { String(cString: $0) } ?? ""
+    let a = NSMutableArray()
+    for d in _dwCTCollections[_ctCollKey(collection)] ?? [] {
+        if key == "NSFontNameAttribute" { a.addObject(NSString(utf8String: d.name)) }
+        else if key == "NSFontSizeAttribute" { a.addObject(NSNumber(double: Double(d.size))) }
+        else { a.addObject(NSString(utf8String: d.name)) }
+    }
+    return a
+}
+public func CTFontCollectionCreateMutableCopy(_ original: CTFontCollection) -> CTMutableFontCollection {
+    let c = CTMutableFontCollection()
+    _dwCTCollections[ObjectIdentifier(c)] = _dwCTCollections[_ctCollKey(original)] ?? []
+    return c
+}
+public func CTFontCollectionSetQueryDescriptors(_ collection: CTMutableFontCollection, _ descriptors: CFArray?) {
+    _dwCTCollectionQuery[ObjectIdentifier(collection)] = descriptors
+}
+public func CTFontCollectionSetExclusionDescriptors(_ collection: CTMutableFontCollection, _ descriptors: CFArray?) { }
+public func CTFontCollectionGetTypeID() -> CFTypeID { return 0x43544643 }
+
+// ---- CTParagraphStyleGetValueForSpecifier ---------------------------------
+public func CTParagraphStyleGetValueForSpecifier(_ paragraphStyle: CTParagraphStyle, _ spec: CTParagraphStyleSpecifier, _ valueBufferSize: Int, _ valueBuffer: UnsafeMutableRawPointer) -> Bool {
+    // CTParagraphStyleSpecifier is an imported C enum; compare by rawValue.
+    var d: Double
+    switch spec.rawValue {
+    case 0: d = Double(paragraphStyle.alignment.rawValue)
+    case 1: d = Double(paragraphStyle.firstLineHeadIndent)
+    case 2: d = Double(paragraphStyle.headIndent)
+    case 3: d = Double(paragraphStyle.tailIndent)
+    case 5: d = Double(paragraphStyle.defaultTabInterval)
+    case 6: d = Double(paragraphStyle.lineBreakMode)
+    case 7: d = Double(paragraphStyle.lineHeightMultiple)
+    case 8: d = Double(paragraphStyle.maximumLineHeight)
+    case 9: d = Double(paragraphStyle.minimumLineHeight)
+    case 10: d = Double(paragraphStyle.lineSpacing)
+    case 11: d = Double(paragraphStyle.paragraphSpacing)
+    case 12: d = Double(paragraphStyle.paragraphSpacingBefore)
+    case 13: d = Double(paragraphStyle.baseWritingDirection)
+    default: return false
+    }
+    if valueBufferSize >= MemoryLayout<CGFloat>.size { valueBuffer.assumingMemoryBound(to: CGFloat.self).pointee = CGFloat(d); return true }
+    if valueBufferSize >= MemoryLayout<Int32>.size { valueBuffer.assumingMemoryBound(to: Int32.self).pointee = Int32(d); return true }
+    return false
+}

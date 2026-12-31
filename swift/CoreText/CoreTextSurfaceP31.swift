@@ -56,7 +56,6 @@ public struct CTFontCollectionCopyOptions: OptionSet, Equatable {
     public init() { self.rawValue = 0 }
     public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
-public func CTFontCollectionCreateMutableCopy(_ original: CTFontCollection) -> CTMutableFontCollection { fatalError() }
 public func CTFontGetBoundingBox(_ font: CTFont) -> CGRect { return _dwCTFontBBox(font) }
 public func CTFontGetMatrix(_ font: CTFont) -> CGAffineTransform { return font.matrix }
 public func CTFontGetPlatformFont(_ font: CTFont, _ attributes: UnsafeMutablePointer<Unmanaged<CTFontDescriptor>?>?) -> ATSFontRef { fatalError() }
@@ -199,7 +198,6 @@ public enum CTLineTruncationType: Int, Hashable {
 public class CTMutableFontCollection: NSObject {
     public override init() { super.init() }
 }
-public func CTParagraphStyleGetValueForSpecifier(_ paragraphStyle: CTParagraphStyle, _ spec: CTParagraphStyleSpecifier, _ valueBufferSize: Int, _ valueBuffer: UnsafeMutableRawPointer) -> Bool { fatalError() }
 public enum CTParagraphStyleSpecifier: Int, Hashable {
     case alignment
     case baseWritingDirection
