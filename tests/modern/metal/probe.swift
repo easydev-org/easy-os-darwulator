@@ -353,6 +353,33 @@ struct MetalTest {
                                   attribs: [_DWGLAttrib(size: 3, offsetBytes: 0)], texture: tex, texW: 2, texH: 2)
             print("gltex=ok=\(rT.ok) center=\(rT.pixels[ci]),\(rT.pixels[ci+1]),\(rT.pixels[ci+2]),\(rT.pixels[ci+3])")
 
+            // ---- real GLES3.1 compute (SSBO based) ----
+            let kmsl = """
+            kernel void scale(device float *out [[buffer(0)]], device const float *in [[buffer(1)]], uint gid [[thread_position_in_grid]]) {
+                out[gid] = in[gid] * 3.0 + 1.0;
+            }
+            """
+            let klib = try! dev.makeLibrary(source: kmsl, options: nil)
+            let kfun = klib.makeFunction(name: "scale")!
+            let kd = MTLComputePipelineDescriptor()
+            kd.computeFunction = kfun
+            kd.useGLBackend = true
+            let kpipe = try! dev.makeComputePipelineState(descriptor: kd)
+            let kin = dev.makeBuffer(length: 16, options: 0)!
+            let kout = dev.makeBuffer(length: 16, options: 0)!
+            let ksrc: [Float] = [1, 2, 3, 4]
+            let kbytes: [UInt8] = ksrc.withUnsafeBufferPointer { Array(UnsafeRawBufferPointer($0)) }
+            kin.setBytes(kbytes)
+            let kcb = q.makeCommandBuffer()
+            let kenc = kcb.computeCommandEncoder()
+            kenc.setComputePipelineState(kpipe)
+            kenc.setBuffer(kout, offset: 0, index: 0)
+            kenc.setBuffer(kin, offset: 0, index: 1)
+            kenc.dispatchThreadgroups(MTLSize(width: 1, height: 1, depth: 1), threadsPerThreadgroup: MTLSize(width: 4, height: 1, depth: 1))
+            kenc.endEncoding()
+            kcb.commit()
+            print("glcompute=\(kout.readFloats(count: 4)) ops=\(kcb.recorder.names.contains("vkCmdDispatch"))")
+
             // MTLTexture convenience: render GL into a Metal texture and read back
             let td8 = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: 8, height: 8, mipmapped: false)
             td8.usage = [.shaderRead, .renderTarget]

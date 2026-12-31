@@ -1150,6 +1150,9 @@ public final class MTLRenderPipelineState: NSObject {
 public final class MTLComputePipelineDescriptor: NSObject {
     public var label: String? = nil
     public var computeFunction: MTLFunction? = nil
+    /// P2.3: dispatch this compute pipeline on the real GLES3/GLES3.1 backend
+    /// (Mesa llvmpipe, SSBO based) instead of the software kernel emulation.
+    public var useGLBackend: Bool = false
     public override init() { super.init() }
 }
 public final class MTLComputePipelineState: NSObject {
@@ -1920,6 +1923,7 @@ public final class MTLComputeCommandEncoder: NSObject {
         // compute function body contains `out[i] = ...` style assignment, run
         // a generic copy/scale for recognized patterns.
         if let pipe = pipeline, let info = pipe.descriptor.computeFunction?.shaderInfo {
+            if pipe.descriptor.useGLBackend && _dwRunGLCompute(self, info: info, tg: tg, tpt: tpt) { return }
             runKernel(info, totalThreads: tg.width * tpt.width)
         }
     }
@@ -2141,5 +2145,58 @@ func _dwRunGLPipeline(_ enc: MTLRenderCommandEncoder, pipe: MTLRenderPipelineSta
             target.setPixel(x: x, y: y, r: r.pixels[i], g: r.pixels[i+1], b: r.pixels[i+2], a: r.pixels[i+3])
         }
     } }
+    return true
+}
+
+// ---- P2.3: run a Metal compute kernel on the real GLES3.1 backend ----------
+// Converts the MSL kernel (device float* buffers + uint gid) into a GLSL ES
+// 3.10 compute shader using SSBOs:
+//   layout(std430, binding = N) buffer B<N> { float b<N>[]; };
+//   layout(local_size_x = ...) in;
+//   void main() { uint gid = gl_GlobalInvocationID.x; <body with out->b0, in->b1> }
+// and dispatches via dwGLCompute; the readback arrays are written back to the
+// bound MTLBuffers.
+func _dwRunGLCompute(_ enc: MTLComputeCommandEncoder, info: _DWShaderInfo,
+                     tg: MTLSize, tpt: MTLSize) -> Bool {
+    if !dwGLInit() { return false }
+    // buffer params in declaration order (buffer(n) index → name)
+    var bufNames: [(Int, String)] = []
+    for (name, b) in info.paramBindings where b.kind == "buffer" { bufNames.append((b.index, name)) }
+    bufNames.sort { $0.0 < $1.0 }
+    if bufNames.isEmpty { return false }
+    var glsl = "#version 310 es\nprecision highp float;\n"
+    glsl += "layout(local_size_x = \(max(1, tpt.width)), local_size_y = \(max(1, tpt.height)), local_size_z = \(max(1, tpt.depth))) in;\n"
+    for (i, (_, name)) in bufNames.enumerated() {
+        glsl += "layout(std430, binding = \(i)) buffer B\(i) { float b\(i)[]; };\n"
+    }
+    var body = info.body
+    // parameter names → bN, gid → gl_GlobalInvocationID.x
+    for (i, (_, name)) in bufNames.enumerated() {
+        body = body.replacingOccurrences(of: name, with: "b\(i)")
+    }
+    for p in info.params where p == "gid" || p.contains("gid") {
+        body = body.replacingOccurrences(of: p, with: "int(gl_GlobalInvocationID.x)")
+    }
+    // MSL `out[gid] = expr;` becomes `b0[int(gl_GlobalInvocationID.x)] = expr;`
+    glsl += "void main() {\n\(body)\n}\n"
+    // gather buffer contents
+    var arrays: [[Float]] = []
+    var bufs: [MTLBuffer] = []
+    for (idx, _) in bufNames {
+        guard let (buf, base) = enc.buffers[idx] else { return false }
+        bufs.append(buf)
+        let n = (buf.length - base) / 4
+        arrays.append(buf.readFloats(count: n, at: base))
+    }
+    let groups = (max(1, tg.width), max(1, tg.height), max(1, tg.depth))
+    guard let out = dwGLCompute(glsl: glsl, buffers: arrays, groups: groups,
+                                localSize: (max(1, tpt.width), max(1, tpt.height), max(1, tpt.depth))) else {
+        return false
+    }
+    for (i, buf) in bufs.enumerated() {
+        let base = enc.buffers[bufNames[i].0]?.1 ?? 0
+        let p = buf.contents().advanced(by: base).assumingMemoryBound(to: Float.self)
+        for k in 0..<min(out[i].count, (buf.length - base) / 4) { p[k] = out[i][k] }
+    }
     return true
 }

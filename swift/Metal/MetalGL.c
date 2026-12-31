@@ -28,6 +28,8 @@ typedef char GLchar;
 typedef float GLfloat;
 typedef unsigned char GLboolean;
 typedef ptrdiff_t GLsizeiptr;
+typedef ptrdiff_t GLintptr;
+typedef unsigned int GLbitfield;
 
 typedef struct {
     const char *name;
@@ -113,6 +115,11 @@ static void (*p_glDrawArrays)(GLenum, GLint, GLsizei);
 static void (*p_glReadPixels)(GLint, GLint, GLsizei, GLsizei, GLenum, GLenum, void *);
 static void (*p_glFinish)(void);
 static void (*p_glPixelStorei)(GLenum, GLint);
+static void (*p_glDispatchCompute)(GLuint, GLuint, GLuint);
+static void (*p_glBindBufferBase)(GLenum, GLuint, GLuint);
+static void (*p_glMemoryBarrier)(GLbitfield);
+static void *(*p_glMapBufferRange)(GLenum, GLintptr, GLsizeiptr, GLbitfield);
+static GLboolean (*p_glUnmapBuffer)(GLenum);
 
 static float g_clear[4] = {0, 0, 0, 1};
 void dw_gl_set_clear(float r, float g, float b, float a) { g_clear[0] = r; g_clear[1] = g; g_clear[2] = b; g_clear[3] = a; }
@@ -176,6 +183,7 @@ int dw_gl_init(void) {
     LOAD(glGenBuffers); LOAD(glBindBuffer); LOAD(glBufferData); LOAD(glEnableVertexAttribArray); LOAD(glVertexAttribPointer);
     LOAD(glViewport); LOAD(glClearColor); LOAD(glClear); LOAD(glEnable); LOAD(glDisable); LOAD(glDepthFunc);
     LOAD(glDrawArrays); LOAD(glReadPixels); LOAD(glFinish); LOAD(glPixelStorei);
+    LOAD(glDispatchCompute); LOAD(glBindBufferBase); LOAD(glMemoryBarrier); LOAD(glMapBufferRange); LOAD(glUnmapBuffer);
 
     const char *r = (const char *)p_glGetString(0x1F01 /* GL_RENDERER */);
     const char *v = (const char *)p_glGetString(0x1F02 /* GL_VERSION */);
@@ -339,4 +347,74 @@ int dw_gl_draw3d(int w, int h,
     p_glBindVertexArray(0);
     p_glDeleteProgram(prog);
     return 0;
+}
+
+
+/* ---- real GLES 3.1 compute dispatch (SSBO based) --------------------------
+ * `glsl` is a GLSL ES 3.10 compute shader using SSBO bindings:
+ *   layout(std430, binding = N) buffer B<N> { float b<N>[]; };
+ * `buf_sizes` / `buf_data` are the initial contents for binding 0..nbufs-1
+ * (float arrays, nfloats each); after dispatch the data is read back and
+ * written into `buf_out` (same sizes).  Returns 0 on success. */
+int dw_gl_compute(const char *glsl, int nbufs, const int *buf_nfloats,
+                  const float **buf_in, float **buf_out,
+                  int nx, int ny, int nz, int lx, int ly, int lz) {
+    if (!dw_gl_init()) return -1;
+    if (!glsl || nbufs <= 0 || nbufs > 8) return -2;
+    GLuint sh = p_glCreateShader(0x91B9 /* GL_COMPUTE_SHADER */);
+    if (!sh) { snprintf(g_last_error, sizeof g_last_error, "glCreateShader(compute) failed"); return -3; }
+    p_glShaderSource(sh, 1, &glsl, NULL);
+    p_glCompileShader(sh);
+    GLint ok = 0;
+    p_glGetShaderiv(sh, 0x8B81, &ok);
+    if (!ok) {
+        char log[512] = {0};
+        p_glGetShaderInfoLog(sh, sizeof log - 1, NULL, log);
+        snprintf(g_last_error, sizeof g_last_error, "compute compile failed: %s", log);
+        p_glDeleteShader(sh);
+        return -4;
+    }
+    GLuint prog = p_glCreateProgram();
+    p_glAttachShader(prog, sh);
+    p_glLinkProgram(prog);
+    p_glDeleteShader(sh);
+    GLint linked = 0;
+    p_glGetProgramiv(prog, 0x8B82, &linked);
+    if (!linked) {
+        char log[512] = {0};
+        p_glGetProgramInfoLog(prog, sizeof log - 1, NULL, log);
+        snprintf(g_last_error, sizeof g_last_error, "compute link failed: %s", log);
+        p_glDeleteProgram(prog);
+        return -5;
+    }
+    GLuint bufs[8] = {0};
+    for (int i = 0; i < nbufs; i++) {
+        p_glGenBuffers(1, &bufs[i]);
+        p_glBindBuffer(0x90D2 /* GL_SHADER_STORAGE_BUFFER */, bufs[i]);
+        p_glBufferData(0x90D2, (GLsizeiptr)((size_t)buf_nfloats[i] * sizeof(float)),
+                       buf_in[i], 0x88E0 /* GL_DYNAMIC_DRAW */);
+        p_glBindBufferBase(0x90D2, (GLuint)i, bufs[i]);
+    }
+    p_glUseProgram(prog);
+    p_glDispatchCompute((GLuint)nx, (GLuint)ny, (GLuint)nz);
+    p_glMemoryBarrier(0x00000008 /* GL_SHADER_STORAGE_BARRIER_BIT */ | 0x00000002 /* GL_BUFFER_UPDATE_BARRIER_BIT */);
+    p_glFinish();
+    GLenum err = p_glGetError();
+    if (err != 0) { snprintf(g_last_error, sizeof g_last_error, "compute GL error 0x%x", err); }
+    for (int i = 0; i < nbufs; i++) {
+        p_glBindBuffer(0x90D2, bufs[i]);
+        size_t sz = (size_t)buf_nfloats[i] * sizeof(float);
+        void *mapped = p_glMapBufferRange(0x90D2, 0, (GLsizeiptr)sz, 0x0001 /* GL_MAP_READ_BIT */);
+        if (mapped) {
+            memcpy(buf_out[i], mapped, sz);
+            p_glUnmapBuffer(0x90D2);
+        } else {
+            snprintf(g_last_error, sizeof g_last_error, "glMapBufferRange failed 0x%x", p_glGetError());
+            err = 1;
+        }
+    }
+    p_glUseProgram(0);
+    p_glDeleteProgram(prog);
+    (void)lx; (void)ly; (void)lz;
+    return err == 0 ? 0 : -6;
 }

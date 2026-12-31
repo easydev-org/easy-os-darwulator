@@ -501,6 +501,21 @@ dispatch, MSL→SPIR-V minimal, `CALayer` masks/transforms, `CVDisplayLink`.
   the software rasterizer (2D path).  Probe: `glpipeline=px=128,128,0,128
   same=true ops=true` — identical to the software MSL render of the same
   pipeline.
+- **GL compute backend (`MTLComputePipelineDescriptor.useGLBackend`)**:
+  `MetalGL.c` gains `dw_gl_compute(glsl, nbufs, buf_nfloats, buf_in, buf_out,
+  nx, ny, nz, …)` — compiles a GLSL ES 3.10 compute shader (SSBOs:
+  `layout(std430, binding = N) buffer B<N> { float b<N>[]; };`), binds the
+  float buffers as SSBOs, dispatches `glDispatchCompute` + `glMemoryBarrier`,
+  and reads back through `glMapBufferRange(GL_MAP_READ_BIT)` (llvmpipe's
+  `glGetBufferSubData` returns zeroed data — use mapping).  Swift:
+  `dwGLCompute(glsl:buffers:groups:localSize:)`; in `Metal.swift`,
+  `MTLComputeCommandEncoder.dispatchThreadgroups` with
+  `pipe.descriptor.useGLBackend == true` calls `_dwRunGLCompute`, which turns
+  the MSL kernel body into GLSL (`buffer(n)` params → `b<n>[]`, `gid` →
+  `int(gl_GlobalInvocationID.x)`, `local_size_*` from
+  `threadsPerThreadgroup`), dispatches and writes the readback arrays back
+  into the bound `MTLBuffer`s.  Probe: `glcompute=[4.0, 7.0, 10.0, 13.0]
+  ops=true` (1,2,3,4 * 3 + 1).
 - Gotchas: EGL attribute arrays must end with `EGL_NONE` (0x3038) or
   `eglCreateContext` returns `EGL_BAD_ATTRIBUTE`; uniform `[[buffer(0)]]` and
   vertex buffer index 0 collide in the software path (`setVertexBytes(0)`
@@ -992,7 +1007,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 5 | P1.3 input/IME/hotkeys | P0 | `tests/modern/input` | DONE slice (`tests/modern/input`, global hotkeys via CGEventTap) |
 | 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART (CG raster/CTFont/CGFont/ImageIO PNG/JPEG/BMP/GIF/WebP/HEIC, PDF 1.4 write+read — gates `modern/imaging`, `modern/coretext`, `modern/pdf`) |
 | 7 | P2.2 SwiftUI depth | P1.0 | `tests/ui` + `swiftui_vm` | PART (`modern/swiftui`: help/accessibilityElement/popoverCore/containerRelativeFrame(length:)/contentTransition/geometryGroup/overlay(ShapeStyle); remaining style/Animation surface) |
-| 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART (`modern/metal`: MSL interpreter for vertex-struct shaders (varyings/uniforms/textures/if/discard), real GLES3 3D backend via EGL surfaceless + Mesa llvmpipe (MVP matrix, depth test, texture sampling, FBO readback into MTLTexture), `useGLBackend` pipelines routed through GLES3 from the Metal command path (MSL→GLSL conversion, uniform/texture mapping, readback; identical to software), MTLDevice/MTLBuffer/MTLTexture/pipelines/compute/blit, Vulkan command recorder; CVDisplayLink, CGContext CTM, CALayer transform/mask/hitTest — `modern/corevideo`, `modern/quartzcore`; real-GPU Vulkan render still software/llvmpipe) |
+| 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART (`modern/metal`: MSL interpreter for vertex-struct shaders (varyings/uniforms/textures/if/discard), real GLES3 3D backend via EGL surfaceless + Mesa llvmpipe (MVP matrix, depth test, texture sampling, FBO readback into MTLTexture), `useGLBackend` pipelines routed through GLES3 from the Metal command path (MSL→GLSL conversion, uniform/texture mapping, readback; identical to software), real GLES3.1 compute via `MTLComputePipelineDescriptor.useGLBackend` (SSBO + `glMapBufferRange` readback), MTLDevice/MTLBuffer/MTLTexture/pipelines/compute/blit, Vulkan command recorder; CVDisplayLink, CGContext CTM, CALayer transform/mask/hitTest — `modern/corevideo`, `modern/quartzcore`; real-GPU Vulkan render still software/llvmpipe) |
 | 9 | P3.1 net/TLS/XPC | P0 | `tests/modern/net` | PART (`modern/net`: CFHTTPMessage + HTTPS with DW_TLS_CAINFO + hostname verify; `modern/xpc`: NSXPCConnection/Listener/Interface; `modern/crypto`: OpenSSL SecTrust chain) |
 | 10 | P3.2 threads/dispatch/async | P0 | `tests/modern/async` | PART (`modern/async`: GCD/async/await behaviour) |
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |

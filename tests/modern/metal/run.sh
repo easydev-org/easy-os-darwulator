@@ -31,8 +31,9 @@ gl=init=true renderer=true version=true
 gl3d=ok=true center=151,183,175,255 corner=0,0,0
 gldepth=ok=true center=0,255,0
 gltex=ok=true center=255,0,0,255
+glcompute=[4.0, 7.0, 10.0, 13.0] ops=true
 glmtl=ok=true px=0,255,0
-eventlog=vkCreateInstance,vkCreateDevice,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateImage,vkCreateGraphicsPipelines,vkCreateCommandPool,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateImage,vkCreateImage
+eventlog=vkCreateInstance,vkCreateDevice,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateImage,vkCreateGraphicsPipelines,vkCreateCommandPool,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateImage
 EXP
 )"
 if [ "$out" = "$want" ]; then echo "MODERN_METAL_PASS"; else echo "MODERN_METAL_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi

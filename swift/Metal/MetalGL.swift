@@ -370,3 +370,63 @@ private func samplerParamName(_ finfo: _DWShaderInfo) -> String {
     for (name, b) in finfo.paramBindings where b.kind == "sampler" { return name }
     return "s"
 }
+
+
+// ---- real GLES 3.1 compute (SSBO based) -----------------------------------
+
+@_silgen_name("dw_gl_compute")
+private func _dwGLComputeRaw(_ glsl: UnsafePointer<CChar>?, _ nbufs: Int32,
+                             _ bufN: UnsafePointer<Int32>?, _ bufIn: UnsafePointer<UnsafePointer<Float>?>?,
+                             _ bufOut: UnsafePointer<UnsafeMutablePointer<Float>?>?,
+                             _ nx: Int32, _ ny: Int32, _ nz: Int32, _ lx: Int32, _ ly: Int32, _ lz: Int32) -> Int32
+
+/// Run a real GLES 3.1 compute shader (SSBO `binding = N` → `b<N>[]`) through
+/// the Mesa llvmpipe backend.  `buffers` are float arrays (binding order);
+/// returns the readback arrays or nil on failure.
+public func dwGLCompute(glsl: String, buffers: [[Float]], groups: (Int, Int, Int) = (1, 1, 1),
+                        localSize: (Int, Int, Int) = (1, 1, 1)) -> [[Float]]? {
+    if !dwGLInit() || buffers.isEmpty || buffers.count > 8 { return nil }
+    let n = Int32(buffers.count)
+    var counts = buffers.map { Int32($0.count) }
+    let inputs: [[Float]] = buffers
+    var outArrays = buffers.map { [Float](repeating: 0, count: $0.count) }
+    let ok: Int32 = glsl.withCString { gp in
+        counts.withUnsafeBufferPointer { cp in
+            // pin input arrays
+            func recIn(_ idx: Int, _ ptrs: inout [UnsafePointer<Float>?]) -> Int32 {
+                if idx == inputs.count { return recOut(0, &ptrs, &outArrays, gp, cp, n) }
+                return inputs[idx].withUnsafeBufferPointer { bp in
+                    ptrs[idx] = bp.baseAddress
+                    return recIn(idx + 1, &ptrs)
+                }
+            }
+            func recOut(_ idx: Int, _ inPtrs: inout [UnsafePointer<Float>?], _ outs: inout [[Float]], _ gp: UnsafePointer<CChar>?, _ cp: UnsafeBufferPointer<Int32>, _ nb: Int32) -> Int32 {
+                if idx == outs.count {
+                    var outPtrs: [UnsafeMutablePointer<Float>?] = []
+                    for i in 0..<outs.count {
+                        let p = UnsafeMutablePointer<Float>.allocate(capacity: max(1, outs[i].count))
+                        outPtrs.append(p)
+                    }
+                    let r: Int32 = outPtrs.withUnsafeBufferPointer { op in
+                        inPtrs.withUnsafeBufferPointer { ip in
+                            _dwGLComputeRaw(gp, nb, cp.baseAddress, ip.baseAddress, op.baseAddress,
+                                            Int32(groups.0), Int32(groups.1), Int32(groups.2),
+                                            Int32(localSize.0), Int32(localSize.1), Int32(localSize.2))
+                        }
+                    }
+                    for i in 0..<outs.count {
+                        if let p = outPtrs[i] {
+                            for k in 0..<outs[i].count { outs[i][k] = p[k] }
+                            p.deallocate()
+                        }
+                    }
+                    return r
+                }
+                return recOut(idx + 1, &inPtrs, &outs, gp, cp, nb)
+            }
+            var ptrs = [UnsafePointer<Float>?](repeating: nil, count: inputs.count)
+            return recIn(0, &ptrs)
+        }
+    }
+    return ok == 0 ? outArrays : nil
+}

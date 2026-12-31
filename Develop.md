@@ -1438,3 +1438,34 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   → `MODERN_METAL_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）、tests/metal 4 项 PASS。
+### P2.3 Metal：真实 GLES3.1 compute（`MTLComputePipelineDescriptor.useGLBackend`）
+
+- `swift/Metal/MetalGL.c`：
+  - 新 GL 入口：`glDispatchCompute`、`glBindBufferBase`、`glMemoryBarrier`、
+    `glMapBufferRange`、`glUnmapBuffer`。
+  - `dw_gl_compute(glsl, nbufs, buf_nfloats, buf_in, buf_out, nx, ny, nz, ...)`：
+    编译 GLSL ES 3.10 compute shader（`layout(std430, binding = N) buffer
+    B<N> { float b<N>[]; };`）→ 每个 buffer `glGenBuffers` + `glBufferData`
+    （`GL_SHADER_STORAGE_BUFFER`）+ `glBindBufferBase(binding=i)` →
+    `glDispatchCompute(nx,ny,nz)` → `glMemoryBarrier(SSBO|BUFFER_UPDATE)` →
+    `glFinish` → 回读用 `glMapBufferRange(GL_MAP_READ_BIT)` + `memcpy` +
+    `glUnmapBuffer`。**坑**：llvmpipe 的 `glGetBufferSubData` 返回 0
+    （读回全 0/垃圾），必须用 map 回读。
+- `swift/Metal/MetalGL.swift`：`dwGLCompute(glsl:buffers:groups:localSize:)
+  -> [[Float]]?`（binding 顺序的 float 数组；内部递归闭包保持各数组指针
+  稳定，读出到 `[Float]` 后释放临时缓冲）。
+- `swift/Metal/Metal.swift`：
+  - `MTLComputePipelineDescriptor.useGLBackend: Bool = false`。
+  - `MTLComputeCommandEncoder.dispatchThreadgroups` 在该标志为 true 时调用
+    `_dwRunGLCompute`：把 MSL kernel 的 `buffer(n)` 参数按 n 排序映射为
+    `b0/b1/…`（`layout(std430, binding=i) buffer B<i> { float b<i>[]; }`），
+    `gid` → `int(gl_GlobalInvocationID.x)`，`local_size_*` 取
+    `threadsPerThreadgroup`；dispatch 后把回读数组写回各绑定的 `MTLBuffer`
+    （含 offset）。失败回退软件 `runKernel`。
+  - 探针 `tests/modern/metal/probe.swift` 新增 kernel
+    `out[gid] = in[gid] * 3.0 + 1.0` → `glcompute=[4.0, 7.0, 10.0, 13.0]
+    ops=true`（`vkCmdDispatch` 仍在 recorder 中）。
+- 门禁：`tests/modern/metal` 新增 `glcompute` 行（`eventlog` 再 +2：
+  `vkCreateComputePipelines`、`vkCreateBuffer`）→ `MODERN_METAL_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）、tests/metal 4 项 PASS。
