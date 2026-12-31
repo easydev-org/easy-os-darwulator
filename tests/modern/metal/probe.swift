@@ -677,6 +677,26 @@ struct MetalTest {
             let mi = (4 * 8 + 4) * 4
             print("glmrt=count=\(mrtR.count) ok=\(mrtR.allSatisfy { $0.ok }) t0=\(mrtR[0].pixels[mi]),\(mrtR[0].pixels[mi+1]),\(mrtR[0].pixels[mi+2]) t1=\(mrtR[1].pixels[mi]),\(mrtR[1].pixels[mi+1]),\(mrtR[1].pixels[mi+2])")
 
+            // ---- GL stencil test: mask pass (left half) + colour pass (full screen blue) ----
+            let vsStc = """
+            #version 300 es
+            in vec3 a0;
+            void main() { gl_Position = vec4(a0, 1.0); }
+            """
+            let fsStcMask = "#version 300 es\nprecision highp float;\nout vec4 o;\nvoid main() { o = vec4(1.0); }\n"
+            let fsStcColor = "#version 300 es\nprecision highp float;\nout vec4 o;\nvoid main() { o = vec4(0.0, 0.0, 1.0, 1.0); }\n"
+            let stcMask: [Float] = [-1,-1,0,  0,-1,0,  0,1,0,  -1,-1,0,  0,1,0,  -1,1,0]
+            let stcFull: [Float] = [-1,-1,0,  1,-1,0,  1,1,0,  -1,-1,0,  1,1,0,  -1,1,0]
+            let stcR = dwGLRender3DStencil(width: 8, height: 8,
+                                           maskVertexShader: vsStc, maskFragmentShader: fsStcMask,
+                                           maskVertices: stcMask, maskNverts: 6, maskStride: 3,
+                                           maskAttribs: [_DWGLAttrib(size: 3, offsetBytes: 0)],
+                                           colorVertexShader: vsStc, colorFragmentShader: fsStcColor,
+                                           colorVertices: stcFull, colorNverts: 6, colorStride: 3,
+                                           colorAttribs: [_DWGLAttrib(size: 3, offsetBytes: 0)])
+            let sli = (4 * 8 + 2) * 4, sri = (4 * 8 + 6) * 4
+            print("glstencil=ok=\(stcR.ok) left=\(stcR.pixels[sli]),\(stcR.pixels[sli+1]),\(stcR.pixels[sli+2]) right=\(stcR.pixels[sri]),\(stcR.pixels[sri+1]),\(stcR.pixels[sri+2])")
+
             // MTLTexture convenience: render GL into a Metal texture and read back
             let td8 = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: 8, height: 8, mipmapped: false)
             td8.usage = [.shaderRead, .renderTarget]

@@ -121,6 +121,11 @@ static void (*p_glDrawElementsInstanced)(GLenum, GLsizei, GLenum, const void *, 
 static void (*p_glGenerateMipmap)(GLenum);
 static void (*p_glDrawBuffers)(GLsizei, const GLenum *);
 static void (*p_glReadBuffer)(GLenum);
+static void (*p_glColorMask)(GLboolean, GLboolean, GLboolean, GLboolean);
+static void (*p_glStencilFunc)(GLenum, GLint, GLuint);
+static void (*p_glStencilOp)(GLenum, GLenum, GLenum);
+static void (*p_glStencilMask)(GLuint);
+static void (*p_glClearStencil)(GLint);
 static void (*p_glBlendFuncSeparate)(GLenum, GLenum, GLenum, GLenum);
 static void (*p_glBlendEquationSeparate)(GLenum, GLenum);
 static void (*p_glBlendColor)(GLfloat, GLfloat, GLfloat, GLfloat);
@@ -195,6 +200,7 @@ int dw_gl_init(void) {
     LOAD(glViewport); LOAD(glClearColor); LOAD(glClear); LOAD(glEnable); LOAD(glDisable); LOAD(glDepthFunc);
     LOAD(glDrawArrays); LOAD(glReadPixels); LOAD(glFinish); LOAD(glPixelStorei);
     LOAD(glDrawElements); LOAD(glDrawArraysInstanced); LOAD(glDrawElementsInstanced); LOAD(glGenerateMipmap); LOAD(glDrawBuffers); LOAD(glReadBuffer);
+    LOAD(glColorMask); LOAD(glStencilFunc); LOAD(glStencilOp); LOAD(glStencilMask); LOAD(glClearStencil);
     LOAD(glBlendFuncSeparate); LOAD(glBlendEquationSeparate); LOAD(glBlendColor); LOAD(glCullFace); LOAD(glFrontFace); LOAD(glDispatchCompute); LOAD(glBindBufferBase); LOAD(glMemoryBarrier); LOAD(glMapBufferRange); LOAD(glUnmapBuffer);
 
     const char *r = (const char *)p_glGetString(0x1F01 /* GL_RENDERER */);
@@ -760,5 +766,122 @@ int dw_gl_draw3d_mrt(int w, int h,
     p_glUseProgram(0);
     p_glBindVertexArray(0);
     p_glDeleteProgram(prog);
+    return err == 0 ? 0 : -7;
+}
+
+
+/* ---- real GLES3 stencil test (2-pass mask + colour) ------------------------
+ * Pass 1 draws `mask` geometry with colour writes disabled, writing stencil=1
+ * (GL_REPLACE).  Pass 2 draws `color` geometry with stencil test EQUAL 1
+ * (GL_KEEP).  The stencil buffer is a GL_DEPTH24_STENCIL8 renderbuffer.
+ * Returns 0 on success; out_rgba gets the final colour (top-left origin). */
+int dw_gl_draw3d_stencil(int w, int h,
+                         const char *vs_mask, const char *fs_mask,
+                         const float *mask_verts, int nmask, int mask_stride,
+                         const DWGLAttrib *mask_attribs, int nmask_attribs,
+                         const char *vs_color, const char *fs_color,
+                         const float *color_verts, int ncolor, int color_stride,
+                         const DWGLAttrib *color_attribs, int ncolor_attribs,
+                         unsigned char *out_rgba) {
+    if (!dw_gl_init()) return -1;
+    if (w <= 0 || h <= 0 || !vs_mask || !fs_mask || !vs_color || !fs_color || !out_rgba) return -2;
+    GLuint tex = 0, fbo = 0, rbo = 0;
+    p_glGenTextures(1, &tex);
+    p_glBindTexture(0x0DE1, tex);
+    p_glTexImage2D(0x0DE1, 0, 0x8058, w, h, 0, 0x1908, 0x1401, NULL);
+    p_glTexParameteri(0x0DE1, 0x2801, 0x2600);
+    p_glTexParameteri(0x0DE1, 0x2800, 0x2600);
+    p_glGenFramebuffers(1, &fbo);
+    p_glBindFramebuffer(0x8D40, fbo);
+    p_glFramebufferTexture2D(0x8D40, 0x8CE0, 0x0DE1, tex, 0);
+    p_glGenRenderbuffers(1, &rbo);
+    p_glBindRenderbuffer(0x8D41, rbo);
+    p_glRenderbufferStorage(0x8D41, 0x88F0 /* GL_DEPTH24_STENCIL8 */, w, h);
+    p_glFramebufferRenderbuffer(0x8D40, 0x8D00 /* DEPTH_ATTACHMENT */, 0x8D41, rbo);
+    p_glFramebufferRenderbuffer(0x8D40, 0x8D20 /* STENCIL_ATTACHMENT */, 0x8D41, rbo);
+    GLenum st = p_glCheckFramebufferStatus(0x8D40);
+    if (st != 0x8CD5) { snprintf(g_last_error, sizeof g_last_error, "stencil fbo incomplete 0x%x", st); return -3; }
+    p_glViewport(0, 0, w, h);
+    p_glDisable(0x0B71 /* GL_DEPTH_TEST */);
+    p_glDisable(0x0B44 /* GL_CULL_FACE */);
+    p_glDisable(0x0BE2 /* GL_BLEND */);
+    p_glColorMask(1, 1, 1, 1);
+    p_glClearColor(0, 0, 0, 1);
+    p_glClearStencil(0);
+    p_glStencilMask(0xFF);
+    p_glClear(0x4000 /* COLOR */ | 0x0400 /* STENCIL */);
+    p_glEnable(0x0B90 /* GL_STENCIL_TEST */);
+
+    /* helper: compile program, bind attribs, draw */
+    struct { GLuint prog, vao, vbo; } pass[2];
+    const char *vss[2] = { vs_mask, vs_color };
+    const char *fss[2] = { fs_mask, fs_color };
+    const float *verts[2] = { mask_verts, color_verts };
+    int nverts[2] = { nmask, ncolor };
+    int strides[2] = { mask_stride, color_stride };
+    const DWGLAttrib *attrs[2] = { mask_attribs, color_attribs };
+    int nattrs[2] = { nmask_attribs, ncolor_attribs };
+    for (int pi = 0; pi < 2; pi++) {
+        GLuint vsh = compile_shader(0x8B31, vss[pi]);
+        if (!vsh) return -10 - pi;
+        GLuint fsh = compile_shader(0x8B30, fss[pi]);
+        if (!fsh) { p_glDeleteShader(vsh); return -20 - pi; }
+        GLuint prog = p_glCreateProgram();
+        p_glAttachShader(prog, vsh); p_glAttachShader(prog, fsh);
+        p_glLinkProgram(prog);
+        GLint linked = 0;
+        p_glGetProgramiv(prog, 0x8B82, &linked);
+        p_glDeleteShader(vsh); p_glDeleteShader(fsh);
+        if (!linked) {
+            char log[512] = {0};
+            p_glGetProgramInfoLog(prog, sizeof log - 1, NULL, log);
+            snprintf(g_last_error, sizeof g_last_error, "stencil link failed: %s", log);
+            return -30 - pi;
+        }
+        pass[pi].prog = prog;
+        p_glGenVertexArrays(1, &pass[pi].vao);
+        p_glBindVertexArray(pass[pi].vao);
+        p_glGenBuffers(1, &pass[pi].vbo);
+        p_glBindBuffer(0x8892, pass[pi].vbo);
+        p_glBufferData(0x8892, (GLsizeiptr)((size_t)nverts[pi] * (size_t)strides[pi] * sizeof(float)), verts[pi], 0x88E4);
+        for (int i = 0; i < nattrs[pi]; i++) {
+            char nm[32]; snprintf(nm, sizeof nm, "a%d", i);
+            GLint loc = p_glGetAttribLocation(prog, nm);
+            if (loc < 0) continue;
+            p_glEnableVertexAttribArray((GLuint)loc);
+            p_glVertexAttribPointer((GLuint)loc, attrs[pi][i].size, 0x1406, 0, strides[pi] * (int)sizeof(float), (const void *)(size_t)attrs[pi][i].offset_bytes);
+        }
+    }
+
+    /* pass 1: write stencil = 1 where the mask covers, no colour */
+    p_glUseProgram(pass[0].prog);
+    p_glColorMask(0, 0, 0, 0);
+    p_glStencilFunc(0x0207 /* GL_ALWAYS */, 1, 0xFF);
+    p_glStencilOp(0x1E00 /* KEEP */, 0x1E00 /* KEEP */, 0x1E01 /* REPLACE */);
+    p_glBindVertexArray(pass[0].vao);
+    p_glDrawArrays(0x0004, 0, nmask);
+
+    /* pass 2: draw colour only where stencil == 1 */
+    p_glUseProgram(pass[1].prog);
+    p_glColorMask(1, 1, 1, 1);
+    p_glStencilFunc(0x0202 /* GL_EQUAL */, 1, 0xFF);
+    p_glStencilOp(0x1E00, 0x1E00, 0x1E00);
+    p_glBindVertexArray(pass[1].vao);
+    p_glDrawArrays(0x0004, 0, ncolor);
+
+    p_glFinish();
+    GLenum err = p_glGetError();
+    if (err != 0) snprintf(g_last_error, sizeof g_last_error, "stencil GL error 0x%x", err);
+    unsigned char *tmp = (unsigned char *)malloc((size_t)w * (size_t)h * 4);
+    p_glPixelStorei(0x0D05, 1);
+    p_glReadPixels(0, 0, w, h, 0x1908, 0x1401, tmp);
+    for (int y = 0; y < h; y++)
+        memcpy(out_rgba + (size_t)y * w * 4, tmp + (size_t)(h - 1 - y) * w * 4, (size_t)w * 4);
+    free(tmp);
+    p_glDisable(0x0B90);
+    p_glUseProgram(0);
+    p_glBindVertexArray(0);
+    p_glDeleteProgram(pass[0].prog);
+    p_glDeleteProgram(pass[1].prog);
     return err == 0 ? 0 : -7;
 }

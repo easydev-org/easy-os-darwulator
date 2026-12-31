@@ -766,3 +766,53 @@ public func dwGLRender3DMRT(width: Int, height: Int,
     }
     return outs
 }
+
+
+// ---- real GLES3 stencil test (mask pass + colour pass) ---------------------
+
+@_silgen_name("dw_gl_draw3d_stencil")
+private func _dwGLDraw3DStencil(_ w: Int32, _ h: Int32,
+                                _ vsMask: UnsafePointer<CChar>?, _ fsMask: UnsafePointer<CChar>?,
+                                _ maskVerts: UnsafePointer<Float>?, _ nmask: Int32, _ maskStride: Int32,
+                                _ maskAttribs: UnsafePointer<_CDWGLAttrib>?, _ nmaskAttribs: Int32,
+                                _ vsColor: UnsafePointer<CChar>?, _ fsColor: UnsafePointer<CChar>?,
+                                _ colorVerts: UnsafePointer<Float>?, _ ncolor: Int32, _ colorStride: Int32,
+                                _ colorAttribs: UnsafePointer<_CDWGLAttrib>?, _ ncolorAttribs: Int32,
+                                _ outRGBA: UnsafeMutablePointer<UInt8>?) -> Int32
+
+/// Two-pass stencil: pass 1 writes stencil=1 where the mask covers (colour
+/// writes off), pass 2 draws colour only where stencil==1 (GL_EQUAL).
+/// Returns the final RGBA8 image (top-left origin) or nil on failure.
+public func dwGLRender3DStencil(width: Int, height: Int,
+                                maskVertexShader vsM: String, maskFragmentShader fsM: String,
+                                maskVertices: [Float], maskNverts: Int, maskStride: Int,
+                                maskAttribs: [_DWGLAttrib],
+                                colorVertexShader vsC: String, colorFragmentShader fsC: String,
+                                colorVertices: [Float], colorNverts: Int, colorStride: Int,
+                                colorAttribs: [_DWGLAttrib]) -> _DWGLResult {
+    if !dwGLInit() { return _DWGLResult(ok: false, pixels: [], error: dwGLLastError()) }
+    var out = [UInt8](repeating: 0, count: width * height * 4)
+    let ma: [_CDWGLAttrib] = maskAttribs.map { _CDWGLAttrib(size: Int32($0.size), offsetBytes: Int32($0.offsetBytes)) }
+    let ca: [_CDWGLAttrib] = colorAttribs.map { _CDWGLAttrib(size: Int32($0.size), offsetBytes: Int32($0.offsetBytes)) }
+    let rc: Int32 = vsM.withCString { vmp in
+        fsM.withCString { fmp in
+            vsC.withCString { vcp in
+                fsC.withCString { fcp in
+                    maskVertices.withUnsafeBufferPointer { mbp in
+                        colorVertices.withUnsafeBufferPointer { cbp in
+                            ma.withUnsafeBufferPointer { map in
+                                ca.withUnsafeBufferPointer { cap in
+                                    _dwGLDraw3DStencil(Int32(width), Int32(height), vmp, fmp, mbp.baseAddress, Int32(maskNverts), Int32(maskStride),
+                                                       map.isEmpty ? nil : map.baseAddress, Int32(ma.count),
+                                                       vcp, fcp, cbp.baseAddress, Int32(colorNverts), Int32(colorStride),
+                                                       cap.isEmpty ? nil : cap.baseAddress, Int32(ca.count), &out)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return _DWGLResult(ok: rc == 0, pixels: out, error: rc == 0 ? "" : dwGLLastError())
+}

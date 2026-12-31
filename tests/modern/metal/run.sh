@@ -40,6 +40,7 @@ glblend=px=255,255,0
 glcull=none=0,255 back=0,0 front=0,255
 gldepthmulti=px=0,255,0
 glmrt=count=2 ok=true t0=255,0,0 t1=0,255,0
+glstencil=ok=true left=0,0,255 right=0,0,0
 glmtl=ok=true px=0,255,0
 eventlog=vkCreateInstance,vkCreateDevice,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateImage,vkCreateGraphicsPipelines,vkCreateCommandPool,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateImage,vkCreateImage,vkCreateImage,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateImage,vkCreateGraphicsPipelines,vkCreateImage,vkCreateGraphicsPipelines,vkCreateImage,vkCreateImage,vkCreateBuffer,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateGraphicsPipelines,vkCreateImage
 EXP

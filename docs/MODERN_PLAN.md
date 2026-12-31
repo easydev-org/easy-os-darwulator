@@ -573,6 +573,18 @@ dispatch, MSL→SPIR-V minimal, `CALayer` masks/transforms, `CVDisplayLink`.
   sliced per target — avoids Swift's exclusive-access conflict with multiple
   array pointers).  Probe: `glmrt=count=2 ok=true t0=255,0,0 t1=0,255,0`
   (o0 red, o1 green from a two-output fragment shader).
+- **GL stencil test**: `MetalGL.c` gains `glColorMask`/`glStencilFunc`/
+  `glStencilOp`/`glStencilMask`/`glClearStencil` and
+  `dw_gl_draw3d_stencil(w, h, vs_mask, fs_mask, mask_verts, nmask, mask_stride,
+  mask_attribs, nmask_attribs, vs_color, fs_color, color_verts, ncolor,
+  color_stride, color_attribs, ncolor_attribs, out_rgba)`: one FBO with an
+  RGBA8 colour texture + a `GL_DEPTH24_STENCIL8` renderbuffer (both
+  `DEPTH_ATTACHMENT` and `STENCIL_ATTACHMENT`); pass 1 draws the mask with
+  `glColorMask(0,0,0,0)` and `GL_REPLACE` → stencil=1; pass 2 draws the colour
+  geometry with `GL_EQUAL` 1 / `GL_KEEP`.  `MetalGL.swift` adds
+  `dwGLRender3DStencil(...) -> _DWGLResult`.  Probe:
+  `glstencil=ok=true left=0,0,255 right=0,0,0` (blue full-screen quad masked
+  to the left half).
 - Gotchas: EGL attribute arrays must end with `EGL_NONE` (0x3038) or
   `eglCreateContext` returns `EGL_BAD_ATTRIBUTE`; uniform `[[buffer(0)]]` and
   vertex buffer index 0 collide in the software path (`setVertexBytes(0)`
@@ -1126,7 +1138,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 5 | P1.3 input/IME/hotkeys | P0 | `tests/modern/input` | DONE slice (`tests/modern/input`, global hotkeys via CGEventTap) |
 | 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART (CG raster/CTFont/CGFont/ImageIO PNG/JPEG/BMP/GIF/WebP/HEIC, PDF 1.4 write+read, CGPath.applyWithBlock, ImageIO source properties + thumbnails, NSBitmapImageRep TIFF/JPEG — gates `modern/imaging`, `modern/coretext`, `modern/pdf`) |
 | 7 | P2.2 SwiftUI depth | P1.0 | `tests/ui` + `swiftui_vm` | PART (`modern/swiftui`: help/accessibilityElement/popoverCore/containerRelativeFrame(length:)/contentTransition/geometryGroup/overlay(ShapeStyle); remaining style/Animation surface) |
-| 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART (`modern/metal`: MSL interpreter for vertex-struct shaders (varyings/uniforms/textures/if/discard), real GLES3 3D backend via EGL surfaceless + Mesa llvmpipe (MVP matrix, depth test, texture sampling, FBO readback into MTLTexture), `useGLBackend` pipelines routed through GLES3 from the Metal command path (MSL→GLSL conversion, uniform/texture mapping, readback; identical to software), real GLES3.1 compute via `MTLComputePipelineDescriptor.useGLBackend` (SSBO + `glMapBufferRange` readback), GL indexed (`glDrawElements`) and instanced (`glDrawArraysInstanced`, `instance_id` → `gl_InstanceID`) draws, GL sampler state (nearest/linear, repeat/mirror/clamp, mipmap generation) wired from `MTLSamplerDescriptor`, GL blend/cull/depth-compare state with cross-draw persistent colour+depth targets (additive blend, back/front culling, multi-draw depth test), GL multiple render targets (`dwGLRender3DMRT`, up to 4 colour attachments), MTLDevice/MTLBuffer/MTLTexture/pipelines/compute/blit, Vulkan command recorder; CVDisplayLink, CGContext CTM, CALayer transform/mask/hitTest — `modern/corevideo`, `modern/quartzcore`; real-GPU Vulkan render still software/llvmpipe) |
+| 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART (`modern/metal`: MSL interpreter for vertex-struct shaders (varyings/uniforms/textures/if/discard), real GLES3 3D backend via EGL surfaceless + Mesa llvmpipe (MVP matrix, depth test, texture sampling, FBO readback into MTLTexture), `useGLBackend` pipelines routed through GLES3 from the Metal command path (MSL→GLSL conversion, uniform/texture mapping, readback; identical to software), real GLES3.1 compute via `MTLComputePipelineDescriptor.useGLBackend` (SSBO + `glMapBufferRange` readback), GL indexed (`glDrawElements`) and instanced (`glDrawArraysInstanced`, `instance_id` → `gl_InstanceID`) draws, GL sampler state (nearest/linear, repeat/mirror/clamp, mipmap generation) wired from `MTLSamplerDescriptor`, GL blend/cull/depth-compare state with cross-draw persistent colour+depth targets (additive blend, back/front culling, multi-draw depth test), GL multiple render targets (`dwGLRender3DMRT`, up to 4 colour attachments), GL stencil test (`dwGLRender3DStencil`: mask pass + colour pass with `GL_EQUAL`), MTLDevice/MTLBuffer/MTLTexture/pipelines/compute/blit, Vulkan command recorder; CVDisplayLink, CGContext CTM, CALayer transform/mask/hitTest — `modern/corevideo`, `modern/quartzcore`; real-GPU Vulkan render still software/llvmpipe) |
 | 9 | P3.1 net/TLS/XPC | P0 | `tests/modern/net` | PART (`modern/net`: CFHTTPMessage + HTTPS with DW_TLS_CAINFO + hostname verify; `modern/xpc`: NSXPCConnection/Listener/Interface; `modern/crypto`: OpenSSL SecTrust chain) |
 | 10 | P3.2 threads/dispatch/async | P0 | `tests/modern/async` | PART (`modern/async`: GCD/async/await behaviour) |
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |

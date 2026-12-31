@@ -1732,3 +1732,21 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   t1=0,255,0` → `MODERN_METAL_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.3 Metal：GL 模板测试（mask pass + colour pass）
+
+- `swift/Metal/MetalGL.c`：新增 GL 入口 `glColorMask`、`glStencilFunc`、
+  `glStencilOp`、`glStencilMask`、`glClearStencil`；`dw_gl_draw3d_stencil`：
+  FBO = RGBA8 颜色纹理 + `GL_DEPTH24_STENCIL8` renderbuffer（同时挂
+  `DEPTH_ATTACHMENT` 与 `STENCIL_ATTACHMENT`，`glClear` 清颜色+模板）；
+  pass 1（mask）`glColorMask(0,0,0,0)` + `GL_ALWAYS` + `GL_REPLACE` 把覆盖处
+  写 stencil=1；pass 2（color）`glColorMask(1,1,1,1)` + `GL_EQUAL 1` +
+  `GL_KEEP` 只画 stencil==1 的像素；结束后 `glReadPixels` 翻转行序输出。
+- `swift/Metal/MetalGL.swift`：`dwGLRender3DStencil(width:height:
+  maskVertexShader:maskFragmentShader:maskVertices:maskNverts:maskStride:
+  maskAttribs:colorVertexShader:colorFragmentShader:colorVertices:
+  colorNverts:colorStride:colorAttribs:) -> _DWGLResult`。
+- 门禁：`tests/modern/metal` 新增 `glstencil=ok=true left=0,0,255
+  right=0,0,0`（全屏蓝色四边形被左半屏 mask 裁剪）→ `MODERN_METAL_PASS`
+  3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
