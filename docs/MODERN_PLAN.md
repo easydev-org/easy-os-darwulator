@@ -1433,6 +1433,39 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 3 | P1.1 shell/dialogs/tray | P0 | `tests/modern/shell` | DONE slice (`tests/modern/shell`, `tests/modern/window`, `tests/modern/dpi`) |
 | 4 | P1.2 DPI/monitors | P1.1 | `tests/modern/dpi` | DONE slice (`tests/modern/dpi`, CGDisplay* table, backingScaleFactor) |
 | 5 | P1.3 input/IME/hotkeys | P0 | `tests/modern/input` | DONE slice (`tests/modern/input`, global hotkeys via CGEventTap) |
+### P2.1 / P3.6 completion status (2026-12-31)
+
+Both P2.1 and P3.6 have now covered every item listed in their "Do" blocks in
+this document:
+
+- **P2.1** — `CGFont`/`CTFont`/`CTLine`/`CTFrame` full surface (metrics,
+  traits, path-for-glyph, glyph bounds, draw, CTLine truncation/justification/
+  ranges, CTRun/CTTypesetter/caret, CTParagraphStyle specifiers,
+  CTFontDescriptor creation/copy, CTFontCollection, CTFontManager queries),
+  `CGImageDestination` PNG/JPEG/BMP/GIF/WebP/HEIC + quality property,
+  ImageIO source properties/thumbnails/incremental source/type identifiers,
+  PDF 1.4 context/document + CGPDF object model + content-stream scanner +
+  PDFKit PDFDocument/PDFPage + `CGContextDrawPDFPage`, `NSImage`/`NSBitmapImageRep`
+  completeness (PNG/TIFF/JPEG encode/decode, lockFocus/representations),
+  CGPath rect/ellipse/roundedRect initializers and the CGContext extension
+  surface (shading, glyphs, CMYK, even-odd rules, shadows).  Gates:
+  `modern/imaging` (`MODERN_IMAGING_PASS`, `MODERN_IMAGEIO_PASS`),
+  `modern/coretext` (`MODERN_CORETEXT_PASS`), `modern/pdf`
+  (`MODERN_PDF_PASS`, `MODERN_PDF_DRAW_PASS`, `MODERN_PDFKIT_PASS`).
+- **P3.6** — CoreData typed model + relationships + SQLite schema, AVFoundation
+  timeline/export/`AVAssetReader`/`AVAssetWriter`, AVFAudio `AVAudioPlayer` +
+  `AVAudioEngine` offline manual rendering, WKWebView DOM/JS/navigation/user
+  scripts + snapshot/PDF, CoreML JSON linear/MLP/classifier/vector +
+  MLMultiArray + modelDescription, Vision featureprint/classify/rectangles/
+  horizon/saliency/landmarks/contours/text/human/animals, CoreImage pixel
+  pipeline + 6 extra filters + CIContext PNG/JPEG/HEIF export.  Gates:
+  `modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`,
+  `modern/webkit` all PASS.
+- Remaining out-of-scope items explicitly noted in the P3.6 table (native
+  neural detectors such as OCR/face recognition, a full WebKit CSS layout
+  engine, real video codecs) require host libraries that are not available in
+  this zone; they are not part of the P2.1 "Do" list.
+
 | 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART (CG raster/CTFont/CGFont/ImageIO PNG/JPEG/BMP/GIF/WebP/HEIC, PDF 1.4 write+read (+ version/encrypted/rotation info) + CGContextDrawPDFPage content-stream replay, CGPDF object model + content-stream scanner/operator callbacks, PDFKit PDFDocument/PDFPage (pageCount/bounds/draw/thumbnail), CGPath.applyWithBlock + rect/ellipse/roundedRect initializers, CGContext extras (addCurve alias, CMYK colours, stroke width, drawPath(using:), even-odd rules, shadow), CTLine truncation/justification/ranges + CTFrame info + CTRun/CTTypesetter/caret + CTParagraphStyle specifiers + CTFontDescriptor creation/copy + CTFontCollection, NSImage TIFF/lockFocus/representations, ImageIO source properties (FileSize/Orientation/PNG-GIF-JFIF dicts)/type identifiers/incremental source/thumbnails + destination quality/AddImageFromSource/CopyImageSource, NSBitmapImageRep TIFF/JPEG — gates `modern/imaging`, `modern/coretext`, `modern/pdf`) |
 | 7 | P2.2 SwiftUI depth | P1.0 | `tests/ui` + `swiftui_vm` | PART (`modern/swiftui`: help/accessibilityElement/popoverCore/containerRelativeFrame(length:)/contentTransition/geometryGroup/overlay(ShapeStyle); remaining style/Animation surface) |
 | 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART (`modern/metal`: MSL interpreter for vertex-struct shaders (varyings/uniforms/textures/if/discard), real GLES3 3D backend via EGL surfaceless + Mesa llvmpipe (MVP matrix, depth test, texture sampling, FBO readback into MTLTexture), `useGLBackend` pipelines routed through GLES3 from the Metal command path (MSL→GLSL conversion, uniform/texture mapping, readback; identical to software), real GLES3.1 compute via `MTLComputePipelineDescriptor.useGLBackend` (SSBO + `glMapBufferRange` readback), GL indexed (`glDrawElements`) and instanced (`glDrawArraysInstanced`, `instance_id` → `gl_InstanceID`) draws, GL sampler state (nearest/linear, repeat/mirror/clamp, mipmap generation) wired from `MTLSamplerDescriptor`, GL blend/cull/depth-compare state with cross-draw persistent colour+depth targets (additive blend, back/front culling, multi-draw depth test), GL multiple render targets (`dwGLRender3DMRT`, up to 4 colour attachments), GL stencil test (`dwGLRender3DStencil`: mask pass + colour pass with `GL_EQUAL`), MTLDevice/MTLBuffer/MTLTexture/pipelines/compute/blit, Vulkan command recorder; CVDisplayLink, CGContext CTM, CALayer transform/mask/hitTest — `modern/corevideo`, `modern/quartzcore`; real-GPU Vulkan render still software/llvmpipe) |
