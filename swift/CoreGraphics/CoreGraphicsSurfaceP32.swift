@@ -573,37 +573,37 @@ public extension CGEventTapLocation {
     var hashValue: Int { fatalError() }
 }
 public extension CGFont {
-    func copy(withVariations variations: CFDictionary?) -> CGFont? { fatalError() }
+    func copy(withVariations variations: CFDictionary?) -> CGFont? { return _dwCopyVariations(variations) }
 }
 public extension CGFont {
-    func createPostScriptEncoding(encoding: UnsafePointer<CGGlyph>?) -> CFData? { fatalError() }
+    func createPostScriptEncoding(encoding: UnsafePointer<CGGlyph>?) -> CFData? { return _dwCreatePostScriptEncoding(encoding) }
 }
 public extension CGFont {
-    func createPostScriptSubset(subsetName: CFString, format: CGFontPostScriptFormat, glyphs: UnsafePointer<CGGlyph>?, count: Int, encoding: UnsafePointer<CGGlyph>?) -> CFData? { fatalError() }
+    func createPostScriptSubset(subsetName: CFString, format: CGFontPostScriptFormat, glyphs: UnsafePointer<CGGlyph>?, count: Int, encoding: UnsafePointer<CGGlyph>?) -> CFData? { return _dwCreatePostScriptSubset(subsetName: subsetName, format: format, glyphs: glyphs, count: count, encoding: encoding) }
 }
 public extension CGFont {
-    var fullName: CFString? { fatalError() }
+    var fullName: CFString? { return _dwFullName }
 }
 public extension CGFont {
-    func getGlyphWithGlyphName(name: CFString) -> CGGlyph { fatalError() }
+    func getGlyphWithGlyphName(name: CFString) -> CGGlyph { return _dwGetGlyphWithGlyphName(name: name) }
 }
 public extension CGFont {
-    func name(for glyph: CGGlyph) -> CFString? { fatalError() }
+    func name(for glyph: CGGlyph) -> CFString? { return _dwNameForGlyph(glyph) }
 }
 public extension CGFont {
-    var postScriptName: CFString? { fatalError() }
+    var postScriptName: CFString? { return _dwPostScriptName }
 }
 public extension CGFont {
-    func table(for tag: UInt32) -> CFData? { fatalError() }
+    func table(for tag: UInt32) -> CFData? { return _dwTable(for: tag) }
 }
 public extension CGFont {
-    var tableTags: CFArray? { fatalError() }
+    var tableTags: CFArray? { return _dwTableTags }
 }
 public extension CGFont {
     class var typeID: CFTypeID { fatalError() }
 }
 public extension CGFont {
-    var variationAxes: CFArray? { fatalError() }
+    var variationAxes: CFArray? { return _dwVariationAxes }
 }
 public extension CGFont {
     class var variationAxisDefaultValue: CFString { fatalError() }

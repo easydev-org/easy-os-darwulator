@@ -57,17 +57,17 @@ public struct CTFontCollectionCopyOptions: OptionSet, Equatable {
     public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt32 = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
 }
 public func CTFontCollectionCreateMutableCopy(_ original: CTFontCollection) -> CTMutableFontCollection { fatalError() }
-public func CTFontGetBoundingBox(_ font: CTFont) -> CGRect { fatalError() }
-public func CTFontGetMatrix(_ font: CTFont) -> CGAffineTransform { fatalError() }
+public func CTFontGetBoundingBox(_ font: CTFont) -> CGRect { return _dwCTFontBBox(font) }
+public func CTFontGetMatrix(_ font: CTFont) -> CGAffineTransform { return font.matrix }
 public func CTFontGetPlatformFont(_ font: CTFont, _ attributes: UnsafeMutablePointer<Unmanaged<CTFontDescriptor>?>?) -> ATSFontRef { fatalError() }
-public func CTFontGetSlantAngle(_ font: CTFont) -> CGFloat { fatalError() }
-public func CTFontGetStringEncoding(_ font: CTFont) -> CFStringEncoding { fatalError() }
-public func CTFontGetSymbolicTraits(_ font: CTFont) -> CTFontSymbolicTraits { fatalError() }
+public func CTFontGetSlantAngle(_ font: CTFont) -> CGFloat { return _dwCTFontSlantAngle(font) }
+public func CTFontGetStringEncoding(_ font: CTFont) -> CFStringEncoding { return 0x08000100 }
+public func CTFontGetSymbolicTraits(_ font: CTFont) -> CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: _dwCTFontTraits(font)) }
 public func CTFontGetTypographicBoundsForAdaptiveImageProvider(_ font: CTFont, _ provider: (any CTAdaptiveImageProviding)?) -> CGRect { fatalError() }
-public func CTFontGetUnderlinePosition(_ font: CTFont) -> CGFloat { fatalError() }
-public func CTFontGetUnderlineThickness(_ font: CTFont) -> CGFloat { fatalError() }
-public func CTFontGetUnitsPerEm(_ font: CTFont) -> UInt32 { fatalError() }
-public func CTFontHasTable(_ font: CTFont, _ tag: CTFontTableTag) -> Bool { fatalError() }
+public func CTFontGetUnderlinePosition(_ font: CTFont) -> CGFloat { return _dwCTFontUnderlinePosition(font) }
+public func CTFontGetUnderlineThickness(_ font: CTFont) -> CGFloat { return _dwCTFontUnderlineThickness(font) }
+public func CTFontGetUnitsPerEm(_ font: CTFont) -> UInt32 { return UInt32(font.unitsPerEm) }
+public func CTFontHasTable(_ font: CTFont, _ tag: CTFontTableTag) -> Bool { return font.numberOfGlyphs > 0 }
 public enum CTFontManagerAutoActivationSetting: Int, Hashable {
     case `default`
     case disabled
@@ -1075,109 +1075,109 @@ public extension CTFontSymbolicTraits {
     static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }
 }
 public extension CTFontSymbolicTraits {
-    static var boldTrait: CTFontSymbolicTraits { fatalError() }
+    static var boldTrait: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 0) }
 }
 public extension CTFontSymbolicTraits {
-    static var classMaskTrait: CTFontSymbolicTraits { fatalError() }
+    static var classMaskTrait: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 0xF0000000) }
 }
 public extension CTFontSymbolicTraits {
-    static var colorGlyphsTrait: CTFontSymbolicTraits { fatalError() }
+    static var colorGlyphsTrait: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 13) }
 }
 public extension CTFontSymbolicTraits {
-    static var compositeTrait: CTFontSymbolicTraits { fatalError() }
+    static var compositeTrait: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 7) }
 }
 public extension CTFontSymbolicTraits {
-    static var condensedTrait: CTFontSymbolicTraits { fatalError() }
+    static var condensedTrait: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 6) }
 }
 public extension CTFontSymbolicTraits {
-    func contains(_ member: Self) -> Bool { fatalError() }
+    func contains(_ member: Self) -> Bool { return (rawValue & member.rawValue) == member.rawValue }
 }
 public extension CTFontSymbolicTraits {
-    static var expandedTrait: CTFontSymbolicTraits { fatalError() }
+    static var expandedTrait: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 5) }
 }
 public extension CTFontSymbolicTraits {
-    mutating func formIntersection(_ other: Self) { fatalError() }
+    mutating func formIntersection(_ other: Self) { self = CTFontSymbolicTraits(rawValue: rawValue & other.rawValue) }
 }
 public extension CTFontSymbolicTraits {
-    mutating func formSymmetricDifference(_ other: Self) { fatalError() }
+    mutating func formSymmetricDifference(_ other: Self) { self = CTFontSymbolicTraits(rawValue: rawValue ^ other.rawValue) }
 }
 public extension CTFontSymbolicTraits {
-    mutating func formUnion(_ other: Self) { fatalError() }
+    mutating func formUnion(_ other: Self) { self = CTFontSymbolicTraits(rawValue: rawValue | other.rawValue) }
 }
 public extension CTFontSymbolicTraits {
-    func intersection(_ other: Self) -> Self { fatalError() }
+    func intersection(_ other: Self) -> Self { return CTFontSymbolicTraits(rawValue: rawValue & other.rawValue) }
 }
 public extension CTFontSymbolicTraits {
-    func isDisjoint(with other: Self) -> Bool { fatalError() }
+    func isDisjoint(with other: Self) -> Bool { return (rawValue & other.rawValue) == 0 }
 }
 public extension CTFontSymbolicTraits {
-    var isEmpty: Bool { fatalError() }
+    var isEmpty: Bool { return rawValue == 0 }
 }
 public extension CTFontSymbolicTraits {
-    func isStrictSubset(of other: Self) -> Bool { fatalError() }
+    func isStrictSubset(of other: Self) -> Bool { return rawValue != other.rawValue && (rawValue & other.rawValue) == rawValue }
 }
 public extension CTFontSymbolicTraits {
-    func isStrictSuperset(of other: Self) -> Bool { fatalError() }
+    func isStrictSuperset(of other: Self) -> Bool { return rawValue != other.rawValue && (rawValue & other.rawValue) == other.rawValue }
 }
 public extension CTFontSymbolicTraits {
-    func isSubset(of other: Self) -> Bool { fatalError() }
+    func isSubset(of other: Self) -> Bool { return (rawValue & other.rawValue) == rawValue }
 }
 public extension CTFontSymbolicTraits {
-    func isSuperset(of other: Self) -> Bool { fatalError() }
+    func isSuperset(of other: Self) -> Bool { return (rawValue & other.rawValue) == other.rawValue }
 }
 public extension CTFontSymbolicTraits {
-    static var italicTrait: CTFontSymbolicTraits { fatalError() }
+    static var italicTrait: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 1) }
 }
 public extension CTFontSymbolicTraits {
-    static var monoSpaceTrait: CTFontSymbolicTraits { fatalError() }
+    static var monoSpaceTrait: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 10) }
 }
 public extension CTFontSymbolicTraits {
-    mutating func subtract(_ other: Self) { fatalError() }
+    mutating func subtract(_ other: Self) { self = CTFontSymbolicTraits(rawValue: rawValue & ~other.rawValue) }
 }
 public extension CTFontSymbolicTraits {
-    func subtracting(_ other: Self) -> Self { fatalError() }
+    func subtracting(_ other: Self) -> Self { return CTFontSymbolicTraits(rawValue: rawValue & ~other.rawValue) }
 }
 public extension CTFontSymbolicTraits {
-    func symmetricDifference(_ other: Self) -> Self { fatalError() }
+    func symmetricDifference(_ other: Self) -> Self { return CTFontSymbolicTraits(rawValue: rawValue ^ other.rawValue) }
 }
 public extension CTFontSymbolicTraits {
-    static var traitBold: CTFontSymbolicTraits { fatalError() }
+    static var traitBold: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 0) }
 }
 public extension CTFontSymbolicTraits {
-    static var traitClassMask: CTFontSymbolicTraits { fatalError() }
+    static var traitClassMask: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 0xF0000000) }
 }
 public extension CTFontSymbolicTraits {
-    static var traitColorGlyphs: CTFontSymbolicTraits { fatalError() }
+    static var traitColorGlyphs: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 13) }
 }
 public extension CTFontSymbolicTraits {
-    static var traitComposite: CTFontSymbolicTraits { fatalError() }
+    static var traitComposite: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 7) }
 }
 public extension CTFontSymbolicTraits {
-    static var traitCondensed: CTFontSymbolicTraits { fatalError() }
+    static var traitCondensed: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 6) }
 }
 public extension CTFontSymbolicTraits {
-    static var traitExpanded: CTFontSymbolicTraits { fatalError() }
+    static var traitExpanded: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 5) }
 }
 public extension CTFontSymbolicTraits {
-    static var traitItalic: CTFontSymbolicTraits { fatalError() }
+    static var traitItalic: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 1) }
 }
 public extension CTFontSymbolicTraits {
-    static var traitMonoSpace: CTFontSymbolicTraits { fatalError() }
+    static var traitMonoSpace: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 10) }
 }
 public extension CTFontSymbolicTraits {
-    static var traitUIOptimized: CTFontSymbolicTraits { fatalError() }
+    static var traitUIOptimized: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 12) }
 }
 public extension CTFontSymbolicTraits {
-    static var traitVertical: CTFontSymbolicTraits { fatalError() }
+    static var traitVertical: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 12) }
 }
 public extension CTFontSymbolicTraits {
-    static var uiOptimizedTrait: CTFontSymbolicTraits { fatalError() }
+    static var uiOptimizedTrait: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 12) }
 }
 public extension CTFontSymbolicTraits {
-    func union(_ other: Self) -> Self { fatalError() }
+    func union(_ other: Self) -> Self { return CTFontSymbolicTraits(rawValue: rawValue | other.rawValue) }
 }
 public extension CTFontSymbolicTraits {
-    static var verticalTrait: CTFontSymbolicTraits { fatalError() }
+    static var verticalTrait: CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: 1 << 12) }
 }
 public extension CTFontTableOptions {
     static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }

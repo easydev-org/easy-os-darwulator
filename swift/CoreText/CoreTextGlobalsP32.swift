@@ -27,36 +27,46 @@ public func CTFontCollectionCreateWithFontDescriptors(_ queryDescriptors: CFArra
 public func CTFontCollectionGetTypeID() -> CFTypeID { fatalError() }
 public func CTFontCollectionSetExclusionDescriptors(_ collection: CTMutableFontCollection, _ descriptors: CFArray?) { fatalError() }
 public func CTFontCollectionSetQueryDescriptors(_ collection: CTMutableFontCollection, _ descriptors: CFArray?) { fatalError() }
-public func CTFontCopyAttribute(_ font: CTFont, _ attribute: CFString) -> CFTypeRef? { fatalError() }
-public func CTFontCopyAvailableTables(_ font: CTFont, _ options: CTFontTableOptions) -> CFArray? { fatalError() }
+public func CTFontCopyAttribute(_ font: CTFont, _ attribute: CFString) -> CFTypeRef? { return _dwCTFontCopyAttribute(font, attribute) }
+public func CTFontCopyAvailableTables(_ font: CTFont, _ options: CTFontTableOptions) -> CFArray? { return NSArray() }
 public func CTFontCopyCharacterSet(_ font: CTFont) -> CFCharacterSet { fatalError() }
 public func CTFontCopyDefaultCascadeListForLanguages(_ font: CTFont, _ languagePrefList: CFArray?) -> CFArray? { fatalError() }
-public func CTFontCopyDisplayName(_ font: CTFont) -> CFString { fatalError() }
+public func CTFontCopyDisplayName(_ font: CTFont) -> CFString { return NSString(utf8String: font.fontName) }
 public func CTFontCopyFeatureSettings(_ font: CTFont) -> CFArray? { fatalError() }
 public func CTFontCopyFeatures(_ font: CTFont) -> CFArray? { fatalError() }
-public func CTFontCopyFontDescriptor(_ font: CTFont) -> CTFontDescriptor { fatalError() }
-public func CTFontCopyGraphicsFont(_ font: CTFont, _ attributes: UnsafeMutablePointer<Unmanaged<CTFontDescriptor>?>?) -> CGFont { fatalError() }
+public func CTFontCopyFontDescriptor(_ font: CTFont) -> CTFontDescriptor { return font.descriptor }
+public func CTFontCopyGraphicsFont(_ font: CTFont, _ attributes: UnsafeMutablePointer<Unmanaged<CTFontDescriptor>?>?) -> CGFont { return _dwCTFontCopyGraphicsFont(font) }
 public func CTFontCopyLocalizedName(_ font: CTFont, _ nameKey: CFString, _ actualLanguage: UnsafeMutablePointer<Unmanaged<CFString>?>?) -> CFString? { fatalError() }
-public func CTFontCopyName(_ font: CTFont, _ nameKey: CFString) -> CFString? { fatalError() }
-public func CTFontCopyNameForGlyph(_ font: CTFont, _ glyph: CGGlyph) -> CFString? { fatalError() }
+public func CTFontCopyName(_ font: CTFont, _ nameKey: CFString) -> CFString? { return _dwCTFontCopyName(font, nameKey) }
+public func CTFontCopyNameForGlyph(_ font: CTFont, _ glyph: CGGlyph) -> CFString? { return NSString(utf8String: "glyph\(glyph)") }
 public func CTFontCopySupportedLanguages(_ font: CTFont) -> CFArray { fatalError() }
-public func CTFontCopyTable(_ font: CTFont, _ table: CTFontTableTag, _ options: CTFontTableOptions) -> CFData? { fatalError() }
-public func CTFontCopyTraits(_ font: CTFont) -> CFDictionary { fatalError() }
+public func CTFontCopyTable(_ font: CTFont, _ table: CTFontTableTag, _ options: CTFontTableOptions) -> CFData? { return nil }
+public func CTFontCopyTraits(_ font: CTFont) -> CFDictionary { return _dwCTFontCopyTraits(font) }
 public func CTFontCopyVariation(_ font: CTFont) -> CFDictionary? { fatalError() }
 public func CTFontCopyVariationAxes(_ font: CTFont) -> CFArray? { fatalError() }
-public func CTFontCreateCopyWithAttributes(_ font: CTFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ attributes: CTFontDescriptor?) -> CTFont { fatalError() }
+public func CTFontCreateCopyWithAttributes(_ font: CTFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ attributes: CTFontDescriptor?) -> CTFont { return _dwCTFontCreateCopyWithAttributes(font, size, matrix, attributes) }
 public func CTFontCreateCopyWithFamily(_ font: CTFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ family: CFString) -> CTFont? { fatalError() }
-public func CTFontCreateCopyWithSymbolicTraits(_ font: CTFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ symTraitValue: CTFontSymbolicTraits, _ symTraitMask: CTFontSymbolicTraits) -> CTFont? { fatalError() }
+public func CTFontCreateCopyWithSymbolicTraits(_ font: CTFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ symTraitValue: CTFontSymbolicTraits, _ symTraitMask: CTFontSymbolicTraits) -> CTFont? { return _dwCTFontCreateCopyWithTraits(font, size, matrix, symTraitValue, symTraitMask) }
 public func CTFontCreateForString(_ currentFont: CTFont, _ string: CFString, _ range: CFRange) -> CTFont { fatalError() }
 public func CTFontCreateForStringWithLanguage(_ currentFont: CTFont, _ string: CFString, _ range: CFRange, _ language: CFString?) -> CTFont { fatalError() }
-public func CTFontCreatePathForGlyph(_ font: CTFont, _ glyph: CGGlyph, _ matrix: UnsafePointer<CGAffineTransform>?) -> CGPath? { fatalError() }
-public func CTFontCreateWithFontDescriptorAndOptions(_ descriptor: CTFontDescriptor, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ options: CTFontOptions) -> CTFont { fatalError() }
-public func CTFontCreateWithGraphicsFont(_ graphicsFont: CGFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ attributes: CTFontDescriptor?) -> CTFont { fatalError() }
-public func CTFontCreateWithNameAndOptions(_ name: CFString, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ options: CTFontOptions) -> CTFont { fatalError() }
+public func CTFontCreatePathForGlyph(_ font: CTFont, _ glyph: CGGlyph, _ matrix: UnsafePointer<CGAffineTransform>?) -> CGPath? { return _dwCTFontPathForGlyph(font, glyph, matrix) }
+public func CTFontCreateWithFontDescriptorAndOptions(_ descriptor: CTFontDescriptor, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ options: CTFontOptions) -> CTFont { let f = CTFont.font(name: descriptor.name, size: size); if let m = matrix { f.matrix = m.pointee }; return f }
+public func CTFontCreateWithGraphicsFont(_ graphicsFont: CGFont, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ attributes: CTFontDescriptor?) -> CTFont { return _dwCTFontCreateWithGraphicsFont(graphicsFont, size, matrix, attributes) }
+public func CTFontCreateWithNameAndOptions(_ name: CFString, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ options: CTFontOptions) -> CTFont { let n = name.utf8String.map { String(cString: $0) } ?? "Helvetica"; return CTFontCreateWithName(n, size, matrix) }
 public func CTFontCreateWithPlatformFont(_ platformFont: ATSFontRef, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?, _ attributes: CTFontDescriptor?) -> CTFont? { fatalError() }
 public func CTFontCreateWithQuickdrawInstance(_ name: ConstStr255Param?, _ identifier: Int16, _ style: UInt8, _ size: CGFloat) -> CTFont { fatalError() }
-public func CTFontDescriptorCopyAttribute(_ descriptor: CTFontDescriptor, _ attribute: CFString) -> CFTypeRef? { fatalError() }
-public func CTFontDescriptorCopyAttributes(_ descriptor: CTFontDescriptor) -> CFDictionary { fatalError() }
+public func CTFontDescriptorCopyAttribute(_ descriptor: CTFontDescriptor, _ attribute: CFString) -> CFTypeRef? {
+    let k = attribute.utf8String.map { String(cString: $0) } ?? ""
+    if k == "NSFontNameAttribute" { return NSString(utf8String: descriptor.name) }
+    if k == "NSFontSizeAttribute" { return NSNumber(double: Double(descriptor.size)) }
+    return nil
+}
+public func CTFontDescriptorCopyAttributes(_ descriptor: CTFontDescriptor) -> CFDictionary {
+    let d = NSDictionary()
+    d.setString(NSString(utf8String: "NSFontNameAttribute"), NSString(utf8String: descriptor.name))
+    d.setNumber(NSString(utf8String: "NSFontSizeAttribute"), NSNumber(double: Double(descriptor.size)))
+    return d
+}
 public func CTFontDescriptorCopyLocalizedAttribute(_ descriptor: CTFontDescriptor, _ attribute: CFString, _ language: UnsafeMutablePointer<Unmanaged<CFString>?>?) -> CFTypeRef? { fatalError() }
 public func CTFontDescriptorCreateCopyWithAttributes(_ original: CTFontDescriptor, _ attributes: CFDictionary) -> CTFontDescriptor { fatalError() }
 public func CTFontDescriptorCreateCopyWithFamily(_ original: CTFontDescriptor, _ family: CFString) -> CTFontDescriptor? { fatalError() }
@@ -66,16 +76,24 @@ public func CTFontDescriptorCreateCopyWithVariation(_ original: CTFontDescriptor
 public func CTFontDescriptorCreateMatchingFontDescriptor(_ descriptor: CTFontDescriptor, _ mandatoryAttributes: CFSet?) -> CTFontDescriptor? { fatalError() }
 public func CTFontDescriptorCreateMatchingFontDescriptors(_ descriptor: CTFontDescriptor, _ mandatoryAttributes: CFSet?) -> CFArray? { fatalError() }
 public func CTFontDescriptorCreateWithAttributes(_ attributes: CFDictionary) -> CTFontDescriptor { fatalError() }
-public func CTFontDescriptorCreateWithNameAndSize(_ name: CFString, _ size: CGFloat) -> CTFontDescriptor { fatalError() }
-public func CTFontDescriptorGetTypeID() -> CFTypeID { fatalError() }
+public func CTFontDescriptorCreateWithNameAndSize(_ name: CFString, _ size: CGFloat) -> CTFontDescriptor { return CTFontDescriptor(name: name.utf8String.map { String(cString: $0) } ?? "Helvetica", size: size) }
+public func CTFontDescriptorGetTypeID() -> CFTypeID { return 0x43544644 }
 public func CTFontDescriptorMatchFontDescriptorsWithProgressHandler(_ descriptors: CFArray, _ mandatoryAttributes: CFSet?, _ progressBlock: @escaping CTFontDescriptorProgressHandler) -> Bool { fatalError() }
-public func CTFontDrawGlyphs(_ font: CTFont, _ glyphs: UnsafePointer<CGGlyph>, _ positions: UnsafePointer<CGPoint>, _ count: Int, _ context: CGContext) { fatalError() }
+public func CTFontDrawGlyphs(_ font: CTFont, _ glyphs: UnsafePointer<CGGlyph>, _ positions: UnsafePointer<CGPoint>, _ count: Int, _ context: CGContext) { _dwCTFontDrawGlyphs(font, glyphs, positions, count, context) }
 public func CTFontDrawImageFromAdaptiveImageProviderAtPoint(_ font: CTFont, _ provider: any CTAdaptiveImageProviding, _ point: CGPoint, _ context: CGContext) { fatalError() }
-public func CTFontGetBoundingRectsForGlyphs(_ font: CTFont, _ orientation: CTFontOrientation, _ glyphs: UnsafePointer<CGGlyph>, _ boundingRects: UnsafeMutablePointer<CGRect>?, _ count: CFIndex) -> CGRect { fatalError() }
-public func CTFontGetGlyphWithName(_ font: CTFont, _ glyphName: CFString) -> CGGlyph { fatalError() }
+public func CTFontGetBoundingRectsForGlyphs(_ font: CTFont, _ orientation: CTFontOrientation, _ glyphs: UnsafePointer<CGGlyph>, _ boundingRects: UnsafeMutablePointer<CGRect>?, _ count: CFIndex) -> CGRect {
+    var total = CGRect.null
+    for i in 0..<count {
+        let b = _dwCTFontGlyphBounds(font, glyphs[i])
+        if let out = boundingRects { out[i] = b }
+        total = total.union(b)
+    }
+    return total.isNull ? .zero : total
+}
+public func CTFontGetGlyphWithName(_ font: CTFont, _ glyphName: CFString) -> CGGlyph { return _dwCTFontGlyphWithName(font, glyphName) }
 public func CTFontGetLigatureCaretPositions(_ font: CTFont, _ glyph: CGGlyph, _ positions: UnsafeMutablePointer<CGFloat>?, _ maxPositions: CFIndex) -> CFIndex { fatalError() }
-public func CTFontGetOpticalBoundsForGlyphs(_ font: CTFont, _ glyphs: UnsafePointer<CGGlyph>, _ boundingRects: UnsafeMutablePointer<CGRect>?, _ count: CFIndex, _ options: CFOptionFlags) -> CGRect { fatalError() }
-public func CTFontGetTypeID() -> CFTypeID { fatalError() }
+public func CTFontGetOpticalBoundsForGlyphs(_ font: CTFont, _ glyphs: UnsafePointer<CGGlyph>, _ boundingRects: UnsafeMutablePointer<CGRect>?, _ count: CFIndex, _ options: CFOptionFlags) -> CGRect { return CTFontGetBoundingRectsForGlyphs(font, .horizontal, glyphs, boundingRects, count) }
+public func CTFontGetTypeID() -> CFTypeID { return 0x43544646 }
 public func CTFontGetVerticalTranslationsForGlyphs(_ font: CTFont, _ glyphs: UnsafePointer<CGGlyph>, _ translations: UnsafeMutablePointer<CGSize>, _ count: CFIndex) { fatalError() }
 public func CTFontManagerCompareFontFamilyNames(_ family1: UnsafeRawPointer, _ family2: UnsafeRawPointer, _ context: UnsafeMutableRawPointer?) -> CFComparisonResult { fatalError() }
 public func CTFontManagerCopyAvailableFontFamilyNames() -> CFArray { fatalError() }

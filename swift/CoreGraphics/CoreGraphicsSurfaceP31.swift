@@ -1376,25 +1376,25 @@ public extension CGEventType {
     var hashValue: Int { fatalError() }
 }
 public extension CGFont {
-    var ascent: Int32 { fatalError() }
+    var ascent: Int32 { return _dwAscent }
 }
 public extension CGFont {
-    func canCreatePostScriptSubset(_ format: CGFontPostScriptFormat) -> Bool { fatalError() }
+    func canCreatePostScriptSubset(_ format: CGFontPostScriptFormat) -> Bool { return _dwCanCreatePostScriptSubset(format) }
 }
 public extension CGFont {
-    var capHeight: Int32 { fatalError() }
+    var capHeight: Int32 { return _dwCapHeight }
 }
 public extension CGFont {
-    var descent: Int32 { fatalError() }
+    var descent: Int32 { return _dwDescent }
 }
 public extension CGFont {
-    var fontBBox: CGRect { fatalError() }
+    var fontBBox: CGRect { return _dwBBox }
 }
 public extension CGFont {
-    func getGlyphAdvances(glyphs: UnsafePointer<CGGlyph>, count: Int, advances: UnsafeMutablePointer<Int32>) -> Bool { fatalError() }
+    func getGlyphAdvances(glyphs: UnsafePointer<CGGlyph>, count: Int, advances: UnsafeMutablePointer<Int32>) -> Bool { return _dwGetGlyphAdvances(glyphs: glyphs, count: count, advances: advances) }
 }
 public extension CGFont {
-    func getGlyphBBoxes(glyphs: UnsafePointer<CGGlyph>, count: Int, bboxes: UnsafeMutablePointer<CGRect>) -> Bool { fatalError() }
+    func getGlyphBBoxes(glyphs: UnsafePointer<CGGlyph>, count: Int, bboxes: UnsafeMutablePointer<CGRect>) -> Bool { return _dwGetGlyphBBoxes(glyphs: glyphs, count: count, bboxes: bboxes) }
 }
 public extension CGFont {
     func hash(into hasher: inout Hasher) { fatalError() }
@@ -1403,22 +1403,22 @@ public extension CGFont {
     var hashValue: Int { fatalError() }
 }
 public extension CGFont {
-    var italicAngle: CGFloat { fatalError() }
+    var italicAngle: CGFloat { return _dwItalicAngle }
 }
 public extension CGFont {
-    var leading: Int32 { fatalError() }
+    var leading: Int32 { return _dwLeading }
 }
 public extension CGFont {
-    var numberOfGlyphs: Int { fatalError() }
+    var numberOfGlyphs: Int { return _dwNumGlyphs }
 }
 public extension CGFont {
-    var stemV: CGFloat { fatalError() }
+    var stemV: CGFloat { return _dwStemV }
 }
 public extension CGFont {
-    var unitsPerEm: Int32 { fatalError() }
+    var unitsPerEm: Int32 { return _dwUnitsPerEm }
 }
 public extension CGFont {
-    var xHeight: Int32 { fatalError() }
+    var xHeight: Int32 { return _dwXHeight }
 }
 public extension CGFontPostScriptFormat {
     static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }

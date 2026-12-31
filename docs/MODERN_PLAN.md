@@ -266,7 +266,54 @@ two new `modern/imaging` lines:
   `page1=200x100 nil=1`, `missing=1`; `imageio.c` adds
   `webp=encode=ok=1 magic=0 bytes=N roundtrip=4x2` and
   `heic=encode=ok=1 bytes=N ftyp=0 png=1` (byte counts normalised in run.sh).
-- Gotchas: in this Foundation build `String.split(whereSeparator:)` +
+- **CTFont / CGFont full surface (done, P2.1 slice 2)**: new gate
+  `tests/modern/coretext/run.sh` → `MODERN_CORETEXT_PASS` (run_all 106):
+  - `swift/CoreGraphics/CGFont.swift` (new): side-table `_cgFontData`
+    (handle/name/units/ascent/descent/leading/numGlyphs, no stored properties
+    on CGFont), loads fonts through the same `text_shims` TrueType engine
+    (`dw_ct_font_create_path` / `dw_ct_font_units` / `ascent` / `descent` /
+    `linegap` / `num_glyphs` / `glyph_id` / `advance` / `outline`), resolves
+    names with the same family policy as CoreText (unknown names → nil).
+    Wired CGFont stubs: `ascent/descent/leading/unitsPerEm/capHeight/xHeight/
+    numberOfGlyphs/italicAngle/stemV/fontBBox/fullName/postScriptName`,
+    `getGlyphAdvances`, `getGlyphBBoxes`, `getGlyphWithGlyphName`,
+    `name(for:)`, `table(for:)`, `tableTags`, `variationAxes`,
+    `copy(withVariations:)`, `createPostScriptEncoding/Subset`,
+    `init?(_ name: CFString)`.
+  - `swift/CoreText/CoreTextFontP39.swift` (new) + replacements in
+    `CoreTextSurfaceP31.swift` / `CoreTextGlobalsP32.swift`:
+    `CTFontGetBoundingBox`, `CTFontGetMatrix`, `CTFontGetSlantAngle`,
+    `CTFontGetStringEncoding`, `CTFontGetSymbolicTraits` (name-based:
+    bold/italic/mono) + `CTFontSymbolicTraits` statics (`traitBold` …
+    `traitVertical`, `boldTrait` … `verticalTrait`) and set-algebra methods,
+    `CTFontGetUnderlinePosition/Thickness`, `CTFontGetUnitsPerEm`,
+    `CTFontHasTable`, `CTFontCopyAttribute`, `CTFontCopyTraits` (NSFontName/
+    Size/SymbolicTraits attributes), `CTFontCopyFontDescriptor`,
+    `CTFontCopyGraphicsFont` (→ `_cgFontMake`), `CTFontCreateWithGraphicsFont`,
+    `CTFontCopyDisplayName`/`CTFontCopyName`, `CTFontCreatePathForGlyph`
+    (outline polygons → CGMutablePath, scaled by pointSize/unitsPerEm, honours
+    the matrix), `CTFontGetGlyphWithName`, `CTFontGetBoundingRectsForGlyphs` /
+    `CTFontGetOpticalBoundsForGlyphs` (font-unit outline bounds scaled to
+    points), `CTFontDrawGlyphs` (rasterizes via `font.rasterizeGlyph`, y-up
+    positions converted to the y-down raster), `CTFontCreateCopyWithAttributes`,
+    `CTFontCreateCopyWithSymbolicTraits`, `CTFontCreateWithNameAndOptions`,
+    `CTFontCreateWithFontDescriptorAndOptions`, `CTFontGetTypeID` /
+    `CTFontDescriptorGetTypeID`, descriptor create/copy/attribute helpers.
+  - Probe: `font=name=DejaVuSans units=2048 glyphs=true asc=29 desc=7`,
+    `metrics=box=true matrix=true underline=true slant=0.0`,
+    `traits=normal=true bold=true italic=false mono=true`,
+    `path=glyph=true nonnil=true box=true`, `bounds=union=true rect0=true
+    rect1=true`, `draw=ink=true`, `cgfont=name=DejaVuSans upem=2048
+    glyphs=true asc=1901 desc=-483 adv=true`, `cgbbox=w=true h=true stem=true
+    italic=0.0`, `cginit=bold=true missing=true roundtrip=true`,
+    `attrs=size=32 name=DejaVuSans copy=true`.
+  - Gotcha: CGFont is a prebuilt class → state lives in the side table;
+    CoreGraphics cannot import CoreText, so CGFont uses its own resolver +
+    `_cgFontMake(handle:name:)` / `_cgFontHandle` / `_cgFontNameFor` which
+    CoreText calls for `CTFontCopyGraphicsFont` / `CTFontCreateWithGraphicsFont`.
+    New source files must be explicitly kept when cleaning untracked files
+    (`CoreGraphicsPDF.swift` was lost once this way and restored).
+  - Gotchas: in this Foundation build `String.split(whereSeparator:)` +
   `Double(Substring)` returns nothing for ASCII digits, and `Substring`-based
   `range(of:)` is unavailable — the PDF parser therefore scans `[UInt8]`
   directly; `CGContext` C-ABI functions are emitted with `@_cdecl` from Swift

@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# P2.1 CoreText gate: CTFont full surface (metrics, traits, path-for-glyph,
+# glyph bounding rects, CTFontDrawGlyphs) and the CGFont bridge.
+set -eu
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$HERE/../../.." && pwd)"
+cd "$ROOT"
+out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+printf '%s\n' "$out"
+want="$(cat <<'EXP'
+font=name=DejaVuSans units=2048 glyphs=true asc=29 desc=7
+metrics=box=true matrix=true underline=true slant=0.0
+traits=normal=true bold=true italic=false mono=true
+path=glyph=true nonnil=true box=true
+bounds=union=true rect0=true rect1=true
+draw=ink=true
+cgfont=name=DejaVuSans upem=2048 glyphs=true asc=1901 desc=-483 adv=true
+cgbbox=w=true h=true stem=true italic=0.0
+cginit=bold=true missing=true roundtrip=true
+attrs=size=32 name=DejaVuSans copy=true
+CORETEXT_PROBE_DONE
+EXP
+)"
+if [ "$out" = "$want" ]; then echo "MODERN_CORETEXT_PASS"; else echo "MODERN_CORETEXT_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi

@@ -127,7 +127,12 @@ public extension CGEventSource {
     public convenience init?(stateID: CGEventSourceStateID) { fatalError() }
 }
 public extension CGFont {
-    public convenience init?(_ name: CFString) { fatalError() }
+    public convenience init?(_ name: CFString) {
+        let s = name.utf8String.map { String(cString: $0) } ?? ""
+        guard let f = _cgMakeFontObject(s) else { return nil }
+        self.init()
+        _cgFontData[ObjectIdentifier(self)] = _cgFontData[ObjectIdentifier(f)]
+    }
 }
 public extension CGFunction {
     public convenience init?(info: UnsafeMutableRawPointer?, domainDimension: Int, domain: UnsafePointer<CGFloat>?, rangeDimension: Int, range: UnsafePointer<CGFloat>?, callbacks: UnsafePointer<CGFunctionCallbacks>) { fatalError() }

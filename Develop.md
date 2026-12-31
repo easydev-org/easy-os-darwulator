@@ -857,3 +857,48 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `tests/modern/build_swift.sh` 重编（否则新 `_RenderStats` 符号缺失）。
 - 回归：run_all 105/105、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+## P2.1 CTFont / CGFont 完整面（第二切片）
+
+- `swift/CoreGraphics/CGFont.swift`（新）：CGFont 状态放侧表 `_cgFontData`
+  （**不要给 CGFont 加存储属性**——预编译客户端 ABI）；用 libsystem
+  `text_shims` 的 `dw_ct_font_create_path/units/ascent/descent/linegap/
+  num_glyphs/glyph_id/advance/outline` 取度量与轮廓（rt 已导出这些符号）。
+  名字解析策略与 CoreText 相同（DejaVuSans/-Bold/-Mono 等；未知名字返回 nil）。
+  对外：`_cgFontMake(handle:name:)`、`_cgFontHandle(_:)`、`_cgFontNameFor(_:)`
+  供 CoreText 桥接；CGFont 属性（ascent/descent/leading/unitsPerEm/capHeight/
+  xHeight/numberOfGlyphs/italicAngle/stemV/fontBBox/fullName/postScriptName）、
+  getGlyphAdvances/getGlyphBBoxes/getGlyphWithGlyphName/name(for:)/table(for:)/
+  tableTags/variationAxes/copy(withVariations:)/createPostScriptEncoding/Subset、
+  `init?(_ name: CFString)`。
+- `swift/CoreText/CoreTextFontP39.swift`（新）+ 在 `CoreTextSurfaceP31.swift` /
+  `CoreTextGlobalsP32.swift` 里把对应 `fatalError()` 行替换为调用
+  `_dwCTFont*` 辅助函数（**同模块不能重复声明同名函数**，所以改原行而不是
+  另写 public func；辅助函数名以 `_dw` 开头）：
+  - GetBoundingBox/GetMatrix/GetSlantAngle/GetStringEncoding/GetSymbolicTraits
+    （按字体名判断 bold/italic/mono）+ CTFontSymbolicTraits 的 statics
+    （traitBold/Italic/MonoSpace/Vertical/ColorGlyphs/Expanded/Condensed/
+    ClassMask/Composite/UIOptimized 及 boldTrait 等）与集合运算方法。
+  - GetUnderlinePosition/Thickness、GetUnitsPerEm、HasTable、CopyAttribute、
+    CopyTraits（NSFontNameAttribute/NSFontSizeAttribute/NSFontSymbolicTraits）、
+    CopyFontDescriptor、CopyGraphicsFont→`_cgFontMake`、CreateWithGraphicsFont、
+    CopyDisplayName/CopyName、CreatePathForGlyph（outline 多边形 → CGMutablePath，
+    按 pointSize/unitsPerEm 缩放并应用 matrix）、GetGlyphWithName、
+    GetBoundingRectsForGlyphs/GetOpticalBoundsForGlyphs（字体单位轮廓框缩放到
+    points）、DrawGlyphs（`font.rasterizeGlyph`，注意 CG y-up 位置转成 y-down
+    baseline = height - y）、CreateCopyWithAttributes、CreateCopyWithSymbolicTraits、
+    CreateWithNameAndOptions、CreateWithFontDescriptorAndOptions、
+    CTFontGetTypeID/CTFontDescriptorGetTypeID 以及 descriptor 创建/复制函数。
+  - 坑：`_ctUnits/_ctNumGlyphs` 是 CoreText.swift 的 private → 桩里改用
+    `font.unitsPerEm` / `font.numberOfGlyphs`。
+- 门禁：`tests/modern/coretext/{probe.swift,run.sh}`（`MODERN_CORETEXT_PASS`，
+  加入 run_all 共 106 项），覆盖 CTFont 度量/traits/路径/包围盒/DrawGlyphs 像素、
+  CGFont 桥接与度量、CGFont(name:) 往返与未知名字 nil、CopyTraits/Attribute/
+  CreateCopyWithAttributes。
+- **踩坑（严重）**：清理未跟踪文件时用 `git ls-files --others --exclude-standard`
+  批量删除，把从未提交的新源文件 `swift/CoreGraphics/CoreGraphicsPDF.swift` 也删了
+  （只有编进 dylib 的符号在 commit 里），导致 `modern/pdf` 报
+  `unresolved symbol _CGPDFDocumentCreateWithURL`。已按最终版本恢复并重新编入。
+  以后清理必须显式白名单保留新建源文件（CGFont.swift / CoreTextFontP39.swift /
+  CoreGraphicsPDF.swift / FoundationXPC.swift 等），或先 `git add` 新文件再清理。
+- 回归：run_all 106/106、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

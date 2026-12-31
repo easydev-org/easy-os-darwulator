@@ -1,0 +1,88 @@
+// P2.1 CoreText gate: CTFont metrics / traits / path-for-glyph / bounding
+// boxes / CTFontDrawGlyphs, plus the CGFont bridge (CTFontCopyGraphicsFont,
+// CTFontCreateWithGraphicsFont, CGFont(name:) and CGFont metrics).
+import Foundation
+import CoreGraphics
+import CoreText
+
+@main
+struct CoreTextProbe {
+    static func main() {
+        let f = CTFontCreateWithName("DejaVuSans", 32, nil)
+        print("font=name=\(CTFontCopyPostScriptName(f)) units=\(CTFontGetUnitsPerEm(f)) glyphs=\(CTFontGetGlyphCount(f) > 100) asc=\(Int(CTFontGetAscent(f))) desc=\(Int(CTFontGetDescent(f)))")
+
+        // ---- metrics / matrix / underline ----
+        let bb = CTFontGetBoundingBox(f)
+        let m = CTFontGetMatrix(f)
+        let up = CTFontGetUnderlinePosition(f)
+        let ut = CTFontGetUnderlineThickness(f)
+        print("metrics=box=\(bb.height > 0) matrix=\(m.isIdentity) underline=\(up < 0 && ut > 0) slant=\(CTFontGetSlantAngle(f))")
+
+        // ---- symbolic traits ----
+        let tNormal = CTFontGetSymbolicTraits(f)
+        let bold = CTFontCreateWithName("DejaVuSans-Bold", 32, nil)
+        let tBold = CTFontGetSymbolicTraits(bold)
+        let mono = CTFontCreateWithName("DejaVuSansMono", 32, nil)
+        let tMono = CTFontGetSymbolicTraits(mono)
+        print("traits=normal=\(tNormal.isEmpty) bold=\(tBold.contains(.traitBold)) italic=\(tBold.contains(.traitItalic)) mono=\(tMono.contains(.traitMonoSpace))")
+
+        // ---- path for glyph ----
+        let gA = CTFontGetGlyphWithName(f, NSString(utf8String: "A"))
+        let gA2 = f.glyphID(forCharacter: 65)
+        let path = CTFontCreatePathForGlyph(f, gA, nil)
+        var pathBox = CGRect.null
+        if let p = path { pathBox = p.boundingBoxOfPath }
+        print("path=glyph=\(gA == gA2 && gA != 0) nonnil=\(path != nil) box=\(pathBox.width > 5 && pathBox.height > 10)")
+
+        // ---- bounding rects for glyphs ----
+        var glyphs: [CGGlyph] = [gA, f.glyphID(forCharacter: 66)]
+        var rects = [CGRect](repeating: .zero, count: 2)
+        let union: CGRect = glyphs.withUnsafeBufferPointer { gp in
+            rects.withUnsafeMutableBufferPointer { rp in
+                CTFontGetBoundingRectsForGlyphs(f, .horizontal, gp.baseAddress!, rp.baseAddress!, 2)
+            }
+        }
+        print("bounds=union=\(union.width > 10 && union.height > 10) rect0=\(rects[0].height > 10) rect1=\(rects[1].width > 0)")
+
+        // ---- CTFontDrawGlyphs into a context (y-up positions -> ink) ----
+        let ctx = CGContext(width: 80, height: 80)
+        ctx.setFillColor(CGColor(red: 0, green: 0, blue: 0, alpha: 1))
+        var gs: [CGGlyph] = [gA]
+        var pos: [CGPoint] = [CGPoint(x: 10, y: 60)]
+        gs.withUnsafeBufferPointer { gp in
+            pos.withUnsafeBufferPointer { pp in
+                CTFontDrawGlyphs(f, gp.baseAddress!, pp.baseAddress!, 1, ctx)
+            }
+        }
+        let buf = ctx._rasterBuffer()
+        var ink = 0
+        for i in stride(from: 3, to: buf.count, by: 4) { if buf[i] > 32 { ink += 1 } }
+        print("draw=ink=\(ink > 100)")
+
+        // ---- CGFont bridge ----
+        let gf = CTFontCopyGraphicsFont(f, nil)
+        var adv: [Int32] = [0, 0]
+        var ga: [CGGlyph] = [gA, f.glyphID(forCharacter: 66)]
+        let advOK: Bool = ga.withUnsafeBufferPointer { gp in adv.withUnsafeMutableBufferPointer { ap in gf.getGlyphAdvances(glyphs: gp.baseAddress!, count: 2, advances: ap.baseAddress!) } }
+        let gfName = gf.postScriptName?.utf8String.map { String(cString: $0) } ?? ""
+        print("cgfont=name=\(gfName) upem=\(gf.unitsPerEm) glyphs=\(gf.numberOfGlyphs > 100) asc=\(gf.ascent) desc=\(gf.descent) adv=\(advOK && adv[0] > 1000 && adv[1] > 1000)")
+        let box = gf.fontBBox
+        print("cgbbox=w=\(box.width > 500) h=\(box.height > 1000) stem=\(gf.stemV > 0) italic=\(gf.italicAngle)")
+
+        // CGFont(name:) and CTFontCreateWithGraphicsFont round-trip
+        let gf2 = CGFont("DejaVuSans-Bold" as NSString)
+        let gf3 = CGFont("NoSuchFont-Zzz" as NSString)
+        var f2: CTFont? = nil
+        if let g2 = gf2 { f2 = CTFontCreateWithGraphicsFont(g2, 24, nil, nil) }
+        let boldTrait = f2.map { CTFontGetSymbolicTraits($0).contains(.traitBold) } ?? false
+        print("cginit=bold=\(gf2 != nil && gf2!.numberOfGlyphs > 100) missing=\(gf3 == nil) roundtrip=\(f2 != nil && f2!.pointSize == 24 && boldTrait)")
+
+        // ---- traits / attributes / copy-with-attributes ----
+        let traits = CTFontCopyTraits(f)
+        let sizeNum = traits.objectForKey(NSString(utf8String: "NSFontSizeAttribute")) as? NSNumber
+        let nameAttr = CTFontCopyAttribute(f, NSString(utf8String: "NSFontNameAttribute")) as? NSString
+        let f48 = CTFontCreateCopyWithAttributes(f, 48, nil, nil)
+        print("attrs=size=\(Int(sizeNum?.doubleValue ?? 0)) name=\(nameAttr.map { String(cString: $0.utf8String!) } ?? "nil") copy=\(f48.pointSize == 48 && f48.fontName == f.fontName)")
+        print("CORETEXT_PROBE_DONE")
+    }
+}
