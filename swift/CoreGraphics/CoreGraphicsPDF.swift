@@ -533,6 +533,38 @@ public func _dwCGPDFPageGetDocument(_ page: UnsafeRawPointer?) -> OpaquePointer?
     return OpaquePointer(Unmanaged.passUnretained(d).toOpaque())
 }
 
+// ---- raster CGContext C ABI (used by PDFKit thumbnails and C clients) -----
+
+nonisolated(unsafe) private var _dwRasterCtxs: [ObjectIdentifier: CGContext] = [:]
+nonisolated(unsafe) private var _dwRasterBufs: [ObjectIdentifier: [UInt8]] = [:]
+
+@_cdecl("CGContextCreateWithBitmap")
+public func _dwCGContextCreateWithBitmap(_ w: Int32, _ h: Int32) -> OpaquePointer? {
+    let ww = Int(max(1, w)), hh = Int(max(1, h))
+    let ctx = CGContext(width: ww, height: hh)
+    _dwRasterCtxs[ObjectIdentifier(ctx)] = ctx
+    return OpaquePointer(Unmanaged.passRetained(ctx).toOpaque())
+}
+
+@_cdecl("CGContextGetRasterData")
+public func _dwCGContextGetRasterData(_ ctx: UnsafeRawPointer?) -> UnsafePointer<UInt8>? {
+    guard let cp = ctx else { return nil }
+    let c = Unmanaged<CGContext>.fromOpaque(cp).takeUnretainedValue()
+    let buf = c._rasterBuffer()
+    let key = ObjectIdentifier(c)
+    _dwRasterBufs[key] = buf
+    return _dwRasterBufs[key]!.withUnsafeBufferPointer { $0.baseAddress }
+}
+
+@_cdecl("CGContextReleaseRaster")
+public func _dwCGContextReleaseRaster(_ ctx: UnsafeRawPointer?) {
+    guard let cp = ctx else { return }
+    let c = Unmanaged<CGContext>.fromOpaque(cp).takeUnretainedValue()
+    _dwRasterBufs.removeValue(forKey: ObjectIdentifier(c))
+    _dwRasterCtxs.removeValue(forKey: ObjectIdentifier(c))
+    Unmanaged<CGContext>.fromOpaque(cp).release()
+}
+
 // ---- CGContext C-ABI drawing entry points (used by C/ObjC clients) --------
 
 @_cdecl("CGContextFillRect")

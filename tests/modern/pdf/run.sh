@@ -37,3 +37,16 @@ DRAW_PROBE_DONE
 EXP
 )"
 if [ "$dout" = "$dwant" ]; then echo "MODERN_PDF_DRAW_PASS"; else echo "MODERN_PDF_DRAW_FAIL"; diff <(printf '%s\n' "$dwant") <(printf '%s\n' "$dout") || true; exit 1; fi
+
+# P2.1 PDFKit: PDFDocument/PDFPage backed by the CoreGraphics PDF reader.
+kout="$(TZ=UTC DW_PDFK_PATH="${TMPDIR:-/tmp}/dw_pdf_draw_probe.pdf" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/pdfkitprobe.macho" 2>/dev/null)"
+printf '%s\n' "$kout"
+kwant="$(cat <<'EXP'
+pdfkit=doc=1 pages=1 ver=1.4 enc=0
+pdfkit=page=1 box=100x80 rot=0 ref=1
+pdfkit=draw=255,0,0
+pdfkit=thumb=1 size=8x8
+EXP
+)"
+if [ "$kout" = "$kwant" ]; then echo "MODERN_PDFKIT_PASS"; else echo "MODERN_PDFKIT_FAIL"; diff <(printf '%s\n' "$kwant") <(printf '%s\n' "$kout") || true; exit 1; fi
+rm -f "${TMPDIR:-/tmp}/dw_pdf_draw_probe.pdf"

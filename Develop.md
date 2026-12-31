@@ -1913,3 +1913,36 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   蓝框 y=40..59，因此采样点取 (25,20) 与 (60,50)）。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 PDFKit：PDFDocument / PDFPage（CoreGraphics 后端）
+
+- `swift/PDFKit/PDFKitImpl.m`（新）：`PDFDocument`（side table `DocRec`：
+  CGPDFDocumentRef/url/data/major/minor/encrypted/locked）：
+  `initWithURL:`（`CFStringCreateWithCString` + `CFURLCreateWithFileSystemPath`
+  → `CGPDFDocumentCreateWithURL`；文件不存在 → nil）、`initWithData:`（写临时
+  文件 `$TMPDIR/dw_pdfkit_<ptr>.pdf` 再走 URL 路径，读完删除）、`pageCount`、
+  `pageAtIndex:`（`CGPDFDocumentGetPage` + `CGPDFPageGetRotationAngle`）、
+  `indexForPage:`、`documentRef`、`documentURL`、`majorVersion`/`minorVersion`、
+  `isEncrypted`/`isLocked`/`unlockWithPassword:`、`dataRepresentation`、
+  `writeToURL:`/`writeToFile:`、`allowsPrinting`/`allowsCopying`。
+- `PDFPage`（`PageRec`）：`pageRef`、`document`、`boundsForBox:`
+  （`CGPDFPageGetBoxRect`）、`rotation`/`setRotation:`、`drawWithBox:toContext:`
+  （`CGContextDrawPDFPage`）、`thumbnailOfSize:forBox:`（
+  `CGContextCreateWithBitmap` → `CGContextDrawPDFPage` →
+  `CGContextGetRasterData` → `_dwCGImageCreateRGBA` → `NSImage
+  initWithCGImage:size:` → `CGContextReleaseRaster`）。另有最小 `PDFSelection`/
+  `PDFOutline`。
+- `swift/CoreGraphics/CoreGraphicsPDF.swift`：新增光栅 context C ABI
+  `CGContextCreateWithBitmap(w, h)`、`CGContextGetRasterData(ctx)`（返回
+  缓存的 RGBA 缓冲基址，供 C/ObjC 探针与 PDFKit 使用）、
+  `CGContextReleaseRaster(ctx)`。**坑**：`@_cdecl("CGContextScaleCTM")` 已存在，
+  不要重复定义。
+- 构建：`libPDFKit.dylib` 需手动重链（build_ui.sh 不构建 PDFKit）：
+  `PDFKitImpl.o` + `PDFKitShim.c.o` + `PDFKitStubs.c.o`，`-lFoundation
+  -lCoreGraphics -lAppKit -lQuartzCore`；同步到 tests/{tier2,swiftlibs,
+  foundation,ui/libs}。
+- 门禁：`tests/modern/pdf/pdfkitprobe.m`（run.sh 里 `kout`/`kwant`）：
+  `pdfkit=doc=1 pages=1 ver=1.4 enc=0`、`pdfkit=page=1 box=100x80 rot=0 ref=1`、
+  `pdfkit=draw=255,0,0`、`pdfkit=thumb=1 size=8x8` → `MODERN_PDFKIT_PASS`
+  （drawprobe 写的 PDF 留在 `$TMPDIR/dw_pdf_draw_probe.pdf` 供 PDFKit 读）。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
