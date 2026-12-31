@@ -397,7 +397,7 @@ extension View {
     }
     public func safeAreaPadding(_ length: CGFloat) -> some View { return _ModifiedView(self, _Mod(name: "safeAreaPadding", args: ["edges": "15", "length": "\(length)"])) }
     public func coordinateSpace(_ name: Int) -> some View { return _ModifiedView(self, _Mod(name: "coordinateSpace", args: ["name": "\(name)"])) }
-    public func coordinateSpace<T>(name: T) -> some View { return self }
+    public func coordinateSpace<T>(name: T) -> some View { return _ModifiedView(self, _Mod(name: "coordinateSpace")) }
     public func scrollPosition(id: Binding<String?>, anchor: Int = 0) -> some View {
         return _ModifiedView(self, _Mod(name: "scrollPosition", args: ["id": id.wrappedValue ?? ""]))
     }
@@ -410,6 +410,9 @@ extension View {
     public func scrollTargetLayout(isEnabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "scrollTargetLayout")) }
     public func scrollClipDisabled(_ disabled: Bool = true) -> some View { return _ModifiedView(self, _Mod(name: "scrollClipDisabled", args: ["disabled": disabled ? "1" : "0"])) }
     public func containerRelativeFrame(_ axes: Int, alignment: Alignment = .center, _ length: @escaping (CGFloat, Int) -> CGFloat) -> some View {
+        return _ModifiedView(self, _Mod(name: "containerRelativeFrame", args: ["axes": "\(axes)"], containerRelativeLength: length))
+    }
+    public func containerRelativeFrame(_ axes: Int, alignment: Alignment = .center) -> some View {
         return _ModifiedView(self, _Mod(name: "containerRelativeFrame", args: ["axes": "\(axes)"]))
     }
     public func visualEffect(_ effect: @escaping (Any, CGSize) -> Void) -> some View {
@@ -433,10 +436,14 @@ extension View {
         return _ModifiedView(self, _Mod(name: "mask", builder: { _renderAny(m) }))
     }
     @_disfavoredOverload public func overlay<S: ShapeStyle>(_ style: S, ignoresSafeAreaEdges edges: Edge.Set = .all) -> some View {
-        return self
+        var m = _Mod(name: "overlay.shape"); m.shapeStyleValue = style
+        if let c = style as? Color { m.color = c; m.args["styleColor"] = "1" }
+        return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func overlay<S: ShapeStyle, T: Shape>(_ style: S, in shape: T, fillStyle: FillStyle = FillStyle()) -> some View {
-        return self
+        var m = _Mod(name: "overlay.shape"); m.shapeStyleValue = style; m.shapeValue = shape
+        if let c = style as? Color { m.color = c; m.args["styleColor"] = "1" }
+        return _ModifiedView(self, m)
     }
     public func overlay<Overlay: View>(_ overlay: Overlay, alignment: Alignment = .center) -> some View {
         return _ModifiedView(self, _Mod(name: "overlay.view", args: ["align": "\(alignment.h.raw)/\(alignment.v.raw)"], builder: { _renderAny(overlay) }))

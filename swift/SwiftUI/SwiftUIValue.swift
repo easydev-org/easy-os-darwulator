@@ -683,6 +683,17 @@ public struct ContentTransition: Equatable, Sendable {
     public static func numericText(countsDown: Bool = false) -> ContentTransition { return ContentTransition(.numericText(countsDown)) }
     public static func numericText(value: Double) -> ContentTransition { return ContentTransition(.numericTextValue(value)) }
     public static func == (a: ContentTransition, b: ContentTransition) -> Bool { return a.kind == b.kind }
+    /// Stable name used when a content transition is recorded as a modifier arg.
+    var _dwName: String {
+        switch kind {
+        case .identity: return "identity"
+        case .opacity: return "opacity"
+        case .interpolate: return "interpolate"
+        case .numericText: return "numericText"
+        case .numericTextValue: return "numericTextValue"
+        case .symbol: return "symbol"
+        }
+    }
 }
 extension ContentTransition: Hashable {
     public func hash(into hasher: inout Hasher) { hasher.combine(String(describing: kind)) }

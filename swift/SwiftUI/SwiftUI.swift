@@ -227,6 +227,7 @@ public struct _Mod {
     public var rotation3DAngle: Double = 0
     public var rotation3DAxis: (x: CGFloat, y: CGFloat, z: CGFloat) = (0, 0, 1)
     public var visualEffectClosure: ((Any, CGSize) -> Void)? = nil
+    public var containerRelativeLength: ((CGFloat, Int) -> CGFloat)? = nil
     public var textScaleValue: String = ""
     public var strikethroughOn: Bool = false
     public var strikethroughColor: Color? = nil
@@ -4440,6 +4441,9 @@ public struct _RenderStats {
     public var compositingGroups = 0
     public var measuredSizes: [String] = []
     public var visualEffectCalls = 0
+    public var containerRelativeFrames = 0
+    public var contentTransitions: [String] = []
+    public var geometryGroups = 0
     public var containerBackgrounds = 0
     public var transformOps = 0
     public var textScales: [String] = []
@@ -5407,7 +5411,7 @@ public final class _SwiftUIRenderer {
              "onDeleteCommand", "onExitCommand", "onMoveCommand", "onPlayPauseCommand", "onCommand",
              "onCopyCommand", "onCutCommand", "onPasteCommand", "onKeyPress", "onLongTouchGesture",
              "onPencilDoubleTap", "onPencilSqueeze", "onContinueUserActivity", "userActivity",
-             "onReceive", "pointerStyle", "pointerVisibility", "geometryGroup", "backgroundStyle",
+             "onReceive", "pointerStyle", "pointerVisibility", "backgroundStyle",
              "luminanceToAlpha", "materialActiveAppearance", "modifierKeyAlternate", "moveDisabled",
              "deleteDisabled", "replaceDisabled", "findDisabled", "findNavigator", "submitScope",
              "statusBar", "statusBarHidden", "speechAdjustedPitch", "speechAlwaysIncludesPunctuation",
@@ -6479,8 +6483,18 @@ public final class _SwiftUIRenderer {
         case "containerRelativeFrame":
             let axes = Int(_swDouble(m.args["axes"] ?? "3", 3))
             var w = rect.width, h = rect.height
-            if (axes & 1) == 0 { w = _measure(child, proposed: CGSize(width: -1, height: h), env: env).width }
-            if (axes & 2) == 0 { h = _measure(child, proposed: CGSize(width: w, height: -1), env: env).height }
+            if let len = m.containerRelativeLength {
+                // length(containerLength, count): e.g. (0.5, count) -> half the
+                // container along each axis (count = number of equally sized
+                // segments the container is split into).
+                if (axes & 1) != 0 { w = len(rect.width, 1) }
+                if (axes & 2) != 0 { h = len(rect.height, 1) }
+                stats.containerRelativeFrames += 1
+            } else {
+                if (axes & 1) == 0 { w = _measure(child, proposed: CGSize(width: -1, height: h), env: env).width }
+                if (axes & 2) == 0 { h = _measure(child, proposed: CGSize(width: w, height: -1), env: env).height }
+                stats.containerRelativeFrames += 1
+            }
             let cs = _measure(child, proposed: CGSize(width: w, height: h), env: env)
             var align = Alignment.center
             if let al = m.args["align"] {
@@ -6898,8 +6912,14 @@ public final class _SwiftUIRenderer {
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return
+        case "geometryGroup":
+            stats.geometryGroups += 1
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
         case "symbolVariant", "contentTransition":
             stats.effectModifiers.append(m.name + (m.args["variant"] != nil ? ":\(m.args["variant"]!)" : (m.args["transition"] != nil ? ":\(m.args["transition"]!)" : "")))
+            if m.name == "contentTransition" { stats.contentTransitions.append(m.args["transition"] ?? "identity") }
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return
@@ -7546,6 +7566,16 @@ public final class _SwiftUIRenderer {
             if m.name == "hueRotation" { amt = m.rotationDegrees }
             _drawRasterized(n, child, rect: rect, env: env, ctx: ctx, kind: m.name, amount: amt, color: m.color)
             return true
+        case "contentTransition":
+            stats.contentTransitions.append(m.args["transition"] ?? "identity")
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
+        case "geometryGroup":
+            stats.geometryGroups += 1
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return true
         case "clipShape":
             if let sh = m.shapeValue as? any Shape {
                 let path = sh.path(in: CGRect(origin: .zero, size: rect.size))
@@ -7579,7 +7609,34 @@ public final class _SwiftUIRenderer {
             // Overlay a Style over a Shape (or over the view's bounds).
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
-            if let st = m.shapeStyleValue {
+            if m.args["styleColor"] != nil, let col = m.color {
+                ctx.setFillColor(col._cg)
+                if let sh = m.shapeValue as? any Shape {
+                    let path = sh.path(in: CGRect(origin: .zero, size: rect.size))
+                    let t = CGAffineTransform(a: 1, b: 0, c: 0, d: 1, tx: rect.minX, ty: rect.minY)
+                    let p = path.applying(t)
+                    ctx.beginPath()
+                    for e in p.elements {
+                        switch e {
+                        case .move(to: let pt): ctx.move(to: pt)
+                        case .line(to: let pt): ctx.addLine(to: pt)
+                        case .quadCurve(to: let pt, control: let cc): ctx.addQuadCurve(to: pt, control: cc)
+                        case .curve(to: let pt, control1: let c1, control2: let c2): ctx.addCurve(to: pt, controlPoint1: c1, controlPoint2: c2)
+                        case .closeSubpath: ctx.closePath()
+                        }
+                    }
+                    ctx.fillPath()
+                } else {
+                    ctx.fill(rect)
+                }
+                stats.overlays += 1
+            } else if m.shapeStyleValue != nil {
+                // Non-Color ShapeStyle (hierarchical/tint/material): draw a
+                // placeholder fill in the current foreground colour.
+                ctx.setFillColor(env.foreground._cg)
+                ctx.fill(rect)
+                stats.overlays += 1
+            } else if let st = m.shapeStyleValue {
                 if let c = st as? Color {
                     ctx.setFillColor(c._cg)
                     if let sh = m.shapeValue as? any Shape {

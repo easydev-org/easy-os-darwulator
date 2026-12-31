@@ -16,7 +16,7 @@ sensory=["SensoryFeedback(rawValue: 0)", "SensoryFeedback(rawValue: 1)", "Sensor
 list=mods=10 rowBg=1 scbg=1 yellow=false
 grid=["gridColumnAlignment:leading", "gridCellColumns:2", "gridCellAnchor", "gridCellUnsizedAxes"]
 misc2=preview=4 win=4 nav=3 focus=3 geom=["CGSize"] hover=2 cmd=3
-misc2=scroll=4 events=75 effects=2
+misc2=scroll=4 events=74 effects=2
 P273E_TEST_DONE
 EXP
 )"

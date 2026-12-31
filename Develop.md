@@ -1063,3 +1063,46 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   run_all 共 109 项）。
 - 回归：run_all 109/109、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+
+## P2.2 SwiftUI 修饰符第三批（containerRelativeFrame(length:) / contentTransition / geometryGroup / overlay(ShapeStyle)）
+
+- `swift/SwiftUI/SwiftUIV2.swift`：`containerRelativeFrame(_ axes: Int,
+  alignment:, _ length:)` 把 length 闭包存进 `_Mod.containerRelativeLength`；
+  `overlay(_ style: ShapeStyle)` / `overlay(_ style:in:)` 改为真修饰符节点
+  `overlay.shape`（`m.shapeStyleValue = style`，`Color` 时同时设 `m.color` 与
+  `m.args["styleColor"]="1"`）；`coordinateSpace(name:)` 从 `return self` 改为
+  `_ModifiedView` 节点。
+- `swift/SwiftUI/SwiftUIViewOverloadsP27.swift`：补
+  `containerRelativeFrame(_ axes: Axis.Set, alignment:_ length:)`（与 Int 版本
+  同名会引起歧义，所以只加 Axis.Set 的闭包重载；Int 的 `length:` label 版本
+  不要加——`containerRelativeFrame(3) { ... }` 会 ambiguous）。
+- `swift/SwiftUI/SwiftUI.swift`：
+  - `_Mod.containerRelativeLength: ((CGFloat, Int) -> CGFloat)?`；`_draw` 的
+    `containerRelativeFrame` 分支：有闭包时 `w = len(rect.width, 1)`（axes&1）、
+    `h = len(rect.height, 1)`（axes&2），没有时按内容测量；每次
+    `stats.containerRelativeFrames += 1`。
+  - `_RenderStats` 加 `containerRelativeFrames`、`contentTransitions: [String]`、
+    `geometryGroups`。
+  - **重要**：`contentTransition` 和 `geometryGroup` 已被早期大 case 列表
+    （`case "symbolVariant", "contentTransition":`、`... "pointerVisibility",
+    "geometryGroup", ...`）处理，在 `_drawP19Modifier` 里再加 case 是死代码；
+    应在早期 case 里追加（contentTransition 同时 append
+    `stats.contentTransitions`；geometryGroup 单独拆成一个 case 并
+    `stats.geometryGroups += 1`）。排查时先用 `_SwiftUIRenderer` 小探针打印
+    `stats.contentTransitions/geometryGroups/overlays`。
+  - `overlay.shape`：`styleColor` 时按 `Color` 填充（有 shapeValue 走
+    Shape path），否则 ShapeStyle（Hierarchical 等）用 `env.foreground` 占位
+    填充，`stats.overlays += 1`。`Color` 的初始化只有 `(red:green:blue:)`
+    没有 `alpha:` 参数（probe 里别写 `alpha: 1`）。
+  - `ContentTransition._dwName`（SwiftUIValue.swift）：identity/opacity/
+    interpolate/numericText/numericTextValue/symbol（`"\(transition)"` 对
+    非 CustomStringConvertible 不可靠）。
+- 自 golden 更新：`tests/ui/run_p273.sh` `ops=273 → 282`（新修饰符节点产生真实
+  绘制操作）、`tests/ui/run_p273e.sh` `events=75 → 74`（coordinateSpace 不再进
+  eventModifiers 桶）。`tests/ui/run_p273.sh` 的 `p273.swift.macho` 若被删需
+  从 git 还原（用 `tests/modern/build_swift.sh` 重编会得到不同输出）。
+- 门禁：`tests/modern/swiftui` 新增 `mods3=rel=true trans=true group=true
+  overlay=true` → `MODERN_SWIFTUI_PASS`（3 次）；swiftui_vm golden、
+  p19/p273/p273e/run2/vector_text 均 PASS。
+- 回归：run_all 109/109、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

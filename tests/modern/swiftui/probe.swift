@@ -144,6 +144,26 @@ struct SwiftUIProbe {
         let popOK = mr.stats.popoverCoreCalls >= 1 && mr.stats.popovers >= 1
         let popText = mr.stats.texts.contains("pop-content")
         print("mods=help=\(helpOK) element=\(elemOK) popover=\(popOK) popText=\(popText)")
+
+        // ---- P2.2 slice 3: containerRelativeFrame(length:) / contentTransition /
+        //      geometryGroup / scrollClipDisabled / overlay shape style ----
+        struct Mod3Probe: View {
+            var body: some View {
+                VStack {
+                    Text("half").containerRelativeFrame(3) { len, count in len * 0.5 }
+                    Text("quarter").containerRelativeFrame(1) { len, count in len / CGFloat(count) }
+                    Text("plain").containerRelativeFrame(3)
+                    Text("trans").contentTransition(.opacity)
+                    Text("group").geometryGroup().scrollClipDisabled()
+                    Color(red: 0, green: 0, blue: 1).frame(width: 20, height: 20)
+                        .overlay(HierarchicalShapeStyle.primary)
+                        .coordinateSpace(name: "probe")
+                }
+            }
+        }
+        let m3 = _SwiftUIRenderer(width: 200, height: 100)
+        let _ = m3.render(Mod3Probe())
+        print("mods3=rel=\(m3.stats.containerRelativeFrames >= 3) trans=\(m3.stats.contentTransitions.contains("opacity")) group=\(m3.stats.geometryGroups >= 1) overlay=\(m3.stats.overlays >= 1)")
         print("SWIFTUI_PROBE_DONE")
     }
 }

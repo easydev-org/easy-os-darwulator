@@ -313,7 +313,29 @@ two new `modern/imaging` lines:
     glyphs=true asc=1901 desc=-483 adv=true`, `cgbbox=w=true h=true stem=true
     italic=0.0`, `cginit=bold=true missing=true roundtrip=true`,
     `attrs=size=32 name=DejaVuSans copy=true`.
-  - Gotcha: CGFont is a prebuilt class → state lives in the side table;
+  - **P2.2 remaining modifiers (slice 3 — containerRelativeFrame(length:),
+  contentTransition, geometryGroup, overlay(ShapeStyle))**: new probe line in
+  `tests/modern/swiftui` → `mods3=rel=true trans=true group=true overlay=true`:
+  - `containerRelativeFrame(_:alignment:_:)` now keeps the length closure
+    (`_Mod.containerRelativeLength`) and `_draw` sizes the view to
+    `length(containerLength, 1)` along each requested axis (placed with the
+    alignment); a new `containerRelativeFrame(_ axes: Axis.Set, alignment:_
+    length:)` overload in SwiftUIViewOverloadsP27.swift.  `containerRelativeFrames`
+    is counted in `_RenderStats`.
+  - `contentTransition(_:)` records a stable name (`opacity`/`interpolate`/
+    `numericText`/…) in `stats.contentTransitions` (the earlier
+    `effectModifiers` entry is kept); `geometryGroup()` increments
+    `stats.geometryGroups`.  Both are handled in the early modifier switch
+    (before the generic `symbolVariant`/caption lists) so they are not swallowed.
+  - `overlay(_ style: ShapeStyle)` / `overlay(_ style:in:)` are real modifier
+    nodes (`overlay.shape`): a `Color` fills the bounds (or the shape); other
+    ShapeStyles (HierarchicalShapeStyle etc.) draw a placeholder fill in the
+    current foreground colour; `stats.overlays` counts them.
+  - `coordinateSpace(name:)` is now a modifier node instead of `return self`.
+  - Self-golden updates: `tests/ui/run_p273.sh` `ops=273 → 282` (the new
+    modifier nodes emit real draw ops), `tests/ui/run_p273e.sh` `events=75 →
+    74` (coordinateSpace no longer lands in the eventModifiers bucket).
+- Gotcha: CGFont is a prebuilt class → state lives in the side table;
     CoreGraphics cannot import CoreText, so CGFont uses its own resolver +
     `_cgFontMake(handle:name:)` / `_cgFontHandle` / `_cgFontNameFor` which
     CoreText calls for `CTFontCopyGraphicsFont` / `CTFontCreateWithGraphicsFont`.

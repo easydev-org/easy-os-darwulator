@@ -46,7 +46,7 @@ extension View {
     public func containerShape<T: InsettableShape>(_ shape: T) -> some View { var m = _Mod(name: "containerShape"); m.shapeValue = shape; return _ModifiedView(self, m) }
     public func containerValue<V>(_ keyPath: WritableKeyPath<ContainerValues, V>, _ value: V) -> some View {return _ModifiedView(self, _Mod(name: "containerValue", args: ["value": "\(value)"]))}
     public func contentMargins(_ edges: Edge.Set = .all, _ insets: EdgeInsets, for placement: ContentMarginPlacement = .automatic) -> some View { return _ModifiedView(self, _Mod(name: "contentMargins", args: ["top": "\(insets.top)", "leading": "\(insets.leading)", "bottom": "\(insets.bottom)", "trailing": "\(insets.trailing)", "edges": "\(edges.rawValue)"])) }
-    public func contentTransition(_ transition: ContentTransition) -> some View {return _ModifiedView(self, _Mod(name: "contentTransition", args: ["transition": "\(transition)"]))}
+    public func contentTransition(_ transition: ContentTransition) -> some View {return _ModifiedView(self, _Mod(name: "contentTransition", args: ["transition": transition._dwName]))}
     public func contrast(_ amount: Double) -> some View { var m = _Mod(name: "contrast", args: ["amount": "\(amount)"]); return _ModifiedView(self, m) }
     public func controlGroupStyle<S>(_ style: S) -> some View {
         var m = _Mod(name: "controlGroupStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
