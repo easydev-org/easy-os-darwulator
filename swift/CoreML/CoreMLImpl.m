@@ -52,8 +52,61 @@
 - (void)addObject:(id)o;
 @end
 
+// ---- MLMultiArray ---------------------------------------------------------
+typedef struct { id obj; long long shape[8]; int ndim; long long count; int dataType; double *data; } MLMARec;
+static MLMARec gMA[128]; static int gMAN;
+static MLMARec *marec(id o) {
+    for (int i = 0; i < gMAN; i++) if ((id)gMA[i].obj == o) return &gMA[i];
+    if (gMAN < 128) { MLMARec *r = &gMA[gMAN++]; memset(r, 0, sizeof(*r)); r->obj = o; r->dataType = MLMultiArrayDataTypeDouble; return r; }
+    return &gMA[0];
+}
+@implementation MLMultiArray
+- (instancetype)initWithShape:(NSArray<NSNumber *> *)shape dataType:(MLMultiArrayDataType)dataType error:(NSError **)error {
+    self = [super init];
+    if (self) {
+        MLMARec *r = marec(self);
+        r->ndim = 0; r->count = 1;
+        if (shape) {
+            for (id n in shape) {
+                if (r->ndim >= 8) break;
+                long long v = [(NSNumber *)n longLongValue];
+                r->shape[r->ndim++] = v;
+                if (v > 0) r->count *= v;
+            }
+        }
+        if (r->ndim == 0) { r->shape[0] = 1; r->ndim = 1; r->count = 1; }
+        r->dataType = (int)dataType;
+        r->data = (double *)calloc((size_t)(r->count > 0 ? r->count : 1), sizeof(double));
+        if (error) *error = nil;
+    }
+    return self;
+}
+- (instancetype)initWithShape:(NSArray<NSNumber *> *)shape dataType:(MLMultiArrayDataType)dataType {
+    return [self initWithShape:shape dataType:dataType error:nil];
+}
+- (MLMultiArrayDataType)dataType { return (MLMultiArrayDataType)marec(self)->dataType; }
+- (NSArray<NSNumber *> *)shape {
+    MLMARec *r = marec(self);
+    NSMutableArray *a = [NSMutableArray array];
+    for (int i = 0; i < r->ndim; i++) [a addObject:[NSNumber numberWithLongLong:r->shape[i]]];
+    return a;
+}
+- (NSInteger)count { return (NSInteger)marec(self)->count; }
+- (void *)dataPointer { return marec(self)->data; }
+- (NSNumber *)objectAtIndexedSubscript:(NSInteger)idx {
+    MLMARec *r = marec(self);
+    if (idx < 0 || idx >= r->count) return nil;
+    return [NSNumber numberWithDouble:r->data[idx]];
+}
+- (void)setObject:(NSNumber *)obj atIndexedSubscript:(NSInteger)idx {
+    MLMARec *r = marec(self);
+    if (idx < 0 || idx >= r->count || !obj) return;
+    r->data[idx] = [obj doubleValue];
+}
+@end
+
 // ---- MLFeatureValue -------------------------------------------------------
-typedef struct { MLFeatureType type; int isUndef; long long i64; double dbl; id obj; id str; id dict; } MLFVRec;
+typedef struct { MLFeatureType type; int isUndef; long long i64; double dbl; id obj; id str; id dict; id arr; } MLFVRec;
 static MLFVRec gFV[512]; static int gFVN;
 static MLFVRec *fvrec(id o) {
     for (int i = 0; i < gFVN; i++) if ((id)gFV[i].obj == o) return &gFV[i];
@@ -69,7 +122,7 @@ static MLFVRec *fvrec(id o) {
 - (int64_t)int64Value { return fvrec(self)->i64; }
 - (double)doubleValue { return fvrec(self)->dbl; }
 - (NSString *)stringValue { MLFVRec *r = fvrec(self); return (r->type == MLFeatureTypeString) ? (NSString *)r->str : nil; }
-- (MLMultiArray *)multiArrayValue { return nil; }
+- (MLMultiArray *)multiArrayValue { MLFVRec *r = fvrec(self); return (r->type == MLFeatureTypeMultiArray) ? (MLMultiArray *)r->arr : nil; }
 - (NSDictionary *)dictionaryValue { MLFVRec *r = fvrec(self); return (r->type == MLFeatureTypeDictionary && r->dict) ? (NSDictionary *)r->dict : [NSDictionary dictionary]; }
 - (id)imageBufferValue { return nil; }
 
@@ -91,7 +144,7 @@ static MLFVRec *fvrec(id o) {
 }
 + (instancetype)featureValueWithMultiArray:(MLMultiArray *)value {
     MLFeatureValue *v = [[self alloc] init]; MLFVRec *r = fvrec(v);
-    r->type = MLFeatureTypeMultiArray; r->isUndef = 0; return v;
+    r->type = MLFeatureTypeMultiArray; r->isUndef = 0; r->arr = value; return v;
 }
 + (instancetype)featureValueWithPixelBuffer:(id)value {
     MLFeatureValue *v = [[self alloc] init]; MLFVRec *r = fvrec(v);
@@ -419,6 +472,62 @@ static int ml_parse_spec(NSString *text, MLSpec *s) {
             }
         }
     }
+    if (strcmp(s->type, "vector") == 0 && s->nlayers == 0) {
+        // {"type":"vector","weights":[[..],[..]],"bias":[..],"output":"vec"} — one layer, no activation
+        const char *wk = ml_find_key(p, "weights");
+        if (wk) {
+            const char *wb = strchr(wk, '[');
+            if (wb) {
+                const char *r = wb + 1;
+                MLLayer *L = &s->layers[0];
+                memset(L, 0, sizeof *L);
+                int out = 0;
+                while (*r && out < ML_MAX_UNITS) {
+                    r = ml_skip_ws(r);
+                    if (*r == ']') break;
+                    if (*r == ',') { r++; continue; }
+                    if (*r == '[') {
+                        r++;
+                        int in = 0;
+                        while (*r && in < ML_MAX_INPUTS) {
+                            r = ml_skip_ws(r);
+                            if (*r == ']') { r++; break; }
+                            if (*r == ',') { r++; continue; }
+                            double v = 0;
+                            if (!ml_parse_number(r, &v)) break;
+                            L->w[out][in++] = v;
+                            r = strchr(r, ',');
+                            if (!r) break;
+                            r++;
+                        }
+                        if (in > L->in_dim) L->in_dim = in;
+                        out++;
+                    } else break;
+                }
+                L->out_dim = out;
+            }
+        }
+        const char *bk = ml_find_key(p, "bias");
+        if (bk) {
+            const char *bb = strchr(bk, '[');
+            if (bb) {
+                const char *r = bb + 1;
+                int k = 0;
+                while (*r && k < ML_MAX_UNITS) {
+                    r = ml_skip_ws(r);
+                    if (*r == ']') break;
+                    if (*r == ',') { r++; continue; }
+                    double v = 0;
+                    if (!ml_parse_number(r, &v)) break;
+                    s->layers[0].b[k++] = v;
+                    r = strchr(r, ',');
+                    if (!r) break;
+                    r++;
+                }
+            }
+        }
+        if (s->layers[0].out_dim > 0) s->nlayers = 1;
+    }
     if (s->nlayers > 0 && strcmp(s->type, "linear") == 0) snprintf(s->type, sizeof s->type, "%s", "mlp");
     if (s->nlayers > 0 && s->nclasses > 0) snprintf(s->type, sizeof s->type, "%s", "classifier");
     return 1;
@@ -522,7 +631,7 @@ static NSError *ml_error(NSString *msg) {
         MLFeatureDescription *od = [[MLFeatureDescription alloc] init];
         NSString *on = [NSString stringWithUTF8String:spec.output];
         [od setName:on];
-        [od setType:MLFeatureTypeDouble];
+        [od setType:strcmp(spec.type, "vector") == 0 ? MLFeatureTypeMultiArray : MLFeatureTypeDouble];
         [outs setObject:od forKey:on];
     }
     [r->desc setInputDescriptionsByName:ins];
@@ -581,6 +690,13 @@ static NSError *ml_error(NSString *msg) {
         }
         double res[ML_MAX_UNITS];
         int n = ml_forward(&rec->spec, in, nin, res, ML_MAX_UNITS);
+        if (strcmp(rec->spec.type, "vector") == 0) {
+            MLMultiArray *ma = [[MLMultiArray alloc] initWithShape:@[[NSNumber numberWithInt:n]] dataType:MLMultiArrayDataTypeDouble error:nil];
+            for (int i = 0; i < n; i++) [ma setObject:[NSNumber numberWithDouble:res[i]] atIndexedSubscript:i];
+            [out setObject:[MLFeatureValue featureValueWithMultiArray:ma] forKey:outName];
+            MLDictionaryFeatureProvider *p = [[MLDictionaryFeatureProvider alloc] initWithDictionary:out error:nil];
+            return p;
+        }
         if (rec->spec.nclasses > 0) {
             // classifier: argmax over classes
             int best = 0;

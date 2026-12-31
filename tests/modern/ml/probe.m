@@ -164,6 +164,26 @@ int main(void) {
                    (int)[[cl results] count], [[c0 identifier] UTF8String],
                    (int)[[rr results] count], (int)[[hr results] count], (int)[[sr results] count]);
         }
+        // ---- P3.6 CoreML deeper: MLMultiArray + vector-output model ----
+        {
+            NSError *err3 = nil;
+            MLModel *vm = [MLModel modelWithContentsOfURL:[NSURL fileURLWithPath:[NSString stringWithUTF8String:mlDir]] error:nil];
+            (void)vm;
+            char vpath[1024];
+            snprintf(vpath, sizeof vpath, "%s/vector.json", mlDir);
+            MLModel *vmod = [MLModel modelWithContentsOfURL:[NSURL fileURLWithPath:[NSString stringWithUTF8String:vpath]] error:&err3];
+            MLDictionaryFeatureProvider *vin = [[MLDictionaryFeatureProvider alloc] initWithDictionary:@{@"x": [MLFeatureValue featureValueWithDouble:2.0], @"y": [MLFeatureValue featureValueWithDouble:3.0]} error:nil];
+            id<MLFeatureProvider> vout = [vmod predictionFromFeatures:vin error:&err3];
+            MLFeatureValue *vfv = [vout featureValueForName:@"vec"];
+            MLMultiArray *vma = [vfv multiArrayValue];
+            MLMultiArray *a = [[MLMultiArray alloc] initWithShape:@[@3] dataType:MLMultiArrayDataTypeDouble error:NULL];
+            [a setObject:@7.5 atIndexedSubscript:1];
+            printf("multiarray=count=%ld shape=%d v0=%.1f v1=%.1f vec=%d n=%ld out=%.1f,%.1f\n",
+                   (long)[a count], (int)[[a shape] count],
+                   [[a objectAtIndexedSubscript:0] doubleValue], [[a objectAtIndexedSubscript:1] doubleValue],
+                   vmod != nil && vma != nil ? 1 : 0, (long)[vma count],
+                   [[vma objectAtIndexedSubscript:0] doubleValue], [[vma objectAtIndexedSubscript:1] doubleValue]);
+        }
         printf("ML_PROBE_DONE\n");
     }
     return 0;

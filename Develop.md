@@ -1770,3 +1770,23 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   两个字节数）→ `MODERN_IMAGEIO_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 CoreML：MLMultiArray + 向量输出模型（type=vector）
+
+- `swift/CoreML/CoreMLImpl.m`：
+  - `MLMultiArray`（side table `MLMARec{shape[8], ndim, count, dataType,
+    data*}`）：`initWithShape:dataType:error:`（`data` calloc）、`dataType`、
+    `shape`、`count`、`dataPointer`、`objectAtIndexedSubscript:`、
+    `setObject:atIndexedSubscript:`。**坑**：SDK 头里只有
+    `initWithShape:dataType:error:`（没有 `initWithShape:dataType:`），探针
+    写两参数版本会编译报 no visible @interface。
+  - `MLFeatureValue` 侧表加 `arr` 字段：`featureValueWithMultiArray:` 保留
+    数组，`multiArrayValue` 返回它（之前是 nil）。
+  - 新模型类型 `vector`：`{"type":"vector","inputs":["x","y"],"weights":[[..],
+    [..]],"bias":[..],"output":"vec"}` → 一层线性 `bias + W·x`（无激活），
+    输出为 `MLMultiArray`（shape [out_dim]）；`modelDescription` 输出类型
+    `MLFeatureTypeMultiArray`。
+- 新模型文件 `tests/modern/ml/vector.json`。
+- 门禁：`tests/modern/ml` 新增 `multiarray=count=3 shape=1 v0=0.0 v1=7.5
+  vec=1 n=2 out=8.5,2.5` → `MODERN_ML_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
