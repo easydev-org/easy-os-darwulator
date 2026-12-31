@@ -88,6 +88,12 @@ struct ImagingProbe {
         let rgbRep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 2, pixelsHigh: 2, bitsPerSample: 8, samplesPerPixel: 3, hasAlpha: false, isPlanar: false, colorSpaceName: "NSCalibratedRGBColorSpace", bytesPerRow: 6, bitsPerPixel: 24)
         let t3 = rgbRep.tiffRepresentation
         print("rep=tiff=\(tiff != nil) magic=\(tmagic) rt=\(rt) \(rtw)x\(rth) g=\(gpx) png=\(pngD != nil) jpeg=\(jmagic) rgb=\(t3 != nil)")
+        // NSImage tiffRepresentation → NSBitmapImageRep round trip
+        let nsimg = NSImage(cgImage: CGImage(width: 4, height: 4, rgba: [UInt8](repeating: 255, count: 4 * 4 * 4)))
+        let nsTiff = nsimg.tiffRepresentation
+        var nsrt = 0, nsw = 0, nsh = 0
+        if let t = nsTiff, let r = NSBitmapImageRep(data: t) { nsrt = 1; nsw = r.pixelsWide; nsh = r.pixelsHigh }
+        print("nsimg=tiff=\(nsTiff != nil) rt=\(nsrt) \(nsw)x\(nsh)")
         print("IMAGING_PROBE_DONE")
     }
 }

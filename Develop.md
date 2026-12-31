@@ -1862,3 +1862,30 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_CORETEXT_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 CoreText：CTRun / CTTypesetter / caret / TypeID + NSImage TIFF
+
+- `swift/CoreText/CoreText.swift`（并删除 `CoreTextGlobalsP32.swift` 同名桩）：
+  - `CTRunGetGlyphCount/Glyphs/Positions/Advances/StringIndices/StringRange/
+    Attributes/Status/TextMatrix/TypographicBounds`、`CTRunDraw`（单 run 组
+    CTLine 后 `CTLineDraw`）。
+  - **坑**：`CTRunGetGlyphsPtr/PositionsPtr/AdvancesPtr/StringIndicesPtr`
+    直接返回 `array.withUnsafeBufferPointer { $0.baseAddress }` 是悬空指针
+    （数组是临时拷贝）→ 返回 NULL，调用方用带 range 的复制版本。
+  - `CTLineGetStringIndexForPosition`（转发 `line.stringIndex(forPosition:)`）、
+    `CTLineEnumerateCaretOffsets`（每个字形回调 x/stringIndex，末尾
+    `isLeadingEdge=true` 一次）。
+  - `CTTypesetterSuggestLineBreak(WithOffset)` / `SuggestClusterBreak(WithOffset)`
+    按 `font.advance(forText:)` 累加直到超过 width；
+    `CTTypesetterCreateLine(WithOffset)` 切子串后 `CTLineCreateWithString`。
+  - `CTFrameGetFrameAttributes` → nil；`CTFrameGetTypeID`/`CTLineGetTypeID`/
+    `CTRunGetTypeID`/`CTTypesetterGetTypeID`/`CTFramesetterGetTypeID`/
+    `CTParagraphStyleGetTypeID` 返回非零常量。
+- `swift/AppKit/AppKitSurfaceP28.swift`：`NSImage.tiffRepresentation`
+  （`cgImage` 的 RGBA 像素 → `NSBitmapImageRep` → TIFF）+
+  `tiffRepresentation(using:factor:)` 转发。
+- 门禁：`tests/modern/coretext` 新增 `typesetter=n=5 glyphs=5 w=82`、
+  `run=count=5 g0=true pos=true adv=true tw=82 asc=29 range=5`、
+  `caret=idx=true count=6`、`typeids=true`；`tests/modern/imaging` 新增
+  `nsimg=tiff=true rt=1 4x4` → 两门禁各 3 次 PASS。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

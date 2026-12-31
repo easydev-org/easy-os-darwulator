@@ -10355,8 +10355,13 @@ public extension NSImage {
     public class var stopProgressFreestandingTemplateName: String { fatalError() }
     public class var stopProgressTemplateName: String { fatalError() }
     public var symbolConfiguration: NSImage.SymbolConfiguration { get { fatalError() } }
-    public var tiffRepresentation: Data? { get { fatalError() } }
-    public func tiffRepresentation(using comp: NSBitmapImageRep.TIFFCompression, factor: Float) -> Data? { fatalError() }
+    public var tiffRepresentation: Data? {
+        guard let cg = cgImage, cg.width > 0, cg.height > 0 else { return nil }
+        let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: cg.width, pixelsHigh: cg.height, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: "NSCalibratedRGBColorSpace", bytesPerRow: cg.width * 4, bitsPerPixel: 32)
+        rep.bitmapData = Data(cg.pixels)
+        return rep.tiffRepresentation
+    }
+    public func tiffRepresentation(using comp: NSBitmapImageRep.TIFFCompression, factor: Float) -> Data? { return tiffRepresentation }
     public class var touchBarAddDetailTemplateName: String { fatalError() }
     public class var touchBarAddTemplateName: String { fatalError() }
     public class var touchBarAlarmTemplateName: String { fatalError() }

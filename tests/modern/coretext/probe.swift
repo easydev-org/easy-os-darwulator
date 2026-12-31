@@ -103,6 +103,28 @@ struct CoreTextProbe {
         let ts = CTFramesetterGetTypesetter(fs)
         let fs2 = CTFramesetterCreateWithTypesetter(ts)
         print("frameinfo=path=\(Int(fpath.boundingBoxOfPath.width))x\(Int(fpath.boundingBoxOfPath.height)) len=\(fr.length) lines=\(frame.lines.count) typesetter=\(fs2.attributedString.length == attr.length) ver=\(CTGetCoreTextVersion() > 0)")
+        // ---- P2.1: CTRun / CTTypesetter / caret / type IDs ----
+        let attr2 = NSAttributedString(string: "one two three four five six seven")
+        let fs3 = CTFramesetterCreateWithAttributedString(attr2, font: f)
+        let ts3 = CTFramesetterGetTypesetter(fs3)
+        let n3 = CTTypesetterSuggestLineBreak(ts3, 0, 100)
+        let line3 = CTTypesetterCreateLine(ts3, CFRange(location: 0, length: n3))
+        let run0 = line3.runs[0]
+        var gs3: [CGGlyph] = Array(repeating: 0, count: run0.glyphCount)
+        gs3.withUnsafeMutableBufferPointer { p in CTRunGetGlyphs(run0, CFRange(location: 0, length: run0.glyphCount), p.baseAddress!) }
+        var pos3 = [CGPoint](repeating: .zero, count: run0.glyphCount)
+        pos3.withUnsafeMutableBufferPointer { p in CTRunGetPositions(run0, CFRange(location: 0, length: run0.glyphCount), p.baseAddress!) }
+        var adv3 = [CGSize](repeating: .zero, count: run0.glyphCount)
+        adv3.withUnsafeMutableBufferPointer { p in CTRunGetAdvances(run0, CFRange(location: 0, length: run0.glyphCount), p.baseAddress!) }
+        var asc3: CGFloat = 0, desc3: CGFloat = 0, lead3: CGFloat = 0
+        let tw3 = CTRunGetTypographicBounds(run0, CFRange(location: 0, length: run0.glyphCount), &asc3, &desc3, &lead3)
+        print("typesetter=n=\(n3) glyphs=\(line3.glyphCount) w=\(Int(line3.width()))")
+        print("run=count=\(CTRunGetGlyphCount(run0)) g0=\(gs3[0] != 0) pos=\(pos3[1].x > 0) adv=\(adv3[0].width > 0) tw=\(Int(tw3)) asc=\(Int(asc3)) range=\(CTRunGetStringRange(run0).length)")
+        let idx3 = CTLineGetStringIndexForPosition(line3, CGPoint(x: line3.width() / 2, y: 0))
+        var caret = 0
+        CTLineEnumerateCaretOffsets(line3) { _, _, _, stop in caret += 1; if caret > 100 { stop.pointee = true } }
+        print("caret=idx=\(idx3 > 0) count=\(caret)")
+        print("typeids=\(CTFrameGetTypeID() != 0 && CTLineGetTypeID() != 0 && CTRunGetTypeID() != 0 && CTTypesetterGetTypeID() != 0)")
         print("CORETEXT_PROBE_DONE")
     }
 }

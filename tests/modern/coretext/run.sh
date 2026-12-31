@@ -22,6 +22,10 @@ lineinfo=range=0,11 off6=true pen=108
 trunc=w=93 end=Hell… mid=H...d
 justify=w=400 bounds=true
 frameinfo=path=200x300 len=44 lines=5 typesetter=true ver=true
+typesetter=n=5 glyphs=5 w=82
+run=count=5 g0=true pos=true adv=true tw=82 asc=29 range=5
+caret=idx=true count=6
+typeids=true
 CORETEXT_PROBE_DONE
 EXP
 )"

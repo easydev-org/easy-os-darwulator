@@ -16,6 +16,7 @@ raw=w=2 h=2 px=0,255,0,255
 ct=glyphs=5 width=81 asc=29 ink=true bbox=true
 ctframe=lines=true origins=7 ink=true
 rep=tiff=true magic=1 rt=1 2x2 g=255 png=true jpeg=1 rgb=true
+nsimg=tiff=true rt=1 4x4
 IMAGING_PROBE_DONE
 EXP
 )"

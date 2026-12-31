@@ -118,55 +118,25 @@ public func CTFontManagerUnregisterFontURLs(_ fontURLs: CFArray, _ scope: CTFont
 public func CTFontManagerUnregisterFontsForURL(_ fontURL: CFURL, _ scope: CTFontManagerScope, _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?) -> Bool { fatalError() }
 public func CTFontManagerUnregisterFontsForURLs(_ fontURLs: CFArray, _ scope: CTFontManagerScope, _ errors: UnsafeMutablePointer<Unmanaged<CFArray>?>?) -> Bool { fatalError() }
 public func CTFontManagerUnregisterGraphicsFont(_ font: CGFont, _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?) -> Bool { fatalError() }
-public func CTFrameGetFrameAttributes(_ frame: CTFrame) -> CFDictionary? { fatalError() }
-public func CTFrameGetTypeID() -> CFTypeID { fatalError() }
-public func CTFramesetterGetTypeID() -> CFTypeID { fatalError() }
 public func CTGlyphInfoCreateWithCharacterIdentifier(_ cid: CGFontIndex, _ collection: CTCharacterCollection, _ baseString: CFString) -> CTGlyphInfo? { fatalError() }
 public func CTGlyphInfoCreateWithGlyph(_ glyph: CGGlyph, _ font: CTFont, _ baseString: CFString) -> CTGlyphInfo? { fatalError() }
 public func CTGlyphInfoCreateWithGlyphName(_ glyphName: CFString, _ font: CTFont, _ baseString: CFString) -> CTGlyphInfo? { fatalError() }
 public func CTGlyphInfoGetCharacterIdentifier(_ glyphInfo: CTGlyphInfo) -> CGFontIndex { fatalError() }
 public func CTGlyphInfoGetGlyphName(_ glyphInfo: CTGlyphInfo) -> CFString? { fatalError() }
 public func CTGlyphInfoGetTypeID() -> CFTypeID { fatalError() }
-public func CTLineEnumerateCaretOffsets(_ line: CTLine, _ block: @escaping (Double, CFIndex, Bool, UnsafeMutablePointer<Bool>) -> Void) { fatalError() }
-public func CTLineGetStringIndexForPosition(_ line: CTLine, _ position: CGPoint) -> CFIndex { fatalError() }
-public func CTLineGetTypeID() -> CFTypeID { fatalError() }
-public func CTParagraphStyleGetTypeID() -> CFTypeID { fatalError() }
 public func CTRubyAnnotationCreate(_ alignment: CTRubyAlignment, _ overhang: CTRubyOverhang, _ sizeFactor: CGFloat, _ text: UnsafeMutablePointer<Unmanaged<CFString>?>) -> CTRubyAnnotation { fatalError() }
 public func CTRubyAnnotationCreateWithAttributes(_ alignment: CTRubyAlignment, _ overhang: CTRubyOverhang, _ position: CTRubyPosition, _ string: CFString, _ attributes: CFDictionary) -> CTRubyAnnotation { fatalError() }
 public func CTRubyAnnotationGetTextForPosition(_ rubyAnnotation: CTRubyAnnotation, _ position: CTRubyPosition) -> CFString? { fatalError() }
 public func CTRubyAnnotationGetTypeID() -> CFTypeID { fatalError() }
 public func CTRunDelegateGetRefCon(_ runDelegate: CTRunDelegate) -> UnsafeMutableRawPointer { fatalError() }
 public func CTRunDelegateGetTypeID() -> CFTypeID { fatalError() }
-public func CTRunDraw(_ run: CTRun, _ context: CGContext, _ range: CFRange) { fatalError() }
-public func CTRunGetAdvances(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGSize>) { fatalError() }
-public func CTRunGetAdvancesPtr(_ run: CTRun) -> UnsafePointer<CGSize>? { fatalError() }
-public func CTRunGetAttributes(_ run: CTRun) -> CFDictionary { fatalError() }
 public func CTRunGetBaseAdvancesAndOrigins(_ runRef: CTRun, _ range: CFRange, _ advancesBuffer: UnsafeMutablePointer<CGSize>?, _ originsBuffer: UnsafeMutablePointer<CGPoint>?) { fatalError() }
-public func CTRunGetGlyphCount(_ run: CTRun) -> CFIndex { fatalError() }
-public func CTRunGetGlyphs(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGGlyph>) { fatalError() }
-public func CTRunGetGlyphsPtr(_ run: CTRun) -> UnsafePointer<CGGlyph>? { fatalError() }
 public func CTRunGetImageBounds(_ run: CTRun, _ context: CGContext?, _ range: CFRange) -> CGRect { fatalError() }
-public func CTRunGetPositions(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGPoint>) { fatalError() }
-public func CTRunGetPositionsPtr(_ run: CTRun) -> UnsafePointer<CGPoint>? { fatalError() }
-public func CTRunGetStatus(_ run: CTRun) -> CTRunStatus { fatalError() }
-public func CTRunGetStringIndices(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CFIndex>) { fatalError() }
-public func CTRunGetStringIndicesPtr(_ run: CTRun) -> UnsafePointer<CFIndex>? { fatalError() }
-public func CTRunGetStringRange(_ run: CTRun) -> CFRange { fatalError() }
-public func CTRunGetTextMatrix(_ run: CTRun) -> CGAffineTransform { fatalError() }
-public func CTRunGetTypeID() -> CFTypeID { fatalError() }
-public func CTRunGetTypographicBounds(_ run: CTRun, _ range: CFRange, _ ascent: UnsafeMutablePointer<CGFloat>?, _ descent: UnsafeMutablePointer<CGFloat>?, _ leading: UnsafeMutablePointer<CGFloat>?) -> Double { fatalError() }
 public func CTTextTabCreate(_ alignment: CTTextAlignment, _ location: Double, _ options: CFDictionary?) -> CTTextTab { fatalError() }
 public func CTTextTabGetOptions(_ tab: CTTextTab) -> CFDictionary? { fatalError() }
 public func CTTextTabGetTypeID() -> CFTypeID { fatalError() }
-public func CTTypesetterCreateLine(_ typesetter: CTTypesetter, _ stringRange: CFRange) -> CTLine { fatalError() }
-public func CTTypesetterCreateLineWithOffset(_ typesetter: CTTypesetter, _ stringRange: CFRange, _ offset: Double) -> CTLine { fatalError() }
 public func CTTypesetterCreateWithAttributedString(_ string: CFAttributedString) -> CTTypesetter { fatalError() }
 public func CTTypesetterCreateWithAttributedStringAndOptions(_ string: CFAttributedString, _ options: CFDictionary?) -> CTTypesetter? { fatalError() }
-public func CTTypesetterGetTypeID() -> CFTypeID { fatalError() }
-public func CTTypesetterSuggestClusterBreak(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double) -> CFIndex { fatalError() }
-public func CTTypesetterSuggestClusterBreakWithOffset(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double, _ offset: Double) -> CFIndex { fatalError() }
-public func CTTypesetterSuggestLineBreak(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double) -> CFIndex { fatalError() }
-public func CTTypesetterSuggestLineBreakWithOffset(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double, _ offset: Double) -> CFIndex { fatalError() }
 public var cmapFontTableTag: Int { fatalError() }
 public var descriptorFontTableTag: Int { fatalError() }
 public var featureFontTableTag: Int { fatalError() }

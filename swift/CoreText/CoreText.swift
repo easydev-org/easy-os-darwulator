@@ -923,3 +923,110 @@ public func CTFramesetterGetTypesetter(_ framesetter: CTFramesetter) -> CTTypese
     return CTTypesetter(attributedString: framesetter.attributedString, font: framesetter.font, width: 0)
 }
 public func CTGetCoreTextVersion() -> UInt32 { return 0x000A0000 }
+
+
+// ---- P2.1: CTRun / CTTypesetter / CTLine caret surface ----------------------
+
+public func CTFrameGetFrameAttributes(_ frame: CTFrame) -> CFDictionary? { return nil }
+public func CTFrameGetTypeID() -> CFTypeID { return 0x43544672 }
+public func CTFramesetterGetTypeID() -> CFTypeID { return 0x43544673 }
+public func CTLineGetTypeID() -> CFTypeID { return 0x43544C6E }
+public func CTRunGetTypeID() -> CFTypeID { return 0x4354526E }
+public func CTTypesetterGetTypeID() -> CFTypeID { return 0x43545473 }
+public func CTParagraphStyleGetTypeID() -> CFTypeID { return 0x43545053 }
+
+public func CTLineGetStringIndexForPosition(_ line: CTLine, _ position: CGPoint) -> CFIndex {
+    return CFIndex(line.stringIndex(forPosition: position))
+}
+public func CTLineEnumerateCaretOffsets(_ line: CTLine, _ block: @escaping (Double, CFIndex, Bool, UnsafeMutablePointer<Bool>) -> Void) {
+    var x: CGFloat = 0
+    var stop = false
+    for r in line.runs {
+        for (i, _) in r.glyphs.enumerated() {
+            let idx = i < r.stringIndices.count ? r.stringIndices[i] : 0
+            block(Double(x), CFIndex(idx), false, &stop)
+            if stop { return }
+            x += r.advances[i].width
+        }
+    }
+    block(Double(x), CFIndex(line.string.count), true, &stop)
+}
+
+public func CTRunGetGlyphCount(_ run: CTRun) -> CFIndex { return CFIndex(run.glyphs.count) }
+public func CTRunGetGlyphs(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGGlyph>) {
+    let start = max(0, range.location), n = min(range.length, run.glyphs.count - start)
+    if n <= 0 { return }
+    for i in 0..<n { buffer[i] = run.glyphs[start + i] }
+}
+public func CTRunGetPositions(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGPoint>) {
+    let start = max(0, range.location), n = min(range.length, run.positions.count - start)
+    if n <= 0 { return }
+    for i in 0..<n { buffer[i] = run.positions[start + i] }
+}
+public func CTRunGetAdvances(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CGSize>) {
+    let start = max(0, range.location), n = min(range.length, run.advances.count - start)
+    if n <= 0 { return }
+    for i in 0..<n { buffer[i] = run.advances[start + i] }
+}
+public func CTRunGetStringIndices(_ run: CTRun, _ range: CFRange, _ buffer: UnsafeMutablePointer<CFIndex>) {
+    let start = max(0, range.location), n = min(range.length, run.stringIndices.count - start)
+    if n <= 0 { return }
+    for i in 0..<n { buffer[i] = CFIndex(run.stringIndices[start + i]) }
+}
+// The *Ptr accessors return NULL: the run stores Swift arrays, so a pointer
+// into a temporary copy would dangle.  Callers must use the range-copy
+// variants (CTRunGetGlyphs/Positions/Advances/StringIndices).
+public func CTRunGetGlyphsPtr(_ run: CTRun) -> UnsafePointer<CGGlyph>? { return nil }
+public func CTRunGetPositionsPtr(_ run: CTRun) -> UnsafePointer<CGPoint>? { return nil }
+public func CTRunGetAdvancesPtr(_ run: CTRun) -> UnsafePointer<CGSize>? { return nil }
+public func CTRunGetStringIndicesPtr(_ run: CTRun) -> UnsafePointer<CFIndex>? { return nil }
+public func CTRunGetStringRange(_ run: CTRun) -> CFRange {
+    return CFRange(location: run.stringIndices.first ?? 0, length: run.glyphs.count)
+}
+public func CTRunGetAttributes(_ run: CTRun) -> CFDictionary { return run.attributes as CFDictionary }
+public func CTRunGetStatus(_ run: CTRun) -> CTRunStatus { return [] }
+public func CTRunGetTextMatrix(_ run: CTRun) -> CGAffineTransform { return CGAffineTransform.identity }
+public func CTRunGetTypographicBounds(_ run: CTRun, _ range: CFRange, _ ascent: UnsafeMutablePointer<CGFloat>?, _ descent: UnsafeMutablePointer<CGFloat>?, _ leading: UnsafeMutablePointer<CGFloat>?) -> Double {
+    ascent?.pointee = run.font.ascent
+    descent?.pointee = run.font.descent
+    leading?.pointee = run.font.leading
+    return Double(run.width())
+}
+public func CTRunDraw(_ run: CTRun, _ context: CGContext, _ range: CFRange) {
+    let line = CTLine(runs: [run], string: run.text, ascent: run.font.ascent, descent: run.font.descent, leading: run.font.leading, width: run.width())
+    CTLineDraw(line, in: context, at: CGPoint(x: 0, y: 0))
+}
+
+public func CTTypesetterCreateLine(_ typesetter: CTTypesetter, _ stringRange: CFRange) -> CTLine {
+    let s = typesetter.attributedString.string
+    let start = max(0, min(stringRange.location, s.count))
+    let len = max(0, min(stringRange.length, s.count - start))
+    let sub = String(Array(s)[start..<(start + len)])
+    return CTLineCreateWithString(sub, typesetter.font)
+}
+public func CTTypesetterCreateLineWithOffset(_ typesetter: CTTypesetter, _ stringRange: CFRange, _ offset: Double) -> CTLine {
+    return CTTypesetterCreateLine(typesetter, stringRange)
+}
+public func CTTypesetterSuggestLineBreak(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double) -> CFIndex {
+    let s = typesetter.attributedString.string
+    let start = max(0, min(Int(startIndex), s.count))
+    let rest = String(Array(s)[start...])
+    if rest.isEmpty { return 0 }
+    var w: CGFloat = 0
+    var n = 0
+    for ch in rest {
+        let a = typesetter.font.advance(forText: String(ch))
+        if w + a > CGFloat(width) && n > 0 { break }
+        w += a; n += 1
+    }
+    return CFIndex(n)
+}
+public func CTTypesetterSuggestLineBreakWithOffset(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double, _ offset: Double) -> CFIndex {
+    return CTTypesetterSuggestLineBreak(typesetter, startIndex, width)
+}
+public func CTTypesetterSuggestClusterBreak(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double) -> CFIndex {
+    return CTTypesetterSuggestLineBreak(typesetter, startIndex, width)
+}
+public func CTTypesetterSuggestClusterBreakWithOffset(_ typesetter: CTTypesetter, _ startIndex: CFIndex, _ width: Double, _ offset: Double) -> CFIndex {
+    return CTTypesetterSuggestLineBreak(typesetter, startIndex, width)
+}
