@@ -831,3 +831,29 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - 回归：run_all 105/105、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）；modern/net 3 次、
   modern/crypto 稳定 PASS。
+
+## P2.2 SwiftUI：accessibilityElement / popoverCore / help 修饰符（第二切片）
+
+- `swift/SwiftUI/SwiftUIV2.swift`：
+  - `accessibilityElement(children:)` 原来直接 `return self`，改为返回
+    `_ModifiedView(self, _Mod(name: "accessibilityElement", args: ["children": ...]))`。
+  - 新增 `popoverCore(isPresented:attachmentAnchor:arrowEdges:content:)`
+    （SwiftUI 内部命名，`popover` 的上游）返回 `_PopoverCoreView`（与
+    `_PopoverView` 同构的 `_SwiftUIViewNode`，节点 kind `Modified`、
+    `_Mod(name:"popoverCore", isPresented:, popoverBuilder:)`）。
+- `swift/SwiftUI/SwiftUI.swift`：
+  - `_RenderStats` 新增 `popoverCoreCalls`、`accessibilityElements`。
+  - `_draw` 的 modifier 分支新增：`accessibilityElement` →
+    `stats.accessibilityElements += 1` 并绘制子内容；`popoverCore` →
+    `stats.popoverCoreCalls += 1`，若 `isPresented()` 则 `stats.popovers += 1`、
+    画白色圆角浮层卡片并 `_draw` popover 内容到卡片内。`help` 原有分支保留
+    （`stats.helpTexts`）。
+- 门禁：`tests/modern/swiftui/probe.swift` + `run.sh` 新增
+  `mods=help=true element=true popover=true popText=true` →
+  `MODERN_SWIFTUI_PASS`（3 次）；p19/p273/run2/tier2 等原有 SwiftUI 门禁不变。
+- **重建纪律**：改 SwiftUI 后 `swift/build_ui.sh` 会顺带重建 CoreGraphics 等，
+  需要把 SwiftUI/CoreGraphics 的 dylib 同步到所有 `tests/*`，其它无关模块的
+  dylib 用 `git checkout` 还原；`tests/modern/swiftui/probe.macho` 需用
+  `tests/modern/build_swift.sh` 重编（否则新 `_RenderStats` 符号缺失）。
+- 回归：run_all 105/105、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

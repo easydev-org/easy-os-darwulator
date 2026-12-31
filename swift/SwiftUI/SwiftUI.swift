@@ -4385,6 +4385,8 @@ public struct _RenderStats {
     public var searchText = ""
     public var safeAreaInsets = 0
     public var popovers = 0
+    public var popoverCoreCalls = 0
+    public var accessibilityElements = 0
     public var accessibilityLabels: [String] = []
     public var shortcuts: [String] = []
     public var truncationModes: [String] = []
@@ -6677,6 +6679,24 @@ public final class _SwiftUIRenderer {
             if !m.helpText.isEmpty { stats.helpTexts.append(m.helpText) }
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "accessibilityElement":
+            stats.accessibilityElements += 1
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            return
+        case "popoverCore":
+            stats.popoverCoreCalls += 1
+            n.childRects = [rect]
+            _draw(child, rect: rect, env: env, ctx: ctx)
+            if let pres = n.isPresented, pres(), let b = m.popoverBuilder {
+                stats.popovers += 1
+                let p = b()
+                let pr = CGRect(x: rect.midX - 80, y: rect.maxY + 4, width: 160, height: 80)
+                ctx.setFillColor(CGColor(red: 1, green: 1, blue: 1, alpha: 1))
+                ctx.fillRoundedRect(pr, cornerRadius: 8)
+                _draw(p, rect: pr.insetBy(dx: 8, dy: 8), env: env, ctx: ctx)
+            }
             return
         case "symbolEffect":
             stats.symbolEffects.append(m.args["effect"] ?? "effect")

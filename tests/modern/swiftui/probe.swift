@@ -125,6 +125,25 @@ struct SwiftUIProbe {
         let host = ObsHost()
         let ctx2 = or.renderUntilStable(host, actions: [{ _dwLastObsModel?.count += 1 }])
         print("observable=tracked=\(or.stats.observationTracked) rerenders=\(or.stats.rerenders) text=\(or.stats.texts.joined(separator: ",")) ctx=\(ctx.ops.count > 0) count=\(_dwLastObsModel?.count ?? -1) ctx2=\(ctx2.ops.count > 0) before=\(before.count)")
+        // ---- P2.2: modifiers help / accessibilityElement / popoverCore ----
+        struct ModProbe: View {
+            @State var show = true
+            var body: some View {
+                VStack {
+                    Text("host").help("tooltip-text").accessibilityElement(children: 1)
+                    Text("anchor").popoverCore(isPresented: $show, attachmentAnchor: 0, arrowEdges: 0) {
+                        Text("pop-content")
+                    }
+                }
+            }
+        }
+        let mr = _SwiftUIRenderer(width: 240, height: 160)
+        let _ = mr.render(ModProbe())
+        let helpOK = mr.stats.helpTexts.contains("tooltip-text")
+        let elemOK = mr.stats.accessibilityElements >= 1
+        let popOK = mr.stats.popoverCoreCalls >= 1 && mr.stats.popovers >= 1
+        let popText = mr.stats.texts.contains("pop-content")
+        print("mods=help=\(helpOK) element=\(elemOK) popover=\(popOK) popText=\(popText)")
         print("SWIFTUI_PROBE_DONE")
     }
 }

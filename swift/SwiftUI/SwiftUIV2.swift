@@ -450,7 +450,12 @@ extension View {
     public func accessibilityHint(_ hint: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(hint: hint)) }
     public func accessibilityValue(_ value: String) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(value: value)) }
     @_disfavoredOverload public func accessibilityHidden(_ hidden: Bool = true) -> ModifiedContent<Self, AccessibilityAttachmentModifier> { return modifier(AccessibilityAttachmentModifier(isHidden: hidden)) }
-    public func accessibilityElement(children: Int = 0) -> some View { return self }
+    public func accessibilityElement(children: Int = 0) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityElement", args: ["children": "\(children)"])) }
+    /// `popoverCore` (SwiftUI's internal spelling that `popover` forwards to):
+    /// records the call and presents the popover content when `isPresented`.
+    public func popoverCore<Content: View>(isPresented: Binding<Bool>, attachmentAnchor: Int = 0, arrowEdges: Int = 0, @ViewBuilder content: @escaping () -> Content) -> some View {
+        return _PopoverCoreView(content: self, isPresented: isPresented, popoverContent: content, arrowEdges: arrowEdges)
+    }
     @_disfavoredOverload public func accessibilityAddTraits(_ traits: Int) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityAddTraits", args: ["traits": "\(traits)"])) }
     @_disfavoredOverload public func accessibilityAction(named name: String, _ handler: @escaping () -> Void) -> some View { return _ModifiedView(self, _Mod(name: "accessibilityAction", args: ["named": name])) }
     public func preferredColorScheme(_ scheme: ColorScheme?) -> some View {
@@ -558,6 +563,21 @@ public struct _PopoverView<Content: View, PopoverContent: View>: View, _SwiftUIV
     func _makeNode() -> _VNode {
         let n = _VNode(kind: "Modified", props: ["mod": "popover"])
         n.mod = _Mod(name: "popover", args: ["presented": isPresented.wrappedValue ? "1" : "0"], isPresented: { isPresented.wrappedValue }, popoverBuilder: { _renderAny(self.popoverContent()) })
+        n.isPresented = { self.isPresented.wrappedValue }
+        n.add(_renderAny(content))
+        return n
+    }
+}
+
+public struct _PopoverCoreView<Content: View, PopoverContent: View>: View, _SwiftUIViewNode {
+    let content: Content
+    let isPresented: Binding<Bool>
+    let popoverContent: () -> PopoverContent
+    let arrowEdges: Int
+    public var body: Never { fatalError() }
+    func _makeNode() -> _VNode {
+        let n = _VNode(kind: "Modified", props: ["mod": "popoverCore"])
+        n.mod = _Mod(name: "popoverCore", args: ["presented": isPresented.wrappedValue ? "1" : "0", "arrowEdges": "\(arrowEdges)"], isPresented: { isPresented.wrappedValue }, popoverBuilder: { _renderAny(self.popoverContent()) })
         n.isPresented = { self.isPresented.wrappedValue }
         n.add(_renderAny(content))
         return n

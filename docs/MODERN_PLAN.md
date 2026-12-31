@@ -302,6 +302,14 @@ client `swiftui_surface.swift` 100% symbol resolution.
   `withObservationTracking` so mutating an `@Observable` property read during
   body evaluation sets `observationInvalidated` → `rerenders` increments and
   the view is re-rendered with the new state.
+- **Additional modifiers (P2.2 slice 2)**: `accessibilityElement(children:)` now
+  returns a real modifier node (was `return self`), recorded in
+  `stats.accessibilityElements`; new `popoverCore(isPresented:attachmentAnchor:
+  arrowEdges:content:)` (SwiftUI's internal spelling) builds a `_PopoverCoreView`
+  whose node is handled by `_draw`: `stats.popoverCoreCalls += 1`, and when
+  presented draws the popover card + content (`stats.popovers += 1`, texts
+  include the popover content).  `help(_:)` already records `stats.helpTexts`.
+  Probe: `mods=help=true element=true popover=true popText=true`.
 - New probe lines: `repr=made=1 updated=1 view=Native cls=NSTextField calls=1`,
   `reprwin=title=RepWin hosted=true kinds=WindowGroup`,
   `observable=tracked=true rerenders=1 text=c=1,inc ctx=true count=1 ctx2=true

@@ -17,6 +17,7 @@ repr=made=1 updated=1 view=Native cls=NSTextField calls=1
 reprwin=title=RepWin hosted=true kinds=WindowGroup
 scenes=kinds=Tuple+WindowGroup+Settings+MenuBarExtra titles=Main,,Tray
 observable=tracked=true rerenders=1 text=c=1,inc ctx=true count=1 ctx2=true before=2
+mods=help=true element=true popover=true popText=true
 SWIFTUI_PROBE_DONE
 EXP
 )"
