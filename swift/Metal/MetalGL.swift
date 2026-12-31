@@ -1,0 +1,236 @@
+@_exported import Foundation
+@_exported import CoreGraphics
+@_exported import QuartzCore
+@_exported import AppKit
+
+// =====================================================================
+// P2.3 — real OpenGL ES 3 (Mesa llvmpipe) backend for Metal
+//
+// `MetalGL.c` opens a surfaceless EGL/GLES3 context at runtime and renders a
+// triangle batch with arbitrary GLSL ES 3.00 shaders, named uniforms, vertex
+// attributes, an optional RGBA8 texture and an optional depth buffer into an
+// FBO, reading the pixels back (top-left origin).  The Swift wrappers below
+// expose it to Metal callers:
+//   - `dwGLInit()/dwGLRenderer()/dwGLVersion()`: context info
+//   - `dwGLRender3D(...)`: one draw → RGBA8 pixels
+//   - `MTLDevice.renderGL3D(...)` and `MTLTexture.replaceWithGLRender(...)`:
+//     convenience wrappers that write the pixels into an MTLTexture
+//   - `MTLPipelineGL`: MSL vertex/fragment shader text → GLSL ES 3.00
+//
+// The 2D software renderer (`_rasterTriangle` / MSL interpreter) stays the
+// default; the GL backend is opt-in for real 3D (matrices, depth, shaders).
+// =====================================================================
+
+public struct _DWGLUniform {
+    public var name: String
+    public var type: Int        // 0 mat4, 1 vec4, 2 vec3, 3 float, 4 int
+    public var data: [Float]
+    public init(name: String, type: Int, data: [Float]) { self.name = name; self.type = type; self.data = data }
+    public static func mat4(_ name: String, _ m: [Float]) -> _DWGLUniform { return _DWGLUniform(name: name, type: 0, data: m) }
+    public static func vec4(_ name: String, _ x: Float, _ y: Float, _ z: Float, _ w: Float) -> _DWGLUniform { return _DWGLUniform(name: name, type: 1, data: [x, y, z, w]) }
+    public static func vec3(_ name: String, _ x: Float, _ y: Float, _ z: Float) -> _DWGLUniform { return _DWGLUniform(name: name, type: 2, data: [x, y, z]) }
+    public static func float(_ name: String, _ v: Float) -> _DWGLUniform { return _DWGLUniform(name: name, type: 3, data: [v]) }
+}
+
+public struct _DWGLAttrib {
+    public var size: Int
+    public var offsetBytes: Int
+    public init(size: Int, offsetBytes: Int) { self.size = size; self.offsetBytes = offsetBytes }
+}
+
+public struct _DWGLResult {
+    public var ok: Bool
+    public var pixels: [UInt8]
+    public var error: String
+    public init(ok: Bool, pixels: [UInt8], error: String) { self.ok = ok; self.pixels = pixels; self.error = error }
+}
+
+@_silgen_name("dw_gl_available")
+public func _dwGLAvailable() -> Int32
+@_silgen_name("dw_gl_renderer")
+public func _dwGLRendererRaw() -> UnsafePointer<CChar>?
+@_silgen_name("dw_gl_version")
+public func _dwGLVersionRaw() -> UnsafePointer<CChar>?
+@_silgen_name("dw_gl_last_error")
+public func _dwGLLastErrorRaw() -> UnsafePointer<CChar>?
+
+/// Initialize the real GLES3 backend; returns true when Mesa/EGL is usable.
+public func dwGLInit() -> Bool { return _dwGLAvailable() != 0 }
+public func dwGLRenderer() -> String { return _dwGLRendererRaw().map { String(cString: $0) } ?? "" }
+public func dwGLVersion() -> String { return _dwGLVersionRaw().map { String(cString: $0) } ?? "" }
+public func dwGLLastError() -> String { return _dwGLLastErrorRaw().map { String(cString: $0) } ?? "" }
+
+// C ABI mirror of DWGLUniform / DWGLAttrib in MetalGL.c
+private struct _CDWGLUniform {
+    var name: UnsafePointer<CChar>?
+    var type: Int32
+    var data: UnsafePointer<Float>?
+}
+private struct _CDWGLAttrib {
+    var size: Int32
+    var offsetBytes: Int32
+}
+@_silgen_name("dw_gl_draw3d")
+private func _dwGLDraw3D(_ w: Int32, _ h: Int32,
+                         _ vs: UnsafePointer<CChar>?, _ fs: UnsafePointer<CChar>?,
+                         _ verts: UnsafePointer<Float>?, _ nverts: Int32, _ strideFloats: Int32,
+                         _ attribs: UnsafePointer<_CDWGLAttrib>?, _ nattribs: Int32,
+                         _ uniforms: UnsafePointer<_CDWGLUniform>?, _ nuniforms: Int32,
+                         _ texRGBA: UnsafePointer<UInt8>?, _ texW: Int32, _ texH: Int32,
+                         _ useDepth: Int32, _ outRGBA: UnsafeMutablePointer<UInt8>?) -> Int32
+
+/// Draw one triangle batch through real GLES3 (Mesa llvmpipe) into an RGBA8
+/// image (top-left origin).
+public func dwGLRender3D(width: Int, height: Int,
+                         vertexShader vs: String, fragmentShader fs: String,
+                         vertices: [Float], nverts: Int, strideFloats: Int,
+                         attribs: [_DWGLAttrib], uniforms: [_DWGLUniform] = [],
+                         texture: [UInt8]? = nil, texW: Int = 0, texH: Int = 0,
+                         useDepth: Bool = false) -> _DWGLResult {
+    if !dwGLInit() { return _DWGLResult(ok: false, pixels: [], error: dwGLLastError()) }
+    var out = [UInt8](repeating: 0, count: width * height * 4)
+    var ca: [_CDWGLAttrib] = attribs.map { _CDWGLAttrib(size: Int32($0.size), offsetBytes: Int32($0.offsetBytes)) }
+    final class NameBox { var ptrs: [UnsafeMutablePointer<CChar>] = []; deinit { for p in ptrs { p.deallocate() } } }
+    let nameBox = NameBox()
+    for u in uniforms {
+        let n = u.name.utf8CString
+        let p = UnsafeMutablePointer<CChar>.allocate(capacity: n.count)
+        for (i, b) in n.enumerated() { p[i] = CChar(b) }
+        nameBox.ptrs.append(p)
+    }
+    let names: [UnsafeMutablePointer<CChar>] = nameBox.ptrs
+    let datas: [[Float]] = uniforms.map { u in
+        var d = u.data
+        if d.count < 16 { d += [Float](repeating: 0, count: 16 - d.count) }
+        return d
+    }
+    var cUniforms: [_CDWGLUniform] = []
+    for (i, u) in uniforms.enumerated() {
+        cUniforms.append(_CDWGLUniform(name: UnsafePointer(names[i]), type: Int32(u.type), data: nil))
+    }
+    // Keep uniform data alive via a class box; pointer table is filled before the call.
+    final class DataBox { var arrays: [[Float]]; init(_ a: [[Float]]) { arrays = a } }
+    let box = DataBox(datas)
+    // Recursive closure keeps each array pinned in turn.
+    func callWith(_ idx: Int, _ ptrs: inout [UnsafePointer<Float>?], _ vsp: UnsafePointer<CChar>?, _ fsp: UnsafePointer<CChar>?, _ vbase: UnsafePointer<Float>?) -> Int32 {
+        if idx == box.arrays.count {
+            for i in 0..<cUniforms.count { cUniforms[i].data = ptrs[i] }
+            return ca.withUnsafeBufferPointer { cap in
+                    cUniforms.withUnsafeBufferPointer { cup in
+                        let ap: UnsafePointer<_CDWGLAttrib>? = cap.isEmpty ? nil : cap.baseAddress
+                        let up: UnsafePointer<_CDWGLUniform>? = cup.isEmpty ? nil : cup.baseAddress
+                        if let tex = texture, texW > 0, texH > 0 {
+                            return tex.withUnsafeBufferPointer { tp in
+                                _dwGLDraw3D(Int32(width), Int32(height), vsp, fsp, vbase, Int32(nverts), Int32(strideFloats),
+                                            ap, Int32(ca.count), up, Int32(cUniforms.count),
+                                            tp.baseAddress, Int32(texW), Int32(texH), useDepth ? 1 : 0, &out)
+                            }
+                        }
+                        return _dwGLDraw3D(Int32(width), Int32(height), vsp, fsp, vbase, Int32(nverts), Int32(strideFloats),
+                                           ap, Int32(ca.count), up, Int32(cUniforms.count),
+                                           nil, 0, 0, useDepth ? 1 : 0, &out)
+                    }
+                }
+        }
+        return box.arrays[idx].withUnsafeBufferPointer { bp in
+            ptrs[idx] = bp.baseAddress
+            return callWith(idx + 1, &ptrs, vsp, fsp, vbase)
+        }
+    }
+    let rc: Int32 = vs.withCString { vsp in
+        fs.withCString { fsp in
+            vertices.withUnsafeBufferPointer { vp in
+                var ptrs = [UnsafePointer<Float>?](repeating: nil, count: box.arrays.count)
+                return callWith(0, &ptrs, vsp, fsp, vp.baseAddress)
+            }
+        }
+    }
+    return _DWGLResult(ok: rc == 0, pixels: out, error: rc == 0 ? "" : dwGLLastError())
+}
+
+// ---- MTLDevice / MTLTexture convenience wrappers ---------------------------
+
+extension MTLDevice {
+    /// Render a 3D triangle batch with real GLES3 and return RGBA8 pixels.
+    public func renderGL3D(width: Int, height: Int,
+                           vertexShader vs: String, fragmentShader fs: String,
+                           vertices: [Float], nverts: Int, strideFloats: Int,
+                           attribs: [_DWGLAttrib], uniforms: [_DWGLUniform] = [],
+                           texture: [UInt8]? = nil, texW: Int = 0, texH: Int = 0,
+                           useDepth: Bool = false) -> _DWGLResult {
+        return dwGLRender3D(width: width, height: height, vertexShader: vs, fragmentShader: fs,
+                            vertices: vertices, nverts: nverts, strideFloats: strideFloats,
+                            attribs: attribs, uniforms: uniforms, texture: texture, texW: texW, texH: texH,
+                            useDepth: useDepth)
+    }
+}
+
+extension MTLTexture {
+    /// Fill this texture's pixels from a real GLES3 render of the given size
+    /// (texture size must match width/height).
+    @discardableResult
+    public func replaceWithGLRender(vertexShader vs: String, fragmentShader fs: String,
+                                    vertices: [Float], nverts: Int, strideFloats: Int,
+                                    attribs: [_DWGLAttrib], uniforms: [_DWGLUniform] = [],
+                                    texture: [UInt8]? = nil, texW: Int = 0, texH: Int = 0,
+                                    useDepth: Bool = false) -> Bool {
+        let r = dwGLRender3D(width: width, height: height, vertexShader: vs, fragmentShader: fs,
+                             vertices: vertices, nverts: nverts, strideFloats: strideFloats,
+                             attribs: attribs, uniforms: uniforms, texture: texture, texW: texW, texH: texH,
+                             useDepth: useDepth)
+        if !r.ok { return false }
+        for y in 0..<height {
+            for x in 0..<width {
+                let i = (y * width + x) * 4
+                if i + 3 < r.pixels.count {
+                    setPixel(x: x, y: y, r: r.pixels[i], g: r.pixels[i + 1], b: r.pixels[i + 2], a: r.pixels[i + 3])
+                }
+            }
+        }
+        return true
+    }
+}
+
+// ---- MSL → GLSL ES 3.00 (for simple vertex/fragment shaders) ---------------
+
+public enum _MSLToGLSL {
+    /// Convert a simple MSL function (`vertex|fragment <ret> name(params) { body }`)
+    /// to a GLSL ES 3.00 shader.  Handles `[[stage_in]]` struct attributes
+    /// (`a0`, `a1`, ... in declaration order), `[[position]]`, `float4(...)`,
+    /// swizzles and arithmetic.  Returns nil when the shader uses features the
+    /// converter does not support.
+    public static func convert(kind: String, mslBody: String, attributes: [String] = ["position", "color"], outAttrs: [String] = ["position", "color"]) -> String? {
+        // The MSL function is expected as a full declaration.
+        let chars = Array(mslBody)
+        guard let open = chars.firstIndex(of: "{"), let close = chars.lastIndex(of: "}") else { return nil }
+        let body = String(chars[(open + 1)..<close])
+        var glsl = "#version 300 es\nprecision highp float;\n"
+        var bodyOut = body
+        // Map `in.<member>` (stage_in) to `a<idx>` for vertex, `v_<member>` for fragment.
+        if kind == "vertex" {
+            for (i, a) in attributes.enumerated() {
+                glsl += "in vec4 a\(i);\n"
+                bodyOut = bodyOut.replacingOccurrences(of: "in.\(a)", with: "a\(i)")
+                bodyOut = bodyOut.replacingOccurrences(of: "\(a)", with: "a\(i)")
+            }
+            for a in outAttrs {
+                glsl += "out vec4 v_\(a);\n"
+                bodyOut = bodyOut.replacingOccurrences(of: "o.\(a)", with: "v_\(a)")
+            }
+            glsl += "void main() {\n"
+            bodyOut = bodyOut.replacingOccurrences(of: "return o;", with: "")
+            glsl += bodyOut + "\n}\n"
+            return glsl
+        } else {
+            for a in outAttrs where a != "position" {
+                glsl += "in vec4 v_\(a);\n"
+                bodyOut = bodyOut.replacingOccurrences(of: "in.\(a)", with: "v_\(a)")
+            }
+            glsl += "out vec4 fragColor;\n"
+            bodyOut = bodyOut.replacingOccurrences(of: "return ", with: "fragColor = ")
+            bodyOut = bodyOut.replacingOccurrences(of: ";", with: ";\n")
+            glsl += "void main() {\n" + bodyOut + "\n}\n"
+            return glsl
+        }
+    }
+}

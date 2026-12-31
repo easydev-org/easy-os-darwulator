@@ -449,6 +449,50 @@ Done: Metal→Vulkan translator (`vulkan_shims`, lavapipe), `MTL*` object model,
 dispatch, MSL→SPIR-V minimal, `CALayer` masks/transforms, `CVDisplayLink`.
 **Acceptance**: `tests/metal` + `tests/quartzcore` goldens; screenshot diff.
 
+**Status (done, P2.3 slice — MSL software interpreter + real GLES3 backend)**:
+`tests/modern/metal` now also runs the MSL interpreter and the real GL path
+(`MODERN_METAL_PASS`, 3×):
+- **Software renderer with MSL interpretation** (`swift/Metal/MetalMSL.swift`,
+  new): when the vertex function returns a struct (`vertex VOut v(...)`),
+  `MTLRenderCommandEncoder.drawPrimitives` runs the MSL body — vertex
+  attributes (`[[stage_in]]` struct members read through the vertex
+  descriptor), `constant U& u [[buffer(n)]]` uniforms (layout aligned 4/8/16
+  bytes; `u.field` reads), arithmetic/swizzles/constructors (`float2/3/4`,
+  `min/max/clamp/mix/smoothstep/dot/length/normalize/...`), `if/else`,
+  `discard_fragment()`, texture `t.sample(s, uv)` with sampler address modes
+  (repeat/mirror/clamp/zero), varying interpolation across the triangle,
+  `setVertexBytes`/`setFragmentBytes`/`setFragmentBuffer` real.  The old
+  `vertex float4` + VB-position path is kept unchanged (2D software path).
+  Probe: `swmsl=px=128,128,0,128 uniforms=1` (tint (0,0.5,0,0) + scale 0.5 on
+  red → (0.5,0.5,0,0.5)).
+- **Real OpenGL ES 3.2 backend (Mesa llvmpipe)** (`swift/Metal/MetalGL.c` +
+  `MetalGL.swift`, new; `MetalGL.o` linked into `libMetal.dylib` in
+  `build_ui.sh`): loads `libEGL.so.1` at runtime through `dw_host_dlopen`
+  (with `__EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/50_mesa.json`
+  and `LIBGL_ALWAYS_SOFTWARE=1` so the Mesa software vendor is chosen — the
+  default NVIDIA vendor cannot create a context without a DRM device),
+  `eglGetPlatformDisplay(EGL_PLATFORM_SURFACELESS_MESA)`, GLES3 config +
+  context, compiles arbitrary GLSL ES 3.00 vertex/fragment shaders, binds
+  interleaved attributes (`a0`, `a1`, …), named uniforms (`mat4/vec4/vec3/
+  float/int`), an optional RGBA8 input texture (`uniform sampler2D tex`) and
+  an optional depth renderbuffer (`GL_LESS`), renders to an FBO and reads
+  back RGBA8 (rows flipped to top-left origin).  Swift API:
+  `dwGLInit()/dwGLRenderer()/dwGLVersion()`, `dwGLRender3D(...)`,
+  `MTLDevice.renderGL3D(...)`, `MTLTexture.replaceWithGLRender(...)`,
+  `_DWGLUniform`, `_DWGLAttrib`, `_MSLToGLSL.convert(...)`.  Probe lines:
+  `gl=init=true renderer=true version=true` (llvmpipe / OpenGL ES 3.2),
+  `gl3d=ok=true center=151,183,175,255 corner=0,0,0` (MVP matrix uniform +
+  per-vertex colour), `gldepth=ok=true center=0,255,0` (near quad wins over
+  far quad), `gltex=ok=true center=255,0,0,255`, `glmtl=ok=true
+  px=0,255,0` (render into an MTLTexture).
+- Gotchas: EGL attribute arrays must end with `EGL_NONE` (0x3038) or
+  `eglCreateContext` returns `EGL_BAD_ATTRIBUTE`; uniform `[[buffer(0)]]` and
+  vertex buffer index 0 collide in the software path (`setVertexBytes(0)`
+  overwrites the vertex buffer) — use buffer 1 for uniforms; Swift
+  `String.trimmingCharacters(in:)` trims the *set* of characters from both
+  ends but is unreliable for some inputs here — use a manual trim helper in
+  the MSL parser.
+
 ---
 
 ## P3 — System services / distribution / runtime breadth
@@ -930,7 +974,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 5 | P1.3 input/IME/hotkeys | P0 | `tests/modern/input` | DONE slice (`tests/modern/input`, global hotkeys via CGEventTap) |
 | 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART (CG raster/CTFont/CGFont/ImageIO PNG/JPEG/BMP/GIF/WebP/HEIC, PDF 1.4 write+read — gates `modern/imaging`, `modern/coretext`, `modern/pdf`) |
 | 7 | P2.2 SwiftUI depth | P1.0 | `tests/ui` + `swiftui_vm` | PART (`modern/swiftui`: help/accessibilityElement/popoverCore/containerRelativeFrame(length:)/contentTransition/geometryGroup/overlay(ShapeStyle); remaining style/Animation surface) |
-| 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART (CVDisplayLink, CGContext CTM, CALayer transform/mask/hitTest — `modern/metal`, `modern/corevideo`, `modern/quartzcore`; renderer is software) |
+| 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART (`modern/metal`: MSL interpreter for vertex-struct shaders (varyings/uniforms/textures/if/discard), real GLES3 3D backend via EGL surfaceless + Mesa llvmpipe (MVP matrix, depth test, texture sampling, FBO readback into MTLTexture), MTLDevice/MTLBuffer/MTLTexture/pipelines/compute/blit, Vulkan command recorder; CVDisplayLink, CGContext CTM, CALayer transform/mask/hitTest — `modern/corevideo`, `modern/quartzcore`; real-GPU Vulkan render still software/llvmpipe) |
 | 9 | P3.1 net/TLS/XPC | P0 | `tests/modern/net` | PART (`modern/net`: CFHTTPMessage + HTTPS with DW_TLS_CAINFO + hostname verify; `modern/xpc`: NSXPCConnection/Listener/Interface; `modern/crypto`: OpenSSL SecTrust chain) |
 | 10 | P3.2 threads/dispatch/async | P0 | `tests/modern/async` | PART (`modern/async`: GCD/async/await behaviour) |
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |

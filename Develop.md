@@ -1343,3 +1343,60 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `cancel=nav=1 title=Page A policy=0`。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+## P2.3 Metal：MSL 软件解释器 + 真实 GLES3 后端（Mesa llvmpipe）
+
+- `swift/Metal/MetalMSL.swift`（新，随 Metal 模块编译）：
+  - `_XVec`（float1-4 值 + swizzle）、`_XParser`/`_XStmt`（语句：ret/assign/decl/
+    discard/if；表达式：算术/比较/`?:`/构造器/函数调用/成员访问）、
+    `_dwParseMSLBody`、`_MSLContext`（env/buffers/textures/samplers/
+    uniformOffsets/uniformFields）、`_dwUniformLayout`（4/8/16 对齐）、
+    `_dwExecMSL`（解释执行）、`_dwEvalVertex`/`_dwEvalFragment`/
+    `_dwRenderMSLTriangles`（varying 插值、深度、blend、scissor、cull）。
+  - 触发条件：**顶点函数返回结构体**（`vertex VOut v(...)`，即
+    `shaderInfo.returnsStruct`）时 `drawPrimitives`/`drawIndexedPrimitives`
+    走 MSL 解释路径；旧的 `vertex float4` 常量/顶点色/简单纹理路径保持不变
+    （2D 软件渲染）。
+  - 结构体解析：`_DWShaderInfo` 新增 `structFields`、`structPositionField`
+    （`[[position]]` 字段，不一定叫 `position`）、`paramBindings`（buffer/
+    texture/sampler/stage_in/vertex_id + index）、`paramTypes`；`stage_in`
+    成员按 vertex descriptor 的 attribute 顺序读取。
+  - 坑：MSL 里 `o.pos = ...; o.color = ...;` 的赋值 LHS 带尾随空格
+    （`o.color `）——解析器要用自写的 `_xTrim`（按字符裁剪）而不要依赖
+    `String.trimmingCharacters(in:)`（这里会留下空格导致 env key 不匹配）。
+  - 坑：uniform `[[buffer(0)]]` 与顶点缓冲 index 0 冲突（`setVertexBytes(0)`
+    覆盖 `vertexBuffers[0]`）→ 探针里 uniform 用 `[[buffer(1)]]`。
+  - 纹理采样：`MTLTexture.sample(u:v:sampler:)` 支持 address mode
+    （repeat/mirrorRepeat/clampToZero/clampToEdge）；`setFragmentBytes`/
+    `setVertexBytes`/`setFragmentBuffer` 真实生效。
+- `swift/Metal/MetalGL.c`（新，C shim）+ `swift/Metal/MetalGL.swift`（新）：
+  - 运行时 `dw_host_dlopen("libEGL.so.1")`（**不**链接 libEGL），先
+    `setenv("__EGL_VENDOR_LIBRARY_FILENAMES", "/usr/share/glvnd/egl_vendor.d/50_mesa.json", 0)`
+    与 `LIBGL_ALWAYS_SOFTWARE=1`（否则默认 NVIDIA 供应商在无 GPU 的 zone 里
+    `eglChooseConfig`/`eglCreateContext` 失败，返回 0x3004）；
+    `eglGetPlatformDisplay(EGL_PLATFORM_SURFACELESS_MESA=0x31DD, 0, 0)` →
+    `eglInitialize` → `eglChooseConfig`（属性数组**必须以 EGL_NONE=0x3038
+    结尾**，否则 `eglCreateContext` 报 EGL_BAD_ATTRIBUTE）→ `eglBindAPI(ES)`
+    → `eglCreateContext(version 3)` → `eglMakeCurrent(dpy, NO_SURFACE, NO_SURFACE, ctx)`。
+  - `dw_gl_draw3d(w,h,vs,fs,verts,nverts,stride,attribs,nattribs,uniforms,
+    nuniforms,tex,texw,texh,use_depth,out)`：编译 GLSL ES 3.00 顶点/片元
+    着色器 → 链接 → 建 RGBA8 FBO 纹理（可选 depth24 renderbuffer +
+    `GL_DEPTH_TEST`/`GL_LESS`）→ VAO/VBO（属性名固定 `a0`、`a1`…，按
+    `DWGLAttrib{size,offset}` 绑定）→ 命名 uniform（mat4/vec4/vec3/float/
+    int）→ 可选 RGBA8 输入纹理（sampler `tex`，unit 0）→ `glDrawArrays`
+    → `glReadPixels` 回读并翻转成 top-left 行序。
+  - Swift API：`dwGLInit()/dwGLRenderer()/dwGLVersion()/dwGLLastError()`、
+    `dwGLRender3D(...) -> _DWGLResult{ok,pixels,error}`、
+    `MTLDevice.renderGL3D(...)`、`MTLTexture.replaceWithGLRender(...)`、
+    `_DWGLUniform.{mat4,vec4,vec3,float}`、`_DWGLAttrib`、
+    `_MSLToGLSL.convert(kind:mslBody:attributes:outAttrs:)`（简单 MSL→GLSL）。
+  - `build_ui.sh` 的 Metal 段：先 `build_mod Metal`，再编译 `MetalGL.c` 并把
+    `Metal.o + MetalGL.o` 重新链接成 `libMetal.dylib`（注意保留
+    `build_mod Metal` 这一行，漏了会只重链旧 .o，新 Swift 文件不进模块）。
+  - 探针输出：`gl=init=true renderer=true version=true`（llvmpipe /
+    OpenGL ES 3.2）、`gl3d=ok=true center=151,183,175,255 corner=0,0,0`、
+    `gldepth=ok=true center=0,255,0`、`gltex=ok=true center=255,0,0,255`、
+    `glmtl=ok=true px=0,255,0`、`swmsl=px=128,128,0,128 uniforms=1`。
+- 门禁：`tests/modern/metal` 新增 6 行 → `MODERN_METAL_PASS`（3 次）；
+  `tests/metal` 的 p13/p20/run/run_vk_backend 仍 PASS。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

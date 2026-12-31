@@ -200,6 +200,146 @@ struct MetalTest {
         bcb.commit()
         print("blit=\(bdst.bytes().prefix(8).map { $0 }) ops=\(bcb.recorder.names.joined(separator: ","))")
 
+        // ---- P2.3 software MSL interpreter: vertex struct varyings + uniform + texture ----
+        let mslSw = """
+        struct VIn { float4 pos [[attribute(0)]]; float4 color [[attribute(1)]]; };
+        struct VOut { float4 pos [[position]]; float4 color; float2 uv; };
+        struct U { float4 tint; float scale; };
+        vertex VOut vsw(VIn in [[stage_in]], constant U &u [[buffer(1)]]) {
+            VOut o;
+            o.pos = in.pos;
+            o.color = in.color * u.scale + u.tint;
+            o.uv = float2(in.pos.x * 0.5 + 0.5, 0.5 - in.pos.y * 0.5);
+            return o;
+        }
+        fragment float4 fsw(VOut in [[stage_in]]) {
+            return in.color;
+        }
+        """
+        let libSw = try! dev.makeLibrary(source: mslSw, options: nil)
+        let vsw = libSw.makeFunction(name: "vsw")!
+        let fsw = libSw.makeFunction(name: "fsw")!
+        let rts = dev.makeTexture(descriptor: td)!
+        let rps = MTLRenderPassDescriptor.renderPassDescriptor()
+        rps.colorAttachments[0].texture = rts
+        rps.colorAttachments[0].loadAction = .clear
+        rps.colorAttachments[0].storeAction = .store
+        rps.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
+        let pds = MTLRenderPipelineDescriptor()
+        pds.vertexFunction = vsw
+        pds.fragmentFunction = fsw
+        pds.colorAttachments[0].pixelFormat = .rgba8Unorm
+        let vds = MTLVertexDescriptor()
+        vds.attributes[0].format = .float4; vds.attributes[0].offset = 0; vds.attributes[0].bufferIndex = 0
+        vds.attributes[1].format = .float4; vds.attributes[1].offset = 16; vds.attributes[1].bufferIndex = 0
+        vds.layouts[0].stride = 32
+        pds.vertexDescriptor = vds
+        let pipes = try! dev.makeRenderPipelineState(descriptor: pds)
+        let vertsSw: [Float] = [
+            -1, -1, 0, 1,  1, 0, 0, 1,
+             1, -1, 0, 1,  1, 0, 0, 1,
+             1,  1, 0, 1,  1, 0, 0, 1,
+            -1, -1, 0, 1,  1, 0, 0, 1,
+             1,  1, 0, 1,  1, 0, 0, 1,
+            -1,  1, 0, 1,  1, 0, 0, 1,
+        ]
+        let vbsSw: [UInt8] = vertsSw.withUnsafeBufferPointer { Array(UnsafeRawBufferPointer($0)) }
+        let vbufSw = dev.makeBuffer(length: vbsSw.count, options: 0)!
+        vbufSw.setBytes(vbsSw)
+        var uni: [Float] = [0, 0.5, 0, 0, 0.5]   // tint (0,0.5,0,0) + scale 0.5
+        let cbs = q.makeCommandBuffer()
+        let encs = cbs.renderCommandEncoder(descriptor: rps)
+        encs.setRenderPipelineState(pipes)
+        encs.setViewport(MTLViewport(originX: 0, originY: 0, width: 4, height: 4, znear: 0, zfar: 1))
+        encs.setVertexBuffer(vbufSw, offset: 0, index: 0)
+        encs.setVertexBytes(&uni, length: uni.count * 4, index: 1)
+        encs.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 6)
+        encs.endEncoding()
+        cbs.commit()
+        let swp = rts.getPixel(x: 2, y: 2)
+        print("swmsl=px=\(swp.r),\(swp.g),\(swp.b),\(swp.a) uniforms=1")
+
+        // ---- P2.3 real GLES3 backend (Mesa llvmpipe via EGL surfaceless) ----
+        let glOK = dwGLInit()
+        print("gl=init=\(glOK) renderer=\(dwGLRenderer().contains("llvmpipe")) version=\(dwGLVersion().contains("OpenGL ES 3"))")
+        if glOK {
+            // 3D: model-view-projection matrix uniform + per-vertex colour
+            let vsGL = """
+            #version 300 es
+            in vec3 a0;
+            in vec4 a1;
+            uniform mat4 mvp;
+            out vec4 v_col;
+            void main() { gl_Position = mvp * vec4(a0, 1.0); v_col = a1; }
+            """
+            let fsGL = """
+            #version 300 es
+            precision highp float;
+            in vec4 v_col;
+            out vec4 o;
+            void main() { o = vec4(v_col.rgb * 0.5 + 0.5, 1.0); }
+            """
+            let mvp: [Float] = [0.5, 0, 0, 0,  0, 0.5, 0, 0,  0, 0, 1, 0,  0, 0, -0.5, 1]
+            let vertsGL: [Float] = [
+                -1, -1, 0,  1, 0, 0, 1,
+                 1, -1, 0,  0, 1, 0, 1,
+                 0,  1, 0,  0, 0, 1, 1,
+            ]
+            let rGL = dwGLRender3D(width: 8, height: 8, vertexShader: vsGL, fragmentShader: fsGL,
+                                   vertices: vertsGL, nverts: 3, strideFloats: 7,
+                                   attribs: [_DWGLAttrib(size: 3, offsetBytes: 0), _DWGLAttrib(size: 4, offsetBytes: 12)],
+                                   uniforms: [_DWGLUniform.mat4("mvp", mvp)])
+            let ci = (4 * 8 + 4) * 4
+            print("gl3d=ok=\(rGL.ok) center=\(rGL.pixels[ci]),\(rGL.pixels[ci+1]),\(rGL.pixels[ci+2]),\(rGL.pixels[ci+3]) corner=\(rGL.pixels[0]),\(rGL.pixels[1]),\(rGL.pixels[2])")
+
+            // depth test: near green quad then far red quad -> green wins
+            let vsD = """
+            #version 300 es
+            in vec3 a0;
+            out vec3 vp;
+            void main() { gl_Position = vec4(a0, 1.0); vp = a0; }
+            """
+            let fsD = """
+            #version 300 es
+            precision highp float;
+            in vec3 vp;
+            out vec4 o;
+            void main() { o = vp.z < 0.5 ? vec4(0.0, 1.0, 0.0, 1.0) : vec4(1.0, 0.0, 0.0, 1.0); }
+            """
+            let vD: [Float] = [
+                -1, -1, 0.0,  1, -1, 0.0,  1, 1, 0.0,  -1, -1, 0.0,  1, 1, 0.0,  -1, 1, 0.0,
+                -1, -1, 0.9,  1, -1, 0.9,  1, 1, 0.9,  -1, -1, 0.9,  1, 1, 0.9,  -1, 1, 0.9,
+            ]
+            let rD = dwGLRender3D(width: 8, height: 8, vertexShader: vsD, fragmentShader: fsD,
+                                  vertices: vD, nverts: 12, strideFloats: 3,
+                                  attribs: [_DWGLAttrib(size: 3, offsetBytes: 0)], useDepth: true)
+            print("gldepth=ok=\(rD.ok) center=\(rD.pixels[ci]),\(rD.pixels[ci+1]),\(rD.pixels[ci+2])")
+
+            // texture sampling
+            let fsT = """
+            #version 300 es
+            precision highp float;
+            in vec3 vp;
+            uniform sampler2D tex;
+            out vec4 o;
+            void main() { o = texture(tex, vec2(0.25, 0.25)); }
+            """
+            let tex: [UInt8] = [255,0,0,255, 0,255,0,255, 0,0,255,255, 255,255,0,255]
+            let rT = dwGLRender3D(width: 8, height: 8, vertexShader: vsD, fragmentShader: fsT,
+                                  vertices: vD, nverts: 6, strideFloats: 3,
+                                  attribs: [_DWGLAttrib(size: 3, offsetBytes: 0)], texture: tex, texW: 2, texH: 2)
+            print("gltex=ok=\(rT.ok) center=\(rT.pixels[ci]),\(rT.pixels[ci+1]),\(rT.pixels[ci+2]),\(rT.pixels[ci+3])")
+
+            // MTLTexture convenience: render GL into a Metal texture and read back
+            let td8 = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: 8, height: 8, mipmapped: false)
+            td8.usage = [.shaderRead, .renderTarget]
+            let tGL = dev.makeTexture(descriptor: td8)!
+            let okT = tGL.replaceWithGLRender(vertexShader: vsD, fragmentShader: fsD, vertices: vD, nverts: 12, strideFloats: 3,
+                                              attribs: [_DWGLAttrib(size: 3, offsetBytes: 0)], useDepth: true)
+            let pg = tGL.getPixel(x: 4, y: 4)
+            print("glmtl=ok=\(okT) px=\(pg.r),\(pg.g),\(pg.b)")
+        }
+
         // ---- device event log ----
         print("eventlog=\(dev.eventLog.joined(separator: ","))")
     }

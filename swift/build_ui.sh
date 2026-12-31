@@ -123,5 +123,12 @@ CLANG="${CLANG:-/usr/bin/clang}"
 "$CLANG" -target x86_64-apple-macosx26.0 -c "$ROOT/swift/SwiftUI/abi_aliases.s" -o "$OUT/SwiftUIAliases.o"
 /usr/bin/ld64.lld -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup -dylib -install_name "$(install_name_for SwiftUI)" -o "$ROOT/swift/SwiftUI/libSwiftUI.dylib" "$OUT/SwiftUI.o" "$OUT/SwiftUIAliases.o" "$OUT/CoreTransferable.o" "$OUT/DeveloperToolsSupport.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" -needed_library "$ROOT/swift/Observation/libObservation.dylib" -needed_library "$ROOT/swift/Combine/libCombine.dylib" -needed_library "$ROOT/swift/CoreGraphics/libCoreGraphics.dylib" -needed_library "$ROOT/swift/AppKit/libAppKit.dylib" -needed_library "$ROOT/swift/UniformTypeIdentifiers/libUniformTypeIdentifiers.dylib" -lSystem -lswiftCore -lObjectiveC -lFoundation
 LINK_EXTRA=""
+# Metal: Swift module + the real GLES3 backend C shim (MetalGL.c, linked in).
 build_mod Metal "$ROOT/swift/Metal"
+"${CLANG:-clang}" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -fPIC -O1 -w -c "$ROOT/swift/Metal/MetalGL.c" -o "$OUT/MetalGL.o"
+"$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
+  -dylib -install_name "$(install_name_for Metal)" -o "$ROOT/swift/Metal/libMetal.dylib" \
+  "$OUT/Metal.o" "$OUT/MetalGL.o" -L "$SDK/usr/lib" -L "$RES/macosx" -L "$FND_DIR" -L "$OBJ_DIR" \
+  -L "$ROOT/swift/Combine" -L "$ROOT/swift/Observation" -L "$ROOT/swift/CoreGraphics" -L "$ROOT/swift/QuartzCore" -L "$ROOT/swift/AppKit" \
+  -lSystem -lswiftCore -lObjectiveC -lFoundation -needed_library "$ROOT/swift/CoreGraphics/libCoreGraphics.dylib" -needed_library "$ROOT/swift/QuartzCore/libQuartzCore.dylib" -needed_library "$ROOT/swift/AppKit/libAppKit.dylib"
 echo "[ui] built"

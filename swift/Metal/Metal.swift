@@ -394,6 +394,17 @@ public enum MTLFunctionType: UInt { case vertex = 1, fragment = 2, kernel = 3, v
     case object = 8
 }
 
+public struct _DWParamBinding: Equatable {
+    public var kind: String      // buffer | texture | sampler | vertex_id | stage_in | position
+    public var index: Int
+    public init(kind: String, index: Int) { self.kind = kind; self.index = index }
+}
+public struct _DWStructField: Equatable {
+    public var name: String
+    public var type: String
+    public init(name: String, type: String) { self.name = name; self.type = type }
+}
+
 public struct _DWShaderInfo {
     public var kind: String          // "vertex" | "fragment" | "kernel"
     public var name: String
@@ -415,6 +426,36 @@ public struct _DWShaderInfo {
     public var usesBranch: Bool = false
     /// Minimal SPIR-V module emitted for this shader function.
     public var spirv: [UInt32] = []
+    /// Attribute names of the stage_in input struct (e.g. ["position", "texcoord"]).
+    public var stageInAttrs: [String] = []
+    /// Attribute names of the vertex output struct (e.g. ["position", "color", "texcoord"]).
+    public var outAttrs: [String] = []
+    /// Body of the vertex function (source text between braces) for the mini MSL evaluator.
+    public var body: String = ""
+    /// Body of the fragment function.
+    public var fragBody: String = ""
+    /// Sampler/texture binding indices referenced by the fragment.
+    public var textureIndex: Int = 0
+    public var samplerIndex: Int = 0
+    /// True when the fragment samples with an explicit `t.sample(s, uv)` where uv comes
+    /// from an interpolated `[[stage_in]]` member.
+    public var samplesWithStageInUV: Bool = false
+    /// struct member names in declaration order (for struct attribute mapping).
+    public var structMembers: [String: [String]] = [:]
+    /// Stage_in struct type name (e.g. "VIn" / "VOut").
+    public var stageInStruct: String = ""
+    /// Vertex output struct type name (when a vertex function returns a struct).
+    public var outStruct: String = ""
+    /// True when the vertex function returns a struct (VOut).
+    public var returnsStruct: Bool = false
+    /// Parameter name → binding (buffer/texture/sampler index, vertex_id, ...).
+    public var paramBindings: [String: _DWParamBinding] = [:]
+    /// Parameter name → declared type (without attributes/reference markers).
+    public var paramTypes: [String: String] = [:]
+    /// Struct name → ordered fields (name + type).
+    public var structFields: [String: [_DWStructField]] = [:]
+    /// Struct name → name of the field carrying the [[position]] attribute.
+    public var structPositionField: [String: String] = [:]
 }
 
 /// Emit a SPIR-V 1.0 module for a Metal shader function. The module is
@@ -571,6 +612,43 @@ public final class MTLLibrary: NSObject {
     }
 }
 
+/// Parse a parameter declaration like `constant U& u [[buffer(0)]]` into
+/// its binding and base type name.
+func _dwParseParamAttrs(_ raw: String) -> (_DWParamBinding?, String) {
+    var binding: _DWParamBinding? = nil
+    if raw.contains("[[stage_in]]") { binding = _DWParamBinding(kind: "stage_in", index: 0) }
+    else if raw.contains("[[vertex_id]]") { binding = _DWParamBinding(kind: "vertex_id", index: 0) }
+    else if raw.contains("[[position]]") { binding = _DWParamBinding(kind: "position", index: 0) }
+    else if let r = raw.range(of: "[[buffer(") {
+        let digits = raw[r.upperBound...].prefix(while: { $0.isNumber })
+        binding = _DWParamBinding(kind: "buffer", index: Int(digits) ?? 0)
+    } else if let r = raw.range(of: "[[texture(") {
+        let digits = raw[r.upperBound...].prefix(while: { $0.isNumber })
+        binding = _DWParamBinding(kind: "texture", index: Int(digits) ?? 0)
+    } else if let r = raw.range(of: "[[sampler(") {
+        let digits = raw[r.upperBound...].prefix(while: { $0.isNumber })
+        binding = _DWParamBinding(kind: "sampler", index: Int(digits) ?? 0)
+    }
+    // Strip attributes and take the first token (skipping qualifiers).
+    var stripped = ""
+    var attr = 0
+    for ch in raw {
+        if ch == "[" { attr += 1 }
+        else if ch == "]" { if attr > 0 { attr -= 1 } }
+        else if attr == 0 { stripped.append(ch) }
+    }
+    let toks = stripped.split(whereSeparator: { $0 == " " || $0 == "\n" || $0 == "\t" || $0 == "\r" }).map(String.init)
+    var ty = ""
+    for t in toks {
+        if t == "constant" || t == "device" || t == "const" || t == "thread" { continue }
+        var tt = t
+        while tt.hasSuffix("&") || tt.hasSuffix("*") { tt.removeLast() }
+        ty = tt
+        break
+    }
+    return (binding, ty)
+}
+
 /// A very small MSL subset parser: finds `vertex|fragment|kernel float4 name(...) { ... }`
 /// bodies, recognized `return float4(r, g, b, a);` constants, references to
 /// `color` / `[[stage_in]]` varyings, and `kernel void name(...)` bodies.
@@ -588,6 +666,9 @@ public func _DWParseMSL(_ src: String) -> [String: _DWShaderInfo] {
     }
     // Struct declarations in the source (`struct Name { ... };`).
     var structNames: [String] = []
+    var structMembers: [String: [String]] = [:]
+    var structFieldsMap: [String: [_DWStructField]] = [:]
+    var structPositionField: [String: String] = [:]
     do {
         var si = 0
         while si < chars.count {
@@ -596,7 +677,44 @@ public func _DWParseMSL(_ src: String) -> [String: _DWShaderInfo] {
             if w.isEmpty { if si == save { si += 1 }; continue }
             if w == "struct" {
                 let nm = readIdent(&si)
-                if !nm.isEmpty { structNames.append(nm) }
+                if !nm.isEmpty {
+                    structNames.append(nm)
+                    // Parse the member list between { and }.
+                    var j = si
+                    while j < chars.count && chars[j] != "{" { j += 1 }
+                    if j < chars.count {
+                        j += 1
+                        var depth = 1
+                        var body = ""
+                        while j < chars.count && depth > 0 {
+                            if chars[j] == "{" { depth += 1 }
+                            if chars[j] == "}" { depth -= 1; if depth == 0 { j += 1; break } }
+                            body.append(chars[j]); j += 1
+                        }
+                        var members: [String] = []
+                        var fields: [_DWStructField] = []
+                        for decl in body.split(separator: ";") {
+                            let rawDecl = String(decl)
+                            // strip [[...]] attributes
+                            var d = ""
+                            var attr = 0
+                            for ch in decl {
+                                if ch == "[" { attr += 1 }
+                                else if ch == "]" { if attr > 0 { attr -= 1 } }
+                                else if attr == 0 { d.append(ch) }
+                            }
+                            let toks = d.split(whereSeparator: { $0 == " " || $0 == "\n" || $0 == "\t" || $0 == "\r" || $0 == "," }).map(String.init)
+                            if let last = toks.last, !last.isEmpty {
+                                members.append(last)
+                                let ty = toks.count >= 2 ? toks[toks.count - 2] : "float"
+                                fields.append(_DWStructField(name: last, type: ty))
+                                if rawDecl.contains("[[position]]") { structPositionField[nm] = last }
+                            }
+                        }
+                        structMembers[nm] = members
+                        structFieldsMap[nm] = fields
+                    }
+                }
             }
         }
     }
@@ -630,6 +748,16 @@ public func _DWParseMSL(_ src: String) -> [String: _DWShaderInfo] {
             }
             var info = _DWShaderInfo(kind: kind, name: name, source: body)
             info.structs = structNames
+            info.structMembers = structMembers
+            info.structFields = structFieldsMap
+            info.structPositionField = structPositionField
+            info.body = body
+            if kind == "fragment" { info.fragBody = body }
+            if ret != "float4" && ret != "float" && ret != "void" && ret != "half4" {
+                info.returnsStruct = (kind == "vertex")
+                info.outStruct = ret
+                if let members = structMembers[ret] { info.outAttrs = members }
+            }
             // Parameter list text between the '(' after the name and its matching ')'.
             // (Re-scan the source slice preceding the body.)
             let headStart = chars[..<i].lastIndex(where: { $0 == ")" })
@@ -678,7 +806,17 @@ public func _DWParseMSL(_ src: String) -> [String: _DWShaderInfo] {
                         if c == ")" || c == ">" || c == "]" { d -= 1 }
                         if c == "," && d == 0 {
                             let nm = paramName(cur)
-                            if !nm.isEmpty { info.params.append(nm) }
+                            if !nm.isEmpty {
+                                info.params.append(nm)
+                                let (b, ty) = _dwParseParamAttrs(cur)
+                                if let b = b { info.paramBindings[nm] = b }
+                                info.paramTypes[nm] = ty
+                            }
+                            if cur.contains("[[stage_in]]") {
+                                let stripped = cur.split(separator: "[").first.map(String.init) ?? ""
+                                let toks = stripped.split(whereSeparator: { $0 == " " || $0 == "\n" || $0 == "\t" }).map(String.init)
+                                if let ty = toks.first, structMembers[ty] != nil { info.stageInStruct = ty; info.stageInAttrs = structMembers[ty] ?? [] }
+                            }
                             cur = ""
                         } else if d >= 0 {
                             cur.append(c)
@@ -686,7 +824,17 @@ public func _DWParseMSL(_ src: String) -> [String: _DWShaderInfo] {
                         k += 1
                     }
                     let nm = paramName(cur)
-                    if !nm.isEmpty { info.params.append(nm) }
+                    if !nm.isEmpty {
+                        info.params.append(nm)
+                        let (b, ty) = _dwParseParamAttrs(cur)
+                        if let b = b { info.paramBindings[nm] = b }
+                        info.paramTypes[nm] = ty
+                    }
+                    if cur.contains("[[stage_in]]") {
+                        let stripped = cur.split(separator: "[").first.map(String.init) ?? ""
+                        let toks = stripped.split(whereSeparator: { $0 == " " || $0 == "\n" || $0 == "\t" }).map(String.init)
+                        if let ty = toks.first, structMembers[ty] != nil { info.stageInStruct = ty; info.stageInAttrs = structMembers[ty] ?? [] }
+                    }
                 }
                 let sigText = String(chars[p0..<bracePos])
                 if sigText.contains("[[stage_in]]") { info.usesStageIn = true }
@@ -807,6 +955,56 @@ public final class MTLTexture: NSObject {
             self.depth = [Float](repeating: 1.0, count: max(1, width * height))
         }
         super.init()
+    }
+    /// Address-mode-aware normalized coordinate → texel index.
+    private func _addr(_ i: Int, _ n: Int, _ mode: MTLSamplerAddressMode) -> Int {
+        if n <= 0 { return 0 }
+        switch mode {
+        case .repeatMode, .repeat:
+            let m = i % n; return m < 0 ? m + n : m
+        case .mirrorRepeat:
+            let p = 2 * n
+            var m = i % p; if m < 0 { m += p }
+            return m < n ? m : p - 1 - m
+        case .clampToZero:
+            return (i < 0 || i >= n) ? -1 : i
+        default:
+            return max(0, min(n - 1, i))
+        }
+    }
+    /// Raw RGBA texel (no address mode).
+    private func _texel(_ x: Int, _ y: Int) -> (Float, Float, Float, Float) {
+        let bpp = pixelFormat.bytesPerPixel
+        if x < 0 || y < 0 || x >= width || y >= height { return (0, 0, 0, 0) }
+        let i = (y * width + x) * bpp
+        if bpp >= 4 { return (Float(storage[i]) / 255, Float(storage[i+1]) / 255, Float(storage[i+2]) / 255, Float(storage[i+3]) / 255) }
+        if bpp == 2 { return (Float(storage[i]) / 255, Float(storage[i]) / 255, Float(storage[i]) / 255, 1) }
+        return (0, 0, 0, 1)
+    }
+    /// Sample with a sampler's filter + address mode (s/t).
+    public func sample(u: Float, v: Float, sampler: MTLSamplerDescriptor?) -> (Float, Float, Float, Float) {
+        if pixelFormat.isDepthFormat { return (0, 0, 0, 0) }
+        let sm = sampler?.sAddressMode ?? .clampToEdge
+        let tm = sampler?.tAddressMode ?? .clampToEdge
+        let linear = sampler?.minFilter == .linear || sampler?.magFilter == .linear
+        let fx = u * Float(width)
+        let fy = v * Float(height)
+        func tx(_ x: Int, _ y: Int) -> (Float, Float, Float, Float) {
+            let xx = _addr(x, width, sm), yy = _addr(y, height, tm)
+            if xx < 0 || yy < 0 { return (0, 0, 0, 0) }
+            return _texel(xx, yy)
+        }
+        if !linear {
+            let ix = Int(fx < 0 ? fx - 1 : fx), iy = Int(fy < 0 ? fy - 1 : fy)
+            return tx(ix, iy)
+        }
+        let x0 = Int(_dwFloor(Double(fx))), y0 = Int(_dwFloor(Double(fy)))
+        let ax = fx - Float(x0), ay = fy - Float(y0)
+        let a = tx(x0, y0), b = tx(x0 + 1, y0), c = tx(x0, y0 + 1), d = tx(x0 + 1, y0 + 1)
+        func lerp(_ p: Float, _ q: Float, _ t: Float) -> Float { return p + (q - p) * t }
+        let top = (lerp(a.0, b.0, ax), lerp(a.1, b.1, ax), lerp(a.2, b.2, ax), lerp(a.3, b.3, ax))
+        let bot = (lerp(c.0, d.0, ax), lerp(c.1, d.1, ax), lerp(c.2, d.2, ax), lerp(c.3, d.3, ax))
+        return (lerp(top.0, bot.0, ay), lerp(top.1, bot.1, ay), lerp(top.2, bot.2, ay), lerp(top.3, bot.3, ay))
     }
     /// Nearest/linear sample at normalized (u, v) with top-left origin.
     public func sample(u: Float, v: Float, linear: Bool = false) -> (Float, Float, Float, Float) {
@@ -1269,6 +1467,10 @@ public final class MTLRenderCommandEncoder: NSObject {
     public var vertexTextures: [Int: MTLTexture] = [:]
     public var viewport: MTLViewport? = nil
     public var scissor: MTLScissorRect? = nil
+    public var vertexBytes: [Int: [Float]] = [:]
+    public var fragmentBytes: [Int: [Float]] = [:]
+    public var fragmentBuffers: [Int: (MTLBuffer, Int)] = [:]
+    public var vertexDescriptor: MTLVertexDescriptor? = nil
     public var depthStencil: MTLDepthStencilState? = nil
     public var drawCalls: Int = 0
     public var drawnVertices: Int = 0
@@ -1304,6 +1506,7 @@ public final class MTLRenderCommandEncoder: NSObject {
 
     public func setRenderPipelineState(_ state: MTLRenderPipelineState) {
         pipeline = state
+        vertexDescriptor = state.descriptor.vertexDescriptor
         recorder.bindPipeline(state.label)
     }
     public func setVertexBuffer(_ buffer: MTLBuffer?, offset: Int, index: Int) {
@@ -1328,7 +1531,20 @@ public final class MTLRenderCommandEncoder: NSObject {
     }
     public func setCullMode(_ mode: UInt) { cullMode = mode }
     public func setFrontFacing(_ w: UInt) { frontFacingWinding = w }
-    public func setFragmentBytes(_ bytes: UnsafeRawPointer, length: Int, index: Int) {}
+    public func setFragmentBytes(_ bytes: UnsafeRawPointer, length: Int, index: Int) {
+        let n = length / 4
+        var out = [Float](repeating: 0, count: n)
+        let p = bytes.assumingMemoryBound(to: Float.self)
+        for i in 0..<n { out[i] = p[i] }
+        fragmentBytes[index] = out
+    }
+    public func setVertexBytes(_ bytes: UnsafeRawPointer, length: Int, index: Int) {
+        let n = length / 4
+        var out = [Float](repeating: 0, count: n)
+        let p = bytes.assumingMemoryBound(to: Float.self)
+        for i in 0..<n { out[i] = p[i] }
+        vertexBytes[index] = out
+    }
 
     public func drawPrimitives(type: MTLPrimitiveType, vertexStart: Int, vertexCount: Int) {
         drawPrimitives(type: type, vertexStart: vertexStart, vertexCount: vertexCount, instanceCount: 1, baseInstance: 0)
@@ -1371,6 +1587,19 @@ public final class MTLRenderCommandEncoder: NSObject {
         let depthCmp = depthStencil?.descriptor.depthCompareFunction ?? .always
         let depthWrite = depthStencil?.descriptor.isDepthWriteEnabled ?? false
         let cull = cullMode
+        let vinfoOpt: _DWShaderInfo? = pipe.descriptor.vertexFunction?.shaderInfo
+        let mslEligible = vinfoOpt.map { vinfo in
+            vinfo.returnsStruct && !vinfo.body.isEmpty && !(frag?.fragBody.isEmpty ?? true)
+        } ?? false
+        if mslEligible, let vinfo = pipe.descriptor.vertexFunction?.shaderInfo, let finfo = frag {
+            _dwRenderMSLTriangles(vinfo, finfo, tris, target, vp, scissor,
+                                  vertexBuffers, vertexBytes,
+                                  fragmentBuffers, fragmentBytes,
+                                  fragmentTextures, fragmentSamplers,
+                                  depthTex, depthCmp, depthWrite, cull,
+                                  ca, vertexDescriptor)
+            return
+        }
         for (ia, ib, ic) in tris {
             let fa = strideUse / 4
             let useColor = frag?.usesVertexColor ?? false
@@ -1436,6 +1665,19 @@ public final class MTLRenderCommandEncoder: NSObject {
         let depthWrite = depthStencil?.descriptor.isDepthWriteEnabled ?? false
         let cull = cullMode
         let fa = strideUse / 4
+        let vinfoOpt: _DWShaderInfo? = pipe.descriptor.vertexFunction?.shaderInfo
+        let mslEligible = vinfoOpt.map { vinfo in
+            vinfo.returnsStruct && !vinfo.body.isEmpty && !(frag?.fragBody.isEmpty ?? true)
+        } ?? false
+        if mslEligible, let vinfo = pipe.descriptor.vertexFunction?.shaderInfo, let finfo = frag {
+            _dwRenderMSLTriangles(vinfo, finfo, tris, target, vp, scissor,
+                                  vertexBuffers, vertexBytes,
+                                  fragmentBuffers, fragmentBytes,
+                                  fragmentTextures, fragmentSamplers,
+                                  depthTex, depthCmp, depthWrite, cull,
+                                  ca, vertexDescriptor)
+            return
+        }
         for (ia, ib, ic) in tris {
             guard ia < vCount && ib < vCount && ic < vCount else { continue }
             let useColor = frag?.usesVertexColor ?? false
@@ -1455,7 +1697,6 @@ public final class MTLRenderCommandEncoder: NSObject {
         }
     }
 
-    public func setVertexBytes(_ bytes: UnsafeRawPointer, length: Int, index: Int) {}
     public func endEncoding() {
         if ended { return }
         ended = true
