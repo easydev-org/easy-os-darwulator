@@ -143,8 +143,10 @@ expect trust "$out" "cert=1"
 expect trust "$out" "cn=Darwulator Test"
 expect trust "$out" "roundtrip=1"
 expect trust "$out" "create=0 trust=1"
-expect trust "$out" "eval=0 result=0 count=1"
-expect trust "$out" "evalWithError=1 err=0"
+# The synthetic cert has no real signature: real chain verification (OpenSSL)
+# rejects it (TrustResultType 4 = recoverable failure).
+expect trust "$out" "eval=0 result=4 count=1"
+expect trust "$out" "evalWithError=0 err=1"
 expect trust "$out" "first=Darwulator Test"
 expect trust "$out" "bad=1"
 

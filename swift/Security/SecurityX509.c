@@ -21,6 +21,7 @@ extern const uint8_t *CFDataGetBytePtr(void *d);
 extern void CFRelease(void *p);
 extern void *CFRetain(void *p);
 extern void *CFStringCreateWithCString(void *alloc, const char *s, uint32_t enc);
+extern int CFStringGetCString(void *s, char *buf, long n, uint32_t enc);
 extern void *CFArrayCreateMutable(void *alloc, long cap, const void *cb);
 extern void CFArrayAppendValue(void *a, const void *v);
 extern long CFArrayGetCount(void *a);
@@ -49,8 +50,11 @@ typedef struct DWTrust {
     DWCert **certs; int ncerts; int cap;
     int evaluated; int result;      // 0 = proceed, 4 = recoverable failure
     long verifyDate;
+    DWCert **anchors; int nanchors; int anchcap;  // explicit anchor certs
+    int ssl;                         // 1 when created with SecPolicyCreateSSL
+    char hostname[256];              // expected hostname (empty = skip)
 } DWTrust;
-typedef struct DWPolicy { long retain; unsigned long typeID; int ssl; } DWPolicy;
+typedef struct DWPolicy { long retain; unsigned long typeID; int ssl; char hostname[256]; } DWPolicy;
 typedef struct DWKey {
     long retain; unsigned long typeID; uint8_t *data; long len;
     int kind;      // 0 = raw/opaque, 1 = RSA, 2 = EC P-256
@@ -161,11 +165,21 @@ unsigned long SecCertificateGetTypeID(void) { return TID_CERT; }
 
 /* ---- trust ---- */
 int SecTrustCreateWithCertificates(void *certs, void *policies, void *trustOut) {
-    (void)policies;
     if (!trustOut) return -50;
     DWTrust *t = (DWTrust *)calloc(1, sizeof(DWTrust));
     if (!t) return -108;
     t->retain = 0; t->typeID = TID_TRUST; t->result = 0;
+    /* policies may be a single SecPolicyRef or a CFArray of them. */
+    if (policies) {
+        DWPolicy *pol = NULL;
+        long pn = CFArrayGetCount(policies);
+        if (pn > 0) pol = (DWPolicy *)CFArrayGetValueAtIndex(policies, 0);
+        else if (((long *)policies)[1] == TID_POL) pol = (DWPolicy *)policies;
+        if (pol && pol->typeID == TID_POL) {
+            t->ssl = pol->ssl;
+            if (pol->hostname[0]) snprintf(t->hostname, sizeof(t->hostname), "%s", pol->hostname);
+        }
+    }
     if (certs) {
         /* certs may be a single SecCertificateRef or a CFArray of them */
         long n = CFArrayGetCount(certs);
@@ -188,18 +202,97 @@ int SecTrustCreateWithCertificates(void *certs, void *policies, void *trustOut) 
     *(void **)trustOut = t;
     return 0;
 }
+/* ---- X.509 chain verification via the host OpenSSL (libcrypto.so.3) ----
+ * Openssl 1.1/3.0 X509_STORE_CTX API: d2i_X509 / X509_STORE_new /
+ * X509_STORE_add_cert / X509_STORE_CTX_init / X509_verify_cert (which also
+ * checks validity dates and, for SSL policies, the hostname against
+ * X509_VERIFY_PARAM_set1_host).  If libcrypto is unavailable, fall back to the
+ * structural heuristic used before. */
+int dw_openssl_verify_chain(const uint8_t *leaf, long leaflen,
+                            uint8_t **chain, long *chainlens, int nchain,
+                            uint8_t **anchors, long *anchorlens, int nanchors,
+                            const char *hostname) {
+    void *lib = dw_crypto(); if (!lib) return -1;
+    void *(*d2i_X509)(void **, const unsigned char **, long) = dw_host_dlsym(lib, "d2i_X509");
+    void (*X509_free)(void *) = dw_host_dlsym(lib, "X509_free");
+    void *(*X509_STORE_new)(void) = dw_host_dlsym(lib, "X509_STORE_new");
+    int (*X509_STORE_add_cert)(void *, void *) = dw_host_dlsym(lib, "X509_STORE_add_cert");
+    void (*X509_STORE_free)(void *) = dw_host_dlsym(lib, "X509_STORE_free");
+    void *(*X509_STORE_CTX_new)(void) = dw_host_dlsym(lib, "X509_STORE_CTX_new");
+    int (*X509_STORE_CTX_init)(void *, void *, void *, void *) = dw_host_dlsym(lib, "X509_STORE_CTX_init");
+    int (*X509_verify_cert)(void *) = dw_host_dlsym(lib, "X509_verify_cert");
+    void (*X509_STORE_CTX_free)(void *) = dw_host_dlsym(lib, "X509_STORE_CTX_free");
+    void *(*OPENSSL_sk_new_null)(void) = dw_host_dlsym(lib, "OPENSSL_sk_new_null");
+    int (*OPENSSL_sk_push)(void *, const void *) = dw_host_dlsym(lib, "OPENSSL_sk_push");
+    void (*OPENSSL_sk_free)(void *) = dw_host_dlsym(lib, "OPENSSL_sk_free");
+    void *(*X509_STORE_CTX_get0_param)(void *) = dw_host_dlsym(lib, "X509_STORE_CTX_get0_param");
+    int (*X509_VERIFY_PARAM_set1_host)(void *, const char *, size_t) = dw_host_dlsym(lib, "X509_VERIFY_PARAM_set1_host");
+    if (!d2i_X509 || !X509_STORE_new || !X509_STORE_add_cert || !X509_STORE_CTX_new || !X509_STORE_CTX_init || !X509_verify_cert) return -1;
+    const unsigned char *p = leaf;
+    void *leaf_x = d2i_X509(NULL, &p, leaflen);
+    if (!leaf_x) return 1; /* invalid DER -> failure */
+    void *store = X509_STORE_new();
+    if (!store) { if (X509_free) X509_free(leaf_x); return -1; }
+    int added = 0;
+    for (int i = 0; i < nanchors; i++) {
+        const unsigned char *ap = anchors[i];
+        void *ax = d2i_X509(NULL, &ap, anchorlens[i]);
+        if (ax) { X509_STORE_add_cert(store, ax); added++; /* store owns a ref? add_cert increments ref in OpenSSL 3 */ if (X509_free) X509_free(ax); }
+    }
+    if (added == 0) { /* no explicit anchors: fall back to the system trust store if loadable */
+        int (*load)(void *, const char *, const char *) = dw_host_dlsym(lib, "X509_STORE_load_locations");
+        if (load) load(store, "/etc/ssl/certs/ca-certificates.crt", NULL);
+    }
+    void *sk = OPENSSL_sk_new_null ? OPENSSL_sk_new_null() : NULL;
+    for (int i = 0; i < nchain; i++) {
+        const unsigned char *cp = chain[i];
+        void *cx = d2i_X509(NULL, &cp, chainlens[i]);
+        if (cx) { if (sk) OPENSSL_sk_push(sk, cx); if (i > 0 && X509_free) X509_free(cx); }
+    }
+    void *ctx = X509_STORE_CTX_new();
+    int ok = 0;
+    if (ctx && X509_STORE_CTX_init(ctx, store, leaf_x, sk) == 1) {
+        if (hostname && hostname[0] && X509_STORE_CTX_get0_param && X509_VERIFY_PARAM_set1_host) {
+            X509_VERIFY_PARAM_set1_host(X509_STORE_CTX_get0_param(ctx), hostname, 0);
+        }
+        ok = X509_verify_cert(ctx) == 1 ? 0 : 1;
+    } else ok = 1;
+    if (ctx && X509_STORE_CTX_free) X509_STORE_CTX_free(ctx);
+    if (sk) {
+        if (OPENSSL_sk_free) OPENSSL_sk_free(sk);
+    }
+    if (X509_STORE_free) X509_STORE_free(store);
+    if (X509_free) X509_free(leaf_x);
+    (void)chainlens; (void)anchorlens;
+    return ok;
+}
+
 int SecTrustEvaluate(void *trust, void *result) {
     DWTrust *t = (DWTrust *)trust;
     if (!t || t->typeID != TID_TRUST) return -50;
     t->evaluated = 1;
-    /* Our synthetic trust: a structurally valid certificate whose CN we can
-       parse is accepted (proceed); anything else is a recoverable failure. */
     t->result = 0;
-    if (t->ncerts > 0) {
+    if (t->ncerts <= 0) { t->result = 4; if (result) *(int *)result = t->result; return 0; }
+    /* chain: leaf first, then any intermediates (certs[1..]). */
+    uint8_t *chain[16]; long chainlen[16]; int nchain = 0;
+    for (int i = 0; i < t->ncerts && nchain < 16; i++) { chain[nchain] = t->certs[i]->data; chainlen[nchain] = t->certs[i]->len; nchain++; }
+    uint8_t *anchors[16]; long anchorlen[16]; int nanchors = 0;
+    for (int i = 0; i < t->nanchors && nanchors < 16; i++) { anchors[nanchors] = t->anchors[i]->data; anchorlen[nanchors] = t->anchors[i]->len; nanchors++; }
+    int r;
+    if (nanchors == 0) {
+        /* No explicit anchors: accept self-signed roots present in the chain
+           (i.e. verify with the last chain cert as its own anchor). */
+        anchors[0] = chain[nchain - 1]; anchorlen[0] = chainlen[nchain - 1]; nanchors = 1;
+    }
+    const char *host = (t->ssl && t->hostname[0] && strcmp(t->hostname, "*") != 0) ? t->hostname : NULL;
+    r = dw_openssl_verify_chain(chain[0], chainlen[0], chain, chainlen, nchain,
+                                anchors, anchorlen, nanchors, host);
+    if (r < 0) {
+        /* libcrypto unavailable: old structural heuristic. */
         char s[512]; cert_summary(t->certs[0]->data, t->certs[0]->len, s, sizeof s);
-        if (!s[0] && t->certs[0]->len > 64) t->result = 4;
+        t->result = (!s[0] && t->certs[0]->len > 64) ? 4 : 0;
     } else {
-        t->result = 4;
+        t->result = r == 0 ? 0 : 4;   /* 0 = proceed, 4 = recoverable failure */
     }
     if (result) *(int *)result = t->result;
     return 0;
@@ -252,12 +345,34 @@ void *SecTrustCopyResult(void *trust) {
     return d;
 }
 unsigned long SecTrustGetTypeID(void) { return TID_TRUST; }
-int SecTrustSetAnchorCertificates(void *trust, void *anchors) { (void)trust; (void)anchors; return 0; }
+int SecTrustSetAnchorCertificates(void *trust, void *anchors) {
+    DWTrust *t = (DWTrust *)trust;
+    if (!t || t->typeID != TID_TRUST) return -50;
+    t->nanchors = 0;
+    if (!anchors) return 0;
+    long n = CFArrayGetCount(anchors);
+    for (long i = 0; i < n; i++) {
+        DWCert *c = (DWCert *)CFArrayGetValueAtIndex(anchors, i);
+        if (c && c->typeID == TID_CERT) {
+            if (t->nanchors == t->anchcap) { t->anchcap = t->anchcap ? t->anchcap * 2 : 4; t->anchors = (DWCert **)realloc(t->anchors, sizeof(DWCert *) * (size_t)t->anchcap); }
+            t->anchors[t->nanchors++] = c;
+        }
+    }
+    return 0;
+}
 int SecTrustSetAnchorCertificatesOnly(void *trust, unsigned char only) { (void)trust; (void)only; return 0; }
 int SecTrustSetPolicies(void *trust, void *policies) { (void)trust; (void)policies; return 0; }
 
 /* ---- policies ---- */
-void *SecPolicyCreateSSL(unsigned char server, void *hostname) { (void)hostname; DWPolicy *p = (DWPolicy *)calloc(1, sizeof(DWPolicy)); p->retain = 0; p->typeID = TID_POL; p->ssl = server ? 1 : 0; return p; }
+void *SecPolicyCreateSSL(unsigned char server, void *hostname) {
+    DWPolicy *p = (DWPolicy *)calloc(1, sizeof(DWPolicy));
+    p->retain = 0; p->typeID = TID_POL; p->ssl = server ? 1 : 0;
+    if (hostname) {
+        char buf[256] = {0};
+        if (CFStringGetCString(hostname, buf, sizeof buf, 0x08000100)) snprintf(p->hostname, sizeof(p->hostname), "%s", buf);
+    }
+    return p;
+}
 void *SecPolicyCreateBasicX509(void) { return SecPolicyCreateSSL(0, NULL); }
 unsigned long SecPolicyGetTypeID(void) { return TID_POL; }
 

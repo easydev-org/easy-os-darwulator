@@ -791,3 +791,43 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   reject → errorHandler、anonymous endpoint、interface protocol name。
 - 回归：run_all 105/105、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+
+## P3.1 HTTPS/TLS 端到端 + SecTrust 链验证（OpenSSL）
+
+- `crates/libsystem/src/net_shims.rs` 的 `https_via_curl`：新增 TLS 校验开关
+  —— 设置 `DW_TLS_CAINFO=<ca.pem>`（或 `DW_TLS_VERIFY=1` 用系统 CA）时
+  `CURLOPT_SSL_VERIFYPEER=1`、`CURLOPT_SSL_VERIFYHOST=2`、`CURLOPT_CAINFO=…`；
+  都不设时保持旧的宽松模式（离线测试用，如 p22 的 https=example.com 检查）。
+- `swift/Security/SecurityX509.c`：
+  - `DWTrust` 增加 `ssl`、`hostname[256]`、`anchors/nanchors`；
+    `SecPolicyCreateSSL(server, hostname)` 把 hostname 存进 `DWPolicy`（新增
+    `char hostname[256]`），`SecTrustCreateWithCertificates` 从 policy(s)
+    复制过去；`SecTrustSetAnchorCertificates` 真正保存锚点列表。
+  - `dw_openssl_verify_chain`（非 static，便于调试）与 `SecTrustEvaluate`：
+    dlopen `libcrypto.so.3` 用 `d2i_X509` → `X509_STORE_new` →
+    `X509_STORE_add_cert` → `X509_STORE_CTX_new` → `X509_STORE_CTX_init` →
+    （SSL 且 hostname 非空时）`X509_VERIFY_PARAM_set1_host` →
+    `X509_verify_cert`；OpenSSL 同时校验签名链与 Validity 日期。结果 0 → 0
+    （proceed），1 → 4（failure）；无 libcrypto 时回落旧结构启发式。
+    没有显式锚点时用链的最后一个证书当锚点（自签根）。
+  - 注意 `CFStringGetCString` 在文件顶部补 extern（原来只在函数内局部声明）。
+  - **行为变化**：旧的合成自签证书（无有效签名）现在被正确拒绝
+    （`result=4`、`evalWithError=0 err=1`）——`tests/tier2/run.sh` 与
+    `tests/modern/crypto` 的旧期望已同步更新。
+- 门禁：
+  - `tests/modern/crypto/probe.c` 新增 openssl 生成的真实证书（`ca_der`、
+    `leaf_der`（CN=localhost, SAN DNS:localhost/IP:127.0.0.1, 由 ca 签发）、
+    `other_der`）与行 `chain=good=1 badAnchor=1 badHost=1 caSelf=1
+    certs=1,1,1`（好链+hostname 通过；错锚点失败；hostname 不匹配失败；CA
+    自签自锚通过）。证书用 `openssl req/x509` 生成后以字节数组嵌入。
+  - `tests/modern/net/` 新增 `tls-server.py`（python ssl HTTPS 服务器，
+    `tls-leaf2.pem` 只有 DNS:localhost SAN）、`tlsprobe.c/.macho`、证书
+    （tls-ca.pem、tls-leaf*.pem/key、tls-other.pem）；`run.sh` 起服务器并跑
+    `DW_TLS_CAINFO=tls-ca.pem`：好主机 `https=rc=0 status=200
+    body=tls-ok:/secure hdr=1`，坏主机（127.0.0.1）`rc=-1004` →
+    `MODERN_TLS_PASS`；原 `MODERN_NET_PASS` 保留。
+  - `run.sh` 用 `trap 'kill $SRV' EXIT` 清掉服务器；端口可用 `DW_TLS_PORT`
+    覆盖（默认 18643）。
+- 回归：run_all 105/105、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）；modern/net 3 次、
+  modern/crypto 稳定 PASS。

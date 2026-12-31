@@ -364,6 +364,32 @@ new gate `tests/modern/xpc/run.sh` → `MODERN_XPC_PASS` (run_all 105):
   name=com.example.dw.xpc pid=1`, `proxy=echo=echo:hi ping=pong
   setvalue=77`, `invalidate=called=1`, `reject=accepted=0 errored=1`,
   `anon=accepted=1 namePrefix=true`, `iface=set=true proto=EchoProtocol`.
+- **HTTPS/TLS end-to-end + SecTrust chain verification (done)**:
+  `tests/modern/net/run.sh` now also starts a python `ssl` HTTPS server
+  (`tests/modern/net/tls-server.py`, certs generated with openssl: CA +
+  SAN DNS:localhost leaf + unrelated CA) and runs `tlsprobe.macho` with
+  `DW_TLS_CAINFO=tls-ca.pem` → `MODERN_TLS_PASS`:
+  - `crates/libsystem/src/net_shims.rs` (`https_via_curl`): when
+    `DW_TLS_CAINFO=<ca.pem>` is set (or `DW_TLS_VERIFY=1` for the system
+    store) it sets `CURLOPT_SSL_VERIFYPEER=1`, `CURLOPT_SSL_VERIFYHOST=2` and
+    `CURLOPT_CAINFO`; otherwise the historical permissive mode stays for
+    offline tests.  Probe: good host `https=rc=0 status=200
+    body=tls-ok:/secure hdr=1`; wrong host (`127.0.0.1` against a
+    localhost-only cert) fails with `rc=-1004`.
+  - `swift/Security/SecurityX509.c`: `DWTrust` now carries the SSL policy
+    flag, expected hostname (from `SecPolicyCreateSSL`) and explicit anchors
+    (`SecTrustSetAnchorCertificates`).  `SecTrustEvaluate` verifies the chain
+    with the host OpenSSL (`d2i_X509` / `X509_STORE_new` / `X509_STORE_add_cert`
+    / `X509_STORE_CTX_new` / `X509_STORE_CTX_init` / `X509_verify_cert` /
+    `X509_VERIFY_PARAM_set1_host`, dlopen `libcrypto.so.3`), including validity
+    dates and hostname; result 0 = proceed, 4 = failure.  Falls back to the
+    old structural heuristic only when libcrypto is absent.
+  - Consequence: the old synthetic cert (unsigned DER) is now correctly
+    rejected (`trust=… result=4`, tier2 `eval=0 result=4 … evalWithError=0
+    err=1`).  tests/modern/crypto adds real openssl-generated certs and checks
+    `chain=good=1 badAnchor=1 badHost=1 caSelf=1 certs=1,1,1` (good leaf under
+    its CA + hostname passes; wrong anchor CA fails; wrong hostname fails; a
+    self-signed CA as its own anchor passes).
 - Gotchas (cost a long bisect of a `modern/sys` regression):
   **never re-declare an existing Foundation/CoreFoundation symbol with
   `@_silgen_name` in a new file of the same module** — adding

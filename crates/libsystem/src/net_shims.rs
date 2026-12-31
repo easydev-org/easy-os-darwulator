@@ -563,8 +563,19 @@ unsafe fn https_via_curl(url: &str, method: &str, body: &[u8], out: *mut NetHttp
     let _ = setopt(h, CURLOPT_NOSIGNAL, 1i64);
     let _ = setopt(h, CURLOPT_TIMEOUT, 30i64);
     let _ = setopt(h, CURLOPT_FOLLOWLOCATION, 1i64);
-    let _ = setopt(h, CURLOPT_SSL_VERIFYPEER, 0i64);
-    let _ = setopt(h, CURLOPT_SSL_VERIFYHOST, 0i64);
+    // TLS verification: opt-in via DW_TLS_CAINFO=<ca.pem> (verifies peer and
+    // hostname against that CA) or DW_TLS_VERIFY=1 (system trust store).  With
+    // neither, keep the historical permissive default used by offline tests.
+    let cainfo = std::env::var("DW_TLS_CAINFO").ok().filter(|v| !v.is_empty());
+    let verify = cainfo.is_some() || std::env::var("DW_TLS_VERIFY").map(|v| v == "1").unwrap_or(false);
+    let _ = setopt(h, CURLOPT_SSL_VERIFYPEER, if verify { 1i64 } else { 0i64 });
+    let _ = setopt(h, CURLOPT_SSL_VERIFYHOST, if verify { 2i64 } else { 0i64 });
+    if let Some(ref ca) = cainfo {
+        const CURLOPT_CAINFO: c_int = 10065;
+        if let Ok(c) = std::ffi::CString::new(ca.as_str()) {
+            let _ = setopt(h, CURLOPT_CAINFO, c.as_ptr());
+        }
+    }
     let _ = setopt(h, CURLOPT_WRITEFUNCTION, write_cb as *const () as *mut c_void);
     let _ = setopt(h, CURLOPT_WRITEDATA, &mut bodybuf as *mut Buf as *mut c_void);
     let _ = setopt(h, CURLOPT_HEADERFUNCTION, write_cb as *const () as *mut c_void);
