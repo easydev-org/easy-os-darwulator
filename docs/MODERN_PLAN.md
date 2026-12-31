@@ -969,6 +969,19 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
     `face_req=rev=3 res=0 done=1 ok=1`, `barcode_req=res=0 done=1 supported=18
     set=1`, `face_obs=roll=0.1 yaw=-0.2 pitch=0.05 lm=1`,
     `barcode_obs=payload=1 desc=1 data=1`.
+- **Vision deeper requests (done, P3.6 slice)**: `VisionImpl.m` adds
+  `VNGenerateImageFeaturePrintRequest` + `VNFeaturePrintObservation`
+  (32-d feature vector from the input CGImage pixels: mean/std RGB, 8-bin
+  luminance histogram, 4×4 grid luminance means, aspect; `computeDistance:to…`
+  = squared L2), `VNClassifyImageRequest` + `VNClassificationObservation`
+  (identifier/confidence from colour/luminance scores), `VNDetectRectanglesRequest`
+  (bright-region bounding box → `VNRectangleObservation`), `VNDetectHorizonRequest`
+  + `VNHorizonObservation` (angle/transform from vertical-gradient slope),
+  `VNGenerateAttentionBasedSaliencyImageRequest` /
+  `VNGenerateObjectnessBasedSaliencyImageRequest` + `VNPixelBufferObservation` /
+  `VNSaliencyImageObservation`; `VNImageRequestHandler` now keeps an RGBA copy
+  of the CGImage and dispatches `performRequests:` per request class.  Probe:
+  `vision2=ok=1 fp=32 type=1 dist=1,0.0 cls=4,dark rect=1 hor=1 sal=1`.
 - **CoreML multi-layer / classifier models (done, P3.6 slice)**: the JSON
   model format now also accepts
   `{"type":"mlp","inputs":["x","y"],"layers":[{"weights":[[..],[..]],"bias":[..],"activation":"relu"},…],"output":"score"}`
@@ -1073,7 +1086,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
 | 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART (`modern/fs`, `modern/sys`: FSEvents, session trash/xattr, search paths, NSUserDefaults, .strings) |
 | 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART (`modern/sys`: app container, launchd/plist, localization) |
-| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer, AVAssetExportSession, WKWebView DOM+JS + navigation history/delegate/user scripts/messages, MLModel JSON linear/MLP/classifier prediction + modelDescription, Vision request/handler/observation objects, CoreImage pixel filters; remaining: CoreML/Vision native detectors, WebKit layout/rendering, real media codecs) |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer, AVAssetExportSession, WKWebView DOM+JS + navigation history/delegate/user scripts/messages, MLModel JSON linear/MLP/classifier prediction + modelDescription, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency computed from image pixels, CoreImage pixel filters; remaining: native neural detectors (OCR/face), WebKit layout/rendering, real media codecs) |
 
 **Global acceptance for every stream**
 1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate

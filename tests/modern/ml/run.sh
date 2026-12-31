@@ -28,6 +28,7 @@ face_obs=roll=0.1 yaw=-0.2 pitch=0.05 lm=1
 barcode_obs=payload=1 desc=1 data=1
 mlp=loaded=1 err=1 score=11.00 descIn=2 descOut=1
 classifier=loaded=1 label=dog probCount=2 predName=classLabel
+vision2=ok=1 fp=32 type=1 dist=1,0.0 cls=4,dark rect=1 hor=1 sal=1
 ML_PROBE_DONE
 EXP
 )"

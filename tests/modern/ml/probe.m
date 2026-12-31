@@ -138,6 +138,32 @@ int main(void) {
                lab && [lab stringValue] ? [[lab stringValue] UTF8String] : "(null)",
                prob ? (int)[[prob dictionaryValue] count] : -1,
                [[[cls modelDescription] predictedFeatureName] UTF8String] ?: "(null)");
+        // ---- P3.6 Vision deeper requests: featureprint / classify / rectangles / horizon / saliency ----
+        {
+            extern void *_dwCGImageCreateRGBA(const unsigned char *px, int w, int h);
+            unsigned char vpx[8*8*4];
+            for (int i = 0; i < 8*8; i++) { vpx[i*4]=0; vpx[i*4+1]=0; vpx[i*4+2]=0; vpx[i*4+3]=255; }
+            for (int yy = 3; yy < 5; yy++) for (int xx = 3; xx < 5; xx++) { int i = (yy*8+xx)*4; vpx[i]=255; vpx[i+1]=255; vpx[i+2]=255; }
+            void *cgv = _dwCGImageCreateRGBA(vpx, 8, 8);
+            VNImageRequestHandler *vh = [[VNImageRequestHandler alloc] initWithCGImage:(CGImageRef)cgv options:@{}];
+            VNGenerateImageFeaturePrintRequest *fp1 = [[VNGenerateImageFeaturePrintRequest alloc] init];
+            VNGenerateImageFeaturePrintRequest *fp2 = [[VNGenerateImageFeaturePrintRequest alloc] init];
+            VNClassifyImageRequest *cl = [[VNClassifyImageRequest alloc] init];
+            VNDetectRectanglesRequest *rr = [[VNDetectRectanglesRequest alloc] init];
+            VNDetectHorizonRequest *hr = [[VNDetectHorizonRequest alloc] init];
+            VNGenerateAttentionBasedSaliencyImageRequest *sr = [[VNGenerateAttentionBasedSaliencyImageRequest alloc] init];
+            NSError *ve = nil;
+            BOOL vok = [vh performRequests:@[fp1, fp2, cl, rr, hr, sr] error:&ve];
+            VNFeaturePrintObservation *fa = (VNFeaturePrintObservation *)[[fp1 results] objectAtIndexedSubscript:0];
+            VNFeaturePrintObservation *fb = (VNFeaturePrintObservation *)[[fp2 results] objectAtIndexedSubscript:0];
+            float vd = -1;
+            BOOL dok = [fa computeDistance:&vd toFeaturePrintObservation:fb error:&ve];
+            VNClassificationObservation *c0 = (VNClassificationObservation *)[[cl results] objectAtIndexedSubscript:0];
+            printf("vision2=ok=%d fp=%lu type=%lu dist=%d,%.1f cls=%d,%s rect=%d hor=%d sal=%d\n", vok ? 1 : 0,
+                   (unsigned long)[fa elementCount], (unsigned long)[fa elementType], dok ? 1 : 0, vd,
+                   (int)[[cl results] count], [[c0 identifier] UTF8String],
+                   (int)[[rr results] count], (int)[[hr results] count], (int)[[sr results] count]);
+        }
         printf("ML_PROBE_DONE\n");
     }
     return 0;

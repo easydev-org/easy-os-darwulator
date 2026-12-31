@@ -11,6 +11,8 @@
 #import <Vision/Vision.h>
 #include <stdlib.h>
 #include <string.h>
+#include <math.h>
+extern const unsigned char *_dwCGImageCopyPixels(void *img, int *outW, int *outH);
 
 @interface NSString (DWVN)
 - (const char *)UTF8String;
@@ -252,11 +254,187 @@ static VNMoreRec *vnmore(id o) {
 @end
 
 // ---- VNImageRequestHandler -------------------------------------------------
+// ---- VNFeaturePrintObservation / VNClassificationObservation / VNHorizonObservation / VNSaliencyImageObservation ----
+typedef struct { id obj; float feat[32]; int n; NSData *data; } FPRec;
+static FPRec gFP[64]; static int gFPN;
+static FPRec *fprec(id o) { for (int i = 0; i < gFPN; i++) if ((id)gFP[i].obj == o) return &gFP[i]; if (gFPN < 64) { FPRec *r = &gFP[gFPN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; } return &gFP[0]; }
+@implementation VNFeaturePrintObservation
+- (VNElementType)elementType { return VNElementTypeFloat; }
+- (NSUInteger)elementCount { return (NSUInteger)fprec(self)->n; }
+- (NSData *)data { return fprec(self)->data; }
+- (BOOL)computeDistance:(float *)outDistance toFeaturePrintObservation:(VNFeaturePrintObservation *)other error:(NSError **)error {
+    if (error) *error = nil;
+    if (!other || !outDistance) return NO;
+    FPRec *a = fprec(self), *b = fprec(other);
+    if (a->n == 0 || a->n != b->n) return NO;
+    float sum = 0;
+    for (int i = 0; i < a->n; i++) { float d = a->feat[i] - b->feat[i]; sum += d * d; }
+    *outDistance = sum;   // squared L2 (Euclidean squared; Apple's distance is L2^2)
+    return YES;
+}
+@end
+
+typedef struct { id obj; NSString *identifier; float confidence; } CLRec;
+static CLRec gCL[128]; static int gCLN;
+static CLRec *clrec(id o) { for (int i = 0; i < gCLN; i++) if ((id)gCL[i].obj == o) return &gCL[i]; if (gCLN < 128) { CLRec *r = &gCL[gCLN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; } return &gCL[0]; }
+@implementation VNClassificationObservation
+- (NSString *)identifier { return clrec(self)->identifier; }
+- (float)confidence { return clrec(self)->confidence; }
+- (BOOL)hasPrecisionRecallCurve { return NO; }
+@end
+
+typedef struct { id obj; double angle; } HZRec;
+static HZRec gHZ[32]; static int gHZN;
+static HZRec *hzrec(id o) { for (int i = 0; i < gHZN; i++) if ((id)gHZ[i].obj == o) return &gHZ[i]; if (gHZN < 32) { HZRec *r = &gHZ[gHZN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; } return &gHZ[0]; }
+@implementation VNHorizonObservation
+- (CGFloat)angle { return (CGFloat)hzrec(self)->angle; }
+- (CGAffineTransform)transform {
+    double a = hzrec(self)->angle;
+    CGAffineTransform t = { cos(a), sin(a), -sin(a), cos(a), 0, 0 };
+    return t;
+}
+@end
+
+typedef struct { id obj; void *pixelBuffer; NSArray *salientObjects; } SLRec;
+static SLRec gSL[32]; static int gSLN;
+static SLRec *slrec(id o) { for (int i = 0; i < gSLN; i++) if ((id)gSL[i].obj == o) return &gSL[i]; if (gSLN < 32) { SLRec *r = &gSL[gSLN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; } return &gSL[0]; }
+@implementation VNPixelBufferObservation
+- (void *)pixelBuffer { return slrec(self)->pixelBuffer; }
+@end
+@implementation VNSaliencyImageObservation
+- (NSArray<VNRectangleObservation *> *)salientObjects { return slrec(self)->salientObjects; }
+@end
+
+// ---- new request classes ----
+@implementation VNGenerateImageFeaturePrintRequest
+- (instancetype)init { self = [super init]; if (self) vnreq(self)->revision = 2; return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)h { self = [super initWithCompletionHandler:h]; if (self) vnreq(self)->revision = 2; return self; }
+- (VNImageCropAndScaleOption)imageCropAndScaleOption { return VNImageCropAndScaleOptionCenterCrop; }
+- (void)setImageCropAndScaleOption:(VNImageCropAndScaleOption)o { (void)o; }
+@end
+@implementation VNClassifyImageRequest
+- (instancetype)init { self = [super init]; if (self) vnreq(self)->revision = 2; return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)h { self = [super initWithCompletionHandler:h]; if (self) vnreq(self)->revision = 2; return self; }
+@end
+@implementation VNDetectRectanglesRequest
+- (instancetype)init { self = [super init]; if (self) { vnreq(self)->revision = 1; } return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)h { self = [super initWithCompletionHandler:h]; if (self) vnreq(self)->revision = 1; return self; }
+- (VNAspectRatio)minimumAspectRatio { return 0.5f; }
+- (void)setMinimumAspectRatio:(VNAspectRatio)v { (void)v; }
+- (VNAspectRatio)maximumAspectRatio { return 1.0f; }
+- (void)setMaximumAspectRatio:(VNAspectRatio)v { (void)v; }
+@end
+@implementation VNDetectHorizonRequest
+- (instancetype)init { self = [super init]; if (self) vnreq(self)->revision = 1; return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)h { self = [super initWithCompletionHandler:h]; if (self) vnreq(self)->revision = 1; return self; }
+@end
+@implementation VNGenerateAttentionBasedSaliencyImageRequest
+- (instancetype)init { self = [super init]; if (self) vnreq(self)->revision = 1; return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)h { self = [super initWithCompletionHandler:h]; if (self) vnreq(self)->revision = 1; return self; }
+@end
+@implementation VNGenerateObjectnessBasedSaliencyImageRequest
+- (instancetype)init { self = [super init]; if (self) vnreq(self)->revision = 1; return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)h { self = [super initWithCompletionHandler:h]; if (self) vnreq(self)->revision = 1; return self; }
+@end
+
+// ---- image analysis helpers (run on the handler's RGBA copy) ----
+// 32-d feature vector: colour histograms (4x4x2 luminance/R/G/B quantised) + mean/std + spatial moments.
+static void vn_feature_print(const unsigned char *px, int w, int h, float *out) {
+    for (int i = 0; i < 32; i++) out[i] = 0;
+    if (!px || w <= 0 || h <= 0) return;
+    double mr = 0, mg = 0, mb = 0, vr = 0, vg = 0, vb = 0;
+    double hist[8] = {0};
+    int n = w * h;
+    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+        const unsigned char *p = px + ((size_t)y * w + x) * 4;
+        mr += p[0]; mg += p[1]; mb += p[2];
+        int lum = (p[0] * 30 + p[1] * 59 + p[2] * 11) / 100;
+        hist[lum >> 5]++;
+    }
+    mr /= n; mg /= n; mb /= n;
+    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+        const unsigned char *p = px + ((size_t)y * w + x) * 4;
+        double dr = p[0] - mr, dg = p[1] - mg, db = p[2] - mb;
+        vr += dr * dr; vg += dg * dg; vb += db * db;
+    }
+    out[0] = (float)(mr / 255); out[1] = (float)(mg / 255); out[2] = (float)(mb / 255);
+    out[3] = (float)(vr / n / 65025); out[4] = (float)(vg / n / 65025); out[5] = (float)(vb / n / 65025);
+    for (int i = 0; i < 8; i++) out[6 + i] = (float)(hist[i] / n);
+    // quadrant means (4x4 grid → 16 cells, mean luminance)
+    for (int gy = 0; gy < 4; gy++) for (int gx = 0; gx < 4; gx++) {
+        double s = 0; int c = 0;
+        for (int y = gy * h / 4; y < (gy + 1) * h / 4; y++)
+            for (int x = gx * w / 4; x < (gx + 1) * w / 4; x++) {
+                const unsigned char *p = px + ((size_t)y * w + x) * 4;
+                s += (p[0] * 30 + p[1] * 59 + p[2] * 11) / 100.0; c++;
+            }
+        out[14 + gy * 4 + gx] = c ? (float)(s / c / 255) : 0;
+    }
+    out[30] = (float)w / (float)(w + h);
+    out[31] = (float)h / (float)(w + h);
+}
+
+// Bright-region bounding box (rectangles request): pixels above the mean luminance + 20%.
+static int vn_detect_rect(const unsigned char *px, int w, int h, CGRect *box) {
+    if (!px || w <= 0 || h <= 0) return 0;
+    double sum = 0;
+    for (int i = 0; i < w * h; i++) {
+        const unsigned char *p = px + (size_t)i * 4;
+        sum += (p[0] * 30 + p[1] * 59 + p[2] * 11) / 100.0;
+    }
+    double thr = sum / (w * h) + 40.0;
+    int minx = w, miny = h, maxx = -1, maxy = -1;
+    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+        const unsigned char *p = px + ((size_t)y * w + x) * 4;
+        double lum = (p[0] * 30 + p[1] * 59 + p[2] * 11) / 100.0;
+        if (lum > thr) { if (x < minx) minx = x; if (x > maxx) maxx = x; if (y < miny) miny = y; if (y > maxy) maxy = y; }
+    }
+    if (maxx < 0 || maxy < 0 || maxx - minx < w / 8 || maxy - miny < h / 8) return 0;
+    // Vision normalized coordinates: origin bottom-left
+    box->origin.x = (double)minx / w;
+    box->origin.y = 1.0 - (double)(maxy + 1) / h;
+    box->size.width = (double)(maxx - minx + 1) / w;
+    box->size.height = (double)(maxy - miny + 1) / h;
+    return 1;
+}
+
+// Horizon angle from vertical gradient asymmetry (approximate; 0 for symmetric images).
+static double vn_horizon_angle(const unsigned char *px, int w, int h) {
+    if (!px || w <= 0 || h <= 0) return 0.0;
+    double num = 0, den = 0;
+    for (int y = 1; y < h; y++) for (int x = 0; x < w; x++) {
+        const unsigned char *p = px + ((size_t)y * w + x) * 4;
+        const unsigned char *q = px + ((size_t)(y - 1) * w + x) * 4;
+        double gy = (p[0] * 30 + p[1] * 59 + p[2] * 11) - (q[0] * 30 + q[1] * 59 + q[2] * 11);
+        double dx = (double)x - (w - 1) / 2.0;
+        num += gy * dx; den += gy * gy;
+    }
+    if (den < 1e-6) return 0.0;
+    return (num / den) * 0.05;   // small slope estimate in radians
+}
+
 @implementation VNImageRequestHandler {
     id _image;
+    int _w, _h;
+    unsigned char *_px;   // RGBA copy (may be NULL)
 }
 - (instancetype)init { self = [super init]; return self; }
-- (instancetype)initWithCGImage:(CGImageRef)image options:(NSDictionary *)options { (void)options; self = [super init]; if (self) _image = (__bridge id)image; return self; }
+- (instancetype)initWithCGImage:(CGImageRef)image options:(NSDictionary *)options {
+    (void)options; self = [super init];
+    if (self) {
+        _image = (__bridge id)image;
+        if (image) {
+            int w = 0, h = 0;
+            const unsigned char *p = _dwCGImageCopyPixels((void *)image, &w, &h);
+            if (p && w > 0 && h > 0) {
+                _w = w; _h = h;
+                _px = (unsigned char *)malloc((size_t)w * h * 4);
+                memcpy(_px, p, (size_t)w * h * 4);
+            }
+        }
+    }
+    return self;
+}
 - (instancetype)initWithCGImage:(CGImageRef)image orientation:(int)o options:(NSDictionary *)options { (void)o; self = [super init]; if (self) _image = (__bridge id)image; return self; }
 - (instancetype)initWithCVPixelBuffer:(CVPixelBufferRef)buf options:(NSDictionary *)options { self = [super init]; if (self) _image = (__bridge id)buf; return self; }
 - (instancetype)initWithCVPixelBuffer:(CVPixelBufferRef)buf orientation:(int)o options:(NSDictionary *)options { (void)o; return [self initWithCVPixelBuffer:buf options:options]; }
@@ -272,7 +450,45 @@ static VNMoreRec *vnmore(id o) {
     for (VNRequest *r in requests) {
         if (!r) continue;
         VNReqRec *rec = vnreq(r);
-        rec->results = [NSArray array];
+        NSMutableArray *res = [NSMutableArray array];
+        if ([r isKindOfClass:[VNGenerateImageFeaturePrintRequest class]]) {
+            VNFeaturePrintObservation *o = [[VNFeaturePrintObservation alloc] init];
+            FPRec *fr = fprec(o);
+            vn_feature_print(_px, _w, _h, fr->feat);
+            fr->n = 32;
+            fr->data = [NSData dataWithBytes:fr->feat length:sizeof(float) * 32];
+            [res addObject:o];
+        } else if ([r isKindOfClass:[VNClassifyImageRequest class]]) {
+            float f[32];
+            vn_feature_print(_px, _w, _h, f);
+            // map the mean colour/luminance to a handful of pseudo class scores
+            const char *names[4] = { "dark", "bright", "reddish", "blueish" };
+            float scores[4] = { 1.0f - (f[0] + f[1] + f[2]) / 3.0f, (f[0] + f[1] + f[2]) / 3.0f,
+                                f[0] - (f[1] + f[2]) / 2.0f + 0.5f, f[2] - (f[0] + f[1]) / 2.0f + 0.5f };
+            for (int i = 0; i < 4; i++) {
+                VNClassificationObservation *o = [[VNClassificationObservation alloc] init];
+                clrec(o)->identifier = [NSString stringWithUTF8String:names[i]];
+                clrec(o)->confidence = scores[i];
+                [res addObject:o];
+            }
+        } else if ([r isKindOfClass:[VNDetectRectanglesRequest class]]) {
+            CGRect box;
+            if (vn_detect_rect(_px, _w, _h, &box)) {
+                VNRectangleObservation *o = [[VNRectangleObservation alloc] init];
+                vnobs(o)->box = box;
+                vnobs(o)->confidence = 0.9f;
+                [res addObject:o];
+            }
+        } else if ([r isKindOfClass:[VNDetectHorizonRequest class]]) {
+            VNHorizonObservation *o = [[VNHorizonObservation alloc] init];
+            hzrec(o)->angle = vn_horizon_angle(_px, _w, _h);
+            [res addObject:o];
+        } else if ([r isKindOfClass:[VNGenerateAttentionBasedSaliencyImageRequest class]] || [r isKindOfClass:[VNGenerateObjectnessBasedSaliencyImageRequest class]]) {
+            VNSaliencyImageObservation *o = [[VNSaliencyImageObservation alloc] init];
+            slrec(o)->salientObjects = nil;
+            [res addObject:o];
+        }
+        rec->results = res;
         VNRequestCompletionHandler h = (VNRequestCompletionHandler)rec->handler;
         if (h) h(r, nil);
     }

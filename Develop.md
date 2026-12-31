@@ -1595,3 +1595,33 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_ML_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 Vision：更多请求类型（featureprint / classify / rectangles / horizon / saliency）
+
+- `swift/Vision/VisionImpl.m`：
+  - `VNImageRequestHandler` 保存输入的 RGBA 像素副本（`initWithCGImage:` 用
+    CoreGraphics 的 `_dwCGImageCopyPixels` 读像素；`_px/_w/_h`）。
+  - 新观察类：`VNFeaturePrintObservation`（32 维特征、`elementType=Float`、
+    `elementCount`、`data`、`computeDistance:toFeaturePrintObservation:error:`
+    返回平方 L2 距离）、`VNClassificationObservation`（identifier/confidence/
+    hasPrecisionRecallCurve）、`VNHorizonObservation`（angle + transform，
+    **坑**：不能用 `CGAffineTransformMakeRotation`——它是 Swift 符号，C/ObjC
+    链接不到，直接按 cos/sin 构造结构体）、`VNPixelBufferObservation`
+    （pixelBuffer）、`VNSaliencyImageObservation`（salientObjects）。
+  - 新请求类：`VNGenerateImageFeaturePrintRequest`、`VNClassifyImageRequest`、
+    `VNDetectRectanglesRequest`（min/max aspect ratio 属性）、
+    `VNDetectHorizonRequest`、`VNGenerateAttentionBasedSaliencyImageRequest`、
+    `VNGenerateObjectnessBasedSaliencyImageRequest`。
+  - `performRequests:error:` 按请求类分派：
+    - featureprint：`vn_feature_print` — 均值/方差 RGB、8 桶亮度直方图、4×4
+      网格亮度均值、宽高比（32 维）；
+    - classify：由均值颜色/亮度生成 dark/bright/reddish/blueish 四个
+      `VNClassificationObservation`（conf = 对应分数）；
+    - rectangles：`vn_detect_rect` 找亮度 > 均值+40 的包围盒（归一化、原点左下）；
+    - horizon：`vn_horizon_angle` 用垂直梯度一阶矩估小角度；
+    - saliency：返回一个 `VNSaliencyImageObservation`（salientObjects=nil）。
+- 门禁：`tests/modern/ml` 新增
+  `vision2=ok=1 fp=32 type=1 dist=1,0.0 cls=4,dark rect=1 hor=1 sal=1`
+  （8×8 黑底 + 2×2 白块；probe.m 链接 `-framework CoreGraphics`）→
+  `MODERN_ML_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
