@@ -1525,3 +1525,40 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `vkCreateImage`。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）、tests/metal 4 项 PASS。
+### P2.3 Metal：GL 混合 / 剔除 / 深度状态与跨 draw 目标持久化
+
+- `swift/Metal/MetalGL.c`：
+  - 新增 GL 入口 `glBlendFuncSeparate`、`glBlendEquationSeparate`、`glBlendColor`、
+    `glCullFace`、`glFrontFace`（`glEnable/glDisable/glDepthFunc` 已有）。
+  - `DWGLState{blend_enabled, src_rgb/dst_rgb/rgb_op, src_a/dst_a/a_op,
+    blend_color[4], cull(0 none/1 front/2 back), depth_func}`；
+    `gl_blend_factor`（MTLBlendFactor 0..14 → GL_ZERO/ONE/SRC_COLOR/.../
+    CONSTANT_ALPHA）、`gl_blend_op`（add/subtract/reverseSubtract/min/max）、
+    `gl_depth_func`（never..always）。
+  - `draw3d_impl` 末尾增加 `const DWGLState *state`、`const unsigned char
+    *initial_rgba`、`const float *initial_depth`、`float *out_depth`；
+    新导出 `dw_gl_draw3d_state(..., state)` 与 `dw_gl_draw3d_persist(...,
+    initial_rgba, initial_depth, out_depth)`（`dw_gl_draw3d_sampler` 传 NULL）。
+  - 持久化目标：颜色纹理 `glTexImage2D(..., initial_rgba)` 直接上传上一轮像素
+    （`initial_rgba` 非空时跳过 `glClear(COLOR)`）；深度用**纹理**（不是
+    renderbuffer）上传 `initial_depth`，格式必须是 **`GL_DEPTH_COMPONENT32F
+    (0x8CAC)` + `GL_FLOAT`**（GLES3 的 `DEPTH_COMPONENT24` 只接受
+    `GL_UNSIGNED_INT`，用 float 上传会 GL_INVALID_OPERATION → 深度全 1 →
+    所有片元被 depth test 丢弃）；结束后 `glReadPixels(GL_DEPTH_COMPONENT,
+    GL_FLOAT, out_depth)` 回读。
+- `swift/Metal/MetalGL.swift`：`_DWGLState` 结构、`_dwGLDraw3DState` /
+  `_dwGLDraw3DPersist` 的 silgen 绑定；`dwGLRender3D(..., state:,
+  initialRGBA:, initialDepth:, outDepth:)`。
+- `swift/Metal/Metal.swift`：
+  - 全局 `_dwGLTargetRGBA/_dwGLTargetDepth: [ObjectIdentifier: …]`；
+    `MTLRenderCommandEncoder.init` 在 `loadAction == .clear` 时用 clear 颜色
+    （以及 depthAttachment.clearDepth）播种缓存。
+  - `_dwRunGLPipeline` 从 `ca`（isBlendingEnabled/各 blend factor 与 operation）、
+    `enc.blendColor`、`enc.cullMode`、`enc.depthStencil?.descriptor.depthCompareFunction`
+    组 `_DWGLState`，把缓存的初始颜色/深度传给 `dwGLRender3D`，读回后写回
+    目标纹理并更新缓存 → 混合/深度测试跨多个 draw 累积生效。
+- 门禁：`tests/modern/metal` 新增 `glblend=px=255,255,0`、
+  `glcull=none=0,255 back=0,0 front=0,255`、`gldepthmulti=px=0,255,0`
+  （eventlog 再 +13）→ `MODERN_METAL_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）、tests/metal 4 项 PASS。

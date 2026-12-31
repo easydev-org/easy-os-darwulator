@@ -543,6 +543,118 @@ struct MetalTest {
             let pSm = rtSm.getPixel(x: 4, y: 4)
             print("glsamplerpipe=px=\(pSm.r),\(pSm.g),\(pSm.b),\(pSm.a)")
 
+            // ---- GL blend / cull / depth state across draws ----
+            let mslBl = """
+            struct VIn { float4 pos [[attribute(0)]]; };
+            struct VOut { float4 pos [[position]]; float4 color; };
+            vertex VOut vb(VIn in [[stage_in]]) { VOut o; o.pos = in.pos; o.color = float4(0.0, 1.0, 0.0, 1.0); return o; }
+            fragment float4 fb(VOut in [[stage_in]]) { return in.color; }
+            vertex VOut vr(VIn in [[stage_in]]) { VOut o; o.pos = in.pos; o.color = float4(1.0, 0.0, 0.0, 1.0); return o; }
+            fragment float4 fr(VOut in [[stage_in]]) { return in.color; }
+            """
+            let libBl = try! dev.makeLibrary(source: mslBl, options: nil)
+            func quadZ(_ z: Float) -> [Float] { return [-1,-1,z,1, 1,-1,z,1, 1,1,z,1, -1,-1,z,1, 1,1,z,1, -1,1,z,1] }
+            func mkBlPipe(_ v: String, _ f: String, blend: Bool, depth: Bool) -> MTLRenderPipelineState {
+                let pd = MTLRenderPipelineDescriptor()
+                pd.vertexFunction = libBl.makeFunction(name: v)!
+                pd.fragmentFunction = libBl.makeFunction(name: f)!
+                pd.colorAttachments[0].pixelFormat = .rgba8Unorm
+                pd.vertexDescriptor = vdI
+                pd.useGLBackend = true
+                if blend {
+                    pd.colorAttachments[0].isBlendingEnabled = true
+                    pd.colorAttachments[0].sourceRGBBlendFactor = .one
+                    pd.colorAttachments[0].destinationRGBBlendFactor = .one
+                    pd.colorAttachments[0].sourceAlphaBlendFactor = .one
+                    pd.colorAttachments[0].destinationAlphaBlendFactor = .one
+                }
+                if depth { pd.depthAttachmentPixelFormat = .depth32Float }
+                return try! dev.makeRenderPipelineState(descriptor: pd)
+            }
+            // additive blend: green quad then red quad over the same target → yellow
+            let rtBl = dev.makeTexture(descriptor: tdGL)!
+            let rpBl = MTLRenderPassDescriptor.renderPassDescriptor()
+            rpBl.colorAttachments[0].texture = rtBl
+            rpBl.colorAttachments[0].loadAction = .clear
+            rpBl.colorAttachments[0].storeAction = .store
+            rpBl.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
+            let cbBl = q.makeCommandBuffer()
+            let encBl = cbBl.renderCommandEncoder(descriptor: rpBl)
+            encBl.setViewport(MTLViewport(originX: 0, originY: 0, width: 8, height: 8, znear: 0, zfar: 1))
+            let q0: [UInt8] = quadZ(0).withUnsafeBufferPointer { Array(UnsafeRawBufferPointer($0)) }
+            let qbuf0 = dev.makeBuffer(length: q0.count, options: 0)!; qbuf0.setBytes(q0)
+            encBl.setRenderPipelineState(mkBlPipe("vb", "fb", blend: true, depth: false))
+            encBl.setVertexBuffer(qbuf0, offset: 0, index: 0)
+            encBl.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 6)
+            encBl.setRenderPipelineState(mkBlPipe("vr", "fr", blend: true, depth: false))
+            encBl.setVertexBuffer(qbuf0, offset: 0, index: 0)
+            encBl.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 6)
+            encBl.endEncoding()
+            cbBl.commit()
+            let pBl = rtBl.getPixel(x: 4, y: 4)
+            print("glblend=px=\(pBl.r),\(pBl.g),\(pBl.b)")
+
+            // cull: CCW triangle; cullBack keeps it, cullFront drops it
+            let triBl: [Float] = [-1,-1,0,1, 1,-1,0,1, 1,1,0,1]
+            let tb: [UInt8] = triBl.withUnsafeBufferPointer { Array(UnsafeRawBufferPointer($0)) }
+            let tbuf = dev.makeBuffer(length: tb.count, options: 0)!; tbuf.setBytes(tb)
+            func cullDraw(_ mode: UInt) -> (UInt8, UInt8, UInt8) {
+                let rt = dev.makeTexture(descriptor: tdGL)!
+                let rp = MTLRenderPassDescriptor.renderPassDescriptor()
+                rp.colorAttachments[0].texture = rt
+                rp.colorAttachments[0].loadAction = .clear
+                rp.colorAttachments[0].storeAction = .store
+                rp.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
+                let cb = q.makeCommandBuffer()
+                let enc = cb.renderCommandEncoder(descriptor: rp)
+                enc.setRenderPipelineState(mkBlPipe("vb", "fb", blend: false, depth: false))
+                enc.setViewport(MTLViewport(originX: 0, originY: 0, width: 8, height: 8, znear: 0, zfar: 1))
+                enc.setVertexBuffer(tbuf, offset: 0, index: 0)
+                enc.setCullMode(mode)
+                enc.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 3)
+                enc.endEncoding(); cb.commit()
+                let p = rt.getPixel(x: 4, y: 4)
+                return (p.r, p.g, p.b)
+            }
+            let c0 = cullDraw(0), cbk = cullDraw(2), cfr = cullDraw(1)
+            print("glcull=none=\(c0.0),\(c0.1) back=\(cbk.0),\(cbk.1) front=\(cfr.0),\(cfr.1)")
+
+            // multi-draw depth: near green then far red with LESS → green stays
+            let ddBl = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .depth32Float, width: 8, height: 8, mipmapped: false)
+            ddBl.usage = [.shaderRead, .renderTarget]
+            let rtDp = dev.makeTexture(descriptor: tdGL)!
+            let dtexDp = dev.makeTexture(descriptor: ddBl)!
+            let rpDp = MTLRenderPassDescriptor.renderPassDescriptor()
+            rpDp.colorAttachments[0].texture = rtDp
+            rpDp.colorAttachments[0].loadAction = .clear
+            rpDp.colorAttachments[0].storeAction = .store
+            rpDp.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
+            rpDp.depthAttachment.texture = dtexDp
+            rpDp.depthAttachment.loadAction = .clear
+            rpDp.depthAttachment.clearDepth = 1.0
+            let cbDp = q.makeCommandBuffer()
+            let encDp = cbDp.renderCommandEncoder(descriptor: rpDp)
+            let dsdDp = MTLDepthStencilDescriptor()
+            dsdDp.depthCompareFunction = .less
+            dsdDp.isDepthWriteEnabled = true
+            let dssDp = dev.makeDepthStencilState(descriptor: dsdDp)!
+            let qn: [UInt8] = quadZ(0.2).withUnsafeBufferPointer { Array(UnsafeRawBufferPointer($0)) }
+            let qf: [UInt8] = quadZ(0.8).withUnsafeBufferPointer { Array(UnsafeRawBufferPointer($0)) }
+            let vbnDp = dev.makeBuffer(length: qn.count, options: 0)!; vbnDp.setBytes(qn)
+            let vbfDp = dev.makeBuffer(length: qf.count, options: 0)!; vbfDp.setBytes(qf)
+            encDp.setViewport(MTLViewport(originX: 0, originY: 0, width: 8, height: 8, znear: 0, zfar: 1))
+            encDp.setDepthStencilState(dssDp)
+            encDp.setRenderPipelineState(mkBlPipe("vb", "fb", blend: false, depth: true))
+            encDp.setVertexBuffer(vbnDp, offset: 0, index: 0)
+            encDp.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 6)
+            encDp.setRenderPipelineState(mkBlPipe("vr", "fr", blend: false, depth: true))
+            encDp.setVertexBuffer(vbfDp, offset: 0, index: 0)
+            encDp.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 6)
+            encDp.endEncoding()
+            cbDp.commit()
+            let pDp = rtDp.getPixel(x: 4, y: 4)
+            print("gldepthmulti=px=\(pDp.r),\(pDp.g),\(pDp.b)")
+
             // MTLTexture convenience: render GL into a Metal texture and read back
             let td8 = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: 8, height: 8, mipmapped: false)
             td8.usage = [.shaderRead, .renderTarget]

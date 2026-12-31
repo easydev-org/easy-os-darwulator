@@ -119,6 +119,11 @@ static void (*p_glDrawElements)(GLenum, GLsizei, GLenum, const void *);
 static void (*p_glDrawArraysInstanced)(GLenum, GLint, GLsizei, GLsizei);
 static void (*p_glDrawElementsInstanced)(GLenum, GLsizei, GLenum, const void *, GLsizei);
 static void (*p_glGenerateMipmap)(GLenum);
+static void (*p_glBlendFuncSeparate)(GLenum, GLenum, GLenum, GLenum);
+static void (*p_glBlendEquationSeparate)(GLenum, GLenum);
+static void (*p_glBlendColor)(GLfloat, GLfloat, GLfloat, GLfloat);
+static void (*p_glCullFace)(GLenum);
+static void (*p_glFrontFace)(GLenum);
 static void (*p_glDispatchCompute)(GLuint, GLuint, GLuint);
 static void (*p_glBindBufferBase)(GLenum, GLuint, GLuint);
 static void (*p_glMemoryBarrier)(GLbitfield);
@@ -187,7 +192,8 @@ int dw_gl_init(void) {
     LOAD(glGenBuffers); LOAD(glBindBuffer); LOAD(glBufferData); LOAD(glEnableVertexAttribArray); LOAD(glVertexAttribPointer);
     LOAD(glViewport); LOAD(glClearColor); LOAD(glClear); LOAD(glEnable); LOAD(glDisable); LOAD(glDepthFunc);
     LOAD(glDrawArrays); LOAD(glReadPixels); LOAD(glFinish); LOAD(glPixelStorei);
-    LOAD(glDrawElements); LOAD(glDrawArraysInstanced); LOAD(glDrawElementsInstanced); LOAD(glGenerateMipmap); LOAD(glDispatchCompute); LOAD(glBindBufferBase); LOAD(glMemoryBarrier); LOAD(glMapBufferRange); LOAD(glUnmapBuffer);
+    LOAD(glDrawElements); LOAD(glDrawArraysInstanced); LOAD(glDrawElementsInstanced); LOAD(glGenerateMipmap);
+    LOAD(glBlendFuncSeparate); LOAD(glBlendEquationSeparate); LOAD(glBlendColor); LOAD(glCullFace); LOAD(glFrontFace); LOAD(glDispatchCompute); LOAD(glBindBufferBase); LOAD(glMemoryBarrier); LOAD(glMapBufferRange); LOAD(glUnmapBuffer);
 
     const char *r = (const char *)p_glGetString(0x1F01 /* GL_RENDERER */);
     const char *v = (const char *)p_glGetString(0x1F02 /* GL_VERSION */);
@@ -231,6 +237,60 @@ static GLuint compile_shader(GLenum type, const char *src) {
  * modes 0=clamp 1=repeat 2=mirror 3=clampToZero; mip 1 → generate mipmaps. */
 typedef struct { int min_filter, mag_filter, wrap_s, wrap_t, mip; } DWGLSampler;
 
+/* Render state: blending (Metal MTLBlendFactor / MTLBlendOperation raw values),
+ * cull mode (0 none, 1 front, 2 back) and depth compare (MTLCompareFunction). */
+typedef struct {
+    int blend_enabled;
+    int src_rgb, dst_rgb, rgb_op;
+    int src_a, dst_a, a_op;
+    float blend_color[4];
+    int cull;        /* 0 none, 1 front, 2 back */
+    int depth_func;  /* MTLCompareFunction raw: 0 never,1 less,2 equal,3 lessEqual,4 greater,5 notEqual,6 greaterEqual,7 always */
+} DWGLState;
+
+static GLenum gl_blend_factor(int f) {
+    switch (f) {
+    case 0: return 0x0000; /* GL_ZERO */
+    case 1: return 0x0001; /* GL_ONE */
+    case 2: return 0x0300; /* GL_SRC_COLOR */
+    case 3: return 0x0301; /* GL_ONE_MINUS_SRC_COLOR */
+    case 4: return 0x0302; /* GL_SRC_ALPHA */
+    case 5: return 0x0303; /* GL_ONE_MINUS_SRC_ALPHA */
+    case 6: return 0x0304; /* GL_DST_ALPHA */
+    case 7: return 0x0305; /* GL_ONE_MINUS_DST_ALPHA */
+    case 8: return 0x0306; /* GL_DST_COLOR */
+    case 9: return 0x0307; /* GL_ONE_MINUS_DST_COLOR */
+    case 10: return 0x0308; /* GL_SRC_ALPHA_SATURATE */
+    case 11: return 0x8001; /* GL_CONSTANT_COLOR */
+    case 12: return 0x8002; /* GL_ONE_MINUS_CONSTANT_COLOR */
+    case 13: return 0x8003; /* GL_CONSTANT_ALPHA */
+    case 14: return 0x8004; /* GL_ONE_MINUS_CONSTANT_ALPHA */
+    default: return 0x0001;
+    }
+}
+static GLenum gl_blend_op(int op) {
+    switch (op) {
+    case 0: return 0x8006; /* GL_FUNC_ADD */
+    case 1: return 0x800A; /* GL_FUNC_SUBTRACT */
+    case 2: return 0x800B; /* GL_FUNC_REVERSE_SUBTRACT */
+    case 3: return 0x8007; /* GL_MIN */
+    case 4: return 0x8008; /* GL_MAX */
+    default: return 0x8006;
+    }
+}
+static GLenum gl_depth_func(int f) {
+    switch (f) {
+    case 0: return 0x0200; /* GL_NEVER */
+    case 1: return 0x0201; /* GL_LESS */
+    case 2: return 0x0202; /* GL_EQUAL */
+    case 3: return 0x0203; /* GL_LEQUAL */
+    case 4: return 0x0204; /* GL_GREATER */
+    case 5: return 0x0205; /* GL_NOTEQUAL */
+    case 6: return 0x0206; /* GL_GEQUAL */
+    default: return 0x0207; /* GL_ALWAYS */
+    }
+}
+
 static GLint gl_filter(int linear) { return linear ? 0x2601 /* GL_LINEAR */ : 0x2600 /* GL_NEAREST */; }
 static GLint gl_wrap(int mode) {
     switch (mode) {
@@ -249,7 +309,8 @@ static int draw3d_impl(int w, int h,
                        const unsigned char *tex_rgba, int tex_w, int tex_h,
                        int use_depth, unsigned char *out_rgba,
                        const unsigned int *indices, int nindices, int instance_count,
-                       const DWGLSampler *sampler) {
+                       const DWGLSampler *sampler, const DWGLState *state,
+                       const unsigned char *initial_rgba, const float *initial_depth, float *out_depth) {
     if (!dw_gl_init()) return -1;
     if (w <= 0 || h <= 0 || !vs || !fs || !verts || !out_rgba) { snprintf(g_last_error, sizeof g_last_error, "bad args"); return -2; }
     GLuint vsh = compile_shader(0x8B31 /* GL_VERTEX_SHADER */, vs);
@@ -273,7 +334,7 @@ static int draw3d_impl(int w, int h,
     GLuint tex = 0, fbo = 0, rbo = 0;
     p_glGenTextures(1, &tex);
     p_glBindTexture(0x0DE1 /* GL_TEXTURE_2D */, tex);
-    p_glTexImage2D(0x0DE1, 0, 0x8058 /* GL_RGBA8 */, w, h, 0, 0x1908 /* GL_RGBA */, 0x1401 /* GL_UNSIGNED_BYTE */, NULL);
+    p_glTexImage2D(0x0DE1, 0, 0x8058 /* GL_RGBA8 */, w, h, 0, 0x1908 /* GL_RGBA */, 0x1401 /* GL_UNSIGNED_BYTE */, initial_rgba);
     p_glTexParameteri(0x0DE1, 0x2801 /* GL_TEXTURE_MIN_FILTER */, 0x2601 /* GL_LINEAR */);
     p_glTexParameteri(0x0DE1, 0x2800 /* GL_TEXTURE_MAG_FILTER */, 0x2601);
     p_glTexParameteri(0x0DE1, 0x2802 /* GL_TEXTURE_WRAP_S */, 0x812F /* GL_CLAMP_TO_EDGE */);
@@ -282,14 +343,52 @@ static int draw3d_impl(int w, int h,
     p_glBindFramebuffer(0x8D40 /* GL_FRAMEBUFFER */, fbo);
     p_glFramebufferTexture2D(0x8D40, 0x8CE0 /* GL_COLOR_ATTACHMENT0 */, 0x0DE1, tex, 0);
     if (use_depth) {
-        p_glGenRenderbuffers(1, &rbo);
-        p_glBindRenderbuffer(0x8D41 /* GL_RENDERBUFFER */, rbo);
-        p_glRenderbufferStorage(0x8D41, 0x81A6 /* GL_DEPTH_COMPONENT24 */, w, h);
-        p_glFramebufferRenderbuffer(0x8D40, 0x8D00 /* GL_DEPTH_ATTACHMENT */, 0x8D41, rbo);
+        if (initial_depth) {
+            /* depth texture carrying the previous pass's depth values */
+            GLuint dtex = 0;
+            p_glGenTextures(1, &dtex);
+            p_glActiveTexture(0x84C1 /* GL_TEXTURE1 */);
+            p_glBindTexture(0x0DE1, dtex);
+            /* GLES3 only allows GL_UNSIGNED_INT with DEPTH_COMPONENT24; use
+             * DEPTH_COMPONENT32F so the float depth values upload directly. */
+            p_glTexImage2D(0x0DE1, 0, 0x8CAC /* GL_DEPTH_COMPONENT32F */, w, h, 0, 0x1902 /* GL_DEPTH_COMPONENT */, 0x1406 /* GL_FLOAT */, initial_depth);
+            p_glTexParameteri(0x0DE1, 0x2801, 0x2600 /* NEAREST */);
+            p_glTexParameteri(0x0DE1, 0x2800, 0x2600);
+            p_glTexParameteri(0x0DE1, 0x2802, 0x812F /* CLAMP_TO_EDGE */);
+            p_glTexParameteri(0x0DE1, 0x2803, 0x812F);
+            p_glActiveTexture(0x84C0 /* GL_TEXTURE0 */);
+            p_glFramebufferTexture2D(0x8D40, 0x8D00 /* GL_DEPTH_ATTACHMENT */, 0x0DE1, dtex, 0);
+        } else {
+            p_glGenRenderbuffers(1, &rbo);
+            p_glBindRenderbuffer(0x8D41 /* GL_RENDERBUFFER */, rbo);
+            p_glRenderbufferStorage(0x8D41, 0x81A6 /* GL_DEPTH_COMPONENT24 */, w, h);
+            p_glFramebufferRenderbuffer(0x8D40, 0x8D00 /* GL_DEPTH_ATTACHMENT */, 0x8D41, rbo);
+        }
         p_glEnable(0x0B71 /* GL_DEPTH_TEST */);
-        p_glDepthFunc(0x0201 /* GL_LESS */);
+        p_glDepthFunc(state ? gl_depth_func(state->depth_func) : 0x0201 /* GL_LESS */);
     } else {
         p_glDisable(0x0B71);
+    }
+    if (state) {
+        if (state->cull == 1 || state->cull == 2) {
+            p_glEnable(0x0B44 /* GL_CULL_FACE */);
+            p_glCullFace(state->cull == 1 ? 0x0404 /* GL_FRONT */ : 0x0405 /* GL_BACK */);
+            p_glFrontFace(0x0900 /* GL_CCW */);
+        } else {
+            p_glDisable(0x0B44);
+        }
+        if (state->blend_enabled) {
+            p_glEnable(0x0BE2 /* GL_BLEND */);
+            p_glBlendFuncSeparate(gl_blend_factor(state->src_rgb), gl_blend_factor(state->dst_rgb),
+                                  gl_blend_factor(state->src_a), gl_blend_factor(state->dst_a));
+            p_glBlendEquationSeparate(gl_blend_op(state->rgb_op), gl_blend_op(state->a_op));
+            p_glBlendColor(state->blend_color[0], state->blend_color[1], state->blend_color[2], state->blend_color[3]);
+        } else {
+            p_glDisable(0x0BE2);
+        }
+    } else {
+        p_glDisable(0x0B44);
+        p_glDisable(0x0BE2);
     }
     GLenum st = p_glCheckFramebufferStatus(0x8D40);
     if (st != 0x8CD5 /* GL_FRAMEBUFFER_COMPLETE */) {
@@ -298,7 +397,8 @@ static int draw3d_impl(int w, int h,
     }
     p_glViewport(0, 0, w, h);
     p_glClearColor(g_clear[0], g_clear[1], g_clear[2], g_clear[3]);
-    p_glClear(0x4000 /* GL_COLOR_BUFFER_BIT */ | (use_depth ? 0x0100 /* GL_DEPTH_BUFFER_BIT */ : 0));
+    if (!initial_rgba) p_glClear(0x4000 /* GL_COLOR_BUFFER_BIT */);
+    if (use_depth && !initial_depth) p_glClear(0x0100 /* GL_DEPTH_BUFFER_BIT */);
     p_glUseProgram(prog);
 
     /* vertex buffer + VAO */
@@ -387,6 +487,10 @@ static int draw3d_impl(int w, int h,
         memcpy(out_rgba + (size_t)y * w * 4, tmp + (size_t)(h - 1 - y) * w * 4, (size_t)w * 4);
     }
     free(tmp);
+    if (use_depth && out_depth) {
+        p_glPixelStorei(0x0D05, 1);
+        p_glReadPixels(0, 0, w, h, 0x1902 /* GL_DEPTH_COMPONENT */, 0x1406 /* GL_FLOAT */, out_depth);
+    }
     p_glUseProgram(0);
     p_glBindVertexArray(0);
     p_glDeleteProgram(prog);
@@ -403,7 +507,7 @@ int dw_gl_draw3d(int w, int h,
                  int use_depth, unsigned char *out_rgba) {
     return draw3d_impl(w, h, vs, fs, verts, nverts, stride_floats, attribs, nattribs,
                        uniforms, nuniforms, tex_rgba, tex_w, tex_h, use_depth, out_rgba,
-                       NULL, 0, 1, NULL);
+                       NULL, 0, 1, NULL, NULL, NULL, NULL, NULL);
 }
 
 /* Indexed / instanced variant: `indices` (nindices uint32, 0 → drawArrays) and
@@ -418,7 +522,7 @@ int dw_gl_draw3d_ex(int w, int h,
                     const unsigned int *indices, int nindices, int instance_count) {
     return draw3d_impl(w, h, vs, fs, verts, nverts, stride_floats, attribs, nattribs,
                        uniforms, nuniforms, tex_rgba, tex_w, tex_h, use_depth, out_rgba,
-                       indices, nindices, instance_count < 1 ? 1 : instance_count, NULL);
+                       indices, nindices, instance_count < 1 ? 1 : instance_count, NULL, NULL, NULL, NULL, NULL);
 }
 
 /* Same as dw_gl_draw3d_ex but with sampler state (filters/wrap/mip). */
@@ -434,7 +538,62 @@ int dw_gl_draw3d_sampler(int w, int h,
     DWGLSampler s = { min_filter, mag_filter, wrap_s, wrap_t, mip };
     return draw3d_impl(w, h, vs, fs, verts, nverts, stride_floats, attribs, nattribs,
                        uniforms, nuniforms, tex_rgba, tex_w, tex_h, use_depth, out_rgba,
-                       indices, nindices, instance_count < 1 ? 1 : instance_count, &s);
+                       indices, nindices, instance_count < 1 ? 1 : instance_count, &s, NULL, NULL, NULL, NULL);
+}
+
+/* Full state variant: sampler + blend/cull/depth state. */
+int dw_gl_draw3d_state(int w, int h,
+                       const char *vs, const char *fs,
+                       const float *verts, int nverts, int stride_floats,
+                       const DWGLAttrib *attribs, int nattribs,
+                       const DWGLUniform *uniforms, int nuniforms,
+                       const unsigned char *tex_rgba, int tex_w, int tex_h,
+                       int use_depth, unsigned char *out_rgba,
+                       const unsigned int *indices, int nindices, int instance_count,
+                       int min_filter, int mag_filter, int wrap_s, int wrap_t, int mip,
+                       int blend_enabled, int src_rgb, int dst_rgb, int rgb_op,
+                       int src_a, int dst_a, int a_op,
+                       float bc_r, float bc_g, float bc_b, float bc_a,
+                       int cull, int depth_func) {
+    DWGLSampler s = { min_filter, mag_filter, wrap_s, wrap_t, mip };
+    DWGLState st;
+    st.blend_enabled = blend_enabled;
+    st.src_rgb = src_rgb; st.dst_rgb = dst_rgb; st.rgb_op = rgb_op;
+    st.src_a = src_a; st.dst_a = dst_a; st.a_op = a_op;
+    st.blend_color[0] = bc_r; st.blend_color[1] = bc_g; st.blend_color[2] = bc_b; st.blend_color[3] = bc_a;
+    st.cull = cull; st.depth_func = depth_func;
+    return draw3d_impl(w, h, vs, fs, verts, nverts, stride_floats, attribs, nattribs,
+                       uniforms, nuniforms, tex_rgba, tex_w, tex_h, use_depth, out_rgba,
+                       indices, nindices, instance_count < 1 ? 1 : instance_count, &s, &st, NULL, NULL, NULL);
+}
+
+/* Full state + persistent target: initial_rgba (w*h*4, null = clear), initial_depth
+ * (w*h floats, null = clear), out_depth (w*h floats, null = skip). */
+int dw_gl_draw3d_persist(int w, int h,
+                         const char *vs, const char *fs,
+                         const float *verts, int nverts, int stride_floats,
+                         const DWGLAttrib *attribs, int nattribs,
+                         const DWGLUniform *uniforms, int nuniforms,
+                         const unsigned char *tex_rgba, int tex_w, int tex_h,
+                         int use_depth, unsigned char *out_rgba,
+                         const unsigned int *indices, int nindices, int instance_count,
+                         int min_filter, int mag_filter, int wrap_s, int wrap_t, int mip,
+                         int blend_enabled, int src_rgb, int dst_rgb, int rgb_op,
+                         int src_a, int dst_a, int a_op,
+                         float bc_r, float bc_g, float bc_b, float bc_a,
+                         int cull, int depth_func,
+                         const unsigned char *initial_rgba, const float *initial_depth, float *out_depth) {
+    DWGLSampler s = { min_filter, mag_filter, wrap_s, wrap_t, mip };
+    DWGLState st;
+    st.blend_enabled = blend_enabled;
+    st.src_rgb = src_rgb; st.dst_rgb = dst_rgb; st.rgb_op = rgb_op;
+    st.src_a = src_a; st.dst_a = dst_a; st.a_op = a_op;
+    st.blend_color[0] = bc_r; st.blend_color[1] = bc_g; st.blend_color[2] = bc_b; st.blend_color[3] = bc_a;
+    st.cull = cull; st.depth_func = depth_func;
+    return draw3d_impl(w, h, vs, fs, verts, nverts, stride_floats, attribs, nattribs,
+                       uniforms, nuniforms, tex_rgba, tex_w, tex_h, use_depth, out_rgba,
+                       indices, nindices, instance_count < 1 ? 1 : instance_count, &s, &st,
+                       initial_rgba, initial_depth, out_depth);
 }
 
 /* ---- real GLES 3.1 compute dispatch (SSBO based) --------------------------

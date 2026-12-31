@@ -93,6 +93,55 @@ public struct _DWGLSampler {
     }
 }
 
+public struct _DWGLState {
+    public var blendEnabled: Bool
+    public var srcRGB: Int, dstRGB: Int, rgbOp: Int
+    public var srcA: Int, dstA: Int, aOp: Int
+    public var blendColor: (Float, Float, Float, Float)
+    public var cull: Int          // 0 none, 1 front, 2 back
+    public var depthFunc: Int     // MTLCompareFunction raw
+    public init(blendEnabled: Bool = false, srcRGB: Int = 1, dstRGB: Int = 0, rgbOp: Int = 0,
+                srcA: Int = 1, dstA: Int = 0, aOp: Int = 0,
+                blendColor: (Float, Float, Float, Float) = (0, 0, 0, 0),
+                cull: Int = 0, depthFunc: Int = 3) {
+        self.blendEnabled = blendEnabled
+        self.srcRGB = srcRGB; self.dstRGB = dstRGB; self.rgbOp = rgbOp
+        self.srcA = srcA; self.dstA = dstA; self.aOp = aOp
+        self.blendColor = blendColor; self.cull = cull; self.depthFunc = depthFunc
+    }
+}
+
+@_silgen_name("dw_gl_draw3d_persist")
+private func _dwGLDraw3DPersist(_ w: Int32, _ h: Int32,
+                                _ vs: UnsafePointer<CChar>?, _ fs: UnsafePointer<CChar>?,
+                                _ verts: UnsafePointer<Float>?, _ nverts: Int32, _ strideFloats: Int32,
+                                _ attribs: UnsafePointer<_CDWGLAttrib>?, _ nattribs: Int32,
+                                _ uniforms: UnsafePointer<_CDWGLUniform>?, _ nuniforms: Int32,
+                                _ texRGBA: UnsafePointer<UInt8>?, _ texW: Int32, _ texH: Int32,
+                                _ useDepth: Int32, _ outRGBA: UnsafeMutablePointer<UInt8>?,
+                                _ indices: UnsafePointer<UInt32>?, _ nindices: Int32, _ instanceCount: Int32,
+                                _ minF: Int32, _ magF: Int32, _ wrapS: Int32, _ wrapT: Int32, _ mip: Int32,
+                                _ blend: Int32, _ srcRGB: Int32, _ dstRGB: Int32, _ rgbOp: Int32,
+                                _ srcA: Int32, _ dstA: Int32, _ aOp: Int32,
+                                _ bcR: Float, _ bcG: Float, _ bcB: Float, _ bcA: Float,
+                                _ cull: Int32, _ depthFunc: Int32,
+                                _ initialRGBA: UnsafePointer<UInt8>?, _ initialDepth: UnsafePointer<Float>?, _ outDepth: UnsafeMutablePointer<Float>?) -> Int32
+
+@_silgen_name("dw_gl_draw3d_state")
+private func _dwGLDraw3DState(_ w: Int32, _ h: Int32,
+                              _ vs: UnsafePointer<CChar>?, _ fs: UnsafePointer<CChar>?,
+                              _ verts: UnsafePointer<Float>?, _ nverts: Int32, _ strideFloats: Int32,
+                              _ attribs: UnsafePointer<_CDWGLAttrib>?, _ nattribs: Int32,
+                              _ uniforms: UnsafePointer<_CDWGLUniform>?, _ nuniforms: Int32,
+                              _ texRGBA: UnsafePointer<UInt8>?, _ texW: Int32, _ texH: Int32,
+                              _ useDepth: Int32, _ outRGBA: UnsafeMutablePointer<UInt8>?,
+                              _ indices: UnsafePointer<UInt32>?, _ nindices: Int32, _ instanceCount: Int32,
+                              _ minF: Int32, _ magF: Int32, _ wrapS: Int32, _ wrapT: Int32, _ mip: Int32,
+                              _ blend: Int32, _ srcRGB: Int32, _ dstRGB: Int32, _ rgbOp: Int32,
+                              _ srcA: Int32, _ dstA: Int32, _ aOp: Int32,
+                              _ bcR: Float, _ bcG: Float, _ bcB: Float, _ bcA: Float,
+                              _ cull: Int32, _ depthFunc: Int32) -> Int32
+
 @_silgen_name("dw_gl_draw3d_sampler")
 private func _dwGLDraw3DSampler(_ w: Int32, _ h: Int32,
                                 _ vs: UnsafePointer<CChar>?, _ fs: UnsafePointer<CChar>?,
@@ -123,7 +172,9 @@ public func dwGLRender3D(width: Int, height: Int,
                          texture: [UInt8]? = nil, texW: Int = 0, texH: Int = 0,
                          useDepth: Bool = false,
                          indices: [UInt32]? = nil, instanceCount: Int = 1,
-                         sampler: _DWGLSampler? = nil) -> _DWGLResult {
+                         sampler: _DWGLSampler? = nil, state: _DWGLState? = nil,
+                         initialRGBA: [UInt8]? = nil, initialDepth: [Float]? = nil,
+                         outDepth: UnsafeMutablePointer<Float>? = nil) -> _DWGLResult {
     if !dwGLInit() { return _DWGLResult(ok: false, pixels: [], error: dwGLLastError()) }
     var out = [UInt8](repeating: 0, count: width * height * 4)
     let ca: [_CDWGLAttrib] = attribs.map { _CDWGLAttrib(size: Int32($0.size), offsetBytes: Int32($0.offsetBytes)) }
@@ -154,6 +205,26 @@ public func dwGLRender3D(width: Int, height: Int,
                     let ap: UnsafePointer<_CDWGLAttrib>? = cap.isEmpty ? nil : cap.baseAddress
                     let up: UnsafePointer<_CDWGLUniform>? = cup.isEmpty ? nil : cup.baseAddress
                     func go(_ tp: UnsafePointer<UInt8>?, _ ip: UnsafePointer<UInt32>?, _ tw: Int32, _ th: Int32, _ ni: Int32) -> Int32 {
+                        if let st = state {
+                            let sm = sampler ?? _DWGLSampler()
+                            func call(_ initRGBA: UnsafePointer<UInt8>?, _ initDepth: UnsafePointer<Float>?) -> Int32 {
+                                return _dwGLDraw3DPersist(Int32(width), Int32(height), vsp, fsp, vbase, Int32(nverts), Int32(strideFloats),
+                                                          ap, Int32(ca.count), up, Int32(cUniforms.count),
+                                                          tp, tw, th, useDepth ? 1 : 0, &out, ip, ni, Int32(instanceCount),
+                                                          Int32(sm.minFilter), Int32(sm.magFilter), Int32(sm.wrapS), Int32(sm.wrapT), sm.mip ? 1 : 0,
+                                                          st.blendEnabled ? 1 : 0, Int32(st.srcRGB), Int32(st.dstRGB), Int32(st.rgbOp),
+                                                          Int32(st.srcA), Int32(st.dstA), Int32(st.aOp),
+                                                          st.blendColor.0, st.blendColor.1, st.blendColor.2, st.blendColor.3,
+                                                          Int32(st.cull), Int32(st.depthFunc),
+                                                          initRGBA, initDepth, outDepth)
+                            }
+                            if let ir = initialRGBA, let idp = initialDepth {
+                                return ir.withUnsafeBufferPointer { rp in idp.withUnsafeBufferPointer { dp in call(rp.baseAddress, dp.baseAddress) } }
+                            }
+                            if let ir = initialRGBA { return ir.withUnsafeBufferPointer { rp in call(rp.baseAddress, nil) } }
+                            if let idp = initialDepth { return idp.withUnsafeBufferPointer { dp in call(nil, dp.baseAddress) } }
+                            return call(nil, nil)
+                        }
                         if let sm = sampler {
                             return _dwGLDraw3DSampler(Int32(width), Int32(height), vsp, fsp, vbase, Int32(nverts), Int32(strideFloats),
                                                       ap, Int32(ca.count), up, Int32(cUniforms.count),

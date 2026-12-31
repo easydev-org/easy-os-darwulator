@@ -1506,6 +1506,14 @@ public final class MTLRenderCommandEncoder: NSObject {
                 let b = UInt8(max(0, min(255, Int((c.blue * 255).rounded()))))
                 let a = UInt8(max(0, min(255, Int((c.alpha * 255).rounded()))))
                 for y in 0..<tex.height { for x in 0..<tex.width { tex.setPixel(x: x, y: y, r: r, g: g, b: b, a: a) } }
+                // seed the GL backend's persistent target state with the clear colour
+                var rgba = [UInt8](repeating: 0, count: tex.width * tex.height * 4)
+                for i in 0..<(tex.width * tex.height) { rgba[i*4] = r; rgba[i*4+1] = g; rgba[i*4+2] = b; rgba[i*4+3] = a }
+                _dwGLTargetRGBA[ObjectIdentifier(tex)] = rgba
+                if descriptor.depthAttachment.texture != nil {
+                    let dv = Float(descriptor.depthAttachment.clearDepth)
+                    _dwGLTargetDepth[ObjectIdentifier(tex)] = [Float](repeating: dv, count: tex.width * tex.height)
+                }
             }
         }
         if let dtex = descriptor.depthAttachment.texture, descriptor.depthAttachment.loadAction == .clear {
@@ -2021,6 +2029,13 @@ public func MTLCopyAllDevices() -> [MTLDevice] {
 }
 private var _dwMetalDevice: MTLDevice? = nil
 
+// ---- P2.3: persistent render-target state for the GL backend ---------------
+// The GL backend renders each draw in its own FBO; to make blending and depth
+// tests accumulate across draws in one render pass, the target's RGBA + depth
+// are carried between draws in this side table (reset when a pass clears).
+var _dwGLTargetRGBA: [ObjectIdentifier: [UInt8]] = [:]
+var _dwGLTargetDepth: [ObjectIdentifier: [Float]] = [:]
+
 // ---- P2.3: run an MTL draw through the real GLES3 backend -------------------
 func _dwRunGLPipeline(_ enc: MTLRenderCommandEncoder, pipe: MTLRenderPipelineState,
                       vinfo: _DWShaderInfo, finfo: _DWShaderInfo, glsl: (vs: String, fs: String),
@@ -2148,11 +2163,30 @@ func _dwRunGLPipeline(_ enc: MTLRenderCommandEncoder, pipe: MTLRenderPipelineSta
     _dwGLSetClear(Float(cc.red), Float(cc.green), Float(cc.blue), Float(cc.alpha))
     let samplerDesc: MTLSamplerDescriptor? = samplers[0]?.descriptor
     let glSampler: _DWGLSampler? = texPixels != nil ? dwGLSamplerFromMTL(samplerDesc) : nil
-    let r = dwGLRender3D(width: w, height: h, vertexShader: glsl.vs, fragmentShader: glsl.fs,
-                         vertices: dense, nverts: nverts, strideFloats: outStride,
-                         attribs: attribs, uniforms: uniforms,
-                         texture: texPixels, texW: texW, texH: texH, useDepth: depthTex != nil,
-                         indices: glIndices, instanceCount: instanceCount, sampler: glSampler)
+    // blend / cull / depth-compare state from the pipeline + encoder
+    var st = _DWGLState()
+    st.blendEnabled = ca.isBlendingEnabled
+    st.srcRGB = Int(ca.sourceRGBBlendFactor.rawValue); st.dstRGB = Int(ca.destinationRGBBlendFactor.rawValue)
+    st.rgbOp = Int(ca.rgbBlendOperation.rawValue)
+    st.srcA = Int(ca.sourceAlphaBlendFactor.rawValue); st.dstA = Int(ca.destinationAlphaBlendFactor.rawValue)
+    st.aOp = Int(ca.alphaBlendOperation.rawValue)
+    let bc = enc.blendColor
+    st.blendColor = (Float(bc.red), Float(bc.green), Float(bc.blue), Float(bc.alpha))
+    st.cull = Int(enc.cullMode)
+    st.depthFunc = Int(enc.depthStencil?.descriptor.depthCompareFunction.rawValue ?? MTLCompareFunction.less.rawValue)
+    let tid = ObjectIdentifier(target)
+    let initRGBA: [UInt8]? = _dwGLTargetRGBA[tid]
+    let initDepth: [Float]? = depthTex != nil ? _dwGLTargetDepth[tid] : nil
+    var depthOut = [Float](repeating: 0, count: w * h)
+    let r: _DWGLResult = depthOut.withUnsafeMutableBufferPointer { dp in
+        dwGLRender3D(width: w, height: h, vertexShader: glsl.vs, fragmentShader: glsl.fs,
+                     vertices: dense, nverts: nverts, strideFloats: outStride,
+                     attribs: attribs, uniforms: uniforms,
+                     texture: texPixels, texW: texW, texH: texH, useDepth: depthTex != nil,
+                     indices: glIndices, instanceCount: instanceCount, sampler: glSampler, state: st,
+                     initialRGBA: initRGBA, initialDepth: initDepth,
+                     outDepth: depthTex != nil ? dp.baseAddress : nil)
+    }
     if !r.ok { return false }
     for y in 0..<h { for x in 0..<w {
         let i = (y * w + x) * 4
@@ -2160,6 +2194,8 @@ func _dwRunGLPipeline(_ enc: MTLRenderCommandEncoder, pipe: MTLRenderPipelineSta
             target.setPixel(x: x, y: y, r: r.pixels[i], g: r.pixels[i+1], b: r.pixels[i+2], a: r.pixels[i+3])
         }
     } }
+    _dwGLTargetRGBA[tid] = r.pixels
+    if depthTex != nil { _dwGLTargetDepth[tid] = depthOut }
     return true
 }
 

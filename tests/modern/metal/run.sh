@@ -36,8 +36,11 @@ glinstanced=left=255,0,0 right=0,255,0
 glindexed=px=0,0,255,255
 glsampler=nearest=255,255,0 linear=127,128,64 repeat=255,0,0 clamp=0,255,0
 glsamplerpipe=px=255,0,0,255
+glblend=px=255,255,0
+glcull=none=0,255 back=0,0 front=0,255
+gldepthmulti=px=0,255,0
 glmtl=ok=true px=0,255,0
-eventlog=vkCreateInstance,vkCreateDevice,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateImage,vkCreateGraphicsPipelines,vkCreateCommandPool,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateImage,vkCreateImage,vkCreateImage
+eventlog=vkCreateInstance,vkCreateDevice,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateImage,vkCreateGraphicsPipelines,vkCreateCommandPool,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateImage,vkCreateImage,vkCreateImage,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateImage,vkCreateGraphicsPipelines,vkCreateImage,vkCreateGraphicsPipelines,vkCreateImage,vkCreateImage,vkCreateBuffer,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateGraphicsPipelines,vkCreateImage
 EXP
 )"
 if [ "$out" = "$want" ]; then echo "MODERN_METAL_PASS"; else echo "MODERN_METAL_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi
