@@ -76,3 +76,24 @@ time=valid=1 st=100 rate=48000 host=0
 EXP
 )"
 if [ "$out_eng" = "$want_eng" ]; then echo "MODERN_AUDIO_ENGINE_PASS"; else echo "MODERN_AUDIO_ENGINE_FAIL"; diff <(printf '%s\n' "$want_eng") <(printf '%s\n' "$out_eng") || true; exit 1; fi
+
+# ---- P3.6 AVFoundation: AVAssetReader / AVAssetReaderTrackOutput ----
+python3 - "$TMPDIR" <<'PY'
+import struct, sys, os
+p = os.path.join(sys.argv[1] if sys.argv[1] else "/tmp", "dw_reader_probe.wav")
+sr = 8000; n = sr * 2
+data = b"\x00\x00" * n
+hdr = b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, 1, 1, sr, sr * 2, 2, 16) + b"data" + struct.pack("<I", len(data))
+open(p, "wb").write(hdr + data)
+PY
+out_reader="$(TZ=UTC DW_WAV="${TMPDIR:-/tmp}/dw_reader_probe.wav" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/readerprobe.macho" 2>/dev/null)"
+printf '%s\n' "$out_reader"
+rm -f "${TMPDIR:-/tmp}/dw_reader_probe.wav"
+want_reader="$(cat <<'EXP'
+reader=asset=1 status=2 canAdd=1 started=1 chunks=2 total=32044 first=15660 status2=2
+cancel=before=1 after=4
+missing=reader=1
+READER_PROBE_DONE
+EXP
+)"
+if [ "$out_reader" = "$want_reader" ]; then echo "MODERN_READER_PASS"; else echo "MODERN_READER_FAIL"; diff <(printf '%s\n' "$want_reader") <(printf '%s\n' "$out_reader") || true; exit 1; fi

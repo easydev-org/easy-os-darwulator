@@ -41,3 +41,39 @@ typedef struct { DWCMTime start; DWCMTime duration; } DWCMTimeRange;
 DWCMTimeRange CMTimeRangeMake(DWCMTime start, DWCMTime duration) {
     DWCMTimeRange r; r.start = start; r.duration = duration; return r;
 }
+
+
+/* ---- CoreMedia CMBlockBuffer / CMSampleBuffer helpers (P3.6 AVAssetReader) ----
+ * Layouts (allocated in AVAssetReaderTrackOutput copyNextSampleBuffer):
+ *   CMBlockBuffer:  { void *data; size_t len; }
+ *   CMSampleBuffer: { CMBlockBufferRef bb; double pts; double dur; }
+ */
+size_t CMBlockBufferGetDataLength(void *bb) {
+    if (!bb) return 0;
+    return ((size_t *)bb)[1];
+}
+int CMBlockBufferGetDataPointer(void *bb, size_t offset, size_t *lengthAtOffset, size_t *totalLength, char **dataPointer) {
+    if (!bb) return -1;
+    size_t len = ((size_t *)bb)[1];
+    char *p = (char *)((void **)bb)[0];
+    if (offset > len) return -1;
+    if (lengthAtOffset) *lengthAtOffset = len - offset;
+    if (totalLength) *totalLength = len;
+    if (dataPointer) *dataPointer = p + offset;
+    return 0;
+}
+void *CMSampleBufferGetDataBuffer(void *sb) {
+    if (!sb) return NULL;
+    return ((void **)sb)[0];
+}
+size_t CMSampleBufferGetTotalSampleSize(void *sb) {
+    void *bb = CMSampleBufferGetDataBuffer(sb);
+    return CMBlockBufferGetDataLength(bb);
+}
+void CMSampleBufferInvalidate(void *sb) { (void)sb; }
+void CMSampleBufferRelease(void *sb) {
+    if (!sb) return;
+    void *bb = ((void **)sb)[0];
+    if (bb) { void *data = ((void **)bb)[0]; if (data) free(data); free(bb); }
+    free(sb);
+}

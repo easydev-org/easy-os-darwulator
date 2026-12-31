@@ -496,3 +496,146 @@ static AVExportRec *exprec(id o) {
     if (handler) handler();
 }
 @end
+
+
+// ---- P3.6: AVAssetReader / AVAssetReaderTrackOutput + AVAssetTrack ---------
+// The reader exposes the asset's raw file bytes as a sequence of sample
+// buffers (one per chunk, ~16 KiB) through AVAssetReaderTrackOutput
+// copyNextSampleBuffer, which is enough for remux/byte-level pipelines and
+// exercises the real status state machine (Unknown → Reading → Completed /
+// Cancelled / Failed).
+@interface AVAssetTrack (DWReader)
+@end
+
+@implementation AVAssetTrack
+- (instancetype)init { self = [super init]; if (self) { } return self; }
+- (id)dw_init { return [self init]; }
+- (AVAsset *)asset { return nil; }
+- (CMPersistentTrackID)trackID { return 1; }
+- (AVMediaType)mediaType { return AVMediaTypeAudio; }
+- (BOOL)isPlayable { return YES; }
+- (BOOL)isDecodable { return YES; }
+- (BOOL)isEnabled { return YES; }
+- (BOOL)isSelfContained { return YES; }
+- (long long)totalSampleDataLength { return 0; }
+@end
+
+typedef struct {
+    id obj; AVAsset *asset; int status; NSMutableArray *outputs; CMTimeRange timeRange; int started;
+} ReaderRec;
+static ReaderRec gReader[32]; static int gReaderN;
+static ReaderRec *readerRec(id o) {
+    for (int i = 0; i < gReaderN; i++) if ((id)gReader[i].obj == o) return &gReader[i];
+    if (gReaderN < 32) { ReaderRec *r = &gReader[gReaderN++]; memset(r, 0, sizeof(*r)); r->obj = o; r->outputs = [NSMutableArray array]; r->status = 0; return r; }
+    return &gReader[0];
+}
+
+typedef struct {
+    id obj; AVAssetTrack *track; NSDictionary *settings; int mediaKind; // 0 audio, 1 video
+    NSData *data; NSUInteger offset; int done; int *readerStatus; // points at ReaderRec.status
+} TrackOutRec;
+static TrackOutRec gTOut[32]; static int gTOutN;
+static TrackOutRec *toutRec(id o) {
+    for (int i = 0; i < gTOutN; i++) if ((id)gTOut[i].obj == o) return &gTOut[i];
+    if (gTOutN < 32) { TrackOutRec *r = &gTOut[gTOutN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; }
+    return &gTOut[0];
+}
+
+@implementation AVAssetReaderOutput
+- (AVMediaType)mediaType { return AVMediaTypeAudio; }
+- (BOOL)alwaysCopiesSampleData { return YES; }
+- (void)setAlwaysCopiesSampleData:(BOOL)b { (void)b; }
+- (CMSampleBufferRef)copyNextSampleBuffer { return NULL; }
+- (BOOL)supportsRandomAccess { return NO; }
+- (void)setSupportsRandomAccess:(BOOL)b { (void)b; }
+- (void)resetForReadingTimeRanges:(NSArray *)timeRanges { (void)timeRanges; }
+- (void)markConfigurationAsFinal { }
+@end
+
+@implementation AVAssetReaderTrackOutput
+- (instancetype)initWithTrack:(AVAssetTrack *)track outputSettings:(NSDictionary<NSString *, id> *)outputSettings {
+    self = [super init];
+    if (self) { TrackOutRec *r = toutRec(self); r->track = track; r->settings = outputSettings; r->mediaKind = 0; }
+    return self;
+}
++ (instancetype)assetReaderTrackOutputWithTrack:(AVAssetTrack *)track outputSettings:(NSDictionary<NSString *, id> *)outputSettings {
+    return [[self alloc] initWithTrack:track outputSettings:outputSettings];
+}
+- (AVAssetTrack *)track { return toutRec(self)->track; }
+- (NSDictionary<NSString *, id> *)outputSettings { return toutRec(self)->settings; }
+- (AVMediaType)mediaType { return toutRec(self)->track ? [toutRec(self)->track mediaType] : AVMediaTypeAudio; }
+- (CMSampleBufferRef)copyNextSampleBuffer {
+    TrackOutRec *r = toutRec(self);
+    if (!r->data || r->done) return NULL;
+    NSUInteger remaining = r->data.length - r->offset;
+    if (remaining == 0) { r->done = 1; if (r->readerStatus && *r->readerStatus == 1) *r->readerStatus = 2; return NULL; }
+    NSUInteger chunk = remaining > 16384 ? 16384 : remaining;
+    // CMBlockBuffer: heap struct { void *data; size_t len; } exposed through the
+    // shim functions below; CMSampleBuffer: struct { CMBlockBufferRef bb; double pts, dur; }.
+    void *bb = malloc(24);
+    void *copy = malloc(chunk);
+    memcpy(copy, (const unsigned char *)[r->data bytes] + r->offset, chunk);
+    ((void **)bb)[0] = copy;
+    ((size_t *)bb)[1] = chunk;
+    r->offset += chunk;
+    void *sb = malloc(40);
+    memset(sb, 0, 40);
+    ((void **)sb)[0] = bb;
+    ((double *)sb)[1] = 0.0;
+    ((double *)sb)[2] = 0.0;
+    return (CMSampleBufferRef)sb;
+}
+@end
+
+
+@implementation AVAssetReader
+- (instancetype)initWithAsset:(AVAsset *)asset error:(NSError **)outError {
+    self = [super init];
+    if (!self) return nil;
+    if (outError) *outError = nil;
+    if (!asset) { if (outError) *outError = [NSError errorWithDomain:@"AVFoundation" code:-11800 userInfo:nil]; return nil; }
+    ReaderRec *r = readerRec(self);
+    r->asset = asset;
+    r->status = 0;
+    return self;
+}
++ (instancetype)assetReaderWithAsset:(AVAsset *)asset error:(NSError **)outError {
+    return [[self alloc] initWithAsset:asset error:outError];
+}
+- (AVAsset *)asset { return readerRec(self)->asset; }
+- (AVAssetReaderStatus)status { return (AVAssetReaderStatus)readerRec(self)->status; }
+- (NSError *)error { return nil; }
+- (NSArray<AVAssetReaderOutput *> *)outputs { return readerRec(self)->outputs; }
+- (CMTimeRange)timeRange { return readerRec(self)->timeRange; }
+- (void)setTimeRange:(CMTimeRange)t { readerRec(self)->timeRange = t; }
+- (BOOL)canAddOutput:(AVAssetReaderOutput *)output { return output != nil && readerRec(self)->status == 0; }
+- (void)addOutput:(AVAssetReaderOutput *)output {
+    if (!output) return;
+    ReaderRec *r = readerRec(self);
+    [r->outputs addObject:output];
+    // load the asset's bytes into the track output (audio track gets the file)
+    if ([output isKindOfClass:[AVAssetReaderTrackOutput class]]) {
+        TrackOutRec *tr = toutRec(output);
+        if (tr->track) {
+            AVAsset *a = readerRec(self)->asset;
+            NSURL *u = nil;
+            if ([a isKindOfClass:[AVURLAsset class]]) u = [(AVURLAsset *)a URL];
+            const char *pc = u ? [u pathCString] : NULL;
+            if (pc) tr->data = [NSData dataWithContentsOfFile:[NSString stringWithUTF8String:pc]];
+            tr->offset = 0;
+            tr->done = 0;
+            tr->readerStatus = &r->status;
+        }
+    }
+}
+- (BOOL)startReading {
+    ReaderRec *r = readerRec(self);
+    if (r->status != 0 || [r->outputs count] == 0) { r->status = 3; return NO; }
+    r->status = 1; // Reading
+    return YES;
+}
+- (void)cancelReading {
+    ReaderRec *r = readerRec(self);
+    if (r->status == 1) r->status = 4; // Cancelled
+}
+@end

@@ -2162,3 +2162,38 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   segs=2 cp=7,8` → `MODERN_IMAGING_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 AVFoundation：AVAssetReader / AVAssetReaderTrackOutput
+
+- `swift/AVFoundation/AVFoundationImpl.m`：
+  - `AVAssetTrack`（mediaType 默认 Audio、isPlayable/isDecodable/isEnabled/
+    isSelfContained、trackID=1；SDK 的 `-init` 标记 unavailable，probe 用
+    `objc_msgSend(alloc/init)` 创建）。
+  - `AVAssetReaderOutput` 基类（mediaType、alwaysCopiesSampleData、
+    copyNextSampleBuffer → NULL、supportsRandomAccess、resetForReadingTimeRanges:）。
+  - `AVAssetReaderTrackOutput`：side table `TrackOutRec{track, settings, data,
+    offset, done, readerStatus}`；`copyNextSampleBuffer` 每次返回 16 KiB 的
+    CMBlockBuffer（`malloc(24)`：`{void *data; size_t len}`）+ CMSampleBuffer
+    （`malloc(40)`：`{bb, pts, dur}`），读完时把 `*readerStatus` 置 2（Completed）。
+  - `AVAssetReader`（`ReaderRec{asset,status,outputs,timeRange}`）：
+    `initWithAsset:error:`（nil asset → nil + NSError）、`assetReaderWithAsset:error:`、
+    `status`（0 Unknown / 1 Reading / 2 Completed / 3 Failed / 4 Cancelled）、
+    `canAddOutput:`（status==0 时 YES）、`addOutput:`（记录 output，并把
+    AVURLAsset 的文件字节 `dataWithContentsOfFile:` 塞进 TrackOutRec，同时把
+    `readerStatus` 指向自己的 status）、`startReading`（无 output 或已开始 →
+    Failed 返回 NO，否则 Reading）、`cancelReading`（Reading → Cancelled）。
+- `swift/AVFoundation/AVFoundationShim.c`：CMBlockBuffer/CMSampleBuffer 辅助
+  `CMBlockBufferGetDataLength`/`CMBlockBufferGetDataPointer`/
+  `CMSampleBufferGetDataBuffer`/`CMSampleBufferGetTotalSampleSize`/
+  `CMSampleBufferInvalidate`/`CMSampleBufferRelease`（释放 data/bb/sb）。
+  **坑**：`CMSampleBufferRelease` 不要在文件里再 `extern` 重复声明（与 SDK
+  头冲突）；`CMBlockBufferGetDataLength/DataPointer` 在 CoreMedia 头里已有
+  原型，probe 里不要重复 extern。
+- 构建：手动重链 `libAVFoundation.dylib`（AVFoundationImpl.o +
+  AVFoundationShim.c.o + AVFoundationStubs.c.o），同步 tests/{tier2,swiftlibs,
+  foundation,ui/libs}。
+- 门禁：`tests/modern/media/readerprobe.m`（run.sh 里 python3 写一个 2 s 8 kHz
+  WAV 到 `$TMPDIR/dw_reader_probe.wav`）：`reader=asset=1 status=2 canAdd=1
+  started=1 chunks=2 total=32044 first=15660 status2=2`、`cancel=before=1
+  after=4`、`missing=reader=1` → `MODERN_READER_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
