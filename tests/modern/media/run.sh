@@ -64,3 +64,15 @@ EXPORT_PROBE_DONE
 EXP
 )"
 if [ "$out_export" = "$want_export" ]; then echo "MODERN_EXPORT_PASS"; else echo "MODERN_EXPORT_FAIL"; diff <(printf '%s\n' "$want_export") <(printf '%s\n' "$out_export") || true; exit 1; fi
+
+# ---- P3.6 AVFAudio: AVAudioEngine offline manual rendering ----
+out_eng="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/audioprobe2.macho" 2>/dev/null)"
+printf '%s\n' "$out_eng"
+want_eng="$(cat <<'EXP'
+fmt=rate=48000 ch=1 common=1 std=1 inter=0
+buf=cap=8 len=4 stride=1 fc=1
+eng=ok=1 manual=1 st=0 len=4 out=1,2,3,4 stime=4
+time=valid=1 st=100 rate=48000 host=0
+EXP
+)"
+if [ "$out_eng" = "$want_eng" ]; then echo "MODERN_AUDIO_ENGINE_PASS"; else echo "MODERN_AUDIO_ENGINE_FAIL"; diff <(printf '%s\n' "$want_eng") <(printf '%s\n' "$out_eng") || true; exit 1; fi

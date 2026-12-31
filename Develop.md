@@ -1990,3 +1990,46 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   mult=1.5 min=20 max=40 psp=6 psb=3 copy=true` → `MODERN_CORETEXT_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 AVFAudio：AVAudioEngine 离线 manual rendering
+
+- `swift/AVFAudio/AVAudioEngineImpl.m`（新）：side table `FormatRec`/`BufRec`/
+  `TimeRec`/`NodeRec`/`EngineRec`。
+  - `AVAudioFormat`：`initStandardFormatWithSampleRate:channels:`、
+    `initWithCommonFormat:sampleRate:channels:interleaved:`、
+    `initWithStreamDescription:`、`commonFormat`/`channelCount`/`sampleRate`/
+    `isInterleaved`/`isStandard`/`streamDescription`/`isEqual:`。
+  - `AVAudioPCMBuffer`：`initWithPCMFormat:frameCapacity:`（每声道
+    calloc float 平面 + AudioBufferList）、`frameCapacity`/`frameLength`
+    （setter 截断到容量）/`stride`/`floatChannelData`/`int16ChannelData`/
+    `audioBufferList`/`mutableAudioBufferList`。
+  - `AVAudioTime`：`timeWithSampleTime:atRate:`/`timeWithHostTime:`/
+    `isSampleTimeValid`/`isHostTimeValid`/`sampleTime`/`hostTime`/`sampleRate`/
+    `hostTimeForSeconds:`/`secondsForHostTime:`。
+  - `AVAudioNode` 基类（engine/numberOfInputs/Outputs/inputFormatForBus:/
+    outputFormatForBus:/reset/lastRenderTime），`AVAudioPlayerNode`
+    （`scheduleBuffer:…` 把 buffer 的 side-table 槽号记入 `queueSlots`、
+    play/pause/stop/isPlaying/playerTimeForNodeTime:），`AVAudioMixerNode`、
+    `AVAudioIONode`（空基类——否则 dylib 报 unresolved
+    `_OBJC_CLASS_$_AVAudioIONode`）、`AVAudioOutputNode`/`AVAudioInputNode`。
+  - `AVAudioEngine`：`attachNode:`/`detachNode:`（节点槽号 C 数组
+    `nodeSlots[32]`）、`connect:to:…`（记录 pair）、`mainMixerNode`/
+    `outputNode`/`inputNode`、`prepare`/`startAndReturnError:`/`pause`/`stop`/
+    `reset`/`isRunning`、`enableManualRenderingMode:format:maximumFrameCount:error:`、
+    `isInManualRenderingMode`、`manualRenderingSampleTime`、
+    `renderOffline:toBuffer:error:`：清空输出后遍历 attached player node，
+    把队首 buffer 从 `playedFrames` 起拷 `min(n, avail)` 帧到输出（按声道
+    混音），推进 `playedFrames`（播完出队）并累加 `manualSampleTime`，返回
+    Success(0)。
+  - **坑**：`AVAudioInputNode`/`AVAudioOutputNode` 在 SDK 头里 `-init
+    NS_UNAVAILABLE` → 用 `objc_msgSend(objc_getClass(...), alloc/init)` 创建。
+  - **坑**：渲染路径里用 `NSMutableArray count/objectAtIndex:` 和 `for-in`
+    会 segfault（此运行时 Foundation 的数组枚举问题）→ 改成 C 数组槽号。
+  - 构建：手动重链 `libAVFAudio.dylib`（`AVAudioEngineImpl.o` +
+    `AVAudioPlayerImpl.m.o` + `AVFAudioShim.c.o` + `AVFAudioStubs.c.o`），
+    同步 tests/{tier2,swiftlibs,foundation,ui/libs}。
+- 门禁：`tests/modern/media/audioprobe2.m`（run.sh 里 `out_eng`/`want_eng`）：
+  `fmt=rate=48000 ch=1 common=1 std=1 inter=0`、`buf=cap=8 len=4 stride=1 fc=1`、
+  `eng=ok=1 manual=1 st=0 len=4 out=1,2,3,4 stime=4`、
+  `time=valid=1 st=100 rate=48000 host=0` → `MODERN_AUDIO_ENGINE_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

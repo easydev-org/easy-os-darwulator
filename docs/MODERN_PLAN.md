@@ -1180,6 +1180,32 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   `controls=gray=1 red=76 blue=29`, `bright=blue=128,128,255`,
   `blur=edge=red179 blue179`, `crop=size=2x2 red=255`,
   `transform=size=8x4`, `composite=red=127,64,0,255`, `unknown=nil`.
+- **AVAudioEngine offline manual rendering (done, P3.6 slice)**: new
+  `swift/AVFAudio/AVAudioEngineImpl.m` (linked into `libAVFAudio.dylib`
+  with `AVAudioPlayerImpl.o` + shims) implements `AVAudioFormat`
+  (`initStandardFormatWithSampleRate:channels:`,
+  `initWithCommonFormat:sampleRate:channels:interleaved:`,
+  `initWithStreamDescription:`, sampleRate/channelCount/commonFormat/
+  isStandard/isInterleaved/streamDescription), `AVAudioPCMBuffer`
+  (`initWithPCMFormat:frameCapacity:`, frameCapacity/frameLength/stride,
+  `floatChannelData`/`int16ChannelData`/`audioBufferList` — non-interleaved
+  float planes), `AVAudioTime` (`timeWithSampleTime:atRate:`, `timeWithHostTime:`,
+  valid flags), `AVAudioNode`, `AVAudioPlayerNode`
+  (`scheduleBuffer:completionHandler:`/`scheduleBuffer:atTime:options:…`,
+  play/pause/stop/isPlaying), `AVAudioMixerNode`, `AVAudioIONode`/
+  `AVAudioOutputNode`/`AVAudioInputNode` and `AVAudioEngine` (attachNode:/
+  detachNode:/connect:to:fromBus:toBus:format:/connect:to:format:,
+  mainMixerNode/outputNode/inputNode/prepare/startAndReturnError:/pause/stop/
+  reset/isRunning, `enableManualRenderingMode:format:maximumFrameCount:error:`,
+  `isInManualRenderingMode`, `manualRenderingSampleTime`,
+  `renderOffline:toBuffer:error:` mixing queued player-node float samples
+  into the caller's output buffer and advancing the sample time).  **Gotcha**:
+  the attached-node list and the player queue are plain C arrays of side-table
+  slots — `NSMutableArray count/objectAtIndex:`/`for-in` crashed in this
+  runtime inside the render path.  Probe (`tests/modern/media/audioprobe2.m`):
+  `fmt=rate=48000 ch=1 common=1 std=1 inter=0`, `buf=cap=8 len=4 stride=1
+  fc=1`, `eng=ok=1 manual=1 st=0 len=4 out=1,2,3,4 stime=4`, `time=valid=1
+  st=100 rate=48000 host=0` → `MODERN_AUDIO_ENGINE_PASS`.
 - **AVAssetExportSession (done)**: `AVFoundationImpl.m` adds
   `AVAssetExportSession` (preset/file-type constants as real `NSString`
   consts — the Stubs.c entries were weak *functions*; `allExportPresets`
@@ -1262,7 +1288,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
 | 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART (`modern/fs`, `modern/sys`: FSEvents, session trash/xattr, search paths, NSUserDefaults, .strings) |
 | 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART (`modern/sys`: app container, launchd/plist, localization) |
-| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer, AVAssetExportSession, WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters; remaining: native neural detectors (OCR/face), WebKit layout/rendering, real media codecs) |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer + AVAudioEngine offline manual rendering (format/PCM buffer/time/player node), AVAssetExportSession, WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters; remaining: native neural detectors (OCR/face), WebKit layout/rendering, real media codecs) |
 
 **Global acceptance for every stream**
 1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate
