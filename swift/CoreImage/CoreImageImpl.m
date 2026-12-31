@@ -570,4 +570,71 @@ static CICtxRec gCtx[32]; static int gCtxN;
 - (void)render:(CIImage *)image toCVPixelBuffer:(void *)buf bounds:(CGRect)rect colorSpace:(void *)cs { (void)image; (void)buf; (void)rect; (void)cs; }
 - (void)reclaimResources { }
 - (void)clearCaches { }
+
+// ---- P3.6: write PNG/JPEG/HEIF representations through ImageIO ------------
+// CGImageDestinationCreateWithURL(type) + AddImage + Finalize from libImageIO.
+// A CIImage's pixels are converted to a CGImage via createCGImage:fromRect:.
+
+static BOOL ci_write_image(CIImage *image, NSURL *url, NSString *type, NSDictionary *options) {
+    if (!image || !url || !type) return NO;
+    CGRect ext = image.extent;
+    // build the CGImage through a temporary CIContext
+    CIContext *ctx = [CIContext context];
+    void *img = [ctx createCGImage:image fromRect:ext];
+    if (!img) return NO;
+    // Build CFURL/CFString from C strings: the ImageIO C code reads paths via
+    // CFURLCopyFileSystemPath, which does not see ObjC NSURL.fileURLWithPath.
+    const char *p = NULL;
+    {
+        NSString *ps = [url path];
+        if (ps) p = [ps UTF8String];
+    }
+    if (!p) { const char *u = [[url absoluteString] UTF8String]; if (u && strncmp(u, "file://", 7) == 0) p = u + 7; }
+    const char *tn = [type UTF8String];
+    if (!p || !tn) return NO;
+    void *cpath = CFStringCreateWithCString(NULL, p, 0x08000100);
+    void *cfurl = cpath ? CFURLCreateWithFileSystemPath(NULL, cpath, 0, 0) : NULL;
+    void *cftype = CFStringCreateWithCString(NULL, tn, 0x08000100);
+    if (!cfurl || !cftype) return NO;
+    void *dst = CGImageDestinationCreateWithURL(cfurl, cftype, 1, NULL);
+    if (!dst) return NO;
+    // ImageIO's C side expects its own DWImage { int w, h; uint8_t *rgba; }
+    // (the Swift CGImage object would be misinterpreted → crash).  Copy the
+    // pixels out through _dwCGImageCopyPixels and build a DWImage.
+    int w = 0, h = 0;
+    const unsigned char *px = _dwCGImageCopyPixels(img, &w, &h);
+    if (!px || w <= 0 || h <= 0) return NO;
+    size_t nbytes = (size_t)w * (size_t)h * 4;
+    unsigned char *copy = (unsigned char *)malloc(nbytes);
+    if (!copy) return NO;
+    memcpy(copy, px, nbytes);
+    struct { int w, h; unsigned char *rgba; } dwimg = { w, h, copy };
+    // NOTE: skip the props dictionary — bridging an ObjC NSDictionary into the
+    // C ImageIO code crashed; quality stays at the encoder default.
+    CGImageDestinationAddImage(dst, (void *)&dwimg, NULL);
+    BOOL ok = CGImageDestinationFinalize(dst) ? YES : NO;
+    free(copy);
+    return ok;
+}
+
+- (BOOL)writePNGRepresentationOfImage:(CIImage *)image toURL:(NSURL *)url format:(int)format colorSpace:(void *)colorSpace options:(NSDictionary *)options error:(NSError **)errorPtr {
+    (void)format; (void)colorSpace;
+    if (errorPtr) *errorPtr = nil;
+    return ci_write_image(image, url, @"public.png", options);
+}
+- (BOOL)writeJPEGRepresentationOfImage:(CIImage *)image toURL:(NSURL *)url colorSpace:(void *)colorSpace options:(NSDictionary *)options error:(NSError **)errorPtr {
+    (void)colorSpace;
+    if (errorPtr) *errorPtr = nil;
+    return ci_write_image(image, url, @"public.jpeg", options);
+}
+- (BOOL)writeHEIFRepresentationOfImage:(CIImage *)image toURL:(NSURL *)url format:(int)format colorSpace:(void *)colorSpace options:(NSDictionary *)options error:(NSError **)errorPtr {
+    (void)format; (void)colorSpace;
+    if (errorPtr) *errorPtr = nil;
+    return ci_write_image(image, url, @"public.heic", options);
+}
+- (BOOL)writeHEIF10RepresentationOfImage:(CIImage *)image toURL:(NSURL *)url colorSpace:(void *)colorSpace options:(NSDictionary *)options error:(NSError **)errorPtr {
+    (void)colorSpace;
+    if (errorPtr) *errorPtr = nil;
+    return ci_write_image(image, url, @"public.heic", options);
+}
 @end

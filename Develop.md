@@ -2229,3 +2229,33 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   → `MODERN_WRITER_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 CoreImage：CIContext 写 PNG / JPEG / HEIF
+
+- `swift/CoreImage/CoreImageImpl.m`：`ci_write_image(image, url, type, options)`
+  — 取 `image.extent` → `createCGImage:fromRect:` → `_dwCGImageCopyPixels`
+  取像素（`malloc` 拷贝）→ 构造 `struct { int w, h; unsigned char *rgba; }`
+  DWImage → `CFStringCreateWithCString` + `CFURLCreateWithFileSystemPath`
+  构造 CFURL、`CFStringCreateWithCString` 构造类型 CFString（`public.png`/
+  `public.jpeg`/`public.heic`）→ `CGImageDestinationCreateWithURL` +
+  `CGImageDestinationAddImage(dst, (void *)&dwimg, NULL)` +
+  `CGImageDestinationFinalize`。四个方法：`writePNGRepresentationOfImage:
+  toURL:format:colorSpace:options:error:`、`writeJPEGRepresentationOfImage:
+  toURL:colorSpace:options:error:`、`writeHEIFRepresentationOfImage:…`、
+  `writeHEIF10RepresentationOfImage:…`。
+  - **坑**：ImageIO 的 C 实现 `CGImageDestinationAddImage` 把 image 当
+    `DWImage{int w,h; uint8_t *rgba}`，直接传 Swift CGImage 对象会 segfault
+    → 必须用 `_dwCGImageCopyPixels` 取像素构造 DWImage（并把指针强转
+    `(void *)` 绕过 CF 类型检查）。
+  - **坑**：NSURL.fileURLWithPath 的 `url.path` 对 ImageIO 的
+    `CFURLCopyFileSystemPath` 不可见 → 用 `CFStringCreateWithCString` +
+    `CFURLCreateWithFileSystemPath` 重建 CFURL；不传 props 字典（ObjC
+    NSDictionary 桥接进 C ImageIO 会崩）。
+  - **坑**：`@try/@catch` 引入 `_OBJC_EHTYPE_id` 未解析符号 → 不要用。
+  - 链接：`libCoreImage.dylib` 需要 `-L swift/ImageIO -needed_library
+    swift/ImageIO/libImageIO.dylib`；同步到 tests/{tier2,swiftlibs,
+    foundation,ui/libs}。
+- 门禁：`tests/modern/coreimage/probe.m` 新增 `write=png=1 magic=1 bytes=102
+  jpeg=1 magicj=1`（run.sh 传 `DW_CI_OUT=$TMPDIR/dw_ci_probe`，结束后删除
+  生成文件）→ `MODERN_COREIMAGE_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

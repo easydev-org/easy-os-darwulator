@@ -137,6 +137,24 @@ int main(void) {
         void *cgmo = [ctx createCGImage:fmOut fromRect:fmOut.extent];
         const unsigned char *pm = _dwCGImageCopyPixels(cgmo, &w, &h);
         printf("mono=red=%.0f,%.0f,%.0f\n", (double)pm[0], (double)pm[1], (double)pm[2]);
+        // ---- P3.6: CIContext writePNGRepresentationOfImage / writeJPEGRepresentationOfImage ----
+        {
+            const char *outP = getenv("DW_CI_OUT");
+            if (!outP) outP = "/tmp/dw_ci_probe";
+            char png[1024], jpg[1024];
+            snprintf(png, sizeof png, "%s.png", outP);
+            snprintf(jpg, sizeof jpg, "%s.jpg", outP);
+            NSError *we = nil;
+            BOOL okP = [ctx writePNGRepresentationOfImage:img toURL:[NSURL fileURLWithPath:[NSString stringWithUTF8String:png]] format:0 colorSpace:NULL options:nil error:&we];
+            BOOL okJ = [ctx writeJPEGRepresentationOfImage:img toURL:[NSURL fileURLWithPath:[NSString stringWithUTF8String:jpg]] colorSpace:NULL options:nil error:&we];
+            NSData *pd = [NSData dataWithContentsOfFile:[NSString stringWithUTF8String:png]];
+            NSData *jd = [NSData dataWithContentsOfFile:[NSString stringWithUTF8String:jpg]];
+            const unsigned char *pp = (const unsigned char *)[pd bytes];
+            const unsigned char *jp = (const unsigned char *)[jd bytes];
+            printf("write=png=%d magic=%d bytes=%d jpeg=%d magicj=%d\n", okP ? 1 : 0,
+                   pd && pd.length > 8 && pp[0] == 0x89 && pp[1] == 'P' ? 1 : 0, (int)pd.length,
+                   okJ ? 1 : 0, jd && jd.length > 2 && jp[0] == 0xFF && jp[1] == 0xD8 ? 1 : 0);
+        }
         printf("CI_PROBE_DONE\n");
     }
     return 0;

@@ -7,7 +7,8 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
-out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+out="$(TZ=UTC DW_CI_OUT="${TMPDIR:-/tmp}/dw_ci_probe" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+rm -f "${TMPDIR:-/tmp}/dw_ci_probe.png" "${TMPDIR:-/tmp}/dw_ci_probe.jpg"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
 image=extent=4x2
@@ -25,6 +26,7 @@ exposure=red=255,0,0
 hue=red=254,254,254
 posterize=red=0,0,0
 mono=red=111,84,139
+write=png=1 magic=1 bytes=102 jpeg=1 magicj=1
 CI_PROBE_DONE
 EXP
 )"
