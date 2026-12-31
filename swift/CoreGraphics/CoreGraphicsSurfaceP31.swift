@@ -1688,7 +1688,18 @@ public extension CGPSConverter {
     var isConverting: Bool { fatalError() }
 }
 public extension CGPath {
-    func applyWithBlock(_ block: (UnsafePointer<CGPathElement>) -> Void) { fatalError() }
+    func applyWithBlock(_ block: (UnsafePointer<CGPathElement>) -> Void) {
+        // CGPathElement is an imported C struct; build a C-compatible element
+        // (type + points pointer) for each path element.
+        var storage: [CGPathElement] = []
+        self.apply { el in
+            storage.append(el)
+            storage.withUnsafeBufferPointer { buf in
+                if let base = buf.baseAddress { block(base) }
+            }
+            storage.removeAll(keepingCapacity: true)
+        }
+    }
 }
 public extension CGPath {
     func componentsSeparated(using rule: CGPathFillRule = .winding) -> [CGPath] { fatalError() }

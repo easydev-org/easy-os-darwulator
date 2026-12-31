@@ -1625,3 +1625,33 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_ML_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 CoreGraphics/ImageIO：CGPath.applyWithBlock + 图像属性/缩略图
+
+- `swift/CoreGraphics/CoreGraphicsSurfaceP31.swift`：`CGPath.applyWithBlock(_:)`
+  由 `fatalError` 改为遍历 `self.apply { el in ... }` 逐元素回调。
+- `swift/ImageIO/ImageIOC.c`：
+  - `dw_image_dims()` 从文件头取尺寸（PNG IHDR、GIF、BMP、JPEG SOF0/1/2、
+    WebP VP8X/VP8）。
+  - `CGImageSourceCopyPropertiesAtIndex` 返回含 `PixelWidth`/`PixelHeight`
+    的 CFDictionary（`CFDictionaryCreateMutable` + `CFDictionarySetValue`，
+    键用 `CFStringCreateWithCString`）。
+  - `CGImageSourceCreateThumbnailAtIndex` 解码（PNG/GIF/WebP/JPEG/BMP/ICO）
+    后按 `kCGImageSourceThumbnailMaxPixelSize` 做最近邻等比缩放（未给时取
+    原尺寸），返回新 `DWImage`。
+  - 导出 `const CFStringRef` 变量 `kCGImagePropertyPixelWidth/Height`、
+    `kCGImageSourceThumbnailMaxPixelSize`、`kCGImageSourceCreateThumbnailFromImageAlways`、
+    `kCGImageSourceCreateThumbnailWithTransform`、
+    `kCGImageDestinationLossyCompressionQuality`，指向 `__CFConstantString`
+    记录 `{isa=0, flags=0x7c8, cstr, length}`（**符号本身是指向记录的变量**，
+    不是记录本体——否则 `CFDictionaryCreate` 会把记录地址当键，查不到）。
+  - **坑**：`crates/corefoundation/src/lib.rs` 的 `dict_find` 原先要求
+    `is_cfobject(k) && is_cfobject(key)`，而 `CFSTR("PixelWidth")` 是编译期
+    `__CFConstantString`（不是 CfObj，`type_id` 读出来不在 1..=9）→ 字典查找
+    永远失败（`props=w=0 h=0`）。`cstr_key` 现在先试 `str_bytes`，失败再按
+    `{isa, flags, cstr, length}` 读常量串（flags & 0x7c8，length ≤ 4096）。
+    改 corefoundation 后要 `cargo build --release` 重新生成 `darwulator-rt`。
+  - 调试时注意 `DW_IMG_DEBUG` 打印已移除。
+- 门禁：`tests/modern/imaging` 的 imageio C 探针新增 `props=w=4 h=2`、
+  `thumb=1 1x1` → `MODERN_IMAGEIO_PASS` / `MODERN_IMAGING_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

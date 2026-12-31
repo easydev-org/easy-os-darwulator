@@ -524,8 +524,135 @@ void *CGImageSourceGetType(void *src) {
 }
 int CGImageSourceGetStatus(void *src) { return src ? 0 : 4; }
 int CGImageSourceGetStatusAtIndex(void *src, long idx) { return src ? 0 : 4; }
-void *CGImageSourceCopyPropertiesAtIndex(void *src, long idx, void *options) { return NULL; }
-void *CGImageSourceCopyProperties(void *src, void *options) { return NULL; }
+// Decode just enough to learn the dimensions (PNG IHDR, GIF, BMP, JPEG SOF, WEBP VP8X).
+static int dw_image_dims(const uint8_t *d, size_t n, int *ow, int *oh) {
+    if (!d || n < 10) return 0;
+    if (n >= 24 && d[0] == 0x89 && d[1] == 'P') {
+        *ow = (d[16] << 24) | (d[17] << 16) | (d[18] << 8) | d[19];
+        *oh = (d[20] << 24) | (d[21] << 16) | (d[22] << 8) | d[23];
+        return 1;
+    }
+    if (n >= 10 && (!memcmp(d, "GIF87a", 6) || !memcmp(d, "GIF89a", 6))) {
+        *ow = d[6] | (d[7] << 8); *oh = d[8] | (d[9] << 8); return 1;
+    }
+    if (n >= 26 && d[0] == 'B' && d[1] == 'M') {
+        *ow = d[18] | (d[19] << 8) | (d[20] << 16) | ((unsigned)d[21] << 24);
+        *oh = d[22] | (d[23] << 8) | (d[24] << 16) | ((unsigned)d[25] << 24);
+        if (*oh < 0) *oh = -*oh;
+        return 1;
+    }
+    if (d[0] == 0xFF && d[1] == 0xD8) {
+        size_t p = 2;
+        while (p + 9 < n) {
+            if (d[p] != 0xFF) { p++; continue; }
+            uint8_t m = d[p + 1];
+            if (m == 0xC0 || m == 0xC1 || m == 0xC2) {
+                *oh = (d[p + 5] << 8) | d[p + 6];
+                *ow = (d[p + 7] << 8) | d[p + 8];
+                return 1;
+            }
+            uint16_t len = (d[p + 2] << 8) | d[p + 3];
+            if (len < 2) break;
+            p += 2 + len;
+        }
+    }
+    if (n >= 30 && !memcmp(d, "RIFF", 4) && !memcmp(d + 8, "WEBP", 4)) {
+        if (!memcmp(d + 12, "VP8X", 4)) {
+            *ow = (d[24] | (d[25] << 8) | (d[26] << 16)) + 1;
+            *oh = (d[27] | (d[28] << 8) | (d[29] << 16)) + 1;
+            return 1;
+        }
+        if (!memcmp(d + 12, "VP8 ", 4) && n >= 30) {
+            *ow = (d[26] | (d[27] << 8)) & 0x3fff; *oh = (d[28] | (d[29] << 8)) & 0x3fff; return 1;
+        }
+    }
+    return 0;
+}
+
+extern void *CFDictionaryCreateMutable(void *alloc, long cap, const void *kcb, const void *vcb);
+extern void CFDictionarySetValue(void *d, const void *k, const void *v);
+extern void *CFNumberCreate(void *alloc, int type, void *value);
+// ImageIO option/property key constants (exported as CFString-like constants;
+// __CFConstantString layout { isa, flags, cstr, length } as in the headers).
+typedef struct { const void *isa; unsigned long flags; const char *cstr; long length; } DWCFStr;
+/* The exported symbol is a CFStringRef *variable* pointing at the constant
+ * record (Apple's headers declare `extern const CFStringRef k...`). */
+#define DW_CFSTR(name, text) \
+    static const DWCFStr _dw_cf_##name = { (const void *)0, 0x7c8, text, (long)(sizeof(text) - 1) }; \
+    const void *const name = (const void *)&_dw_cf_##name
+DW_CFSTR(kCGImagePropertyPixelWidth, "PixelWidth");
+DW_CFSTR(kCGImagePropertyPixelHeight, "PixelHeight");
+DW_CFSTR(kCGImageSourceThumbnailMaxPixelSize, "kCGImageSourceThumbnailMaxPixelSize");
+DW_CFSTR(kCGImageSourceCreateThumbnailFromImageAlways, "kCGImageSourceCreateThumbnailFromImageAlways");
+DW_CFSTR(kCGImageSourceCreateThumbnailWithTransform, "kCGImageSourceCreateThumbnailWithTransform");
+DW_CFSTR(kCGImageDestinationLossyCompressionQuality, "kCGImageDestinationLossyCompressionQuality");
+
+// kCGImagePropertyPixelWidth/Height CFSTR constants live in the ImageIO
+// headers as __CFConstantString records; use CFStringCreateWithCString.
+void *CGImageSourceCopyPropertiesAtIndex(void *src, long idx, void *options) {
+    (void)idx; (void)options;
+    DWImageSource *s = (DWImageSource*)src;
+    if (!s || !s->data) return NULL;
+    int w = 0, h = 0;
+    if (!dw_image_dims(s->data, s->len, &w, &h)) return NULL;
+    void *dict = CFDictionaryCreateMutable(NULL, 0, NULL, NULL);
+    if (!dict) return NULL;
+    void *kw = dw_intern("PixelWidth");
+    void *kh = dw_intern("PixelHeight");
+    (void)kw; (void)kh;
+    int w32 = w, h32 = h;
+    void *nw = CFNumberCreate(NULL, 3 /* kCFNumberIntType */, &w32);
+    void *nh = CFNumberCreate(NULL, 3, &h32);
+    if (kw && nw) CFDictionarySetValue(dict, kw, nw);
+    if (kh && nh) CFDictionarySetValue(dict, kh, nh);
+    return dict;
+}
+void *CGImageSourceCopyProperties(void *src, void *options) { return CGImageSourceCopyPropertiesAtIndex(src, 0, options); }
+
+// ---- CGImageSourceCreateThumbnailAtIndex: decode + nearest-neighbour scale --
+uint8_t *dw_gif_decode_rgba(const uint8_t *data, int len, int *outW, int *outH, int *outLen);
+uint8_t *dw_webp_decode_rgba(const uint8_t *data, int len, int *outW, int *outH, int *outLen);
+uint8_t *dw_jpeg_decode_rgba(const uint8_t *data, int len, int *outW, int *outH, int *outLen);
+void *CGImageSourceCreateThumbnailAtIndex(void *src, long idx, void *options) {
+    (void)idx;
+    DWImageSource *s = (DWImageSource*)src;
+    if (!s || !s->data) return NULL;
+    int w = 0, h = 0, n = 0;
+    uint8_t *rgba = dw_png_decode_rgba(s->data, (int)s->len, &w, &h, &n);
+    if (!rgba) rgba = dw_gif_decode_rgba(s->data, (int)s->len, &w, &h, &n);
+    if (!rgba) rgba = dw_webp_decode_rgba(s->data, (int)s->len, &w, &h, &n);
+    if (!rgba) rgba = dw_jpeg_decode_rgba(s->data, (int)s->len, &w, &h, &n);
+    if (!rgba) rgba = dw_bmp_decode_rgba(s->data, (int)s->len, &w, &h, &n);
+    if (!rgba) rgba = dw_ico_decode_rgba(s->data, (int)s->len, &w, &h, &n);
+    if (!rgba) return NULL;
+    int maxpx = 0;
+    if (options) {
+        extern void *CFDictionaryGetValue(void *d, const void *k);
+        extern int CFNumberGetValue(void *n, int type, void *out);
+        void *k = dw_intern("kCGImageSourceThumbnailMaxPixelSize");
+        void *v = k ? CFDictionaryGetValue(options, k) : NULL;
+        if (v) CFNumberGetValue(v, 3, &maxpx);
+    }
+    if (maxpx <= 0) maxpx = (w > h ? w : h);
+    int tw = w, th = h;
+    if (w > maxpx || h > maxpx) {
+        if (w >= h) { tw = maxpx; th = (int)((double)h * maxpx / w + 0.5); }
+        else { th = maxpx; tw = (int)((double)w * maxpx / h + 0.5); }
+        if (tw < 1) tw = 1;
+        if (th < 1) th = 1;
+    }
+    uint8_t *out = (uint8_t*)malloc((size_t)tw * th * 4);
+    for (int y = 0; y < th; y++) for (int x = 0; x < tw; x++) {
+        int sx = (int)((double)x * w / tw), sy = (int)((double)y * h / th);
+        if (sx >= w) sx = w - 1;
+        if (sy >= h) sy = h - 1;
+        memcpy(out + ((size_t)y * tw + x) * 4, rgba + ((size_t)sy * w + sx) * 4, 4);
+    }
+    free(rgba);
+    DWImage *img = (DWImage*)calloc(1, sizeof(DWImage));
+    img->w = tw; img->h = th; img->rgba = out;
+    return img;
+}
 // ---- JPEG decode via dlopen(libjpeg.so.8) -------------------------------
 // Optional: when libjpeg is present on the host, decode any baseline or
 // progressive JPEG to RGBA8 with the classic libjpeg decompressor API.  We

@@ -130,6 +130,22 @@ int main(void) {
 
     // ---- format sniffing (CGImageSourceGetType via source data) ----
     // (type is CFStringRef; test that a JPEG source reports a type non-NULL.)
+    // ---- P2.1: CGImageSource properties + thumbnail ----
+    {
+        CGImageSourceRef psrc = CGImageSourceCreateWithData(p42, NULL);
+        CFDictionaryRef props = CGImageSourceCopyPropertiesAtIndex(psrc, 0, NULL);
+        CFNumberRef pw = props ? (CFNumberRef)CFDictionaryGetValue(props, CFSTR("PixelWidth")) : NULL;
+        CFNumberRef ph = props ? (CFNumberRef)CFDictionaryGetValue(props, CFSTR("PixelHeight")) : NULL;
+        int ww = 0, hh = 0;
+        if (pw) CFNumberGetValue(pw, 3, &ww);
+        if (ph) CFNumberGetValue(ph, 3, &hh);
+        printf("props=w=%d h=%d\n", ww, hh);
+        CFNumberRef maxpx = CFNumberCreate(NULL, 3, &(int){1});
+        (void)maxpx;
+        CFDictionaryRef opts = CFDictionaryCreate(NULL, (const void **)&kCGImageSourceThumbnailMaxPixelSize, (const void **)&maxpx, 1, NULL, NULL);
+        CGImageRef th = CGImageSourceCreateThumbnailAtIndex(psrc, 0, opts);
+        printf("thumb=%d %ldx%ld\n", th != NULL, th ? (long)CGImageGetWidth(th) : 0L, th ? (long)CGImageGetHeight(th) : 0L);
+    }
     printf("IMAGING_C_PROBE_DONE\n");
     return 0;
 }

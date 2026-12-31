@@ -982,6 +982,19 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   `VNSaliencyImageObservation`; `VNImageRequestHandler` now keeps an RGBA copy
   of the CGImage and dispatches `performRequests:` per request class.  Probe:
   `vision2=ok=1 fp=32 type=1 dist=1,0.0 cls=4,dark rect=1 hor=1 sal=1`.
+- **CGPath.applyWithBlock + ImageIO source properties/thumbnails (done, P2.1
+  slice)**: `CGPath.applyWithBlock(_:)` (Swift) now walks the path's elements
+  instead of `fatalError`; `swift/ImageIO/ImageIOC.c` adds
+  `CGImageSourceCopyPropertiesAtIndex` (PixelWidth/PixelHeight from PNG IHDR /
+  GIF / BMP / JPEG SOF / WebP VP8X) and `CGImageSourceCreateThumbnailAtIndex`
+  (decode + nearest-neighbour scale to `kCGImageSourceThumbnailMaxPixelSize`,
+  preserving aspect).  The ImageIO key constants
+  (`kCGImagePropertyPixelWidth/Height`, `kCGImageSourceThumbnailMaxPixelSize`,
+  …) are exported as `const CFStringRef` variables pointing at
+  `__CFConstantString` records; `corefoundation`'s `cstr_key` now recognises
+  that layout so `CFDictionaryGetValue(dict, CFSTR("PixelWidth"))` works.
+  Probe (`tests/modern/imaging/imageio.c`): `props=w=4 h=2`, `thumb=1 1x1`
+  (4×2 PNG scaled to maxPixelSize 1).
 - **CoreML multi-layer / classifier models (done, P3.6 slice)**: the JSON
   model format now also accepts
   `{"type":"mlp","inputs":["x","y"],"layers":[{"weights":[[..],[..]],"bias":[..],"activation":"relu"},…],"output":"score"}`
@@ -1078,7 +1091,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 3 | P1.1 shell/dialogs/tray | P0 | `tests/modern/shell` | DONE slice (`tests/modern/shell`, `tests/modern/window`, `tests/modern/dpi`) |
 | 4 | P1.2 DPI/monitors | P1.1 | `tests/modern/dpi` | DONE slice (`tests/modern/dpi`, CGDisplay* table, backingScaleFactor) |
 | 5 | P1.3 input/IME/hotkeys | P0 | `tests/modern/input` | DONE slice (`tests/modern/input`, global hotkeys via CGEventTap) |
-| 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART (CG raster/CTFont/CGFont/ImageIO PNG/JPEG/BMP/GIF/WebP/HEIC, PDF 1.4 write+read — gates `modern/imaging`, `modern/coretext`, `modern/pdf`) |
+| 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART (CG raster/CTFont/CGFont/ImageIO PNG/JPEG/BMP/GIF/WebP/HEIC, PDF 1.4 write+read, CGPath.applyWithBlock, ImageIO source properties + thumbnails — gates `modern/imaging`, `modern/coretext`, `modern/pdf`) |
 | 7 | P2.2 SwiftUI depth | P1.0 | `tests/ui` + `swiftui_vm` | PART (`modern/swiftui`: help/accessibilityElement/popoverCore/containerRelativeFrame(length:)/contentTransition/geometryGroup/overlay(ShapeStyle); remaining style/Animation surface) |
 | 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART (`modern/metal`: MSL interpreter for vertex-struct shaders (varyings/uniforms/textures/if/discard), real GLES3 3D backend via EGL surfaceless + Mesa llvmpipe (MVP matrix, depth test, texture sampling, FBO readback into MTLTexture), `useGLBackend` pipelines routed through GLES3 from the Metal command path (MSL→GLSL conversion, uniform/texture mapping, readback; identical to software), real GLES3.1 compute via `MTLComputePipelineDescriptor.useGLBackend` (SSBO + `glMapBufferRange` readback), GL indexed (`glDrawElements`) and instanced (`glDrawArraysInstanced`, `instance_id` → `gl_InstanceID`) draws, GL sampler state (nearest/linear, repeat/mirror/clamp, mipmap generation) wired from `MTLSamplerDescriptor`, GL blend/cull/depth-compare state with cross-draw persistent colour+depth targets (additive blend, back/front culling, multi-draw depth test), MTLDevice/MTLBuffer/MTLTexture/pipelines/compute/blit, Vulkan command recorder; CVDisplayLink, CGContext CTM, CALayer transform/mask/hitTest — `modern/corevideo`, `modern/quartzcore`; real-GPU Vulkan render still software/llvmpipe) |
 | 9 | P3.1 net/TLS/XPC | P0 | `tests/modern/net` | PART (`modern/net`: CFHTTPMessage + HTTPS with DW_TLS_CAINFO + hostname verify; `modern/xpc`: NSXPCConnection/Listener/Interface; `modern/crypto`: OpenSSL SecTrust chain) |

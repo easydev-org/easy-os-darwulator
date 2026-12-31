@@ -359,7 +359,6 @@ fn dict_find(o: &CfObj, key: *const c_void) -> Option<usize> {
     if let Obj::Dict { keys, .. } = &o.obj {
         for (i, &k) in keys.iter().enumerate() {
             if k == key { return Some(i); }
-            if !is_cfobject(k) || !is_cfobject(key) { continue; }
             if let (Some(a), Some(b)) = (cstr_key(k), cstr_key(key)) {
                 if a == b { return Some(i); }
             }
@@ -368,7 +367,25 @@ fn dict_find(o: &CfObj, key: *const c_void) -> Option<usize> {
     None
 }
 
-fn cstr_key(p: *const c_void) -> Option<Vec<u8>> { str_bytes(p) }
+/// Key bytes for a CFString object *or* a CFSTR("...") / __CFConstantString
+/// record: { isa, flags, cstr, length } (the compiler emits these for
+/// `CFSTR("PixelWidth")` and for our exported kCGImage* constants).
+fn cstr_key(p: *const c_void) -> Option<Vec<u8>> {
+    if let Some(b) = str_bytes(p) { return Some(b); }
+    if p.is_null() { return None; }
+    unsafe {
+        let w = p as *const usize;
+        let flags = *w.add(1);
+        let cstr = *w.add(2) as *const u8;
+        if cstr.is_null() || (flags & 0x7c8) == 0 { return None; }
+        // CFSTR records carry the length in word 3; guard against garbage.
+        let len = *w.add(3);
+        if len == 0 || len > 4096 { return None; }
+        let mut v = Vec::with_capacity(len);
+        for i in 0..len { v.push(*cstr.add(i)); }
+        Some(v)
+    }
+}
 
 #[no_mangle] pub extern "C" fn CFDictionaryGetValueIfPresent(d: *const c_void, key: *const c_void, out: *mut *const c_void) -> u8 {
     let v = CFDictionaryGetValue(d, key);

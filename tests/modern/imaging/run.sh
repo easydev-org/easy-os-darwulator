@@ -36,6 +36,8 @@ jpeg=encode=ok=1 bytes=N roundtrip=4x2
 webp=encode=ok=1 magic=1 vib=1 bytes=N roundtrip=4x2
 heic=encode=ok=1 bytes=N ftyp=1 png=0
 ico=decode=1x1
+props=w=4 h=2
+thumb=1 1x1
 IMAGING_C_PROBE_DONE
 EXP
 )"
