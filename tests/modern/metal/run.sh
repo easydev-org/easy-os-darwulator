@@ -34,8 +34,10 @@ gltex=ok=true center=255,0,0,255
 glcompute=[4.0, 7.0, 10.0, 13.0] ops=true
 glinstanced=left=255,0,0 right=0,255,0
 glindexed=px=0,0,255,255
+glsampler=nearest=255,255,0 linear=127,128,64 repeat=255,0,0 clamp=0,255,0
+glsamplerpipe=px=255,0,0,255
 glmtl=ok=true px=0,255,0
-eventlog=vkCreateInstance,vkCreateDevice,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateImage,vkCreateGraphicsPipelines,vkCreateCommandPool,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateImage
+eventlog=vkCreateInstance,vkCreateDevice,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateImage,vkCreateGraphicsPipelines,vkCreateCommandPool,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateImage,vkCreateImage,vkCreateImage
 EXP
 )"
 if [ "$out" = "$want" ]; then echo "MODERN_METAL_PASS"; else echo "MODERN_METAL_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi

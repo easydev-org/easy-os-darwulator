@@ -1500,3 +1500,28 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   与 `glindexed=px=0,0,255,255`（eventlog 再 +4）→ `MODERN_METAL_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）、tests/metal 4 项 PASS。
+### P2.3 Metal：GL 采样器状态（filters / wrap / mipmap）
+
+- `swift/Metal/MetalGL.c`：`DWGLSampler{min_filter, mag_filter, wrap_s, wrap_t,
+  mip}` + `gl_filter()`（`GL_NEAREST=0x2600` / `GL_LINEAR=0x2601`）+ `gl_wrap()`
+  （`GL_REPEAT=0x2901` / `GL_MIRRORED_REPEAT=0x8370` / `GL_CLAMP_TO_EDGE=0x812F`）；
+  `draw3d_impl` 末尾多一个 `const DWGLSampler *` 参数；新导出
+  `dw_gl_draw3d_sampler(..., min_filter, mag_filter, wrap_s, wrap_t, mip)`；
+  纹理上传后按采样器设置 `GL_TEXTURE_MIN_FILTER/MAG_FILTER/WRAP_S/WRAP_T`，
+  `mip` 为真时 `glGenerateMipmap(GL_TEXTURE_2D)` + min filter 设
+  `GL_LINEAR_MIPMAP_LINEAR (0x2703)`。
+- `swift/Metal/MetalGL.swift`：`_DWGLSampler`（min/mag filter 0=nearest 1=linear，
+  wrap 0=clamp 1=repeat 2=mirror 3=clampToZero）、`dwGLRender3D(...,
+  sampler: _DWGLSampler? = nil)`（传了就走 `_dwGLDraw3DSampler`）、
+  `dwGLSamplerFromMTL(_ d: MTLSamplerDescriptor?)`。
+- `swift/Metal/Metal.swift`：`_dwRunGLPipeline` 取 `samplers[0]?.descriptor`
+  → `dwGLSamplerFromMTL` → 传给 `dwGLRender3D(sampler:)`。
+- 门禁：`tests/modern/metal` 新增
+  `glsampler=nearest=255,255,0 linear=127,128,64 repeat=255,0,0 clamp=0,255,0`
+  与 `glsamplerpipe=px=255,0,0,255`（2×2 纹理：nearest 取 (0,0)=yellow、
+  linear 在 0.5 处混合 4 个 texel=(127,128,64)；1.25,0.25 处 repeat 回绕到
+  (0,0)=red、clamp 取边缘 (1,0)=green；MTL 管线 + 纹理 + nearest 采样器经
+  `useGLBackend` 得 red）→ `MODERN_METAL_PASS` 3 次；eventlog 再 +3
+  `vkCreateImage`。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）、tests/metal 4 项 PASS。

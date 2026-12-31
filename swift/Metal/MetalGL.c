@@ -118,6 +118,7 @@ static void (*p_glPixelStorei)(GLenum, GLint);
 static void (*p_glDrawElements)(GLenum, GLsizei, GLenum, const void *);
 static void (*p_glDrawArraysInstanced)(GLenum, GLint, GLsizei, GLsizei);
 static void (*p_glDrawElementsInstanced)(GLenum, GLsizei, GLenum, const void *, GLsizei);
+static void (*p_glGenerateMipmap)(GLenum);
 static void (*p_glDispatchCompute)(GLuint, GLuint, GLuint);
 static void (*p_glBindBufferBase)(GLenum, GLuint, GLuint);
 static void (*p_glMemoryBarrier)(GLbitfield);
@@ -186,7 +187,7 @@ int dw_gl_init(void) {
     LOAD(glGenBuffers); LOAD(glBindBuffer); LOAD(glBufferData); LOAD(glEnableVertexAttribArray); LOAD(glVertexAttribPointer);
     LOAD(glViewport); LOAD(glClearColor); LOAD(glClear); LOAD(glEnable); LOAD(glDisable); LOAD(glDepthFunc);
     LOAD(glDrawArrays); LOAD(glReadPixels); LOAD(glFinish); LOAD(glPixelStorei);
-    LOAD(glDrawElements); LOAD(glDrawArraysInstanced); LOAD(glDrawElementsInstanced); LOAD(glDispatchCompute); LOAD(glBindBufferBase); LOAD(glMemoryBarrier); LOAD(glMapBufferRange); LOAD(glUnmapBuffer);
+    LOAD(glDrawElements); LOAD(glDrawArraysInstanced); LOAD(glDrawElementsInstanced); LOAD(glGenerateMipmap); LOAD(glDispatchCompute); LOAD(glBindBufferBase); LOAD(glMemoryBarrier); LOAD(glMapBufferRange); LOAD(glUnmapBuffer);
 
     const char *r = (const char *)p_glGetString(0x1F01 /* GL_RENDERER */);
     const char *v = (const char *)p_glGetString(0x1F02 /* GL_VERSION */);
@@ -226,6 +227,20 @@ static GLuint compile_shader(GLenum type, const char *src) {
  *   use_depth     : enable a depth renderbuffer (depth test LESS)
  *   out_rgba      : w*h*4 bytes, top-left origin (rows flipped from GL)
  * Returns 0 on success, negative on failure. */
+/* Sampler state for the input texture: filters 0=nearest 1=linear, wrap
+ * modes 0=clamp 1=repeat 2=mirror 3=clampToZero; mip 1 → generate mipmaps. */
+typedef struct { int min_filter, mag_filter, wrap_s, wrap_t, mip; } DWGLSampler;
+
+static GLint gl_filter(int linear) { return linear ? 0x2601 /* GL_LINEAR */ : 0x2600 /* GL_NEAREST */; }
+static GLint gl_wrap(int mode) {
+    switch (mode) {
+    case 1: return 0x2901; /* GL_REPEAT */
+    case 2: return 0x8370; /* GL_MIRRORED_REPEAT */
+    case 3: return 0x812F; /* GL_CLAMP_TO_EDGE (clampToZero: transparent black is close enough for OOB texels) */
+    default: return 0x812F;
+    }
+}
+
 static int draw3d_impl(int w, int h,
                        const char *vs, const char *fs,
                        const float *verts, int nverts, int stride_floats,
@@ -233,7 +248,8 @@ static int draw3d_impl(int w, int h,
                        const DWGLUniform *uniforms, int nuniforms,
                        const unsigned char *tex_rgba, int tex_w, int tex_h,
                        int use_depth, unsigned char *out_rgba,
-                       const unsigned int *indices, int nindices, int instance_count) {
+                       const unsigned int *indices, int nindices, int instance_count,
+                       const DWGLSampler *sampler) {
     if (!dw_gl_init()) return -1;
     if (w <= 0 || h <= 0 || !vs || !fs || !verts || !out_rgba) { snprintf(g_last_error, sizeof g_last_error, "bad args"); return -2; }
     GLuint vsh = compile_shader(0x8B31 /* GL_VERTEX_SHADER */, vs);
@@ -325,10 +341,20 @@ static int draw3d_impl(int w, int h,
         p_glActiveTexture(0x84C0 /* GL_TEXTURE0 */);
         p_glBindTexture(0x0DE1, itex);
         p_glTexImage2D(0x0DE1, 0, 0x8058, tex_w, tex_h, 0, 0x1908, 0x1401, tex_rgba);
-        p_glTexParameteri(0x0DE1, 0x2801, 0x2601);
-        p_glTexParameteri(0x0DE1, 0x2800, 0x2601);
-        p_glTexParameteri(0x0DE1, 0x2802, 0x2901 /* GL_REPEAT */);
-        p_glTexParameteri(0x0DE1, 0x2803, 0x2901);
+        int minf = sampler ? sampler->min_filter : 1;
+        int magf = sampler ? sampler->mag_filter : 1;
+        int ws = sampler ? sampler->wrap_s : 1;
+        int wt = sampler ? sampler->wrap_t : 1;
+        int mip = sampler ? sampler->mip : 0;
+        if (mip) {
+            p_glGenerateMipmap(0x0DE1);
+            p_glTexParameteri(0x0DE1, 0x2801 /* MIN */, 0x2703 /* GL_LINEAR_MIPMAP_LINEAR */);
+        } else {
+            p_glTexParameteri(0x0DE1, 0x2801, gl_filter(minf));
+        }
+        p_glTexParameteri(0x0DE1, 0x2800 /* MAG */, gl_filter(magf));
+        p_glTexParameteri(0x0DE1, 0x2802 /* WRAP_S */, gl_wrap(ws));
+        p_glTexParameteri(0x0DE1, 0x2803 /* WRAP_T */, gl_wrap(wt));
         GLint tl = p_glGetUniformLocation(prog, "tex");
         if (tl >= 0) p_glUniform1i(tl, 0);
     }
@@ -377,7 +403,7 @@ int dw_gl_draw3d(int w, int h,
                  int use_depth, unsigned char *out_rgba) {
     return draw3d_impl(w, h, vs, fs, verts, nverts, stride_floats, attribs, nattribs,
                        uniforms, nuniforms, tex_rgba, tex_w, tex_h, use_depth, out_rgba,
-                       NULL, 0, 1);
+                       NULL, 0, 1, NULL);
 }
 
 /* Indexed / instanced variant: `indices` (nindices uint32, 0 → drawArrays) and
@@ -392,7 +418,23 @@ int dw_gl_draw3d_ex(int w, int h,
                     const unsigned int *indices, int nindices, int instance_count) {
     return draw3d_impl(w, h, vs, fs, verts, nverts, stride_floats, attribs, nattribs,
                        uniforms, nuniforms, tex_rgba, tex_w, tex_h, use_depth, out_rgba,
-                       indices, nindices, instance_count < 1 ? 1 : instance_count);
+                       indices, nindices, instance_count < 1 ? 1 : instance_count, NULL);
+}
+
+/* Same as dw_gl_draw3d_ex but with sampler state (filters/wrap/mip). */
+int dw_gl_draw3d_sampler(int w, int h,
+                         const char *vs, const char *fs,
+                         const float *verts, int nverts, int stride_floats,
+                         const DWGLAttrib *attribs, int nattribs,
+                         const DWGLUniform *uniforms, int nuniforms,
+                         const unsigned char *tex_rgba, int tex_w, int tex_h,
+                         int use_depth, unsigned char *out_rgba,
+                         const unsigned int *indices, int nindices, int instance_count,
+                         int min_filter, int mag_filter, int wrap_s, int wrap_t, int mip) {
+    DWGLSampler s = { min_filter, mag_filter, wrap_s, wrap_t, mip };
+    return draw3d_impl(w, h, vs, fs, verts, nverts, stride_floats, attribs, nattribs,
+                       uniforms, nuniforms, tex_rgba, tex_w, tex_h, use_depth, out_rgba,
+                       indices, nindices, instance_count < 1 ? 1 : instance_count, &s);
 }
 
 /* ---- real GLES 3.1 compute dispatch (SSBO based) --------------------------

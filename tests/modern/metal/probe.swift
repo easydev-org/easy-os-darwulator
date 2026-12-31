@@ -461,6 +461,88 @@ struct MetalTest {
             let pX = rtX.getPixel(x: 4, y: 4)
             print("glindexed=px=\(pX.r),\(pX.g),\(pX.b),\(pX.a)")
 
+            // ---- GL sampler state: nearest vs linear, repeat vs clamp ----
+            let vsS = """
+            #version 300 es
+            in vec3 a0;
+            out vec3 vp;
+            void main() { gl_Position = vec4(a0, 1.0); vp = a0; }
+            """
+            let fsS = """
+            #version 300 es
+            precision highp float;
+            in vec3 vp;
+            uniform sampler2D tex;
+            out vec4 o;
+            void main() { o = texture(tex, vec2(0.5, 0.5)); }
+            """
+            let quadS: [Float] = [-1,-1,0, 1,-1,0, 1,1,0, -1,-1,0, 1,1,0, -1,1,0]
+            let texS: [UInt8] = [255,0,0,255, 0,255,0,255, 0,0,255,255, 255,255,0,255]
+            let rN = dwGLRender3D(width: 8, height: 8, vertexShader: vsS, fragmentShader: fsS,
+                                  vertices: quadS, nverts: 6, strideFloats: 3,
+                                  attribs: [_DWGLAttrib(size: 3, offsetBytes: 0)], texture: texS, texW: 2, texH: 2,
+                                  sampler: _DWGLSampler(minFilter: 0, magFilter: 0, wrapS: 0, wrapT: 0))
+            let rL = dwGLRender3D(width: 8, height: 8, vertexShader: vsS, fragmentShader: fsS,
+                                  vertices: quadS, nverts: 6, strideFloats: 3,
+                                  attribs: [_DWGLAttrib(size: 3, offsetBytes: 0)], texture: texS, texW: 2, texH: 2,
+                                  sampler: _DWGLSampler(minFilter: 1, magFilter: 1, wrapS: 0, wrapT: 0))
+            let fsS2 = fsS.replacingOccurrences(of: "vec2(0.5, 0.5)", with: "vec2(1.25, 0.25)")
+            let rR = dwGLRender3D(width: 8, height: 8, vertexShader: vsS, fragmentShader: fsS2,
+                                  vertices: quadS, nverts: 6, strideFloats: 3,
+                                  attribs: [_DWGLAttrib(size: 3, offsetBytes: 0)], texture: texS, texW: 2, texH: 2,
+                                  sampler: _DWGLSampler(minFilter: 0, magFilter: 0, wrapS: 1, wrapT: 1))
+            let rC = dwGLRender3D(width: 8, height: 8, vertexShader: vsS, fragmentShader: fsS2,
+                                  vertices: quadS, nverts: 6, strideFloats: 3,
+                                  attribs: [_DWGLAttrib(size: 3, offsetBytes: 0)], texture: texS, texW: 2, texH: 2,
+                                  sampler: _DWGLSampler(minFilter: 0, magFilter: 0, wrapS: 0, wrapT: 0))
+            let sc = (4 * 8 + 4) * 4
+            print("glsampler=nearest=\(rN.pixels[sc]),\(rN.pixels[sc+1]),\(rN.pixels[sc+2]) linear=\(rL.pixels[sc]),\(rL.pixels[sc+1]),\(rL.pixels[sc+2]) repeat=\(rR.pixels[sc]),\(rR.pixels[sc+1]),\(rR.pixels[sc+2]) clamp=\(rC.pixels[sc]),\(rC.pixels[sc+1]),\(rC.pixels[sc+2])")
+
+            // MTL pipeline: texture + sampler state through useGLBackend
+            let mslSampler = """
+            struct VIn { float4 pos [[attribute(0)]]; };
+            struct VOut { float4 pos [[position]]; float2 uv; };
+            vertex VOut vt(VIn in [[stage_in]]) { VOut o; o.pos = in.pos; o.uv = in.pos.xy * 0.5 + 0.5; return o; }
+            fragment float4 ft(VOut in [[stage_in]], texture2d<float> t [[texture(0)]], sampler s [[sampler(0)]]) { return t.sample(s, float2(0.5, 0.5)); }
+            """
+            let libSm = try! dev.makeLibrary(source: mslSampler, options: nil)
+            let pdSm = MTLRenderPipelineDescriptor()
+            pdSm.vertexFunction = libSm.makeFunction(name: "vt")!
+            pdSm.fragmentFunction = libSm.makeFunction(name: "ft")!
+            pdSm.colorAttachments[0].pixelFormat = .rgba8Unorm
+            let vdSm = MTLVertexDescriptor()
+            vdSm.attributes[0].format = .float4; vdSm.attributes[0].offset = 0; vdSm.attributes[0].bufferIndex = 0
+            vdSm.layouts[0].stride = 16
+            pdSm.vertexDescriptor = vdSm
+            pdSm.useGLBackend = true
+            let pipeSm = try! dev.makeRenderPipelineState(descriptor: pdSm)
+            let srcD = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: 2, height: 2, mipmapped: false)
+            let srcT = dev.makeTexture(descriptor: srcD)!
+            let srcPx: [UInt8] = [255,0,0,255, 0,255,0,255, 0,0,255,255, 255,255,0,255]
+            srcT.replace(region: MTLRegion.make2D(x: 0, y: 0, width: 2, height: 2), mipmapLevel: 0, withBytes: srcPx, bytesPerRow: 8)
+            let sdSm = MTLSamplerDescriptor()
+            sdSm.minFilter = .nearest; sdSm.magFilter = .nearest
+            sdSm.sAddressMode = .clampToEdge; sdSm.tAddressMode = .clampToEdge
+            let ssSm = dev.makeSamplerState(descriptor: sdSm)!
+            let rtSm = dev.makeTexture(descriptor: tdGL)!
+            let rpSm = MTLRenderPassDescriptor.renderPassDescriptor()
+            rpSm.colorAttachments[0].texture = rtSm
+            rpSm.colorAttachments[0].loadAction = .clear
+            rpSm.colorAttachments[0].storeAction = .store
+            rpSm.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
+            let cbSm = q.makeCommandBuffer()
+            let encSm = cbSm.renderCommandEncoder(descriptor: rpSm)
+            encSm.setRenderPipelineState(pipeSm)
+            encSm.setViewport(MTLViewport(originX: 0, originY: 0, width: 8, height: 8, znear: 0, zfar: 1))
+            encSm.setVertexBuffer(qbuf, offset: 0, index: 0)
+            encSm.setFragmentTexture(srcT, index: 0)
+            encSm.setFragmentSamplerState(ssSm, index: 0)
+            encSm.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 6)
+            encSm.endEncoding()
+            cbSm.commit()
+            let pSm = rtSm.getPixel(x: 4, y: 4)
+            print("glsamplerpipe=px=\(pSm.r),\(pSm.g),\(pSm.b),\(pSm.a)")
+
             // MTLTexture convenience: render GL into a Metal texture and read back
             let td8 = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: 8, height: 8, mipmapped: false)
             td8.usage = [.shaderRead, .renderTarget]

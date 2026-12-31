@@ -2146,11 +2146,13 @@ func _dwRunGLPipeline(_ enc: MTLRenderCommandEncoder, pipe: MTLRenderPipelineSta
     }
     let cc = enc.descriptor.colorAttachments[0].clearColor
     _dwGLSetClear(Float(cc.red), Float(cc.green), Float(cc.blue), Float(cc.alpha))
+    let samplerDesc: MTLSamplerDescriptor? = samplers[0]?.descriptor
+    let glSampler: _DWGLSampler? = texPixels != nil ? dwGLSamplerFromMTL(samplerDesc) : nil
     let r = dwGLRender3D(width: w, height: h, vertexShader: glsl.vs, fragmentShader: glsl.fs,
                          vertices: dense, nverts: nverts, strideFloats: outStride,
                          attribs: attribs, uniforms: uniforms,
                          texture: texPixels, texW: texW, texH: texH, useDepth: depthTex != nil,
-                         indices: glIndices, instanceCount: instanceCount)
+                         indices: glIndices, instanceCount: instanceCount, sampler: glSampler)
     if !r.ok { return false }
     for y in 0..<h { for x in 0..<w {
         let i = (y * w + x) * 4

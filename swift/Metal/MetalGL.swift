@@ -82,6 +82,28 @@ private func _dwGLDraw3D(_ w: Int32, _ h: Int32,
                          _ texRGBA: UnsafePointer<UInt8>?, _ texW: Int32, _ texH: Int32,
                          _ useDepth: Int32, _ outRGBA: UnsafeMutablePointer<UInt8>?) -> Int32
 
+public struct _DWGLSampler {
+    public var minFilter: Int   // 0 nearest, 1 linear
+    public var magFilter: Int
+    public var wrapS: Int       // 0 clamp, 1 repeat, 2 mirror, 3 clampToZero
+    public var wrapT: Int
+    public var mip: Bool
+    public init(minFilter: Int = 1, magFilter: Int = 1, wrapS: Int = 1, wrapT: Int = 1, mip: Bool = false) {
+        self.minFilter = minFilter; self.magFilter = magFilter; self.wrapS = wrapS; self.wrapT = wrapT; self.mip = mip
+    }
+}
+
+@_silgen_name("dw_gl_draw3d_sampler")
+private func _dwGLDraw3DSampler(_ w: Int32, _ h: Int32,
+                                _ vs: UnsafePointer<CChar>?, _ fs: UnsafePointer<CChar>?,
+                                _ verts: UnsafePointer<Float>?, _ nverts: Int32, _ strideFloats: Int32,
+                                _ attribs: UnsafePointer<_CDWGLAttrib>?, _ nattribs: Int32,
+                                _ uniforms: UnsafePointer<_CDWGLUniform>?, _ nuniforms: Int32,
+                                _ texRGBA: UnsafePointer<UInt8>?, _ texW: Int32, _ texH: Int32,
+                                _ useDepth: Int32, _ outRGBA: UnsafeMutablePointer<UInt8>?,
+                                _ indices: UnsafePointer<UInt32>?, _ nindices: Int32, _ instanceCount: Int32,
+                                _ minF: Int32, _ magF: Int32, _ wrapS: Int32, _ wrapT: Int32, _ mip: Int32) -> Int32
+
 @_silgen_name("dw_gl_draw3d_ex")
 private func _dwGLDraw3DEx(_ w: Int32, _ h: Int32,
                            _ vs: UnsafePointer<CChar>?, _ fs: UnsafePointer<CChar>?,
@@ -100,7 +122,8 @@ public func dwGLRender3D(width: Int, height: Int,
                          attribs: [_DWGLAttrib], uniforms: [_DWGLUniform] = [],
                          texture: [UInt8]? = nil, texW: Int = 0, texH: Int = 0,
                          useDepth: Bool = false,
-                         indices: [UInt32]? = nil, instanceCount: Int = 1) -> _DWGLResult {
+                         indices: [UInt32]? = nil, instanceCount: Int = 1,
+                         sampler: _DWGLSampler? = nil) -> _DWGLResult {
     if !dwGLInit() { return _DWGLResult(ok: false, pixels: [], error: dwGLLastError()) }
     var out = [UInt8](repeating: 0, count: width * height * 4)
     let ca: [_CDWGLAttrib] = attribs.map { _CDWGLAttrib(size: Int32($0.size), offsetBytes: Int32($0.offsetBytes)) }
@@ -131,9 +154,15 @@ public func dwGLRender3D(width: Int, height: Int,
                     let ap: UnsafePointer<_CDWGLAttrib>? = cap.isEmpty ? nil : cap.baseAddress
                     let up: UnsafePointer<_CDWGLUniform>? = cup.isEmpty ? nil : cup.baseAddress
                     func go(_ tp: UnsafePointer<UInt8>?, _ ip: UnsafePointer<UInt32>?, _ tw: Int32, _ th: Int32, _ ni: Int32) -> Int32 {
-                        _dwGLDraw3DEx(Int32(width), Int32(height), vsp, fsp, vbase, Int32(nverts), Int32(strideFloats),
-                                      ap, Int32(ca.count), up, Int32(cUniforms.count),
-                                      tp, tw, th, useDepth ? 1 : 0, &out, ip, ni, Int32(instanceCount))
+                        if let sm = sampler {
+                            return _dwGLDraw3DSampler(Int32(width), Int32(height), vsp, fsp, vbase, Int32(nverts), Int32(strideFloats),
+                                                      ap, Int32(ca.count), up, Int32(cUniforms.count),
+                                                      tp, tw, th, useDepth ? 1 : 0, &out, ip, ni, Int32(instanceCount),
+                                                      Int32(sm.minFilter), Int32(sm.magFilter), Int32(sm.wrapS), Int32(sm.wrapT), sm.mip ? 1 : 0)
+                        }
+                        return _dwGLDraw3DEx(Int32(width), Int32(height), vsp, fsp, vbase, Int32(nverts), Int32(strideFloats),
+                                             ap, Int32(ca.count), up, Int32(cUniforms.count),
+                                             tp, tw, th, useDepth ? 1 : 0, &out, ip, ni, Int32(instanceCount))
                     }
                     if let tex = texture, texW > 0, texH > 0 {
                         return tex.withUnsafeBufferPointer { tp in
@@ -565,4 +594,22 @@ private func _dwMslTypesToGLSL(_ src: String) -> String {
         s = _dwReplaceIdent(s, a, b)
     }
     return s
+}
+
+
+/// Map a Metal sampler descriptor to the GL sampler state (filters / wrap).
+public func dwGLSamplerFromMTL(_ d: MTLSamplerDescriptor?) -> _DWGLSampler {
+    guard let d = d else { return _DWGLSampler() }
+    func filt(_ f: MTLSamplerMinMagFilter) -> Int { return f == .linear ? 1 : 0 }
+    func wrap(_ m: MTLSamplerAddressMode) -> Int {
+        switch m {
+        case .repeatMode, .repeat: return 1
+        case .mirrorRepeat, .mirrorClampToEdge: return 2
+        case .clampToZero: return 3
+        default: return 0
+        }
+    }
+    let mip = d.mipFilter != .notMipmapped
+    return _DWGLSampler(minFilter: filt(d.minFilter), magFilter: filt(d.magFilter),
+                        wrapS: wrap(d.sAddressMode), wrapT: wrap(d.tAddressMode), mip: mip)
 }
