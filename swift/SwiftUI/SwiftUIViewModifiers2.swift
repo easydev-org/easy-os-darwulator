@@ -88,6 +88,8 @@ extension View {
             wrapper._override = child
             return _renderAny(content(wrapper, phaseValue))
         }
+        // keep the trigger alive so views that change it re-render
+        _ = trigger
         return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func phaseAnimator<Phase: Equatable>(_ phases: some Sequence<Phase>, content: @escaping (PlaceholderContentView<Self>, Phase) -> some View, animation: @escaping (Phase) -> Animation? = { _ in .default }) -> some View {
@@ -149,7 +151,7 @@ extension View {
 // P27.3g: Apple generic style modifiers (shadowing legacy Int overloads via @_disfavoredOverload).
 extension View {
     @_disfavoredOverload public func buttonStyle<S: PrimitiveButtonStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "buttonStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "buttonStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             let label = ButtonStyleConfiguration.Label(_styleLabel(child))
             let cfg = PrimitiveButtonStyleConfiguration(role: nil, label: label, action: {})
@@ -158,7 +160,7 @@ extension View {
         return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func buttonStyle<S: ButtonStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "buttonStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "buttonStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             let label = ButtonStyleConfiguration.Label(_styleLabel(child))
             let cfg = ButtonStyleConfiguration(role: nil, label: label, isPressed: false)
@@ -167,7 +169,7 @@ extension View {
         return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func toggleStyle<S: ToggleStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "toggleStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "toggleStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             let label = ToggleStyleConfiguration.Label(_styleLabel(child))
             let cfg = ToggleStyleConfiguration(label: label, isOn: .constant(true))
@@ -176,20 +178,25 @@ extension View {
         return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func labelStyle<S: LabelStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "labelStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "labelStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
-            let cfg = LabelStyleConfiguration(title: LabelStyleConfiguration.Title(_styleLabel(child)), icon: LabelStyleConfiguration.Icon(_styleIcon(child)))
+            // Label nodes are [icon, title]; Button etc. are [label].
+            let titleNode: _VNode
+            if child.kind == "Label", let t = child.children.last { titleNode = t } else { titleNode = _styleLabel(child) }
+            let iconNode: _VNode
+            if child.kind == "Label", let ic = child.children.first { iconNode = ic } else { iconNode = _styleIcon(child) }
+            let cfg = LabelStyleConfiguration(title: LabelStyleConfiguration.Title(titleNode), icon: LabelStyleConfiguration.Icon(iconNode))
             return _renderAny(style.makeBody(configuration: cfg))
         }
         return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func pickerStyle<S: PickerStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "pickerStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "pickerStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in _renderAny(style.makeBody(configuration: PickerStyleConfiguration())) }
         return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func textFieldStyle<S: TextFieldStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "textFieldStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "textFieldStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             let cfg = TextFieldStyleConfiguration(AnyView(EmptyView()))
             return _renderAny(style.makeBody(configuration: cfg))
@@ -197,7 +204,7 @@ extension View {
         return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func menuStyle<S: MenuStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "menuStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "menuStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             let cfg = MenuStyleConfiguration(label: MenuStyleConfiguration.Label(_styleLabel(child)), content: MenuStyleConfiguration.Content(child))
             return _renderAny(style.makeBody(configuration: cfg))
@@ -205,12 +212,12 @@ extension View {
         return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func formStyle<S: FormStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "formStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "formStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in _renderAny(style.makeBody(configuration: FormStyleConfiguration(content: FormStyleConfiguration.Content(child)))) }
         return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func groupBoxStyle<S: GroupBoxStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "groupBoxStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "groupBoxStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in
             let cfg = GroupBoxStyleConfiguration(label: GroupBoxStyleConfiguration.Label(_VNode(kind: "Empty")), content: GroupBoxStyleConfiguration.Content(child))
             return _renderAny(style.makeBody(configuration: cfg))
@@ -219,12 +226,12 @@ extension View {
     }
     @_disfavoredOverload public func navigationSplitViewStyle<S: NavigationSplitViewStyle>(_ style: S) -> some View { return _ModifiedView(self, _Mod(name: "navigationSplitViewStyle", args: ["style": "\(S.self)"])) }
     @_disfavoredOverload public func tabViewStyle<S: TabViewStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "tabViewStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "tabViewStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in _renderAny(style.makeBody(configuration: TabViewStyleConfiguration(AnyView(EmptyView())))) }
         return _ModifiedView(self, m)
     }
     @_disfavoredOverload public func tableStyle<S: TableStyle>(_ style: S) -> some View {
-        var m = _Mod(name: "tableStyle", args: ["style": "\(S.self)"])
+        var m = _Mod(name: "tableStyle", args: ["style": "\(S.self)"]); m.styleName = "\(S.self)"
         m.styleBody = { child in _renderAny(style.makeBody(configuration: TableStyleConfiguration())) }
         return _ModifiedView(self, m)
     }

@@ -335,6 +335,15 @@ two new `modern/imaging` lines:
   - Self-golden updates: `tests/ui/run_p273.sh` `ops=273 → 282` (the new
     modifier nodes emit real draw ops), `tests/ui/run_p273e.sh` `events=75 →
     74` (coordinateSpace no longer lands in the eventModifiers bucket).
+  - **Generic style makeBody (slice 5)**: the 10 style modifiers with real
+    `styleBody` closures (`buttonStyle`, `toggleStyle`, `labelStyle`,
+    `pickerStyle`, `textFieldStyle`, `menuStyle`, `formStyle`, `groupBoxStyle`,
+    `tabViewStyle`, `tableStyle`) now also set `m.styleName` so
+    `stats.styleApplications` records them; `ButtonStyleConfiguration.labelText`,
+    `LabelStyleConfiguration.titleText`/`iconText` expose the label/title text
+    (Label nodes are `[icon, title]`, so title = `children.last`), enabling
+    custom styles that render the label as text.  Probe: `mods5=styles=true
+    count=9 text=true other=true`.
   - **Private/internal modifiers + `menu` (slice 4)**: the previously unhandled
     `_Mod` names now have `_drawP19Modifier` cases that record stats and draw
     the child: `_statusBarHidden`/`_statusBar` (`stats.statusBarHiddenCount`),

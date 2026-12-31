@@ -1233,3 +1233,26 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   （3 次），与 MODERN_MEDIA_PASS / MODERN_AUDIO_PASS 同脚本。
 - 回归：run_all 110/110、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+
+## P2.2 SwiftUI 泛型 Style makeBody（第五批）
+
+- `swift/SwiftUI/SwiftUIViewModifiers2.swift`：
+  - 给 10 个 `@_disfavoredOverload` 泛型样式（buttonStyle/toggleStyle/
+    labelStyle/pickerStyle/textFieldStyle/menuStyle/formStyle/groupBoxStyle/
+    tabViewStyle/tableStyle）补 `m.styleName = "\(S.self)"`（`stats.styleApplications`
+    才记录 `name:StyleType`）。
+  - `labelStyle` 的 `LabelStyleConfiguration.Title` 要取 `Label` 节点的
+    **children.last**（`Label._makeNode` 先加 icon 再加 title），Button/Toggle 等
+    仍用 `_styleLabel`（children.first）；`_styleIcon` 取第二个 child。
+- `swift/SwiftUI/SwiftUIStyles.swift`：`ButtonStyleConfiguration.labelText`（=
+  `_labelText(label.node)`）、`LabelStyleConfiguration.titleText`/`iconText`。
+- 自 golden 更新：`tests/ui/run_p273.sh` 的 `custom=` 行文本顺序变为
+  `tagged,Go,L:,Item,[img:star]`（Label 的 title/icon 解析变化导致自定义
+  style 的渲染顺序不同）。
+- 门禁：`tests/modern/swiftui` 新增 `mods5=styles=true count=9 text=true
+  other=true`（3 次 PASS）；p273/p273e/p273f/p19 仍 PASS。
+- 提示：`tests/oracle/run.sh` 里的 `apple_dual3` 依赖 `run_dual_our.sh` 默认的
+  `/root/work/...` 工具链路径；在本机跑 oracle 前先 `. $HOME/work/env.sh` 并
+  export `SWIFTC/MACOSX_SDK/SWIFT_RESOURCE_DIR`（`run_all.sh` 已在 env 下跑）。
+- 回归：run_all 110/110、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

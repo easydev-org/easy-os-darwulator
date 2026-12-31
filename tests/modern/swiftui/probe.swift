@@ -20,6 +20,16 @@ struct ObsHost: View {
     }
 }
 
+struct SButton: ButtonStyle { func makeBody(configuration: Configuration) -> some View { Text("B:\(configuration.labelText)") } }
+struct SToggle: ToggleStyle { func makeBody(configuration: Configuration) -> some View { Text("T:\(configuration.isOn ? "on" : "off")") } }
+struct SLabel: LabelStyle { func makeBody(configuration: Configuration) -> some View { Text("L:\(configuration.titleText)") } }
+struct SForm: FormStyle { func makeBody(configuration: Configuration) -> some View { Text("F") } }
+struct SGroupBox: GroupBoxStyle { func makeBody(configuration: Configuration) -> some View { Text("G") } }
+struct SMenu: MenuStyle { func makeBody(configuration: Configuration) -> some View { Text("M") } }
+struct STab: TabViewStyle { func makeBody(configuration: Configuration) -> some View { Text("Tab") } }
+struct SPicker: PickerStyle { func makeBody(configuration: Configuration) -> some View { Text("P") } }
+struct STextField: TextFieldStyle { func makeBody(configuration: Configuration) -> some View { Text("TF") } }
+
 @main
 struct SwiftUIProbe {
     static func main() {
@@ -189,6 +199,29 @@ struct SwiftUIProbe {
         let got = Set(m4.stats.privateModifiers)
         let allPrivate = expected.isSubset(of: got)
         print("mods4=private=\(allPrivate) count=\(got.count) statusBar=\(m4.stats.statusBarHiddenCount) safe=\(m4.stats.safeAreaInsetModifiers.count) tight=\(m4.stats.tightPaddingCount) menu=\(m4.stats.texts.contains("[menu:File]") || m4.stats.texts.contains("[menu:New]"))")
+
+        // ---- P2.2 slice 5: generic style makeBody (button/toggle/label/form/groupBox/menu/tab/picker/textField) ----
+        struct SProbe: View {
+            var body: some View {
+                VStack {
+                    Button("b1") {}.buttonStyle(SButton())
+                    Toggle("t1", isOn: .constant(true)).toggleStyle(SToggle())
+                    Label("l1", systemImage: "star").labelStyle(SLabel())
+                    Form { Text("f1") }.formStyle(SForm())
+                    GroupBox("g1") { Text("g2") }.groupBoxStyle(SGroupBox())
+                    Menu("m1") { Button("mi") {} }.menuStyle(SMenu())
+                    TabView { Text("tab1") }.tabViewStyle(STab())
+                    Picker("p1", selection: .constant(0)) { Text("o1") }.pickerStyle(SPicker())
+                    TextField("tf1", text: .constant("")).textFieldStyle(STextField())
+                }.frame(width: 300, height: 300)
+            }
+        }
+        let m5 = _SwiftUIRenderer(width: 300, height: 300)
+        let _ = m5.render(SProbe())
+        let t5 = m5.stats.texts
+        let s5 = Set(m5.stats.styleApplications.map { $0.split(separator: ":").first.map(String.init) ?? "" })
+        let want5: Set<String> = ["buttonStyle", "toggleStyle", "labelStyle", "formStyle", "groupBoxStyle", "menuStyle", "tabViewStyle", "pickerStyle", "textFieldStyle"]
+        print("mods5=styles=\(want5.isSubset(of: s5)) count=\(s5.count) text=\(t5.contains("B:b1") && t5.contains("T:on") && t5.contains("L:l1")) other=\(t5.contains("Tab") && t5.contains("P") && t5.contains("TF"))")
         print("SWIFTUI_PROBE_DONE")
     }
 }

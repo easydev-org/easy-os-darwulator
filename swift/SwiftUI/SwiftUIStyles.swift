@@ -109,6 +109,9 @@ public struct ButtonStyleConfiguration {
     public init(role: ButtonRole? = nil, label: Label, isPressed: Bool = false) {
         self.role = role; self.label = label; self.isPressed = isPressed
     }
+    /// Text content of the label node (for style bodies that render the label
+    /// as text/attributes).
+    public var labelText: String { return _labelText(label.node) }
     public var primitive: PrimitiveButtonStyleConfiguration { return PrimitiveButtonStyleConfiguration(role: role, label: label, action: {}) }
 }
 public struct PrimitiveButtonStyleConfiguration {
@@ -256,6 +259,8 @@ public struct LabelStyleConfiguration {
     public let title: Title
     public let icon: Icon
     public init(title: Title, icon: Icon) { self.title = title; self.icon = icon }
+    public var titleText: String { return _labelText(title.node) }
+    public var iconText: String { return _labelText(icon.node) }
 }
 
 public protocol ProgressViewStyle {

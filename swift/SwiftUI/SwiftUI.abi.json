@@ -218750,6 +218750,47 @@
           },
           {
             "kind": "Var",
+            "name": "labelText",
+            "printedName": "labelText",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI24ButtonStyleConfigurationV9labelTextSSvp",
+            "mangledName": "$s7SwiftUI24ButtonStyleConfigurationV9labelTextSSvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI24ButtonStyleConfigurationV9labelTextSSvg",
+                "mangledName": "$s7SwiftUI24ButtonStyleConfigurationV9labelTextSSvg",
+                "moduleName": "SwiftUI",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
             "name": "primitive",
             "printedName": "primitive",
             "children": [
@@ -221728,6 +221769,86 @@
               "AccessControl"
             ],
             "init_kind": "Designated"
+          },
+          {
+            "kind": "Var",
+            "name": "titleText",
+            "printedName": "titleText",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI23LabelStyleConfigurationV9titleTextSSvp",
+            "mangledName": "$s7SwiftUI23LabelStyleConfigurationV9titleTextSSvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI23LabelStyleConfigurationV9titleTextSSvg",
+                "mangledName": "$s7SwiftUI23LabelStyleConfigurationV9titleTextSSvg",
+                "moduleName": "SwiftUI",
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "iconText",
+            "printedName": "iconText",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:7SwiftUI23LabelStyleConfigurationV8iconTextSSvp",
+            "mangledName": "$s7SwiftUI23LabelStyleConfigurationV8iconTextSSvp",
+            "moduleName": "SwiftUI",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:7SwiftUI23LabelStyleConfigurationV8iconTextSSvg",
+                "mangledName": "$s7SwiftUI23LabelStyleConfigurationV8iconTextSSvg",
+                "moduleName": "SwiftUI",
+                "accessorKind": "get"
+              }
+            ]
           }
         ],
         "declKind": "Struct",
@@ -529741,2690 +529862,2669 @@
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 10608,
+      "offset": 10783,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 10681,
+      "offset": 10856,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 39518,
+      "offset": 39825,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 39757,
+      "offset": 40064,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 55371,
+      "offset": 55678,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 55436,
+      "offset": 55743,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 55500,
+      "offset": 55807,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 56222,
+      "offset": 56529,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 56284,
+      "offset": 56591,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 56346,
+      "offset": 56653,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 58669,
+      "offset": 58976,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 58725,
+      "offset": 59032,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 58781,
+      "offset": 59088,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 58849,
+      "offset": 59156,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 59195,
+      "offset": 59502,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 59264,
+      "offset": 59571,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 59433,
+      "offset": 59740,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 59527,
+      "offset": 59834,
       "length": 8,
       "value": "\"medium\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "FloatLiteral",
-      "offset": 59537,
+      "offset": 59844,
       "length": 3,
       "value": "0.5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 59591,
+      "offset": 59898,
       "length": 7,
       "value": "\"large\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "FloatLiteral",
-      "offset": 59600,
+      "offset": 59907,
       "length": 3,
       "value": "1.0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 61415,
+      "offset": 61722,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 61439,
+      "offset": 61746,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 64579,
+      "offset": 64886,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 64642,
+      "offset": 64949,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 64769,
+      "offset": 65076,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "Array",
-      "offset": 65190,
+      "offset": 65497,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 72943,
+      "offset": 73250,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 74989,
+      "offset": 75296,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 74996,
+      "offset": 75303,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 76500,
+      "offset": 76807,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 76552,
+      "offset": 76859,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 76609,
+      "offset": 76916,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 76666,
+      "offset": 76973,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 76717,
+      "offset": 77024,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 78852,
+      "offset": 79159,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 78917,
+      "offset": 79224,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 78984,
+      "offset": 79291,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 79132,
+      "offset": 79439,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 79197,
+      "offset": 79504,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 79263,
+      "offset": 79570,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 79769,
+      "offset": 80076,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 79835,
+      "offset": 80142,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 79899,
+      "offset": 80206,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 79967,
+      "offset": 80274,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 80032,
+      "offset": 80339,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 80100,
+      "offset": 80407,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 80284,
+      "offset": 80591,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 80368,
+      "offset": 80675,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 80980,
+      "offset": 81287,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81065,
+      "offset": 81372,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81123,
+      "offset": 81430,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81180,
+      "offset": 81487,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81241,
+      "offset": 81548,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81301,
+      "offset": 81608,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81359,
+      "offset": 81666,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81415,
+      "offset": 81722,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81474,
+      "offset": 81781,
       "length": 1,
       "value": "7"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81535,
+      "offset": 81842,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81589,
+      "offset": 81896,
       "length": 1,
       "value": "9"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81650,
+      "offset": 81957,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81708,
+      "offset": 82015,
       "length": 2,
       "value": "11"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81765,
+      "offset": 82072,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81833,
+      "offset": 82140,
       "length": 2,
       "value": "13"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81891,
+      "offset": 82198,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 81949,
+      "offset": 82256,
       "length": 2,
       "value": "15"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 82007,
+      "offset": 82314,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 82066,
+      "offset": 82373,
       "length": 2,
       "value": "17"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 82131,
+      "offset": 82438,
       "length": 2,
       "value": "18"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 82191,
+      "offset": 82498,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 82330,
+      "offset": 82637,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 82393,
+      "offset": 82700,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 82455,
+      "offset": 82762,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 82514,
+      "offset": 82821,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 82574,
+      "offset": 82881,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "Array",
-      "offset": 82811,
+      "offset": 83118,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 82971,
+      "offset": 83278,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 83031,
+      "offset": 83338,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 83092,
+      "offset": 83399,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 83251,
+      "offset": 83558,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 83322,
+      "offset": 83629,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 83394,
+      "offset": 83701,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 83537,
+      "offset": 83844,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 83602,
+      "offset": 83909,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 83667,
+      "offset": 83974,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 83812,
+      "offset": 84119,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 83880,
+      "offset": 84187,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 83951,
+      "offset": 84258,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 84126,
+      "offset": 84433,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 84205,
+      "offset": 84512,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 84283,
+      "offset": 84590,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 84344,
+      "offset": 84651,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 84983,
+      "offset": 85290,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 85042,
+      "offset": 85349,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 85189,
+      "offset": 85496,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 85257,
+      "offset": 85564,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 85324,
+      "offset": 85631,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 85481,
+      "offset": 85788,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 85551,
+      "offset": 85858,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 85622,
+      "offset": 85929,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 85854,
+      "offset": 86161,
       "length": 1,
       "value": "1"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 85859,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 85927,
-      "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 85932,
-      "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 86000,
-      "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 86005,
-      "length": 1,
-      "value": "2"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 86086,
-      "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 86091,
-      "length": 1,
-      "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
       "offset": 86166,
       "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 86171,
-      "length": 1,
-      "value": "4"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 86241,
-      "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 86246,
-      "length": 1,
-      "value": "5"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 86633,
-      "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 86638,
-      "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 86714,
+      "offset": 86234,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 86719,
+      "offset": 86239,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 87126,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 87197,
+      "offset": 86307,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 87267,
+      "offset": 86312,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 87410,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 87471,
+      "offset": 86393,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 87537,
-      "length": 1,
-      "value": "2"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 87603,
+      "offset": 86398,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 88646,
+      "offset": 86473,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 88651,
+      "offset": 86478,
+      "length": 1,
+      "value": "4"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 86548,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 86553,
+      "length": 1,
+      "value": "5"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 86940,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 86945,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 88719,
+      "offset": 87021,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 88724,
+      "offset": 87026,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 87433,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 87504,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 87574,
+      "length": 1,
+      "value": "2"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 87717,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 87778,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 87844,
+      "length": 1,
+      "value": "2"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 87910,
+      "length": 1,
+      "value": "3"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 88953,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 88958,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 89026,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 89031,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 89162,
+      "offset": 89469,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 89201,
+      "offset": 89508,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 89440,
+      "offset": 89747,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 93426,
+      "offset": 93733,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 93461,
+      "offset": 93768,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 93614,
+      "offset": 93921,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 93620,
+      "offset": 93927,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 93630,
+      "offset": 93937,
       "length": 4,
       "value": "1920"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 93644,
+      "offset": 93951,
       "length": 4,
       "value": "1080"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 94383,
+      "offset": 94690,
       "length": 11,
       "value": "\"automatic\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 94617,
+      "offset": 94924,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 94714,
+      "offset": 95021,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 94781,
+      "offset": 95088,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 94847,
+      "offset": 95154,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 94914,
+      "offset": 95221,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 95071,
+      "offset": 95378,
       "length": 10,
       "value": "\"portrait\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 95222,
+      "offset": 95529,
       "length": 10,
       "value": "\"portrait\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 95308,
+      "offset": 95615,
       "length": 20,
       "value": "\"portraitUpsideDown\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 95399,
+      "offset": 95706,
       "length": 15,
       "value": "\"landscapeLeft\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 95486,
+      "offset": 95793,
       "length": 16,
       "value": "\"landscapeRight\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 95787,
+      "offset": 96094,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 95855,
+      "offset": 96162,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 95925,
+      "offset": 96232,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 96372,
+      "offset": 96679,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 96444,
+      "offset": 96751,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 96516,
+      "offset": 96823,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 96610,
+      "offset": 96917,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 96626,
+      "offset": 96933,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 96642,
+      "offset": 96949,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 96658,
+      "offset": 96965,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 96674,
+      "offset": 96981,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 96690,
+      "offset": 96997,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 96706,
+      "offset": 97013,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 96932,
+      "offset": 97239,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 97069,
+      "offset": 97376,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 97074,
+      "offset": 97381,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 97151,
+      "offset": 97458,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 97156,
+      "offset": 97463,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 97226,
+      "offset": 97533,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 97231,
+      "offset": 97538,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 97308,
+      "offset": 97615,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 97313,
+      "offset": 97620,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 97391,
+      "offset": 97698,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 97396,
+      "offset": 97703,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99037,
+      "offset": 99344,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99042,
+      "offset": 99349,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99108,
+      "offset": 99415,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99113,
+      "offset": 99420,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99181,
+      "offset": 99488,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99186,
+      "offset": 99493,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99250,
+      "offset": 99557,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99255,
+      "offset": 99562,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99326,
+      "offset": 99633,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99331,
+      "offset": 99638,
       "length": 2,
       "value": "11"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99397,
+      "offset": 99704,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99402,
+      "offset": 99709,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99473,
+      "offset": 99780,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99478,
+      "offset": 99785,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99548,
+      "offset": 99855,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99553,
+      "offset": 99860,
       "length": 1,
       "value": "7"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99627,
+      "offset": 99934,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99632,
+      "offset": 99939,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99698,
+      "offset": 100005,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99703,
+      "offset": 100010,
       "length": 2,
       "value": "18"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99834,
+      "offset": 100141,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99962,
+      "offset": 100269,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 99967,
+      "offset": 100274,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100029,
+      "offset": 100336,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100034,
+      "offset": 100341,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100098,
+      "offset": 100405,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100103,
+      "offset": 100410,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100169,
+      "offset": 100476,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100174,
+      "offset": 100481,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100237,
+      "offset": 100544,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100242,
+      "offset": 100549,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100310,
+      "offset": 100617,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100315,
+      "offset": 100622,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100384,
+      "offset": 100691,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100389,
+      "offset": 100696,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100457,
+      "offset": 100764,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100462,
+      "offset": 100769,
       "length": 1,
       "value": "7"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100534,
+      "offset": 100841,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100539,
+      "offset": 100846,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100607,
+      "offset": 100914,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100612,
+      "offset": 100919,
       "length": 1,
       "value": "9"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100687,
+      "offset": 100994,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100692,
+      "offset": 100999,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100762,
+      "offset": 101069,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100767,
+      "offset": 101074,
       "length": 2,
       "value": "11"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100844,
+      "offset": 101151,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100849,
+      "offset": 101156,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100918,
+      "offset": 101225,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 100923,
+      "offset": 101230,
       "length": 2,
       "value": "13"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 101005,
+      "offset": 101312,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 101010,
+      "offset": 101317,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 101083,
+      "offset": 101390,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 101088,
+      "offset": 101395,
       "length": 2,
       "value": "15"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 101154,
+      "offset": 101461,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 101159,
+      "offset": 101466,
       "length": 2,
       "value": "16"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 101226,
+      "offset": 101533,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 101231,
+      "offset": 101538,
       "length": 2,
       "value": "17"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 102647,
+      "offset": 102954,
       "length": 7,
       "value": "\"plain\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 102851,
+      "offset": 103158,
       "length": 7,
       "value": "\"plain\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 102921,
+      "offset": 103228,
       "length": 9,
       "value": "\"console\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 102996,
+      "offset": 103303,
       "length": 12,
       "value": "\"fileSystem\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 103073,
+      "offset": 103380,
       "length": 11,
       "value": "\"messaging\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 103149,
+      "offset": 103456,
       "length": 11,
       "value": "\"narrative\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 103223,
+      "offset": 103530,
       "length": 9,
       "value": "\"numeric\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 103291,
+      "offset": 103598,
       "length": 5,
       "value": "\"url\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 103357,
+      "offset": 103664,
       "length": 7,
       "value": "\"email\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 103431,
+      "offset": 103738,
       "length": 7,
       "value": "\"phone\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 103915,
+      "offset": 104222,
       "length": 6,
       "value": "\"edit\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 103985,
+      "offset": 104292,
       "length": 9,
       "value": "\"default\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 104274,
+      "offset": 104581,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 104362,
+      "offset": 104669,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 105089,
+      "offset": 105396,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 105139,
+      "offset": 105446,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 105189,
+      "offset": 105496,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 105239,
+      "offset": 105546,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 105289,
+      "offset": 105596,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 105339,
+      "offset": 105646,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 109653,
+      "offset": 109960,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 109782,
+      "offset": 110089,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 110959,
+      "offset": 111266,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 111023,
+      "offset": 111330,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 111087,
+      "offset": 111394,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 111154,
+      "offset": 111461,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 111218,
+      "offset": 111525,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 111349,
+      "offset": 111656,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 111405,
+      "offset": 111712,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 111470,
+      "offset": 111777,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 111527,
+      "offset": 111834,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 111682,
+      "offset": 111989,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 111750,
+      "offset": 112057,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 111823,
+      "offset": 112130,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 111890,
+      "offset": 112197,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 112047,
+      "offset": 112354,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 112113,
+      "offset": 112420,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 112278,
+      "offset": 112585,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 112356,
+      "offset": 112663,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 112431,
+      "offset": 112738,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 112667,
+      "offset": 112974,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 112672,
+      "offset": 112979,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "Array",
-      "offset": 117988,
+      "offset": 118295,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 126639,
+      "offset": 126946,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 126704,
+      "offset": 127011,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 127055,
+      "offset": 127362,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 127114,
+      "offset": 127421,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 127168,
+      "offset": 127475,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 128296,
+      "offset": 128603,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 128356,
+      "offset": 128663,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 128674,
+      "offset": 128981,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 128739,
+      "offset": 129046,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 128971,
+      "offset": 129278,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 129049,
+      "offset": 129356,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 129128,
+      "offset": 129435,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 129212,
+      "offset": 129519,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 129365,
+      "offset": 129672,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 129439,
+      "offset": 129746,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 129516,
+      "offset": 129823,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 129741,
+      "offset": 130048,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 129818,
+      "offset": 130125,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 129892,
+      "offset": 130199,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 129965,
+      "offset": 130272,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "Dictionary",
-      "offset": 130044,
+      "offset": 130351,
       "length": 3,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 130756,
+      "offset": 131063,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 130761,
+      "offset": 131068,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 130823,
+      "offset": 131130,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 130828,
+      "offset": 131135,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 131177,
+      "offset": 131484,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 131238,
+      "offset": 131545,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 131299,
+      "offset": 131606,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 131438,
+      "offset": 131745,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 131503,
+      "offset": 131810,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 131563,
+      "offset": 131870,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 131722,
+      "offset": 132029,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 131793,
+      "offset": 132100,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 131865,
+      "offset": 132172,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 132018,
+      "offset": 132325,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 132083,
+      "offset": 132390,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 132151,
+      "offset": 132458,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 132217,
+      "offset": 132524,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 132293,
+      "offset": 132600,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 132469,
+      "offset": 132776,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 132549,
+      "offset": 132856,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 132628,
+      "offset": 132935,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 132923,
+      "offset": 133230,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 132999,
+      "offset": 133306,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 133075,
+      "offset": 133382,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 133155,
+      "offset": 133462,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 133168,
+      "offset": 133475,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 133180,
+      "offset": 133487,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 133194,
+      "offset": 133501,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 133218,
+      "offset": 133525,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 133235,
+      "offset": 133542,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 133254,
+      "offset": 133561,
       "length": 1,
       "value": "7"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 133274,
+      "offset": 133581,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 133357,
+      "offset": 133664,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 133370,
+      "offset": 133677,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 134167,
+      "offset": 134474,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 134233,
+      "offset": 134540,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 134298,
+      "offset": 134605,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 134365,
+      "offset": 134672,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 134715,
+      "offset": 135022,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 134800,
+      "offset": 135107,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 134883,
+      "offset": 135190,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 135499,
+      "offset": 135806,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 135539,
+      "offset": 135846,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 135951,
+      "offset": 136258,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 136141,
+      "offset": 136448,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 136215,
+      "offset": 136522,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 136286,
+      "offset": 136593,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 136358,
+      "offset": 136665,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 136433,
+      "offset": 136740,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 136507,
+      "offset": 136814,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 136610,
+      "offset": 136917,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 136694,
+      "offset": 137001,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 136746,
+      "offset": 137053,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 136803,
+      "offset": 137110,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 136936,
+      "offset": 137243,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 136998,
+      "offset": 137305,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 137055,
+      "offset": 137362,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 137196,
+      "offset": 137503,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 137690,
+      "offset": 137997,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 137929,
+      "offset": 138236,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "Array",
-      "offset": 138445,
+      "offset": 138752,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "Array",
-      "offset": 139374,
+      "offset": 139681,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "Array",
-      "offset": 140286,
+      "offset": 140593,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "Array",
-      "offset": 141282,
+      "offset": 141589,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "Array",
-      "offset": 142222,
+      "offset": 142529,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "Array",
-      "offset": 143542,
+      "offset": 143849,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "Array",
-      "offset": 143558,
+      "offset": 143865,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 145118,
+      "offset": 145425,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 145123,
+      "offset": 145430,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 145197,
+      "offset": 145504,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 145202,
+      "offset": 145509,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 145865,
+      "offset": 146172,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 145870,
+      "offset": 146177,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 145959,
+      "offset": 146266,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 145964,
+      "offset": 146271,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 146042,
+      "offset": 146349,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 146047,
+      "offset": 146354,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 146430,
+      "offset": 146737,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 146435,
+      "offset": 146742,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 146498,
+      "offset": 146805,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 146503,
+      "offset": 146810,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 146825,
+      "offset": 147132,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 146907,
+      "offset": 147214,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 147999,
+      "offset": 148306,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 148089,
+      "offset": 148396,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 148240,
+      "offset": 148547,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 148311,
+      "offset": 148618,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 148391,
+      "offset": 148698,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 148743,
+      "offset": 149050,
       "length": 1,
       "value": "0"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 148844,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 148912,
-      "length": 1,
-      "value": "1"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 148980,
-      "length": 1,
-      "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
@@ -532436,1211 +532536,1232 @@
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 149244,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 149301,
+      "offset": 149219,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 149358,
+      "offset": 149287,
+      "length": 1,
+      "value": "2"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 149458,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 149551,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 149608,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 149665,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 149848,
+      "offset": 150155,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 150729,
+      "offset": 151036,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 150802,
+      "offset": 151109,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 150963,
+      "offset": 151270,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 151034,
+      "offset": 151341,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 151106,
+      "offset": 151413,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 151306,
+      "offset": 151613,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 153041,
+      "offset": 153348,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 153343,
+      "offset": 153650,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 155605,
+      "offset": 155912,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 155883,
+      "offset": 156190,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 156245,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "Array",
-      "offset": 156423,
-      "length": 2,
-      "value": "[]"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 156485,
-      "length": 1,
-      "value": "0"
-    },
-    {
-      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
-      "kind": "IntegerLiteral",
-      "offset": 156511,
+      "offset": 156552,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "Array",
-      "offset": 157029,
+      "offset": 156730,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158105,
+      "offset": 156792,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158161,
+      "offset": 156818,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "Array",
+      "offset": 157336,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 158412,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
+      "kind": "IntegerLiteral",
+      "offset": 158468,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158217,
+      "offset": 158524,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158274,
+      "offset": 158581,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158329,
+      "offset": 158636,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158387,
+      "offset": 158694,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158540,
+      "offset": 158847,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158615,
+      "offset": 158922,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158685,
+      "offset": 158992,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158713,
+      "offset": 159020,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158741,
+      "offset": 159048,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158770,
+      "offset": 159077,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158784,
+      "offset": 159091,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 158798,
+      "offset": 159105,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 159004,
+      "offset": 159311,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 159075,
+      "offset": 159382,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 160065,
+      "offset": 160372,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 160133,
+      "offset": 160440,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 160280,
+      "offset": 160587,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 161900,
+      "offset": 162207,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 162345,
+      "offset": 162652,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 162415,
+      "offset": 162722,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 162484,
+      "offset": 162791,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 164150,
+      "offset": 164457,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 164187,
+      "offset": 164494,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 164221,
+      "offset": 164528,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 164257,
+      "offset": 164564,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "FloatLiteral",
-      "offset": 164466,
+      "offset": 164773,
       "length": 3,
       "value": "0.5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 164536,
+      "offset": 164843,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 164602,
+      "offset": 164909,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 166460,
+      "offset": 166767,
       "length": 8,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 166567,
+      "offset": 166874,
       "length": 8,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 166906,
+      "offset": 167213,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 166911,
+      "offset": 167218,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 166965,
+      "offset": 167272,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 166970,
+      "offset": 167277,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 167362,
+      "offset": 167669,
       "length": 6,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 167685,
+      "offset": 167992,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 167690,
+      "offset": 167997,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 167742,
+      "offset": 168049,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 167747,
+      "offset": 168054,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 168082,
+      "offset": 168389,
       "length": 4,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 168221,
+      "offset": 168528,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 168278,
+      "offset": 168585,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 168341,
+      "offset": 168648,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 168403,
+      "offset": 168710,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 168469,
+      "offset": 168776,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 168687,
+      "offset": 168994,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 168757,
+      "offset": 169064,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 168826,
+      "offset": 169133,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 169363,
+      "offset": 169670,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 169428,
+      "offset": 169735,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 169499,
+      "offset": 169806,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 169566,
+      "offset": 169873,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170109,
+      "offset": 170416,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170170,
+      "offset": 170477,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170229,
+      "offset": 170536,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170292,
+      "offset": 170599,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170352,
+      "offset": 170659,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170420,
+      "offset": 170727,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170485,
+      "offset": 170792,
       "length": 1,
       "value": "6"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170549,
+      "offset": 170856,
       "length": 1,
       "value": "7"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170614,
+      "offset": 170921,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170673,
+      "offset": 170980,
       "length": 1,
       "value": "9"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170731,
+      "offset": 171038,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170795,
+      "offset": 171102,
       "length": 2,
       "value": "11"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170861,
+      "offset": 171168,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170924,
+      "offset": 171231,
       "length": 2,
       "value": "13"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 170987,
+      "offset": 171294,
       "length": 2,
       "value": "14"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 171057,
+      "offset": 171364,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 171294,
+      "offset": 171601,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 171377,
+      "offset": 171684,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 171432,
+      "offset": 171739,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 171486,
+      "offset": 171793,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "FloatLiteral",
-      "offset": 174364,
+      "offset": 174671,
       "length": 4,
       "value": "-0.5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "FloatLiteral",
-      "offset": 174414,
+      "offset": 174721,
       "length": 5,
       "value": "-0.25"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "FloatLiteral",
-      "offset": 174464,
+      "offset": 174771,
       "length": 3,
       "value": "0.0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "FloatLiteral",
-      "offset": 174512,
+      "offset": 174819,
       "length": 4,
       "value": "0.25"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 175297,
+      "offset": 175604,
       "length": 2,
       "value": "36"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 175368,
+      "offset": 175675,
       "length": 2,
       "value": "36"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 175567,
+      "offset": 175874,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 175624,
+      "offset": 175931,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 175680,
+      "offset": 175987,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 175929,
+      "offset": 176236,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 175994,
+      "offset": 176301,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176058,
+      "offset": 176365,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176275,
+      "offset": 176582,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176280,
+      "offset": 176587,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176330,
+      "offset": 176637,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176335,
+      "offset": 176642,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176385,
+      "offset": 176692,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176390,
+      "offset": 176697,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176441,
+      "offset": 176748,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176446,
+      "offset": 176753,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176495,
+      "offset": 176802,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176500,
+      "offset": 176807,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176552,
+      "offset": 176859,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176557,
+      "offset": 176864,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 176767,
+      "offset": 177074,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 177894,
+      "offset": 178201,
       "length": 2,
       "value": "\"\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 180763,
+      "offset": 181070,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 180803,
+      "offset": 181110,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 181524,
+      "offset": 181831,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "BooleanLiteral",
-      "offset": 181550,
+      "offset": 181857,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "FloatLiteral",
-      "offset": 187430,
+      "offset": 187737,
       "length": 4,
       "value": "0.55"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "FloatLiteral",
-      "offset": 187462,
+      "offset": 187769,
       "length": 5,
       "value": "0.825"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 187493,
+      "offset": 187800,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 188430,
+      "offset": 188737,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 188500,
+      "offset": 188807,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 188863,
+      "offset": 189170,
       "length": 2,
       "value": "20"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 188943,
+      "offset": 189250,
       "length": 2,
       "value": "21"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189024,
+      "offset": 189331,
       "length": 2,
       "value": "22"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189097,
+      "offset": 189404,
       "length": 2,
       "value": "23"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189171,
+      "offset": 189478,
       "length": 2,
       "value": "24"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189400,
+      "offset": 189707,
       "length": 2,
       "value": "10"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189469,
+      "offset": 189776,
       "length": 2,
       "value": "11"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189531,
+      "offset": 189838,
       "length": 2,
       "value": "12"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189600,
+      "offset": 189907,
       "length": 2,
       "value": "13"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189697,
+      "offset": 190004,
       "length": 1,
       "value": "5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189803,
+      "offset": 190110,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 189983,
+      "offset": 190290,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 190155,
+      "offset": 190462,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 190246,
+      "offset": 190553,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 190646,
+      "offset": 190953,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 190651,
+      "offset": 190958,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 190732,
+      "offset": 191039,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 190737,
+      "offset": 191044,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 190821,
+      "offset": 191128,
       "length": 1,
       "value": "4"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "StringLiteral",
-      "offset": 190987,
+      "offset": 191294,
       "length": 10,
       "value": "\"explicit\""
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 192387,
+      "offset": 192694,
       "length": 1,
       "value": "8"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 192686,
+      "offset": 192993,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 192859,
+      "offset": 193166,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 193237,
+      "offset": 193544,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 193242,
+      "offset": 193549,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 194177,
+      "offset": 194484,
       "length": 2,
       "value": "15"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 194401,
+      "offset": 194708,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 194520,
+      "offset": 194827,
       "length": 1,
       "value": "2"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 194614,
+      "offset": 194921,
       "length": 1,
       "value": "3"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 195824,
+      "offset": 196131,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 195828,
+      "offset": 196135,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 196433,
+      "offset": 196740,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 196437,
+      "offset": 196744,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 197001,
+      "offset": 197308,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 197005,
+      "offset": 197312,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 197543,
+      "offset": 197850,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 197547,
+      "offset": 197854,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 198044,
+      "offset": 198351,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 198048,
+      "offset": 198355,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 198545,
+      "offset": 198852,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 198549,
+      "offset": 198856,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 199345,
+      "offset": 199652,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 199349,
+      "offset": 199656,
       "length": 1,
       "value": "1"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 199719,
+      "offset": 200026,
       "length": 1,
       "value": "0"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIStyles.swift",
       "kind": "IntegerLiteral",
-      "offset": 199723,
+      "offset": 200030,
       "length": 1,
       "value": "1"
     },
@@ -538064,98 +538185,98 @@
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "BooleanLiteral",
-      "offset": 6038,
+      "offset": 6126,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "BooleanLiteral",
-      "offset": 6906,
+      "offset": 6994,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "BooleanLiteral",
-      "offset": 7885,
+      "offset": 7973,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "BooleanLiteral",
-      "offset": 8107,
+      "offset": 8195,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "BooleanLiteral",
-      "offset": 23635,
+      "offset": 24388,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "BooleanLiteral",
-      "offset": 26573,
+      "offset": 27326,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "BooleanLiteral",
-      "offset": 27375,
+      "offset": 28128,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "BooleanLiteral",
-      "offset": 29251,
+      "offset": 30004,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "FloatLiteral",
-      "offset": 30139,
+      "offset": 30892,
       "length": 3,
       "value": "0.5"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "BooleanLiteral",
-      "offset": 30952,
+      "offset": 31705,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "BooleanLiteral",
-      "offset": 30991,
+      "offset": 31744,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "BooleanLiteral",
-      "offset": 31271,
+      "offset": 32024,
       "length": 5,
       "value": "false"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "BooleanLiteral",
-      "offset": 31310,
+      "offset": 32063,
       "length": 4,
       "value": "true"
     },
     {
       "filePath": "\/home\/easy-os-darwulator\/work\/easy-os-darwulator\/swift\/SwiftUI\/SwiftUIViewModifiers2.swift",
       "kind": "BooleanLiteral",
-      "offset": 31478,
+      "offset": 32231,
       "length": 4,
       "value": "true"
     },
