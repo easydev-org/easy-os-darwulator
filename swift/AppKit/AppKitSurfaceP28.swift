@@ -7495,9 +7495,11 @@ public extension NSBitmapImageRep {
     public func retagging(with newSpace: NSColorSpace) -> NSBitmapImageRep? { fatalError() }
     public func setCompression(_ compression: NSBitmapImageRep.TIFFCompression, factor: Float) { fatalError() }
     public func setPixel(_ p: UnsafeMutablePointer<Int>, atX x: Int, y: Int) { fatalError() }
-    public var tiffRepresentation: Data? { get { fatalError() } }
-    public func tiffRepresentation(using comp: NSBitmapImageRep.TIFFCompression, factor: Float) -> Data? { fatalError() }
-    public class func tiffRepresentationOfImageReps(in array: [NSImageRep]) -> Data? { fatalError() }
+    public func tiffRepresentation(using comp: NSBitmapImageRep.TIFFCompression, factor: Float) -> Data? { return tiffRepresentation }
+    public class func tiffRepresentationOfImageReps(in array: [NSImageRep]) -> Data? {
+        if let r = array.first as? NSBitmapImageRep { return r.tiffRepresentation }
+        return nil
+    }
     public class func tiffRepresentationOfImageReps(in array: [NSImageRep], using comp: NSBitmapImageRep.TIFFCompression, factor: Float) -> Data? { fatalError() }
     public func value(forProperty property: NSBitmapImageRep.PropertyKey) -> Any? { fatalError() }
 }

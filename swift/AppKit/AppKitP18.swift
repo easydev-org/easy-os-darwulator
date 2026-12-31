@@ -364,8 +364,19 @@ open class NSBitmapImageRep: NSImageRep {
     }
     public convenience init?(data: Data) {
         // Decode PNG via NSImage (writes to a temp file, then reads with the
-        // NSImage PNG reader) or treat the bytes as raw RGBA if sized.
+        // NSImage PNG reader), TIFF via the built-in TIFF reader, or treat the
+        // bytes as raw RGBA if sized.
         let bytes = data.bytes
+        if bytes.count >= 8 && ((bytes[0] == 0x49 && bytes[1] == 0x49 && bytes[2] == 0x2A && bytes[3] == 0x00) ||
+                                (bytes[0] == 0x4D && bytes[1] == 0x4D && bytes[2] == 0x00 && bytes[3] == 0x2A)) {
+            if let t = _p18TIFFDecode(bytes) {
+                self.init(bitmapDataPlanes: nil, pixelsWide: t.w, pixelsHigh: t.h, bitsPerSample: 8,
+                          samplesPerPixel: t.samples, hasAlpha: t.samples == 4, isPlanar: false,
+                          colorSpaceName: "NSCalibratedRGBColorSpace", bytesPerRow: t.w * t.samples, bitsPerPixel: t.samples * 8)
+                self.bitmapData = Data(t.rgba)
+                return
+            }
+        }
         var img: NSImage? = nil
         if bytes.count >= 8 && bytes[0] == 0x89 && bytes[1] == 0x50 {
             let tmp = "/tmp/dw_p18_rep_\(bytes.count).png"
@@ -425,8 +436,23 @@ open class NSBitmapImageRep: NSImageRep {
     public func representation(using storageType: Int, properties: [String: Any] = [:]) -> Data? {
         let bytes = bitmapData.bytes
         if pixelsWide <= 0 || pixelsHigh <= 0 { return nil }
-        let raw = _p18PNGEncode(bytes, pixelsWide, pixelsHigh, channels: samplesPerPixelValue)
-        return Data(raw)
+        // NSBitmapImageRep.FileType: 0 tiff, 1 bmp, 2 gif, 3 jpeg, 4 png, 5 jpeg2000
+        switch storageType {
+        case 0:
+            return tiffRepresentation
+        case 3:
+            return _p18JPEGEncode(bytes, pixelsWide, pixelsHigh)
+        default:
+            let raw = _p18PNGEncode(bytes, pixelsWide, pixelsHigh, channels: samplesPerPixelValue)
+            return Data(raw)
+        }
+    }
+    /// TIFF (uncompressed, little-endian `II`, RGBA or RGB strip).
+    public var tiffRepresentation: Data? {
+        let bytes = bitmapData.bytes
+        let w = pixelsWide, h = pixelsHigh
+        if w <= 0 || h <= 0 { return nil }
+        return Data(_p18TIFFEncode(bytes, w, h, samples: samplesPerPixelValue))
     }
     public func setProperty(_ property: Int, withValue value: Any?) -> Bool { return false }
 }
@@ -2305,4 +2331,126 @@ extension NSDocumentController {
         if displayDocument { d.makeWindowControllers(); d.showWindows() }
         return d
     }
+}
+
+
+// ---- P2.1: TIFF writer/reader + JPEG encode for NSBitmapImageRep -----------
+
+private func _p18LE16(_ v: Int) -> [UInt8] { return [UInt8(v & 255), UInt8((v >> 8) & 255)] }
+private func _p18LE32(_ v: Int) -> [UInt8] { return [UInt8(v & 255), UInt8((v >> 8) & 255), UInt8((v >> 16) & 255), UInt8((v >> 24) & 255)] }
+
+/// Uncompressed baseline TIFF, little-endian, RGBA (samples=4) or RGB (samples=3).
+func _p18TIFFEncode(_ rgba: [UInt8], _ w: Int, _ h: Int, samples: Int) -> [UInt8] {
+    let spp = samples == 3 ? 3 : 4
+    var pixels = [UInt8](repeating: 0, count: w * h * spp)
+    for i in 0..<(w * h) {
+        let s = i * 4
+        let d = i * spp
+        if s + 3 < rgba.count {
+            pixels[d] = rgba[s]; pixels[d + 1] = rgba[s + 1]; pixels[d + 2] = rgba[s + 2]
+            if spp == 4 { pixels[d + 3] = rgba[s + 3] }
+        }
+    }
+    let dataOffset = 8
+    let entries = 10
+    let ifdOffset = dataOffset + pixels.count
+    let ifdSize = 2 + entries * 12 + 4
+    var out: [UInt8] = []
+    out.reserveCapacity(ifdOffset + ifdSize)
+    out += [0x49, 0x49, 0x2A, 0x00]
+    out += _p18LE32(ifdOffset)
+    out += pixels
+    out += _p18LE16(entries)
+    func entry(_ tag: Int, _ type: Int, _ count: Int, _ value: Int) {
+        out += _p18LE16(tag); out += _p18LE16(type); out += _p18LE32(count); out += _p18LE32(value)
+    }
+    entry(256, 4, 1, w)               // ImageWidth
+    entry(257, 4, 1, h)               // ImageLength
+    // BitsPerSample: 3 or 4 SHORTs — must be stored out of line when count > 2;
+    // simplify: use type 4 (LONG) per sample? Baseline readers accept SHORT[4].
+    // Store the array right after the IFD.
+    let bpsCount = spp
+    let bpsOffset = ifdOffset + ifdSize
+    let bpsBytes = spp * 2
+    entry(258, 3, bpsCount, bpsOffset) // BitsPerSample -> out of line
+    entry(259, 3, 1, 1)               // Compression = none
+    entry(262, 3, 1, 2)               // PhotometricInterpretation = RGB
+    entry(273, 4, 1, dataOffset)      // StripOffsets
+    entry(277, 3, 1, spp)             // SamplesPerPixel
+    entry(278, 4, 1, h)               // RowsPerStrip
+    entry(279, 4, 1, pixels.count)    // StripByteCounts
+    entry(284, 3, 1, 1)               // PlanarConfiguration = chunky
+    // ExtraSamples (tag 338) for alpha: not counted in `entries`; add a second
+    // minimal pass is avoided by putting alpha info into SamplesPerPixel only.
+    out += _p18LE32(0)                // next IFD
+    for _ in 0..<spp { out += _p18LE16(8) } // BitsPerSample values (8,8,8[,8])
+    _ = bpsBytes
+    return out
+}
+
+/// Decode uncompressed baseline TIFF (II or MM) RGB/RGBA strips → RGBA.
+func _p18TIFFDecode(_ bytes: [UInt8]) -> (w: Int, h: Int, samples: Int, rgba: [UInt8])? {
+    if bytes.count < 8 { return nil }
+    let little = bytes[0] == 0x49
+    func u16(_ o: Int) -> Int { return little ? (Int(bytes[o]) | (Int(bytes[o + 1]) << 8)) : ((Int(bytes[o]) << 8) | Int(bytes[o + 1])) }
+    func u32(_ o: Int) -> Int { return little ? (Int(bytes[o]) | (Int(bytes[o + 1]) << 8) | (Int(bytes[o + 2]) << 16) | (Int(bytes[o + 3]) << 24)) : ((Int(bytes[o]) << 24) | (Int(bytes[o + 1]) << 16) | (Int(bytes[o + 2]) << 8) | Int(bytes[o + 3])) }
+    let ifd = u32(4)
+    if ifd + 2 > bytes.count { return nil }
+    let n = u16(ifd)
+    var w = 0, h = 0, spp = 4, comp = 1, photo = 2, stripOff = 0, stripLen = 0, bps = 8
+    for i in 0..<n {
+        let e = ifd + 2 + i * 12
+        if e + 12 > bytes.count { break }
+        let tag = u16(e), type = u16(e + 2), count = u32(e + 4)
+        var val = u32(e + 8)
+        if type == 3 && count == 1 { val = u16(e + 8) }
+        if type == 3 && count > 2 { val = u32(e + 8) }
+        switch tag {
+        case 256: w = val
+        case 257: h = val
+        case 258: bps = (type == 3 && count > 2) ? u16(val) : val
+        case 259: comp = val
+        case 262: photo = val
+        case 273: stripOff = val
+        case 277: spp = val
+        case 279: stripLen = val
+        default: break
+        }
+    }
+    if w <= 0 || h <= 0 || comp != 1 || bps != 8 || (photo != 2 && photo != 1) { return nil }
+    if spp != 3 && spp != 4 && spp != 1 { return nil }
+    if stripLen == 0 { stripLen = w * h * spp }
+    if stripOff < 0 || stripOff + stripLen > bytes.count { return nil }
+    var rgba = [UInt8](repeating: 255, count: w * h * 4)
+    for i in 0..<(w * h) {
+        let s = stripOff + i * spp
+        let d = i * 4
+        if s + spp > bytes.count { break }
+        if spp == 1 {
+            rgba[d] = bytes[s]; rgba[d + 1] = bytes[s]; rgba[d + 2] = bytes[s]; rgba[d + 3] = 255
+        } else {
+            rgba[d] = bytes[s]; rgba[d + 1] = bytes[s + 1]; rgba[d + 2] = bytes[s + 2]
+            rgba[d + 3] = spp == 4 ? bytes[s + 3] : 255
+        }
+    }
+    return (w, h, spp == 3 ? 3 : 4, rgba)
+}
+
+@_silgen_name("_dlopen")
+private func _p18Dlopen(_ path: UnsafePointer<CChar>?, _ mode: Int32) -> UnsafeMutableRawPointer?
+@_silgen_name("_dlsym")
+private func _p18Dlsym(_ h: UnsafeMutableRawPointer?, _ name: UnsafePointer<CChar>?) -> UnsafeMutableRawPointer?
+
+/// JPEG encode through the ImageIO C helper (`dw_jpeg_encode_rgba` in
+/// libImageIO, which uses the host libjpeg when present).
+func _p18JPEGEncode(_ rgba: [UInt8], _ w: Int, _ h: Int) -> Data? {
+    typealias EncodeFn = @convention(c) (UnsafePointer<UInt8>?, Int32, Int32, Int32, UnsafeMutablePointer<Int32>?) -> UnsafeMutablePointer<UInt8>?
+    guard let lib = _p18Dlopen("libImageIO.dylib", 2) else { return nil }
+    guard let sym = _p18Dlsym(lib, "dw_jpeg_encode_rgba") else { return nil }
+    let fn = unsafeBitCast(sym, to: EncodeFn.self)
+    var n: Int32 = 0
+    let ptr = rgba.withUnsafeBufferPointer { buf in fn(buf.baseAddress, Int32(w), Int32(h), 85, &n) }
+    guard let p = ptr, n > 0 else { return nil }
+    let d = Data(bytes: p, count: Int(n))
+    return d
 }

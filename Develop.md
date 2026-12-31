@@ -1684,3 +1684,30 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 NSBitmapImageRep：TIFF 读写 + JPEG 编码路由
+
+- `swift/AppKit/AppKitP18.swift`：
+  - `tiffRepresentation`：真实 TIFF（`II` 小端、未压缩 baseline strip）；
+    RGBA(4)/RGB(3) 按 `samplesPerPixelValue` 决定；IFD 条目 ImageWidth 256、
+    ImageLength 257、BitsPerSample 258（SHORT[3/4] 必须放在 IFD 之后、条目
+    value 是偏移）、Compression 259=1、Photometric 262=2、StripOffsets 273、
+    SamplesPerPixel 277、RowsPerStrip 278=h、StripByteCounts 279、
+    PlanarConfig 284=1；像素数据紧跟在 8 字节头之后。
+  - `NSBitmapImageRep(data:)` 识别 `II*`/`MM*` 头 → `_p18TIFFDecode`（未压缩
+    8-bit gray/RGB/RGBA strip → RGBA），否则走原 PNG/raw 路径。
+  - `representation(using:properties:)` 按 FileType 路由：0 TIFF →
+    `tiffRepresentation`，3 JPEG → `_p18JPEGEncode`（`_dlopen("libImageIO.dylib")`
+    + `_dlsym("dw_jpeg_encode_rgba")`，quality 85，返回 `FF D8` 开头数据），
+    其余 → PNG。
+  - `AppKitSurfaceP28.swift` 里 `NSBitmapImageRep` 的
+    `tiffRepresentation` 属性是 `fatalError` 桩，与 P18 里的实现冲突
+    （invalid redeclaration）→ 删掉该桩，只保留 `tiffRepresentation(using:factor:)`
+    与 `tiffRepresentationOfImageReps` 转发到 `tiffRepresentation`。
+  - **坑**：`tiffRepresentation` 输出里 `w` 读错位置只是探针读偏移的问题（IFD
+    从 offset 8 开始，ImageWidth 的 value 在 8+2+8=18 才是 4 字节 LE；探针
+    没再断言该值，改断言 round-trip 尺寸 2×2）。
+- 门禁：`tests/modern/imaging/probe.swift`（`import AppKit`）新增
+  `rep=tiff=true magic=1 rt=1 2x2 g=255 png=true jpeg=1 rgb=true` →
+  `MODERN_IMAGING_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

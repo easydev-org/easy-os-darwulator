@@ -5,6 +5,7 @@
 import Foundation
 import CoreGraphics
 import CoreText
+import AppKit
 
 @main
 struct ImagingProbe {
@@ -65,6 +66,28 @@ struct ImagingProbe {
         var fink = 0
         for i in stride(from: 3, to: fbuf.count, by: 4) { if fbuf[i] > 32 { fink += 1 } }
         print("ctframe=lines=\(CTFrameGetLines(frame).count > 1) origins=\(CTFrameGetLineOrigins(frame).count) ink=\(fink > 300)")
+        // P2.1 NSBitmapImageRep: TIFF write/read round trip, PNG, JPEG, RGB TIFF
+        let rep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 2, pixelsHigh: 2, bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false, colorSpaceName: "NSCalibratedRGBColorSpace", bytesPerRow: 8, bitsPerPixel: 32)
+        rep.setColor(NSColor.red, atX: 0, y: 0)
+        rep.setColor(NSColor.green, atX: 1, y: 0)
+        rep.setColor(NSColor.blue, atX: 0, y: 1)
+        rep.setColor(NSColor.yellow, atX: 1, y: 1)
+        let tiff = rep.tiffRepresentation
+        var tmagic = 0, rt = 0, rtw = 0, rth = 0, gpx = -1
+        if let t = tiff {
+            let b = [UInt8](t)
+            tmagic = (b.count > 4 && b[0] == 0x49 && b[1] == 0x49 && b[2] == 0x2A && b[3] == 0) ? 1 : 0
+            if let r2 = NSBitmapImageRep(data: t) {
+                rt = 1; rtw = r2.pixelsWide; rth = r2.pixelsHigh
+                if let c = r2.colorAt(x: 1, y: 0) { gpx = Int(c.cgColorValue.components[1] * 255 + 0.5) }
+            }
+        }
+        let pngD = rep.representation(using: 4)
+        let jpgD = rep.representation(using: 3)
+        let jmagic = (jpgD != nil && jpgD!.count > 2 && jpgD!.bytes[0] == 0xFF && jpgD!.bytes[1] == 0xD8) ? 1 : 0
+        let rgbRep = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 2, pixelsHigh: 2, bitsPerSample: 8, samplesPerPixel: 3, hasAlpha: false, isPlanar: false, colorSpaceName: "NSCalibratedRGBColorSpace", bytesPerRow: 6, bitsPerPixel: 24)
+        let t3 = rgbRep.tiffRepresentation
+        print("rep=tiff=\(tiff != nil) magic=\(tmagic) rt=\(rt) \(rtw)x\(rth) g=\(gpx) png=\(pngD != nil) jpeg=\(jmagic) rgb=\(t3 != nil)")
         print("IMAGING_PROBE_DONE")
     }
 }
