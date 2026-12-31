@@ -8,10 +8,6 @@ int AVCaptureDeviceAuthorizationStatusForMediaType(void *mediaType) { return 0; 
 void *AVAudioSessionSharedInstance(void) { return calloc(1, 8); }
 int AVAudioSessionSetCategory(void *s, void *cat, unsigned long opts, void **err) { return 0; }
 int AVAudioSessionSetActive(void *s, int active, void **err) { return 0; }
-void *AVAssetExportPresetHighestQuality(void) { return (void*)"AVAssetExportPresetHighestQuality"; }
-void *AVAssetExportPresetPassthrough(void) { return (void*)"AVAssetExportPresetPassthrough"; }
-void *AVFileTypeMPEG4(void) { return (void*)"public.mpeg-4"; }
-void *AVFileTypeQuickTimeMovie(void) { return (void*)"com.apple.quicktime-movie"; }
 void *AVMediaTypeVideo(void) { return (void*)"vide"; }
 void *AVMediaTypeAudio(void) { return (void*)"soun"; }
 
@@ -39,3 +35,9 @@ int CMTimeCompare(DWCMTime a, DWCMTime b) {
     return x < y ? -1 : (x > y ? 1 : 0);
 }
 int CMTimeIsValid(DWCMTime t) { return (t.flags & 1) != 0 ? 1 : 0; }
+
+/* CMTimeRangeMake(start, duration) — used by AVAssetExportSession timeRange. */
+typedef struct { DWCMTime start; DWCMTime duration; } DWCMTimeRange;
+DWCMTimeRange CMTimeRangeMake(DWCMTime start, DWCMTime duration) {
+    DWCMTimeRange r; r.start = start; r.duration = duration; return r;
+}

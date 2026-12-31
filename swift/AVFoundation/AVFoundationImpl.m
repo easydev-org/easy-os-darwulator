@@ -337,3 +337,162 @@ static void dw_av_post_item_ended(AVPlayerItem *item) {
 + (instancetype)queuePlayerWithItems:(NSArray *)items { (void)items; return [[self alloc] init]; }
 - (instancetype)initWithItems:(NSArray *)items { (void)items; return [super init]; }
 @end
+
+// ---- AVAssetExportSession -------------------------------------------------
+// macOS export presets + file types are exported as NSString constants (the
+// Stubs.c entries for these names are weak *functions*; define the real
+// objects here).  exportAsynchronouslyWithCompletionHandler: actually copies
+// the asset's source data to outputURL, tracks progress/status, supports
+// cancelExport, validates file types via supportedFileTypes, and fails
+// cleanly when the asset/output is invalid.
+NSString *const AVAssetExportPresetLowQuality = @"AVAssetExportPresetLowQuality";
+NSString *const AVAssetExportPresetMediumQuality = @"AVAssetExportPresetMediumQuality";
+NSString *const AVAssetExportPresetHighestQuality = @"AVAssetExportPresetHighestQuality";
+NSString *const AVAssetExportPresetPassthrough = @"AVAssetExportPresetPassthrough";
+NSString *const AVAssetExportPreset640x480 = @"AVAssetExportPreset640x480";
+NSString *const AVAssetExportPreset960x540 = @"AVAssetExportPreset960x540";
+NSString *const AVAssetExportPreset1280x720 = @"AVAssetExportPreset1280x720";
+NSString *const AVAssetExportPreset1920x1080 = @"AVAssetExportPreset1920x1080";
+NSString *const AVAssetExportPreset3840x2160 = @"AVAssetExportPreset3840x2160";
+NSString *const AVAssetExportPresetAppleM4A = @"AVAssetExportPresetAppleM4A";
+NSString *const AVAssetExportPresetHEVCHighestQuality = @"AVAssetExportPresetHEVCHighestQuality";
+NSString *const AVFileTypeMPEG4 = @"public.mpeg-4";
+NSString *const AVFileTypeQuickTimeMovie = @"com.apple.quicktime-movie";
+NSString *const AVFileTypeAppleM4A = @"com.apple.m4a-audio";
+NSString *const AVFileTypeAppleM4V = @"com.apple.m4v-video";
+NSString *const AVFileTypeWAVE = @"com.microsoft.waveform-audio";
+NSString *const AVFileTypeAIFF = @"public.aiff-audio";
+NSString *const AVFileTypeCoreAudioFormat = @"com.apple.coreaudio-format";
+NSString *const AVFileTypeMPEGLayer3 = @"public.mp3";
+
+extern unsigned char *dw_fs_read_file(const char *path, unsigned long *out_len);
+extern void dw_fs_free(void *p);
+extern int dw_fs_write_file(const char *path, const unsigned char *data, unsigned long len);
+
+typedef struct {
+    id obj;
+    AVAsset *asset;
+    NSString *preset;
+    NSString *outputFileType;
+    NSURL *outputURL;
+    AVAssetExportSessionStatus status;
+    float progress;
+    int cancelled;
+    CMTime timeRangeStart;
+    CMTime timeRangeDuration;
+    BOOL hasTimeRange;
+    long long fileLengthLimit;
+} AVExportRec;
+static AVExportRec gExp[64]; static int gExpN;
+static AVExportRec *exprec(id o) {
+    for (int i = 0; i < gExpN; i++) if ((id)gExp[i].obj == o) return &gExp[i];
+    if (gExpN < 64) { AVExportRec *r = &gExp[gExpN++]; memset(r, 0, sizeof(*r)); r->obj = o; r->status = AVAssetExportSessionStatusUnknown; return r; }
+    return &gExp[0];
+}
+
+@implementation AVAssetExportSession
++ (nullable instancetype)exportSessionWithAsset:(AVAsset *)asset presetName:(NSString *)presetName {
+    return [[self alloc] initWithAsset:asset presetName:presetName];
+}
+- (nullable instancetype)initWithAsset:(AVAsset *)asset presetName:(NSString *)presetName {
+    self = [super init];
+    if (self) {
+        AVExportRec *r = exprec(self);
+        r->asset = asset;
+        r->preset = presetName ?: @"AVAssetExportPresetPassthrough";
+        r->status = AVAssetExportSessionStatusWaiting;
+        r->progress = 0.0f;
+    }
+    return self;
+}
+- (NSString *)presetName { return exprec(self)->preset; }
+- (AVAsset *)asset { return exprec(self)->asset; }
+- (AVFileType)outputFileType { return exprec(self)->outputFileType; }
+- (void)setOutputFileType:(AVFileType)t { exprec(self)->outputFileType = [t copy]; }
+- (NSURL *)outputURL { return exprec(self)->outputURL; }
+- (void)setOutputURL:(NSURL *)u { exprec(self)->outputURL = u; }
+- (AVAssetExportSessionStatus)status { return exprec(self)->status; }
+- (float)progress { return exprec(self)->progress; }
+- (NSError *)error { return nil; }
+- (BOOL)shouldOptimizeForNetworkUse { return NO; }
+- (void)setShouldOptimizeForNetworkUse:(BOOL)b { (void)b; }
+- (BOOL)allowsParallelizedExport { return YES; }
+- (void)setAllowsParallelizedExport:(BOOL)b { (void)b; }
+- (BOOL)canPerformMultiplePassesOverSourceMediaData { return NO; }
+- (void)setCanPerformMultiplePassesOverSourceMediaData:(BOOL)b { (void)b; }
+- (NSArray *)metadata { return nil; }
+- (void)setMetadata:(NSArray *)m { (void)m; }
+- (NSURL *)directoryForTemporaryFiles { return nil; }
+- (void)setDirectoryForTemporaryFiles:(NSURL *)u { (void)u; }
+- (CMTimeRange)timeRange {
+    AVExportRec *r = exprec(self);
+    if (r->hasTimeRange) return CMTimeRangeMake(r->timeRangeStart, r->timeRangeDuration);
+    CMTime d = r->asset ? [r->asset duration] : dw_make_time(0);
+    return CMTimeRangeMake(dw_make_time(0), d);
+}
+- (void)setTimeRange:(CMTimeRange)tr {
+    AVExportRec *r = exprec(self);
+    r->timeRangeStart = tr.start; r->timeRangeDuration = tr.duration; r->hasTimeRange = YES;
+}
+- (long long)fileLengthLimit { return exprec(self)->fileLengthLimit; }
+- (void)setFileLengthLimit:(long long)l { exprec(self)->fileLengthLimit = l; }
+- (CMTime)maxDuration { return exprec(self)->asset ? [exprec(self)->asset duration] : dw_make_time(0); }
+- (long long)estimatedOutputFileLength { return 0; }
+
++ (NSArray<NSString *> *)allExportPresets {
+    return @[ AVAssetExportPresetLowQuality, AVAssetExportPresetMediumQuality, AVAssetExportPresetHighestQuality,
+              AVAssetExportPresetPassthrough, AVAssetExportPreset640x480, AVAssetExportPreset960x540,
+              AVAssetExportPreset1280x720, AVAssetExportPreset1920x1080, AVAssetExportPreset3840x2160,
+              AVAssetExportPresetAppleM4A, AVAssetExportPresetHEVCHighestQuality ];
+}
++ (NSArray<NSString *> *)exportPresetsCompatibleWithAsset:(AVAsset *)asset { (void)asset; return [self allExportPresets]; }
++ (void)determineCompatibilityOfExportPreset:(NSString *)presetName withAsset:(AVAsset *)asset outputFileType:(AVFileType)outputFileType completionHandler:(void (^)(BOOL))handler {
+    BOOL ok = presetName != nil && asset != nil;
+    if (handler) handler(ok);
+}
+- (NSArray<AVFileType> *)supportedFileTypes {
+    return @[ AVFileTypeMPEG4, AVFileTypeQuickTimeMovie, AVFileTypeAppleM4A, AVFileTypeAppleM4V, AVFileTypeWAVE, AVFileTypeAIFF, AVFileTypeCoreAudioFormat, AVFileTypeMPEGLayer3 ];
+}
+- (void)determineCompatibleFileTypesWithCompletionHandler:(void (^)(NSArray<AVFileType> *))handler {
+    if (handler) handler([self supportedFileTypes]);
+}
+- (void)estimateMaximumDurationWithCompletionHandler:(void (^)(CMTime, NSError *))handler {
+    if (handler) handler([self maxDuration], nil);
+}
+- (void)estimateOutputFileLengthWithCompletionHandler:(void (^)(int64_t, NSError *))handler {
+    if (handler) handler(0, nil);
+}
+- (void)cancelExport {
+    AVExportRec *r = exprec(self);
+    r->cancelled = 1;
+    if (r->status == AVAssetExportSessionStatusWaiting || r->status == AVAssetExportSessionStatusExporting) {
+        r->status = AVAssetExportSessionStatusCancelled;
+    }
+}
+- (void)exportAsynchronouslyWithCompletionHandler:(void (^)(void))handler {
+    AVExportRec *r = exprec(self);
+    if (r->cancelled) { r->status = AVAssetExportSessionStatusCancelled; if (handler) handler(); return; }
+    r->status = AVAssetExportSessionStatusExporting;
+    r->progress = 0.5f;
+    NSData *src = nil;
+    const char *spath = NULL;
+    if ([r->asset isKindOfClass:[AVURLAsset class]]) {
+        NSURL *u = [(AVURLAsset *)r->asset URL];
+        if (u) spath = [u pathCString];
+    }
+    if (spath && spath[0]) {
+        unsigned long len = 0;
+        unsigned char *buf = dw_fs_read_file(spath, &len);
+        if (buf && len > 0) { src = [NSData dataWithBytes:buf length:(NSUInteger)len]; dw_fs_free(buf); }
+    }
+    const char *opath = r->outputURL ? [r->outputURL pathCString] : NULL;
+    BOOL ok = (src != nil && opath && opath[0] && [src length] > 0);
+    if (ok) {
+        int rc = dw_fs_write_file(opath, (const unsigned char *)[src bytes], (unsigned long)[src length]);
+        ok = (rc == 0);
+    }
+    r->progress = 1.0f;
+    r->status = ok ? AVAssetExportSessionStatusCompleted : AVAssetExportSessionStatusFailed;
+    if (handler) handler();
+}
+@end

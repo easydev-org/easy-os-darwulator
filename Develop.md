@@ -1201,3 +1201,35 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   safe=1 tight=1 menu=true` → `MODERN_SWIFTUI_PASS`（3 次）。
 - 回归：run_all 110/110、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+
+## P3.6 AVAssetExportSession（切片）
+
+- `swift/AVFoundation/AVFoundationImpl.m` 末尾追加 `AVAssetExportSession`
+  （side table `AVExportRec`）与常量：
+  - 预设常量 `AVAssetExportPreset{LowQuality,MediumQuality,HighestQuality,
+    Passthrough,640x480,960x540,1280x720,1920x1080,3840x2160,AppleM4A,
+    HEVCHighestQuality}`，文件类型常量 `AVFileType{MPEG4,QuickTimeMovie,
+    AppleM4A,AppleM4V,WAVE,AIFF,CoreAudioFormat,MPEGLayer3}` —— **必须是
+    真正的 `NSString *const`**（Stubs.c 里同名的是 weak 函数桩，直接当对象用
+    会崩）。`AVFoundationShim.c` 里旧的 4 个 `void *AVAssetExportPreset…`
+    定义（HighestQuality/Passthrough/AVFileTypeMPEG4/QuickTimeMovie）要去掉，
+    否则 `ld64.lld: duplicate symbol`。
+  - `allExportPresets`(11)、`exportPresetsCompatibleWithAsset:`、
+    `determineCompatibilityOfExportPreset:withAsset:outputFileType:completionHandler:`、
+    `outputURL`/`outputFileType`/`supportedFileTypes`(8)/
+    `determineCompatibleFileTypesWithCompletionHandler:`、`timeRange`（默认
+    `[0, asset.duration]`）/`maxDuration`/`estimateMaximumDuration…`/
+    `estimateOutputFileLength…`/`fileLengthLimit`。
+  - `exportAsynchronouslyWithCompletionHandler:`：从 `AVURLAsset.URL` 读源
+    文件（`dw_fs_read_file`）→ `dw_fs_write_file` 到 `outputURL.pathCString`；
+    状态 Waiting→Exporting(progress 0.5)→Completed(3, progress 1.0)；
+    源或输出无效 → Failed(4)；`cancelExport` → Cancelled(5)（再调 export 仍
+    返回 Cancelled）。**同步块内完成并调用 handler**（测试是同步驱动）。
+  - `CMTimeRangeMake` 需要 C shim（同文件 `AVFoundationShim.c`，用
+    `typedef struct { DWCMTime start; DWCMTime duration; } DWCMTimeRange`）。
+  - 坑：`[NSArray containsObject:]` 对 `NSString` 在 ObjC 侧走 NSSet.keyOf
+    不可靠（返回 0）→ 需要成员判断时用循环 + `isEqualToString:`。
+- 门禁：`tests/modern/media/{exportprobe.m,run.sh}` → `MODERN_EXPORT_PASS`
+  （3 次），与 MODERN_MEDIA_PASS / MODERN_AUDIO_PASS 同脚本。
+- 回归：run_all 110/110、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

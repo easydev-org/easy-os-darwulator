@@ -48,3 +48,19 @@ AUDIO_PROBE_DONE
 EXP
 )"
 if [ "$out_audio" = "$want_audio" ]; then echo "MODERN_AUDIO_PASS"; else echo "MODERN_AUDIO_FAIL"; diff <(printf '%s\n' "$want_audio") <(printf '%s\n' "$out_audio") || true; exit 1; fi
+
+# ---- P3.6 AVFoundation: AVAssetExportSession presets/types/export/cancel/fail ----
+out_export="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/exportprobe.macho" 2>/dev/null)"
+printf '%s\n' "$out_export"
+want_export="$(cat <<'EXP'
+presets=11 passthrough=1
+session=created=1 preset=1 status=1
+types=8 hasMpeg4=1 hasQTMovie=1
+compat=1 timeRange=0.0
+export=finished=1 status=3 progress=1.0 size=2048
+cancel=status=5
+fail=done=1 status=4
+EXPORT_PROBE_DONE
+EXP
+)"
+if [ "$out_export" = "$want_export" ]; then echo "MODERN_EXPORT_PASS"; else echo "MODERN_EXPORT_FAIL"; diff <(printf '%s\n' "$want_export") <(printf '%s\n' "$out_export") || true; exit 1; fi

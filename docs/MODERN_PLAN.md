@@ -833,6 +833,23 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   `controls=gray=1 red=76 blue=29`, `bright=blue=128,128,255`,
   `blur=edge=red179 blue179`, `crop=size=2x2 red=255`,
   `transform=size=8x4`, `composite=red=127,64,0,255`, `unknown=nil`.
+- **AVAssetExportSession (done)**: `AVFoundationImpl.m` adds
+  `AVAssetExportSession` (preset/file-type constants as real `NSString`
+  consts — the Stubs.c entries were weak *functions*; `allExportPresets`
+  (11), `exportPresetsCompatibleWithAsset:`, `determineCompatibilityOf…`,
+  `outputURL`/`outputFileType`, `supportedFileTypes` (8),
+  `determineCompatibleFileTypesWithCompletionHandler:`, `timeRange`/
+  `maxDuration`/`timeRange` setter, `estimateMaximumDurationWith…`,
+  `estimateOutputFileLengthWith…`, `fileLengthLimit`); `exportAsynchronously…`
+  copies the `AVURLAsset`'s source file bytes to `outputURL`
+  (status Exporting → Completed=3, progress 0.5→1.0), `cancelExport` →
+  Cancelled=5, invalid/missing source or output → Failed=4.
+  `AVFoundationShim.c` gains `CMTimeRangeMake` and drops the four old
+  function stubs that collided with the new constants.  `tests/modern/media/
+  exportprobe.m` (in `run.sh`) → `MODERN_EXPORT_PASS`: `presets=11
+  passthrough=1`, `session=created=1 preset=1 status=1`, `types=8 hasMpeg4=1
+  hasQTMovie=1`, `compat=1`, `export=finished=1 status=3 progress=1.0
+  size=2048`, `cancel=status=5`, `fail=done=1 status=4`.
 - **AVAudioPlayer state machine (done)**: `swift/AVFAudio/AVAudioPlayerImpl.m`
   (new; linked with `AVFAudioShim.o AVFAudioStubs.o` into `libAVFAudio.dylib`):
   `initWithContentsOfURL:error:` / `initWithData:error:` (duration from the
