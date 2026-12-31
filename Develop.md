@@ -1469,3 +1469,34 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `vkCreateComputePipelines`、`vkCreateBuffer`）→ `MODERN_METAL_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）、tests/metal 4 项 PASS。
+### P2.3 Metal：GL 索引绘制与实例化（`glDrawElements` / `glDrawArraysInstanced`）
+
+- `swift/Metal/MetalGL.c`：
+  - `draw3d_impl(..., indices, nindices, instance_count)`；`dw_gl_draw3d` 转发
+    （indices=NULL, instance=1），新导出 `dw_gl_draw3d_ex(..., indices,
+    nindices, instance_count)`。
+  - 索引：`glGenBuffers` + `glBindBuffer(GL_ELEMENT_ARRAY_BUFFER)` +
+    `glBufferData(GL_UNSIGNED_INT)` → `glDrawElements(GL_TRIANGLES, nindices,
+    GL_UNSIGNED_INT, 0)`；`instance_count > 1` 时 `glDrawElementsInstanced`。
+  - 非索引：`instance_count > 1` → `glDrawArraysInstanced`。
+- `swift/Metal/MetalGL.swift`：
+  - `dwGLRender3D(..., indices: [UInt32]? = nil, instanceCount: Int = 1)`，
+    通过 `_dwGLDraw3DEx` 调用；`dwGLConvertPipeline` 支持
+    `[[instance_id]]` 参数（`_dwReplaceIdent(body, name, "gl_InstanceID")`）。
+  - **GLSL 转换修正**：
+    - `_dwStripLocalDecls` 只删除 MSL struct 局部声明（`VOut o;`），**保留**
+      `float x = …;`（GLSL 接受带类型的局部变量，只是 `float4` 要换成 `vec4`；
+      之前把它改写成 `x = …;` 会变成未声明变量 → 着色器编译失败）。
+    - 返回结构体变量名从**最后一个 `return`** 后的标识符扫描得到（`return o;`
+      可能在 body 中间；`String.range(of:options:.backwards)` 在 Foundation 上
+      返回 `NSRange` 不能用 → 手写扫描）。
+    - `_dwMslTypesToGLSL`：`float4/3/2`、`half4/3/2` → `vec4/3/2`（词边界）。
+- `swift/Metal/Metal.swift`：
+  - `_dwParseParamAttrs` 增加 `[[instance_id]]`；`_dwRunGLPipeline` 新增
+    `indices:`/`instanceCount:` 参数并传给 `dwGLRender3D`；
+    `drawIndexedPrimitives` 传 `glIndexArray`（UInt32 重映射索引）与
+    `instanceCount`，`drawPrimitives` 传 `instanceCount`。
+- 门禁：`tests/modern/metal` 新增 `glinstanced=left=255,0,0 right=0,255,0`
+  与 `glindexed=px=0,0,255,255`（eventlog 再 +4）→ `MODERN_METAL_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）、tests/metal 4 项 PASS。

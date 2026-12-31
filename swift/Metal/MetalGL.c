@@ -115,6 +115,9 @@ static void (*p_glDrawArrays)(GLenum, GLint, GLsizei);
 static void (*p_glReadPixels)(GLint, GLint, GLsizei, GLsizei, GLenum, GLenum, void *);
 static void (*p_glFinish)(void);
 static void (*p_glPixelStorei)(GLenum, GLint);
+static void (*p_glDrawElements)(GLenum, GLsizei, GLenum, const void *);
+static void (*p_glDrawArraysInstanced)(GLenum, GLint, GLsizei, GLsizei);
+static void (*p_glDrawElementsInstanced)(GLenum, GLsizei, GLenum, const void *, GLsizei);
 static void (*p_glDispatchCompute)(GLuint, GLuint, GLuint);
 static void (*p_glBindBufferBase)(GLenum, GLuint, GLuint);
 static void (*p_glMemoryBarrier)(GLbitfield);
@@ -183,7 +186,7 @@ int dw_gl_init(void) {
     LOAD(glGenBuffers); LOAD(glBindBuffer); LOAD(glBufferData); LOAD(glEnableVertexAttribArray); LOAD(glVertexAttribPointer);
     LOAD(glViewport); LOAD(glClearColor); LOAD(glClear); LOAD(glEnable); LOAD(glDisable); LOAD(glDepthFunc);
     LOAD(glDrawArrays); LOAD(glReadPixels); LOAD(glFinish); LOAD(glPixelStorei);
-    LOAD(glDispatchCompute); LOAD(glBindBufferBase); LOAD(glMemoryBarrier); LOAD(glMapBufferRange); LOAD(glUnmapBuffer);
+    LOAD(glDrawElements); LOAD(glDrawArraysInstanced); LOAD(glDrawElementsInstanced); LOAD(glDispatchCompute); LOAD(glBindBufferBase); LOAD(glMemoryBarrier); LOAD(glMapBufferRange); LOAD(glUnmapBuffer);
 
     const char *r = (const char *)p_glGetString(0x1F01 /* GL_RENDERER */);
     const char *v = (const char *)p_glGetString(0x1F02 /* GL_VERSION */);
@@ -223,13 +226,14 @@ static GLuint compile_shader(GLenum type, const char *src) {
  *   use_depth     : enable a depth renderbuffer (depth test LESS)
  *   out_rgba      : w*h*4 bytes, top-left origin (rows flipped from GL)
  * Returns 0 on success, negative on failure. */
-int dw_gl_draw3d(int w, int h,
-                 const char *vs, const char *fs,
-                 const float *verts, int nverts, int stride_floats,
-                 const DWGLAttrib *attribs, int nattribs,
-                 const DWGLUniform *uniforms, int nuniforms,
-                 const unsigned char *tex_rgba, int tex_w, int tex_h,
-                 int use_depth, unsigned char *out_rgba) {
+static int draw3d_impl(int w, int h,
+                       const char *vs, const char *fs,
+                       const float *verts, int nverts, int stride_floats,
+                       const DWGLAttrib *attribs, int nattribs,
+                       const DWGLUniform *uniforms, int nuniforms,
+                       const unsigned char *tex_rgba, int tex_w, int tex_h,
+                       int use_depth, unsigned char *out_rgba,
+                       const unsigned int *indices, int nindices, int instance_count) {
     if (!dw_gl_init()) return -1;
     if (w <= 0 || h <= 0 || !vs || !fs || !verts || !out_rgba) { snprintf(g_last_error, sizeof g_last_error, "bad args"); return -2; }
     GLuint vsh = compile_shader(0x8B31 /* GL_VERTEX_SHADER */, vs);
@@ -329,7 +333,21 @@ int dw_gl_draw3d(int w, int h,
         if (tl >= 0) p_glUniform1i(tl, 0);
     }
 
-    p_glDrawArrays(0x0004 /* GL_TRIANGLES */, 0, nverts);
+    if (indices && nindices > 0) {
+        GLuint ibo = 0;
+        p_glGenBuffers(1, &ibo);
+        p_glBindBuffer(0x8893 /* GL_ELEMENT_ARRAY_BUFFER */, ibo);
+        p_glBufferData(0x8893, (GLsizeiptr)((size_t)nindices * sizeof(unsigned int)), indices, 0x88E4 /* GL_STATIC_DRAW */);
+        if (instance_count > 1) {
+            p_glDrawElementsInstanced(0x0004, nindices, 0x1405 /* GL_UNSIGNED_INT */, (const void *)0, instance_count);
+        } else {
+            p_glDrawElements(0x0004, nindices, 0x1405 /* GL_UNSIGNED_INT */, (const void *)0);
+        }
+    } else if (instance_count > 1) {
+        p_glDrawArraysInstanced(0x0004 /* GL_TRIANGLES */, 0, nverts, instance_count);
+    } else {
+        p_glDrawArrays(0x0004 /* GL_TRIANGLES */, 0, nverts);
+    }
     p_glFinish();
     GLenum err = p_glGetError();
     if (err != 0) { snprintf(g_last_error, sizeof g_last_error, "GL error 0x%x", err); }
@@ -349,6 +367,33 @@ int dw_gl_draw3d(int w, int h,
     return 0;
 }
 
+
+int dw_gl_draw3d(int w, int h,
+                 const char *vs, const char *fs,
+                 const float *verts, int nverts, int stride_floats,
+                 const DWGLAttrib *attribs, int nattribs,
+                 const DWGLUniform *uniforms, int nuniforms,
+                 const unsigned char *tex_rgba, int tex_w, int tex_h,
+                 int use_depth, unsigned char *out_rgba) {
+    return draw3d_impl(w, h, vs, fs, verts, nverts, stride_floats, attribs, nattribs,
+                       uniforms, nuniforms, tex_rgba, tex_w, tex_h, use_depth, out_rgba,
+                       NULL, 0, 1);
+}
+
+/* Indexed / instanced variant: `indices` (nindices uint32, 0 → drawArrays) and
+ * `instance_count` (>1 → glDrawArraysInstanced). */
+int dw_gl_draw3d_ex(int w, int h,
+                    const char *vs, const char *fs,
+                    const float *verts, int nverts, int stride_floats,
+                    const DWGLAttrib *attribs, int nattribs,
+                    const DWGLUniform *uniforms, int nuniforms,
+                    const unsigned char *tex_rgba, int tex_w, int tex_h,
+                    int use_depth, unsigned char *out_rgba,
+                    const unsigned int *indices, int nindices, int instance_count) {
+    return draw3d_impl(w, h, vs, fs, verts, nverts, stride_floats, attribs, nattribs,
+                       uniforms, nuniforms, tex_rgba, tex_w, tex_h, use_depth, out_rgba,
+                       indices, nindices, instance_count < 1 ? 1 : instance_count);
+}
 
 /* ---- real GLES 3.1 compute dispatch (SSBO based) --------------------------
  * `glsl` is a GLSL ES 3.10 compute shader using SSBO bindings:

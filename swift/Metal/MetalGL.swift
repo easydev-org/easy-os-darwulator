@@ -82,6 +82,16 @@ private func _dwGLDraw3D(_ w: Int32, _ h: Int32,
                          _ texRGBA: UnsafePointer<UInt8>?, _ texW: Int32, _ texH: Int32,
                          _ useDepth: Int32, _ outRGBA: UnsafeMutablePointer<UInt8>?) -> Int32
 
+@_silgen_name("dw_gl_draw3d_ex")
+private func _dwGLDraw3DEx(_ w: Int32, _ h: Int32,
+                           _ vs: UnsafePointer<CChar>?, _ fs: UnsafePointer<CChar>?,
+                           _ verts: UnsafePointer<Float>?, _ nverts: Int32, _ strideFloats: Int32,
+                           _ attribs: UnsafePointer<_CDWGLAttrib>?, _ nattribs: Int32,
+                           _ uniforms: UnsafePointer<_CDWGLUniform>?, _ nuniforms: Int32,
+                           _ texRGBA: UnsafePointer<UInt8>?, _ texW: Int32, _ texH: Int32,
+                           _ useDepth: Int32, _ outRGBA: UnsafeMutablePointer<UInt8>?,
+                           _ indices: UnsafePointer<UInt32>?, _ nindices: Int32, _ instanceCount: Int32) -> Int32
+
 /// Draw one triangle batch through real GLES3 (Mesa llvmpipe) into an RGBA8
 /// image (top-left origin).
 public func dwGLRender3D(width: Int, height: Int,
@@ -89,10 +99,11 @@ public func dwGLRender3D(width: Int, height: Int,
                          vertices: [Float], nverts: Int, strideFloats: Int,
                          attribs: [_DWGLAttrib], uniforms: [_DWGLUniform] = [],
                          texture: [UInt8]? = nil, texW: Int = 0, texH: Int = 0,
-                         useDepth: Bool = false) -> _DWGLResult {
+                         useDepth: Bool = false,
+                         indices: [UInt32]? = nil, instanceCount: Int = 1) -> _DWGLResult {
     if !dwGLInit() { return _DWGLResult(ok: false, pixels: [], error: dwGLLastError()) }
     var out = [UInt8](repeating: 0, count: width * height * 4)
-    var ca: [_CDWGLAttrib] = attribs.map { _CDWGLAttrib(size: Int32($0.size), offsetBytes: Int32($0.offsetBytes)) }
+    let ca: [_CDWGLAttrib] = attribs.map { _CDWGLAttrib(size: Int32($0.size), offsetBytes: Int32($0.offsetBytes)) }
     final class NameBox { var ptrs: [UnsafeMutablePointer<CChar>] = []; deinit { for p in ptrs { p.deallocate() } } }
     let nameBox = NameBox()
     for u in uniforms {
@@ -102,38 +113,42 @@ public func dwGLRender3D(width: Int, height: Int,
         nameBox.ptrs.append(p)
     }
     let names: [UnsafeMutablePointer<CChar>] = nameBox.ptrs
-    let datas: [[Float]] = uniforms.map { u in
+    final class DataBox { var arrays: [[Float]]; init(_ a: [[Float]]) { arrays = a } }
+    let box = DataBox(uniforms.map { u in
         var d = u.data
         if d.count < 16 { d += [Float](repeating: 0, count: 16 - d.count) }
         return d
-    }
+    })
     var cUniforms: [_CDWGLUniform] = []
     for (i, u) in uniforms.enumerated() {
         cUniforms.append(_CDWGLUniform(name: UnsafePointer(names[i]), type: Int32(u.type), data: nil))
     }
-    // Keep uniform data alive via a class box; pointer table is filled before the call.
-    final class DataBox { var arrays: [[Float]]; init(_ a: [[Float]]) { arrays = a } }
-    let box = DataBox(datas)
-    // Recursive closure keeps each array pinned in turn.
     func callWith(_ idx: Int, _ ptrs: inout [UnsafePointer<Float>?], _ vsp: UnsafePointer<CChar>?, _ fsp: UnsafePointer<CChar>?, _ vbase: UnsafePointer<Float>?) -> Int32 {
         if idx == box.arrays.count {
             for i in 0..<cUniforms.count { cUniforms[i].data = ptrs[i] }
             return ca.withUnsafeBufferPointer { cap in
-                    cUniforms.withUnsafeBufferPointer { cup in
-                        let ap: UnsafePointer<_CDWGLAttrib>? = cap.isEmpty ? nil : cap.baseAddress
-                        let up: UnsafePointer<_CDWGLUniform>? = cup.isEmpty ? nil : cup.baseAddress
-                        if let tex = texture, texW > 0, texH > 0 {
-                            return tex.withUnsafeBufferPointer { tp in
-                                _dwGLDraw3D(Int32(width), Int32(height), vsp, fsp, vbase, Int32(nverts), Int32(strideFloats),
-                                            ap, Int32(ca.count), up, Int32(cUniforms.count),
-                                            tp.baseAddress, Int32(texW), Int32(texH), useDepth ? 1 : 0, &out)
-                            }
-                        }
-                        return _dwGLDraw3D(Int32(width), Int32(height), vsp, fsp, vbase, Int32(nverts), Int32(strideFloats),
-                                           ap, Int32(ca.count), up, Int32(cUniforms.count),
-                                           nil, 0, 0, useDepth ? 1 : 0, &out)
+                cUniforms.withUnsafeBufferPointer { cup in
+                    let ap: UnsafePointer<_CDWGLAttrib>? = cap.isEmpty ? nil : cap.baseAddress
+                    let up: UnsafePointer<_CDWGLUniform>? = cup.isEmpty ? nil : cup.baseAddress
+                    func go(_ tp: UnsafePointer<UInt8>?, _ ip: UnsafePointer<UInt32>?, _ tw: Int32, _ th: Int32, _ ni: Int32) -> Int32 {
+                        _dwGLDraw3DEx(Int32(width), Int32(height), vsp, fsp, vbase, Int32(nverts), Int32(strideFloats),
+                                      ap, Int32(ca.count), up, Int32(cUniforms.count),
+                                      tp, tw, th, useDepth ? 1 : 0, &out, ip, ni, Int32(instanceCount))
                     }
+                    if let tex = texture, texW > 0, texH > 0 {
+                        return tex.withUnsafeBufferPointer { tp in
+                            if let idx = indices, !idx.isEmpty {
+                                return idx.withUnsafeBufferPointer { ip in go(tp.baseAddress, ip.baseAddress, Int32(texW), Int32(texH), Int32(idx.count)) }
+                            }
+                            return go(tp.baseAddress, nil, Int32(texW), Int32(texH), 0)
+                        }
+                    }
+                    if let idx = indices, !idx.isEmpty {
+                        return idx.withUnsafeBufferPointer { ip in go(nil, ip.baseAddress, 0, 0, Int32(idx.count)) }
+                    }
+                    return go(nil, nil, 0, 0, 0)
                 }
+            }
         }
         return box.arrays[idx].withUnsafeBufferPointer { bp in
             ptrs[idx] = bp.baseAddress
@@ -281,6 +296,10 @@ public func dwGLConvertPipeline(vinfo: _DWShaderInfo, finfo: _DWShaderInfo) -> (
             vbody = vbody.replacingOccurrences(of: "\(name).\(m)", with: "a\(i)")
         }
     }
+    for (name, b) in vinfo.paramBindings where b.kind == "instance_id" {
+        // `uint iid [[instance_id]]` → GLSL gl_InstanceID (int)
+        vbody = _dwReplaceIdent(vbody, name, "gl_InstanceID")
+    }
     for (name, b) in vinfo.paramBindings where b.kind == "buffer" {
         let ty = vinfo.paramTypes[name] ?? ""
         if let fields = vinfo.structFields[ty] {
@@ -289,11 +308,25 @@ public func dwGLConvertPipeline(vinfo: _DWShaderInfo, finfo: _DWShaderInfo) -> (
             }
         }
     }
-    // returned struct variable: `VOut o; ... return o;`
+    // Rewrite the returned struct variable (`VOut o; ... return o;`) using the
+    // parser's knowledge of `return o;` (the body may end with `return o;` and
+    // contain `o.pos = ...` etc.).  The variable name is the last identifier
+    // after the last `return`.
     var outVar = ""
-    if let r = vbody.range(of: "return") {
-        let tail = String(vbody[r.upperBound...]).trimmingCharacters(in: CharacterSet(charactersIn: " ;\n\t"))
-        outVar = tail
+    do {
+        let cs = Array(vbody), rw = Array("return")
+        var last = -1, i = 0
+        while i + rw.count <= cs.count {
+            if Array(cs[i..<(i + rw.count)]) == rw { last = i }
+            i += 1
+        }
+        if last >= 0 {
+            var j = last + rw.count
+            while j < cs.count && (cs[j] == " " || cs[j] == "\t" || cs[j] == "\n" || cs[j] == "\r") { j += 1 }
+            var nm = ""
+            while j < cs.count && (cs[j].isLetter || cs[j].isNumber || cs[j] == "_") { nm.append(cs[j]); j += 1 }
+            outVar = nm
+        }
     }
     if !outVar.isEmpty {
         for m in outAttrs {
@@ -303,6 +336,15 @@ public func dwGLConvertPipeline(vinfo: _DWShaderInfo, finfo: _DWShaderInfo) -> (
         vbody = vbody.replacingOccurrences(of: "return \(outVar)", with: "return")
         vbody = vbody.replacingOccurrences(of: "return;", with: "")
     }
+    // Drop MSL struct/local declarations (`VOut o;`, `float x = ...;`) that GLSL
+    // cannot parse as-is: remove `<Struct> <name>;` declarations and rewrite
+    // `<type> <name> =` into a plain assignment.  Must run BEFORE the struct
+    // member rewrite above would have needed the declaration, and after the
+    // `o.<member>` → `v_<member>` rewrite.
+    vbody = _dwStripLocalDecls(vbody, structNames: Set(vinfo.structs))
+    // GLSL ES 3.00 has no `float4` type (it is `vec4`); MSL constructors and
+    // type names must be mapped in the body too.
+    vbody = _dwMslTypesToGLSL(vbody)
     vs += "void main() {\n\(vbody)\n}\n"
 
     // ---- fragment ----
@@ -345,6 +387,8 @@ public func dwGLConvertPipeline(vinfo: _DWShaderInfo, finfo: _DWShaderInfo) -> (
         default: break
         }
     }
+    fbody = _dwStripLocalDecls(fbody, structNames: Set(finfo.structs))
+    fbody = _dwMslTypesToGLSL(fbody)
     fs += "out vec4 _fragColor;\nvoid main() {\n"
     // rewrite `return expr;` → `_fragColor = expr;`
     if let r = fbody.range(of: "return") {
@@ -429,4 +473,96 @@ public func dwGLCompute(glsl: String, buffers: [[Float]], groups: (Int, Int, Int
         }
     }
     return ok == 0 ? outArrays : nil
+}
+
+
+/// Replace whole-word occurrences of `ident` in `src` with `repl`.
+private func _dwReplaceIdent(_ src: String, _ ident: String, _ repl: String) -> String {
+    let cs = Array(src)
+    let idc = Array(ident)
+    var out = ""
+    var i = 0
+    while i < cs.count {
+        if i + idc.count <= cs.count && Array(cs[i..<(i + idc.count)]) == idc {
+            let beforeOK = i == 0 || !(cs[i - 1].isLetter || cs[i - 1].isNumber || cs[i - 1] == "_")
+            let after = i + idc.count
+            let afterOK = after >= cs.count || !(cs[after].isLetter || cs[after].isNumber || cs[after] == "_")
+            if beforeOK && afterOK { out += repl; i += idc.count; continue }
+        }
+        out.append(cs[i]); i += 1
+    }
+    return out
+}
+
+
+/// Remove/rewrite MSL local declarations that are invalid in GLSL:
+///  - `VOut o;` (struct type declarations) → removed
+///  - `float x = expr;` / `vec4 c = expr;` → `x = expr;` (assignment)
+private func _dwStripLocalDecls(_ body: String, structNames: Set<String>) -> String {
+    let cs = Array(body)
+    let ws: Set<Character> = [" ", "\t", "\n", "\r"]
+    let types: Set<String> = ["float", "float2", "float3", "float4", "int", "int2", "int3", "int4", "uint", "uint2", "uint3", "uint4", "bool"]
+    var out = ""
+    var cur = ""
+    var inStmt = true
+    var i = 0
+    func flush(_ stmt: String) {
+        let t = _dwTrimStr(stmt)
+        if t.isEmpty { return }
+        let toks = t.split(whereSeparator: { ws.contains($0) }).map(String.init)
+        if toks.count >= 2 && structNames.contains(toks[0]) && !t.contains("=") {
+            return  // `VOut o;` → drop
+        }
+        // GLSL accepts `float x = expr;` / `vec4 c = expr;` as-is (types are
+        // mapped later by _dwMslTypesToGLSL), so keep typed locals untouched.
+        out += t + ";"
+    }
+    while i < cs.count {
+        let c = cs[i]
+        if c == ";" {
+            flush(cur)
+            cur = ""
+        } else {
+            cur.append(c)
+        }
+        i += 1
+    }
+    if !_dwTrimStr(cur).isEmpty { flush(cur) }
+    return out
+}
+private func _dwTrimStr(_ s: String) -> String {
+    var a = Array(s)
+    while let f = a.first, f == " " || f == "\t" || f == "\n" || f == "\r" { a.removeFirst() }
+    while let l = a.last, l == " " || l == "\t" || l == "\n" || l == "\r" { a.removeLast() }
+    return String(a)
+}
+
+
+/// Find the last occurrence of `needle` in `s` (String indices), scanning
+/// manually (Foundation's range(of:range:) needs NSRange here).
+private func _dwLastRange(_ s: String, _ needle: String) -> Range<String.Index>? {
+    let cs = Array(s), nd = Array(needle)
+    if nd.isEmpty || cs.count < nd.count { return nil }
+    var foundStart = -1
+    var i = 0
+    while i + nd.count <= cs.count {
+        if Array(cs[i..<(i + nd.count)]) == nd { foundStart = i }
+        i += 1
+    }
+    if foundStart < 0 { return nil }
+    let lo = s.index(s.startIndex, offsetBy: foundStart)
+    let hi = s.index(lo, offsetBy: nd.count)
+    return lo..<hi
+}
+
+
+/// Replace MSL vector type names in an expression/statement body with GLSL
+/// equivalents (`float4` → `vec4`, `float3` → `vec3`, …), respecting word
+/// boundaries.
+private func _dwMslTypesToGLSL(_ src: String) -> String {
+    var s = src
+    for (a, b) in [("float4", "vec4"), ("float3", "vec3"), ("float2", "vec2"), ("half4", "vec4"), ("half3", "vec3"), ("half2", "vec2")] {
+        s = _dwReplaceIdent(s, a, b)
+    }
+    return s
 }

@@ -618,6 +618,7 @@ func _dwParseParamAttrs(_ raw: String) -> (_DWParamBinding?, String) {
     var binding: _DWParamBinding? = nil
     if raw.contains("[[stage_in]]") { binding = _DWParamBinding(kind: "stage_in", index: 0) }
     else if raw.contains("[[vertex_id]]") { binding = _DWParamBinding(kind: "vertex_id", index: 0) }
+    else if raw.contains("[[instance_id]]") { binding = _DWParamBinding(kind: "instance_id", index: 0) }
     else if raw.contains("[[position]]") { binding = _DWParamBinding(kind: "position", index: 0) }
     else if let r = raw.range(of: "[[buffer(") {
         let digits = raw[r.upperBound...].prefix(while: { $0.isNumber })
@@ -1603,7 +1604,8 @@ public final class MTLRenderCommandEncoder: NSObject {
                                 tris: tris, vp: vp, scissor: scissor, vbufs: vertexBuffers, vbytes: vertexBytes,
                                 fbufs: fragmentBuffers, fbytes: fragmentBytes,
                                 textures: fragmentTextures, samplers: fragmentSamplers,
-                                depthTex: depthTex, ca: ca, vd: vertexDescriptor) {
+                                depthTex: depthTex, ca: ca, vd: vertexDescriptor,
+                                instanceCount: instanceCount) {
                 recorder.glDraw(vertexCount: vertexCount)
                 return
             }
@@ -1686,13 +1688,15 @@ public final class MTLRenderCommandEncoder: NSObject {
         let depthWrite = depthStencil?.descriptor.isDepthWriteEnabled ?? false
         let cull = cullMode
         let fa = strideUse / 4
+        let glIndexArray: [UInt32]? = indices.map { UInt32($0) }
         if pipe.descriptor.useGLBackend, let vinfo = pipe.descriptor.vertexFunction?.shaderInfo, let finfo = frag,
            let glsl = dwGLConvertPipeline(vinfo: vinfo, finfo: finfo) {
             if _dwRunGLPipeline(self, pipe: pipe, vinfo: vinfo, finfo: finfo, glsl: glsl, target: target,
                                 tris: tris, vp: vp, scissor: scissor, vbufs: vertexBuffers, vbytes: vertexBytes,
                                 fbufs: fragmentBuffers, fbytes: fragmentBytes,
                                 textures: fragmentTextures, samplers: fragmentSamplers,
-                                depthTex: depthTex, ca: ca, vd: vertexDescriptor) {
+                                depthTex: depthTex, ca: ca, vd: vertexDescriptor,
+                                indices: glIndexArray, instanceCount: instanceCount) {
                 recorder.glDraw(vertexCount: indexCount)
                 return
             }
@@ -2025,7 +2029,8 @@ func _dwRunGLPipeline(_ enc: MTLRenderCommandEncoder, pipe: MTLRenderPipelineSta
                       fbufs: [Int: (MTLBuffer, Int)], fbytes: [Int: [Float]],
                       textures: [Int: MTLTexture], samplers: [Int: MTLSamplerState],
                       depthTex: MTLTexture?, ca: MTLRenderPipelineColorAttachmentDescriptor,
-                      vd: MTLVertexDescriptor?) -> Bool {
+                      vd: MTLVertexDescriptor?,
+                      indices: [UInt32]? = nil, instanceCount: Int = 1) -> Bool {
     if !dwGLInit() { return false }
     let w = target.width, h = target.height
     if w <= 0 || h <= 0 { return false }
@@ -2087,6 +2092,13 @@ func _dwRunGLPipeline(_ enc: MTLRenderCommandEncoder, pipe: MTLRenderPipelineSta
     }
     let nverts = ntri * 3
     if nverts == 0 { return false }
+    var glIndices: [UInt32]? = nil
+    if let idx = indices, !idx.isEmpty {
+        // remap the index buffer through `remap` (dense vertex numbering)
+        var out: [UInt32] = []
+        for i in idx { if let r = remap[Int(i)] { out.append(UInt32(r)) } }
+        glIndices = out
+    }
 
     var uniforms: [_DWGLUniform] = []
     var added = Set<String>()
@@ -2137,7 +2149,8 @@ func _dwRunGLPipeline(_ enc: MTLRenderCommandEncoder, pipe: MTLRenderPipelineSta
     let r = dwGLRender3D(width: w, height: h, vertexShader: glsl.vs, fragmentShader: glsl.fs,
                          vertices: dense, nverts: nverts, strideFloats: outStride,
                          attribs: attribs, uniforms: uniforms,
-                         texture: texPixels, texW: texW, texH: texH, useDepth: depthTex != nil)
+                         texture: texPixels, texW: texW, texH: texH, useDepth: depthTex != nil,
+                         indices: glIndices, instanceCount: instanceCount)
     if !r.ok { return false }
     for y in 0..<h { for x in 0..<w {
         let i = (y * w + x) * 4

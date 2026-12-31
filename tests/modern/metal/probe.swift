@@ -380,6 +380,87 @@ struct MetalTest {
             kcb.commit()
             print("glcompute=\(kout.readFloats(count: 4)) ops=\(kcb.recorder.names.contains("vkCmdDispatch"))")
 
+            // ---- GL instanced draw: instance_id built-in + per-instance colour ----
+            let tdGL = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: 8, height: 8, mipmapped: false)
+            tdGL.usage = [.shaderRead, .renderTarget]
+            let mslInst = """
+            struct VIn { float4 pos [[attribute(0)]]; };
+            struct VOut { float4 pos [[position]]; float4 color; };
+            vertex VOut vi(VIn in [[stage_in]], uint iid [[instance_id]]) {
+                VOut o;
+                float x = in.pos.x * 0.5 + (float(iid) - 0.5);
+                o.pos = float4(x, in.pos.y * 0.5, 0.0, 1.0);
+                o.color = iid == 0 ? float4(1.0, 0.0, 0.0, 1.0) : float4(0.0, 1.0, 0.0, 1.0);
+                return o;
+            }
+            fragment float4 fi(VOut in [[stage_in]]) { return in.color; }
+            """
+            let libInst = try! dev.makeLibrary(source: mslInst, options: nil)
+            let pdI = MTLRenderPipelineDescriptor()
+            pdI.vertexFunction = libInst.makeFunction(name: "vi")!
+            pdI.fragmentFunction = libInst.makeFunction(name: "fi")!
+            pdI.colorAttachments[0].pixelFormat = .rgba8Unorm
+            let vdI = MTLVertexDescriptor()
+            vdI.attributes[0].format = .float4; vdI.attributes[0].offset = 0; vdI.attributes[0].bufferIndex = 0
+            vdI.layouts[0].stride = 16
+            pdI.vertexDescriptor = vdI
+            pdI.useGLBackend = true
+            let pipeI = try! dev.makeRenderPipelineState(descriptor: pdI)
+            let quadV: [Float] = [-1,-1,0,1,  1,-1,0,1,  1,1,0,1,  -1,-1,0,1,  1,1,0,1,  -1,1,0,1]
+            let qb: [UInt8] = quadV.withUnsafeBufferPointer { Array(UnsafeRawBufferPointer($0)) }
+            let qbuf = dev.makeBuffer(length: qb.count, options: 0)!; qbuf.setBytes(qb)
+            let rtI = dev.makeTexture(descriptor: tdGL)!
+            let rpI = MTLRenderPassDescriptor.renderPassDescriptor()
+            rpI.colorAttachments[0].texture = rtI
+            rpI.colorAttachments[0].loadAction = .clear
+            rpI.colorAttachments[0].storeAction = .store
+            rpI.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
+            let cbI = q.makeCommandBuffer()
+            let encI = cbI.renderCommandEncoder(descriptor: rpI)
+            encI.setRenderPipelineState(pipeI)
+            encI.setViewport(MTLViewport(originX: 0, originY: 0, width: 8, height: 8, znear: 0, zfar: 1))
+            encI.setVertexBuffer(qbuf, offset: 0, index: 0)
+            encI.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 6, instanceCount: 2)
+            encI.endEncoding()
+            cbI.commit()
+            let pL = rtI.getPixel(x: 1, y: 4), pR = rtI.getPixel(x: 6, y: 4)
+            print("glinstanced=left=\(pL.r),\(pL.g),\(pL.b) right=\(pR.r),\(pR.g),\(pR.b)")
+
+            // ---- GL indexed draw (drawIndexedPrimitives → glDrawElements) ----
+            let mslIdx = """
+            struct VIn { float4 pos [[attribute(0)]]; };
+            struct VOut { float4 pos [[position]]; float4 color; };
+            vertex VOut vx(VIn in [[stage_in]]) { VOut o; o.pos = in.pos * 0.5; o.color = float4(0.0, 0.0, 1.0, 1.0); return o; }
+            fragment float4 fx(VOut in [[stage_in]]) { return in.color; }
+            """
+            let libIdx = try! dev.makeLibrary(source: mslIdx, options: nil)
+            let pdX = MTLRenderPipelineDescriptor()
+            pdX.vertexFunction = libIdx.makeFunction(name: "vx")!
+            pdX.fragmentFunction = libIdx.makeFunction(name: "fx")!
+            pdX.colorAttachments[0].pixelFormat = .rgba8Unorm
+            pdX.vertexDescriptor = vdI
+            pdX.useGLBackend = true
+            let pipeX = try! dev.makeRenderPipelineState(descriptor: pdX)
+            let idxV: [UInt16] = [0, 1, 2, 3, 4, 5]
+            let ibytes: [UInt8] = idxV.withUnsafeBufferPointer { Array(UnsafeRawBufferPointer($0)) }
+            let ibufX = dev.makeBuffer(length: ibytes.count, options: 0)!; ibufX.setBytes(ibytes)
+            let rtX = dev.makeTexture(descriptor: tdGL)!
+            let rpX = MTLRenderPassDescriptor.renderPassDescriptor()
+            rpX.colorAttachments[0].texture = rtX
+            rpX.colorAttachments[0].loadAction = .clear
+            rpX.colorAttachments[0].storeAction = .store
+            rpX.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
+            let cbX = q.makeCommandBuffer()
+            let encX = cbX.renderCommandEncoder(descriptor: rpX)
+            encX.setRenderPipelineState(pipeX)
+            encX.setViewport(MTLViewport(originX: 0, originY: 0, width: 8, height: 8, znear: 0, zfar: 1))
+            encX.setVertexBuffer(qbuf, offset: 0, index: 0)
+            encX.drawIndexedPrimitives(type: .triangle, indexCount: 6, indexType: .uint16, indexBuffer: ibufX, indexBufferOffset: 0)
+            encX.endEncoding()
+            cbX.commit()
+            let pX = rtX.getPixel(x: 4, y: 4)
+            print("glindexed=px=\(pX.r),\(pX.g),\(pX.b),\(pX.a)")
+
             // MTLTexture convenience: render GL into a Metal texture and read back
             let td8 = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: 8, height: 8, mipmapped: false)
             td8.usage = [.shaderRead, .renderTarget]
