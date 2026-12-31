@@ -19,6 +19,12 @@ crop=size=2x2 red=255
 transform=size=8x4
 composite=red=127,64,0,255
 unknown=nil
+invert=red=0,255,255
+sepia=red=100,89,69
+exposure=red=255,0,0
+hue=red=254,254,254
+posterize=red=0,0,0
+mono=red=111,84,139
 CI_PROBE_DONE
 EXP
 )"

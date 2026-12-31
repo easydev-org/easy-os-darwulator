@@ -2052,3 +2052,22 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_COREDATA_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 CoreImage：更多像素滤镜（invert / sepia / exposure / hue / posterize / monochrome）
+
+- `swift/CoreImage/CoreImageImpl.m`：`CIFRec` 增加 `intensity`/`ev`/`angle`/
+  `levels`/`monoR,G,B`（默认 intensity=1、levels=6、mono 颜色 0.6/0.45/0.75）；
+  `setValue:forKey:` 处理 `inputIntensity`/`inputEV`/`inputAngle`/
+  `inputLevels`/`inputColor`（CIVector 3 分量）；`filterWithName:` 的
+  supported 列表加入 `CISepiaTone`/`CIColorInvert`/`CIExposureAdjust`/
+  `CIHueAdjust`/`CIColorPosterize`/`CIColorMonochrome`；`outputImage` 分派到
+  `ci_sepia`（0.393/0.769/0.189 等 sepia 矩阵按 intensity 混合）、
+  `ci_invert`、`ci_exposure`（增益 2^EV）、`ci_hue`（YIQ 色相旋转矩阵）、
+  `ci_posterize`（floor(v*n)/(n-1)）、`ci_monochrome`（亮度 × inputColor × 2
+  按 intensity 混合）。**坑**：文件里已有 `kColor` 符号（int 变量），新增的
+  `inputColor` key 不能叫 `kColor`（redefinition）→ 用 `kMonoColor`。
+- 门禁：`tests/modern/coreimage/probe.m` 新增 6 行（源像素红）：
+  `invert=red=0,255,255`、`sepia=red=100,89,69`、`exposure=red=255,0,0`、
+  `hue=red=254,254,254`、`posterize=red=0,0,0`、`mono=red=111,84,139` →
+  `MODERN_COREIMAGE_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

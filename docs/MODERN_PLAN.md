@@ -1180,6 +1180,16 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   `controls=gray=1 red=76 blue=29`, `bright=blue=128,128,255`,
   `blur=edge=red179 blue179`, `crop=size=2x2 red=255`,
   `transform=size=8x4`, `composite=red=127,64,0,255`, `unknown=nil`.
+- **CoreImage more pixel filters (done, P3.6 slice)**: `CoreImageImpl.m` adds
+  `CISepiaTone` (sepia matrix blended by intensity), `CIColorInvert`,
+  `CIExposureAdjust` (gain 2^EV), `CIHueAdjust` (YIQ hue rotation matrix),
+  `CIColorPosterize` (levels quantisation), `CIColorMonochrome` (luminance ×
+  inputColor × 2 blended by intensity); `CIFilter.filterWithName:` accepts
+  them, `setValue:forKey:` handles `inputIntensity`/`inputEV`/`inputAngle`/
+  `inputLevels`/`inputColor`.  Probe (`tests/modern/coreimage/probe.m`):
+  `invert=red=0,255,255`, `sepia=red=100,89,69`, `exposure=red=255,0,0`,
+  `hue=red=254,254,254`, `posterize=red=0,0,0`, `mono=red=111,84,139`
+  (source red pixel).
 - **CoreData relationships (done, P3.6 slice)**: `CoreDataImpl.m` implements
   `NSRelationshipDescription` (`destinationEntity`, `inverseRelationship`,
   `isToMany`, `maxCount`/`minCount`, `deleteRule`, `isOrdered`, `versionHash`;
@@ -1299,7 +1309,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
 | 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART (`modern/fs`, `modern/sys`: FSEvents, session trash/xattr, search paths, NSUserDefaults, .strings) |
 | 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART (`modern/sys`: app container, launchd/plist, localization) |
-| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + relationships (NSRelationshipDescription/relationshipsByName) + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer + AVAudioEngine offline manual rendering (format/PCM buffer/time/player node), AVAssetExportSession, WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters; remaining: native neural detectors (OCR/face), WebKit layout/rendering, real media codecs) |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + relationships (NSRelationshipDescription/relationshipsByName) + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer + AVAudioEngine offline manual rendering (format/PCM buffer/time/player node), AVAssetExportSession, WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters (color matrix/controls/blur/compositing/mono + invert/sepia/exposure/hue/posterize/monochrome); remaining: native neural detectors (OCR/face), WebKit layout/rendering, real media codecs) |
 
 **Global acceptance for every stream**
 1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate

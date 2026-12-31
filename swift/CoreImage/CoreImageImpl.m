@@ -260,12 +260,14 @@ typedef struct {
     double bias[4];
     double brightness, contrast, saturation;
     double blurRadius;
+    double intensity, ev, angle, levels;
+    double monoR, monoG, monoB;
 } CIFRec;
 static CIFRec gFilt[128]; static int gFiltN;
 static CIFRec *filrec(id o) {
     for (int i = 0; i < gFiltN; i++) if ((id)gFilt[i].obj == o) return &gFilt[i];
     if (gFiltN < 128) { CIFRec *r = &gFilt[gFiltN++]; memset(r, 0, sizeof(*r)); r->obj = o;
-        r->mr = r->mg = r->mb = r->ma = 1; r->saturation = 1; r->contrast = 1; return r; }
+        r->mr = r->mg = r->mb = r->ma = 1; r->saturation = 1; r->contrast = 1; r->intensity = 1; r->levels = 6; r->monoR = 0.6; r->monoG = 0.45; r->monoB = 0.75; return r; }
     return &gFilt[0];
 }
 static double cg_clamp01(double v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
@@ -356,6 +358,91 @@ static CIPix ci_gaussian_blur(const CIFRec *f) {
     return out;
 }
 
+static CIPix ci_sepia(const CIFRec *f) {
+    CIImgRec *in = imgrec(f->input);
+    CIPix out = cipix_copy(in->pix);
+    double t = cg_clamp01(f->intensity);
+    for (int i = 0; i < out.w * out.h; i++) {
+        unsigned char *p = out.px + (size_t)i * 4;
+        double r = p[0] / 255.0, g = p[1] / 255.0, b = p[2] / 255.0;
+        double sr = 0.393 * r + 0.769 * g + 0.189 * b;
+        double sg = 0.349 * r + 0.686 * g + 0.168 * b;
+        double sb = 0.272 * r + 0.534 * g + 0.131 * b;
+        p[0] = (unsigned char)(cg_clamp01(r + (sr - r) * t) * 255.0 + 0.5);
+        p[1] = (unsigned char)(cg_clamp01(g + (sg - g) * t) * 255.0 + 0.5);
+        p[2] = (unsigned char)(cg_clamp01(b + (sb - b) * t) * 255.0 + 0.5);
+    }
+    return out;
+}
+static CIPix ci_invert(const CIFRec *f) {
+    CIImgRec *in = imgrec(f->input);
+    CIPix out = cipix_copy(in->pix);
+    for (int i = 0; i < out.w * out.h; i++) {
+        unsigned char *p = out.px + (size_t)i * 4;
+        p[0] = 255 - p[0]; p[1] = 255 - p[1]; p[2] = 255 - p[2];
+    }
+    return out;
+}
+static CIPix ci_exposure(const CIFRec *f) {
+    CIImgRec *in = imgrec(f->input);
+    CIPix out = cipix_copy(in->pix);
+    double gain = pow(2.0, f->ev);
+    for (int i = 0; i < out.w * out.h; i++) {
+        unsigned char *p = out.px + (size_t)i * 4;
+        p[0] = (unsigned char)(cg_clamp01(p[0] / 255.0 * gain) * 255.0 + 0.5);
+        p[1] = (unsigned char)(cg_clamp01(p[1] / 255.0 * gain) * 255.0 + 0.5);
+        p[2] = (unsigned char)(cg_clamp01(p[2] / 255.0 * gain) * 255.0 + 0.5);
+    }
+    return out;
+}
+static CIPix ci_hue(const CIFRec *f) {
+    CIImgRec *in = imgrec(f->input);
+    CIPix out = cipix_copy(in->pix);
+    double a = f->angle;
+    double c = cos(a), s = sin(a);
+    double m[3][3] = {
+        { 0.299 + 0.701 * c + 0.168 * s, 0.587 - 0.587 * c + 0.330 * s, 0.114 - 0.114 * c - 0.497 * s },
+        { 0.299 - 0.299 * c - 0.328 * s, 0.587 + 0.413 * c + 0.035 * s, 0.114 - 0.114 * c + 0.292 * s },
+        { 0.299 - 0.300 * c + 1.250 * s, 0.587 - 0.588 * c - 1.050 * s, 0.114 + 0.886 * c - 0.203 * s },
+    };
+    for (int i = 0; i < out.w * out.h; i++) {
+        unsigned char *p = out.px + (size_t)i * 4;
+        double r = p[0] / 255.0, g = p[1] / 255.0, b = p[2] / 255.0;
+        p[0] = (unsigned char)(cg_clamp01(m[0][0] * r + m[0][1] * g + m[0][2] * b) * 255.0 + 0.5);
+        p[1] = (unsigned char)(cg_clamp01(m[1][0] * r + m[1][1] * g + m[1][2] * b) * 255.0 + 0.5);
+        p[2] = (unsigned char)(cg_clamp01(m[2][0] * r + m[2][1] * g + m[2][2] * b) * 255.0 + 0.5);
+    }
+    return out;
+}
+static CIPix ci_posterize(const CIFRec *f) {
+    CIImgRec *in = imgrec(f->input);
+    CIPix out = cipix_copy(in->pix);
+    double n = f->levels < 2 ? 2 : f->levels;
+    for (int i = 0; i < out.w * out.h; i++) {
+        unsigned char *p = out.px + (size_t)i * 4;
+        for (int ch = 0; ch < 3; ch++) {
+            double v = p[ch] / 255.0;
+            double q = floor(v * n) / (n - 1.0);
+            p[ch] = (unsigned char)(cg_clamp01(q) * 255.0 + 0.5);
+        }
+    }
+    return out;
+}
+static CIPix ci_monochrome(const CIFRec *f) {
+    CIImgRec *in = imgrec(f->input);
+    CIPix out = cipix_copy(in->pix);
+    double t = cg_clamp01(f->intensity);
+    for (int i = 0; i < out.w * out.h; i++) {
+        unsigned char *p = out.px + (size_t)i * 4;
+        double r = p[0] / 255.0, g = p[1] / 255.0, b = p[2] / 255.0;
+        double lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+        p[0] = (unsigned char)(cg_clamp01(r + (lum * f->monoR * 2.0 - r) * t) * 255.0 + 0.5);
+        p[1] = (unsigned char)(cg_clamp01(g + (lum * f->monoG * 2.0 - g) * t) * 255.0 + 0.5);
+        p[2] = (unsigned char)(cg_clamp01(b + (lum * f->monoB * 2.0 - b) * t) * 255.0 + 0.5);
+    }
+    return out;
+}
+
 static NSString *kInputImageKey = @"inputImage";
 static NSString *kBackgroundImageKey = @"backgroundImage";
 static NSString *kRVector = @"inputRVector";
@@ -367,13 +454,19 @@ static NSString *kBrightness = @"inputBrightness";
 static NSString *kContrast = @"inputContrast";
 static NSString *kSaturation = @"inputSaturation";
 static NSString *kRadius = @"inputRadius";
+static NSString *kIntensity = @"inputIntensity";
+static NSString *kEV = @"inputEV";
+static NSString *kAngle = @"inputAngle";
+static NSString *kLevels = @"inputLevels";
+static NSString *kMonoColor = @"inputColor";
 
 @implementation CIFilter
 + (instancetype)filterWithName:(NSString *)name {
     if (!name) return nil;
     const char *n = [name UTF8String];
     if (!n) return nil;
-    const char *supported[] = { "CIColorMatrix", "CIColorControls", "CIGaussianBlur", "CISourceOverCompositing", "CISourceInCompositing", "CISourceAtopCompositing", "CIPhotoEffectMono", "CIPhotoEffectNoir", nil };
+    const char *supported[] = { "CIColorMatrix", "CIColorControls", "CIGaussianBlur", "CISourceOverCompositing", "CISourceInCompositing", "CISourceAtopCompositing", "CIPhotoEffectMono", "CIPhotoEffectNoir",
+        "CISepiaTone", "CIColorInvert", "CIExposureAdjust", "CIHueAdjust", "CIColorPosterize", "CIColorMonochrome", nil };
     int ok = 0;
     for (int i = 0; supported[i]; i++) if (strcmp(n, supported[i]) == 0) ok = 1;
     if (!ok) return nil;
@@ -406,6 +499,11 @@ static NSString *kRadius = @"inputRadius";
     if ([key isEqualToString:kContrast]) { r->contrast = [value doubleValue]; return; }
     if ([key isEqualToString:kSaturation]) { r->saturation = [value doubleValue]; return; }
     if ([key isEqualToString:kRadius]) { r->blurRadius = [value doubleValue]; return; }
+    if ([key isEqualToString:kIntensity]) { r->intensity = [value doubleValue]; return; }
+    if ([key isEqualToString:kEV]) { r->ev = [value doubleValue]; return; }
+    if ([key isEqualToString:kAngle]) { r->angle = [value doubleValue]; return; }
+    if ([key isEqualToString:kLevels]) { r->levels = [value doubleValue]; return; }
+    if ([key isEqualToString:kMonoColor]) { r->monoR = vec_comp(value, 0, 0.6); r->monoG = vec_comp(value, 1, 0.45); r->monoB = vec_comp(value, 2, 0.75); return; }
 }
 - (id)valueForKey:(NSString *)key { (void)key; return nil; }
 - (CIImage *)outputImage {
@@ -418,6 +516,12 @@ static NSString *kRadius = @"inputRadius";
     if (strcmp(n, "CIColorMatrix") == 0) { o->pix = ci_color_matrix(r); }
     else if (strcmp(n, "CIColorControls") == 0) { o->pix = ci_color_controls(r); }
     else if (strcmp(n, "CIGaussianBlur") == 0) { o->pix = ci_gaussian_blur(r); }
+    else if (strcmp(n, "CISepiaTone") == 0) { o->pix = ci_sepia(r); }
+    else if (strcmp(n, "CIColorInvert") == 0) { o->pix = ci_invert(r); }
+    else if (strcmp(n, "CIExposureAdjust") == 0) { o->pix = ci_exposure(r); }
+    else if (strcmp(n, "CIHueAdjust") == 0) { o->pix = ci_hue(r); }
+    else if (strcmp(n, "CIColorPosterize") == 0) { o->pix = ci_posterize(r); }
+    else if (strcmp(n, "CIColorMonochrome") == 0) { o->pix = ci_monochrome(r); }
     else if (strcmp(n, "CIPhotoEffectMono") == 0 || strcmp(n, "CIPhotoEffectNoir") == 0) {
         r->saturation = 0; r->brightness = 0; r->contrast = 1;
         o->pix = ci_color_controls(r);

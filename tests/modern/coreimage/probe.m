@@ -95,6 +95,48 @@ int main(void) {
 
         // ---- filterWithName unknown -> nil ----
         printf("unknown=%s\n", [CIFilter filterWithName:@"CINotAFilter"] == nil ? "nil" : "some");
+        // ---- P3.6: more pixel filters (invert/sepia/exposure/hue/posterize/mono) ----
+        CIFilter *fi = [CIFilter filterWithName:@"CIColorInvert"];
+        [fi setValue:img forKey:@"inputImage"];
+        CIImage *fiOut = [fi outputImage];
+        void *cgi = [ctx createCGImage:fiOut fromRect:fiOut.extent];
+        const unsigned char *pi = _dwCGImageCopyPixels(cgi, &w, &h);
+        printf("invert=red=%.0f,%.0f,%.0f\n", (double)pi[0], (double)pi[1], (double)pi[2]);
+        CIFilter *fs = [CIFilter filterWithName:@"CISepiaTone"];
+        [fs setValue:img forKey:@"inputImage"];
+        [fs setValue:@1.0 forKey:@"inputIntensity"];
+        CIImage *fsOut = [fs outputImage];
+        void *cgs = [ctx createCGImage:fsOut fromRect:fsOut.extent];
+        const unsigned char *ps = _dwCGImageCopyPixels(cgs, &w, &h);
+        printf("sepia=red=%.0f,%.0f,%.0f\n", (double)ps[0], (double)ps[1], (double)ps[2]);
+        CIFilter *fe = [CIFilter filterWithName:@"CIExposureAdjust"];
+        [fe setValue:img forKey:@"inputImage"];
+        [fe setValue:@1.0 forKey:@"inputEV"];
+        CIImage *feOut = [fe outputImage];
+        void *cge = [ctx createCGImage:feOut fromRect:feOut.extent];
+        const unsigned char *pe = _dwCGImageCopyPixels(cge, &w, &h);
+        printf("exposure=red=%.0f,%.0f,%.0f\n", (double)pe[0], (double)pe[1], (double)pe[2]);
+        CIFilter *fh = [CIFilter filterWithName:@"CIHueAdjust"];
+        [fh setValue:img forKey:@"inputImage"];
+        [fh setValue:@1.5707963 forKey:@"inputAngle"];
+        CIImage *fhOut = [fh outputImage];
+        void *cgh = [ctx createCGImage:fhOut fromRect:fhOut.extent];
+        const unsigned char *ph = _dwCGImageCopyPixels(cgh, &w, &h);
+        printf("hue=red=%.0f,%.0f,%.0f\n", (double)ph[0], (double)ph[1], (double)ph[2]);
+        CIFilter *fp = [CIFilter filterWithName:@"CIColorPosterize"];
+        [fp setValue:img forKey:@"inputImage"];
+        [fp setValue:@2.0 forKey:@"inputLevels"];
+        CIImage *fpOut = [fp outputImage];
+        void *cgp = [ctx createCGImage:fpOut fromRect:fpOut.extent];
+        const unsigned char *pp = _dwCGImageCopyPixels(cgp, &w, &h);
+        printf("posterize=red=%.0f,%.0f,%.0f\n", (double)pp[0], (double)pp[1], (double)pp[2]);
+        CIFilter *fm = [CIFilter filterWithName:@"CIColorMonochrome"];
+        [fm setValue:img forKey:@"inputImage"];
+        [fm setValue:@1.0 forKey:@"inputIntensity"];
+        CIImage *fmOut = [fm outputImage];
+        void *cgmo = [ctx createCGImage:fmOut fromRect:fmOut.extent];
+        const unsigned char *pm = _dwCGImageCopyPixels(cgmo, &w, &h);
+        printf("mono=red=%.0f,%.0f,%.0f\n", (double)pm[0], (double)pm[1], (double)pm[2]);
         printf("CI_PROBE_DONE\n");
     }
     return 0;
