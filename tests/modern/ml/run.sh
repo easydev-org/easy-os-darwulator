@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# P3.6 CoreML/Vision gate: MLModel loads a JSON-described linear model and
+# predicts (single, missing feature default, async completion, batch, bad
+# path); MLFeatureValue types; Vision VNRecognizeTextRequest +
+# VNImageRequestHandler performRequests (empty OCR result, completion,
+# observation objects).
+set -eu
+HERE="$(cd "$(dirname "$0")" && pwd)"
+ROOT="$(cd "$HERE/../../.." && pwd)"
+cd "$ROOT"
+out="$(TZ=UTC DW_ML_MODEL="$HERE/model.json" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+printf '%s\n' "$out"
+want="$(cat <<'EXP'
+fv=int=42 double=2.5 string=hi types=1,2,3 undef=0
+fvundef=1 type=3
+model=loaded=1 err=1 desc=1
+pred=value=2.5 type=2
+pred2=value=10.5
+async=2.5
+batch=count=2 v=2.5,10.5
+fail=model=1 err=1
+vnreq=level=0 corr=1 langs=1 rev=2
+vn=ok=1 completed=1 results=0
+vnobs=candidates=0
+ML_PROBE_DONE
+EXP
+)"
+if [ "$out" = "$want" ]; then echo "MODERN_ML_PASS"; else echo "MODERN_ML_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi

@@ -1,0 +1,101 @@
+// P3.6 CoreML/Vision gate: MLModel loads a JSON-described linear model and
+// predicts (single, batch, async completion, constant model, bad path),
+// MLFeatureValue/MLDictionaryFeatureProvider semantics; Vision
+// VNRecognizeTextRequest + VNImageRequestHandler performRequests (empty OCR
+// result, completion handler, observation objects).
+#import <Foundation/Foundation.h>
+#import <CoreML/CoreML.h>
+#import <Vision/Vision.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+@interface NSString (MLProbe)
+- (const char *)UTF8String;
+- (BOOL)isEqualToString:(NSString *)s;
+@end
+@interface NSArray (MLProbe)
+- (int)count;
+- (id)objectAt:(int)i;
+- (id)firstObject;
+@end
+@interface NSDictionary (MLProbe)
+- (int)count;
+- (id)objectForKey:(id)k;
+@end
+
+int main(void) {
+    @autoreleasepool {
+        // ---- MLFeatureValue ----
+        MLFeatureValue *vi = [MLFeatureValue featureValueWithInt64:42];
+        MLFeatureValue *vd = [MLFeatureValue featureValueWithDouble:2.5];
+        MLFeatureValue *vs = [MLFeatureValue featureValueWithString:@"hi"];
+        printf("fv=int=%lld double=%.1f string=%s types=%d,%d,%d undef=%d\n",
+               (long long)[vi int64Value], [vd doubleValue], [vs.stringValue UTF8String],
+               (int)[vi type], (int)[vd type], (int)[vs type], [vi isUndefined] ? 1 : 0);
+        MLFeatureValue *vu = [MLFeatureValue undefinedFeatureValueWithType:MLFeatureTypeString];
+        printf("fvundef=%d type=%d\n", [vu isUndefined] ? 1 : 0, (int)[vu type]);
+
+        // ---- model + prediction ----
+        const char *mpath = getenv("DW_ML_MODEL");
+        NSURL *murl = [NSURL fileURLWithPath:[NSString stringWithUTF8String:mpath]];
+        NSError *err = nil;
+        MLModel *model = [MLModel modelWithContentsOfURL:murl error:&err];
+        printf("model=loaded=%d err=%d desc=%d\n", model != nil, err == nil ? 1 : 0, [model modelDescription] != nil);
+
+        NSMutableDictionary *in = [NSMutableDictionary dictionary];
+        [in setObject:[MLFeatureValue featureValueWithDouble:3.0] forKey:@"x"];
+        [in setObject:[MLFeatureValue featureValueWithDouble:4.0] forKey:@"y"];
+        MLDictionaryFeatureProvider *prov = [[MLDictionaryFeatureProvider alloc] initWithDictionary:in error:nil];
+        id<MLFeatureProvider> out = [model predictionFromFeatures:prov error:&err];
+        MLFeatureValue *score = [out featureValueForName:@"score"];
+        printf("pred=value=%.1f type=%d\n", [score doubleValue], (int)[score type]);
+        // missing feature defaults to 0: 0.5 + 2*5 = 10.5
+        NSMutableDictionary *in2 = [NSMutableDictionary dictionary];
+        [in2 setObject:[MLFeatureValue featureValueWithInt64:5] forKey:@"x"];
+        id<MLFeatureProvider> out2 = [model predictionFromFeatures:[[MLDictionaryFeatureProvider alloc] initWithDictionary:in2 error:nil] error:&err];
+        MLFeatureValue *score2 = [out2 featureValueForName:@"score"];
+        printf("pred2=value=%.1f\n", [score2 doubleValue]);
+
+        // async completion
+        __block double asyncVal = 0;
+        [model predictionFromFeatures:prov completionHandler:^(id<MLFeatureProvider> o, NSError *e) {
+            MLFeatureValue *v = [o featureValueForName:@"score"];
+            asyncVal = [v doubleValue];
+        }];
+        printf("async=%.1f\n", asyncVal);
+
+        // batch
+        NSMutableArray *batchIn = [NSMutableArray array];
+        [batchIn addObject:prov];
+        [batchIn addObject:[[MLDictionaryFeatureProvider alloc] initWithDictionary:in2 error:nil]];
+        MLArrayBatchProvider *batch = [[MLArrayBatchProvider alloc] initWithFeatureProviderArray:batchIn];
+        id<MLBatchProvider> bout = [model predictionsFromBatch:batch error:&err];
+        MLFeatureValue *b0 = [[bout featuresAtIndex:0] featureValueForName:@"score"];
+        MLFeatureValue *b1 = [[bout featuresAtIndex:1] featureValueForName:@"score"];
+        printf("batch=count=%ld v=%.1f,%.1f\n", (long)[bout count], [b0 doubleValue], [b1 doubleValue]);
+
+        // bad path -> nil + error; async loader
+        NSURL *bad = [NSURL fileURLWithPath:@"/nonexistent/model.json"];
+        NSError *berr = nil;
+        MLModel *bm = [MLModel modelWithContentsOfURL:bad error:&berr];
+        printf("fail=model=%d err=%d\n", bm == nil ? 1 : 0, berr != nil ? 1 : 0);
+
+        // ---- Vision ----
+        VNRecognizeTextRequest *req = [[VNRecognizeTextRequest alloc] init];
+        printf("vnreq=level=%d corr=%d langs=%d rev=%lu\n", (int)[req recognitionLevel], [req usesLanguageCorrection] ? 1 : 0,
+               (int)[[req recognitionLanguages] count], (unsigned long)[req revision]);
+        __block int completed = 0;
+        VNRecognizeTextRequest *req2 = [[VNRecognizeTextRequest alloc] initWithCompletionHandler:^(VNRequest *r, NSError *e) {
+            completed = (e == nil) ? 1 : 0;
+        }];
+        VNImageRequestHandler *handler = [[VNImageRequestHandler alloc] initWithCGImage:NULL options:@{}];
+        NSError *verr = nil;
+        BOOL ok = [handler performRequests:@[req, req2] error:&verr];
+        printf("vn=ok=%d completed=%d results=%d\n", ok ? 1 : 0, completed, (int)[[req results] count]);
+        VNRecognizedTextObservation *obs = [[VNRecognizedTextObservation alloc] init];
+        NSArray *cands = [obs topCandidates:3];
+        printf("vnobs=candidates=%d\n", (int)[cands count]);
+        printf("ML_PROBE_DONE\n");
+    }
+    return 0;
+}

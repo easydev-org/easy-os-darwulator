@@ -1019,3 +1019,47 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `getElementById('n1')`。
 - 回归：run_all 108/108、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+
+## P3.6 CoreML 模型预测 + Vision 请求/结果对象（切片）
+
+- `swift/CoreML/CoreMLImpl.m`（新；与 `CoreMLShim.o CoreMLStubs.o` 链成
+  `libCoreML.dylib`，同步 `swift/CoreML/`、`tests/tier2/`、`tests/swiftlibs/` 等）：
+  - 类：`MLFeatureValue`（int64/double/string/pixel/multiArray +
+    `undefinedFeatureValueWithType:` + `isEqualToFeatureValue:`）、
+    `MLDictionaryFeatureProvider`、`MLArrayBatchProvider`、
+    `MLModelConfiguration`、`MLFeatureDescription`、`MLModelDescription`、
+    **`MLModel`**。注意 `MLFeatureProvider` 协议只有
+    `featureValueForName:`/`featureNames`（**没有 `features` 属性**），
+    probe 用 `[out featureValueForName:@"score"]` 取输出。
+  - 模型文件是 JSON 文本（用 C 手写解析：找 `"key"` 后取 `:` 后的字符串/数字，
+    `weights` 花括号里逐对读名字→数字，不依赖 Foundation JSON）：
+    `{"type":"linear","bias":0.5,"output":"score","weights":{"x":2.0,"y":-1.0}}`
+    或 `{"type":"constant","value":42,"output":"answer"}`。
+    `predictionFromFeatures:error:` 求 `bias + Σ weight*value`（缺失特征=0，
+    输出 double 型 feature，名字取 `output`），`completionHandler` 版同步调
+    block，`predictionsFromBatch:error:` 用 `MLArrayBatchProvider` 映射，文件
+    不可读/非法返回 nil + NSError。
+  - 坑：`MLFeatureValue` 的 side table 之前把 string 和对象指针复用一个字段，
+    `type` 被 `undefinedFeatureValueWithType:` 改掉后 `stringValue` 变 nil —
+    给字符串单独字段 `str`。
+- `swift/Vision/VisionImpl.m`（新；与 `VisionShim.o VisionStubs.o` 链成
+  `libVision.dylib`）：
+  - `VNRequest`（results/completionHandler/revision/cancel）、
+    `VNImageBasedRequest`、`VNDetectedObjectObservation`、
+    `VNRecognizeTextRequest`（languages/level/correction/minHeight +
+    `supportedRecognitionLanguages…`）、`VNObservation`/`VNRectangleObservation`
+    （confidence/boundingBox/四角）、`VNRecognizedText`、`VNRecognizedTextObservation`
+    （`topCandidates:`）、`VNImageRequestHandler`（initWithCGImage/CVPixelBuffer/
+    CIImage/URL/Data + orientation 变体；`performRequests:error:` 把每个请求的
+    results 置空数组并调 completionHandler）。
+  - 本机无 OCR 引擎：`VNRecognizeTextRequest` 结果为空数组（无文本检测），
+    请求/处理器的对象语义是真实的。**注意** `VNRecognizeTextRequest` 继承
+    `VNImageBasedRequest` → 要 `@implementation VNImageBasedRequest`；否则
+    libVision 加载时报 `unresolved symbol _OBJC_CLASS_$_VNImageBasedRequest`
+    （继而 `VNDetectedObjectObservation`）。
+  - init 里的 `CGImageRef`/`CVPixelBufferRef` 参数要 `(__bridge id)` 存到
+    `_image`（ARC 下 id→C 指针直接赋值会报错）。
+- 门禁：`tests/modern/ml/{probe.m,run.sh,model.json}`（`MODERN_ML_PASS`，加入
+  run_all 共 109 项）。
+- 回归：run_all 109/109、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

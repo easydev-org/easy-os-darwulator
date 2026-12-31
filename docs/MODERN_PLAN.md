@@ -719,6 +719,49 @@ new gate `tests/modern/media/run.sh` → `MODERN_MEDIA_PASS` (run_all 108):
   with `for (id o in array)` or use `objectAt:`.  The boundary observer used
   `objectAtIndex:` and crashed the probe until switched to fast enumeration.
 
+**Status (done, P3.6 slice — CoreML model prediction + Vision request/handler
+objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109):
+- `swift/CoreML/CoreMLImpl.m` (new; linked with `CoreMLShim.o CoreMLStubs.o`
+  into `libCoreML.dylib`): `MLFeatureValue` (int64/double/string/pixel
+  buffer/multi-array, `undefinedFeatureValueWithType:`, `isEqualToFeatureValue:`),
+  `MLDictionaryFeatureProvider` (`initWithDictionary:error:`,
+  `objectForKeyedSubscript:`/`featureValueForName:`, `featureNames`),
+  `MLArrayBatchProvider` (`initWithFeatureProviderArray:`, `count`,
+  `featuresAtIndex:`), `MLModelConfiguration` (`computeUnits`),
+  `MLFeatureDescription`, `MLModelDescription`, and **`MLModel`**: loaded from
+  a JSON-ish model description (`{"type":"linear","bias":0.5,"output":"score",
+  "weights":{"x":2.0,"y":-1.0}}` or `{"type":"constant","value":42,…}`),
+  parsed with plain C helpers (no Foundation JSON dependency);
+  `predictionFromFeatures:error:` sums `bias + Σ weight*input` (missing
+  features count as 0) and returns a provider with the named output feature,
+  `predictionFromFeatures:completionHandler:` calls the block,
+  `predictionsFromBatch:error:` maps the batch, `loadContentsOfURL:…` and
+  `modelWithContentsOfURL:…` return nil + NSError for unreadable/invalid files.
+  Note: the `MLFeatureProvider` protocol only declares
+  `featureValueForName:`/`featureNames` (no `features` property), so the probe
+  uses `[out featureValueForName:@"score"]`.
+- `swift/Vision/VisionImpl.m` (new; linked with `VisionShim.o VisionStubs.o`
+  into `libVision.dylib`): `VNRequest` (completionHandler, results, revision,
+  cancel), `VNImageBasedRequest`, `VNDetectedObjectObservation`,
+  `VNRecognizeTextRequest` (recognitionLanguages, recognitionLevel,
+  usesLanguageCorrection, customWords, minimumTextHeight,
+  `supportedRecognitionLanguagesForTextRecognitionLevel:…`),
+  `VNObservation`/`VNRectangleObservation` (confidence, boundingBox, corners),
+  `VNRecognizedText` (string, confidence, boundingBoxForRange:) and
+  `VNRecognizedTextObservation` (`topCandidates:`), and
+  `VNImageRequestHandler` (`initWithCGImage:`/`CVPixelBuffer:`/`CIImage:`/
+  `URL:`/`Data:` + orientation variants; `performRequests:error:` resets each
+  request's `results` and invokes its completion handler).  There is no OCR
+  engine on the host, so `VNRecognizeTextRequest` completes with an empty
+  result set (no text detected) — the object/request/handler semantics are
+  real.
+- Probe (`tests/modern/ml/probe.m`): `fv=int=42 double=2.5 string=hi
+  types=1,2,3 undef=0`, `fvundef=1 type=3`, `model=loaded=1 err=1 desc=1`,
+  `pred=value=2.5 type=2` (0.5 + 2*3 - 4), `pred2=value=10.5` (missing y=0),
+  `async=2.5`, `batch=count=2 v=2.5,10.5`, `fail=model=1 err=1`,
+  `vnreq=level=0 corr=1 langs=1 rev=2`, `vn=ok=1 completed=1 results=0`,
+  `vnobs=candidates=0`.
+
 ---
 
 ## Gates and sequencing
