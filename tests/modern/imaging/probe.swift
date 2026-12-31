@@ -110,6 +110,16 @@ struct ImagingProbe {
         fimg.isTemplate = true
         let named = fimg.setName("dwtest")
         print("nsimg2=focus=\(fcg != nil) \(fcg?.width ?? 0)x\(fcg?.height ?? 0) px=\(fpx) data=\(img2 != nil) reps=\(img2?.representations.count ?? -1) best=\(bestOK) template=\(fimg.isTemplate) name=\(fimg.name() ?? "nil") set=\(named)")
+        // P2.1 CGContext extras: CMYK fill, stroke(rect,width:), drawPath(using:),
+        // shadow without color, addCurve alias, even-odd fill rule
+        let xctx = CGContext(width: 20, height: 20)
+        xctx.beginPath(); xctx.move(to: CGPoint(x: 2, y: 2)); xctx.addCurve(to: CGPoint(x: 18, y: 2), control1: CGPoint(x: 6, y: 18), control2: CGPoint(x: 14, y: 18))
+        xctx.setFillColor(cyan: 1, magenta: 0, yellow: 0, black: 0, alpha: 1); xctx.fillPath(using: .evenOdd)
+        xctx.beginPath(); xctx.addRect(CGRect(x: 0, y: 10, width: 3, height: 3)); xctx.setFillColor(red: 0, green: 1, blue: 0, alpha: 1); xctx.drawPath(using: CGPathDrawingMode(rawValue: 3)!)
+        xctx.stroke(CGRect(x: 10, y: 10, width: 6, height: 6), width: 2)
+        xctx.setShadow(offset: CGSize(width: 1, height: 1), blur: 2)
+        let xops = xctx.ops.map { $0.name }
+        print("cgextra=curve=\(xops.contains("addCurve")) cmyk=\(xops.contains("setFillColor")) fill=\(xops.filter { $0 == "fillPath" }.count) stroke=\(xops.contains("stroke")) shadow=\(xops.contains("setShadow")) rule=\(xops.contains("setFillRule"))")
         print("IMAGING_PROBE_DONE")
     }
 }

@@ -2071,3 +2071,30 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_COREIMAGE_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 CGContext：extension 零散接口（addCurve 别名 / CMYK / stroke width / drawPath / even-odd / shadow）
+
+- `swift/CoreGraphics/CoreGraphicsExtraP33.swift`（全部放 extension，**不改
+  CGContext 类体**）：`addCurve(to:control1:control2:)` → 转发
+  `addCurve(to:controlPoint1:controlPoint2:)`；`setFillColor(cyan:magenta:
+  yellow:black:alpha:)` / `setStrokeColor(cyan:…)` 按
+  `(1-c)(1-k)` 转 RGB；`stroke(_:width:)` 先 `setLineWidth` 再 `stroke`；
+  `drawPath(using:)` 按 `CGPathDrawingMode.rawValue` 0..4 分派
+  fill/EOFill/stroke/fillStroke/EOFillStroke；`fillPath(using:)` /
+  `clip(using:)` 在 evenOdd 时调 `_dwSetFillRuleEvenOdd()`；
+  `setShadow(offset:blur:)` → `setShadow(offset:blur:color:nil)`；
+  `beginTransparencyLayer(in:auxiliaryInfo:)` → `saveGState()`；
+  `draw(_:in:by:options:)` → `draw(in:)` 返回 true。
+- **关键坑**：`_dwSetFillRuleEvenOdd` 一开始加在 `CGContext` 类体里，改变了
+  Swift vtable → 预编译的 `tests/ui/app.swift.macho` 里 `translateBy` 调到了
+  `setFillRule`，`ui/run.sh`、`modern/quartzcore`、`ui/run_vector_text`、
+  `modern/coretext` 全部失败（106/111）。把方法移到 extension、直接
+  `ops.append(CGContextOp(name: "setFillRule", args: [1], label: ""))` 后恢复。
+  另外重建 CoreGraphics 后要重新同步 **所有** 依赖 dylib（CoreText/AppKit/
+  QuartzCore/SwiftUI）到 tests 各目录，否则出现 CoreText 崩溃（
+  `tests/tier2/libCoreText.dylib` 与 `swift/CoreText/` 不同步时 CTFontDrawGlyphs
+  segfault）；`tests/modern/imaging/probe.macho` 也要重编。
+- 门禁：`tests/modern/imaging` 新增 `cgextra=curve=true cmyk=true fill=2
+  stroke=true shadow=true rule=true` → `MODERN_IMAGING_PASS` 3 次；ui/run.sh、
+  ui/run_vector_text、modern/quartzcore、modern/coretext 恢复 PASS。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
