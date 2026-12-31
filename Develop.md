@@ -1400,3 +1400,41 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `tests/metal` 的 p13/p20/run/run_vk_backend 仍 PASS。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.3 Metal：`useGLBackend` — 渲染管线接入真实 GLES3
+
+- `swift/Metal/Metal.swift`：
+  - `MTLRenderPipelineDescriptor.useGLBackend: Bool = false`（默认软件渲染）。
+  - `drawPrimitives` / `drawIndexedPrimitives` 在 `useGLBackend == true` 时先调用
+    `dwGLConvertPipeline(vinfo:finfo:)`，再调用 `_dwRunGLPipeline(...)`：从
+    `MTLVertexDescriptor` + 绑定的 `vertexBuffers`/`vertexBytes` 打包交错顶点
+    数据（只保留三角形实际用到的顶点并重映射），把 `constant U& u [[buffer(n)]]`
+    的 struct 字段按 `_dwUniformLayout` 偏移展开成同名 uniform（float/vec2/
+    vec3/vec4），上传 `fragmentTextures[0]`（RGBA8），把 render pass 的
+    `clearColor` 经 `dw_gl_set_clear` 传给 GL，调用 `dwGLRender3D` 并把
+    `glReadPixels` 结果写回 render target `MTLTexture`；成功时记录
+    `recorder.glDraw(vertexCount:)`（`vkCmdDraw` with `gl-vertexCount=N`）。
+    失败（无 GL/转换不支持）时回退到软件路径。
+  - `_VKCommandRecorder.glDraw(vertexCount:)` 新增。
+- `swift/Metal/MetalGL.swift`：
+  - `dwGLConvertPipeline(vinfo:finfo:) -> (vs: String, fs: String)?`：
+    - vertex：`[[stage_in]]` 成员 → `in <type> a<idx>`（按 `stageInAttrs` 顺序）；
+      `VOut` 非 position 成员 → `out <type> v_<name>`；`constant U&` 的 struct
+      字段 → `uniform <type> <field>`；`in.<member>` → `a<idx>`，
+      `u.<field>` → `<field>`；`o.<position 字段>` → `gl_Position`，
+      `o.<member>` → `v_<member>`，`return o;` → `return`。
+    - fragment：`VOut` 非 position 成员 → `in <type> v_<name>`；uniform 字段同
+      vertex；`in.<member>` → `v_<member>`；`t.sample(s, uv)` →
+      `texture(t, uv)`；`return expr;` → `_fragColor = expr;`（输出
+      `out vec4 _fragColor`）。
+  - 新增 `_DWGLUniform.vec2`（type 5，GL `glUniform2fv`）与
+    `dw_gl_set_clear` 绑定。
+- `swift/Metal/MetalGL.c`：新增 `dw_gl_set_clear(r,g,b,a)`（`g_clear` 用于
+  `glClearColor`）、`glUniform2fv` 支持。
+- 坑：`String.range(of:)` 得到的是 `Substring`，直接 `.trimmingCharacters`
+  编译报 `subscript requires String.Index` → 先 `String(...)` 再 trim。
+- 门禁：`tests/modern/metal` 新增 `glpipeline=px=128,128,0,128 same=true
+  ops=true`（同一管线/顶点缓冲/uniform 分别走软件 MSL 与 `useGLBackend`，
+  像素完全一致；eventlog 多 2 条 `vkCreateGraphicsPipelines`/`vkCreateImage`）
+  → `MODERN_METAL_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）、tests/metal 4 项 PASS。

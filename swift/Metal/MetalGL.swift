@@ -30,6 +30,7 @@ public struct _DWGLUniform {
     public static func vec4(_ name: String, _ x: Float, _ y: Float, _ z: Float, _ w: Float) -> _DWGLUniform { return _DWGLUniform(name: name, type: 1, data: [x, y, z, w]) }
     public static func vec3(_ name: String, _ x: Float, _ y: Float, _ z: Float) -> _DWGLUniform { return _DWGLUniform(name: name, type: 2, data: [x, y, z]) }
     public static func float(_ name: String, _ v: Float) -> _DWGLUniform { return _DWGLUniform(name: name, type: 3, data: [v]) }
+    public static func vec2(_ name: String, _ x: Float, _ y: Float) -> _DWGLUniform { return _DWGLUniform(name: name, type: 5, data: [x, y]) }
 }
 
 public struct _DWGLAttrib {
@@ -53,6 +54,8 @@ public func _dwGLRendererRaw() -> UnsafePointer<CChar>?
 public func _dwGLVersionRaw() -> UnsafePointer<CChar>?
 @_silgen_name("dw_gl_last_error")
 public func _dwGLLastErrorRaw() -> UnsafePointer<CChar>?
+@_silgen_name("dw_gl_set_clear")
+public func _dwGLSetClear(_ r: Float, _ g: Float, _ b: Float, _ a: Float)
 
 /// Initialize the real GLES3 backend; returns true when Mesa/EGL is usable.
 public func dwGLInit() -> Bool { return _dwGLAvailable() != 0 }
@@ -233,4 +236,137 @@ public enum _MSLToGLSL {
             return glsl
         }
     }
+}
+
+
+// ---- MTL pipeline → real GL: MSL vertex/fragment functions → GLSL ES 3.00 ----
+
+/// Convert a Metal render pipeline's vertex/fragment MSL functions into GLSL
+/// ES 3.00 shader sources for the real GLES3 backend, then draw.  Supports:
+///   - vertex functions returning a struct (VOut with [[position]] + varyings)
+///   - `[[stage_in]]` struct input attributes (bound to `a0`, `a1`, ... in
+///     declaration order, matching the MTLVertexDescriptor attribute index)
+///   - `constant U& u [[buffer(n)]]` uniforms, bound by name from `uniformValues`
+///   - `texture2d<float> t [[texture(0)]]` + `sampler s [[sampler(0)]]`
+/// Returns nil when the MSL uses features the converter does not cover.
+public func dwGLConvertPipeline(vinfo: _DWShaderInfo, finfo: _DWShaderInfo) -> (vs: String, fs: String)? {
+    // ---- vertex ----
+    var vs = "#version 300 es\nprecision highp float;\n"
+    var vbody = vinfo.body
+    let inAttrs = vinfo.stageInAttrs
+    for (i, m) in inAttrs.enumerated() {
+        let ty = vinfo.structFields[vinfo.stageInStruct]?.first(where: { $0.name == m })?.type ?? "float4"
+        vs += "in \(_glslType(ty)) a\(i);\n"
+    }
+    let outAttrs = vinfo.outAttrs
+    let posField = vinfo.structPositionField[vinfo.outStruct] ?? "position"
+    for m in outAttrs where m != posField {
+        let ty = vinfo.structFields[vinfo.outStruct]?.first(where: { $0.name == m })?.type ?? "float4"
+        vs += "out \(_glslType(ty)) v_\(m);\n"
+    }
+    // uniform structs → GLSL uniform members (flattened by field name)
+    var declaredUniforms = Set<String>()
+    for (name, b) in vinfo.paramBindings where b.kind == "buffer" {
+        let ty = vinfo.paramTypes[name] ?? ""
+        if let fields = vinfo.structFields[ty] {
+            for f in fields where !declaredUniforms.contains(f.name) {
+                declaredUniforms.insert(f.name)
+                vs += "uniform \(_glslType(f.type)) \(f.name);\n"
+            }
+        }
+    }
+    // texture/sampler params in vertex shaders are rare; ignore.
+    for (name, b) in vinfo.paramBindings where b.kind == "stage_in" {
+        for (i, m) in inAttrs.enumerated() {
+            vbody = vbody.replacingOccurrences(of: "\(name).\(m)", with: "a\(i)")
+        }
+    }
+    for (name, b) in vinfo.paramBindings where b.kind == "buffer" {
+        let ty = vinfo.paramTypes[name] ?? ""
+        if let fields = vinfo.structFields[ty] {
+            for f in fields {
+                vbody = vbody.replacingOccurrences(of: "\(name).\(f.name)", with: f.name)
+            }
+        }
+    }
+    // returned struct variable: `VOut o; ... return o;`
+    var outVar = ""
+    if let r = vbody.range(of: "return") {
+        let tail = String(vbody[r.upperBound...]).trimmingCharacters(in: CharacterSet(charactersIn: " ;\n\t"))
+        outVar = tail
+    }
+    if !outVar.isEmpty {
+        for m in outAttrs {
+            let target = (m == posField) ? "gl_Position" : "v_\(m)"
+            vbody = vbody.replacingOccurrences(of: "\(outVar).\(m)", with: target)
+        }
+        vbody = vbody.replacingOccurrences(of: "return \(outVar)", with: "return")
+        vbody = vbody.replacingOccurrences(of: "return;", with: "")
+    }
+    vs += "void main() {\n\(vbody)\n}\n"
+
+    // ---- fragment ----
+    var fs = "#version 300 es\nprecision highp float;\n"
+    var fbody = finfo.fragBody
+    let fIn = finfo.stageInAttrs
+    for m in fIn where m != "position" {
+        let ty = finfo.structFields[finfo.stageInStruct]?.first(where: { $0.name == m })?.type ?? "float4"
+        fs += "in \(_glslType(ty)) v_\(m);\n"
+    }
+    var fUniforms = Set<String>()
+    for (name, b) in finfo.paramBindings {
+        if b.kind == "buffer" {
+            let ty = finfo.paramTypes[name] ?? ""
+            if let fields = finfo.structFields[ty] {
+                for f in fields where !fUniforms.contains(f.name) {
+                    fUniforms.insert(f.name)
+                    fs += "uniform \(_glslType(f.type)) \(f.name);\n"
+                }
+            }
+        }
+    }
+    for (name, b) in finfo.paramBindings {
+        switch b.kind {
+        case "stage_in":
+            for m in fIn where m != "position" {
+                fbody = fbody.replacingOccurrences(of: "\(name).\(m)", with: "v_\(m)")
+            }
+        case "buffer":
+            let ty = finfo.paramTypes[name] ?? ""
+            if let fields = finfo.structFields[ty] {
+                for f in fields { fbody = fbody.replacingOccurrences(of: "\(name).\(f.name)", with: f.name) }
+            }
+        case "texture":
+            fs += "uniform sampler2D \(name);\n"
+            // `t.sample(s, uv)` → `texture(t, uv)`
+            fbody = fbody.replacingOccurrences(of: "\(name).sample(", with: "texture(\(name), ")
+            fbody = fbody.replacingOccurrences(of: ", \(samplerParamName(finfo)))", with: ")")
+            fbody = fbody.replacingOccurrences(of: ",\(samplerParamName(finfo)))", with: ")")
+        default: break
+        }
+    }
+    fs += "out vec4 _fragColor;\nvoid main() {\n"
+    // rewrite `return expr;` → `_fragColor = expr;`
+    if let r = fbody.range(of: "return") {
+        let expr = String(fbody[r.upperBound...]).trimmingCharacters(in: CharacterSet(charactersIn: " ;\n\t"))
+        fbody = String(fbody[..<r.lowerBound]) + "_fragColor = \(expr);"
+    }
+    fs += "\(fbody)\n}\n"
+    return (vs, fs)
+}
+
+private func _glslType(_ t: String) -> String {
+    switch t {
+    case "float2": return "vec2"
+    case "float3": return "vec3"
+    case "float4": return "vec4"
+    case "int2": return "ivec2"
+    case "int3": return "ivec3"
+    case "int4": return "ivec4"
+    default: return t
+    }
+}
+private func samplerParamName(_ finfo: _DWShaderInfo) -> String {
+    for (name, b) in finfo.paramBindings where b.kind == "sampler" { return name }
+    return "s"
 }

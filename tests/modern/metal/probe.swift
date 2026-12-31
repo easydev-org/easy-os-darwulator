@@ -259,6 +259,29 @@ struct MetalTest {
         let swp = rts.getPixel(x: 2, y: 2)
         print("swmsl=px=\(swp.r),\(swp.g),\(swp.b),\(swp.a) uniforms=1")
 
+        // ---- P2.3: same MTL pipeline through the real GLES3 backend ----
+        // `useGLBackend` routes drawPrimitives to the EGL/GLES3 path (MSL→GLSL
+        // conversion, uniform structs, texture) and reads back into the target.
+        pds.useGLBackend = true
+        let pipeGL = try! dev.makeRenderPipelineState(descriptor: pds)
+        let rtg = dev.makeTexture(descriptor: td)!
+        let rpg = MTLRenderPassDescriptor.renderPassDescriptor()
+        rpg.colorAttachments[0].texture = rtg
+        rpg.colorAttachments[0].loadAction = .clear
+        rpg.colorAttachments[0].storeAction = .store
+        rpg.colorAttachments[0].clearColor = MTLClearColor(red: 0, green: 0, blue: 0, alpha: 1)
+        let cbg = q.makeCommandBuffer()
+        let encg = cbg.renderCommandEncoder(descriptor: rpg)
+        encg.setRenderPipelineState(pipeGL)
+        encg.setViewport(MTLViewport(originX: 0, originY: 0, width: 4, height: 4, znear: 0, zfar: 1))
+        encg.setVertexBuffer(vbufSw, offset: 0, index: 0)
+        encg.setVertexBytes(&uni, length: uni.count * 4, index: 1)
+        encg.drawPrimitives(type: .triangle, vertexStart: 0, vertexCount: 6)
+        encg.endEncoding()
+        cbg.commit()
+        let glp = rtg.getPixel(x: 2, y: 2)
+        print("glpipeline=px=\(glp.r),\(glp.g),\(glp.b),\(glp.a) same=\(glp.r == swp.r && glp.g == swp.g && glp.b == swp.b && glp.a == swp.a) ops=\(cbg.recorder.names.contains("vkCmdDraw"))")
+
         // ---- P2.3 real GLES3 backend (Mesa llvmpipe via EGL surfaceless) ----
         let glOK = dwGLInit()
         print("gl=init=\(glOK) renderer=\(dwGLRenderer().contains("llvmpipe")) version=\(dwGLVersion().contains("OpenGL ES 3"))")

@@ -26,12 +26,13 @@ scissor=255,128,64 0,0,0
 compute=[3.0, 6.0, 9.0, 12.0] dispatch=1 ops=vkCmdBindPipeline,vkCmdDispatch,vkQueueSubmit max=512
 blit=[5, 4, 3, 2, 1, 0, 11, 12] ops=vkCmdCopyBuffer,vkQueueSubmit
 swmsl=px=128,128,0,128 uniforms=1
+glpipeline=px=128,128,0,128 same=true ops=true
 gl=init=true renderer=true version=true
 gl3d=ok=true center=151,183,175,255 corner=0,0,0
 gldepth=ok=true center=0,255,0
 gltex=ok=true center=255,0,0,255
 glmtl=ok=true px=0,255,0
-eventlog=vkCreateInstance,vkCreateDevice,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateImage,vkCreateGraphicsPipelines,vkCreateCommandPool,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage
+eventlog=vkCreateInstance,vkCreateDevice,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateImage,vkCreateGraphicsPipelines,vkCreateCommandPool,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateImage,vkCreateComputePipelines,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateBuffer,vkCreateImage,vkCreateGraphicsPipelines,vkCreateBuffer,vkCreateGraphicsPipelines,vkCreateImage,vkCreateImage
 EXP
 )"
 if [ "$out" = "$want" ]; then echo "MODERN_METAL_PASS"; else echo "MODERN_METAL_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi

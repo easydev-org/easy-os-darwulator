@@ -81,6 +81,7 @@ static void (*p_glUniformMatrix4fv)(GLint, GLsizei, GLboolean, const GLfloat *);
 static void (*p_glUniform4fv)(GLint, GLsizei, const GLfloat *);
 static void (*p_glUniform3fv)(GLint, GLsizei, const GLfloat *);
 static void (*p_glUniform1fv)(GLint, GLsizei, const GLfloat *);
+static void (*p_glUniform2fv)(GLint, GLsizei, const GLfloat *);
 static void (*p_glUniform1i)(GLint, GLint);
 static void (*p_glGenFramebuffers)(GLsizei, GLuint *);
 static void (*p_glBindFramebuffer)(GLenum, GLuint);
@@ -112,6 +113,9 @@ static void (*p_glDrawArrays)(GLenum, GLint, GLsizei);
 static void (*p_glReadPixels)(GLint, GLint, GLsizei, GLsizei, GLenum, GLenum, void *);
 static void (*p_glFinish)(void);
 static void (*p_glPixelStorei)(GLenum, GLint);
+
+static float g_clear[4] = {0, 0, 0, 1};
+void dw_gl_set_clear(float r, float g, float b, float a) { g_clear[0] = r; g_clear[1] = g; g_clear[2] = b; g_clear[3] = a; }
 
 static void *gl_proc(const char *name) {
     void *p = p_getProcAddress ? p_getProcAddress(name) : NULL;
@@ -165,7 +169,7 @@ int dw_gl_init(void) {
     LOAD(glGetShaderiv); LOAD(glGetShaderInfoLog); LOAD(glDeleteShader); LOAD(glCreateProgram); LOAD(glAttachShader);
     LOAD(glLinkProgram); LOAD(glGetProgramiv); LOAD(glGetProgramInfoLog); LOAD(glDeleteProgram); LOAD(glUseProgram);
     LOAD(glGetAttribLocation); LOAD(glGetUniformLocation); LOAD(glUniformMatrix4fv); LOAD(glUniform4fv);
-    LOAD(glUniform3fv); LOAD(glUniform1fv); LOAD(glUniform1i); LOAD(glGenFramebuffers); LOAD(glBindFramebuffer);
+    LOAD(glUniform3fv); LOAD(glUniform2fv); LOAD(glUniform1fv); LOAD(glUniform1i); LOAD(glGenFramebuffers); LOAD(glBindFramebuffer);
     LOAD(glFramebufferTexture2D); LOAD(glFramebufferRenderbuffer); LOAD(glGenRenderbuffers); LOAD(glBindRenderbuffer);
     LOAD(glRenderbufferStorage); LOAD(glCheckFramebufferStatus); LOAD(glGenTextures); LOAD(glBindTexture);
     LOAD(glActiveTexture); LOAD(glTexImage2D); LOAD(glTexParameteri); LOAD(glGenVertexArrays); LOAD(glBindVertexArray);
@@ -265,7 +269,7 @@ int dw_gl_draw3d(int w, int h,
         return -6;
     }
     p_glViewport(0, 0, w, h);
-    p_glClearColor(0, 0, 0, 1);
+    p_glClearColor(g_clear[0], g_clear[1], g_clear[2], g_clear[3]);
     p_glClear(0x4000 /* GL_COLOR_BUFFER_BIT */ | (use_depth ? 0x0100 /* GL_DEPTH_BUFFER_BIT */ : 0));
     p_glUseProgram(prog);
 
@@ -296,6 +300,7 @@ int dw_gl_draw3d(int w, int h,
         case 2: p_glUniform3fv(loc, 1, uniforms[i].data); break;
         case 3: p_glUniform1fv(loc, 1, uniforms[i].data); break;
         case 4: p_glUniform1i(loc, (GLint)uniforms[i].data[0]); break;
+        case 5: p_glUniform2fv(loc, 1, uniforms[i].data); break;
         default: break;
         }
     }

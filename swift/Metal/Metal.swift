@@ -1129,6 +1129,10 @@ public final class MTLRenderPipelineDescriptor: NSObject {
     public var stencilAttachmentPixelFormat: MTLPixelFormat = .invalid
     public var sampleCount: Int = 1
     public var isAlphaToCoverageEnabled: Bool = false
+    /// P2.3: when true, draws with this pipeline execute through the real
+    /// GLES3 backend (EGL surfaceless + Mesa llvmpipe) instead of the software
+    /// rasterizer.  Default false (software rendering).
+    public var useGLBackend: Bool = false
     public override init() { super.init() }
 }
 public final class MTLRenderPipelineState: NSObject {
@@ -1224,6 +1228,9 @@ public final class _VKCommandRecorder {
     public func bindVertexBuffer(index: Int, offset: Int) { record("vkCmdBindVertexBuffers", "first=\(index)", "offset=\(offset)") }
     public func draw(vertexStart: Int, vertexCount: Int, primitive: MTLPrimitiveType) {
         record("vkCmdDraw", "first=\(vertexStart)", "count=\(vertexCount)", "primitive=\(primitive.rawValue)")
+    }
+    public func glDraw(vertexCount: Int) {
+        record("vkCmdDraw", "gl-vertexCount=\(vertexCount)")
     }
     public func drawIndexed(vertexStart: Int, vertexCount: Int, primitive: MTLPrimitiveType, indexType: Int) {
         record("vkCmdDrawIndexed", "first=\(vertexStart)", "count=\(vertexCount)", "primitive=\(primitive.rawValue)", "indexType=\(indexType)")
@@ -1587,6 +1594,17 @@ public final class MTLRenderCommandEncoder: NSObject {
         let depthCmp = depthStencil?.descriptor.depthCompareFunction ?? .always
         let depthWrite = depthStencil?.descriptor.isDepthWriteEnabled ?? false
         let cull = cullMode
+        if pipe.descriptor.useGLBackend, let vinfo = pipe.descriptor.vertexFunction?.shaderInfo, let finfo = frag,
+           let glsl = dwGLConvertPipeline(vinfo: vinfo, finfo: finfo) {
+            if _dwRunGLPipeline(self, pipe: pipe, vinfo: vinfo, finfo: finfo, glsl: glsl, target: target,
+                                tris: tris, vp: vp, scissor: scissor, vbufs: vertexBuffers, vbytes: vertexBytes,
+                                fbufs: fragmentBuffers, fbytes: fragmentBytes,
+                                textures: fragmentTextures, samplers: fragmentSamplers,
+                                depthTex: depthTex, ca: ca, vd: vertexDescriptor) {
+                recorder.glDraw(vertexCount: vertexCount)
+                return
+            }
+        }
         let vinfoOpt: _DWShaderInfo? = pipe.descriptor.vertexFunction?.shaderInfo
         let mslEligible = vinfoOpt.map { vinfo in
             vinfo.returnsStruct && !vinfo.body.isEmpty && !(frag?.fragBody.isEmpty ?? true)
@@ -1665,6 +1683,17 @@ public final class MTLRenderCommandEncoder: NSObject {
         let depthWrite = depthStencil?.descriptor.isDepthWriteEnabled ?? false
         let cull = cullMode
         let fa = strideUse / 4
+        if pipe.descriptor.useGLBackend, let vinfo = pipe.descriptor.vertexFunction?.shaderInfo, let finfo = frag,
+           let glsl = dwGLConvertPipeline(vinfo: vinfo, finfo: finfo) {
+            if _dwRunGLPipeline(self, pipe: pipe, vinfo: vinfo, finfo: finfo, glsl: glsl, target: target,
+                                tris: tris, vp: vp, scissor: scissor, vbufs: vertexBuffers, vbytes: vertexBytes,
+                                fbufs: fragmentBuffers, fbytes: fragmentBytes,
+                                textures: fragmentTextures, samplers: fragmentSamplers,
+                                depthTex: depthTex, ca: ca, vd: vertexDescriptor) {
+                recorder.glDraw(vertexCount: indexCount)
+                return
+            }
+        }
         let vinfoOpt: _DWShaderInfo? = pipe.descriptor.vertexFunction?.shaderInfo
         let mslEligible = vinfoOpt.map { vinfo in
             vinfo.returnsStruct && !vinfo.body.isEmpty && !(frag?.fragBody.isEmpty ?? true)
@@ -1983,3 +2012,134 @@ public func MTLCopyAllDevices() -> [MTLDevice] {
     return [_dwMetalDevice!]
 }
 private var _dwMetalDevice: MTLDevice? = nil
+
+// ---- P2.3: run an MTL draw through the real GLES3 backend -------------------
+func _dwRunGLPipeline(_ enc: MTLRenderCommandEncoder, pipe: MTLRenderPipelineState,
+                      vinfo: _DWShaderInfo, finfo: _DWShaderInfo, glsl: (vs: String, fs: String),
+                      target: MTLTexture, tris: [(Int, Int, Int)], vp: MTLViewport,
+                      scissor: MTLScissorRect?, vbufs: [Int: (MTLBuffer, Int)], vbytes: [Int: [Float]],
+                      fbufs: [Int: (MTLBuffer, Int)], fbytes: [Int: [Float]],
+                      textures: [Int: MTLTexture], samplers: [Int: MTLSamplerState],
+                      depthTex: MTLTexture?, ca: MTLRenderPipelineColorAttachmentDescriptor,
+                      vd: MTLVertexDescriptor?) -> Bool {
+    if !dwGLInit() { return false }
+    let w = target.width, h = target.height
+    if w <= 0 || h <= 0 { return false }
+    let stride = vd?.layouts.items.first?.stride ?? 16
+    let strideUse = stride > 0 ? stride : 16
+    let inAttrs = vinfo.stageInAttrs
+    var compCount: [Int] = []
+    for (ai, _) in inAttrs.enumerated() {
+        var c = 4
+        if let vd = vd, ai < vd.attributes.items.count {
+            switch vd.attributes.items[ai].format {
+            case .float: c = 1
+            case .float2: c = 2
+            case .float3: c = 3
+            case .float4: c = 4
+            default: c = 4
+            }
+        }
+        compCount.append(c)
+    }
+    var attribs: [_DWGLAttrib] = []
+    var off = 0
+    for c in compCount { attribs.append(_DWGLAttrib(size: c, offsetBytes: off * 4)); off += c }
+    let outStride = max(1, off)
+    var used: [Int] = []
+    var seen = Set<Int>()
+    for (a, b, c) in tris { for i in [a, b, c] where !seen.contains(i) { seen.insert(i); used.append(i) } }
+    used.sort()
+    var remap: [Int: Int] = [:]
+    for (ni, oi) in used.enumerated() { remap[oi] = ni }
+    var verts: [Float] = []
+    for oldIdx in used {
+        for (ai, _) in inAttrs.enumerated() {
+            let comps = compCount[ai]
+            var vals = [Float](repeating: 0, count: comps)
+            if let vd = vd, ai < vd.attributes.items.count {
+                let a = vd.attributes.items[ai]
+                let layout = a.bufferIndex < vd.layouts.items.count ? vd.layouts.items[a.bufferIndex] : MTLVertexBufferLayoutDescriptor()
+                let st = layout.stride > 0 ? layout.stride : strideUse
+                let byteOff = oldIdx * st + a.offset
+                if let (buf, base) = vbufs[a.bufferIndex] {
+                    let f = buf.readFloats(count: comps, at: base + byteOff)
+                    for k in 0..<min(comps, f.count) { vals[k] = f[k] }
+                } else if let bytes = vbytes[a.bufferIndex] {
+                    let fi = byteOff / 4
+                    for k in 0..<comps where fi + k < bytes.count { vals[k] = bytes[fi + k] }
+                }
+            }
+            verts.append(contentsOf: vals)
+        }
+        if outStride > off { verts.append(contentsOf: [Float](repeating: 0, count: outStride - off)) }
+    }
+    var dense: [Float] = []
+    var ntri = 0
+    for (a, b, c) in tris {
+        guard let ra = remap[a], let rb = remap[b], let rc = remap[c] else { continue }
+        for i in [ra, rb, rc] { dense.append(contentsOf: verts[(i * outStride)..<((i + 1) * outStride)]) }
+        ntri += 1
+    }
+    let nverts = ntri * 3
+    if nverts == 0 { return false }
+
+    var uniforms: [_DWGLUniform] = []
+    var added = Set<String>()
+    func addStruct(_ name: String, _ binding: _DWParamBinding, _ bufs: [Int: (MTLBuffer, Int)], _ bytes: [Int: [Float]]) {
+        let ty = vinfo.paramTypes[name] ?? finfo.paramTypes[name] ?? ""
+        let fields = vinfo.structFields[ty] ?? finfo.structFields[ty] ?? []
+        guard !fields.isEmpty else { return }
+        let offs = _dwUniformLayout(fields)
+        var data: [Float] = []
+        if let (buf, base) = bufs[binding.index] {
+            data = buf.readFloats(count: (buf.length - base) / 4, at: base)
+        } else if let b = bytes[binding.index] {
+            data = b
+        }
+        for f in fields where !added.contains(f.name) {
+            added.insert(f.name)
+            let fo = (offs[f.name] ?? 0) / 4
+            let cnt: Int
+            let type: Int
+            switch f.type {
+            case "float2": cnt = 2; type = 5
+            case "float3": cnt = 3; type = 2
+            case "float4": cnt = 4; type = 1
+            default: cnt = 1; type = 3
+            }
+            var vals: [Float] = []
+            for k in 0..<cnt { vals.append(fo + k < data.count ? data[fo + k] : 0) }
+            uniforms.append(_DWGLUniform(name: f.name, type: type, data: vals))
+        }
+    }
+    for (name, b) in vinfo.paramBindings where b.kind == "buffer" { addStruct(name, b, vbufs, vbytes) }
+    for (name, b) in finfo.paramBindings where b.kind == "buffer" { addStruct(name, b, fbufs, fbytes) }
+
+    var texPixels: [UInt8]? = nil
+    var texW = 0, texH = 0
+    if let tb = finfo.paramBindings.values.first(where: { $0.kind == "texture" }), let t = textures[tb.index] {
+        texW = t.width; texH = t.height
+        var px = [UInt8](repeating: 0, count: texW * texH * 4)
+        for y in 0..<texH { for x in 0..<texW {
+            let p = t.getPixel(x: x, y: y)
+            let i = (y * texW + x) * 4
+            px[i] = p.r; px[i+1] = p.g; px[i+2] = p.b; px[i+3] = p.a
+        } }
+        texPixels = px
+    }
+    let cc = enc.descriptor.colorAttachments[0].clearColor
+    _dwGLSetClear(Float(cc.red), Float(cc.green), Float(cc.blue), Float(cc.alpha))
+    let r = dwGLRender3D(width: w, height: h, vertexShader: glsl.vs, fragmentShader: glsl.fs,
+                         vertices: dense, nverts: nverts, strideFloats: outStride,
+                         attribs: attribs, uniforms: uniforms,
+                         texture: texPixels, texW: texW, texH: texH, useDepth: depthTex != nil)
+    if !r.ok { return false }
+    for y in 0..<h { for x in 0..<w {
+        let i = (y * w + x) * 4
+        if i + 3 < r.pixels.count {
+            target.setPixel(x: x, y: y, r: r.pixels[i], g: r.pixels[i+1], b: r.pixels[i+2], a: r.pixels[i+3])
+        }
+    } }
+    return true
+}

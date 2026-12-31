@@ -485,13 +485,31 @@ dispatch, MSL→SPIR-V minimal, `CALayer` masks/transforms, `CVDisplayLink`.
   per-vertex colour), `gldepth=ok=true center=0,255,0` (near quad wins over
   far quad), `gltex=ok=true center=255,0,0,255`, `glmtl=ok=true
   px=0,255,0` (render into an MTLTexture).
+- **GL backend wired into the Metal command path (`useGLBackend`)**: setting
+  `MTLRenderPipelineDescriptor.useGLBackend = true` makes
+  `MTLRenderCommandEncoder.drawPrimitives` / `drawIndexedPrimitives` run through
+  the real GLES3 backend: `dwGLConvertPipeline(vinfo:finfo:)` turns the MSL
+  vertex/fragment functions into GLSL ES 3.00 (`[[stage_in]]` struct members →
+  `a0`, `a1`, …; `constant U& u` struct fields → same-named uniforms;
+  `o.pos` → `gl_Position`, `o.<varying>` → `v_<varying>`; fragment `return e` →
+  `_fragColor = e`; `t.sample(s, uv)` → `texture(t, uv)`), `_dwRunGLPipeline`
+  packs the vertex data from the vertex descriptor + bound buffers/bytes, maps
+  uniform struct fields (4/8/16-byte aligned), uploads an optional texture and
+  the render pass clear colour, calls `dwGLRender3D` and writes the readback
+  pixels into the render-target `MTLTexture`; the command recorder logs
+  `vkCmdDraw` with `gl-vertexCount=…`.  Default `useGLBackend = false` keeps
+  the software rasterizer (2D path).  Probe: `glpipeline=px=128,128,0,128
+  same=true ops=true` — identical to the software MSL render of the same
+  pipeline.
 - Gotchas: EGL attribute arrays must end with `EGL_NONE` (0x3038) or
   `eglCreateContext` returns `EGL_BAD_ATTRIBUTE`; uniform `[[buffer(0)]]` and
   vertex buffer index 0 collide in the software path (`setVertexBytes(0)`
   overwrites the vertex buffer) — use buffer 1 for uniforms; Swift
   `String.trimmingCharacters(in:)` trims the *set* of characters from both
   ends but is unreliable for some inputs here — use a manual trim helper in
-  the MSL parser.
+  the MSL parser.  In `dwGLConvertPipeline`, `String` slices from
+  `range(of:)` are `Substring` — wrap in `String(...)` before
+  `trimmingCharacters`.
 
 ---
 
@@ -974,7 +992,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 5 | P1.3 input/IME/hotkeys | P0 | `tests/modern/input` | DONE slice (`tests/modern/input`, global hotkeys via CGEventTap) |
 | 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART (CG raster/CTFont/CGFont/ImageIO PNG/JPEG/BMP/GIF/WebP/HEIC, PDF 1.4 write+read — gates `modern/imaging`, `modern/coretext`, `modern/pdf`) |
 | 7 | P2.2 SwiftUI depth | P1.0 | `tests/ui` + `swiftui_vm` | PART (`modern/swiftui`: help/accessibilityElement/popoverCore/containerRelativeFrame(length:)/contentTransition/geometryGroup/overlay(ShapeStyle); remaining style/Animation surface) |
-| 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART (`modern/metal`: MSL interpreter for vertex-struct shaders (varyings/uniforms/textures/if/discard), real GLES3 3D backend via EGL surfaceless + Mesa llvmpipe (MVP matrix, depth test, texture sampling, FBO readback into MTLTexture), MTLDevice/MTLBuffer/MTLTexture/pipelines/compute/blit, Vulkan command recorder; CVDisplayLink, CGContext CTM, CALayer transform/mask/hitTest — `modern/corevideo`, `modern/quartzcore`; real-GPU Vulkan render still software/llvmpipe) |
+| 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART (`modern/metal`: MSL interpreter for vertex-struct shaders (varyings/uniforms/textures/if/discard), real GLES3 3D backend via EGL surfaceless + Mesa llvmpipe (MVP matrix, depth test, texture sampling, FBO readback into MTLTexture), `useGLBackend` pipelines routed through GLES3 from the Metal command path (MSL→GLSL conversion, uniform/texture mapping, readback; identical to software), MTLDevice/MTLBuffer/MTLTexture/pipelines/compute/blit, Vulkan command recorder; CVDisplayLink, CGContext CTM, CALayer transform/mask/hitTest — `modern/corevideo`, `modern/quartzcore`; real-GPU Vulkan render still software/llvmpipe) |
 | 9 | P3.1 net/TLS/XPC | P0 | `tests/modern/net` | PART (`modern/net`: CFHTTPMessage + HTTPS with DW_TLS_CAINFO + hostname verify; `modern/xpc`: NSXPCConnection/Listener/Interface; `modern/crypto`: OpenSSL SecTrust chain) |
 | 10 | P3.2 threads/dispatch/async | P0 | `tests/modern/async` | PART (`modern/async`: GCD/async/await behaviour) |
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
