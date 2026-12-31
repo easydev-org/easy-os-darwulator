@@ -119,6 +119,8 @@ static void (*p_glDrawElements)(GLenum, GLsizei, GLenum, const void *);
 static void (*p_glDrawArraysInstanced)(GLenum, GLint, GLsizei, GLsizei);
 static void (*p_glDrawElementsInstanced)(GLenum, GLsizei, GLenum, const void *, GLsizei);
 static void (*p_glGenerateMipmap)(GLenum);
+static void (*p_glDrawBuffers)(GLsizei, const GLenum *);
+static void (*p_glReadBuffer)(GLenum);
 static void (*p_glBlendFuncSeparate)(GLenum, GLenum, GLenum, GLenum);
 static void (*p_glBlendEquationSeparate)(GLenum, GLenum);
 static void (*p_glBlendColor)(GLfloat, GLfloat, GLfloat, GLfloat);
@@ -192,7 +194,7 @@ int dw_gl_init(void) {
     LOAD(glGenBuffers); LOAD(glBindBuffer); LOAD(glBufferData); LOAD(glEnableVertexAttribArray); LOAD(glVertexAttribPointer);
     LOAD(glViewport); LOAD(glClearColor); LOAD(glClear); LOAD(glEnable); LOAD(glDisable); LOAD(glDepthFunc);
     LOAD(glDrawArrays); LOAD(glReadPixels); LOAD(glFinish); LOAD(glPixelStorei);
-    LOAD(glDrawElements); LOAD(glDrawArraysInstanced); LOAD(glDrawElementsInstanced); LOAD(glGenerateMipmap);
+    LOAD(glDrawElements); LOAD(glDrawArraysInstanced); LOAD(glDrawElementsInstanced); LOAD(glGenerateMipmap); LOAD(glDrawBuffers); LOAD(glReadBuffer);
     LOAD(glBlendFuncSeparate); LOAD(glBlendEquationSeparate); LOAD(glBlendColor); LOAD(glCullFace); LOAD(glFrontFace); LOAD(glDispatchCompute); LOAD(glBindBufferBase); LOAD(glMemoryBarrier); LOAD(glMapBufferRange); LOAD(glUnmapBuffer);
 
     const char *r = (const char *)p_glGetString(0x1F01 /* GL_RENDERER */);
@@ -663,4 +665,100 @@ int dw_gl_compute(const char *glsl, int nbufs, const int *buf_nfloats,
     p_glDeleteProgram(prog);
     (void)lx; (void)ly; (void)lz;
     return err == 0 ? 0 : -6;
+}
+
+
+/* ---- real GLES3 multiple render targets (MRT) -----------------------------
+ * `fs` is a GLSL ES 3.00 fragment shader with `layout(location = i) out vec4`
+ * for i = 0..ntargets-1.  Each target gets its own RGBA8 FBO texture, all
+ * attached to one FBO with glDrawBuffers; after the draw every attachment is
+ * read back into out_rgba[i] (w*h*4 bytes, top-left origin).
+ * Returns 0 on success. */
+int dw_gl_draw3d_mrt(int w, int h,
+                     const char *vs, const char *fs,
+                     const float *verts, int nverts, int stride_floats,
+                     const DWGLAttrib *attribs, int nattribs,
+                     const DWGLUniform *uniforms, int nuniforms,
+                     int ntargets, unsigned char **out_rgba) {
+    if (!dw_gl_init()) return -1;
+    if (w <= 0 || h <= 0 || !vs || !fs || !verts || !out_rgba || ntargets < 1 || ntargets > 4) return -2;
+    GLuint vsh = compile_shader(0x8B31, vs);
+    if (!vsh) return -3;
+    GLuint fsh = compile_shader(0x8B30, fs);
+    if (!fsh) { p_glDeleteShader(vsh); return -4; }
+    GLuint prog = p_glCreateProgram();
+    p_glAttachShader(prog, vsh); p_glAttachShader(prog, fsh);
+    p_glLinkProgram(prog);
+    GLint linked = 0;
+    p_glGetProgramiv(prog, 0x8B82, &linked);
+    p_glDeleteShader(vsh); p_glDeleteShader(fsh);
+    if (!linked) {
+        char log[512] = {0};
+        p_glGetProgramInfoLog(prog, sizeof log - 1, NULL, log);
+        snprintf(g_last_error, sizeof g_last_error, "mrt link failed: %s", log);
+        p_glDeleteProgram(prog);
+        return -5;
+    }
+    GLuint tex[4] = {0}, fbo = 0;
+    GLenum bufs[4] = {0x8CE0, 0x8CE1, 0x8CE2, 0x8CE3}; /* GL_COLOR_ATTACHMENT0..3 */
+    p_glGenFramebuffers(1, &fbo);
+    p_glBindFramebuffer(0x8D40, fbo);
+    for (int i = 0; i < ntargets; i++) {
+        p_glGenTextures(1, &tex[i]);
+        p_glBindTexture(0x0DE1, tex[i]);
+        p_glTexImage2D(0x0DE1, 0, 0x8058, w, h, 0, 0x1908, 0x1401, NULL);
+        p_glTexParameteri(0x0DE1, 0x2801, 0x2600);
+        p_glTexParameteri(0x0DE1, 0x2800, 0x2600);
+        p_glFramebufferTexture2D(0x8D40, bufs[i], 0x0DE1, tex[i], 0);
+    }
+    p_glDrawBuffers(ntargets, bufs);
+    GLenum st = p_glCheckFramebufferStatus(0x8D40);
+    if (st != 0x8CD5) { snprintf(g_last_error, sizeof g_last_error, "mrt fbo incomplete 0x%x", st); return -6; }
+    p_glViewport(0, 0, w, h);
+    p_glClearColor(0, 0, 0, 1);
+    p_glClear(0x4000);
+    p_glUseProgram(prog);
+    GLuint vao = 0, vbo = 0;
+    p_glGenVertexArrays(1, &vao);
+    p_glBindVertexArray(vao);
+    p_glGenBuffers(1, &vbo);
+    p_glBindBuffer(0x8892, vbo);
+    p_glBufferData(0x8892, (GLsizeiptr)((size_t)nverts * (size_t)stride_floats * sizeof(float)), verts, 0x88E4);
+    for (int i = 0; i < nattribs; i++) {
+        char nm[32]; snprintf(nm, sizeof nm, "a%d", i);
+        GLint loc = p_glGetAttribLocation(prog, nm);
+        if (loc < 0) continue;
+        p_glEnableVertexAttribArray((GLuint)loc);
+        p_glVertexAttribPointer((GLuint)loc, attribs[i].size, 0x1406, 0, stride_floats * (int)sizeof(float), (const void *)(size_t)attribs[i].offset_bytes);
+    }
+    for (int i = 0; i < nuniforms; i++) {
+        GLint loc = p_glGetUniformLocation(prog, uniforms[i].name);
+        if (loc < 0) continue;
+        switch (uniforms[i].type) {
+        case 0: p_glUniformMatrix4fv(loc, 1, 0, uniforms[i].data); break;
+        case 1: p_glUniform4fv(loc, 1, uniforms[i].data); break;
+        case 2: p_glUniform3fv(loc, 1, uniforms[i].data); break;
+        case 3: p_glUniform1fv(loc, 1, uniforms[i].data); break;
+        case 4: p_glUniform1i(loc, (GLint)uniforms[i].data[0]); break;
+        case 5: p_glUniform2fv(loc, 1, uniforms[i].data); break;
+        default: break;
+        }
+    }
+    p_glDrawArrays(0x0004, 0, nverts);
+    p_glFinish();
+    GLenum err = p_glGetError();
+    if (err != 0) snprintf(g_last_error, sizeof g_last_error, "mrt GL error 0x%x", err);
+    unsigned char *tmp = (unsigned char *)malloc((size_t)w * (size_t)h * 4);
+    for (int i = 0; i < ntargets; i++) {
+        p_glReadBuffer(bufs[i]);
+        p_glPixelStorei(0x0D05, 1);
+        p_glReadPixels(0, 0, w, h, 0x1908, 0x1401, tmp);
+        for (int y = 0; y < h; y++)
+            memcpy(out_rgba[i] + (size_t)y * w * 4, tmp + (size_t)(h - 1 - y) * w * 4, (size_t)w * 4);
+    }
+    free(tmp);
+    p_glUseProgram(0);
+    p_glBindVertexArray(0);
+    p_glDeleteProgram(prog);
+    return err == 0 ? 0 : -7;
 }

@@ -1711,3 +1711,24 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_IMAGING_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.3 Metal：GL 多渲染目标（MRT）
+
+- `swift/Metal/MetalGL.c`：新增 GL 入口 `glDrawBuffers`、`glReadBuffer`；
+  `dw_gl_draw3d_mrt(w, h, vs, fs, verts, nverts, stride_floats, attribs,
+  nattribs, uniforms, nuniforms, ntargets, out_rgba)`：片元着色器用
+  `layout(location = i) out vec4`；FBO 挂 `n targets`（1..4）个 RGBA8 纹理
+  （`GL_COLOR_ATTACHMENT0..3`）+ `glDrawBuffers(ntargets, bufs)`；draw 后
+  每个附件 `glReadBuffer(bufs[i])` + `glReadPixels` 回读并翻转行序到
+  `out_rgba[i]`。
+- `swift/Metal/MetalGL.swift`：`dwGLRender3DMRT(width:height:vertexShader:
+  fragmentShader:vertices:nverts:strideFloats:attribs:uniforms:targets:) ->
+  [_DWGLResult]`：所有输出放在一个扁平 `[UInt8]` 里按 `i * w*h*4` 切片，
+  指针表 `outPtrs` 用 `withUnsafeMutableBufferPointer` 传给 C
+  （**坑**：多数组嵌套 `withUnsafeMutableBufferPointer` 会触发 Swift
+  exclusive-access 冲突 → “Fatal access conflict detected”；且 silgen 的
+  `outRGBA` 参数类型是 `UnsafeMutablePointer<UnsafeMutablePointer<UInt8>?>`，
+  `withUnsafeBufferPointer` 给的是 `UnsafePointer`，编译报 cannot convert）。
+- 门禁：`tests/modern/metal` 新增 `glmrt=count=2 ok=true t0=255,0,0
+  t1=0,255,0` → `MODERN_METAL_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

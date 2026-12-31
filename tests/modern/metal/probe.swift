@@ -655,6 +655,28 @@ struct MetalTest {
             let pDp = rtDp.getPixel(x: 4, y: 4)
             print("gldepthmulti=px=\(pDp.r),\(pDp.g),\(pDp.b)")
 
+            // ---- GL MRT: 2 colour attachments via layout(location = 0/1) ----
+            let vsMrt = """
+            #version 300 es
+            in vec3 a0;
+            out vec3 vp;
+            void main() { gl_Position = vec4(a0, 1.0); vp = a0; }
+            """
+            let fsMrt = """
+            #version 300 es
+            precision highp float;
+            in vec3 vp;
+            layout(location = 0) out vec4 o0;
+            layout(location = 1) out vec4 o1;
+            void main() { o0 = vec4(1.0, 0.0, 0.0, 1.0); o1 = vec4(0.0, 1.0, 0.0, 1.0); }
+            """
+            let mrtV: [Float] = [-1,-1,0, 1,-1,0, 1,1,0, -1,-1,0, 1,1,0, -1,1,0]
+            let mrtR = dwGLRender3DMRT(width: 8, height: 8, vertexShader: vsMrt, fragmentShader: fsMrt,
+                                        vertices: mrtV, nverts: 6, strideFloats: 3,
+                                        attribs: [_DWGLAttrib(size: 3, offsetBytes: 0)], targets: 2)
+            let mi = (4 * 8 + 4) * 4
+            print("glmrt=count=\(mrtR.count) ok=\(mrtR.allSatisfy { $0.ok }) t0=\(mrtR[0].pixels[mi]),\(mrtR[0].pixels[mi+1]),\(mrtR[0].pixels[mi+2]) t1=\(mrtR[1].pixels[mi]),\(mrtR[1].pixels[mi+1]),\(mrtR[1].pixels[mi+2])")
+
             // MTLTexture convenience: render GL into a Metal texture and read back
             let td8 = MTLTextureDescriptor.texture2DDescriptor(pixelFormat: .rgba8Unorm, width: 8, height: 8, mipmapped: false)
             td8.usage = [.shaderRead, .renderTarget]

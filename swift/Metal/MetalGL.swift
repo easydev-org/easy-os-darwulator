@@ -684,3 +684,85 @@ public func dwGLSamplerFromMTL(_ d: MTLSamplerDescriptor?) -> _DWGLSampler {
     return _DWGLSampler(minFilter: filt(d.minFilter), magFilter: filt(d.magFilter),
                         wrapS: wrap(d.sAddressMode), wrapT: wrap(d.tAddressMode), mip: mip)
 }
+
+
+// ---- real GLES3 multiple render targets (MRT) ------------------------------
+
+@_silgen_name("dw_gl_draw3d_mrt")
+private func _dwGLDraw3DMrt(_ w: Int32, _ h: Int32,
+                            _ vs: UnsafePointer<CChar>?, _ fs: UnsafePointer<CChar>?,
+                            _ verts: UnsafePointer<Float>?, _ nverts: Int32, _ strideFloats: Int32,
+                            _ attribs: UnsafePointer<_CDWGLAttrib>?, _ nattribs: Int32,
+                            _ uniforms: UnsafePointer<_CDWGLUniform>?, _ nuniforms: Int32,
+                            _ ntargets: Int32, _ outRGBA: UnsafeMutablePointer<UnsafeMutablePointer<UInt8>?>?) -> Int32
+
+/// Draw one triangle batch into N colour attachments (MRT) through real
+/// GLES3: the fragment shader writes `layout(location = i) out vec4` for each
+/// target; returns one RGBA8 image per target (top-left origin).
+public func dwGLRender3DMRT(width: Int, height: Int,
+                            vertexShader vs: String, fragmentShader fs: String,
+                            vertices: [Float], nverts: Int, strideFloats: Int,
+                            attribs: [_DWGLAttrib], uniforms: [_DWGLUniform] = [],
+                            targets: Int) -> [_DWGLResult] {
+    if !dwGLInit() || targets < 1 || targets > 4 { return [] }
+    let plane = width * height * 4
+    var flat = [UInt8](repeating: 0, count: plane * targets)
+    let ca: [_CDWGLAttrib] = attribs.map { _CDWGLAttrib(size: Int32($0.size), offsetBytes: Int32($0.offsetBytes)) }
+    final class NameBox { var ptrs: [UnsafeMutablePointer<CChar>] = []; deinit { for p in ptrs { p.deallocate() } } }
+    let nameBox = NameBox()
+    for u in uniforms {
+        let n = u.name.utf8CString
+        let p = UnsafeMutablePointer<CChar>.allocate(capacity: n.count)
+        for (i, b) in n.enumerated() { p[i] = CChar(b) }
+        nameBox.ptrs.append(p)
+    }
+    let names = nameBox.ptrs
+    final class DataBox { var arrays: [[Float]]; init(_ a: [[Float]]) { arrays = a } }
+    let box = DataBox(uniforms.map { u in
+        var d = u.data
+        if d.count < 16 { d += [Float](repeating: 0, count: 16 - d.count) }
+        return d
+    })
+    var cUniforms: [_CDWGLUniform] = []
+    for (i, u) in uniforms.enumerated() {
+        cUniforms.append(_CDWGLUniform(name: UnsafePointer(names[i]), type: Int32(u.type), data: nil))
+    }
+    func run(_ idx: Int, _ ptrs: inout [UnsafePointer<Float>?], _ vsp: UnsafePointer<CChar>?, _ fsp: UnsafePointer<CChar>?, _ vbase: UnsafePointer<Float>?) -> Int32 {
+        if idx == box.arrays.count {
+            for i in 0..<cUniforms.count { cUniforms[i].data = ptrs[i] }
+            return ca.withUnsafeBufferPointer { cap in
+                cUniforms.withUnsafeBufferPointer { cup in
+                    flat.withUnsafeMutableBufferPointer { fp in
+                        let base = fp.baseAddress
+                        var outPtrs: [UnsafeMutablePointer<UInt8>?] = []
+                        for i in 0..<targets { outPtrs.append(base?.advanced(by: i * plane)) }
+                        return outPtrs.withUnsafeMutableBufferPointer { op in
+                            _dwGLDraw3DMrt(Int32(width), Int32(height), vsp, fsp, vbase, Int32(nverts), Int32(strideFloats),
+                                           cap.isEmpty ? nil : cap.baseAddress, Int32(ca.count),
+                                           cup.isEmpty ? nil : cup.baseAddress, Int32(cUniforms.count),
+                                           Int32(targets), op.baseAddress)
+                        }
+                    }
+                }
+            }
+        }
+        return box.arrays[idx].withUnsafeBufferPointer { bp in
+            ptrs[idx] = bp.baseAddress
+            return run(idx + 1, &ptrs, vsp, fsp, vbase)
+        }
+    }
+    let rc: Int32 = vs.withCString { vsp in
+        fs.withCString { fsp in
+            vertices.withUnsafeBufferPointer { vp in
+                var ptrs = [UnsafePointer<Float>?](repeating: nil, count: box.arrays.count)
+                return run(0, &ptrs, vsp, fsp, vp.baseAddress)
+            }
+        }
+    }
+    var outs: [_DWGLResult] = []
+    for i in 0..<targets {
+        let px = Array(flat[(i * plane)..<((i + 1) * plane)])
+        outs.append(_DWGLResult(ok: rc == 0, pixels: px, error: rc == 0 ? "" : dwGLLastError()))
+    }
+    return outs
+}
