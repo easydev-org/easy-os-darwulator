@@ -1562,3 +1562,36 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   （eventlog 再 +13）→ `MODERN_METAL_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）、tests/metal 4 项 PASS。
+### P3.6 CoreML：多层 MLP / 分类器模型（mlp / classifier）
+
+- `swift/CoreML/CoreMLImpl.m`：
+  - `MLSpec` 增加 `layers[4]`（`MLLayer{in_dim,out_dim,w[out][in],b[out],act}`，
+    act 0 none / 1 relu / 2 sigmoid / 3 tanh）、`in_names[16]`/`ninputs`、
+    `classes[8]`/`nclasses`；`ml_forward()` 逐层 `b + W·x` + 激活。
+  - `ml_parse_spec` 解析 `"inputs":["x","y"]`、`"classes":["cat","dog"]` 与
+    `"layers":[{"weights":[[..],[..]],"bias":[..],"activation":"relu"},…]`；
+    若 `nlayers>0` 且 type 为 linear → mlp；`nlayers>0 && nclasses>0` →
+    classifier。**坑**：字符串数组解析里 `ml_parse_string(q, …)` 之后
+    `q` 还停在开引号，`strchr(q + 1, ',')` 会找到内容里的逗号/引号 →
+    改为手动跳到闭引号后再找 `,` 或 `]`（否则 inputs 会多出垃圾项、mlp 变成
+    线性模型输出）。
+  - `MLFeatureDescription` 增加 `setName:`/`setType:`（_name/_type），
+    `MLModelDescription` 增加 `setInputDescriptionsByName:`/
+    `setOutputDescriptionsByName:`/`setPredictedFeatureName:`/
+    `setPredictedProbabilitiesName:`；`modelWithContentsOfURL:` 时按模型类型
+    填 `inputDescriptionsByName`（inputs / linear 的权重名 / mlp 的 x0..xN）与
+    `outputDescriptionsByName`（classifier: classLabel+classProbability，否则
+    output 名）。
+  - `MLFeatureValue.featureValueWithDictionary:` + `dictionaryValue`
+    （classifier 的 classProbability）。
+  - `predictionFromFeatures:` 对 `nlayers>0` 走 `ml_forward`；classifier
+    argmax → `classLabel`（string）+ `classProbability`（各类分数 dict）；
+    mlp → 标量输出。
+- 新模型文件：`tests/modern/ml/mlp.json`（两层：relu(1,1;1,-1) 再 (2,3)+bias1）、
+  `tests/modern/ml/classifier.json`（两类单位矩阵）。
+- 门禁：`tests/modern/ml/run.sh` 传 `DW_ML_DIR="$HERE"`，新增
+  `mlp=loaded=1 err=1 score=11.00 descIn=2 descOut=1`、
+  `classifier=loaded=1 label=dog probCount=2 predName=classLabel` →
+  `MODERN_ML_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

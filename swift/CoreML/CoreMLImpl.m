@@ -15,6 +15,7 @@
 #include <string.h>
 #include <stdio.h>
 #include <ctype.h>
+#include <math.h>
 
 @interface NSString (DWML)
 - (const char *)UTF8String;
@@ -52,7 +53,7 @@
 @end
 
 // ---- MLFeatureValue -------------------------------------------------------
-typedef struct { MLFeatureType type; int isUndef; long long i64; double dbl; id obj; id str; } MLFVRec;
+typedef struct { MLFeatureType type; int isUndef; long long i64; double dbl; id obj; id str; id dict; } MLFVRec;
 static MLFVRec gFV[512]; static int gFVN;
 static MLFVRec *fvrec(id o) {
     for (int i = 0; i < gFVN; i++) if ((id)gFV[i].obj == o) return &gFV[i];
@@ -69,7 +70,7 @@ static MLFVRec *fvrec(id o) {
 - (double)doubleValue { return fvrec(self)->dbl; }
 - (NSString *)stringValue { MLFVRec *r = fvrec(self); return (r->type == MLFeatureTypeString) ? (NSString *)r->str : nil; }
 - (MLMultiArray *)multiArrayValue { return nil; }
-- (NSDictionary *)dictionaryValue { return [NSDictionary dictionary]; }
+- (NSDictionary *)dictionaryValue { MLFVRec *r = fvrec(self); return (r->type == MLFeatureTypeDictionary && r->dict) ? (NSDictionary *)r->dict : [NSDictionary dictionary]; }
 - (id)imageBufferValue { return nil; }
 
 + (instancetype)featureValueWithInt64:(int64_t)value {
@@ -83,6 +84,10 @@ static MLFVRec *fvrec(id o) {
 + (instancetype)featureValueWithString:(NSString *)value {
     MLFeatureValue *v = [[self alloc] init]; MLFVRec *r = fvrec(v);
     r->type = MLFeatureTypeString; r->isUndef = 0; r->str = value; return v;
+}
++ (instancetype)featureValueWithDictionary:(NSDictionary<id, NSNumber *> *)value {
+    MLFeatureValue *v = [[self alloc] init]; MLFVRec *r = fvrec(v);
+    r->type = MLFeatureTypeDictionary; r->isUndef = 0; r->dict = value; return v;
 }
 + (instancetype)featureValueWithMultiArray:(MLMultiArray *)value {
     MLFeatureValue *v = [[self alloc] init]; MLFVRec *r = fvrec(v);
@@ -159,7 +164,9 @@ static MLComputeUnits gCfgUnits[256]; static int gCfgN = 0; static id gCfgObj[25
 
 // ---- MLFeatureDescription / MLModelDescription ----------------------------
 @implementation MLFeatureDescription
-- (instancetype)init { self = [super init]; if (self) _name = nil; return self; }
+- (instancetype)init { self = [super init]; if (self) { _name = nil; _type = MLFeatureTypeInvalid; } return self; }
+- (void)setName:(NSString *)n { _name = n; }
+- (void)setType:(MLFeatureType)t { _type = t; }
 @end
 
 @implementation MLModelDescription
@@ -174,17 +181,39 @@ static MLComputeUnits gCfgUnits[256]; static int gCfgN = 0; static id gCfgObj[25
     }
     return self;
 }
+- (void)setInputDescriptionsByName:(NSDictionary *)d { _inputDescriptionsByName = d; }
+- (void)setOutputDescriptionsByName:(NSDictionary *)d { _outputDescriptionsByName = d; }
+- (void)setPredictedFeatureName:(NSString *)n { _predictedFeatureName = n; }
+- (void)setPredictedProbabilitiesName:(NSString *)n { _predictedProbabilitiesName = n; }
 @end
 
 // ---- model file parsing ---------------------------------------------------
+#define ML_MAX_LAYERS 4
+#define ML_MAX_UNITS 8
+#define ML_MAX_INPUTS 16
 typedef struct {
-    char type[32];           // "linear" or "constant"
+    int in_dim, out_dim;
+    double w[ML_MAX_UNITS][ML_MAX_INPUTS];   // w[out][in]
+    double b[ML_MAX_UNITS];
+    int act;                                  // 0 none, 1 relu, 2 sigmoid, 3 tanh
+} MLLayer;
+
+typedef struct {
+    char type[32];           // "linear", "constant", "mlp", "classifier"
     int hasBias; double bias;
     int hasConst; double constant;
     char output[64];
     char wnames[16][64];
     double wvals[16];
     int nweights;
+    // multi-layer models (mlp / classifier)
+    MLLayer layers[ML_MAX_LAYERS];
+    int nlayers;
+    int in_dim;
+    char in_names[ML_MAX_INPUTS][64];
+    int ninputs;
+    char classes[ML_MAX_UNITS][64];
+    int nclasses;
 } MLSpec;
 
 static const char *ml_skip_ws(const char *p) { while (*p && isspace((unsigned char)*p)) p++; return p; }
@@ -253,7 +282,170 @@ static int ml_parse_spec(NSString *text, MLSpec *s) {
             }
         }
     }
+    // "inputs": ["x", "y"] — input feature names in order
+    {
+        const char *ik = ml_find_key(p, "inputs");
+        if (ik) {
+            const char *b = strchr(ik, '[');
+            if (b) {
+                const char *q = b + 1;
+                while (*q && *q != ']' && s->ninputs < ML_MAX_INPUTS) {
+                    q = ml_skip_ws(q);
+                    if (*q == ',') { q++; continue; }
+                    if (*q == '"') {
+                        char nm[64];
+                        if (!ml_parse_string(q, nm, sizeof nm)) break;
+                        snprintf(s->in_names[s->ninputs++], 64, "%s", nm);
+                        q++;
+                        while (*q && *q != '"') q++;
+                        if (*q == '"') q++;
+                        q = ml_skip_ws(q);
+                        if (*q == ',') { q++; continue; }
+                        if (*q == ']') break;
+                    } else break;
+                }
+            }
+        }
+    }
+    // "layers": [ {"weights": [[...],[...]], "bias": [...], "activation": "relu"}, ... ]
+    {
+        const char *lk = ml_find_key(p, "layers");
+        if (lk) {
+            const char *lb = strchr(lk, '[');
+            if (lb) {
+                const char *q = lb + 1;
+                while (*q && s->nlayers < ML_MAX_LAYERS) {
+                    q = ml_skip_ws(q);
+                    if (*q == ']') break;
+                    if (*q == ',') { q++; continue; }
+                    if (*q != '{') break;
+                    const char *le = strchr(q, '}');
+                    if (!le) break;
+                    MLLayer *L = &s->layers[s->nlayers];
+                    memset(L, 0, sizeof *L);
+                    // weights: [[..],[..]]
+                    const char *wk = ml_find_key(q, "weights");
+                    if (wk && wk < le) {
+                        const char *wb = strchr(wk, '[');
+                        if (wb && wb < le) {
+                            const char *r = wb + 1;
+                            int out = 0;
+                            while (*r && r <= le && out < ML_MAX_UNITS) {
+                                r = ml_skip_ws(r);
+                                if (*r == ']') break;
+                                if (*r == ',') { r++; continue; }
+                                if (*r == '[') {
+                                    r++;
+                                    int in = 0;
+                                    while (*r && r <= le && in < ML_MAX_INPUTS) {
+                                        r = ml_skip_ws(r);
+                                        if (*r == ']') { r++; break; }
+                                        if (*r == ',') { r++; continue; }
+                                        double v = 0;
+                                        if (!ml_parse_number(r, &v)) break;
+                                        L->w[out][in++] = v;
+                                        r = strchr(r, ',');
+                                        if (!r) break;
+                                        r++;
+                                    }
+                                    if (in > L->in_dim) L->in_dim = in;
+                                    out++;
+                                } else break;
+                            }
+                            L->out_dim = out;
+                        }
+                    }
+                    // bias: [..]
+                    const char *bk2 = ml_find_key(q, "bias");
+                    if (bk2 && bk2 < le) {
+                        const char *bb = strchr(bk2, '[');
+                        if (bb && bb < le) {
+                            const char *r = bb + 1;
+                            int k = 0;
+                            while (*r && r <= le && k < ML_MAX_UNITS) {
+                                r = ml_skip_ws(r);
+                                if (*r == ']') break;
+                                if (*r == ',') { r++; continue; }
+                                double v = 0;
+                                if (!ml_parse_number(r, &v)) break;
+                                L->b[k++] = v;
+                                r = strchr(r, ',');
+                                if (!r) break;
+                                r++;
+                            }
+                        }
+                    }
+                    // activation
+                    const char *ak = ml_find_key(q, "activation");
+                    if (ak && ak < le) {
+                        const char *c = strchr(ak, ':');
+                        if (c && c < le) {
+                            char an[32];
+                            if (ml_parse_string(c + 1, an, sizeof an)) {
+                                if (strcmp(an, "relu") == 0) L->act = 1;
+                                else if (strcmp(an, "sigmoid") == 0) L->act = 2;
+                                else if (strcmp(an, "tanh") == 0) L->act = 3;
+                            }
+                        }
+                    }
+                    if (L->out_dim > 0) s->nlayers++;
+                    q = le + 1;
+                }
+            }
+        }
+    }
+    // "classes": ["cat", "dog"]
+    {
+        const char *ck2 = ml_find_key(p, "classes");
+        if (ck2) {
+            const char *b = strchr(ck2, '[');
+            if (b) {
+                const char *q = b + 1;
+                while (*q && *q != ']' && s->nclasses < ML_MAX_UNITS) {
+                    q = ml_skip_ws(q);
+                    if (*q == ',') { q++; continue; }
+                    if (*q == '"') {
+                        char nm[64];
+                        if (!ml_parse_string(q, nm, sizeof nm)) break;
+                        snprintf(s->classes[s->nclasses++], 64, "%s", nm);
+                        q++;
+                        while (*q && *q != '"') q++;
+                        if (*q == '"') q++;
+                        q = ml_skip_ws(q);
+                        if (*q == ',') { q++; continue; }
+                        if (*q == ']') break;
+                    } else break;
+                }
+            }
+        }
+    }
+    if (s->nlayers > 0 && strcmp(s->type, "linear") == 0) snprintf(s->type, sizeof s->type, "%s", "mlp");
+    if (s->nlayers > 0 && s->nclasses > 0) snprintf(s->type, sizeof s->type, "%s", "classifier");
     return 1;
+}
+
+// Forward pass through the MLP layers; returns the number of outputs.
+static int ml_forward(const MLSpec *spec, const double *in, int nin, double *out, int cap) {
+    double cur[ML_MAX_UNITS];
+    int n = nin < ML_MAX_UNITS ? nin : ML_MAX_UNITS;
+    for (int i = 0; i < n; i++) cur[i] = i < nin ? in[i] : 0;
+    for (int l = 0; l < spec->nlayers; l++) {
+        const MLLayer *L = &spec->layers[l];
+        double next[ML_MAX_UNITS];
+        for (int o = 0; o < L->out_dim; o++) {
+            double v = L->b[o];
+            for (int i = 0; i < L->in_dim; i++) v += L->w[o][i] * (i < n ? cur[i] : 0);
+            if (L->act == 1) { if (v < 0) v = 0; }
+            else if (L->act == 2) { v = 1.0 / (1.0 + exp(-v)); }
+            else if (L->act == 3) { double e = exp(2 * v); v = (e - 1) / (e + 1); }
+            next[o] = v;
+        }
+        n = L->out_dim;
+        for (int i = 0; i < n; i++) cur[i] = next[i];
+    }
+    int m = n < cap ? n : cap;
+    for (int i = 0; i < m; i++) out[i] = cur[i];
+    return m;
 }
 
 // ---- MLModel --------------------------------------------------------------
@@ -288,6 +480,53 @@ static NSError *ml_error(NSString *msg) {
     r->spec = spec;
     r->cfg = configuration ?: [[MLModelConfiguration alloc] init];
     r->desc = [[MLModelDescription alloc] init];
+    // Fill model description: input/output feature descriptions.
+    NSMutableDictionary *ins = [NSMutableDictionary dictionary];
+    NSMutableDictionary *outs = [NSMutableDictionary dictionary];
+    if (spec.ninputs > 0) {
+        for (int i = 0; i < spec.ninputs; i++) {
+            MLFeatureDescription *fd = [[MLFeatureDescription alloc] init];
+            NSString *nm = [NSString stringWithUTF8String:spec.in_names[i]];
+            [fd setName:nm];
+            [fd setType:MLFeatureTypeDouble];
+            [ins setObject:fd forKey:nm];
+        }
+    } else if (strcmp(spec.type, "linear") == 0) {
+        for (int i = 0; i < spec.nweights; i++) {
+            MLFeatureDescription *fd = [[MLFeatureDescription alloc] init];
+            NSString *nm = [NSString stringWithUTF8String:spec.wnames[i]];
+            [fd setName:nm];
+            [fd setType:MLFeatureTypeDouble];
+            [ins setObject:fd forKey:nm];
+        }
+    } else if (strcmp(spec.type, "mlp") == 0 && spec.nlayers > 0) {
+        for (int i = 0; i < spec.layers[0].in_dim; i++) {
+            char buf[32]; snprintf(buf, sizeof buf, "x%d", i);
+            MLFeatureDescription *fd = [[MLFeatureDescription alloc] init];
+            NSString *nm = [NSString stringWithUTF8String:buf];
+            [fd setName:nm];
+            [fd setType:MLFeatureTypeDouble];
+            [ins setObject:fd forKey:nm];
+        }
+    }
+    if (strcmp(spec.type, "classifier") == 0) {
+        MLFeatureDescription *ld = [[MLFeatureDescription alloc] init];
+        [ld setName:@"classLabel"]; [ld setType:MLFeatureTypeString];
+        [outs setObject:ld forKey:@"classLabel"];
+        MLFeatureDescription *pd = [[MLFeatureDescription alloc] init];
+        [pd setName:@"classProbability"]; [pd setType:MLFeatureTypeDictionary];
+        [outs setObject:pd forKey:@"classProbability"];
+        [r->desc setPredictedFeatureName:@"classLabel"];
+        [r->desc setPredictedProbabilitiesName:@"classProbability"];
+    } else {
+        MLFeatureDescription *od = [[MLFeatureDescription alloc] init];
+        NSString *on = [NSString stringWithUTF8String:spec.output];
+        [od setName:on];
+        [od setType:MLFeatureTypeDouble];
+        [outs setObject:od forKey:on];
+    }
+    [r->desc setInputDescriptionsByName:ins];
+    [r->desc setOutputDescriptionsByName:outs];
     return m;
 }
 + (void)loadContentsOfURL:(NSURL *)url configuration:(MLModelConfiguration *)configuration completionHandler:(void (^)(MLModel *, NSError *))handler {
@@ -308,6 +547,55 @@ static NSError *ml_error(NSString *msg) {
     NSString *outName = [NSString stringWithUTF8String:rec->spec.output];
     if (strcmp(rec->spec.type, "constant") == 0) {
         [out setObject:[MLFeatureValue featureValueWithDouble:(rec->spec.hasConst ? rec->spec.constant : 0.0)] forKey:outName];
+        MLDictionaryFeatureProvider *p = [[MLDictionaryFeatureProvider alloc] initWithDictionary:out error:nil];
+        return p;
+    }
+    if (rec->spec.nlayers > 0) {
+        // gather inputs in declared order (inputs[] names, else x0..xN)
+        double in[ML_MAX_INPUTS];
+        int nin = 0;
+        if (rec->spec.ninputs > 0) {
+            for (int i = 0; i < rec->spec.ninputs; i++) {
+                NSString *k = [NSString stringWithUTF8String:rec->spec.in_names[i]];
+                MLFeatureValue *fv = [(id)input featureValueForName:k];
+                double x = 0;
+                if (fv) {
+                    if ([fv type] == MLFeatureTypeDouble) x = [fv doubleValue];
+                    else if ([fv type] == MLFeatureTypeInt64) x = (double)[fv int64Value];
+                }
+                in[nin++] = x;
+            }
+        } else {
+            int dim = rec->spec.layers[0].in_dim;
+            for (int i = 0; i < dim && i < ML_MAX_INPUTS; i++) {
+                char buf[32]; snprintf(buf, sizeof buf, "x%d", i);
+                NSString *k = [NSString stringWithUTF8String:buf];
+                MLFeatureValue *fv = [(id)input featureValueForName:k];
+                double x = 0;
+                if (fv) {
+                    if ([fv type] == MLFeatureTypeDouble) x = [fv doubleValue];
+                    else if ([fv type] == MLFeatureTypeInt64) x = (double)[fv int64Value];
+                }
+                in[nin++] = x;
+            }
+        }
+        double res[ML_MAX_UNITS];
+        int n = ml_forward(&rec->spec, in, nin, res, ML_MAX_UNITS);
+        if (rec->spec.nclasses > 0) {
+            // classifier: argmax over classes
+            int best = 0;
+            for (int i = 1; i < n && i < rec->spec.nclasses; i++) if (res[i] > res[best]) best = i;
+            NSString *label = [NSString stringWithUTF8String:rec->spec.classes[best < rec->spec.nclasses ? best : 0]];
+            [out setObject:[MLFeatureValue featureValueWithString:label] forKey:@"classLabel"];
+            NSMutableDictionary *probs = [NSMutableDictionary dictionary];
+            for (int i = 0; i < n && i < rec->spec.nclasses; i++) {
+                NSString *cn = [NSString stringWithUTF8String:rec->spec.classes[i]];
+                [probs setObject:[MLFeatureValue featureValueWithDouble:res[i]] forKey:cn];
+            }
+            [out setObject:[MLFeatureValue featureValueWithDictionary:probs] forKey:@"classProbability"];
+        } else {
+            [out setObject:[MLFeatureValue featureValueWithDouble:res[0]] forKey:outName];
+        }
         MLDictionaryFeatureProvider *p = [[MLDictionaryFeatureProvider alloc] initWithDictionary:out error:nil];
         return p;
     }

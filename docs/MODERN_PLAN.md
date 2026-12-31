@@ -969,6 +969,20 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
     `face_req=rev=3 res=0 done=1 ok=1`, `barcode_req=res=0 done=1 supported=18
     set=1`, `face_obs=roll=0.1 yaw=-0.2 pitch=0.05 lm=1`,
     `barcode_obs=payload=1 desc=1 data=1`.
+- **CoreML multi-layer / classifier models (done, P3.6 slice)**: the JSON
+  model format now also accepts
+  `{"type":"mlp","inputs":["x","y"],"layers":[{"weights":[[..],[..]],"bias":[..],"activation":"relu"},…],"output":"score"}`
+  and `{"type":"classifier","inputs":[…],"classes":["cat","dog"],"layers":[…]}`
+  (`CoreMLImpl.m`: `MLSpec.layers[4]` / `in_names` / `classes`, `ml_forward`
+  with relu/sigmoid/tanh activations, `inputs`/`classes` string-array parsing,
+  `MLModelDescription` filled with input/output `MLFeatureDescription`s,
+  `predictedFeatureName`/`predictedProbabilitiesName` for classifiers,
+  `MLFeatureValue.featureValueWithDictionary:` + `dictionaryValue`).
+  `predictionFromFeatures:` returns `classLabel` (string) + `classProbability`
+  (dictionary of per-class scores) for classifiers, or the scalar output for
+  MLPs.  Probe: `mlp=loaded=1 err=1 score=11.00 descIn=2 descOut=1` (relu(2+3,
+  2-3)=5,-1 → 2*5 + 3*0 + 1 = 11), `classifier=loaded=1 label=dog probCount=2
+  predName=classLabel` (x=0.2, y=0.9 → dog).
 - **CoreImage pixel pipeline (done, P3.6 slice)**: new gate
   `tests/modern/coreimage/run.sh` → `MODERN_COREIMAGE_PASS` (run_all 110):
   `swift/CoreImage/CoreImageImpl.m` (new; linked with `CoreImageShim.o
@@ -1059,7 +1073,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
 | 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART (`modern/fs`, `modern/sys`: FSEvents, session trash/xattr, search paths, NSUserDefaults, .strings) |
 | 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART (`modern/sys`: app container, launchd/plist, localization) |
-| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer, AVAssetExportSession, WKWebView DOM+JS + navigation history/delegate/user scripts/messages, MLModel JSON prediction, Vision request/handler/observation objects, CoreImage pixel filters; remaining: CoreML/Vision native detectors, WebKit layout/rendering, real media codecs) |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer, AVAssetExportSession, WKWebView DOM+JS + navigation history/delegate/user scripts/messages, MLModel JSON linear/MLP/classifier prediction + modelDescription, Vision request/handler/observation objects, CoreImage pixel filters; remaining: CoreML/Vision native detectors, WebKit layout/rendering, real media codecs) |
 
 **Global acceptance for every stream**
 1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate

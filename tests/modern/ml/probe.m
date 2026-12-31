@@ -114,6 +114,30 @@ int main(void) {
                [[fo roll] doubleValue], [[fo yaw] doubleValue], [[fo pitch] doubleValue], [fo landmarks] == nil ? 1 : 0);
         VNBarcodeObservation *bo = [[VNBarcodeObservation alloc] init];
         printf("barcode_obs=payload=%d desc=%d data=%d\n", [bo payloadStringValue] == nil ? 1 : 0, [bo barcodeDescriptor] == nil ? 1 : 0, [bo payloadData] == nil ? 1 : 0);
+        // ---- P3.6 CoreML deeper: multi-layer MLP + classifier + modelDescription ----
+        const char *mlDir = getenv("DW_ML_DIR");
+        if (!mlDir) mlDir = "tests/modern/ml";
+        char mlpPath[1024], clsPath[1024];
+        snprintf(mlpPath, sizeof mlpPath, "%s/mlp.json", mlDir);
+        snprintf(clsPath, sizeof clsPath, "%s/classifier.json", mlDir);
+        NSError *err2 = nil;
+        MLModel *mlp = [MLModel modelWithContentsOfURL:[NSURL fileURLWithPath:[NSString stringWithUTF8String:mlpPath]] error:&err2];
+        MLDictionaryFeatureProvider *inMLP = [[MLDictionaryFeatureProvider alloc] initWithDictionary:@{@"x": [MLFeatureValue featureValueWithDouble:2.0], @"y": [MLFeatureValue featureValueWithDouble:3.0]} error:nil];
+        id<MLFeatureProvider> outMLP = [mlp predictionFromFeatures:inMLP error:&err2];
+        MLFeatureValue *sc = [outMLP featureValueForName:@"score"];
+        printf("mlp=loaded=%d err=%d score=%.2f descIn=%d descOut=%d\n", mlp != nil, err2 == nil ? 1 : 0,
+               sc ? [sc doubleValue] : -999.0,
+               (int)[[[mlp modelDescription] inputDescriptionsByName] count],
+               (int)[[[mlp modelDescription] outputDescriptionsByName] count]);
+        MLModel *cls = [MLModel modelWithContentsOfURL:[NSURL fileURLWithPath:[NSString stringWithUTF8String:clsPath]] error:&err2];
+        MLDictionaryFeatureProvider *in3 = [[MLDictionaryFeatureProvider alloc] initWithDictionary:@{@"x": [MLFeatureValue featureValueWithDouble:0.2], @"y": [MLFeatureValue featureValueWithDouble:0.9]} error:nil];
+        id<MLFeatureProvider> out3 = [cls predictionFromFeatures:in3 error:&err2];
+        MLFeatureValue *lab = [out3 featureValueForName:@"classLabel"];
+        MLFeatureValue *prob = [out3 featureValueForName:@"classProbability"];
+        printf("classifier=loaded=%d label=%s probCount=%d predName=%s\n", cls != nil,
+               lab && [lab stringValue] ? [[lab stringValue] UTF8String] : "(null)",
+               prob ? (int)[[prob dictionaryValue] count] : -1,
+               [[[cls modelDescription] predictedFeatureName] UTF8String] ?: "(null)");
         printf("ML_PROBE_DONE\n");
     }
     return 0;

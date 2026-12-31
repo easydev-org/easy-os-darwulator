@@ -8,7 +8,7 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
-out="$(TZ=UTC DW_ML_MODEL="$HERE/model.json" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+out="$(TZ=UTC DW_ML_MODEL="$HERE/model.json" DW_ML_DIR="$HERE" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
 fv=int=42 double=2.5 string=hi types=1,2,3 undef=0
@@ -26,6 +26,8 @@ face_req=rev=3 res=0 done=1 ok=1
 barcode_req=res=0 done=1 supported=18 set=1
 face_obs=roll=0.1 yaw=-0.2 pitch=0.05 lm=1
 barcode_obs=payload=1 desc=1 data=1
+mlp=loaded=1 err=1 score=11.00 descIn=2 descOut=1
+classifier=loaded=1 label=dog probCount=2 predName=classLabel
 ML_PROBE_DONE
 EXP
 )"
