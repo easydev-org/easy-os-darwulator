@@ -24,3 +24,16 @@ PDF_PROBE_DONE
 EXP
 )"
 if [ "$out" = "$want" ]; then echo "MODERN_PDF_PASS"; else echo "MODERN_PDF_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi
+
+# P2.1 PDF rendering: CGContextDrawPDFPage replays the page content stream into
+# a raster context (red fill 10,10 30x20 + blue 2px stroke 60,40 20x20).
+dout="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/drawprobe.macho" 2>/dev/null)"
+printf '%s\n' "$dout"
+dwant="$(cat <<'EXP'
+ctx=true
+pages=1
+red=255,0,0 outside=0,0,0 stroke=0,0,255 ops=5
+DRAW_PROBE_DONE
+EXP
+)"
+if [ "$dout" = "$dwant" ]; then echo "MODERN_PDF_DRAW_PASS"; else echo "MODERN_PDF_DRAW_FAIL"; diff <(printf '%s\n' "$dwant") <(printf '%s\n' "$dout") || true; exit 1; fi

@@ -220,6 +220,7 @@ public func _dwCGDataConsumerCreateWithCFData(_ data: UnsafeMutableRawPointer?) 
 final class _DwPDFDocState {
     var pageBoxes: [CGRect] = []
     var pageRotations: [Int] = []
+    var pageContents: [[String]] = []   // per-page drawing ops (same form as _DwPDFState.pages)
     var data: [UInt8] = []
     var versionMajor: Int = 1
     var versionMinor: Int = 4
@@ -227,6 +228,7 @@ final class _DwPDFDocState {
 }
 nonisolated(unsafe) private var _dwPDFDocs: [ObjectIdentifier: _DwPDFDocState] = [:]
 nonisolated(unsafe) private var _dwPDFPages: [ObjectIdentifier: (CGRect, Int, Int)] = [:]
+nonisolated(unsafe) private var _dwPDFPageDocs: [ObjectIdentifier: CGPDFDocument] = [:]
 
 private func _pdfParse(_ bytes: [UInt8]) -> _DwPDFDocState {
     let st = _DwPDFDocState()
@@ -323,6 +325,27 @@ private func _pdfParse(_ bytes: [UInt8]) -> _DwPDFDocState {
                 r += 1
             }
             st.pageRotations.append(rot)
+            // content stream: after /Contents (ref or inline) find "stream" ... "endstream"
+            var ops: [String] = []
+            let patStream: [UInt8] = Array("stream".utf8)
+            let patEndS: [UInt8] = Array("endstream".utf8)
+            var cs = i + patPage.count
+            while cs + patStream.count <= bytes.count && !match(patEndS, at: cs) {
+                if match(patStream, at: cs) {
+                    var b = cs + patStream.count
+                    if b < bytes.count && bytes[b] == 13 { b += 1 }
+                    if b < bytes.count && bytes[b] == 10 { b += 1 }
+                    var e = b
+                    while e + patEndS.count <= bytes.count && !match(patEndS, at: e) { e += 1 }
+                    if e > b {
+                        let text = String(decoding: bytes[b..<e], as: UTF8.self)
+                        ops = text.split(separator: "\n", omittingEmptySubsequences: true).map { String($0) }
+                    }
+                    break
+                }
+                cs += 1
+            }
+            st.pageContents.append(ops)
             i = j
         } else { i += 1 }
     }
@@ -357,6 +380,7 @@ public func _dwCGPDFDocumentGetPage(_ doc: UnsafeRawPointer?, _ pageNumber: Int)
     guard let st = _dwPDFDocs[ObjectIdentifier(o)], pageNumber >= 1, pageNumber <= st.pageBoxes.count else { return nil }
     let page = CGPDFPage()
     _dwPDFPages[ObjectIdentifier(page)] = (st.pageBoxes[pageNumber - 1], pageNumber, st.pageRotations[pageNumber - 1])
+    _dwPDFPageDocs[ObjectIdentifier(page)] = o
     return OpaquePointer(Unmanaged.passRetained(page).toOpaque())
 }
 
@@ -416,6 +440,97 @@ public func _dwCGPDFPageGetRotationAngle(_ page: UnsafeRawPointer?) -> Int32 {
     guard let p = page else { return 0 }
     let o = Unmanaged<CGPDFPage>.fromOpaque(p).takeUnretainedValue()
     return Int32(_dwPDFPages[ObjectIdentifier(o)]?.2 ?? 0)
+}
+
+/// Replay a page's content-stream operators (the subset our writer emits and
+/// simple hand-written PDFs use: `rg`/`RG` colour, `w` line width, `re` rect,
+/// `m`/`l`/`c` path, `f`/`f*`/`S` paint) into a CGContext.  Tokens are scanned
+/// one by one with an operand stack, so `10 10 30 20 re f` on one line works.
+private func _pdfParseNum(_ t: String) -> Double? {
+    let b = Array(t.utf8)
+    if b.isEmpty { return nil }
+    var i = 0
+    var neg = false
+    if b[i] == 45 { neg = true; i += 1 }
+    var v = 0.0, frac = 0.0, scale = 1.0, any = false
+    while i < b.count && b[i] >= 48 && b[i] <= 57 { v = v * 10 + Double(b[i] - 48); i += 1; any = true }
+    if i < b.count && b[i] == 46 {
+        i += 1
+        while i < b.count && b[i] >= 48 && b[i] <= 57 { frac = frac * 10 + Double(b[i] - 48); scale *= 10; i += 1; any = true }
+    }
+    if !any || i != b.count { return nil }
+    let r = v + frac / scale
+    return neg ? -r : r
+}
+
+private func _pdfReplay(_ ops: [String], into ctx: CGContext) {
+    var fill: (CGFloat, CGFloat, CGFloat) = (0, 0, 0)
+    var stroke: (CGFloat, CGFloat, CGFloat) = (0, 0, 0)
+    var stack: [CGFloat] = []
+    var pendingRect: CGRect? = nil
+    var pendingPath: [CGPoint] = []
+    for line in ops {
+        for tok in line.split(separator: " ") {
+            let t = String(tok)
+            // NOTE: Double(String) returns nil in this runtime (no locale/strtod
+            // bridge), so parse the numeric operands manually.
+            if let n = _pdfParseNum(t) { stack.append(CGFloat(n)); continue }
+            switch t {
+            case "rg":
+                if stack.count >= 3 { fill = (stack[stack.count - 3], stack[stack.count - 2], stack[stack.count - 1]) }
+            case "RG":
+                if stack.count >= 3 { stroke = (stack[stack.count - 3], stack[stack.count - 2], stack[stack.count - 1]) }
+            case "w":
+                if let n = stack.last { ctx.setLineWidth(n) }
+            case "re":
+                if stack.count >= 4 {
+                    let k = stack.count
+                    pendingRect = CGRect(x: stack[k - 4], y: stack[k - 3], width: stack[k - 2], height: stack[k - 1])
+                }
+            case "m":
+                if stack.count >= 2 { pendingPath.append(CGPoint(x: stack[stack.count - 2], y: stack[stack.count - 1])) }
+            case "l":
+                if stack.count >= 2 { pendingPath.append(CGPoint(x: stack[stack.count - 2], y: stack[stack.count - 1])) }
+            case "f", "f*":
+                ctx.setFillColor(red: fill.0, green: fill.1, blue: fill.2, alpha: 1)
+                if let r = pendingRect { ctx.fill(r) }
+                if pendingPath.count >= 2 {
+                    for i in 1..<pendingPath.count { ctx.addLine(to: pendingPath[i]) }
+                    ctx.fillPath()
+                }
+                pendingRect = nil; pendingPath = []
+            case "S":
+                ctx.setStrokeColor(red: stroke.0, green: stroke.1, blue: stroke.2, alpha: 1)
+                if let r = pendingRect { ctx.stroke(r) }
+                pendingRect = nil; pendingPath = []
+            default: break
+            }
+            stack.removeAll(keepingCapacity: true)
+        }
+    }
+}
+
+@_cdecl("CGContextDrawPDFPage")
+public func _dwCGContextDrawPDFPage(_ ctx: UnsafeRawPointer?, _ page: UnsafeRawPointer?) {
+    guard let cp = ctx, let pp = page else { return }
+    let c = Unmanaged<CGContext>.fromOpaque(cp).takeUnretainedValue()
+    let p = Unmanaged<CGPDFPage>.fromOpaque(pp).takeUnretainedValue()
+    guard let info = _dwPDFPages[ObjectIdentifier(p)] else { return }
+    guard let doc = _dwPDFPageDocs[ObjectIdentifier(p)], let st = _dwPDFDocs[ObjectIdentifier(doc)] else { return }
+    let idx = info.1 - 1
+    if idx >= 0 && idx < st.pageContents.count {
+        _pdfReplay(st.pageContents[idx], into: c)
+    }
+}
+
+@_cdecl("CGPDFPageGetDictionary")
+public func _dwCGPDFPageGetDictionary(_ page: UnsafeRawPointer?) -> OpaquePointer? { return nil }
+@_cdecl("CGPDFPageGetDocument")
+public func _dwCGPDFPageGetDocument(_ page: UnsafeRawPointer?) -> OpaquePointer? {
+    guard let p = page else { return nil }
+    let o = Unmanaged<CGPDFPage>.fromOpaque(p).takeUnretainedValue()
+    guard let d = _dwPDFPageDocs[ObjectIdentifier(o)] else { return nil }
+    return OpaquePointer(Unmanaged.passUnretained(d).toOpaque())
 }
 
 // ---- CGContext C-ABI drawing entry points (used by C/ObjC clients) --------

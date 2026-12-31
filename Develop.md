@@ -1889,3 +1889,27 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `nsimg=tiff=true rt=1 4x4` → 两门禁各 3 次 PASS。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 PDF：CGContextDrawPDFPage（内容流回放）
+
+- `swift/CoreGraphics/CoreGraphicsPDF.swift`：
+  - `_DwPDFDocState.pageContents: [[String]]`；`_pdfParse` 在每页对象里找
+    `stream ... endstream` 文本，按行存成 ops（与写入器 `_pdfSerializeOps`
+    的输出格式一致）；`_dwPDFPageDocs` 记录 page→doc。
+  - `_pdfReplay(ops, into: CGContext)`：逐 token 扫描、操作数栈，支持
+    `rg`/`RG`/`w`/`re`/`m`/`l`/`f`/`f*`/`S`（fill → `ctx.fill(rect)`，
+    stroke → `ctx.stroke(rect)`）。
+  - 导出 `CGContextDrawPDFPage(ctx, page)`、`CGPDFPageGetDocument`、
+    `CGPDFPageGetDictionary`（nil）。
+  - **坑**：这个运行时里 `Double("10")` 返回 nil（没有 locale/strtod 桥），
+    最初 `_pdfReplay` 用 `Double(t)` 解析操作数全部失败，目标 context 只记下
+    `setFillColor`/`setStrokeColor` 两个 op；改为手写 `_pdfParseNum`（符号 +
+    整数 + 小数，逐字节）。
+- 门禁：`tests/modern/pdf/drawprobe.swift`（新建，run.sh 追加 `dout`/`dwant`
+  检查）→ `MODERN_PDF_DRAW_PASS`：写一个 100×80 的 PDF（红填充 10,10 30×20、
+  蓝色 2px 描边 60,40 20×20），`CGPDFDocumentCreateWithURL` 读回后用
+  `CGContextDrawPDFPage` 回放到 100×80 光栅上下文，检查像素：
+  `ctx=true`、`pages=1`、`red=255,0,0 outside=0,0,0 stroke=0,0,255 ops=5`、
+  `DRAW_PROBE_DONE`（`CGContext._rasterBuffer()` 行 0 在顶部，红块 y=10..29、
+  蓝框 y=40..59，因此采样点取 (25,20) 与 (60,50)）。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
