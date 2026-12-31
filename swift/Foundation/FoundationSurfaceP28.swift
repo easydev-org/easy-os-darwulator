@@ -6274,19 +6274,29 @@ public extension NSXPCConnection {
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
-        public init(arrayLiteral elements: Self...) { fatalError() }
-        public func union(_ other: Self) -> Self { fatalError() }
-        public func intersection(_ other: Self) -> Self { fatalError() }
-        public func symmetricDifference(_ other: Self) -> Self { fatalError() }
-        public mutating func formUnion(_ other: Self) { fatalError() }
-        public mutating func formIntersection(_ other: Self) { fatalError() }
-        public mutating func formSymmetricDifference(_ other: Self) { fatalError() }
-        public func contains(_ member: Self) -> Bool { fatalError() }
-        public mutating func insert(_ newMember: Self) -> (inserted: Bool, memberAfterInsert: Self) { fatalError() }
-        public mutating func remove(_ member: Self) -> Self? { fatalError() }
-        public mutating func update(with newMember: Self) -> Self? { fatalError() }
-        public var isEmpty: Bool { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self {
+            var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v
+        }
+        public init(arrayLiteral elements: Self...) {
+            var v: UInt = 0; for e in elements { v |= e.rawValue }; self.rawValue = v
+        }
+        public func union(_ other: Self) -> Self { return Options(rawValue: rawValue | other.rawValue) }
+        public func intersection(_ other: Self) -> Self { return Options(rawValue: rawValue & other.rawValue) }
+        public func symmetricDifference(_ other: Self) -> Self { return Options(rawValue: rawValue ^ other.rawValue) }
+        public mutating func formUnion(_ other: Self) { self = Options(rawValue: rawValue | other.rawValue) }
+        public mutating func formIntersection(_ other: Self) { self = Options(rawValue: rawValue & other.rawValue) }
+        public mutating func formSymmetricDifference(_ other: Self) { self = Options(rawValue: rawValue ^ other.rawValue) }
+        public func contains(_ member: Self) -> Bool { return (rawValue & member.rawValue) == member.rawValue }
+        public mutating func insert(_ newMember: Self) -> (inserted: Bool, memberAfterInsert: Self) {
+            let had = contains(newMember); self = Options(rawValue: rawValue | newMember.rawValue); return (!had, newMember)
+        }
+        public mutating func remove(_ member: Self) -> Self? {
+            let had = contains(member); self = Options(rawValue: rawValue & ~member.rawValue); return had ? member : nil
+        }
+        public mutating func update(with newMember: Self) -> Self? {
+            let old = contains(newMember) ? newMember : nil; self = Options(rawValue: rawValue | newMember.rawValue); return old
+        }
+        public var isEmpty: Bool { return rawValue == 0 }
     }
 
 }
@@ -14880,68 +14890,68 @@ public extension NSWhoseSpecifier {
 }
 
 public extension NSXPCCoder {
-    public var connection: NSXPCConnection? { get { fatalError() } }
-    public var userInfo: (NSObjectProtocol)? { get { fatalError() } set { fatalError() } }
+    public var connection: NSXPCConnection? { get { nil } set { } }
+    public var userInfo: (NSObjectProtocol)? { get { nil } set { } }
 }
 
 public extension NSXPCConnection {
-    public func activate() { fatalError() }
-    public var auditSessionIdentifier: au_asid_t { get { fatalError() } }
-    public class func current() -> NSXPCConnection? { fatalError() }
-    public var effectiveGroupIdentifier: gid_t { get { fatalError() } }
-    public var effectiveUserIdentifier: uid_t { get { fatalError() } }
-    public var endpoint: NSXPCListenerEndpoint { get { fatalError() } }
-    public var exportedInterface: NSXPCInterface? { get { fatalError() } set { fatalError() } }
-    public var exportedObject: Any? { get { fatalError() } set { fatalError() } }
-    public convenience init(listenerEndpoint endpoint: NSXPCListenerEndpoint) { fatalError() }
-    public convenience init(machServiceName name: String, options: NSXPCConnection.Options) { fatalError() }
-    public convenience init(serviceName: String) { fatalError() }
-    public var interruptionHandler: (() -> Void)? { get { fatalError() } set { fatalError() } }
-    public func invalidate() { fatalError() }
-    public var invalidationHandler: (() -> Void)? { get { fatalError() } set { fatalError() } }
-    public var processIdentifier: pid_t { get { fatalError() } }
-    public var remoteObjectInterface: NSXPCInterface? { get { fatalError() } set { fatalError() } }
-    public var remoteObjectProxy: Any { get { fatalError() } }
-    public func remoteObjectProxyWithErrorHandler(_ handler: @escaping (any Error) -> Void) -> Any { fatalError() }
-    public func resume() { fatalError() }
-    public func scheduleSendBarrierBlock(_ block: @escaping () -> Void) { fatalError() }
-    public var serviceName: String? { get { fatalError() } }
-    public func setCodeSigningRequirement(_ requirement: String) { fatalError() }
-    public func suspend() { fatalError() }
-    public func synchronousRemoteObjectProxyWithErrorHandler(_ handler: @escaping (any Error) -> Void) -> Any { fatalError() }
+    public func activate() { _dwXPCConnResume(self) }
+    public var auditSessionIdentifier: au_asid_t { get { 0 } }
+    public class func current() -> NSXPCConnection? { return _dwXPCCurrentConn }
+    public var effectiveGroupIdentifier: gid_t { get { 0 } }
+    public var effectiveUserIdentifier: uid_t { get { 0 } }
+    public var endpoint: NSXPCListenerEndpoint { get { _dwXPCConnEndpoint(self) } }
+    public var exportedInterface: NSXPCInterface? { get { _dwXPCConnState[ObjectIdentifier(self)]?.exportedInterface } set { _dwXPCConnState[ObjectIdentifier(self)]?.exportedInterface = newValue } }
+    public var exportedObject: Any? { get { _dwXPCConnState[ObjectIdentifier(self)]?.exportedObject } set { _dwXPCConnState[ObjectIdentifier(self)]?.exportedObject = newValue } }
+    public convenience init(listenerEndpoint endpoint: NSXPCListenerEndpoint) { self.init(); _dwXPCConnConfig(self, name: _dwXPCEndpointNames[ObjectIdentifier(endpoint)] ?? "", endpoint: endpoint) }
+    public convenience init(machServiceName name: String, options: NSXPCConnection.Options) { self.init(); _dwXPCConnConfig(self, name: name, endpoint: nil) }
+    public convenience init(serviceName: String) { self.init(); _dwXPCConnConfig(self, name: serviceName, endpoint: nil) }
+    public var interruptionHandler: (() -> Void)? { get { _dwXPCConnState[ObjectIdentifier(self)]?.interruptionHandler } set { _dwXPCConnState[ObjectIdentifier(self)]?.interruptionHandler = newValue } }
+    public func invalidate() { _dwXPCConnInvalidate(self) }
+    public var invalidationHandler: (() -> Void)? { get { _dwXPCConnState[ObjectIdentifier(self)]?.invalidationHandler } set { _dwXPCConnState[ObjectIdentifier(self)]?.invalidationHandler = newValue } }
+    public var processIdentifier: pid_t { get { _dwXPCConnState[ObjectIdentifier(self)]?.pid ?? 0 } }
+    public var remoteObjectInterface: NSXPCInterface? { get { _dwXPCConnState[ObjectIdentifier(self)]?.remoteInterface } set { _dwXPCConnState[ObjectIdentifier(self)]?.remoteInterface = newValue } }
+    public var remoteObjectProxy: Any { _dwXPCMakeProxy(self) }
+    public func remoteObjectProxyWithErrorHandler(_ handler: @escaping (any Error) -> Void) -> Any { _dwXPCConnState[ObjectIdentifier(self)]?.errorHandler = handler; return _dwXPCMakeProxy(self) }
+    public func resume() { _dwXPCConnResume(self) }
+    public func scheduleSendBarrierBlock(_ block: @escaping () -> Void) { block() }
+    public var serviceName: String? { get { _dwXPCConnState[ObjectIdentifier(self)]?.name } }
+    public func setCodeSigningRequirement(_ requirement: String) { }
+    public func suspend() { _dwXPCConnSuspend(self) }
+    public func synchronousRemoteObjectProxyWithErrorHandler(_ handler: @escaping (any Error) -> Void) -> Any { _dwXPCConnState[ObjectIdentifier(self)]?.errorHandler = handler; return _dwXPCMakeProxy(self) }
 }
 
 public extension NSXPCConnection.Options {
-    public static var privileged: NSXPCConnection.Options { fatalError() }
+    public static var privileged: NSXPCConnection.Options { return NSXPCConnection.Options(rawValue: 1) }
 }
 
 public extension NSXPCInterface {
-    public func classes(for sel: Selector, argumentIndex arg: Int, ofReply: Bool) -> Set<AnyHashable> { fatalError() }
-    public func forSelector(_ sel: Selector, argumentIndex arg: Int, ofReply: Bool) -> NSXPCInterface? { fatalError() }
-    public convenience init(with protocol: Protocol) { fatalError() }
-    public convenience init(withProtocol protocol: Protocol) { fatalError() }
-    public var `protocol`: Protocol { get { fatalError() } set { fatalError() } }
-    public func setClasses(_ classes: Set<AnyHashable>, for sel: Selector, argumentIndex arg: Int, ofReply: Bool) { fatalError() }
-    public func setInterface(_ ifc: NSXPCInterface, for sel: Selector, argumentIndex arg: Int, ofReply: Bool) { fatalError() }
-    public func setXPCType(_ type: xpc_type_t, for sel: Selector, argumentIndex arg: Int, ofReply: Bool) { fatalError() }
-    public func xpcType(for sel: Selector, argumentIndex arg: Int, ofReply: Bool) -> xpc_type_t? { fatalError() }
+    public func classes(for sel: Selector, argumentIndex arg: Int, ofReply: Bool) -> Set<AnyHashable> { return [] }
+    public func forSelector(_ sel: Selector, argumentIndex arg: Int, ofReply: Bool) -> NSXPCInterface? { return self }
+    public convenience init(with protocolObject: AnyObject?) { self.init(); _dwXPCInterfacePublish(self, protocolObject) }
+    public convenience init(withProtocol protocolObject: AnyObject?) { self.init(); _dwXPCInterfacePublish(self, protocolObject) }
+    public func setClasses(_ classes: Set<AnyHashable>, for sel: Selector, argumentIndex arg: Int, ofReply: Bool) { }
+    public func setInterface(_ ifc: NSXPCInterface, for sel: Selector, argumentIndex arg: Int, ofReply: Bool) { }
+    public func setXPCType(_ type: xpc_type_t, for sel: Selector, argumentIndex arg: Int, ofReply: Bool) { }
+    public func xpcType(for sel: Selector, argumentIndex arg: Int, ofReply: Bool) -> xpc_type_t? { return nil }
+    public var interfaceProtocolName: String? { return _dwXPCProtocols[ObjectIdentifier(self)] }
 }
 
 public extension NSXPCListener {
-    public func activate() { fatalError() }
-    public class func anonymous() -> NSXPCListener { fatalError() }
-    public var delegate: (NSXPCListenerDelegate)? { get { fatalError() } set { fatalError() } }
-    public var endpoint: NSXPCListenerEndpoint { get { fatalError() } }
-    public convenience init(machServiceName name: String) { fatalError() }
-    public func invalidate() { fatalError() }
-    public func resume() { fatalError() }
-    public class func service() -> NSXPCListener { fatalError() }
-    public func setConnectionCodeSigningRequirement(_ requirement: String) { fatalError() }
-    public func suspend() { fatalError() }
+    public func activate() { _dwXPCListenerResume(self) }
+    public class func anonymous() -> NSXPCListener { return _dwXPCListenerNamed("anonymous-\(_dwXPCNextSerial())") }
+    public var delegate: (NSXPCListenerDelegate)? { get { _dwXPCListenerDelegateGet(self) } set { _dwXPCListenerDelegateSet(self, newValue) } }
+    public var endpoint: NSXPCListenerEndpoint { get { _dwXPCListenerEndpoint(self) } }
+    public convenience init(machServiceName name: String) { self.init(); _dwXPCServiceRegister(name, listener: self) }
+    public func invalidate() { _dwXPCListenerInvalidate(self) }
+    public func resume() { _dwXPCListenerResume(self) }
+    public class func service() -> NSXPCListener { return _dwXPCListenerNamed("service-\(_dwXPCNextSerial())") }
+    public func setConnectionCodeSigningRequirement(_ requirement: String) { }
+    public func suspend() { _dwXPCListenerSuspend(self) }
 }
 
 public extension NSXPCListenerEndpoint {
-    public convenience init?(coder: NSCoder) { fatalError() }
+    public convenience init?(coder: NSCoder) { self.init() }
 }
 
 public extension NetService {

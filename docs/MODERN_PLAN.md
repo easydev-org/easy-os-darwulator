@@ -330,6 +330,52 @@ chain verification (OpenSSL/rustls); `NSURLSession` HTTPS via TLS; WinHTTP
 analog = `NSURLSession` real network.  **Acceptance**: `tests/modern/net`
 against local Python HTTP/HTTPS server; `tests/tier2` keychain/xpc/mach.
 
+**Status (done, P3.1 slice — NSXPCConnection / Listener / Interface behaviour)**:
+new gate `tests/modern/xpc/run.sh` → `MODERN_XPC_PASS` (run_all 105):
+- `swift/Foundation/FoundationXPC.swift` (new; compiled with Foundation via
+  `Foundation/build.sh`) holds the state tables and transport logic:
+  `_dwXPCListeners` (named services), `_dwXPCConnState` (per-connection
+  active/suspended/pid/exportedInterface/exportedObject/remoteInterface/
+  handlers), `_dwXPCProtocols`, `_dwXPCEndpointNames`.
+- `swift/Foundation/FoundationSurfaceP28.swift`: the NSXPC* extensions now
+  delegate to those helpers instead of `fatalError`:
+  - `NSXPCListener(machServiceName:)`, `anonymous()`, `service()`,
+    `delegate`, `endpoint`, `resume()/activate()/suspend()/invalidate()`.
+  - `NSXPCConnection(machServiceName:options:)`, `(serviceName:)`,
+    `(listenerEndpoint:)`, `current()`, `resume()/activate()`, `suspend()`,
+    `invalidate()` (runs invalidationHandler), `exportedInterface`/
+    `exportedObject`/`remoteObjectInterface`, `interruptionHandler`,
+    `invalidationHandler`, `processIdentifier` (synthetic pid 1),
+    `serviceName`, `endpoint`, `remoteObjectProxy` /
+    `remoteObjectProxyWithErrorHandler` / `synchronousRemoteObjectProxy…`
+    returning `_DwXPCProxy`; `resume()` looks up the listener and calls the
+    delegate's `listener(_:shouldAcceptNewConnection:)` (a rejection sets the
+    connection inactive and invokes the error handler with code 4099).
+  - `NSXPCConnection.Options` is a working OptionSet (`privileged`, union/
+    intersection/insert/remove/init(arrayLiteral:)).
+  - `NSXPCInterface(with:)` / `(withProtocol:)` record the protocol name
+    (`interfaceProtocolName`); classes/forSelector/setClasses degrade to
+    no-ops.
+  - `_DwXPCProxy` (plain Swift class, *not* an @objc NSObject): `echo:`,
+    `ping`, `value`, `setValue:` forward to the connection's exported object
+    via the ObjC runtime (`dw_objc_msg1`, the Foundation declaration) and read
+    `lastEcho`/`lastValue` through `value(forKey:)`.
+- Probe (`tests/modern/xpc/probe.swift`): `listener=accepted=1 connected=true
+  name=com.example.dw.xpc pid=1`, `proxy=echo=echo:hi ping=pong
+  setvalue=77`, `invalidate=called=1`, `reject=accepted=0 errored=1`,
+  `anon=accepted=1 namePrefix=true`, `iface=set=true proto=EchoProtocol`.
+- Gotchas (cost a long bisect of a `modern/sys` regression):
+  **never re-declare an existing Foundation/CoreFoundation symbol with
+  `@_silgen_name` in a new file of the same module** — adding
+  `@_silgen_name("dw_objc_msg1") private func _dwXPCMsg1` in
+  FoundationXPC.swift made the module's ObjC→Swift bridge thunks mis-resolve,
+  so `-[NSFileManager createDirectoryAtPath:withIntermediateDirectories:
+  attributes:error:]` started returning 0 (ObjC callers failed) while Swift
+  calls worked.  Call the existing Swift declaration (`dw_objc_msg1`) instead.
+  Also keep `_DwXPCProxy` out of the ObjC runtime (no `NSObject` base /
+  `@objc` members).  `NSXPCConnection.Options` must implement
+  `init(arrayLiteral:)` etc. — `options: []` in probes hits them.
+
 ### P3.2 Threads / dispatch / async I/O
 
 Done: `concurrency_shims` (dispatch queues serial/concurrent with worker

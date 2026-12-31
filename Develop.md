@@ -739,3 +739,55 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   ftyp=0 png=1`。
 - 回归：run_all 104/104、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+
+## P3.1 XPC：NSXPCConnection / NSXPCListener / NSXPCInterface 行为层
+
+- `swift/Foundation/FoundationXPC.swift`（新，加入 `Foundation/build.sh` 的
+  编译列表）：状态表与传输逻辑
+  - `_dwXPCListeners: [String: NSXPCListener]`（命名服务）、
+    `_dwXPCListenerState`（name/active）、`_dwXPCDelegateMap`、
+    `_dwXPCEndpointNames`（endpoint token → 服务名）、`_dwXPCProtocols`。
+  - `_DwXPCConnState`（name/active/suspended/pid/exportedInterface/
+    exportedObject/remoteInterface/handlers/listener/coderConn）按
+    `ObjectIdentifier(conn)` 存 `_dwXPCConnState`；`_dwXPCCurrentConn`。
+  - `_dwXPCListenerResume/Suspend/Invalidate`、`_dwXPCConnResume/Suspend/
+    Invalidate/Config/Endpoint`、`_dwXPCServiceRegister/Lookup`、
+    `_dwXPCInterfacePublish`。
+  - `_dwXPCConnResume`：先把 active 状态写回表再调 delegate 的
+    `listener(_:shouldAcceptNewConnection:)`（delegate 里会设置
+    exportedInterface/exportedObject，若之后用局部副本回写会覆盖掉——踩过）；
+    delegate 返回 false → active=false 并用 errorHandler 报 4099；接受后给
+    pid=1。
+  - `_DwXPCProxy`（**纯 Swift 类，不要 NSObject/@objc**）：`echo:`/`ping`/
+    `value`/`setValue:` 通过 `dw_objc_msg1` 把消息转发给 exportedObject；
+    `value` 读 `value(forKey:"lastValue")`（NSNumber.intValue，**不要用
+    int64Value** —— 在 SurfaceP28 里是 fatalError stub）。
+- `swift/Foundation/FoundationSurfaceP28.swift`：原 NSXPC* 的 fatalError 扩展
+  改为调用上面的辅助函数（保留原扩展顺序与签名）：
+  - NSXPCListener: `init(machServiceName:)`、`anonymous()`、`service()`、
+    `delegate`、`endpoint`、`resume/activate/suspend/invalidate`。
+  - NSXPCConnection: 三个 convenience init、`current()`、`resume/activate`、
+    `suspend`、`invalidate`（触发 invalidationHandler）、
+    `exportedInterface`/`exportedObject`/`remoteObjectInterface`、handlers、
+    `processIdentifier`、`serviceName`、`endpoint`、`remoteObjectProxy` 及
+    errorHandler 变体（返回 `_DwXPCProxy`）。
+  - `NSXPCConnection.Options`：真正实现 OptionSet（`privileged`、union/
+    intersection/insert/remove/init(arrayLiteral:)…）——probe 写
+    `options: []` 会走 `init(arrayLiteral:)`，原来 fatalError。
+  - NSXPCInterface `init(with:)`/`init(withProtocol:)` 接收 `AnyObject?` 记录
+    `interfaceProtocolName`（本仓库没有 `Protocol` 类型）。`NSXPCListenerDelegate`
+    的默认实现 `listener(...)` 返回 true（供不实现协议的 delegate 使用）。
+- **重要回归教训（modern/sys）**：在新的 Foundation 源文件里用
+  `@_silgen_name("dw_objc_msg1")` 重新声明一个 Foundation 已声明的符号，会让
+  整个模块的 ObjC→Swift 桥接 thunk 解析错乱：`-[NSFileManager
+  createDirectoryAtPath:withIntermediateDirectories:attributes:error:]` 在
+  ObjC 调用下返回 0（Swift 调用正常），表现为 `modern/sys` 的
+  `container=dir=0`、`dirs exists=0`。修复：直接调用同模块已有的
+  `dw_objc_msg1` 声明，不再 `@_silgen_name`；同时代理类不要继承 NSObject
+  不加 `@objc` 成员。排查时用 `git show <rev>:swift/Foundation/libFoundation.dylib`
+  对照旧库 + gdb `break dw_fs_mkdir` 看参数，很快锁定到新文件。
+- 门禁：`tests/modern/xpc/{probe.swift,run.sh}`（`MODERN_XPC_PASS`，加入
+  run_all，共 105 项）：listener accept、proxy echo/ping/setvalue、invalidate、
+  reject → errorHandler、anonymous endpoint、interface protocol name。
+- 回归：run_all 105/105、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
