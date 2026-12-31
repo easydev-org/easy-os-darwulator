@@ -2344,3 +2344,23 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   → `MODERN_CORETEXT_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 CoreImage：CIImage 初始化器/方向/Alpha/Clamping/模糊
+
+- `swift/CoreImage/CoreImageImpl.m`：
+  - 实例 `initWithCGImage:`（读像素）、`initWithColor:`。
+  - `imageByApplyingOrientation:`（EXIF 1..8 像素重映射；5..8 交换宽高）与
+    `imageTransformForOrientation:`（按方向构造 CGAffineTransform 字面量，
+    **不要**引用 Swift 侧的 `CGAffineTransformIdentity`——那是 fatalError 桩符号，
+    链接会报 unresolved）。
+  - `imageByClampingToExtent`/`imageByClampingToRect:`、`imageByPremultiplyingAlpha`/
+    `imageByUnpremultiplyingAlpha`、`imageBySettingAlphaOneInExtent:`。
+  - `imageByApplyingGaussianBlurWithSigma:`（委托 CIGaussianBlur，radius=2σ）、
+    `imageBySettingProperties:`、`imageBySamplingLinear/Nearest`、
+    `imageByInsertingIntermediate(:)`。
+  - `imageWithContentsOfURL:` / `imageWithData:`：`CGImageSourceCreateWithURL` +
+    `CGImageSourceCreateImageAtIndex` 解码后拷像素（data 版本写临时文件再读）。
+  - 类顶部加 `static double cg_clamp01(double v);` 前向声明。
+- 门禁：`tests/modern/coreimage` 新增 `init=4x2`、`orient=2x4`、`alpha=4x2`、
+  `clampblur=4x2`、`initcolor=1x1` → `MODERN_COREIMAGE_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

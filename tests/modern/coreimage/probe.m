@@ -155,6 +155,21 @@ int main(void) {
                    pd && pd.length > 8 && pp[0] == 0x89 && pp[1] == 'P' ? 1 : 0, (int)pd.length,
                    okJ ? 1 : 0, jd && jd.length > 2 && jp[0] == 0xFF && jp[1] == 0xD8 ? 1 : 0);
         }
+        // ---- P3.6: more CIImage initializers/methods (initWithCGImage:, orientation, alpha, clamping, blur) ----
+        {
+            CIImage *ci2 = [[CIImage alloc] initWithCGImage:cg];
+            printf("init=%.0fx%.0f\n", ci2.extent.size.width, ci2.extent.size.height);
+            CIImage *rot = [ci2 imageByApplyingOrientation:6];
+            printf("orient=%.0fx%.0f\n", rot.extent.size.width, rot.extent.size.height);
+            CIImage *pre = [ci2 imageByPremultiplyingAlpha];
+            CIImage *unp = [pre imageByUnpremultiplyingAlpha];
+            printf("alpha=%.0fx%.0f\n", unp.extent.size.width, unp.extent.size.height);
+            CIImage *cl = [ci2 imageByClampingToExtent];
+            CIImage *bl = [cl imageByApplyingGaussianBlurWithSigma:2.0];
+            printf("clampblur=%.0fx%.0f\n", bl.extent.size.width, bl.extent.size.height);
+            CIImage *col = [[CIImage alloc] initWithColor:[CIColor colorWithRed:0 green:1 blue:0 alpha:1]];
+            printf("initcolor=%.0fx%.0f\n", col.extent.size.width, col.extent.size.height);
+        }
         printf("CI_PROBE_DONE\n");
     }
     return 0;

@@ -27,6 +27,11 @@ hue=red=254,254,254
 posterize=red=0,0,0
 mono=red=111,84,139
 write=png=1 magic=1 bytes=102 jpeg=1 magicj=1
+init=4x2
+orient=2x4
+alpha=4x2
+clampblur=4x2
+initcolor=1x1
 CI_PROBE_DONE
 EXP
 )"

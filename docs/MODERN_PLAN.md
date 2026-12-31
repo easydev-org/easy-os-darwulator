@@ -1297,6 +1297,21 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   gate reports 7 new drifts).  Probe (`tests/modern/pdf/pdfkitprobe.m`):
   `pdfobj=scan=1 ops=6 nums=3` (re/f/rg/S/w callbacks; 4 numbers popped for
   the first `re`, 3 for `rg`, 3 more callbacks).
+- **CIImage initializers/methods (done, P3.6 slice)**: `CoreImageImpl.m` adds
+  `initWithCGImage:` / `initWithColor:` (instance forms),
+  `imageByApplyingOrientation:` (EXIF 1..8 pixel remap) +
+  `imageTransformForOrientation:`, `imageByClampingToExtent` /
+  `imageByClampingToRect:`, `imageByPremultiplyingAlpha` /
+  `imageByUnpremultiplyingAlpha`, `imageBySettingAlphaOneInExtent:`,
+  `imageByApplyingGaussianBlurWithSigma:` (delegates to CIGaussianBlur with
+  radius = 2σ), `imageBySettingProperties:`, `imageBySamplingLinear` /
+  `imageBySamplingNearest` / `imageByInsertingIntermediate(:)`, and
+  `imageWithContentsOfURL:` / `imageWithData:` (decode via ImageIO
+  `CGImageSourceCreateWithURL` + `CGImageSourceCreateImageAtIndex` → pixels).
+  **Gotcha**: don't use `CGAffineTransformIdentity` from ObjC (it is a Swift
+  `fatalError` stub symbol) — build the struct literal.  Probe
+  (`tests/modern/coreimage`): `init=4x2`, `orient=2x4`, `alpha=4x2`,
+  `clampblur=4x2`, `initcolor=1x1`.
 - **CIContext image export (done, P3.6 slice)**: `CoreImageImpl.m` implements
   `writePNGRepresentationOfImage:toURL:format:colorSpace:options:error:`,
   `writeJPEGRepresentationOfImage:toURL:colorSpace:options:error:`,

@@ -52,6 +52,7 @@
 extern const unsigned char *_dwCGImageCopyPixels(void *cgimage, int *outW, int *outH);
 extern void *_dwCGImageCreateRGBA(const unsigned char *pixels, int w, int h);
 
+static double cg_clamp01(double v);
 // ---- pixel struct ---------------------------------------------------------
 typedef struct {
     int w, h;
@@ -128,6 +129,176 @@ static CIPix cipix_empty(int w, int h) {
 
 @implementation CIImage
 - (instancetype)init { self = [super init]; if (self) imgrec(self)->pix = cipix_empty(1, 1); return self; }
+- (instancetype)initWithCGImage:(void *)cgImage {
+    self = [super init];
+    if (self) {
+        CIImgRec *r = imgrec(self);
+        int w = 0, h = 0;
+        const unsigned char *px = cgImage ? _dwCGImageCopyPixels(cgImage, &w, &h) : NULL;
+        if (px && w > 0 && h > 0) {
+            r->pix.w = w; r->pix.h = h; r->pix.owned = 1;
+            r->pix.px = (unsigned char *)malloc((size_t)w * h * 4);
+            memcpy(r->pix.px, px, (size_t)w * h * 4);
+        } else { r->pix = cipix_empty(1, 1); }
+    }
+    return self;
+}
+- (instancetype)initWithColor:(CIColor *)color {
+    self = [super init];
+    if (self) {
+        CIImgRec *r = imgrec(self);
+        r->pix = cipix_empty(1, 1);
+        CIVecRec *c = vecrec(color);
+        double a = (c->n >= 4) ? c->vals[3] : 1.0;
+        r->pix.px[0] = (unsigned char)(c->vals[0] * 255.0 * a + 0.5);
+        r->pix.px[1] = (unsigned char)(c->vals[1] * 255.0 * a + 0.5);
+        r->pix.px[2] = (unsigned char)(c->vals[2] * 255.0 * a + 0.5);
+        r->pix.px[3] = (unsigned char)(a * 255.0 + 0.5);
+    }
+    return self;
+}
+- (CIImage *)imageByApplyingOrientation:(int)orientation {
+    // 1 = up, 2 = up-mirrored, 3 = down, 4 = down-mirrored, 5 = left-mirrored,
+    // 6 = right, 7 = right-mirrored, 8 = left (EXIF orientation).
+    CIImgRec *r = imgrec(self);
+    int w = r->pix.w, h = r->pix.h;
+    int nw = (orientation >= 5) ? h : w;
+    int nh = (orientation >= 5) ? w : h;
+    CIImage *out = [[CIImage alloc] init];
+    CIImgRec *o = imgrec(out);
+    free(o->pix.px);
+    o->pix = cipix_empty(nw, nh);
+    for (int y = 0; y < nh; y++) for (int x = 0; x < nw; x++) {
+        int sx = x, sy = y;
+        switch (orientation) {
+        case 2: sx = w - 1 - x; sy = y; break;
+        case 3: sx = w - 1 - x; sy = h - 1 - y; break;
+        case 4: sx = x; sy = h - 1 - y; break;
+        case 5: sx = y; sy = x; break;
+        case 6: sx = y; sy = h - 1 - x; break;
+        case 7: sx = w - 1 - y; sy = h - 1 - x; break;
+        case 8: sx = w - 1 - y; sy = x; break;
+        default: break;
+        }
+        if (sx < 0 || sx >= w || sy < 0 || sy >= h) continue;
+        memcpy(o->pix.px + ((size_t)y * nw + x) * 4, r->pix.px + ((size_t)sy * w + sx) * 4, 4);
+    }
+    return out;
+}
+- (CGAffineTransform)imageTransformForOrientation:(int)orientation {
+    switch (orientation) {
+    case 2: return CGAffineTransformMake(-1, 0, 0, 1, 0, 0);
+    case 3: return CGAffineTransformMake(-1, 0, 0, -1, 0, 0);
+    case 4: return CGAffineTransformMake(1, 0, 0, -1, 0, 0);
+    case 5: return CGAffineTransformMake(0, 1, 1, 0, 0, 0);
+    case 6: return CGAffineTransformMake(0, 1, -1, 0, 0, 0);
+    case 7: return CGAffineTransformMake(0, -1, -1, 0, 0, 0);
+    case 8: return CGAffineTransformMake(0, -1, 1, 0, 0, 0);
+    default: { CGAffineTransform t = { 1, 0, 0, 1, 0, 0 }; return t; }
+    }
+}
+- (CIImage *)imageByClampingToExtent {
+    CIImgRec *r = imgrec(self);
+    CIImage *out = [[CIImage alloc] init];
+    CIImgRec *o = imgrec(out);
+    free(o->pix.px);
+    o->pix = cipix_copy(r->pix);
+    return out;
+}
+- (CIImage *)imageByClampingToRect:(CGRect)rect { (void)rect; return [self imageByClampingToExtent]; }
+- (CIImage *)imageByPremultiplyingAlpha {
+    CIImgRec *r = imgrec(self);
+    CIImage *out = [[CIImage alloc] init];
+    CIImgRec *o = imgrec(out);
+    free(o->pix.px);
+    o->pix = cipix_copy(r->pix);
+    for (int i = 0; i < o->pix.w * o->pix.h; i++) {
+        unsigned char *p = o->pix.px + (size_t)i * 4;
+        double a = p[3] / 255.0;
+        p[0] = (unsigned char)(p[0] * a + 0.5);
+        p[1] = (unsigned char)(p[1] * a + 0.5);
+        p[2] = (unsigned char)(p[2] * a + 0.5);
+    }
+    return out;
+}
+- (CIImage *)imageByUnpremultiplyingAlpha {
+    CIImgRec *r = imgrec(self);
+    CIImage *out = [[CIImage alloc] init];
+    CIImgRec *o = imgrec(out);
+    free(o->pix.px);
+    o->pix = cipix_copy(r->pix);
+    for (int i = 0; i < o->pix.w * o->pix.h; i++) {
+        unsigned char *p = o->pix.px + (size_t)i * 4;
+        double a = p[3] / 255.0;
+        if (a > 1e-6) {
+            p[0] = (unsigned char)(cg_clamp01(p[0] / 255.0 / a) * 255.0 + 0.5);
+            p[1] = (unsigned char)(cg_clamp01(p[1] / 255.0 / a) * 255.0 + 0.5);
+            p[2] = (unsigned char)(cg_clamp01(p[2] / 255.0 / a) * 255.0 + 0.5);
+        }
+    }
+    return out;
+}
+- (CIImage *)imageBySettingAlphaOneInExtent:(CGRect)extent {
+    CIImgRec *r = imgrec(self);
+    CIImage *out = [[CIImage alloc] init];
+    CIImgRec *o = imgrec(out);
+    free(o->pix.px);
+    o->pix = cipix_copy(r->pix);
+    int x0 = (int)extent.origin.x, y0 = (int)extent.origin.y;
+    int x1 = (int)(extent.origin.x + extent.size.width), y1 = (int)(extent.origin.y + extent.size.height);
+    for (int y = y0; y < y1 && y < o->pix.h; y++) for (int x = x0; x < x1 && x < o->pix.w; x++) {
+        if (x < 0 || y < 0) continue;
+        o->pix.px[((size_t)y * o->pix.w + x) * 4 + 3] = 255;
+    }
+    return out;
+}
+- (CIImage *)imageByApplyingGaussianBlurWithSigma:(double)sigma {
+    CIFilter *f = [CIFilter filterWithName:@"CIGaussianBlur"];
+    if (!f) return self;
+    [f setValue:self forKey:@"inputImage"];
+    [f setValue:@(sigma * 2.0) forKey:@"inputRadius"];
+    return [f outputImage] ?: self;
+}
+- (CIImage *)imageBySettingProperties:(NSDictionary *)properties { (void)properties; return self; }
+- (CIImage *)imageBySamplingLinear { return self; }
+- (CIImage *)imageBySamplingNearest { return self; }
+- (CIImage *)imageByInsertingIntermediate { return self; }
+- (CIImage *)imageByInsertingIntermediate:(BOOL)cache { (void)cache; return self; }
++ (instancetype)imageWithContentsOfURL:(NSURL *)url {
+    if (!url) return nil;
+    const char *p = NULL;
+    NSString *ps = [url path];
+    if (ps) p = [ps UTF8String];
+    if (!p) return nil;
+    // decode through ImageIO's CGImageSource + CGImage → CIImage
+    void *src = CGImageSourceCreateWithURL((__bridge void *)url, NULL);
+    if (!src) return nil;
+    void *cg = CGImageSourceCreateImageAtIndex(src, 0, NULL);
+    if (!cg) return nil;
+    int w = 0, h = 0;
+    const unsigned char *px = _dwCGImageCopyPixels(cg, &w, &h);
+    if (!px || w <= 0 || h <= 0) return nil;
+    CIImage *out = [[CIImage alloc] init];
+    CIImgRec *o = imgrec(out);
+    free(o->pix.px);
+    o->pix.w = w; o->pix.h = h; o->pix.owned = 1;
+    o->pix.px = (unsigned char *)malloc((size_t)w * h * 4);
+    memcpy(o->pix.px, px, (size_t)w * h * 4);
+    return out;
+}
++ (instancetype)imageWithData:(NSData *)data {
+    if (!data || data.length == 0) return nil;
+    const char *tmp = getenv("TMPDIR"); if (!tmp || !*tmp) tmp = "/tmp";
+    char path[512];
+    snprintf(path, sizeof path, "%s/dw_ci_data_%p.bin", tmp, (__bridge void *)data);
+    FILE *f = fopen(path, "wb");
+    if (!f) return nil;
+    fwrite([data bytes], 1, (size_t)data.length, f);
+    fclose(f);
+    CIImage *out = [self imageWithContentsOfURL:[NSURL fileURLWithPath:[NSString stringWithUTF8String:path]]];
+    remove(path);
+    return out;
+}
 + (instancetype)emptyImage { CIImage *i = [[self alloc] init]; return i; }
 + (instancetype)imageWithCGImage:(void *)cgImage {
     CIImage *i = [[self alloc] init];
