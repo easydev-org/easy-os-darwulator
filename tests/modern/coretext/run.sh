@@ -18,6 +18,10 @@ cgfont=name=DejaVuSans upem=2048 glyphs=true asc=1901 desc=-483 adv=true
 cgbbox=w=true h=true stem=true italic=0.0
 cginit=bold=true missing=true roundtrip=true
 attrs=size=32 name=DejaVuSans copy=true
+lineinfo=range=0,11 off6=true pen=108
+trunc=w=93 end=Hell… mid=H...d
+justify=w=400 bounds=true
+frameinfo=path=200x300 len=44 lines=5 typesetter=true ver=true
 CORETEXT_PROBE_DONE
 EXP
 )"

@@ -83,6 +83,26 @@ struct CoreTextProbe {
         let nameAttr = CTFontCopyAttribute(f, NSString(utf8String: "NSFontNameAttribute")) as? NSString
         let f48 = CTFontCreateCopyWithAttributes(f, 48, nil, nil)
         print("attrs=size=\(Int(sizeNum?.doubleValue ?? 0)) name=\(nameAttr.map { String(cString: $0.utf8String!) } ?? "nil") copy=\(f48.pointSize == 48 && f48.fontName == f.fontName)")
+        // ---- P2.1: CTLine ranges/truncation/justification + CTFrame info ----
+        let line = CTLineCreateWithString("Hello World", f)
+        let rng = CTLineGetStringRange(line)
+        let off6 = CTLineGetOffsetForStringIndex(line, 6, nil)
+        let pen = CTLineGetPenOffsetForFlush(line, 0.5, 400)
+        print("lineinfo=range=\(rng.location),\(rng.length) off6=\(off6 > 0) pen=\(Int(pen))")
+        let trEnd = CTLineCreateTruncatedLine(line, 80, .end, nil)
+        let trMid = CTLineCreateTruncatedLine(line, 80, .middle, CTLineCreateWithString("...", f))
+        print("trunc=w=\(trEnd.map { Int($0.width()) } ?? -1) end=\(trEnd?.string ?? "nil") mid=\(trMid?.string ?? "nil")")
+        let just = CTLineCreateJustifiedLine(line, 1.0, 400)
+        let lb = CTLineGetBoundsWithOptions(line, [])
+        print("justify=w=\(just.map { Int($0.width()) } ?? -1) bounds=\(lb.width > 100 && lb.height > 20)")
+        let attr = NSAttributedString(string: "one two three four five six seven eight nine ten")
+        let fs = CTFramesetterCreateWithAttributedString(attr, font: f)
+        let frame = CTFramesetterCreateFrame(fs, NSRange(location: 0, length: attr.length), CGRect(x: 0, y: 0, width: 200, height: 300), nil)
+        let fpath = CTFrameGetPath(frame)
+        let fr = CTFrameGetStringRange(frame)
+        let ts = CTFramesetterGetTypesetter(fs)
+        let fs2 = CTFramesetterCreateWithTypesetter(ts)
+        print("frameinfo=path=\(Int(fpath.boundingBoxOfPath.width))x\(Int(fpath.boundingBoxOfPath.height)) len=\(fr.length) lines=\(frame.lines.count) typesetter=\(fs2.attributedString.length == attr.length) ver=\(CTGetCoreTextVersion() > 0)")
         print("CORETEXT_PROBE_DONE")
     }
 }

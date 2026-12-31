@@ -119,9 +119,7 @@ public func CTFontManagerUnregisterFontsForURL(_ fontURL: CFURL, _ scope: CTFont
 public func CTFontManagerUnregisterFontsForURLs(_ fontURLs: CFArray, _ scope: CTFontManagerScope, _ errors: UnsafeMutablePointer<Unmanaged<CFArray>?>?) -> Bool { fatalError() }
 public func CTFontManagerUnregisterGraphicsFont(_ font: CGFont, _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?) -> Bool { fatalError() }
 public func CTFrameGetFrameAttributes(_ frame: CTFrame) -> CFDictionary? { fatalError() }
-public func CTFrameGetStringRange(_ frame: CTFrame) -> CFRange { fatalError() }
 public func CTFrameGetTypeID() -> CFTypeID { fatalError() }
-public func CTFrameGetVisibleStringRange(_ frame: CTFrame) -> CFRange { fatalError() }
 public func CTFramesetterGetTypeID() -> CFTypeID { fatalError() }
 public func CTGlyphInfoCreateWithCharacterIdentifier(_ cid: CGFontIndex, _ collection: CTCharacterCollection, _ baseString: CFString) -> CTGlyphInfo? { fatalError() }
 public func CTGlyphInfoCreateWithGlyph(_ glyph: CGGlyph, _ font: CTFont, _ baseString: CFString) -> CTGlyphInfo? { fatalError() }
@@ -130,9 +128,7 @@ public func CTGlyphInfoGetCharacterIdentifier(_ glyphInfo: CTGlyphInfo) -> CGFon
 public func CTGlyphInfoGetGlyphName(_ glyphInfo: CTGlyphInfo) -> CFString? { fatalError() }
 public func CTGlyphInfoGetTypeID() -> CFTypeID { fatalError() }
 public func CTLineEnumerateCaretOffsets(_ line: CTLine, _ block: @escaping (Double, CFIndex, Bool, UnsafeMutablePointer<Bool>) -> Void) { fatalError() }
-public func CTLineGetOffsetForStringIndex(_ line: CTLine, _ charIndex: CFIndex, _ secondaryOffset: UnsafeMutablePointer<CGFloat>?) -> CGFloat { fatalError() }
 public func CTLineGetStringIndexForPosition(_ line: CTLine, _ position: CGPoint) -> CFIndex { fatalError() }
-public func CTLineGetStringRange(_ line: CTLine) -> CFRange { fatalError() }
 public func CTLineGetTypeID() -> CFTypeID { fatalError() }
 public func CTParagraphStyleGetTypeID() -> CFTypeID { fatalError() }
 public func CTRubyAnnotationCreate(_ alignment: CTRubyAlignment, _ overhang: CTRubyOverhang, _ sizeFactor: CGFloat, _ text: UnsafeMutablePointer<Unmanaged<CFString>?>) -> CTRubyAnnotation { fatalError() }

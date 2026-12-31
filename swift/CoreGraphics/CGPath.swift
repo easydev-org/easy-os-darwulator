@@ -53,6 +53,60 @@ public class CGPath {
     public init() {}
     public init(_ other: CGPath) { self.elements = other.elements }
 
+    /// Rectangle path (CGPath(rect:transform:)).
+    public convenience init(rect: CGRect, transform: UnsafePointer<CGAffineTransform>?) {
+        self.init()
+        let r = CGRect(x: rect.minX, y: rect.minY, width: abs(rect.width), height: abs(rect.height))
+        let pts: [(CGFloat, CGFloat)] = [(r.minX, r.minY), (r.maxX, r.minY), (r.maxX, r.maxY), (r.minX, r.maxY)]
+        for (i, (x, y)) in pts.enumerated() {
+            var p = CGPoint(x: x, y: y)
+            if let t = transform { p = CGPoint(x: t.pointee.a * x + t.pointee.c * y + t.pointee.tx, y: t.pointee.b * x + t.pointee.d * y + t.pointee.ty) }
+            elements.append(Element(type: i == 0 ? .moveToPoint : .addLineToPoint, points: [p]))
+        }
+        elements.append(Element(type: .closeSubpath, points: []))
+    }
+
+    /// Ellipse inscribed in `rect` (4 cubic Béziers, k = 0.5522847498).
+    public convenience init(ellipseIn rect: CGRect, transform: UnsafePointer<CGAffineTransform>?) {
+        self.init()
+        let rx = abs(rect.width) / 2, ry = abs(rect.height) / 2
+        let cx = rect.midX, cy = rect.midY
+        let k: CGFloat = 0.5522847498
+        func tp(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            if let t = transform { return CGPoint(x: t.pointee.a * x + t.pointee.c * y + t.pointee.tx, y: t.pointee.b * x + t.pointee.d * y + t.pointee.ty) }
+            return CGPoint(x: x, y: y)
+        }
+        elements.append(Element(type: .moveToPoint, points: [tp(cx + rx, cy)]))
+        elements.append(Element(type: .addCurveToPoint, points: [tp(cx + rx, cy + ry * k), tp(cx + rx * k, cy + ry), tp(cx, cy + ry)]))
+        elements.append(Element(type: .addCurveToPoint, points: [tp(cx - rx * k, cy + ry), tp(cx - rx, cy + ry * k), tp(cx - rx, cy)]))
+        elements.append(Element(type: .addCurveToPoint, points: [tp(cx - rx, cy - ry * k), tp(cx - rx * k, cy - ry), tp(cx, cy - ry)]))
+        elements.append(Element(type: .addCurveToPoint, points: [tp(cx + rx * k, cy - ry), tp(cx + rx, cy - ry * k), tp(cx + rx, cy)]))
+        elements.append(Element(type: .closeSubpath, points: []))
+    }
+
+    /// Rounded rectangle path (CGPath(roundedRect:cornerWidth:cornerHeight:transform:)).
+    public convenience init(roundedRect rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat, transform: UnsafePointer<CGAffineTransform>?) {
+        self.init()
+        let r = CGRect(x: rect.minX, y: rect.minY, width: abs(rect.width), height: abs(rect.height))
+        let cw = min(max(0, abs(cornerWidth)), r.width / 2)
+        let ch = min(max(0, abs(cornerHeight)), r.height / 2)
+        func tp(_ x: CGFloat, _ y: CGFloat) -> CGPoint {
+            if let t = transform { return CGPoint(x: t.pointee.a * x + t.pointee.c * y + t.pointee.tx, y: t.pointee.b * x + t.pointee.d * y + t.pointee.ty) }
+            return CGPoint(x: x, y: y)
+        }
+        let k: CGFloat = 0.5522847498
+        elements.append(Element(type: .moveToPoint, points: [tp(r.minX + cw, r.minY)]))
+        elements.append(Element(type: .addLineToPoint, points: [tp(r.maxX - cw, r.minY)]))
+        elements.append(Element(type: .addCurveToPoint, points: [tp(r.maxX - cw * (1 - k), r.minY), tp(r.maxX, r.minY + ch * (1 - k)), tp(r.maxX, r.minY + ch)]))
+        elements.append(Element(type: .addLineToPoint, points: [tp(r.maxX, r.maxY - ch)]))
+        elements.append(Element(type: .addCurveToPoint, points: [tp(r.maxX, r.maxY - ch * (1 - k)), tp(r.maxX - cw * (1 - k), r.maxY), tp(r.maxX - cw, r.maxY)]))
+        elements.append(Element(type: .addLineToPoint, points: [tp(r.minX + cw, r.maxY)]))
+        elements.append(Element(type: .addCurveToPoint, points: [tp(r.minX + cw * (1 - k), r.maxY), tp(r.minX, r.maxY - ch * (1 - k)), tp(r.minX, r.maxY - ch)]))
+        elements.append(Element(type: .addLineToPoint, points: [tp(r.minX, r.minY + ch)]))
+        elements.append(Element(type: .addCurveToPoint, points: [tp(r.minX, r.minY + ch * (1 - k)), tp(r.minX + cw * (1 - k), r.minY), tp(r.minX + cw, r.minY)]))
+        elements.append(Element(type: .closeSubpath, points: []))
+    }
+
     public func copy() -> CGPath { return CGPath(self) }
     public func mutableCopy() -> CGMutablePath {
         let p = CGMutablePath()

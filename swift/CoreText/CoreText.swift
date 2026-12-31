@@ -790,3 +790,136 @@ public func CTFrameDraw(_ frame: CTFrame, in context: CGContext) {
 }
 public func CTFrameGetLines(_ frame: CTFrame) -> [CTLine] { return frame.lines }
 public func CTFrameGetLineOrigins(_ frame: CTFrame) -> [CGPoint] { return frame.lineOrigins() }
+
+
+// ---- P2.1: CTLine truncation / justification / ranges + CTFrame info --------
+
+extension CTLine {
+    /// The range of the line's string (always the whole line here).
+    public var stringRange: NSRange { return NSRange(location: 0, length: string.count) }
+    /// Width of the trailing whitespace of the line.
+    public var trailingWhitespaceWidth: CGFloat {
+        var w: CGFloat = 0
+        for ch in string.reversed() {
+            if ch == " " || ch == "\t" { w += typographicBounds.width / CGFloat(max(1, string.count)) } else { break }
+        }
+        return w
+    }
+}
+
+public func CTLineGetStringRange(_ line: CTLine) -> CFRange {
+    return CFRange(location: 0, length: line.string.count)
+}
+
+public func CTLineGetOffsetForStringIndex(_ line: CTLine, _ charIndex: CFIndex, _ secondaryOffset: UnsafeMutablePointer<CGFloat>?) -> CGFloat {
+    let x = line.offset(forStringIndex: Int(charIndex))
+    secondaryOffset?.pointee = x
+    return x
+}
+
+public func CTLineGetTrailingWhitespaceWidth(_ line: CTLine) -> Double {
+    return Double(line.trailingWhitespaceWidth)
+}
+
+public func CTLineGetPenOffsetForFlush(_ line: CTLine, _ flushFactor: CGFloat, _ flushWidth: Double) -> Double {
+    return Double((CGFloat(flushWidth) - line.width()) * flushFactor)
+}
+
+/// Truncate a line to `width` (end/middle/start) with an optional token line.
+public func CTLineCreateTruncatedLine(_ line: CTLine, _ width: Double, _ truncationType: CTLineTruncationType, _ truncationToken: CTLine?) -> CTLine? {
+    if Double(line.width()) <= width { return line }
+    let tokenStr = truncationToken?.string ?? "…"
+    let tokenW = Double(truncationToken?.width() ?? 0)
+    let avail = width - (truncationToken != nil ? tokenW : 0)
+    if avail <= 0 { return nil }
+    // Drop characters until the remaining text fits in `avail`.
+    var chars = Array(line.string)
+    func widthOf(_ s: String) -> Double {
+        if s == line.string { return Double(line.width()) }
+        return Double(CTLineCreateWithString(s, line.runs.first?.font ?? CTFont.systemFont(ofSize: 12)).width())
+    }
+    var result = ""
+    switch truncationType {
+    case .end:
+        var keep = chars.count
+        while keep > 0 {
+            let cand = String(chars.prefix(keep))
+            if widthOf(cand) <= avail { result = cand; break }
+            keep -= 1
+        }
+        result += tokenStr
+    case .start:
+        var drop = 0
+        while drop < chars.count {
+            let cand = String(chars.suffix(from: drop))
+            if widthOf(cand) <= avail { result = cand; break }
+            drop += 1
+        }
+        result = tokenStr + result
+    case .middle:
+        var keep = chars.count
+        while keep > 1 {
+            let head = String(chars.prefix(keep / 2))
+            let tail = String(chars.suffix(keep - keep / 2))
+            let cand = head + tail
+            if widthOf(cand) <= avail { result = head + tokenStr + tail; break }
+            keep -= 1
+        }
+        if result.isEmpty { result = tokenStr }
+    }
+    _ = chars
+    let font = line.runs.first?.font ?? CTFont.systemFont(ofSize: 12)
+    let out = CTLineCreateWithString(result, font)
+    return out
+}
+
+/// Justify a line to `justificationWidth` by scaling the inter-glyph spacing.
+public func CTLineCreateJustifiedLine(_ line: CTLine, _ justificationFactor: CGFloat, _ justificationWidth: Double) -> CTLine? {
+    if justificationFactor <= 0 { return line }
+    let target = CGFloat(justificationWidth)
+    let delta = target - line.width()
+    if line.glyphCount <= 1 { return line }
+    // Rebuild the line's single run with extra advances spread over the gaps.
+    let font = line.runs.first?.font ?? CTFont.systemFont(ofSize: 12)
+    var runs: [CTRun] = []
+    for r in line.runs {
+        var advances = r.advances
+        let extra = delta * justificationFactor / CGFloat(max(1, advances.count - 1))
+        for i in 0..<advances.count { advances[i] = CGSize(width: advances[i].width + extra, height: advances[i].height) }
+        var positions = r.positions
+        var x = positions.first?.x ?? 0
+        for i in 0..<positions.count {
+            positions[i] = CGPoint(x: x, y: positions[i].y)
+            x += advances[i].width
+        }
+        runs.append(CTRun(font: r.font, glyphs: r.glyphs, positions: positions, advances: advances, stringIndices: r.stringIndices, attributes: r.attributes, text: r.text))
+    }
+    let w = line.width() + delta * justificationFactor
+    return CTLine(runs: runs, string: line.string, ascent: line.typographicBounds.ascent, descent: line.typographicBounds.descent, leading: line.typographicBounds.leading, width: w)
+}
+
+public func CTLineGetBoundsWithOptions(_ line: CTLine, _ options: CTLineBoundsOptions) -> CGRect {
+    let tb = line.typographicBounds
+    return CGRect(x: 0, y: -tb.descent, width: tb.width, height: tb.ascent + tb.descent)
+}
+
+public func CTLineGetImageBounds(_ line: CTLine, _ context: CGContext?) -> CGRect {
+    return CTLineGetBoundsWithOptions(line, [])
+}
+
+public func CTFrameGetPath(_ frame: CTFrame) -> CGPath {
+    return CGPath(rect: frame.frame, transform: nil)
+}
+public func CTFrameGetStringRange(_ frame: CTFrame) -> CFRange {
+    var n = 0
+    for l in frame.lines { n += l.string.count }
+    return CFRange(location: 0, length: n)
+}
+public func CTFrameGetVisibleStringRange(_ frame: CTFrame) -> CFRange { return CTFrameGetStringRange(frame) }
+public func CTFramesetterCreateWithTypesetter(_ typesetter: CTTypesetter) -> CTFramesetter {
+    return CTFramesetter(attributedString: typesetter.attributedString, font: typesetter.font)
+}
+public func CTFramesetterGetTypesetter(_ framesetter: CTFramesetter) -> CTTypesetter {
+    return CTTypesetter(attributedString: framesetter.attributedString, font: framesetter.font, width: 0)
+}
+public func CTGetCoreTextVersion() -> UInt32 { return 0x000A0000 }

@@ -161,7 +161,6 @@ public enum CTFontUIFontType: Int, Hashable {
     case windowTitle
 }
 public func CTFrameDraw(_ frame: CTFrame, _ context: CGContext) { fatalError() }
-public func CTFrameGetPath(_ frame: CTFrame) -> CGPath { fatalError() }
 public enum CTFramePathFillRule: Int, Hashable {
     case evenOdd
     case windingNumber
@@ -171,9 +170,6 @@ public enum CTFrameProgression: Int, Hashable {
     case rightToLeft
     case topToBottom
 }
-public func CTFramesetterCreateWithTypesetter(_ typesetter: CTTypesetter) -> CTFramesetter { fatalError() }
-public func CTFramesetterGetTypesetter(_ framesetter: CTFramesetter) -> CTTypesetter { fatalError() }
-public func CTGetCoreTextVersion() -> UInt32 { fatalError() }
 public class CTGlyphInfo: NSObject {
     public override init() { super.init() }
 }
@@ -193,13 +189,7 @@ public enum CTLineBreakMode: Int, Hashable {
     case byTruncatingTail
     case byWordWrapping
 }
-public func CTLineCreateJustifiedLine(_ line: CTLine, _ justificationFactor: CGFloat, _ justificationWidth: Double) -> CTLine? { fatalError() }
-public func CTLineCreateTruncatedLine(_ line: CTLine, _ width: Double, _ truncationType: CTLineTruncationType, _ truncationToken: CTLine?) -> CTLine? { fatalError() }
 public func CTLineDraw(_ line: CTLine, _ context: CGContext) { fatalError() }
-public func CTLineGetBoundsWithOptions(_ line: CTLine, _ options: CTLineBoundsOptions) -> CGRect { fatalError() }
-public func CTLineGetImageBounds(_ line: CTLine, _ context: CGContext?) -> CGRect { fatalError() }
-public func CTLineGetPenOffsetForFlush(_ line: CTLine, _ flushFactor: CGFloat, _ flushWidth: Double) -> Double { fatalError() }
-public func CTLineGetTrailingWhitespaceWidth(_ line: CTLine) -> Double { fatalError() }
 public func CTLineGetTypographicBounds(_ line: CTLine, _ ascent: UnsafeMutablePointer<CGFloat>?, _ descent: UnsafeMutablePointer<CGFloat>?, _ leading: UnsafeMutablePointer<CGFloat>?) -> Double { fatalError() }
 public enum CTLineTruncationType: Int, Hashable {
     case end

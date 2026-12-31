@@ -1835,3 +1835,30 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   → `MODERN_PDF_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 CoreText：CTLine 截断/两端对齐/range/offset + CTFrame 信息 + CGPath 形状构造器
+
+- `swift/CoreText/CoreText.swift` 追加实现（并删除 `CoreTextSurfaceP31.swift`、
+  `CoreTextGlobalsP32.swift` 中同名 `fatalError` 桩，否则重复声明）：
+  - `CTLineCreateTruncatedLine(line, width, type, token)`：end/middle/start 三种
+    截断；候选文本宽度用 `CTLineCreateWithString(s, font).width()` 逐字符测量
+    （**坑**：别用不存在的自定义操作符 `|>`）；token 传入时占用其宽度。
+  - `CTLineCreateJustifiedLine(line, factor, width)`：把 `(width - line.width()) * factor`
+    平均摊到每个 run 的字形 advance 上，重算 positions，重建 CTLine。
+  - `CTLineGetStringRange` / `CTLineGetOffsetForStringIndex` /
+    `CTLineGetPenOffsetForFlush` / `CTLineGetTrailingWhitespaceWidth` /
+    `CTLineGetBoundsWithOptions` / `CTLineGetImageBounds`。
+  - `CTFrameGetPath`（`CGPath(rect:transform:)`）、`CTFrameGetStringRange` /
+    `CTFrameGetVisibleStringRange`（所有行字符串长度之和）、
+    `CTFramesetterCreateWithTypesetter` / `CTFramesetterGetTypesetter`、
+    `CTGetCoreTextVersion`（0x000A0000）。
+- `swift/CoreGraphics/CGPath.swift`：新增 `init(rect:transform:)`、
+  `init(ellipseIn:transform:)`（4 段三次贝塞尔，k=0.5522847498）、
+  `init(roundedRect:cornerWidth:cornerHeight:transform:)`；对应
+  `CoreGraphicsInitsP34.swift` 里的 fatalError 桩删除。
+- 门禁：`tests/modern/coretext` 新增 4 行：
+  `lineinfo=range=0,11 off6=true pen=108`、
+  `trunc=w=93 end=Hell… mid=H...d`、`justify=w=400 bounds=true`、
+  `frameinfo=path=200x300 len=44 lines=5 typesetter=true ver=true` →
+  `MODERN_CORETEXT_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
