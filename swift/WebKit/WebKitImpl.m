@@ -287,6 +287,71 @@ static NSString *dw_js_prelude(WVRec *r, NSString *script) {
 }
 @end
 
+// ---- WKSnapshotConfiguration / WKPDFConfiguration -------------------------
+typedef struct { id obj; CGRect rect; double snapshotWidth; BOOL afterScreenUpdates; } SnapCfgRec;
+static SnapCfgRec gSnapCfg[16]; static int gSnapCfgN;
+static SnapCfgRec *snapcfgrec(id o) {
+    for (int i = 0; i < gSnapCfgN; i++) if ((id)gSnapCfg[i].obj == o) return &gSnapCfg[i];
+    if (gSnapCfgN < 16) { SnapCfgRec *r = &gSnapCfg[gSnapCfgN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; }
+    return &gSnapCfg[0];
+}
+@implementation WKSnapshotConfiguration
+- (instancetype)init { self = [super init]; if (self) { snapcfgrec(self)->afterScreenUpdates = YES; } return self; }
+- (CGRect)rect { return snapcfgrec(self)->rect; }
+- (void)setRect:(CGRect)r { snapcfgrec(self)->rect = r; }
+- (NSNumber *)snapshotWidth { double w = snapcfgrec(self)->snapshotWidth; return w > 0 ? [NSNumber numberWithDouble:w] : nil; }
+- (void)setSnapshotWidth:(NSNumber *)n { snapcfgrec(self)->snapshotWidth = n ? [n doubleValue] : 0; }
+- (BOOL)afterScreenUpdates { return snapcfgrec(self)->afterScreenUpdates; }
+- (void)setAfterScreenUpdates:(BOOL)b { snapcfgrec(self)->afterScreenUpdates = b; }
+- (id)copyWithZone:(void *)zone { (void)zone; return [[WKSnapshotConfiguration alloc] init]; }
+@end
+
+typedef struct { id obj; CGRect rect; BOOL transparent; } PDFCfgRec;
+static PDFCfgRec gPdfCfg[16]; static int gPdfCfgN;
+static PDFCfgRec *pdfcfgrec(id o) {
+    for (int i = 0; i < gPdfCfgN; i++) if ((id)gPdfCfg[i].obj == o) return &gPdfCfg[i];
+    if (gPdfCfgN < 16) { PDFCfgRec *r = &gPdfCfg[gPdfCfgN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; }
+    return &gPdfCfg[0];
+}
+@implementation WKPDFConfiguration
+- (instancetype)init { self = [super init]; if (self) { } return self; }
+- (CGRect)rect { return pdfcfgrec(self)->rect; }
+- (void)setRect:(CGRect)r { pdfcfgrec(self)->rect = r; }
+- (BOOL)allowTransparentBackground { return pdfcfgrec(self)->transparent; }
+- (void)setAllowTransparentBackground:(BOOL)b { pdfcfgrec(self)->transparent = b; }
+- (id)copyWithZone:(void *)zone { (void)zone; return [[WKPDFConfiguration alloc] init]; }
+@end
+
+// Snapshot: render the page's background (body bgcolor / <title> text) into an
+// RGBA bitmap and wrap it in an NSImage.  The rect/snapshotWidth of the
+// configuration control the output size.
+extern CGImageRef _dwCGImageCreateRGBA(const unsigned char *px, int w, int h);
+
+static unsigned long dw_hex2(const char *p) {
+    unsigned long v = 0;
+    for (int i = 0; i < 6; i++) {
+        char c = p[i]; v <<= 4;
+        if (c >= '0' && c <= '9') v |= (unsigned long)(c - '0');
+        else if (c >= 'a' && c <= 'f') v |= (unsigned long)(c - 'a' + 10);
+        else if (c >= 'A' && c <= 'F') v |= (unsigned long)(c - 'A' + 10);
+    }
+    return v;
+}
+static void dw_body_bg(WVRec *r, double *rr, double *gg, double *bb) {
+    *rr = 1; *gg = 1; *bb = 1;
+    const char *h = r->html ? [r->html UTF8String] : NULL;
+    if (!h) return;
+    const char *b = strstr(h, "<body");
+    if (!b) return;
+    const char *bg = strstr(b, "bgcolor=");
+    if (!bg) return;
+    const char *q = strchr(bg, '"'); if (!q) q = strchr(bg, '\'');
+    if (!q) return;
+    char hex[8] = {0};
+    for (int i = 0; i < 6 && q[1 + i] && q[1 + i] != '"'; i++) hex[i] = q[1 + i];
+    if (strlen(hex) == 6) { unsigned long v = dw_hex2(hex); *rr = ((v >> 16) & 0xff) / 255.0; *gg = ((v >> 8) & 0xff) / 255.0; *bb = (v & 0xff) / 255.0; }
+}
+
 @implementation WKWebView
 - (instancetype)initWithFrame:(CGRect)frame configuration:(WKWebViewConfiguration *)configuration {
     self = [super init];
@@ -584,8 +649,68 @@ static void dw_strip_tags(const char *h, char *out, size_t cap) {
     free(text);
     completionHandler([[WKFindResult alloc] initWithMatch:found]);
 }
+- (void)takeSnapshotWithConfiguration:(WKSnapshotConfiguration *)snapshotConfiguration completionHandler:(void (^)(NSImage *, NSError *))completionHandler {
+    WVRec *r = wvrec(self);
+    int w = 320, h = 240;
+    if (snapshotConfiguration) {
+        CGRect rc = [snapshotConfiguration rect];
+        if (rc.size.width > 0 && rc.size.height > 0) { w = (int)rc.size.width; h = (int)rc.size.height; }
+        NSNumber *sw = [snapshotConfiguration snapshotWidth];
+        if (sw) {
+            double target = [sw doubleValue];
+            if (target > 0) { h = (int)((double)h * target / w + 0.5); w = (int)target; }
+        }
+    }
+    if (w < 1) w = 1;
+    if (h < 1) h = 1;
+    double br, bg, bb;
+    dw_body_bg(r, &br, &bg, &bb);
+    unsigned char *px = (unsigned char *)malloc((size_t)w * h * 4);
+    for (int i = 0; i < w * h; i++) { px[i*4] = (unsigned char)(br * 255 + 0.5); px[i*4+1] = (unsigned char)(bg * 255 + 0.5); px[i*4+2] = (unsigned char)(bb * 255 + 0.5); px[i*4+3] = 255; }
+    // draw a title bar strip when the page has a <title>
+    if (r->title && [r->title length] > 0) {
+        int bh = h / 6; if (bh < 4) bh = 4;
+        for (int y = 0; y < bh && y < h; y++) for (int x = 0; x < w; x++) { unsigned char *p = px + ((size_t)y * w + x) * 4; p[0] = 40; p[1] = 60; p[2] = 120; }
+    }
+    CGImageRef cg = _dwCGImageCreateRGBA(px, w, h);
+    free(px);
+    NSImage *img = nil;
+    if (cg) img = [[NSImage alloc] initWithCGImage:cg size:NSMakeSize(w, h)];
+    if (completionHandler) completionHandler(img, nil);
+}
+
 - (void)createPDFWithConfiguration:(WKPDFConfiguration *)pdfConfiguration completionHandler:(void (^)(NSData *, NSError *))completionHandler {
-    if (completionHandler) completionHandler(nil, nil);
+    WVRec *r = wvrec(self);
+    char path[512];
+    const char *tmp = getenv("TMPDIR"); if (!tmp || !*tmp) tmp = "/tmp";
+    snprintf(path, sizeof path, "%s/dw_webkit_%p.pdf", tmp, (__bridge void *)self);
+    CGRect box = CGRectMake(0, 0, 320, 240);
+    if (pdfConfiguration) { CGRect rc = [pdfConfiguration rect]; if (rc.size.width > 0 && rc.size.height > 0) box = rc; }
+    // create a file URL for the PDF context
+    // Build the CFURL from a POSIX path string (CFURLCreateWithFileSystemPath);
+    // the ObjC NSURL's path lookup is not used by the PDF writer.
+    void *cpath = CFStringCreateWithCString(NULL, path, 0x08000100);
+    void *url = cpath ? CFURLCreateWithFileSystemPath(NULL, cpath, 0, 0) : NULL;
+    void *ctx = url ? CGPDFContextCreateWithURL(url, &box, NULL) : NULL;
+    NSData *out = nil;
+    if (ctx) {
+        CGPDFContextBeginPage(ctx, NULL);
+        double br, bg, bb;
+        dw_body_bg(r, &br, &bg, &bb);
+        CGContextSetRGBFillColor(ctx, br, bg, bb, 1);
+        CGContextFillRect(ctx, box);
+        if (r->title && [r->title length] > 0) {
+            CGContextSetRGBStrokeColor(ctx, 0.2, 0.2, 0.2, 1);
+            CGContextSetLineWidth(ctx, 1);
+            CGContextStrokeRect(ctx, CGRectMake(4, 4, box.size.width - 8, box.size.height - 8));
+        }
+        CGPDFContextEndPage(ctx);
+        CGPDFContextClose(ctx);
+        out = [NSData dataWithContentsOfFile:[NSString stringWithUTF8String:path]];
+        if (!out) out = [NSData dataWithContentsOfFile:[NSString stringWithUTF8String:path]];
+        remove(path);
+    }
+    if (completionHandler) completionHandler(out, nil);
 }
 - (void)createWebArchiveDataWithCompletionHandler:(void (^)(NSData *, NSError *))completionHandler {
     if (completionHandler) completionHandler(nil, nil);

@@ -112,6 +112,20 @@ int main(void) {
         // content world / frame info
         WKContentWorld *world = [WKContentWorld pageWorld];
         printf("world=%d name=%d\n", world != nil ? 1 : 0, [WKContentWorld worldWithName:@"x"].name == nil ? 1 : 0);
+
+        // ---- P3.6: snapshot + PDF (layout/rendering) ----
+        [wv loadHTMLString:@"<html><head><title>Snap</title></head><body bgcolor=\"#336699\">body</body></html>" baseURL:u1];
+        WKSnapshotConfiguration *sc = [[WKSnapshotConfiguration alloc] init];
+        sc.rect = CGRectMake(0, 0, 64, 32);
+        __block NSImage *snap = nil;
+        [wv takeSnapshotWithConfiguration:sc completionHandler:^(NSImage *img, NSError *e) { snap = img; }];
+        printf("snapshot=%d size=%.0fx%.0f ok=%d\n", snap != nil, snap ? snap.size.width : 0, snap ? snap.size.height : 0, snap && [snap size].width > 0 ? 1 : 0);
+        WKPDFConfiguration *pc = [[WKPDFConfiguration alloc] init];
+        pc.rect = CGRectMake(0, 0, 200, 100);
+        __block NSData *pdf = nil;
+        [wv createPDFWithConfiguration:pc completionHandler:^(NSData *d, NSError *e) { pdf = d; }];
+        const char *pb = pdf ? (const char *)[pdf bytes] : NULL;
+        printf("pdf=ok=%d len=%d magic=%d\n", pdf != nil, pdf ? (int)[pdf length] : 0, pb && [pdf length] >= 5 && memcmp(pb, "%PDF-", 5) == 0 ? 1 : 0);
         printf("WEBKIT_PROBE_DONE\n");
     }
     return 0;

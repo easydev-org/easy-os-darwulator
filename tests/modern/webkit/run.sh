@@ -8,6 +8,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
 out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+out="$(printf '%s\n' "$out" | sed -E 's/^(pdf=ok=1 len=)[0-9]+/\1N/')"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
 userscript=count=2 src=1 time=0/1
@@ -22,6 +23,8 @@ message=count=1 name=native body=ping-42
 find=hit=1 miss=0
 cancel=nav=1 title=Page A policy=0
 world=1 name=1
+snapshot=1 size=64x32 ok=1
+pdf=ok=1 len=N magic=1
 WEBKIT_PROBE_DONE
 EXP
 )"
