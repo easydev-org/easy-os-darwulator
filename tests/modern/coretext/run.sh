@@ -29,6 +29,8 @@ typeids=true
 para=align=2 indent=12 break=4 mult=1.5 min=20 max=40 psp=6 psb=3 copy=true
 fontdesc=name=DejaVuSans-Bold size=20 copy=DejaVuSansMono family=DejaVuSans
 fontcoll=avail=3 fam=1 query=2 spec=true spec2=true
+harfbuzz=glyphs=5 width=85 plain=85 kern=true adv=[19, 21, 10, 14, 19] pos=[0, 19, 41, 51, 66]
+harfbuzz=fi=1 vs 2 w=20
 CORETEXT_PROBE_DONE
 EXP
 )"

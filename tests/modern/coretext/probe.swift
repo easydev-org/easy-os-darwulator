@@ -160,6 +160,18 @@ struct CoreTextProbe {
         let okSpec2 = CTParagraphStyleGetValueForSpecifier(pst, CTParagraphStyleSpecifier(rawValue: 8)!, MemoryLayout<CGFloat>.size, &specVal)
         print("fontdesc=name=\(descA.name) size=\(Int(descA.size)) copy=\(descB.name) family=\(CTFontDescriptorCreateCopyWithFamily(descA, NSString(utf8String: "DejaVuSans"))?.name ?? "nil")")
         print("fontcoll=avail=\(collA?.count ?? -1) fam=\(collFam?.count ?? -1) query=\(collMDescs?.count ?? -1) spec=\(okSpec && specVal == 40) spec2=\(okSpec2)")
+        // ---- P2.1: HarfBuzz shaping (kerning/ligature-aware CTLine) ----
+        let hbLine = CTLineCreateWithStringHarfBuzz("AV To", f)
+        let plainLine = CTLineCreateWithString("AV To", f)
+        let hbWidth = Double(hbLine.width()), plainWidth = Double(plainLine.width())
+        let hbGlyphs = hbLine.runs.first?.glyphs.count ?? 0
+        let hbAdv = hbLine.runs.first?.advances.map { Double($0.width) } ?? []
+        let hbPos = hbLine.runs.first?.positions.map { Double($0.x) } ?? []
+        print("harfbuzz=glyphs=\(hbGlyphs) width=\(Int(hbWidth)) plain=\(Int(plainWidth)) kern=\(hbWidth != plainWidth) adv=\(hbAdv.map { Int($0) }) pos=\(hbPos.map { Int($0) })")
+        // ligature: "fi" shapes to fewer glyphs in DejaVu
+        let fiHB = CTLineCreateWithStringHarfBuzz("fi", f)
+        let fiPlain = CTLineCreateWithString("fi", f)
+        print("harfbuzz=fi=\(fiHB.runs.first?.glyphs.count ?? 0) vs \(fiPlain.runs.first?.glyphs.count ?? 0) w=\(Int(fiHB.width()))")
         print("CORETEXT_PROBE_DONE")
     }
 }

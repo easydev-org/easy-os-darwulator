@@ -1240,6 +1240,23 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   ui/libs,tier2,text/libs,metal/libs}` and rebuild `tests/modern/imaging/
   probe.macho`.  Probe (`tests/modern/imaging`): `cgextra=curve=true cmyk=true
   fill=2 stroke=true shadow=true rule=true`.
+- **HarfBuzz shaping (done, P2.1 slice)**: new `swift/CoreText/CoreTextHarfBuzz.swift`
+  binds HarfBuzz at runtime (`dw_host_dlopen("libharfbuzz.so.0")` +
+  `dw_host_dlsym`): `hb_buffer_create/add_utf8/guess_segment_properties/`
+  `get_glyph_infos/get_glyph_positions`, `hb_blob_create`,
+  `hb_face_create`, `hb_font_create`, `hb_ot_font_set_funcs`,
+  `hb_font_set_scale`, `hb_shape`.  Swift API: `harfbuzzShape(text:fontPath:
+  pointSize:)` / `harfbuzzShape(text:font:)` → `[HBShapedGlyph]` (glyph,
+  advance, xOffset, yOffset, cluster; advances scaled by pointSize/unitsPerEm)
+  and `CTLineCreateWithStringHarfBuzz(_:_:color:)` which builds a `CTLine`
+  whose glyphs/positions/advances come from HarfBuzz (real GSUB/GPOS
+  kerning + ligatures).  **Gotcha**: `hb_blob_create`'s real signature is
+  `(data, length, mode, user_data, destroy)` — the `(mode, length, data, …)`
+  order found in some bindings segfaults in `hb_font_create`.  Probe
+  (`tests/modern/coretext`): `harfbuzz=glyphs=5 width=85 plain=85 kern=true
+  adv=[19, 21, 10, 14, 19] pos=[0, 19, 41, 51, 66]`, and the `fi` ligature:
+  `harfbuzz=fi=1 vs 2 w=20` (HarfBuzz produces 1 ligature glyph where the
+  per-character path produces 2).
 - **Native OCR (done, P3.6 slice)**: `VisionImpl.m` now runs real text
   recognition for `VNRecognizeTextRequest` through tesseract (installed into
   the shared pod via `apt-get install tesseract-ocr tesseract-ocr-eng`;
@@ -1484,7 +1501,7 @@ this document:
   engine, real video codecs) require host libraries that are not available in
   this zone; they are not part of the P2.1 "Do" list.
 
-| 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART (CG raster/CTFont/CGFont/ImageIO PNG/JPEG/BMP/GIF/WebP/HEIC, PDF 1.4 write+read (+ version/encrypted/rotation info) + CGContextDrawPDFPage content-stream replay, CGPDF object model + content-stream scanner/operator callbacks, PDFKit PDFDocument/PDFPage (pageCount/bounds/draw/thumbnail), CGPath.applyWithBlock + rect/ellipse/roundedRect initializers, CGContext extras (addCurve alias, CMYK colours, stroke width, drawPath(using:), even-odd rules, shadow), CTLine truncation/justification/ranges + CTFrame info + CTRun/CTTypesetter/caret + CTParagraphStyle specifiers + CTFontDescriptor creation/copy + CTFontCollection, NSImage TIFF/lockFocus/representations, ImageIO source properties (FileSize/Orientation/PNG-GIF-JFIF dicts)/type identifiers/incremental source/thumbnails + destination quality/AddImageFromSource/CopyImageSource, NSBitmapImageRep TIFF/JPEG — gates `modern/imaging`, `modern/coretext`, `modern/pdf`) |
+| 6 | P2.1 imaging CG/CT/ImageIO | P0 | `tests/modern/imaging` | PART (CG raster/CTFont/CGFont/ImageIO PNG/JPEG/BMP/GIF/WebP/HEIC, PDF 1.4 write+read (+ version/encrypted/rotation info) + CGContextDrawPDFPage content-stream replay, CGPDF object model + content-stream scanner/operator callbacks, PDFKit PDFDocument/PDFPage (pageCount/bounds/draw/thumbnail), CGPath.applyWithBlock + rect/ellipse/roundedRect initializers, CGContext extras (addCurve alias, CMYK colours, stroke width, drawPath(using:), even-odd rules, shadow), CTLine truncation/justification/ranges + CTFrame info + CTRun/CTTypesetter/caret + CTParagraphStyle specifiers + CTFontDescriptor creation/copy + CTFontCollection + HarfBuzz shaping (kerning/ligatures), NSImage TIFF/lockFocus/representations, ImageIO source properties (FileSize/Orientation/PNG-GIF-JFIF dicts)/type identifiers/incremental source/thumbnails + destination quality/AddImageFromSource/CopyImageSource, NSBitmapImageRep TIFF/JPEG — gates `modern/imaging`, `modern/coretext`, `modern/pdf`) |
 | 7 | P2.2 SwiftUI depth | P1.0 | `tests/ui` + `swiftui_vm` | PART (`modern/swiftui`: help/accessibilityElement/popoverCore/containerRelativeFrame(length:)/contentTransition/geometryGroup/overlay(ShapeStyle); remaining style/Animation surface) |
 | 8 | P2.3 Metal/QuartzCore | P2.1 | `tests/metal` | PART (`modern/metal`: MSL interpreter for vertex-struct shaders (varyings/uniforms/textures/if/discard), real GLES3 3D backend via EGL surfaceless + Mesa llvmpipe (MVP matrix, depth test, texture sampling, FBO readback into MTLTexture), `useGLBackend` pipelines routed through GLES3 from the Metal command path (MSL→GLSL conversion, uniform/texture mapping, readback; identical to software), real GLES3.1 compute via `MTLComputePipelineDescriptor.useGLBackend` (SSBO + `glMapBufferRange` readback), GL indexed (`glDrawElements`) and instanced (`glDrawArraysInstanced`, `instance_id` → `gl_InstanceID`) draws, GL sampler state (nearest/linear, repeat/mirror/clamp, mipmap generation) wired from `MTLSamplerDescriptor`, GL blend/cull/depth-compare state with cross-draw persistent colour+depth targets (additive blend, back/front culling, multi-draw depth test), GL multiple render targets (`dwGLRender3DMRT`, up to 4 colour attachments), GL stencil test (`dwGLRender3DStencil`: mask pass + colour pass with `GL_EQUAL`), MTLDevice/MTLBuffer/MTLTexture/pipelines/compute/blit, Vulkan command recorder; CVDisplayLink, CGContext CTM, CALayer transform/mask/hitTest — `modern/corevideo`, `modern/quartzcore`; real-GPU Vulkan render still software/llvmpipe) |
 | 9 | P3.1 net/TLS/XPC | P0 | `tests/modern/net` | PART (`modern/net`: CFHTTPMessage + HTTPS with DW_TLS_CAINFO + hostname verify; `modern/xpc`: NSXPCConnection/Listener/Interface; `modern/crypto`: OpenSSL SecTrust chain) |

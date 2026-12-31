@@ -2321,3 +2321,26 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `ocr=ok=1 count=1 text=H conf=0.50 box=1` → `MODERN_ML_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 CoreText：HarfBuzz 整形（运行时 dlopen）
+
+- `swift/CoreText/CoreTextHarfBuzz.swift`（新）：`_hbSym` 通过
+  `dw_host_dlopen("libharfbuzz.so.0")`（回退 `libharfbuzz.so`）+ `dw_host_dlsym`
+  绑定 HarfBuzz C API；`harfbuzzShape(text:fontPath:pointSize:)` 读取 TTF
+  （`dw_fs_read_file`，因为 `FileManager.contents(atPath:)` 是桩）→
+  `hb_blob_create(bytes, len, 1, nil, nil)` → `hb_face_create` →
+  `hb_font_create` + `hb_ot_font_set_funcs` + `hb_font_set_scale(upem, upem)`
+  （upem 从 head 表偏移 18 读）→ `hb_buffer_create` + `hb_buffer_add_utf8`
+  + `hb_buffer_guess_segment_properties` + `hb_shape` → 遍历
+  `hb_buffer_get_glyph_infos/positions`，advance/offset 乘 pointSize/upem。
+  `harfbuzzShape(text:font:)` 用 `_ctResolveFontPath(font.fontName)` 找文件；
+  `CTLineCreateWithStringHarfBuzz` 用整形结果构造 CTRun/CTLine。
+  - **关键坑**：`hb_blob_create` 的真实签名是
+    `(const char *data, unsigned int length, hb_memory_mode_t mode, void *user_data, hb_destroy_func_t destroy)`
+    —— 网上不少绑定写成 `(mode, length, data, ...)`，会让 `hb_font_create`
+    在 `hb_face_reference_table` 里 segfault。
+- 门禁：`tests/modern/coretext` 新增
+  `harfbuzz=glyphs=5 width=85 plain=85 kern=true adv=[19, 21, 10, 14, 19] pos=[0, 19, 41, 51, 66]`
+  与 `harfbuzz=fi=1 vs 2 w=20`（DejaVu "fi" 连字：HarfBuzz 1 个字形，逐字符 2 个）
+  → `MODERN_CORETEXT_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
