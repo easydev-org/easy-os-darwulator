@@ -1180,6 +1180,18 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   `controls=gray=1 red=76 blue=29`, `bright=blue=128,128,255`,
   `blur=edge=red179 blue179`, `crop=size=2x2 red=255`,
   `transform=size=8x4`, `composite=red=127,64,0,255`, `unknown=nil`.
+- **CGContext drawing-state extras (done, P2.1 slice)**: `CoreGraphicsExtraP33.swift`
+  extensions add `drawShading(_:)` (linear/radial `CGShading` → recorded
+  linearGradient/radialGradient), `setFont(_:)` (records the CGFont
+  PostScript name), `setFontSize(_:)`, `showGlyphs(_:at:)` (records positions
+  + glyph ids), `strokeLineSegments(between:)` (one move/line/stroke per
+  pair), `currentPointOfPath` (reverse scan of the recorded ops for the last
+  moveTo/addLineTo), `endPDFPage`, `setFlatness`, `setRenderingIntent`,
+  `setShouldSmoothFonts`, `setShouldSubpixelPositionFonts`,
+  `setShouldSubpixelQuantizeFonts`, `setTextDrawingMode`, `setFillPattern`,
+  `setStrokePattern`; `_dwAppendOp` appends a `CGContextOp` from an extension
+  (still no new class-body methods).  Probe:
+  `cgextra2=shading=true font=true glyphs=true segs=2 cp=7,8`.
 - **CTFontDescriptor creation + CTFontCollection + paragraph specifier
   (done, P2.1 slice)**: `CoreText.swift` implements
   `CTFontDescriptorCreateWithAttributes` (reads `NSFontNameAttribute`/

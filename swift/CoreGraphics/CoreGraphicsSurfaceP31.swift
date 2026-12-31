@@ -908,16 +908,13 @@ public extension CGContext {
     func convertToUserSpace(_ rect: CGRect) -> CGRect { fatalError() }
 }
 public extension CGContext {
-    var currentPointOfPath: CGPoint { fatalError() }
 }
 public extension CGContext {
     var data: UnsafeMutableRawPointer? { fatalError() }
 }
 public extension CGContext {
-    func drawShading(_ shading: CGShading) { fatalError() }
 }
 public extension CGContext {
-    func endPDFPage() { fatalError() }
 }
 public extension CGContext {
     func endPage() { fatalError() }
@@ -962,40 +959,28 @@ public extension CGContext {
     func setEDRTargetHeadroom(_ headroom: Float) -> Bool { fatalError() }
 }
 public extension CGContext {
-    func setFillPattern(_ pattern: CGPattern, colorComponents components: UnsafePointer<CGFloat>) { fatalError() }
 }
 public extension CGContext {
-    func setFlatness(_ flatness: CGFloat) { fatalError() }
 }
 public extension CGContext {
-    func setFont(_ font: CGFont) { fatalError() }
 }
 public extension CGContext {
-    func setFontSize(_ size: CGFloat) { fatalError() }
 }
 public extension CGContext {
-    func setRenderingIntent(_ intent: CGColorRenderingIntent) { fatalError() }
 }
 public extension CGContext {
-    func setShouldSmoothFonts(_ shouldSmoothFonts: Bool) { fatalError() }
 }
 public extension CGContext {
-    func setShouldSubpixelPositionFonts(_ shouldSubpixelPositionFonts: Bool) { fatalError() }
 }
 public extension CGContext {
-    func setShouldSubpixelQuantizeFonts(_ shouldSubpixelQuantizeFonts: Bool) { fatalError() }
 }
 public extension CGContext {
-    func setStrokePattern(_ pattern: CGPattern, colorComponents components: UnsafePointer<CGFloat>) { fatalError() }
 }
 public extension CGContext {
-    func setTextDrawingMode(_ mode: CGTextDrawingMode) { fatalError() }
 }
 public extension CGContext {
-    func showGlyphs(_ glyphs: [CGGlyph], at positions: [CGPoint]) { fatalError() }
 }
 public extension CGContext {
-    func strokeLineSegments(between points: [CGPoint]) { fatalError() }
 }
 public extension CGContext {
     func synchronize() { fatalError() }

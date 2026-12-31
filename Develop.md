@@ -2143,3 +2143,22 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   spec=true spec2=true` → `MODERN_CORETEXT_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 CGContext：drawShading / setFont / showGlyphs / strokeLineSegments / currentPointOfPath
+
+- `swift/CoreGraphics/CoreGraphicsExtraP33.swift`（extension）+ 删除
+  `CoreGraphicsSurfaceP31.swift` 中对应 fatalError 桩：
+  - `_dwAppendOp(name, args, label)`：extension 内直接 `ops.append(CGContextOp)`。
+  - `drawShading(_:)`：linear → `drawLinearGradient(colors:locations:start:end:)`，
+    radial → `drawRadialGradient(colors:locations:startCenter:startRadius:
+    endCenter:endRadius:)`。
+  - `setFont(_:)`（记录 `postScriptName`：`CFString.utf8String` 取 C 串）、
+    `setFontSize(_:)`、`showGlyphs(_:at:)`（位置平铺 + 字形 id 列表）。
+  - `strokeLineSegments(between:)`：每两个点一组 beginPath/move/addLine/strokePath。
+  - `currentPointOfPath`：倒序扫 ops 里最后的 moveTo/addLineTo 坐标。
+  - `endPDFPage`/`setFlatness`/`setRenderingIntent`/`setShouldSmoothFonts`/
+    `setShouldSubpixelPositionFonts`/`setShouldSubpixelQuantizeFonts`/
+    `setTextDrawingMode`/`setFillPattern`/`setStrokePattern` 记录对应 op。
+- 门禁：`tests/modern/imaging` 新增 `cgextra2=shading=true font=true glyphs=true
+  segs=2 cp=7,8` → `MODERN_IMAGING_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

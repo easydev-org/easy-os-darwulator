@@ -120,6 +120,20 @@ struct ImagingProbe {
         xctx.setShadow(offset: CGSize(width: 1, height: 1), blur: 2)
         let xops = xctx.ops.map { $0.name }
         print("cgextra=curve=\(xops.contains("addCurve")) cmyk=\(xops.contains("setFillColor")) fill=\(xops.filter { $0 == "fillPath" }.count) stroke=\(xops.contains("stroke")) shadow=\(xops.contains("setShadow")) rule=\(xops.contains("setFillRule"))")
+        // P2.1 CGContext: drawShading / setFont / showGlyphs / strokeLineSegments / currentPointOfPath
+        let gs2 = CGContext(width: 20, height: 20)
+        let grad = CGGradient(colorsSpace: nil, colors: [CGColor(red: 1, green: 0, blue: 0, alpha: 1), CGColor(red: 0, green: 0, blue: 1, alpha: 1)], locations: [0, 1])!
+        let shading = CGShading(gradient: grad, start: CGPoint(x: 0, y: 0), end: CGPoint(x: 20, y: 0))
+        gs2.drawShading(shading)
+        let cf = CTFontCreateWithName("DejaVuSans", 18, nil)
+        gs2.setFont(CTFontCopyGraphicsFont(cf, nil))
+        gs2.setFontSize(18)
+        gs2.showGlyphs([cf.glyphID(forCharacter: 65)], at: [CGPoint(x: 4, y: 10)])
+        gs2.strokeLineSegments(between: [CGPoint(x: 0, y: 0), CGPoint(x: 5, y: 5), CGPoint(x: 6, y: 6), CGPoint(x: 9, y: 9)])
+        gs2.beginPath(); gs2.move(to: CGPoint(x: 3, y: 4)); gs2.addLine(to: CGPoint(x: 7, y: 8))
+        let cp = gs2.currentPointOfPath
+        let gops = gs2.ops.map { $0.name }
+        print("cgextra2=shading=\(gops.contains("linearGradient")) font=\(gops.contains("setFont") && gops.contains("setFontSize")) glyphs=\(gops.contains("showGlyphs")) segs=\(gops.filter { $0 == "strokePath" }.count) cp=\(Int(cp.x)),\(Int(cp.y))")
         print("IMAGING_PROBE_DONE")
     }
 }

@@ -19,6 +19,7 @@ rep=tiff=true magic=1 rt=1 2x2 g=255 png=true jpeg=1 rgb=true
 nsimg=tiff=true rt=1 4x4
 nsimg2=focus=true 8x6 px=192 data=true reps=1 best=true template=true name=dwtest set=true
 cgextra=curve=true cmyk=true fill=2 stroke=true shadow=true rule=true
+cgextra2=shading=true font=true glyphs=true segs=2 cp=7,8
 IMAGING_PROBE_DONE
 EXP
 )"

@@ -25,6 +25,59 @@ public extension CGContext {
     func _dwSetFillRuleEvenOdd() {
         ops.append(CGContextOp(name: "setFillRule", args: [1], label: ""))
     }
+    /// Append a recorded op without adding methods to the class body.
+    func _dwAppendOp(_ name: String, _ args: [CGFloat], _ label: String = "") {
+        ops.append(CGContextOp(name: name, args: args, label: label))
+    }
+    /// Replay a CGShading: linear → drawLinearGradient, radial → drawRadialGradient.
+    func drawShading(_ shading: CGShading) {
+        guard let g = shading.gradient else { return }
+        let locs = g.locations ?? (0..<g.colors.count).map { CGFloat($0) / CGFloat(max(1, g.colors.count - 1)) }
+        if shading.isRadial {
+            drawRadialGradient(colors: g.colors, locations: locs, startCenter: shading.start, startRadius: shading.startRadius, endCenter: shading.end, endRadius: shading.endRadius)
+        } else {
+            drawLinearGradient(colors: g.colors, locations: locs, start: shading.start, end: shading.end)
+        }
+    }
+    func setFont(_ font: CGFont) {
+        var lbl = ""
+        if let ps = font.postScriptName { lbl = ps.utf8String.map { String(cString: $0) } ?? "" }
+        _dwAppendOp("setFont", [], lbl)
+    }
+    func setFontSize(_ size: CGFloat) { _dwAppendOp("setFontSize", [size]) }
+    func showGlyphs(_ glyphs: [CGGlyph], at positions: [CGPoint]) {
+        var a: [CGFloat] = []
+        for p in positions { a.append(p.x); a.append(p.y) }
+        let lbl = glyphs.map { String($0) }.joined(separator: ",")
+        _dwAppendOp("showGlyphs", a, lbl)
+    }
+    func strokeLineSegments(between points: [CGPoint]) {
+        var i = 0
+        while i + 1 < points.count {
+            beginPath(); move(to: points[i]); addLine(to: points[i + 1]); strokePath()
+            i += 2
+        }
+    }
+    var currentPointOfPath: CGPoint {
+        // Last moveTo/addLineTo coordinate in the recorded ops (reverse scan).
+        for op in ops.reversed() {
+            if (op.name == "moveTo" || op.name == "addLineTo") && op.args.count >= 2 {
+                return CGPoint(x: op.args[0], y: op.args[1])
+            }
+            if op.name == "beginPath" { break }
+        }
+        return .zero
+    }
+    func endPDFPage() { _dwAppendOp("endPDFPage", []) }
+    func setFlatness(_ flatness: CGFloat) { _dwAppendOp("setFlatness", [flatness]) }
+    func setRenderingIntent(_ intent: CGColorRenderingIntent) { _dwAppendOp("setRenderingIntent", [CGFloat(intent.rawValue)]) }
+    func setShouldSmoothFonts(_ v: Bool) { _dwAppendOp("setShouldSmoothFonts", [v ? 1 : 0]) }
+    func setShouldSubpixelPositionFonts(_ v: Bool) { _dwAppendOp("setShouldSubpixelPositionFonts", [v ? 1 : 0]) }
+    func setShouldSubpixelQuantizeFonts(_ v: Bool) { _dwAppendOp("setShouldSubpixelQuantizeFonts", [v ? 1 : 0]) }
+    func setTextDrawingMode(_ mode: CGTextDrawingMode) { _dwAppendOp("setTextDrawingMode", [CGFloat(mode.rawValue)]) }
+    func setFillPattern(_ pattern: CGPattern, colorComponents components: UnsafePointer<CGFloat>) { _dwAppendOp("setFillPattern", []) }
+    func setStrokePattern(_ pattern: CGPattern, colorComponents components: UnsafePointer<CGFloat>) { _dwAppendOp("setStrokePattern", []) }
+    /// Append a recorded op without adding methods to the class body.
 }
 public extension CGContext {
     func beginTransparencyLayer(in rect: CGRect, auxiliaryInfo auxInfo: CFDictionary?) { saveGState() }
