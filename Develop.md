@@ -2259,3 +2259,40 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   生成文件）→ `MODERN_COREIMAGE_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 PDF：CGPDF 对象模型 + 内容流扫描器
+
+- `swift/CoreGraphics/CoreGraphicsPDFObjects.swift`（新）：
+  - 小型 PDF 词法/解析器：`_DwPDFLexer`（名字/数字/字符串/数组/字典/
+    注释/间接引用）、`_dwPDFParseVal`、`_dwPDFParseObjects`；值类型
+    `_DwPDFVal`（null/bool/int/real/name/string/array/dict/stream）。
+  - side tables（按 `ObjectIdentifier` 盒对象）：字典/数组/流/字符串/内容流/
+    操作符表/扫描器/对象/名字 C 串缓存。
+  - 函数：`CGPDFDictionaryGetCount/Integer/Number/Boolean/Name/String/Array/
+    Dictionary/Stream/Object`、`CGPDFArrayGetCount/Integer/Number/Name/String/
+    Boolean/Dictionary/Array/Stream/Object/Null`、`CGPDFStreamGetDictionary`、
+    `CGPDFStreamCopyData`、`CGPDFStringGetBytePtr/CopyTextString`、
+    `CGPDFOperatorTableCreate/Retain/Release/SetCallback`、
+    `CGPDFContentStreamCreateWithPage/WithStream/Retain/Release/GetStreams/
+    GetResource`、`CGPDFScannerCreate/Retain/Release/GetContentStream/Stop/
+    Scan`、`CGPDFScannerPopNumber/Integer/Name/String/Boolean/Array/Dictionary/
+    Stream/Object`、`CGPDFDictionaryApplyFunction/Block`、
+    `CGPDFArrayApplyBlock`。Swift 实现 + 末尾手写 `@_cdecl` C-ABI 包装
+    （`_c_CGPDF…` 导出未修饰的 `CGPDF…` 符号）。
+  - `CGPDFScannerScan`：从内容流（`_dwPDFPageContentLines` 或 stream data）取
+    文本，按空白切 token；命中操作符表则调用回调，否则数字/名字/字符串/布尔
+    压栈；`CGPDFScannerPop*` 弹栈。
+  - **关键坑**：`CGPDFOperatorCallback` 是 C 函数指针，Swift 里当成普通闭包
+    存 dict 直接调用会 segfault（`scan=ok=1 ops=0` 后崩）→ 表里存
+    `unsafeBitCast(cb, to: UnsafeMutableRawPointer.self)`，调用时
+    `unsafeBitCast(raw, to: @convention(c) (CGPDFScannerRef?, UnsafeMutableRawPointer?) -> Void.self)`；
+    C-ABI 包装的参数类型也要用 `@convention(c)` typealias（否则
+    `unsafeBitCast` 报不同大小）。
+  - **坑**：`CGPDFContentStreamCreateWithPage/WithStream`、`CGPDFScannerCreate`、
+    `CGPDFContentStreamRetain`、`CGPDFOperatorTableRetain`、`CGPDFScannerRetain`
+    在 Apple 头文件里返回 non-optional → Swift 侧也返回 non-optional，否则
+    `tests/oracle/conformance.py` 报 7 条 NEW DRIFT（CGPDF* 签名不匹配）。
+  - `CoreGraphicsSurfaceP32.swift` 里对应的 60 行 `fatalError` 桩全部删除。
+- 门禁：`tests/modern/pdf/pdfkitprobe.m` 追加 `pdfobj=scan=1 ops=6 nums=3`
+  （run.sh 的 `kwant` 同步）→ `MODERN_PDFKIT_PASS` 3 次；run_all 111/111。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

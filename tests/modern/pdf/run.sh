@@ -46,6 +46,7 @@ pdfkit=doc=1 pages=1 ver=1.4 enc=0
 pdfkit=page=1 box=100x80 rot=0 ref=1
 pdfkit=draw=255,0,0
 pdfkit=thumb=1 size=8x8
+pdfobj=scan=1 ops=6 nums=3
 EXP
 )"
 if [ "$kout" = "$kwant" ]; then echo "MODERN_PDFKIT_PASS"; else echo "MODERN_PDFKIT_FAIL"; diff <(printf '%s\n' "$kwant") <(printf '%s\n' "$kout") || true; exit 1; fi

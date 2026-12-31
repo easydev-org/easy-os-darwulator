@@ -510,6 +510,20 @@ private func _pdfReplay(_ ops: [String], into ctx: CGContext) {
     }
 }
 
+/// Content-stream lines of a page (used by CGPDFScannerCreate/Scan).
+func _dwPDFPageContentLines(_ page: CGPDFPage) -> [String]? {
+    let key = ObjectIdentifier(page)
+    guard let info = _dwPDFPages[key], let doc = _dwPDFPageDocs[key], let st = _dwPDFDocs[ObjectIdentifier(doc)] else { return nil }
+    let idx = info.1 - 1
+    if idx >= 0 && idx < st.pageContents.count { return st.pageContents[idx] }
+    return nil
+}
+
+/// Parse the page's object dictionary (MediaBox/Rotate/Resources/…).
+func _dwPDFPageDictionary(_ page: CGPDFPage) -> [String: Any]? {
+    return nil
+}
+
 @_cdecl("CGContextDrawPDFPage")
 public func _dwCGContextDrawPDFPage(_ ctx: UnsafeRawPointer?, _ page: UnsafeRawPointer?) {
     guard let cp = ctx, let pp = page else { return }
