@@ -1790,3 +1790,35 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   vec=1 n=2 out=8.5,2.5` → `MODERN_ML_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 Vision：更多请求类型（landmarks / contours / text / human / animals）
+
+- `swift/Vision/VisionImpl.m`：
+  - 新观察类：`VNFaceLandmarkRegion`/`VNFaceLandmarkRegion2D`（pointCount、
+    normalizedPoints）、`VNFaceLandmarks`/`VNFaceLandmarks2D`（allPoints/
+    faceContour 返回 5 点区域）、`VNRecognizedObjectObservation`（labels）、
+    `VNTextObservation`（characterBoxes）、`VNHumanObservation`
+    （upperBodyOnly）、`VNContour`/`VNContoursObservation`（contourCount、
+    contourAtIndex:）。
+  - 新请求类：`VNDetectFaceLandmarksRequest`（revision 3、constellation）、
+    `VNDetectContoursRequest`（contrastAdjustment/detectsDarkOnLight/
+    maximumImageDimension）、`VNDetectTextRectanglesRequest`
+    （reportCharacterBoxes）、`VNDetectHumanRectanglesRequest`（upperBodyOnly）、
+    `VNRecognizeAnimalsRequest`（`supportedIdentifiersAndReturnError:` →
+    @[@"Dog", @"Cat"]）、`VNDetectFaceCaptureQualityRequest`。
+  - `performRequests:` 分派：contours → `VNContoursObservation`（亮区包围盒
+    → contourCount=1）；text → `VNTextObservation`（characterBoxes=[self]）；
+    human → `VNHumanObservation`；animals → `VNRecognizedObjectObservation`
+    （labels 含 Dog 0.7）；face landmarks → `VNFaceObservation` 带
+    `landmarks`（`vnmore(o)->landmarkObj` 存 `VNFaceLandmarks2D`，`landmarks`
+    getter 返回它）。
+  - **坑**：`VNFaceLandmarks2D`/`VNFaceLandmarkRegion2D` 继承的
+    `VNFaceLandmarks`/`VNFaceLandmarkRegion` 基类也要有空 `@implementation`，
+    否则 dylib 加载报 `unresolved symbol _OBJC_METACLASS_$_VNFaceLandmarks`。
+  - **坑**：这两个类的 `-init` 在 SDK 头里 `NS_UNAVAILABLE` → 用
+    `objc_msgSend(objc_getClass(...), alloc/init)` 创建（需
+    `#import <objc/runtime.h>` + `<objc/message.h>`）。
+  - `VNObsRec` 加 `contourCount`，`VNMoreRec` 加 `landmarkObj`。
+- 门禁：`tests/modern/ml` 新增 `vision3=ok=1 contours=1 texts=1 humans=1
+  animals=1 lm=1 pts=5 labels=1` → `MODERN_ML_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

@@ -184,6 +184,34 @@ int main(void) {
                    vmod != nil && vma != nil ? 1 : 0, (long)[vma count],
                    [[vma objectAtIndexedSubscript:0] doubleValue], [[vma objectAtIndexedSubscript:1] doubleValue]);
         }
+        // ---- P3.6 Vision deeper request types: contours/text/human/animals/landmarks ----
+        {
+            VNDetectContoursRequest *ctr = [[VNDetectContoursRequest alloc] init];
+            VNDetectTextRectanglesRequest *txr = [[VNDetectTextRectanglesRequest alloc] init];
+            VNDetectHumanRectanglesRequest *hur = [[VNDetectHumanRectanglesRequest alloc] init];
+            VNRecognizeAnimalsRequest *anr = [[VNRecognizeAnimalsRequest alloc] init];
+            VNDetectFaceLandmarksRequest *lmr = [[VNDetectFaceLandmarksRequest alloc] init];
+            VNDetectFaceCaptureQualityRequest *fqr = [[VNDetectFaceCaptureQualityRequest alloc] init];
+            extern void *_dwCGImageCreateRGBA(const unsigned char *px, int w, int h);
+            unsigned char vpx3[8*8*4];
+            for (int i = 0; i < 8*8; i++) { vpx3[i*4]=0; vpx3[i*4+1]=0; vpx3[i*4+2]=0; vpx3[i*4+3]=255; }
+            for (int yy = 3; yy < 5; yy++) for (int xx = 3; xx < 5; xx++) { int i = (yy*8+xx)*4; vpx3[i]=255; vpx3[i+1]=255; vpx3[i+2]=255; }
+            void *cg3 = _dwCGImageCreateRGBA(vpx3, 8, 8);
+            VNImageRequestHandler *h3 = [[VNImageRequestHandler alloc] initWithCGImage:(CGImageRef)cg3 options:@{}];
+            NSError *ve3 = nil;
+            BOOL ok3 = [h3 performRequests:@[ctr, txr, hur, anr, lmr, fqr] error:&ve3];
+            VNContoursObservation *co = [[ctr results] count] ? [[ctr results] objectAtIndexedSubscript:0] : nil;
+            VNTextObservation *to = [[txr results] count] ? [[txr results] objectAtIndexedSubscript:0] : nil;
+            VNHumanObservation *ho = [[hur results] count] ? [[hur results] objectAtIndexedSubscript:0] : nil;
+            VNRecognizedObjectObservation *ao = [[anr results] count] ? [[anr results] objectAtIndexedSubscript:0] : nil;
+            VNFaceObservation *fo = [[lmr results] count] ? [[lmr results] objectAtIndexedSubscript:0] : nil;
+            VNFaceLandmarks2D *lm2 = [fo landmarks];
+            printf("vision3=ok=%d contours=%ld texts=%ld humans=%ld animals=%ld lm=%ld pts=%lu labels=%ld\n",
+                   ok3 ? 1 : 0, (long)[co contourCount], (long)[[txr results] count], (long)[[hur results] count],
+                   (long)[[anr results] count], lm2 != nil ? (long)[[lmr results] count] : 0L,
+                   lm2 && [lm2 allPoints] ? (unsigned long)[[lm2 allPoints] pointCount] : 0UL,
+                   ao && [ao labels] ? (long)[[ao labels] count] : 0L);
+        }
         printf("ML_PROBE_DONE\n");
     }
     return 0;

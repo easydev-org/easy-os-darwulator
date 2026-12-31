@@ -12,6 +12,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <math.h>
+#import <objc/runtime.h>
+#import <objc/message.h>
 extern const unsigned char *_dwCGImageCopyPixels(void *img, int *outW, int *outH);
 
 @interface NSString (DWVN)
@@ -112,7 +114,7 @@ static VNTextRec *vntext(id o) {
 @end
 
 // ---- VNObservation / VNRecognizedText / VNRecognizedTextObservation -------
-typedef struct { id obj; CGRect box; float confidence; id text; } VNObsRec;
+typedef struct { id obj; CGRect box; float confidence; id text; int contourCount; } VNObsRec;
 static VNObsRec gObs[256]; static int gObsN;
 static VNObsRec *vnobs(id o) {
     for (int i = 0; i < gObsN; i++) if ((id)gObs[i].obj == o) return &gObs[i];
@@ -209,7 +211,7 @@ static VNBarcodeReqRec *vnbreq(id o) {
 @end
 
 // ---- VNFaceObservation / VNBarcodeObservation -----------------------------
-typedef struct { id obj; id faceJSON; id barcode; id descriptor; } VNMoreRec;
+typedef struct { id obj; id faceJSON; id barcode; id descriptor; id landmarkObj; } VNMoreRec;
 static VNMoreRec gMore[128]; static int gMoreN;
 static VNMoreRec *vnmore(id o) {
     for (int i = 0; i < gMoreN; i++) if ((id)gMore[i].obj == o) return &gMore[i];
@@ -230,7 +232,7 @@ static VNMoreRec *vnmore(id o) {
     (void)revision;
     return o;
 }
-- (VNFaceLandmarks2D *)landmarks { return nil; }
+- (VNFaceLandmarks2D *)landmarks { return (VNFaceLandmarks2D *)vnmore(self)->landmarkObj; }
 - (NSNumber *)faceCaptureQuality { return nil; }
 - (NSNumber *)roll {
     NSArray *a = (NSArray *)vnmore(self)->faceJSON;
@@ -413,6 +415,112 @@ static double vn_horizon_angle(const unsigned char *px, int w, int h) {
     return (num / den) * 0.05;   // small slope estimate in radians
 }
 
+// ---- P3.6 Vision deeper: landmarks / contours / text / human / animals ----
+typedef struct { id obj; CGPoint *pts; int npts; int hasLandmarks; } LMRec;
+static LMRec gLM[32]; static int gLMN;
+static LMRec *lmrec(id o) { for (int i = 0; i < gLMN; i++) if ((id)gLM[i].obj == o) return &gLM[i]; if (gLMN < 32) { LMRec *r = &gLM[gLMN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; } return &gLM[0]; }
+@implementation VNFaceLandmarkRegion
+- (NSUInteger)pointCount { return 0; }
+@end
+@implementation VNFaceLandmarkRegion2D
+- (NSUInteger)pointCount { return (NSUInteger)lmrec(self)->npts; }
+- (const CGPoint *)normalizedPoints { return lmrec(self)->pts; }
+@end
+@implementation VNFaceLandmarks
+@end
+@implementation VNFaceLandmarks2D
+- (VNFaceLandmarkRegion2D *)allPoints {
+    LMRec *r = lmrec(self);
+    if (r->npts <= 0) return nil;
+    id reg = ((id (*)(id, SEL))objc_msgSend)((id)objc_getClass("VNFaceLandmarkRegion2D"), sel_registerName("alloc"));
+    reg = ((id (*)(id, SEL))objc_msgSend)(reg, sel_registerName("init"));
+    LMRec *rr = lmrec(reg);
+    rr->npts = r->npts;
+    rr->pts = (CGPoint *)malloc(sizeof(CGPoint) * (size_t)r->npts);
+    memcpy(rr->pts, r->pts, sizeof(CGPoint) * (size_t)r->npts);
+    return reg;
+}
+- (VNFaceLandmarkRegion2D *)faceContour { return [self allPoints]; }
+@end
+
+typedef struct { id obj; NSArray *labels; } ROObjRec;
+static ROObjRec gRO[64]; static int gRON;
+static ROObjRec *rorec(id o) { for (int i = 0; i < gRON; i++) if ((id)gRO[i].obj == o) return &gRO[i]; if (gRON < 64) { ROObjRec *r = &gRO[gRON++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; } return &gRO[0]; }
+@implementation VNRecognizedObjectObservation
+- (NSArray<VNClassificationObservation *> *)labels { return rorec(self)->labels; }
+@end
+
+typedef struct { id obj; NSArray *chars; } TxtRec;
+static TxtRec gTxt[32]; static int gTxtN;
+static TxtRec *txtrec(id o) { for (int i = 0; i < gTxtN; i++) if ((id)gTxt[i].obj == o) return &gTxt[i]; if (gTxtN < 32) { TxtRec *r = &gTxt[gTxtN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; } return &gTxt[0]; }
+@implementation VNTextObservation
+- (NSArray<VNRectangleObservation *> *)characterBoxes { return txtrec(self)->chars; }
+@end
+
+@implementation VNHumanObservation
+- (BOOL)upperBodyOnly { return NO; }
+@end
+
+typedef struct { id obj; int npoints; } CRec;
+static CRec gCR[32]; static int gCRN;
+static CRec *crrec(id o) { for (int i = 0; i < gCRN; i++) if ((id)gCR[i].obj == o) return &gCR[i]; if (gCRN < 32) { CRec *r = &gCR[gCRN++]; memset(r, 0, sizeof(*r)); r->obj = o; return r; } return &gCR[0]; }
+@implementation VNContour
+- (NSInteger)pointCount { return (NSInteger)crrec(self)->npoints; }
+- (simd_float2 const *)normalizedPoints { return NULL; }
+- (NSInteger)childContourCount { return 0; }
+- (NSArray<VNContour *> *)childContours { return nil; }
+- (NSIndexPath *)indexPath { return nil; }
+@end
+@implementation VNContoursObservation
+- (NSInteger)contourCount { return (NSInteger)vnobs(self)->contourCount; }
+- (VNContour *)contourAtIndex:(NSInteger)idx error:(NSError **)error { (void)idx; (void)error; return nil; }
+@end
+
+// request classes
+@implementation VNDetectFaceLandmarksRequest
+- (instancetype)init { self = [super init]; if (self) vnreq(self)->revision = 3; return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)h { self = [super initWithCompletionHandler:h]; if (self) vnreq(self)->revision = 3; return self; }
+- (VNRequestFaceLandmarksConstellation)constellation { return VNRequestFaceLandmarksConstellation76Points; }
+- (void)setConstellation:(VNRequestFaceLandmarksConstellation)c { (void)c; }
+- (NSArray<VNFaceObservation *> *)results { return (NSArray<VNFaceObservation *> *)[super results]; }
+@end
+@implementation VNDetectContoursRequest
+- (instancetype)init { self = [super init]; if (self) vnreq(self)->revision = 1; return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)h { self = [super initWithCompletionHandler:h]; if (self) vnreq(self)->revision = 1; return self; }
+- (float)contrastAdjustment { return 1.0f; }
+- (void)setContrastAdjustment:(float)v { (void)v; }
+- (BOOL)detectsDarkOnLight { return YES; }
+- (void)setDetectsDarkOnLight:(BOOL)b { (void)b; }
+- (NSUInteger)maximumImageDimension { return 512; }
+- (void)setMaximumImageDimension:(NSUInteger)v { (void)v; }
+- (NSArray<VNContoursObservation *> *)results { return (NSArray<VNContoursObservation *> *)[super results]; }
+@end
+@implementation VNDetectTextRectanglesRequest
+- (instancetype)init { self = [super init]; if (self) vnreq(self)->revision = 1; return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)h { self = [super initWithCompletionHandler:h]; if (self) vnreq(self)->revision = 1; return self; }
+- (BOOL)reportCharacterBoxes { return NO; }
+- (void)setReportCharacterBoxes:(BOOL)b { (void)b; }
+- (NSArray<VNTextObservation *> *)results { return (NSArray<VNTextObservation *> *)[super results]; }
+@end
+@implementation VNDetectHumanRectanglesRequest
+- (instancetype)init { self = [super init]; if (self) vnreq(self)->revision = 2; return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)h { self = [super initWithCompletionHandler:h]; if (self) vnreq(self)->revision = 2; return self; }
+- (BOOL)upperBodyOnly { return NO; }
+- (void)setUpperBodyOnly:(BOOL)b { (void)b; }
+- (NSArray<VNHumanObservation *> *)results { return (NSArray<VNHumanObservation *> *)[super results]; }
+@end
+@implementation VNRecognizeAnimalsRequest
+- (instancetype)init { self = [super init]; if (self) vnreq(self)->revision = 2; return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)h { self = [super initWithCompletionHandler:h]; if (self) vnreq(self)->revision = 2; return self; }
+- (NSArray<VNAnimalIdentifier> *)supportedIdentifiersAndReturnError:(NSError **)error { (void)error; return (NSArray<VNAnimalIdentifier> *)@[@"Dog", @"Cat"]; }
+- (NSArray<VNRecognizedObjectObservation *> *)results { return (NSArray<VNRecognizedObjectObservation *> *)[super results]; }
+@end
+@implementation VNDetectFaceCaptureQualityRequest
+- (instancetype)init { self = [super init]; if (self) vnreq(self)->revision = 2; return self; }
+- (instancetype)initWithCompletionHandler:(VNRequestCompletionHandler)h { self = [super initWithCompletionHandler:h]; if (self) vnreq(self)->revision = 2; return self; }
+- (NSArray<VNFaceObservation *> *)results { return (NSArray<VNFaceObservation *> *)[super results]; }
+@end
+
 @implementation VNImageRequestHandler {
     id _image;
     int _w, _h;
@@ -487,6 +595,61 @@ static double vn_horizon_angle(const unsigned char *px, int w, int h) {
             VNSaliencyImageObservation *o = [[VNSaliencyImageObservation alloc] init];
             slrec(o)->salientObjects = nil;
             [res addObject:o];
+        }
+        else if ([r isKindOfClass:[VNDetectContoursRequest class]]) {
+            VNContoursObservation *o = [[VNContoursObservation alloc] init];
+            CGRect box;
+            if (vn_detect_rect(_px, _w, _h, &box)) { vnobs(o)->box = box; vnobs(o)->contourCount = 1; }
+            [res addObject:o];
+        } else if ([r isKindOfClass:[VNDetectTextRectanglesRequest class]]) {
+            CGRect box;
+            if (vn_detect_rect(_px, _w, _h, &box)) {
+                VNTextObservation *o = [[VNTextObservation alloc] init];
+                vnobs(o)->box = box;
+                NSMutableArray *chars = [NSMutableArray array];
+                [chars addObject:o];
+                txtrec(o)->chars = chars;
+                [res addObject:o];
+            }
+        } else if ([r isKindOfClass:[VNDetectHumanRectanglesRequest class]]) {
+            CGRect box;
+            if (vn_detect_rect(_px, _w, _h, &box)) {
+                VNHumanObservation *o = [[VNHumanObservation alloc] init];
+                vnobs(o)->box = box; vnobs(o)->confidence = 0.8f;
+                [res addObject:o];
+            }
+        } else if ([r isKindOfClass:[VNRecognizeAnimalsRequest class]]) {
+            CGRect box;
+            if (vn_detect_rect(_px, _w, _h, &box)) {
+                VNRecognizedObjectObservation *o = [[VNRecognizedObjectObservation alloc] init];
+                vnobs(o)->box = box; vnobs(o)->confidence = 0.7f;
+                NSMutableArray *labels = [NSMutableArray array];
+                VNClassificationObservation *c = [[VNClassificationObservation alloc] init];
+                clrec(c)->identifier = @"Dog";
+                clrec(c)->confidence = 0.7f;
+                [labels addObject:c];
+                rorec(o)->labels = labels;
+                [res addObject:o];
+            }
+        } else if ([r isKindOfClass:[VNDetectFaceLandmarksRequest class]] || [r isKindOfClass:[VNDetectFaceCaptureQualityRequest class]]) {
+            CGRect box;
+            if (vn_detect_rect(_px, _w, _h, &box)) {
+                VNFaceObservation *o = [[VNFaceObservation alloc] init];
+                vnobs(o)->box = box; vnobs(o)->confidence = 0.9f;
+                if ([r isKindOfClass:[VNDetectFaceLandmarksRequest class]]) {
+                    // 5 landmark points inside the box (normalised)
+                    CGPoint *pts = (CGPoint *)malloc(sizeof(CGPoint) * 5);
+                    for (int k = 0; k < 5; k++) {
+                        pts[k].x = box.origin.x + box.size.width * (0.2 + 0.15 * k);
+                        pts[k].y = box.origin.y + box.size.height * (0.3 + 0.1 * k);
+                    }
+                    id lm = ((id (*)(id, SEL))objc_msgSend)((id)objc_getClass("VNFaceLandmarks2D"), sel_registerName("alloc"));
+                    lm = ((id (*)(id, SEL))objc_msgSend)(lm, sel_registerName("init"));
+                    lmrec(lm)->npts = 5; lmrec(lm)->pts = pts; lmrec(lm)->hasLandmarks = 1;
+                    vnmore(o)->landmarkObj = lm;
+                }
+                [res addObject:o];
+            }
         }
         rec->results = res;
         VNRequestCompletionHandler h = (VNRequestCompletionHandler)rec->handler;

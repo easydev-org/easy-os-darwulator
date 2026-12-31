@@ -1038,6 +1038,16 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   reads the quality from `props` (CFNumber double type 13) for JPEG (1..100),
   WebP and HEIC.  Probe: `dest=lo=N hi=N copy=1` (quality 0.2 JPEG smaller
   than default 0.9 JPEG; CopyImageSource returns 1).
+- **Vision more request types (done, P3.6 slice)**: `VisionImpl.m` adds
+  `VNDetectFaceLandmarksRequest` (+ `VNFaceLandmarks`/`VNFaceLandmarks2D`/
+  `VNFaceLandmarkRegion`/`VNFaceLandmarkRegion2D`; 5 normalized landmark points
+  from the detected box), `VNDetectContoursRequest` (`VNContoursObservation`/
+  `VNContour`, contourCount=1 for a bright region), `VNDetectTextRectanglesRequest`
+  (`VNTextObservation` + `characterBoxes`), `VNDetectHumanRectanglesRequest`
+  (`VNHumanObservation`), `VNRecognizeAnimalsRequest`
+  (`VNRecognizedObjectObservation` + `labels`, `supportedIdentifiersAndReturnError:`
+  → Dog/Cat), `VNDetectFaceCaptureQualityRequest`.  Probe:
+  `vision3=ok=1 contours=1 texts=1 humans=1 animals=1 lm=1 pts=5 labels=1`.
 - **CoreML MLMultiArray + vector-output models (done, P3.6 slice)**:
   `CoreMLImpl.m` adds `MLMultiArray` (side table shape/dataType/count/
   `dataPointer`/`objectAtIndexedSubscript:`/`setObject:atIndexedSubscript:`/
@@ -1164,7 +1174,7 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
 | 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART (`modern/fs`, `modern/sys`: FSEvents, session trash/xattr, search paths, NSUserDefaults, .strings) |
 | 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART (`modern/sys`: app container, launchd/plist, localization) |
-| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer, AVAssetExportSession, WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency computed from image pixels, CoreImage pixel filters; remaining: native neural detectors (OCR/face), WebKit layout/rendering, real media codecs) |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer, AVAssetExportSession, WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters; remaining: native neural detectors (OCR/face), WebKit layout/rendering, real media codecs) |
 
 **Global acceptance for every stream**
 1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate
