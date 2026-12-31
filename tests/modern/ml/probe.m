@@ -236,6 +236,27 @@ int main(void) {
                    ot ? [[ot string] UTF8String] : "(null)", ot ? [ot confidence] : 0.0,
                    oo && [oo boundingBox].size.width > 0.05 ? 1 : 0);
         }
+        // ---- P3.6: face rectangle detection (skin-tone region) ----
+        {
+            extern void *_dwCGImageCreateRGBA(const unsigned char *px, int w, int h);
+            int w = 100, h = 100;
+            unsigned char fpx[100 * 100 * 4];
+            for (int i = 0; i < w * h; i++) { fpx[i*4]=30; fpx[i*4+1]=60; fpx[i*4+2]=120; fpx[i*4+3]=255; }
+            for (int y = 25; y < 75; y++) for (int x = 30; x < 70; x++) {
+                int dx = x - 50, dy = y - 50;
+                if ((dx*dx)/400.0 + (dy*dy)/625.0 <= 1.0) { int i = (y*w+x)*4; fpx[i]=224; fpx[i+1]=172; fpx[i+2]=140; }
+            }
+            void *fcg = _dwCGImageCreateRGBA(fpx, w, h);
+            VNImageRequestHandler *fh = [[VNImageRequestHandler alloc] initWithCGImage:(CGImageRef)fcg options:@{}];
+            VNDetectFaceRectanglesRequest *freq2 = [[VNDetectFaceRectanglesRequest alloc] init];
+            NSError *ferr = nil;
+            BOOL fok = [fh performRequests:@[freq2] error:&ferr];
+            NSArray *fres = [freq2 results];
+            VNFaceObservation *fob = fres.count ? [fres objectAtIndexedSubscript:0] : nil;
+            CGRect fb = fob ? [fob boundingBox] : CGRectMake(0, 0, 0, 0);
+            printf("face=ok=%d count=%d box=%.2f,%.2f,%.2f,%.2f\n", fok ? 1 : 0, (int)fres.count,
+                   fb.origin.x, fb.origin.y, fb.size.width, fb.size.height);
+        }
         printf("ML_PROBE_DONE\n");
     }
     return 0;

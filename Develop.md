@@ -2425,3 +2425,20 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 Vision：人脸矩形检测（肤色模型）
+
+- `swift/Vision/VisionImpl.m`：`dw_vn_detect_face(px, w, h, &box)` — YCbCr 肤色
+  模型（Chai & Ngan：`Y>40`、`77<=Cb<=127`、`133<=Cr<=173`）统计肤色像素
+  包围盒；要求肤色像素 > 2% 面积且包围盒宽 > w/6、高 > h/6；输出 Vision
+  归一化左下原点坐标。`performRequests:` 新增 `VNDetectFaceRectanglesRequest`
+  分支（在 landmarks/quality 分支之前）：命中则生成 `VNFaceObservation`
+  （box + confidence 0.85），否则空结果（NULL 图像探针保持 0）。
+  `VNFaceObservation` 增加 `-boundingBox`（之前只有类方法设置 box，实例
+  getter 缺失导致读到 0）。
+  - **坑**：`vnobs` 函数定义在 `VNDetectedObjectObservation` 实现之后，不能
+    在文件前部给 `VNDetectedObjectObservation` 加 `boundingBox`（隐式声明
+    报错）→ 把 getter 加在 `VNFaceObservation` 上。
+- 门禁：`tests/modern/ml/probe.m` 新增 100×100 蓝底 + 肤色椭圆图：
+  `face=ok=1 count=1 box=0.30,0.25,0.40,0.50` → `MODERN_ML_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

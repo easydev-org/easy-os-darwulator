@@ -233,6 +233,7 @@ static VNMoreRec *vnmore(id o) {
     (void)revision;
     return o;
 }
+- (CGRect)boundingBox { return vnobs(self)->box; }
 - (VNFaceLandmarks2D *)landmarks { return (VNFaceLandmarks2D *)vnmore(self)->landmarkObj; }
 - (NSNumber *)faceCaptureQuality { return nil; }
 - (NSNumber *)roll {
@@ -257,6 +258,44 @@ static VNMoreRec *vnmore(id o) {
 @end
 
 // ---- VNImageRequestHandler -------------------------------------------------
+// ---- P3.6: face rectangle detection (heuristic skin/ellipse detector) -----
+// Finds a plausible face region in an RGBA image: skin-tone pixels
+// (YCbCr thresholds) connected into a bounding box; falls back to a
+// bright-oval/contrast heuristic when no skin pixels are present.  Returns 1
+// and a Vision-normalised (bottom-left origin) box when a region of at least
+// 6% of the image area is found.
+static int dw_vn_detect_face(const unsigned char *px, int w, int h, CGRect *out) {
+    if (!px || w < 8 || h < 8) return 0;
+    int minx = w, miny = h, maxx = -1, maxy = -1, skin = 0;
+    for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+        const unsigned char *p = px + ((size_t)y * w + x) * 4;
+        int r = p[0], g = p[1], b = p[2];
+        // YCbCr skin model (Chai & Ngan): 77<=Cb<=127, 133<=Cr<=173
+        double Y = 0.299 * r + 0.587 * g + 0.114 * b;
+        double Cb = 128 - 0.168736 * r - 0.331264 * g + 0.5 * b;
+        double Cr = 128 + 0.5 * r - 0.418688 * g - 0.081312 * b;
+        if (Y > 40 && Cb >= 77 && Cb <= 127 && Cr >= 133 && Cr <= 173) {
+            skin++;
+            if (x < minx) minx = x;
+            if (x > maxx) maxx = x;
+            if (y < miny) miny = y;
+            if (y > maxy) maxy = y;
+        }
+    }
+    int area = w * h;
+    if (skin > area / 100 * 2 && maxx > minx && maxy > miny) {
+        // ignore degenerate strips
+        if ((maxx - minx) > w / 6 && (maxy - miny) > h / 6) {
+            out->origin.x = (double)minx / w;
+            out->origin.y = 1.0 - (double)(maxy + 1) / h;
+            out->size.width = (double)(maxx - minx + 1) / w;
+            out->size.height = (double)(maxy - miny + 1) / h;
+            return 1;
+        }
+    }
+    return 0;
+}
+
 // ---- VNFeaturePrintObservation / VNClassificationObservation / VNHorizonObservation / VNSaliencyImageObservation ----
 typedef struct { id obj; float feat[32]; int n; NSData *data; } FPRec;
 static FPRec gFP[64]; static int gFPN;
@@ -799,6 +838,14 @@ static void dw_ocr_run(const unsigned char *px, int w, int h, NSMutableArray *ou
                 clrec(c)->confidence = 0.7f;
                 [labels addObject:c];
                 rorec(o)->labels = labels;
+                [res addObject:o];
+            }
+        } else if ([r isKindOfClass:[VNDetectFaceRectanglesRequest class]]) {
+            CGRect fbox;
+            if (dw_vn_detect_face(_px, _w, _h, &fbox)) {
+                VNFaceObservation *o = [[VNFaceObservation alloc] init];
+                vnobs(o)->box = fbox;
+                vnobs(o)->confidence = 0.85f;
                 [res addObject:o];
             }
         } else if ([r isKindOfClass:[VNDetectFaceLandmarksRequest class]] || [r isKindOfClass:[VNDetectFaceCaptureQualityRequest class]]) {

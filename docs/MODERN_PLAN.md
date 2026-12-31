@@ -1297,6 +1297,16 @@ objects)**: new gate `tests/modern/ml/run.sh` → `MODERN_ML_PASS` (run_all 109)
   gate reports 7 new drifts).  Probe (`tests/modern/pdf/pdfkitprobe.m`):
   `pdfobj=scan=1 ops=6 nums=3` (re/f/rg/S/w callbacks; 4 numbers popped for
   the first `re`, 3 for `rg`, 3 more callbacks).
+- **Face rectangle detection (done, P3.6 slice)**: `VNDetectFaceRectanglesRequest`
+  now runs `dw_vn_detect_face` on the handler's RGBA copy: YCbCr skin-tone
+  model (Chai & Ngan: `Y>40`, `77<=Cb<=127`, `133<=Cr<=173`) → bounding box of
+  the skin pixels; a region must cover ≥2% of the image and be at least
+  w/6 × h/6; returns a `VNFaceObservation` with Vision-normalised
+  bottom-left `boundingBox` and confidence 0.85 (empty result otherwise, so
+  NULL-image probes still yield 0).  `VNFaceObservation` now exposes
+  `boundingBox`.  Probe (`tests/modern/ml`): `face=ok=1 count=1
+  box=0.30,0.25,0.40,0.50` (skin-tone oval at x 30..70, y 25..75 of a
+  100×100 blue image).
 - **AVAudioFile / AVAudioConverter real codecs (done, P3.6 slice)**: new
   `swift/AVFAudio/AVAudioCodecImpl.m` (linked into `libAVFAudio.dylib`)
   implements `AVAudioFile` (`initForReading:error:` / `initForReading:
@@ -1556,7 +1566,7 @@ this document:
 | 11 | P3.3 crypto/certs | P3.1 | `tests/modern/crypto` | PART (Keychain, X.509 parse, OpenSSL SecTrust chain, SecKey RSA/EC sign/verify/encrypt — `modern/crypto`) |
 | 12 | P3.4 fs/console/FSEvents | P0 | `tests/modern/fs` | PART (`modern/fs`, `modern/sys`: FSEvents, session trash/xattr, search paths, NSUserDefaults, .strings) |
 | 13 | P3.5 packaging/launchd | P1.0 | `tests/modern/sys` | PART (`modern/sys`: app container, launchd/plist, localization) |
-| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + relationships (NSRelationshipDescription/relationshipsByName) + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer + AVAudioEngine offline manual rendering (format/PCM buffer/time/player node), AVAudioFile WAV/MP3 codecs + AVAudioConverter (libsndfile/libmp3lame/libmpg123), AVAssetExportSession, AVAssetReader/AVAssetReaderTrackOutput (chunked sample buffers + status machine) + AVAssetWriter/AVAssetWriterInput (WAV mux + status machine), WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF + CSS block-box layout/painting, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters (color matrix/controls/blur/compositing/mono + invert/sepia/exposure/hue/posterize/monochrome) + CIContext PNG/JPEG/HEIF export; remaining: native neural face detectors, full WebKit CSS layout engine, real video codecs — OCR is now real via tesseract) |
+| 14 | P3.6 media/WebKit/CoreData | P2 | per-framework | PART (`modern/coredata`, `modern/media`, `modern/ml`, `modern/coreimage`, `modern/webkit`: CoreData typed model + relationships (NSRelationshipDescription/relationshipsByName) + SQLite schema, AVPlayer timeline, AVFAudio AVAudioPlayer + AVAudioEngine offline manual rendering (format/PCM buffer/time/player node), AVAudioFile WAV/MP3 codecs + AVAudioConverter (libsndfile/libmp3lame/libmpg123), AVAssetExportSession, AVAssetReader/AVAssetReaderTrackOutput (chunked sample buffers + status machine) + AVAssetWriter/AVAssetWriterInput (WAV mux + status machine), WKWebView DOM+JS + navigation history/delegate/user scripts/messages + snapshot/PDF + CSS block-box layout/painting, MLModel JSON linear/MLP/classifier/vector prediction + modelDescription + MLMultiArray, Vision request/handler/observation objects incl. featureprint/classify/rectangles/horizon/saliency/landmarks/contours/text/human/animals computed from image pixels, CoreImage pixel filters (color matrix/controls/blur/compositing/mono + invert/sepia/exposure/hue/posterize/monochrome) + CIContext PNG/JPEG/HEIF export; remaining: neural (CNN) face detectors, full WebKit CSS layout engine, real video codecs — OCR (tesseract) and skin-tone face-rectangle detection are implemented) |
 
 **Global acceptance for every stream**
 1. Probe(s) compiled against the real Apple SDK headers (or our SDK); gate
