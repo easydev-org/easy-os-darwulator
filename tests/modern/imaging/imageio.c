@@ -160,6 +160,29 @@ int main(void) {
         CGImageDestinationRef cdst = CGImageDestinationCreateWithData(cp, CFSTR("public.png"), 1, NULL);
         int cok = CGImageDestinationCopyImageSource(cdst, psrc, NULL, NULL);
         printf("dest=lo=%d hi=%d copy=%d\n", (int)CFDataGetLength(jq), (int)CFDataGetLength(jq2), cok);
+        // P2.1: source properties (FileSize/Orientation/PNG dict) + type identifiers + incremental source
+        int fsz = 0, orient = 0, depth = 0, alpha = 0;
+        if (props) {
+            CFNumberRef nf = (CFNumberRef)CFDictionaryGetValue(props, CFSTR("FileSize"));
+            if (nf) CFNumberGetValue(nf, 4, &fsz);
+            CFNumberRef no = (CFNumberRef)CFDictionaryGetValue(props, CFSTR("Orientation"));
+            if (no) CFNumberGetValue(no, 3, &orient);
+            CFDictionaryRef pd = (CFDictionaryRef)CFDictionaryGetValue(props, CFSTR("PNG"));
+            if (pd) {
+                CFNumberRef nd = (CFNumberRef)CFDictionaryGetValue(pd, CFSTR("Depth"));
+                if (nd) CFNumberGetValue(nd, 3, &depth);
+                CFNumberRef na = (CFNumberRef)CFDictionaryGetValue(pd, CFSTR("HasAlpha"));
+                if (na) CFNumberGetValue(na, 3, &alpha);
+            }
+        }
+        CFArrayRef types = (CFArrayRef)CGImageSourceCopyTypeIdentifiers();
+        CGImageSourceRef inc = CGImageSourceCreateIncremental(NULL);
+        CGImageSourceUpdateData(inc, p42, 1);
+        CGImageRef incImg = CGImageSourceCreateImageAtIndex(inc, 0, NULL);
+        printf("props2=fs=%d orient=%d pngdepth=%d alpha=%d types=%d inc=%zux%zu\n",
+               fsz > 0 ? 1 : 0, orient, depth, alpha,
+               types ? (int)CFArrayGetCount(types) : 0,
+               incImg ? CGImageGetWidth(incImg) : 0, incImg ? CGImageGetHeight(incImg) : 0);
     }
     printf("IMAGING_C_PROBE_DONE\n");
     return 0;

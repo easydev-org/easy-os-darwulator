@@ -2098,3 +2098,24 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   ui/run_vector_text、modern/quartzcore、modern/coretext 恢复 PASS。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 ImageIO：源属性扩展 / 类型列表 / 增量源
+
+- `swift/ImageIO/ImageIOC.c`：
+  - `CGImageSourceCopyPropertiesAtIndex` 增加 `FileSize`（源数据字节数，int64）、
+    `Orientation`（1）以及格式子字典：`PNG`（IHDR 的 Depth/HasAlpha/Interlaced）、
+    `GIF`（打包字段 Depth）、`JFIF`（Depth=8、JFIFUnit、JFIFXDensity=72）。
+  - `CGImageSourceCopyTypeIdentifiers`：CFArray（7 项 png/jpeg/gif/bmp/ico/
+    webp/heic；`CFArrayCreate(NULL, vals, 7, NULL)`）。
+  - `CGImageSourceCreateIncremental`（空 source）、`CGImageSourceUpdateData`
+    （把 CFData 字节拷贝进 source，**坑**：`CFDataGetBytePtr/CFDataGetLength`
+    文件里已有 `uint8_t*`/`long` 原型，不要重复声明成 `void*`）、
+    `CGImageSourceGetPrimaryImageIndex`、`CGImageSourceRemoveCacheAtIndex`、
+    `CGImageSourceSetAllowableTypes`、`CGImageSourceCopyAuxiliaryDataInfoAtIndex`（nil）。
+  - 重建：`bash $HOME/work/build_imageio.sh`，同步到 tests/{swiftlibs,
+    foundation,ui/libs,tier2}。
+- 门禁：`tests/modern/imaging/imageio.c` 新增
+  `props2=fs=1 orient=1 pngdepth=8 alpha=1 types=7 inc=4x2`（C 探针用
+  `CFDictionaryGetValue(props, CFSTR("PNG"))` 取子字典；增量源 update 4×2 PNG
+  后 `CGImageSourceCreateImageAtIndex` 得到 4×2）→ `MODERN_IMAGEIO_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

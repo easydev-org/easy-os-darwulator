@@ -43,6 +43,7 @@ ico=decode=1x1
 props=w=4 h=2
 thumb=1 1x1
 dest=lo=N hi=N copy=1
+props2=fs=1 orient=1 pngdepth=8 alpha=1 types=7 inc=4x2
 IMAGING_C_PROBE_DONE
 EXP
 )"

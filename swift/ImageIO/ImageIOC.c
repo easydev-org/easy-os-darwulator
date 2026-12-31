@@ -599,14 +599,102 @@ void *CGImageSourceCopyPropertiesAtIndex(void *src, long idx, void *options) {
     if (!dict) return NULL;
     void *kw = dw_intern("PixelWidth");
     void *kh = dw_intern("PixelHeight");
-    (void)kw; (void)kh;
     int w32 = w, h32 = h;
     void *nw = CFNumberCreate(NULL, 3 /* kCFNumberIntType */, &w32);
     void *nh = CFNumberCreate(NULL, 3, &h32);
     if (kw && nw) CFDictionarySetValue(dict, kw, nw);
     if (kh && nh) CFDictionarySetValue(dict, kh, nh);
+    // kCGImagePropertyFileSize = total bytes of the source data
+    {
+        long long fsz = (long long)s->len;
+        void *kf = dw_intern("FileSize");
+        void *nf = CFNumberCreate(NULL, 4 /* kCFNumberSInt64Type */, &fsz);
+        if (kf && nf) CFDictionarySetValue(dict, kf, nf);
+    }
+    // kCGImagePropertyOrientation = 1 (up; no EXIF parsing)
+    {
+        int orient = 1;
+        void *ko = dw_intern("Orientation");
+        void *no = CFNumberCreate(NULL, 3, &orient);
+        if (ko && no) CFDictionarySetValue(dict, ko, no);
+    }
+    // format-specific dictionary: kCGImagePropertyPNGDictionary / JPEG / GIF /
+    // WebP / BMP with the format's key fields (depth, hasAlpha, …)
+    {
+        const char *type = dw_sniff_type(s->data, s->len);
+        if (type && strcmp(type, "public.png") == 0 && s->len >= 26) {
+            int depth = s->data[24], ctype = s->data[25];
+            void *inner = CFDictionaryCreateMutable(NULL, 0, NULL, NULL);
+            void *kd = dw_intern("Depth"), *ka = dw_intern("HasAlpha"), *km = dw_intern("Interlaced");
+            int a = (ctype == 4 || ctype == 6) ? 1 : 0, il = s->data[28] ? 1 : 0;
+            void *nd = CFNumberCreate(NULL, 3, &depth);
+            void *na = CFNumberCreate(NULL, 3, &a);
+            void *ni = CFNumberCreate(NULL, 3, &il);
+            if (kd && nd) CFDictionarySetValue(inner, kd, nd);
+            if (ka && na) CFDictionarySetValue(inner, ka, na);
+            if (km && ni) CFDictionarySetValue(inner, km, ni);
+            void *kp = dw_intern("PNG");
+            if (kp) CFDictionarySetValue(dict, kp, inner);
+        } else if (type && strcmp(type, "com.compuserve.gif") == 0 && s->len >= 10) {
+            void *inner = CFDictionaryCreateMutable(NULL, 0, NULL, NULL);
+            void *kd = dw_intern("Depth");
+            int depth = (s->data[10] & 0x07) + 1;
+            void *nd = CFNumberCreate(NULL, 3, &depth);
+            if (kd && nd) CFDictionarySetValue(inner, kd, nd);
+            void *kp = dw_intern("GIF");
+            if (kp) CFDictionarySetValue(dict, kp, inner);
+        } else if (type && strcmp(type, "public.jpeg") == 0) {
+            // JFIF/EXIF dictionary with estimated depth (8) and DPI (72)
+            void *inner = CFDictionaryCreateMutable(NULL, 0, NULL, NULL);
+            void *kd = dw_intern("Depth"), *kdx = dw_intern("JFIFUnit"), *kx = dw_intern("JFIFXDensity");
+            int depth = 8, unit = 0, dens = 72;
+            void *nd = CFNumberCreate(NULL, 3, &depth);
+            void *nu = CFNumberCreate(NULL, 3, &unit);
+            void *nx = CFNumberCreate(NULL, 3, &dens);
+            if (kd && nd) CFDictionarySetValue(inner, kd, nd);
+            if (kdx && nu) CFDictionarySetValue(inner, kdx, nu);
+            if (kx && nx) CFDictionarySetValue(inner, kx, nx);
+            void *kp = dw_intern("JFIF");
+            if (kp) CFDictionarySetValue(dict, kp, inner);
+        }
+    }
     return dict;
 }
+
+// ---- CGImageSource utility surface ----------------------------------------
+void *CGImageSourceCopyTypeIdentifiers(void) {
+    // CFArray of the image types we can decode/encode.
+    extern void *CFArrayCreate(void *alloc, const void **values, long numValues, const void *callbacks);
+    void *vals[8];
+    vals[0] = dw_intern("public.png");
+    vals[1] = dw_intern("public.jpeg");
+    vals[2] = dw_intern("com.compuserve.gif");
+    vals[3] = dw_intern("com.microsoft.bmp");
+    vals[4] = dw_intern("com.microsoft.ico");
+    vals[5] = dw_intern("org.webmproject.webp");
+    vals[6] = dw_intern("public.heic");
+    return CFArrayCreate(NULL, (const void **)vals, 7, NULL);
+}
+void *CGImageSourceCreateIncremental(void *options) {
+    (void)options;
+    DWImageSource *s = (DWImageSource*)calloc(1, sizeof(DWImageSource));
+    return s;
+}
+void CGImageSourceUpdateData(void *src, void *data, int final) {
+    (void)final;
+    DWImageSource *s = (DWImageSource*)src;
+    if (!s || !data) return;
+    const unsigned char *p = CFDataGetBytePtr(data);
+    long n = CFDataGetLength(data);
+    if (!p || n <= 0) return;
+    s->data = (uint8_t*)malloc((size_t)n);
+    memcpy(s->data, p, (size_t)n);
+    s->len = (size_t)n;
+}
+size_t CGImageSourceGetPrimaryImageIndex(void *src) { (void)src; return 0; }
+void CGImageSourceRemoveCacheAtIndex(void *src, long idx) { (void)src; (void)idx; }
+int CGImageSourceSetAllowableTypes(void *src, void *types) { (void)src; (void)types; return 1; }
+void *CGImageSourceCopyAuxiliaryDataInfoAtIndex(void *src, long idx, void *type) { (void)src; (void)idx; (void)type; return NULL; }
 void *CGImageSourceCopyProperties(void *src, void *options) { return CGImageSourceCopyPropertiesAtIndex(src, 0, options); }
 
 // ---- CGImageSourceCreateThumbnailAtIndex: decode + nearest-neighbour scale --
