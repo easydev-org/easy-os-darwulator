@@ -172,6 +172,62 @@ struct CoreTextProbe {
         let fiHB = CTLineCreateWithStringHarfBuzz("fi", f)
         let fiPlain = CTLineCreateWithString("fi", f)
         print("harfbuzz=fi=\(fiHB.runs.first?.glyphs.count ?? 0) vs \(fiPlain.runs.first?.glyphs.count ?? 0) w=\(Int(fiHB.width()))")
+        // ---- P2.1: more CoreText surface (fallback, glyph info, text tab, ruby, font manager, run bounds) ----
+        let fb = CTFontCreateForString(f, NSString(utf8String: "A"), CFRange(location: 0, length: 1))
+        let fbMissing = CTFontCreateForString(f, NSString(utf8String: "\u{2500}"), CFRange(location: 0, length: 1))
+        print("fallback=has=\(fb.hasGlyph(forCharacter: 65)) missing=\(fbMissing.fontName != f.fontName || f.hasGlyph(forCharacter: 0x2500))")
+        let famFont = CTFontCreateCopyWithFamily(f, 20, nil, NSString(utf8String: "DejaVuSerif"))
+        print("copyfamily=name=\(famFont?.fontName ?? "nil") size=\(Int(famFont?.pointSize ?? 0))")
+        let gA3 = f.glyphID(forCharacter: 65)
+        var vtrans = [CGSize](repeating: .zero, count: 2)
+        var vglyphs: [CGGlyph] = [gA3, f.glyphID(forCharacter: 66)]
+        vglyphs.withUnsafeBufferPointer { gp in vtrans.withUnsafeMutableBufferPointer { tp in CTFontGetVerticalTranslationsForGlyphs(f, gp.baseAddress!, tp.baseAddress!, 2) } }
+        var caretPos = [CGFloat](repeating: 0, count: 4)
+        let nCaret = caretPos.withUnsafeMutableBufferPointer { p in CTFontGetLigatureCaretPositions(f, gA3, p.baseAddress!, 4) }
+        print("vertical=trans=\(vtrans[0].width != 0 || vtrans[0].height != 0) carets=\(nCaret) pos=\(caretPos[0] > 0)")
+        let gi = CTGlyphInfoCreateWithGlyph(gA3, f, NSString(utf8String: "A"))
+        let gi2 = CTGlyphInfoCreateWithGlyphName(NSString(utf8String: "B"), f, NSString(utf8String: "B"))
+        print("glyphinfo=glyph=\(CTGlyphInfoGetGlyph(gi!) == gA3) name=\(CTGlyphInfoGetGlyphName(gi2!) != nil) coll=\(CTGlyphInfoGetCharacterCollection(gi!).rawValue)")
+        let tab = CTTextTabCreate(.center, 100, nil)
+        print("texttab=align=\(CTTextTabGetAlignment(tab).rawValue) loc=\(Int(CTTextTabGetLocation(tab))) type=\(CTTextTabGetTypeID() > 0)")
+        let ruby = CTRubyAnnotationCreateWithAttributes(.center, .auto, .before, NSString(utf8String: "ふりがな"), NSDictionary())
+        print("ruby=text=\(CTRubyAnnotationGetTextForPosition(ruby, .before) != nil) none=\(CTRubyAnnotationGetTextForPosition(ruby, .after) == nil)")
+        let fams = CTFontManagerCopyAvailableFontFamilyNames()
+        let psn = CTFontManagerCopyAvailablePostScriptNames()
+        let urls = CTFontManagerCopyAvailableFontURLs()
+        print("fontmgr=fams=\(fams.count > 0) ps=\(psn.count > 0) urls=\(urls.count > 0)")
+        let regURL = NSURL.fileURLWithPath(NSString(utf8String: "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") as AnyObject)
+        let regOK = CTFontManagerRegisterFontsForURL(regURL as CFURL, .user, nil)
+        let scope = CTFontManagerGetScopeForURL(regURL as CFURL)
+        let unregOK = CTFontManagerUnregisterFontsForURL(regURL as CFURL, .user, nil)
+        print("fontmgr=register=\(regOK) scope=\(scope == .user) unregister=\(unregOK) supported=\(CTFontManagerIsSupportedFont(regURL as CFURL))")
+        let r = hbLine.runs.first!
+        var baseAdv = [CGSize](repeating: .zero, count: 5)
+        var baseOrig = [CGPoint](repeating: .zero, count: 5)
+        baseAdv.withUnsafeMutableBufferPointer { ap in baseOrig.withUnsafeMutableBufferPointer { op in CTRunGetBaseAdvancesAndOrigins(r, CFRange(location: 0, length: 5), ap.baseAddress!, op.baseAddress!) } }
+        let imgB = CTRunGetImageBounds(r, nil, CFRange(location: 0, length: 5))
+        print("runmore=adv=\(baseAdv[1].width > 0) origin=\(baseOrig[1].x > 0) bounds=\(imgB.width > 10 && imgB.height > 5)")
+        var tsFont = CTFontCreateWithName("DejaVuSans", 16, nil)
+        let tsAttr = NSAttributedString(string: "Hello typesetter")
+        let ts2 = CTTypesetterCreateWithAttributedString(tsAttr as CFAttributedString)
+        let tsLen = CTTypesetterSuggestLineBreak(ts2, 0, 100)
+        print("typesetter2=len=\(tsLen) width=\(Int(ts2.width)) lines=\(CTTypesetterSuggestLineBreak(ts2, 0, 60))")
+        // C-parameter entry points
+        let cctx = CGContext(width: 80, height: 40)
+        var cLine: CTLine? = nil
+        let cAttr = NSAttributedString(string: "Hi")
+        cLine = CTLineCreateWithAttributedString(cAttr)
+        CTLineDraw(cLine!, cctx)
+        var asc: CGFloat = 0, desc: CGFloat = 0, lead: CGFloat = 0
+        let cw = CTLineGetTypographicBounds(cLine!, &asc, &desc, &lead)
+        let cFrame = CTFramesetterCreateFrame(CTFramesetterCreateWithAttributedString(cAttr as CFAttributedString), CFRange(location: 0, length: 2), CGRect(x: 0, y: 0, width: 80, height: 40), nil)
+        let cctx2 = CGContext(width: 80, height: 40)
+        CTFrameDraw(cFrame, cctx2)
+        let rasterInk = cctx._rasterBuffer().contains { $0 != 0 }
+        let cctx3 = CGContext(width: 80, height: 40)
+        CTLineDraw(cLine!, in: cctx3, at: CGPoint(x: 4, y: 20))
+        let cInk = cctx3._rasterBuffer().contains { $0 != 0 }
+        print("cparams=line=\(Int(cw)) asc=\(Int(asc)) desc=\(Int(desc)) frameOps=\(cctx2.ops.count) ink=\(cInk)")
         print("CORETEXT_PROBE_DONE")
     }
 }

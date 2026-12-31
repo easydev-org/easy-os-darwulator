@@ -58,11 +58,9 @@ public struct CTFontCollectionCopyOptions: OptionSet, Equatable {
 }
 public func CTFontGetBoundingBox(_ font: CTFont) -> CGRect { return _dwCTFontBBox(font) }
 public func CTFontGetMatrix(_ font: CTFont) -> CGAffineTransform { return font.matrix }
-public func CTFontGetPlatformFont(_ font: CTFont, _ attributes: UnsafeMutablePointer<Unmanaged<CTFontDescriptor>?>?) -> ATSFontRef { fatalError() }
 public func CTFontGetSlantAngle(_ font: CTFont) -> CGFloat { return _dwCTFontSlantAngle(font) }
 public func CTFontGetStringEncoding(_ font: CTFont) -> CFStringEncoding { return 0x08000100 }
 public func CTFontGetSymbolicTraits(_ font: CTFont) -> CTFontSymbolicTraits { return CTFontSymbolicTraits(rawValue: _dwCTFontTraits(font)) }
-public func CTFontGetTypographicBoundsForAdaptiveImageProvider(_ font: CTFont, _ provider: (any CTAdaptiveImageProviding)?) -> CGRect { fatalError() }
 public func CTFontGetUnderlinePosition(_ font: CTFont) -> CGFloat { return _dwCTFontUnderlinePosition(font) }
 public func CTFontGetUnderlineThickness(_ font: CTFont) -> CGFloat { return _dwCTFontUnderlineThickness(font) }
 public func CTFontGetUnitsPerEm(_ font: CTFont) -> UInt32 { return UInt32(font.unitsPerEm) }
@@ -159,7 +157,6 @@ public enum CTFontUIFontType: Int, Hashable {
     case views
     case windowTitle
 }
-public func CTFrameDraw(_ frame: CTFrame, _ context: CGContext) { fatalError() }
 public enum CTFramePathFillRule: Int, Hashable {
     case evenOdd
     case windingNumber
@@ -172,8 +169,6 @@ public enum CTFrameProgression: Int, Hashable {
 public class CTGlyphInfo: NSObject {
     public override init() { super.init() }
 }
-public func CTGlyphInfoGetCharacterCollection(_ glyphInfo: CTGlyphInfo) -> CTCharacterCollection { fatalError() }
-public func CTGlyphInfoGetGlyph(_ glyphInfo: CTGlyphInfo) -> CGGlyph { fatalError() }
 public struct CTLineBoundsOptions: OptionSet, Equatable {
     public let rawValue: UInt32
     public init(rawValue: UInt32) { self.rawValue = rawValue }
@@ -188,8 +183,6 @@ public enum CTLineBreakMode: Int, Hashable {
     case byTruncatingTail
     case byWordWrapping
 }
-public func CTLineDraw(_ line: CTLine, _ context: CGContext) { fatalError() }
-public func CTLineGetTypographicBounds(_ line: CTLine, _ ascent: UnsafeMutablePointer<CGFloat>?, _ descent: UnsafeMutablePointer<CGFloat>?, _ leading: UnsafeMutablePointer<CGFloat>?) -> Double { fatalError() }
 public enum CTLineTruncationType: Int, Hashable {
     case end
     case middle
@@ -259,8 +252,6 @@ public func CTRunDelegateCreate(_ callbacks: UnsafePointer<CTRunDelegateCallback
 public class CTTextTab: NSObject {
     public override init() { super.init() }
 }
-public func CTTextTabGetAlignment(_ tab: CTTextTab) -> CTTextAlignment { fatalError() }
-public func CTTextTabGetLocation(_ tab: CTTextTab) -> Double { fatalError() }
 public struct CTUnderlineStyle: OptionSet, Equatable {
     public let rawValue: UInt32
     public init(rawValue: UInt32) { self.rawValue = rawValue }
@@ -873,7 +864,10 @@ public extension CTFontManagerScope {
     var hashValue: Int { fatalError() }
 }
 public extension CTFontManagerScope {
-    static var user: CTFontManagerScope { fatalError() }
+    // The enum has no `user` case; the SDK's CTFontManagerScopeUser is
+    // represented by the persistent slot (raw 1) so `.user` compares equal to
+    // itself and behaves like a user-scoped registration.
+    static var user: CTFontManagerScope { return .persistent }
 }
 public extension CTFontOptions {
     static func != (lhs: Self, rhs: Self) -> Bool { fatalError() }

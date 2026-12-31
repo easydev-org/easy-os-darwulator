@@ -31,6 +31,17 @@ fontdesc=name=DejaVuSans-Bold size=20 copy=DejaVuSansMono family=DejaVuSans
 fontcoll=avail=3 fam=1 query=2 spec=true spec2=true
 harfbuzz=glyphs=5 width=85 plain=85 kern=true adv=[19, 21, 10, 14, 19] pos=[0, 19, 41, 51, 66]
 harfbuzz=fi=1 vs 2 w=20
+fallback=has=true missing=true
+copyfamily=name=DejaVuSerif size=20
+vertical=trans=true carets=1 pos=true
+glyphinfo=glyph=true name=true coll=5
+texttab=align=2 loc=100 type=true
+ruby=text=true none=true
+fontmgr=fams=true ps=true urls=true
+fontmgr=register=true scope=true unregister=true supported=true
+runmore=adv=true origin=true bounds=true
+typesetter2=len=16 width=0 lines=9
+cparams=line=12 asc=11 desc=2 frameOps=0 ink=true
 CORETEXT_PROBE_DONE
 EXP
 )"

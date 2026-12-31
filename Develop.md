@@ -2492,3 +2492,43 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_VPX_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.1 CoreText：剩余表面（fallback/copy-family/vertical/glyphinfo/texttab/ruby/font manager/C 参数入口）
+
+- `swift/CoreText/CoreTextMoreP40.swift`（新，~50 个函数；同时删除
+  `CoreTextSurfaceP31.swift` / `CoreTextGlobalsP32.swift` 中对应的 fatalError
+  桩）：
+  - `CTFontCreateForString` / `…WithLanguage`（当前字体有该字符则用当前字体，
+    否则 DejaVuSansMono）、`CTFontCreateCopyWithFamily`、
+    `CTFontGetVerticalTranslationsForGlyphs`（vertical advance = -adv，
+    x 居中 -adv/2）、`CTFontGetLigatureCaretPositions`、`CTFontGetPlatformFont`。
+  - `CTRunGetBaseAdvancesAndOrigins`、`CTRunGetImageBounds`。
+  - `CTTypesetterCreateWithAttributedString(_AndOptions)`（从属性的 NSFont 取
+    字体，否则 systemFont 12）。
+  - `CTGlyphInfoCreateWithGlyph/GlyphName/CharacterIdentifier` + getters；
+    `CTTextTabCreate` + `GetAlignment/GetLocation/GetOptions/GetTypeID`。
+  - `CTRubyAnnotationCreate`（`text` 是 CTRubyPosition.count 个 CFString 的数组）
+    / `CreateWithAttributes` / `GetTextForPosition`；side table 用
+    `[String]` 按 rawValue 索引（`CTRubyPosition` 在模块里不是 Hashable，用
+    `[CTRubyPosition: String]` 编译失败）。
+  - `CTFontManagerCopyAvailableFontFamilyNames/PostScriptNames/FontURLs`、
+    `IsSupportedFont`、`GetScopeForURL`、`Register/UnregisterFontsForURL(s)`、
+    `Register/UnregisterGraphicsFont`、descriptor/URL 批量注册、
+    `CTFontDescriptorMatchFontDescriptorsWithProgressHandler`（回调
+    `.didBegin`/`.didFinish` + NSDictionary）。
+  - C 参数重载：`CTLineDraw(_:_:)`、`CTFrameDraw(_:_:)`、
+    `CTLineGetTypographicBounds(_:_:_:_:)`（写 ascent/descent/leading，返回 width）。
+  - **坑**：
+    - `NSMutableArray.add(_:)` 是 fatalError 桩 → 用 `addObject(_:)`。
+    - `NSURL(fileURLWithPath:)` 是 fatalError 桩 → 用
+      `NSURL.fileURLWithPath(AnyObject)`（传 `NSString`）。
+    - `CTFontManagerScope` 枚举只有 none/persistent/process/session，没有
+      `.user`（`CoreTextSurfaceP31.swift` 里 `.user` 是 fatalError 静态桩）→
+      改为返回 `.persistent`，探针 `scope == .user` 才不崩。
+    - `CFComparisonResult` 是 `Int32` 别名 → 直接返回 0/-1/1。
+    - `CTFontDescriptorProgressHandler` 是 `(CTFontDescriptorMatchingState,
+      CFDictionary) -> Bool`，第二参数要传 `NSDictionary()`。
+- 门禁：`tests/modern/coretext` 新增 12 行（fallback/copyfamily/vertical/
+  glyphinfo/texttab/ruby/fontmgr×2/runmore/typesetter2/cparams）→
+  `MODERN_CORETEXT_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
