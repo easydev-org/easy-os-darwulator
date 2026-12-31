@@ -139,6 +139,29 @@ int main(void) {
         [ctx performBlockAndWait:^{ blockRan += 1; }];
         printf("ctx=block=%d perm=%d\n", blockRan, [ctx obtainPermanentIDsForObjects:[NSArray array] error:&err] ? 1 : 0);
 
+        // ---- P3.6: NSRelationshipDescription (to-many, inverse, delete rule) ----
+        NSEntityDescription *dept = [[NSEntityDescription alloc] init];
+        dept.name = @"Department";
+        NSEntityDescription *emp = [[NSEntityDescription alloc] init];
+        emp.name = @"Employee";
+        NSRelationshipDescription *rEmp = [[NSRelationshipDescription alloc] init];
+        rEmp.name = @"employees"; rEmp.destinationEntity = emp;
+        rEmp.minCount = 0; rEmp.maxCount = 100; rEmp.deleteRule = NSCascadeDeleteRule;
+        NSRelationshipDescription *rDept = [[NSRelationshipDescription alloc] init];
+        rDept.name = @"department"; rDept.destinationEntity = dept; rDept.maxCount = 1;
+        rDept.deleteRule = NSNoActionDeleteRule;
+        rEmp.inverseRelationship = rDept; rDept.inverseRelationship = rEmp;
+        NSMutableArray *dp = [NSMutableArray array];
+        [dp addObject:rEmp]; dept.properties = dp;
+        NSMutableArray *ep = [NSMutableArray array];
+        [ep addObject:rDept]; emp.properties = ep;
+        NSDictionary *relD = [dept relationshipsByName];
+        NSDictionary *attrD = [dept attributesByName];
+        NSRelationshipDescription *rr = [relD objectForKey:@"employees"];
+        printf("rel=count=%d attrs=%d toMany=%d dest=%s inv=%s rule=%d max=%lu ordered=%d\n",
+               (int)relD.count, (int)attrD.count, [rr isToMany] ? 1 : 0,
+               [[rr destinationEntity].name UTF8String], [[rr inverseRelationship].name UTF8String],
+               (int)[rr deleteRule], (unsigned long)[rr maxCount], [rr isOrdered] ? 1 : 0);
         printf("COREDATA_PROBE_DONE\n");
     }
     return 0;

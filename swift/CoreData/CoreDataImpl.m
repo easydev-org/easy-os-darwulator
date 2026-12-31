@@ -7,7 +7,8 @@ extern void *dw_host_dlopen(const char *name, int flags);
 extern void *dw_host_dlsym(void *handle, const char *name);
 
 #define MAXOBJ 256
-typedef struct { id obj; NSString *name; NSString *ename; NSMutableDictionary *vals; id oid; id ctx; BOOL opt; long long oidnum; } MORec;
+typedef struct { id obj; NSString *name; NSString *ename; NSMutableDictionary *vals; id oid; id ctx; BOOL opt; long long oidnum;
+               id destEntity; id inverse; int toMany; int ordered; int maxCount; int minCount; int deleteRule; } MORec;
 static MORec gMO[MAXOBJ]; static int gMON;
 static long long gNextOid = 1;
 static MORec *morec(id o) { for (int i = 0; i < gMON; i++) if (gMO[i].obj == o) return &gMO[i]; if (gMON < MAXOBJ) { MORec *r = &gMO[gMON++]; memset(r, 0, sizeof(*r)); r->obj = o; r->opt = YES; return r; } return &gMO[0]; }
@@ -119,6 +120,24 @@ static IDRec *idrec(id o) { for (int i = 0; i < gIDN; i++) if (gID[i].obj == o) 
 - (void)setAttributeType:(NSAttributeType)t { morec(self)->oidnum = (long long)t; }
 @end
 @implementation NSRelationshipDescription
+- (instancetype)init { self = [super init]; if (self) morec(self)->maxCount = 1; return self; }
+- (NSEntityDescription *)destinationEntity { return morec(self)->destEntity; }
+- (void)setDestinationEntity:(NSEntityDescription *)e { morec(self)->destEntity = e; }
+- (NSRelationshipDescription *)inverseRelationship { return morec(self)->inverse; }
+- (void)setInverseRelationship:(NSRelationshipDescription *)r { morec(self)->inverse = r; }
+// Apple: to-many is derived from maxCount (maxCount != 1 → to-many); maxCount 0
+// means "undefined" which is also treated as to-many.
+- (BOOL)isToMany { return (morec(self)->toMany || morec(self)->maxCount != 1) ? YES : NO; }
+- (void)setToMany:(BOOL)b { morec(self)->toMany = b ? 1 : 0; }
+- (BOOL)isOrdered { return morec(self)->ordered ? YES : NO; }
+- (void)setOrdered:(BOOL)b { morec(self)->ordered = b ? 1 : 0; }
+- (NSUInteger)maxCount { return (NSUInteger)morec(self)->maxCount; }
+- (void)setMaxCount:(NSUInteger)c { morec(self)->maxCount = (int)c; }
+- (NSUInteger)minCount { return (NSUInteger)morec(self)->minCount; }
+- (void)setMinCount:(NSUInteger)c { morec(self)->minCount = (int)c; }
+- (NSDeleteRule)deleteRule { return (NSDeleteRule)morec(self)->deleteRule; }
+- (void)setDeleteRule:(NSDeleteRule)r { morec(self)->deleteRule = (int)r; }
+- (NSData *)versionHash { return nil; }
 @end
 
 @implementation NSEntityDescription
@@ -142,6 +161,13 @@ static IDRec *idrec(id o) { for (int i = 0; i < gIDN; i++) if (gID[i].obj == o) 
     NSMutableDictionary *d = [NSMutableDictionary dictionary];
     for (NSPropertyDescription *p in momentrec(self)->attrs) {
         if ([p isKindOfClass:[NSAttributeDescription class]] && [p name]) [d setObject:p forKey:[p name]];
+    }
+    return d;
+}
+- (NSDictionary *)relationshipsByName {
+    NSMutableDictionary *d = [NSMutableDictionary dictionary];
+    for (NSPropertyDescription *p in momentrec(self)->attrs) {
+        if ([p isKindOfClass:[NSRelationshipDescription class]] && [p name]) [d setObject:p forKey:[p name]];
     }
     return d;
 }

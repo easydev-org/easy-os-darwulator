@@ -25,6 +25,7 @@ reopen=count=4 name=Alice age=30 typed=1
 ids=persisted=1
 incremental=cols=4 nick=1
 ctx=block=2 perm=1
+rel=count=1 attrs=0 toMany=1 dest=Employee inv=department rule=2 max=100 ordered=0
 COREDATA_PROBE_DONE
 EXP
 )"

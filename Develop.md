@@ -2033,3 +2033,22 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `time=valid=1 st=100 rate=48000 host=0` → `MODERN_AUDIO_ENGINE_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 CoreData：NSRelationshipDescription + relationshipsByName
+
+- `swift/CoreData/CoreDataImpl.m`：`MORec` 增加 `destEntity`/`inverse`/
+  `toMany`/`ordered`/`maxCount`/`minCount`/`deleteRule`；`NSRelationshipDescription`
+  实现 `destinationEntity`/`inverseRelationship`/`isToMany`/`maxCount`/
+  `minCount`/`deleteRule`/`isOrdered`/`versionHash`；`NSEntityDescription`
+  增加 `relationshipsByName`（只收 `NSRelationshipDescription` 属性，
+  `attributesByName` 只收 `NSAttributeDescription`）。
+  - **坑**：SDK 头里 `toMany` 是 `readonly`（`getter=isToMany`），调用方只能
+    设 `maxCount`；`isToMany` 按 Apple 语义从 `maxCount` 推导（默认 maxCount=1
+    → to-one；maxCount=0（未定义）或 >1 → to-many）。`NSRelationshipDescription`
+    的 `init` 把 maxCount 初始化为 1。
+  - 重建：手动重链 `libCoreData.dylib`（CoreDataImpl.o + CoreDataShim.o +
+    CoreDataStubs.o），同步到 tests/{tier2,swiftlibs,foundation,ui/libs}。
+- 门禁：`tests/modern/coredata` 新增 `rel=count=1 attrs=0 toMany=1
+  dest=Employee inv=department rule=2 max=100 ordered=0` →
+  `MODERN_COREDATA_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
