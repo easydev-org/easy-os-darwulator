@@ -99,7 +99,8 @@ int main(void) {
     CGImageRef wimg = wsrc ? CGImageSourceCreateImageAtIndex(wsrc, 0, NULL) : NULL;
     const unsigned char *wb = CFDataGetBytePtr(webpData);
     int wmagic = (CFDataGetLength(webpData) > 12 && wb[0] == 'R' && wb[1] == 'I' && wb[2] == 'F' && wb[3] == 'F') ? 1 : 0;
-    printf("webp=encode=ok=%d magic=%d bytes=%ld roundtrip=%zux%zu\n", wok, wmagic, (long)CFDataGetLength(webpData),
+    int wvib = (CFDataGetLength(webpData) > 16 && wb[8] == 'W' && wb[9] == 'E' && wb[10] == 'B' && wb[11] == 'P') ? 1 : 0;
+    printf("webp=encode=ok=%d magic=%d vib=%d bytes=%ld roundtrip=%zux%zu\n", wok, wmagic, wvib, (long)CFDataGetLength(webpData),
            wimg ? CGImageGetWidth(wimg) : 0, wimg ? CGImageGetHeight(wimg) : 0);
 
     // ---- HEIC destination: uses libheif when an HEVC encoder is present,

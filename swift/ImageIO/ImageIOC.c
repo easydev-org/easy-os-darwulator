@@ -739,42 +739,47 @@ uint8_t *dw_webp_decode_rgba(const uint8_t *data, int len, int *outW, int *outH,
     return rgba;
 }
 
-/* WebP encode (lossy quality 90, or lossless when quality < 0) via libwebp. */
+/* WebP encode (lossy quality 90, or lossless when quality < 0) via libwebp.
+ *
+ * libwebp's flat API signatures (webp/encode.h):
+ *   size_t WebPEncodeRGBA(const uint8_t* rgba, int width, int height,
+ *                         int stride, float quality_factor, uint8_t** output);
+ *   size_t WebPEncodeLosslessRGBA(const uint8_t* rgba, int width, int height,
+ *                         int stride, uint8_t** output);
+ * Both *return the encoded size* and store a newly allocated buffer in
+ * `*output` (freed with WebPFree).  Getting this wrong (declaring a
+ * uint8_t* return with size_t* out) was the earlier "broken libwebp"
+ * misdiagnosis. */
 uint8_t *dw_webp_encode_rgba(const uint8_t *rgba, int w, int h, int quality, int *outLen) {
     void *lib = dw_webp_lib();
     if (!lib || w <= 0 || h <= 0) return NULL;
-    /* libwebp signatures:
-     *   uint8_t* WebPEncodeRGBA(const uint8_t*, int w, int h, int stride, float quality, size_t* out)
-     *   uint8_t* WebPEncodeLosslessRGBA(const uint8_t*, int w, int h, int stride, size_t* out)
-     * (stride is the 4th int arg; passing quality there corrupts the heap). */
-    uint8_t *(*enc)(const uint8_t *, int, int, int, float, size_t *) =
-        (uint8_t *(*)(const uint8_t *, int, int, int, float, size_t *))dw_host_dlsym(lib, "WebPEncodeRGBA");
-    uint8_t *(*encLossless)(const uint8_t *, int, int, int, size_t *) =
-        (uint8_t *(*)(const uint8_t *, int, int, int, size_t *))dw_host_dlsym(lib, "WebPEncodeLosslessRGBA");
+    size_t (*enc)(const uint8_t *, int, int, int, float, uint8_t **) =
+        (size_t (*)(const uint8_t *, int, int, int, float, uint8_t **))dw_host_dlsym(lib, "WebPEncodeRGBA");
+    size_t (*encLossless)(const uint8_t *, int, int, int, uint8_t **) =
+        (size_t (*)(const uint8_t *, int, int, int, uint8_t **))dw_host_dlsym(lib, "WebPEncodeLosslessRGBA");
     void (*free_fn)(void *) = (void (*)(void *))dw_host_dlsym(lib, "WebPFree");
     if (!enc) return NULL;
-    /* The host libwebp build may ship a broken WebPEncodeRGBA (tested: it
-     * segfaults / returns a garbage pointer even in a standalone host
-     * process).  Only attempt it when explicitly requested; otherwise fail
-     * cleanly so the caller falls back to PNG. */
-    if (!getenv("DW_IMG_WEBP")) return NULL;
-    size_t n = 0;
     uint8_t *out = NULL;
-    if (quality < 0 && encLossless) out = encLossless(rgba, w, h, w * 4, &n);
-    else out = enc(rgba, w, h, w * 4, (float)(quality < 0 ? 90 : (quality > 100 ? 100 : quality)), &n);
+    size_t n = 0;
+    if (quality < 0 && encLossless) n = encLossless(rgba, w, h, w * 4, &out);
+    else n = enc(rgba, w, h, w * 4, (float)(quality > 100 ? 100 : (quality < 0 ? 90 : quality)), &out);
     if (!out || n == 0) return NULL;
     uint8_t *copy = (uint8_t *)malloc(n);
-    if (!copy) return NULL;
+    if (!copy) { if (free_fn) free_fn(out); return NULL; }
     memcpy(copy, out, n);
-    /* Do NOT call WebPFree/free on libwebp's buffer: it comes from the host
-     * libwebp's own allocator (host dlopen), not the guest heap. */
-    (void)free_fn;
+    /* WebPFree is libwebp's own allocator free (host-side); it must be the
+     * library's function, never the guest free(). */
+    if (free_fn) free_fn(out);
     *outLen = (int)n;
     return copy;
 }
 
-/* HEIC encode via libheif (heif_context + heif_image_create(YCbCr/RGBA plane) +
- * heif_context_encode_image).  Optional: NULL when libheif is absent. */
+/* HEIF encode via libheif (heif_context + heif_image_create(RGB interleaved
+ * RGBA) + heif_context_encode_image), choosing the first codec the host
+ * libheif has an encoder for: HEVC (1), AV1 (4) or JPEG (9).  `heif_compression_
+ * HEVC` is only available when an x265/libde265 encoder plugin is installed;
+ * on hosts with only the aomenc plugin the AV1 encoder (format 4) produces a
+ * .heic/.avif (ftyp) container.  Optional: NULL when libheif is absent. */
 typedef struct heif_context heif_ctx;
 typedef struct heif_image heif_img;
 typedef struct heif_image_handle heif_handle;
@@ -802,9 +807,14 @@ uint8_t *dw_heic_encode_rgba(const uint8_t *rgba, int w, int h, int quality, int
     heif_ctx *ctx = ctx_alloc();
     if (!ctx) return NULL;
     heif_enc *enc = NULL;
-    /* heif_compression_HEVC = 1 */
-    heif_error e = get_encoder(ctx, 1, &enc);
-    if (e.code != 0 || !enc) { if (ctx_free) ctx_free(ctx); return NULL; }
+    static const int fmts[] = { 1, 4, 9 }; /* HEVC, AV1, JPEG */
+    heif_error e = { 1, 0, NULL };
+    for (int fi = 0; fi < 3 && !enc; fi++) {
+        heif_enc *cand = NULL;
+        heif_error fe = get_encoder(ctx, fmts[fi], &cand);
+        if (fe.code == 0 && cand) { enc = cand; e = fe; }
+    }
+    if (!enc) { if (ctx_free) ctx_free(ctx); return NULL; }
     heif_img *img = NULL;
     e = img_create(w, h, 1, 11, &img);
     if (e.code != 0 || !img) { if (enc_release) enc_release(enc); if (ctx_free) ctx_free(ctx); return NULL; }

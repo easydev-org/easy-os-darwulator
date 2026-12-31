@@ -23,7 +23,7 @@ out2="$(TZ=UTC timeout 20 ./target/release/darwulator-rt "$HERE/imageio.macho" 2
 printf '%s\n' "$out2"
 # libjpeg's encoder output size varies a few bytes run-to-run (internal
 # non-determinism); normalise the JPEG byte count before comparing.
-out2="$(printf '%s\n' "$out2" | sed -E 's/^(jpeg=encode=ok=1 bytes=)[0-9]+/\1N/; s/^(webp=encode=ok=1 magic=0 bytes=)[0-9]+/\1N/; s/^(heic=encode=ok=1 bytes=)[0-9]+/\1N/')"
+out2="$(printf '%s\n' "$out2" | sed -E 's/^(jpeg=encode=ok=1 bytes=)[0-9]+/\1N/; s/^(webp=encode=ok=1 magic=1 vib=1 bytes=)[0-9]+/\1N/; s/^(heic=encode=ok=1 bytes=)[0-9]+/\1N/')"
 want2="$(cat <<'EXP'
 src=count=1 status=0
 png=decode=1x1 bpp=32 bpr=4
@@ -33,8 +33,8 @@ gif=decode=2x2
 png42=decode=4x2
 bmp=encode=ok=1 bytes=78 roundtrip=4x2 pixels=1x1->pngok=1
 jpeg=encode=ok=1 bytes=N roundtrip=4x2
-webp=encode=ok=1 magic=0 bytes=N roundtrip=4x2
-heic=encode=ok=1 bytes=N ftyp=0 png=1
+webp=encode=ok=1 magic=1 vib=1 bytes=N roundtrip=4x2
+heic=encode=ok=1 bytes=N ftyp=1 png=0
 ico=decode=1x1
 IMAGING_C_PROBE_DONE
 EXP

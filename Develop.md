@@ -902,3 +902,70 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   CoreGraphicsPDF.swift / FoundationXPC.swift 等），或先 `git add` 新文件再清理。
 - 回归：run_all 106/106、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+
+## P3.6 CoreData：typed model + 真 SQLite schema（切片）
+
+- `swift/CoreData/CoreDataImpl.m`（文件级重编：clang -fobjc-arc 编译 + ld64.lld
+  链 `CoreDataImpl.o CoreDataShim.o CoreDataStubs.o`，install_name
+  `/System/Library/Frameworks/CoreData.framework/Versions/A/CoreData`；产物
+  同步到 `swift/CoreData/`、`tests/tier2/`（以及 `tests/swiftlibs/` 等））。
+  - 模型 schema：`NSAttributeDescription.attributeType`（存 `MORec.oidnum`，
+    值 700=NSString/300=NSInteger64/500=NSDouble…）；`NSEntityDescription`
+    的 `properties`/`propertiesByName`/`attributesByName`（`-init` 里调用
+    `momentrec(self)` 建记录）。**注意** `NSEntityDescription` 之前没有
+    `-init`，新加后模型里的属性列表才有地方存。
+  - `NSManagedObject`：`entity`、`primitiveValueForKey:`/`setPrimitiveValue:`、
+    `isDeleted`、`managedObjectContext`、keyPath 别名；`MORec.oidnum` 是全局
+    递增的持久 id（也是 `NSManagedObjectID` 的 objectNumber），save 时写入
+    `_dw_id`，load 时恢复。
+  - SQLite：`dw_sqlite_save` 按模型 schema 建表（列类型 INTEGER/REAL/TEXT），
+    在 `_dw_entities (name, attrs)` 里记录列清单；新属性 → `ALTER TABLE ADD
+    COLUMN`；INSERT 带 `_dw_id`；SQL 失败返回错误串 → `save:` 返回 NO 并填
+    `NSError`（NSSQLiteErrorDomain）。`_dwLoadFromStore` 用模型类型把 TEXT
+    列转回 NSNumber。**新库（_dw_entities 为空）先清掉不在本次保存图里的
+    实体表**（同一文件被多个 context 顺序保存时不会累积旧行；tier2 的
+    `reloaded=1` 就是靠这个）。`_dw_id` 列绝不能进列清单（会
+    `duplicate column name: _dw_id`）。
+  - `NSFetchRequest`：`sortDescriptors`（多键、稳定插入排序，数字/字符串比较，
+    从最后一个描述符开始应用）、`fetchOffset`+`fetchLimit`。
+  - `NSPersistentStoreDescription`（`type`/`URL`/`options`/`setOption:forKey:`）
+    与 `NSPersistentContainer`（`persistentContainerWithName:managedObjectModel:`、
+    `viewContext`、`loadPersistentStoresWithCompletionHandler:`、
+    `newBackgroundContext`、`performBackgroundTask:`），默认 store 在
+    `$DW_CD_STORE_DIR`/`$TMPDIR` 下 `<name>.sqlite`；context 增加
+    `performBlock:`/`performBlockAndWait:`/`obtainPermanentIDsForObjects:error:`。
+  - **Foundation 坑**：ObjC 侧没有 `NSMutableString appendFormat:`、
+    `NSArray containsObject:`、`NSString componentsSeparatedByString:`（都会
+    unrecognized selector）→ 数字用 `snprintf` + `stringWithUTF8String:`，列名
+    去重用手写循环，`_dw_entities.attrs` 用 `strchr` 切分；`atoll/atof` 不在
+    libsystem → 局部 `dw_atoll/dw_atof`；`[NSArray arrayWithObject:]` 不可用
+    → `[NSMutableArray array]` + `addObject:`。
+- 门禁：`tests/modern/coredata/{probe.m,run.sh}`（`MODERN_COREDATA_PASS`，加入
+  run_all 共 107 项）：schema types、save、排序（age asc/name desc）、
+  offset+limit、AND/BEGINSWITH/CONTAINS/OR 谓词、重开读取 typed 值、
+  `_dw_id` 持久化、增量 schema（ALTER TABLE）与 context 便捷方法。
+  `IN`/数组包含谓词对 NSString 在本 Foundation 谓词引擎里不可靠，探针改用
+  AND/BEGINSWITH/CONTAINS/OR。
+- 回归：run_all 107/107、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+
+## P2.1 ImageIO：WebP 真编码 + HEIC（libheif）编码器选择
+
+- **重要更正**：之前记录“host libwebp.so.7 的 WebPEncodeRGBA 返回垃圾/损坏”
+  是错的——真实原因是声明错签名。libwebp 扁平 API 是
+  `size_t WebPEncodeRGBA(const uint8_t* rgba, int w, int h, int stride,
+  float quality, uint8_t** out)` 与
+  `size_t WebPEncodeLosslessRGBA(const uint8_t*, int w, int h, int stride,
+  uint8_t** out)`：**返回值是编码字节数，最后一个参数是输出指针**；输出用
+  `WebPFree` 释放（必须调用 libwebp 自己的 free，不能 guest free）。用错
+  签名（`WebPEncodeRGBA(...) -> uint8_t*` + `size_t* out`）才会 segfault。
+  修正 `dw_webp_encode_rgba` 后去掉 `DW_IMG_WEBP` 开关，真编码生效：
+  `webp=encode=ok=1 magic=1 vib=1 bytes=148 roundtrip=4x2`（RIFF/WEBP，
+  解码回 4x2）。
+- HEIC/HEIF：`dw_heic_encode_rgba` 依次尝试 host libheif 的编码器
+  HEVC(1) → AV1(4) → JPEG(9)（`heif_context_get_encoder_for_format`）。本机
+  libheif 只有 aomenc 插件（AV1），所以得到真实 `ftyp` HEIF 容器
+  （`heic=encode=ok=1 bytes=481 ftyp=1 png=0`），不再回落 PNG。
+- 门禁：`tests/modern/imaging` 期望改为
+  `webp=encode=ok=1 magic=1 vib=1 bytes=N roundtrip=4x2`、`heic=encode=ok=1
+  bytes=N ftyp=1 png=0`（bytes 归一化），3 次 PASS。

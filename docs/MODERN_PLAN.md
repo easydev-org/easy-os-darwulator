@@ -254,13 +254,19 @@ two new `modern/imaging` lines:
 - `swift/ImageIO/ImageIOC.c`: destination type routing now checks `webp` and
   `heic/heif` **before** `bmp` (`org.webmproject.webp` contains the substring
   `bmp` across `webm|p` — it was being misrouted to the BMP encoder);
-  `dw_webp_encode_rgba` (WebPEncodeRGBA/LosslessRGBA with the correct
-  signature: `(data,w,h,stride,quality,out)`, no `WebPFree` on host-allocated
-  buffers) and `dw_heic_encode_rgba` (libheif context/image/plane/encode;
-  writes to a temp file and reads it back). Both are best-effort: this
-  host's libwebp 1.5.0 `WebPEncodeRGBA` returns garbage even in a standalone
-  process (the encoder is disabled unless `DW_IMG_WEBP=1`), and libheif has
-  no HEVC encoder plugin, so both destinations cleanly fall back to PNG.
+  `dw_webp_encode_rgba` and `dw_heic_encode_rgba` (libheif context/image/plane/
+  encode; writes to a temp file and reads it back).  **Real encoding (fixed
+  later)**: the earlier "host libwebp is broken" diagnosis was wrong — the
+  flat API was declared with the wrong signature.  libwebp actually declares
+  `size_t WebPEncodeRGBA(const uint8_t*, int w, int h, int stride, float q,
+  uint8_t **out)` and `size_t WebPEncodeLosslessRGBA(..., uint8_t **out)`
+  (returns the size, stores the buffer in `*out`, freed with `WebPFree`).
+  With the correct signature the lossy/lossless encoders work; the
+  `DW_IMG_WEBP` gate is gone.  HEIC/HEIF selects the first encoder the host
+  libheif provides: HEVC (1) → AV1 (4) → JPEG (9); this host has only the
+  aomenc plugin, so the AV1 encoder produces a real `ftyp` HEIF container
+  (`.heic`).  Probe now: `webp=encode=ok=1 magic=1 vib=1 bytes=148
+  roundtrip=4x2` and `heic=encode=ok=1 bytes=481 ftyp=1 png=0`.
 - New probe lines: `tests/modern/pdf/probe.c` — `ctx=1`, `closed=1`,
   `magic=%PDF-1.4 eof=1`, `doc=1 pages=2`, `page2=200x100`,
   `page1=200x100 nil=1`, `missing=1`; `imageio.c` adds
@@ -618,6 +624,56 @@ Per `docs/ROADMAP_MACOS_APPS.md` §6: AVFoundation (FFmpeg), WebKit (JSC),
 CoreData/SwiftData (SQLite), CoreML/Vision.  **Acceptance**: per-framework
 symbol gate + behavioral sample; this is explicitly the lowest priority
 after P1/P2.
+
+**Status (done, P3.6 slice — CoreData typed model + real SQLite schema)**:
+new gate `tests/modern/coredata/run.sh` → `MODERN_COREDATA_PASS` (run_all 107):
+- `swift/CoreData/CoreDataImpl.m`:
+  - Model schema: `NSAttributeDescription.attributeType` (NSAttributeType),
+    `NSEntityDescription.properties` / `propertiesByName` / `attributesByName`
+    (also `init` registers the entity record), so the model describes typed
+    attributes (strings / ints / doubles / booleans).
+  - `NSManagedObject`: `entity`, `primitiveValueForKey:`/`setPrimitiveValue:`,
+    `isDeleted`, `managedObjectContext`, keyPath aliases; persistent object
+    ids — `MORec.oidnum` is a global counter mirrored into the SQLite
+    `_dw_id` primary key and restored on load (so `objectID` survives reopen).
+  - SQLite store: `dw_sqlite_save` builds one table per entity with columns
+    from the model schema (INTEGER/REAL/TEXT chosen from `attributeType`),
+    records the column list in `_dw_entities (name, attrs)`, runs
+    `ALTER TABLE ADD COLUMN` for attributes added later, writes `_dw_id`
+    explicitly, and returns the SQLite error message if an INSERT fails
+    (save: returns NO and fills `NSError` with `NSSQLiteErrorDomain`).
+    `_dwLoadFromStore` coerces TEXT values back to NSNumber using the model's
+    attribute types.  On a brand-new database (empty `_dw_entities`) rows of
+    entities not in the saved graph are cleared first, so sequential contexts
+    saving to the same file do not accumulate stale rows.
+  - `NSFetchRequest`: `sortDescriptors` (multi-key stable insertion sort with
+    numeric/string comparison, last descriptor applied first), `fetchOffset`
+    + `fetchLimit`.
+  - `NSPersistentStoreDescription` (`type`/URL/options) and
+    `NSPersistentContainer` (`persistentContainerWithName…`, `viewContext`,
+    `loadPersistentStoresWithCompletionHandler:` adding the store to the
+    coordinator, `newBackgroundContext`, `performBackgroundTask:`) plus
+    context conveniences `performBlock:` / `performBlockAndWait:` /
+    `obtainPermanentIDsForObjects:error:`.
+  - Gotchas: Foundation's ObjC `NSMutableString` has no `appendFormat:` and
+    `NSArray` has no `containsObject:` here — build SQL numbers with
+    `snprintf` + `stringWithUTF8String:` and de-duplicate columns with a
+    manual loop; `NSString componentsSeparatedByString:` also hit an
+    unrecognized selector, so `_dw_entities.attrs` is split with `strchr`;
+    `atoll`/`atof` are not in libsystem → local `dw_atoll`/`dw_atof`;
+    `[NSArray arrayWithObject:]` is unavailable → use
+    `[NSMutableArray array]` + `addObject:`.
+- Probe (`tests/modern/coredata/probe.m`): `schema=attrs=3 types=700,300,500`,
+  `saved=1 err=- count=4`, `sort=Dave,Bob,Alice,Carol` (age asc, name desc),
+  `paged=2:Bob,Alice`, `pred=and=1:Alice`, `pred=contains=2`, `pred=or=3`,
+  `reopen=count=4 name=Alice age=30 typed=1`, `ids=persisted=1`,
+  `incremental=cols=4 nick=1` (ALTER TABLE + reopen), `ctx=block=2 perm=1`.
+  Note: `IN`/array membership on NSString is unreliable in the Foundation
+  predicate engine → the probe uses AND/BEGINSWITH/CONTAINS/OR combinations.
+- Cross-check: the SQLite file contains `_dw_entities` (`Person` →
+  `name,age,score`) and a `Person` table with INTEGER/REAL/TEXT columns;
+  `tests/tier2` coredata client (insert/fetch/delete + JSON/SQLite file
+  round trip) still passes (`persisted name=Carol age=41`).
 
 ---
 
