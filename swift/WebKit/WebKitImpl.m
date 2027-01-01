@@ -700,7 +700,15 @@ static void dw_css_color(const char *style, const char *key, int *r, int *g, int
         *r = rr; *g = gg; *b = bb; *has = 1;
     }
 }
+extern void dw_css40_render(const char *html, unsigned char *px, int W, int H);
 static void dw_render_html_boxes(NSString *html, unsigned char *px, int W, int H) {
+    if (!html || !px) return;
+    const char *h = [html UTF8String];
+    if (!h) return;
+    dw_css40_render(h, px, W, H);
+    return;
+}
+static void dw_render_html_boxes_legacy(NSString *html, unsigned char *px, int W, int H) {
     if (!html || !px) return;
     const char *h = [html UTF8String];
     if (!h) return;

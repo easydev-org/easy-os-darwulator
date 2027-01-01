@@ -30,3 +30,16 @@ WEBKIT_PROBE_DONE
 EXP
 )"
 if [ "$out" = "$want" ]; then echo "MODERN_WEBKIT_PASS"; else echo "MODERN_WEBKIT_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi
+
+# ---- P3.6: CSS box model depth (margin/padding/border/nested, flex row, inline spans + wrap, display:none) ----
+out2="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/css2.macho" 2>/dev/null)"
+printf '%s\n' "$out2"
+want2="$(cat <<'EXP'
+box=border=0,0,255 outside=255,255,255 pad=255,0,0 nested=0,255,0 at=(160,120)
+box2=border=1 pad=1 nested=1 outside=1
+flex=red=1 green=1 white=1
+inline=red=1 green=1 text=1 blue=1 wrap=1 none=1
+CSS2_PROBE_DONE
+EXP
+)"
+if [ "$out2" = "$want2" ]; then echo "MODERN_WEBKIT_CSS2_PASS"; else echo "MODERN_WEBKIT_CSS2_FAIL"; diff <(printf '%s\n' "$want2") <(printf '%s\n' "$out2") || true; exit 1; fi

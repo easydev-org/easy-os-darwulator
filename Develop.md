@@ -2751,3 +2751,35 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   跑 client、拼接两边输出 → `MODERN_XPCSOCK_PASS` 3 次（`MODERN_XPC_PASS` 同时通过）。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS（std_fs 33）、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.6 WebKit CSS box engine（snapshot 渲染）
+
+- `swift/WebKit/WebKitCSSP40.c`（新，`dw_css40_render(html, px, W, H)`）：
+  `WebKitImpl.m` 的 `dw_render_html_boxes` 改为调用它（旧实现保留为
+  `dw_render_html_boxes_legacy`）。
+  - 解析：HTML → `CssNode` 树（`tag`/`style`/`bgcolor`/`#text`，实体解码，
+    `<style>`/`<script>` 跳过，闭合标签按祖先匹配）。
+  - 两遍布局：measure 用 `CssCanvas{px=NULL}`（只算高度/宽度不写像素），
+    再 paint（背景/边框 → 子节点）保证 z-order。
+  - 块：`margin`/`padding` shorthand（1–4 值 TRBL）+ longhand px、
+    `border: Npx solid #rrggbb` 画边框、`width`/`height`（px 或 %）、
+    `background-color`/`bgcolor`、继承 `color`、`display:none` 跳过子树、
+    `display:flex` 行（子项按声明宽度并排，容器高 = 最高子项或显式高，
+    `flex-direction:column` 回退块流）。
+  - inline：`span/a/b/i/strong/em/code/small/mark/u/s/br`，自身 color/bg，
+    左到右流式，超出容器右边界自动换行（行高 14；ASCII 6px、空格 3px、
+    UTF-8 首字节 8px，续字节 0px）。
+  - **兼容旧 golden**：只有背景没有 color 的块把背景色当作文字条颜色；
+    inline 的文字条用 inline 自身背景色（`csslayout` 旧行不变）。
+  - 坑：snapshot 的 `dw_body_bg` 仍画页面底色 + `<title>` 条，body 节点自身
+    不重复画背景（`is_rootish` 跳过背景/边框）。
+- 重新构建 WebKit dylib：按 `swift/build_tier2.sh` 的 WebKit 分支手工重建
+  — `clang -target x86_64-apple-macosx26.0 -isysroot $MACOSX_SDK -fPIC -O1 -w`
+  编 `WebKitImpl.m`（`-fobjc-arc -fobjc-exceptions -F$MACOSX_SDK/System/Library/Frameworks`）、
+  `WebKitShim.c`、`WebKitStubs.c`、`WebKitCSSP40.c`，`-DDUK_USE_FASTINT -I
+  third_party/duktape -O2` 编 `duktape.c`，再 `ld64.lld -dylib -install_name
+  /System/Library/Frameworks/WebKit.framework/Versions/A/WebKit` 链接；
+  同步到 `tests/{swiftlibs,tier2,foundation,ui/libs}`。
+- 门禁：`tests/modern/webkit/css2.m` + run.sh 的 `out2/want2` →
+  `MODERN_WEBKIT_CSS2_PASS` 3 次（`MODERN_WEBKIT_PASS` 同时通过）。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS（std_fs 33）、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
