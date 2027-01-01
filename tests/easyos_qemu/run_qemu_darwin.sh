@@ -4,13 +4,14 @@
 # unixulator/linuxserver (root Cargo.toml = darwinserver + crates/*).
 #
 # No Linux-host runner is used: it
-#   1. builds the root workspace (darwinserver + crates/{abi-layout,hostsys,
-#      dw-unix,darwin-lator}) for x86_64-unknown-none with the easyos Rust
-#      toolchain (bare-metal core/alloc),
+#   1. builds the root workspace (darwinserver + crates/{abi-layout,hostsys};
+#      ux-unix is reused from unixulator) for x86_64-unknown-none with the
+#      easyos Rust toolchain (bare-metal core/alloc),
 #   2. assembles a boot disk with coreland `init` + the server ELFs using
 #      `easy-manifests` from tests/easyos_qemu/qemu_darwin.ncl (EASYSVM2),
 #   3. boots easy-os-kernel/build/kernel.elf under QEMU/KVM (microvm),
-#   4. checks the serial log for DARWINSERVER_EASYOS_OK + DARWIN_LATOR_OK.
+#   4. checks the serial log for DARWINSERVER_EASYOS_OK + DARWIN_LATOR_OK
+#      (the lator self-test runs inside darwinserver at startup).
 #
 # Env:
 #   EASY_KERNEL       easy-os-kernel checkout (kernel.elf under build/)
@@ -38,18 +39,15 @@ EM="$CORELAND/easy-manifests/target/x86_64-unknown-linux-gnu/debug/easy-manifest
 [ -x "$EM" ] || { echo "missing easy-manifests: $EM"; exit 1; }
 
 rm -rf "$OUT"; mkdir -p "$OUT/elfs"
-echo "[qemu] building darwinserver + lator (no_std, $TGT)"
+echo "[qemu] building darwinserver (no_std, $TGT; ux-unix shared from unixulator)"
 ( cd "$ROOT" && \
   PATH="$RUST_BIN:$PATH" cargo build --release --offline >/dev/null 2>"$OUT/build.err" ) || {
   echo "[qemu] darwinserver build failed"; tail -20 "$OUT/build.err"; exit 1; }
 DS="$ROOT/target/$TGT/release/darwinserver"
-LT="$ROOT/target/$TGT/release/darwinserver-selftest"
 [ -x "$DS" ] || { echo "missing $DS"; exit 1; }
-[ -x "$LT" ] || { echo "missing $LT"; exit 1; }
 cp "$DS" "$OUT/elfs/darwinserver"
-cp "$LT" "$OUT/elfs/darwinserver-selftest"
 cp "$CORE_REL/init" "$OUT/elfs/init"
-echo "[qemu] darwinserver: $(stat -c%s "$DS") bytes; selftest: $(stat -c%s "$LT") bytes"
+echo "[qemu] darwinserver: $(stat -c%s "$DS") bytes"
 
 echo "[qemu] generating EASYSVM2 manifest + disk"
 "$EM" "$OUT/manifest.bin" --nickel "$HERE/qemu_darwin.ncl" --check "$OUT/elfs" 2>&1 | sed 's/^/[qemu] /'

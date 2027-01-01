@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Host-OS boundary gate for darwulator (unixulator layout).
 
-The ring-3 server at the repo root (src/, crates/{abi-layout,hostsys,dw-unix,
-darwin-lator}) must not touch the host OS directly: the only crate allowed to
+The ring-3 server at the repo root (src/, crates/{abi-layout,hostsys}) must not
+touch the host OS directly (unix semantics come from unixulator's `ux-unix`): the only crate allowed to
 is `crates/hostsys` (easyos backend over easyrt/easy-svc).  Everything else is
 portable no_std logic.  The host-side development runtime (`crates/rt`,
 `crates/hostsys-host`, `crates/{loader,dyld,libsystem,objc,corefoundation}`,
@@ -34,7 +34,7 @@ LABELS = [p[0] for p in PATTERNS]
 
 # The host-boundary layer (easyos backend) is exempt.
 EXEMPT_PREFIXES = ("crates/hostsys/",)
-SCAN_DIRS = ("src", "crates/abi-layout", "crates/dw-unix", "crates/darwin-lator")
+SCAN_DIRS = ("src", "crates/abi-layout")
 
 def strip_comments(src):
     src = re.sub(r"//[^\n]*", "", src)

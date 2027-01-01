@@ -3,28 +3,16 @@
 version = 4
 
 [[package]]
-name = "darwin-lator"
-version = "0.1.0"
-dependencies = [
- "dw-abi-layout",
- "dw-unix",
- "easy-abirt",
- "easy-alloc",
- "easy-svc",
- "easyrt",
-]
-
-[[package]]
 name = "darwinserver"
 version = "0.1.0"
 dependencies = [
  "dw-abi-layout",
  "dw-hostsys",
- "dw-unix",
  "easy-abirt",
  "easy-alloc",
  "easy-svc",
  "easyrt",
+ "ux-unix",
 ]
 
 [[package]]
@@ -36,13 +24,6 @@ name = "dw-hostsys"
 version = "0.1.0"
 dependencies = [
  "easyrt",
-]
-
-[[package]]
-name = "dw-unix"
-version = "0.1.0"
-dependencies = [
- "easy-abirt",
 ]
 
 [[package]]
@@ -81,4 +62,12 @@ version = "0.1.0"
 source = "git+https://github.com/easydev-org/easy-os-kernel.git?branch=main#443526abd672545f350ed59c5e2250f8b2d4ee61"
 dependencies = [
  "easy-abi",
+]
+
+[[package]]
+name = "ux-unix"
+version = "0.1.0"
+source = "git+https://github.com/easydev-org/unixulator.git?branch=main#d811135c3907b5d0b27f77559fa061b05e7efb38"
+dependencies = [
+ "easy-abirt",
 ]

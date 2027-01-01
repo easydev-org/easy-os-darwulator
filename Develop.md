@@ -2788,7 +2788,10 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 ### unixulator 布局重构（2026-01-01）
 
 - 根目录改为 `darwinserver`（ring-3 no_std ABI server）+ workspace
-  `crates/{abi-layout,hostsys,dw-unix,darwin-lator}`，`src/{main,service}.rs`、
+  `crates/{abi-layout,hostsys}`；Unix 语义直接复用 unixulator 的 `ux-unix`
+  crate（git 依赖，不复制），不再有本地的 `dw-unix`/`darwin-lator`
+  （darwulator 只有 Darwin 一个目标，不需要第二个 lator 验证共享层），
+  `src/{main,service}.rs`、
   `service.ncl`、`.cargo/config.toml`（`x86_64-unknown-none`，`--image-base=0x8000000000`），
   与 `unixulator/linuxserver` 同形。
 - 工具链：`/home/easy-os-kernel/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin`

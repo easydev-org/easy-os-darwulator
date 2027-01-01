@@ -1,14 +1,21 @@
 {
   "files": {},
+  "policy": {
+    "exempt": [
+      "crates/hostsys/"
+    ],
+    "note": "ring-3 server crates must stay host-free; only crates/hostsys is exempt"
+  },
   "totals": {
+    "asm_syscall": 0,
     "dlopen": 0,
     "extern_c": 0,
     "proc_self": 0,
-    "raw_syscall": 0,
+    "std_env": 0,
     "std_fs": 0,
     "std_net": 0,
+    "std_path": 0,
     "std_process": 0,
-    "std_thread": 0,
-    "std_time": 0
+    "std_thread": 0
   }
 }

@@ -12,7 +12,7 @@ path = "src/main.rs"
 
 [dependencies]
 dw-abi-layout = { path = "crates/abi-layout" }
-dw-unix = { path = "crates/dw-unix" }
+ux-unix = { git = "https://github.com/easydev-org/unixulator.git", branch = "main" }
 dw-hostsys = { path = "crates/hostsys" }
 easyrt = { git = "https://github.com/easydev-org/easy-os-kernel.git", branch = "main", default-features = false }
 easy-svc = { git = "https://github.com/easydev-org/easy-os-coreland.git", branch = "main" }
@@ -24,6 +24,6 @@ panic = "abort"
 opt-level = 2
 
 [workspace]
-members = ["crates/abi-layout", "crates/hostsys", "crates/dw-unix", "crates/darwin-lator"]
-exclude = ["crates/rt", "crates/hostsys-host", "crates/loader", "crates/libsystem", "crates/objc", "crates/dyld", "crates/corefoundation", "crates/darwinserver"]
+members = ["crates/abi-layout", "crates/hostsys"]
 
+exclude = ["crates/rt", "crates/hostsys-host", "crates/loader", "crates/libsystem", "crates/objc", "crates/dyld", "crates/corefoundation", "crates/darwinserver"]

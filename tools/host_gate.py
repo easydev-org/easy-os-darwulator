@@ -55,6 +55,7 @@ def scan():
                 continue
             if rel.split("/")[1] in ("rt", "loader", "dyld", "libsystem", "objc", "corefoundation", "darwinserver"):
                 continue
+            # (dw-unix/darwin-lator removed: ux-unix is reused from unixulator)
             src = strip_comments(open(path, errors="replace").read())
             counts = {lab: len(re.findall(rx, src)) for lab, rx in PATTERNS}
             if any(counts.values()):

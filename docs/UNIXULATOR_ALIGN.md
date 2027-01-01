@@ -185,7 +185,8 @@ easyos ring-3 上，而是跑在 guest 的 ring-3 里，通过 syscall 陷入 da
 
 ```
 Cargo.toml            package darwinserver（[[bin]] darwinserver）+ [workspace]
-                      members = crates/{abi-layout,hostsys,dw-unix,darwin-lator}
+                      members = crates/{abi-layout,hostsys}；
+                      ux-unix 直接 git 依赖 unixulator（不复制）
 .cargo/config.toml    x86_64-unknown-none，-nostdlib -static -no-pie
                       --image-base=0x8000000000（与 unixulator 完全一致）
 src/main.rs           #![no_std] #![no_main] easyrt::easy_entry!(main)，
@@ -198,11 +199,16 @@ crates/abi-layout     dw-abi-layout：Darwin x86_64 syscall 号/errno/open/mmap
                       flags/struct stat64 偏移（纯数据，no_std）
 crates/hostsys        dw-hostsys：easyos 后端（easyrt console/clock；FsSession/
                       timerd/netd/displayd 接入点），no_std，host_gate 唯一豁免
-crates/dw-unix        FdTable（easy_abirt::HandleTable 上的 Unix fd 规则）、
-                      SignalState（pending/handler）、path::normalize/join
-crates/darwin-lator   Darwin Personality over easy_abirt + dw-unix（镜像
-                      unixulator 的 freebsd-lator）+ bin darwinserver-selftest
-                      （service.rs + easy_svc::session::serve）
+（复用）ux-unix        FdTable（easy_abirt::HandleTable 上的 Unix fd 规则）、
+                      SignalState（pending/handler）、path::norm_path/parent/join
+                      —— 直接依赖 unixulator 的共享 crate（git 依赖），
+                      不再在本仓库复制 dw-unix
+src/main.rs           DarwinPersonality（impl easy_abirt::Personality over
+                      Vec<DwProc>）+ selftest（在 darwinserver 启动时运行，
+                      打印 DARWIN_LATOR_OK）；darwin-lator 作为独立 crate 已
+                      删除：darwulator 只有 Darwin 一个目标，没有第二个
+                      lator 需要验证（unixulator 的 freebsd-lator 是为了
+                      验证多 lator 共享层，对 darwulator 无对应物）
 crates/rt             宿主 dev 运行时（base-linux，独立 [workspace]，
                       .cargo/config.toml = x86_64-unknown-linux-gnu）
 crates/hostsys-host   原 darwulator-hostsys（LinuxHostSys，dev 用）
@@ -224,8 +230,7 @@ cargo build --release                 # -> target/x86_64-unknown-none/release/da
 
 **QEMU 门禁**：`tests/easyos_qemu/run_qemu_darwin.sh`（已接入
 `tests/run_all.sh` 末尾，输出 `PHASE_QEMU_DARWINSERVER_PASS`）：
-`cargo build --release` → `easy-manifests` 生成 `EASYSVM2` 磁盘（服务 =
-`darwinserver` + `darwinserver-selftest`）→ QEMU/KVM microvm 启动
+`cargo build --release` → `easy-manifests` 生成 `EASYSVM2` 磁盘（服务 = `darwinserver`，其启动时自检并打印 `DARWIN_LATOR_OK`）→ QEMU/KVM microvm 启动
 `easy-os-kernel/build/kernel.elf` + coreland `init` → 串口日志断言
 `DARWINSERVER_EASYOS_OK` 与 `DARWIN_LATOR_OK`。
 
@@ -233,15 +238,13 @@ cargo build --release                 # -> target/x86_64-unknown-none/release/da
 ```
 [init] spawned darwinserver
 [init] spawned darwinserver-selftest
-[darwinserver-selftest] easy-abirt + dw-unix selftest ok
-DARWIN_LATOR_OK
 [darwinserver] easyos ring-3 Darwin ABI server up
 [darwinserver] caps=2 ep=16 reply=17
 DARWINSERVER_EASYOS_OK
 ```
 
-**host gate**：`tools/host_gate.py` 只扫描 ring-3 server 的 `src/` 与
-`crates/{abi-layout,dw-unix,darwin-lator}`（`crates/hostsys` 豁免），当前
+**host gate**：`tools/host_gate.py` 只扫描 ring-3 server 的 `src/` 与 `crates/abi-layout`
+（`crates/hostsys` 豁免），当前
 计数全 0（`HOST_GATE_PASS extern_c=0 std_fs=0 ...`）；`tests/abi/host_gate.py`
 是同一门禁的 unixulator 版（同一基线文件）。
 
