@@ -414,7 +414,10 @@ fn run_swift_guest(main_file: &[u8]) -> bool {
     }
     // Register the loaded images with the host dladdr so libswiftCore can
     // locate the Swift runtime path (it calls dladdr on its own function).
+    // Also expose the main image's Mach-O header to libswiftCore's
+    // `__NSGetMachExecuteHeader` / `getsectiondata` path.
     {
+        unsafe { core::ptr::write_volatile(&raw mut crate::hostlibc::MACH_HEADER_PTR, img.base as usize); }
         let main_path = b"/swift/print.swift.macho\0";
         unsafe { crate::hostlibc::dw_host_register_image(img.base as usize, (img.base + 0x1000_0000) as usize, main_path.as_ptr()); }
         for lib in &libs {
@@ -432,7 +435,11 @@ fn run_swift_guest(main_file: &[u8]) -> bool {
     for lib in all_refs { register_objc_classes(&lib.macho, lib.slide); }
     darwulator_objc::dw_objc_call_all_loads();
 
-    // Run dylib initializers (dependency order), then the main entry.
+    // Run dylib initializers BEFORE registering/initializing Swift class
+    // metadata: libswiftCore's lazy metadata cache (and the generic
+    // `...MD` accessors that call swift_getTypeByMangledNameInContext)
+    // are populated by its initializers.  (The host runner does the same:
+    // initializers first, then class metadata accessors.)
     for lib in &libs {
         match loader::run_init_offsets(&lib.file, &lib.macho, lib.slide) {
             Ok(n) if n > 0 => {
@@ -443,6 +450,7 @@ fn run_swift_guest(main_file: &[u8]) -> bool {
             Err(e) => { puts(b"[darwin-lator] swift=init_failed: "); puts(e.as_bytes()); puts(b"\n"); return false; }
         }
     }
+
     // Initialize Swift class metadata (field offsets / vpWvd symbols) for the
     // Foundation classes the ObjC probe allocates directly: invoke each class
     // metadata accessor (`...CMa`) with a null "requested metadata" argument,

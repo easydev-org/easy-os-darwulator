@@ -419,8 +419,14 @@ pub unsafe extern "C" fn _NSGetArgc() -> *mut i32 { &raw mut ARGC }
 pub unsafe extern "C" fn _NSGetArgv() -> *mut *mut *mut u8 { &raw mut ARGV as *mut *mut *mut u8 }
 #[no_mangle]
 pub unsafe extern "C" fn _NSGetEnviron() -> *mut *mut *mut u8 { &raw mut environ }
+/// `__NSGetMachExecuteHeader()` returns a pointer to a pointer holding the
+/// main executable's Mach-O header (libswiftCore's override-section lookup).
 #[no_mangle]
-pub unsafe extern "C" fn _NSGetMachExecuteHeader() -> *mut u8 { core::ptr::null_mut() }
+pub static mut MACH_HEADER_PTR: usize = 0;
+#[no_mangle]
+pub unsafe extern "C" fn _NSGetMachExecuteHeader() -> *mut *mut u8 { &raw mut MACH_HEADER_PTR as *mut *mut u8 }
+#[no_mangle]
+pub unsafe extern "C" fn __NSGetMachExecuteHeader() -> *mut *mut u8 { &raw mut MACH_HEADER_PTR as *mut *mut u8 }
 
 // ---- time -----------------------------------------------------------------
 
@@ -706,7 +712,7 @@ unsafe fn va_arg_gp(ap: *mut VaList) -> u64 {
 pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
     let mut t: alloc::vec::Vec<(&'static str, usize)> = alloc::vec::Vec::new();
     macro_rules! f { ($($n:ident),* $(,)?) => { $( t.push((concat!("_", stringify!($n)), $n as *const () as usize)); )* } }
-    f!(malloc, calloc, realloc, free, _NSGetArgc, _NSGetArgv, _NSGetEnviron, _NSGetMachExecuteHeader, dw_host_register_image, dladdr, malloc_size, malloc_good_size, malloc_zone_from_ptr, malloc_default_zone, posix_memalign, aligned_alloc, valloc, mmap, munmap, mprotect,
+    f!(malloc, calloc, realloc, free, _NSGetArgc, _NSGetArgv, _NSGetEnviron, _NSGetMachExecuteHeader, dw_host_register_image, dladdr, __NSGetMachExecuteHeader, malloc_size, malloc_good_size, malloc_zone_from_ptr, malloc_default_zone, posix_memalign, aligned_alloc, valloc, mmap, munmap, mprotect,
        memcpy, memmove, memset, memcmp, memchr, bzero, strlen, strnlen, strcmp, strncmp, strcpy, strncpy, strcat,
        strchr, strrchr, strstr, strdup, strndup, strerror, strerror_r,
        write, read, close, fwrite, fputs, fputc, putc, putchar, fflush, fflush_unlocked, fputc_unlocked, fclose, flockfile, funlockfile,
@@ -751,7 +757,8 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
        clock_gettime_nsec_np, clock_getres, __snprintf_chk,
        memset_s, os_release, os_signpost_id_make_with_pointer, os_unfair_recursive_lock_lock_with_options,
        os_unfair_recursive_lock_unlock, poll, pthread_main_np, qos_class_self, voucher_adopt, voucher_copy,
-       lseek, dw_xattr_get, dw_xattr_set, dw_xattr_list, dw_xattr_remove);
+       lseek, dw_xattr_get, dw_xattr_set, dw_xattr_list, dw_xattr_remove,
+       getsectiondata, getsectdata);
     // data symbols
     t.push(("___stack_chk_guard", &raw mut __stack_chk_guard as *const () as usize));
     t.push(("__stack_chk_guard", &raw mut __stack_chk_guard as *const () as usize));
@@ -904,6 +911,60 @@ pub unsafe extern "C" fn ___cxa_thread_atexit_impl(f: usize, a: *mut u8, d: *mut
 #[no_mangle] pub unsafe extern "C" fn dw_xattr_set(_p: *const u8, _n: *const u8, _v: *const u8, _l: usize, _f: i32) -> i32 { -1 }
 #[no_mangle] pub unsafe extern "C" fn dw_xattr_list(_p: *const u8, _b: *mut u8, _l: usize) -> isize { -1 }
 #[no_mangle] pub unsafe extern "C" fn dw_xattr_remove(_p: *const u8, _n: *const u8) -> i32 { -1 }
+/// Darwin `getsectiondata(mh, segname, sectname, &size)`: locate a section
+/// in the Mach-O image at `mh` (used by libswiftCore's override-section
+/// lookup).  Mirrors crates/libsystem's implementation.
+#[repr(C)]
+struct MachHeader64 { magic: u32, cputype: u32, cpusubtype: u32, filetype: u32,
+    ncmds: u32, sizeofcmds: u32, flags: u32, reserved: u32 }
+unsafe fn cstr16_eq(a: *const u8, b: *const u8) -> bool {
+    let mut blen = 0usize;
+    while blen < 16 && *b.add(blen) != 0 { blen += 1; }
+    for i in 0..16 {
+        let x = *a.add(i);
+        let y = if i < blen { *b.add(i) } else { 0 };
+        if x != y { return false; }
+        if i >= blen { return true; }
+    }
+    true
+}
+#[no_mangle] pub unsafe extern "C" fn getsectiondata(mh: *const u8, segname: *const u8, sectname: *const u8, size: *mut usize) -> *mut u8 {
+    if mh.is_null() { if !size.is_null() { *size = 0; } return core::ptr::null_mut(); }
+    let h = mh as *const MachHeader64;
+    if (*h).magic != 0xfeed_facf { if !size.is_null() { *size = 0; } return core::ptr::null_mut(); }
+    let ncmds = (*h).ncmds as usize;
+    let mut p = mh.add(32);
+    let mut text_vmaddr = 0u64;
+    for _ in 0..ncmds {
+        let cmd = *(p as *const u32);
+        let cmdsize = *(p.add(4) as *const u32) as usize;
+        if cmdsize < 8 { break; }
+        if cmd == 0x19 {
+            let sname = p.add(8);
+            let vmaddr = *(p.add(24) as *const u64);
+            let nsects = *(p.add(64) as *const u32) as usize;
+            if cstr16_eq(sname, b"__TEXT\0".as_ptr()) { text_vmaddr = vmaddr; }
+            let mut so = p.add(72);
+            for _ in 0..nsects {
+                let sect_name = so;
+                let seg_name = so.add(16);
+                let addr = *(so.add(32) as *const u64);
+                let ssize = *(so.add(40) as *const u64);
+                if cstr16_eq(seg_name, segname) && cstr16_eq(sect_name, sectname) {
+                    if !size.is_null() { *size = ssize as usize; }
+                    return (addr + mh as u64 - text_vmaddr) as *mut u8;
+                }
+                so = so.add(80);
+            }
+        }
+        p = p.add(cmdsize);
+    }
+    if !size.is_null() { *size = 0; }
+    core::ptr::null_mut()
+}
+#[no_mangle] pub unsafe extern "C" fn getsectdata(segname: *const u8, sectname: *const u8, size: *mut usize) -> *mut u8 {
+    getsectiondata(core::ptr::null(), segname, sectname, size)
+}
 #[no_mangle] pub unsafe extern "C" fn __snprintf_chk(buf: *mut u8, maxlen: usize, _flag: i32, _dstlen: usize, fmt: *const u8) -> i32 {
     snprintf(buf, maxlen, fmt)
 }

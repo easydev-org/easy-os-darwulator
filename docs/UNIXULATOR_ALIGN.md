@@ -516,3 +516,22 @@ DARWINSERVER_EASYOS_OK
   `libswiftCore 0x4c380 _$sSDyq_Sgxcis`（字典下标赋值）VM fault（rdx=0，addr=24）——
   待查（疑似 Foundation 某个宿主桩返回 NULL 或 Swift 全局元数据访问路径）。
   C 探针门禁与 Swift `print.swift.macho` 门禁保持 PASS。
+
+### 第八批补记（Foundation 探针调试，2027-01-01）
+
+- 新增 `getsectiondata` / `getsectdata`（在宿主 Mach-O 段表中查找
+  `__DATA,__swift63_hooks` 等段；libswiftCore 的 override-section 路径会调用）
+  与 `__NSGetMachExecuteHeader`（返回 `&MACH_HEADER_PTR`，在 load_exec 后
+  指向主镜像 Mach-O 头）。
+- `run_swift_guest` 顺序与 host runner 对齐：dylib initializers → ObjC 类
+  注册 / `+load` → Foundation `...CMa` 类元数据访问器 → main。
+- 调试结果：Foundation headers 探针 `main` 的 `[msg]` 序列
+  `self → initWithUTF8String: → init → self → initWithInt64: → init → init → init → addString:`
+  正常，随后在 `NSArray.addString:` → `registerCFWrapper` →
+  `CFWrapTable.map[key] = obj`（Swift 字典下标 `_$sSDyq_Sgxcis`）处 VM fault：
+  该字典的元数据由 `___swift_instantiateConcreteTypeFromMangledName`（经
+  `swift_getTypeByMangledNameInContext2`）取得，返回 NULL（rdx=0，addr=24）。
+  下一步排查 `swift_getTypeByMangledNameInContext2` 在该环境返回 NULL 的原因
+  （Swift 类型元数据查找/并发 `swift_once` 或 `__swift_instantiateConcreteTypeFromMangledName`
+  的缓存初始化路径）。
+- C 探针与 print.swift.macho 门禁仍 PASS；`tests/run_all.sh` 112/112。
