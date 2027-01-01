@@ -2731,3 +2731,23 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_SM_PASS` 3 次（`MODERN_SYS_PASS` 同时通过）。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.1 XPC：AF_UNIX socket 真实跨进程传输
+
+- `crates/libsystem/src/libc_extra.rs`：新增 C ABI
+  `dw_xpc_listen(name)`（socket+bind+listen，返回 fd）、`dw_xpc_accept(lfd)`、
+  `dw_xpc_send(name, data, len)`（connect+写帧+close）、`dw_xpc_recv(fd, buf, cap)`、
+  `dw_xpc_send_fd(fd, data, len)`、`dw_xpc_call(name, req, rlen, buf, cap)`
+  （请求-响应一次往返）、`dw_xpc_close(fd)`；在 `libsystem/src/lib.rs` 的
+  symbol table 注册（`dw_xpc_*` 前缀，不走 host_gate extern_c）。
+  - socket 路径：`$DW_XPC_DIR` → `$TMPDIR` → `/tmp` 之一 +
+    `/dw-xpc-<name>.sock`（name 中非 `[A-Za-z0-9._-]` 字符替换为 `_`）。
+  - 帧格式：`u32 LE 长度 + 负载`；`listen` 前用
+    `host().file_unlink` 清掉旧 socket（**不要用 `std::fs::remove_file`**：
+    `host_gate` 统计 std_fs 会从 33 涨到 34 → HOST_GATE_FAIL）。
+  - 坑：zone 内 `/tmp` 只读 → 路径必须优先 `DW_XPC_DIR`/`TMPDIR`；close 用
+    `host().file_close`（`net_close` 不存在）。
+- 门禁：`tests/modern/xpc/sock_server.c`（listen/accept/recv/回 `pong:<msg>`）+
+  `sock_client.c`（`dw_xpc_call`）；run.sh 后台起 server、等 socket 文件出现、
+  跑 client、拼接两边输出 → `MODERN_XPCSOCK_PASS` 3 次（`MODERN_XPC_PASS` 同时通过）。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS（std_fs 33）、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

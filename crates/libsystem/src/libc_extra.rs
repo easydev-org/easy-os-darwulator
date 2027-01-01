@@ -1557,3 +1557,132 @@ pub unsafe extern "C" fn _fstatfs_inode64(_fd: i32, _buf: *mut u8) -> i32 { -1 }
 #[no_mangle] pub unsafe extern "C" fn _setattrlist(_p: *const u8, _a: *mut u8, _v: *mut u8, _l: usize, _o: u32) -> i32 { -1 }
 #[no_mangle] pub unsafe extern "C" fn _proc_listallpids(_buf: *mut i32, _n: i32) -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn _proc_pidpath(_pid: i32, _buf: *mut u8, _size: u32) -> i32 { 0 }
+
+
+// ---- P3.1: real cross-process XPC transport (AF_UNIX SOCK_STREAM) ----------
+// Frames are u32 little-endian length + payload.  Socket path:
+//   $DW_XPC_DIR/dw-xpc-<name>.sock   (default /tmp)
+// The service name is sanitized (anything outside [A-Za-z0-9._-] -> '_').
+fn dw_xpc_path(name: &[u8], out: &mut [u8; 256]) -> usize {
+    let dir = unsafe {
+        let mut p = crate::libc_extra::_getenv(b"DW_XPC_DIR\0".as_ptr());
+        if p.is_null() { p = crate::libc_extra::_getenv(b"TMPDIR\0".as_ptr()); }
+        if p.is_null() { b"/tmp".as_slice() } else { cbytes(p) }
+    };
+    let mut n = 0usize;
+    for &b in dir { if n < 240 { out[n] = b; n += 1; } }
+    for &b in b"/dw-xpc-" { if n < 248 { out[n] = b; n += 1; } }
+    for &b in name {
+        let c = if b.is_ascii_alphanumeric() || b == b'.' || b == b'_' || b == b'-' { b } else { b'_' };
+        if n < 249 { out[n] = c; n += 1; }
+    }
+    for &b in b".sock" { if n < 255 { out[n] = b; n += 1; } }
+    out[n] = 0;
+    n
+}
+fn dw_xpc_sockaddr(path: &[u8]) -> ([u8; 110], u32) {
+    // Linux sockaddr_un: sa_family (u16 LE = 1), sun_path[108]
+    let mut sa = [0u8; 110];
+    sa[0] = 1; sa[1] = 0;
+    let n = path.len().min(107);
+    sa[2..2 + n].copy_from_slice(&path[..n]);
+    sa[2 + n] = 0;
+    (sa, (2 + n + 1) as u32)
+}
+fn dw_xpc_write_all(fd: i32, data: &[u8]) -> bool {
+    let mut off = 0usize;
+    while off < data.len() {
+        let r = unsafe { darwulator_hostsys::host().net_send(fd, data[off..].as_ptr(), data.len() - off, 0) };
+        if r <= 0 { return false; }
+        off += r as usize;
+    }
+    true
+}
+fn dw_xpc_read_all(fd: i32, buf: &mut [u8]) -> bool {
+    let mut off = 0usize;
+    while off < buf.len() {
+        let r = unsafe { darwulator_hostsys::host().net_recv(fd, buf[off..].as_mut_ptr(), buf.len() - off, 0) };
+        if r <= 0 { return false; }
+        off += r as usize;
+    }
+    true
+}
+
+/// Listen on the Unix socket for `name`; returns the listening fd (>=0) or -1.
+#[no_mangle] pub unsafe extern "C" fn dw_xpc_listen(name: *const u8) -> i32 {
+    let mut path = [0u8; 256];
+    let n = dw_xpc_path(cbytes(name), &mut path);
+    // remove a stale socket via the host shim (host_gate forbids direct std::fs)
+    if let Ok(ps) = core::str::from_utf8(&path[..n]) {
+        let _ = darwulator_hostsys::host().file_unlink(ps);
+    }
+    let fd = darwulator_hostsys::host().net_socket(1 /* AF_UNIX */, 1 /* SOCK_STREAM */, 0);
+    if fd < 0 { return -2; }
+    let (sa, sl) = dw_xpc_sockaddr(&path[..n]);
+    if darwulator_hostsys::host().net_bind(fd, sa.as_ptr() as *const c_void, sl) < 0 { return -3; }
+    if darwulator_hostsys::host().net_listen(fd, 8) < 0 { return -4; }
+    fd
+}
+/// Accept one connection on a listening fd (blocking); returns conn fd or -1.
+#[no_mangle] pub unsafe extern "C" fn dw_xpc_accept(listen_fd: i32) -> i32 {
+    let mut la = [0u8; 16];
+    let mut ll: u32 = 16;
+    darwulator_hostsys::host().net_accept(listen_fd, la.as_mut_ptr() as *mut c_void, &mut ll)
+}
+/// Send one framed message to the service `name` (connects, writes, closes).
+/// Returns payload bytes sent, or -1 if no listener is reachable.
+#[no_mangle] pub unsafe extern "C" fn dw_xpc_send(name: *const u8, data: *const u8, len: usize) -> i32 {
+    let mut path = [0u8; 256];
+    let n = dw_xpc_path(cbytes(name), &mut path);
+    let fd = darwulator_hostsys::host().net_socket(1, 1, 0);
+    if fd < 0 { return -1; }
+    let (sa, sl) = dw_xpc_sockaddr(&path[..n]);
+    if darwulator_hostsys::host().net_connect(fd, sa.as_ptr() as *const c_void, sl) < 0 { return -1; }
+    let payload = if data.is_null() || len == 0 { &[][..] } else { core::slice::from_raw_parts(data, len) };
+    let mut frame = Vec::with_capacity(4 + len);
+    frame.extend_from_slice(&(len as u32).to_le_bytes());
+    frame.extend_from_slice(payload);
+    let ok = dw_xpc_write_all(fd, &frame);
+    let _ = darwulator_hostsys::host().file_close(fd);
+    if ok { len as i32 } else { -1 }
+}
+/// Read one framed message from a connected fd into `buf`; returns payload
+/// length, or -1 on EOF/error, or -2 if the payload exceeds cap.
+#[no_mangle] pub unsafe extern "C" fn dw_xpc_recv(conn_fd: i32, buf: *mut u8, cap: usize) -> i32 {
+    let mut hdr = [0u8; 4];
+    if !dw_xpc_read_all(conn_fd, &mut hdr) { return -1; }
+    let len = u32::from_le_bytes(hdr) as usize;
+    if len > cap { return -2; }
+    if len > 0 && !buf.is_null() {
+        let slice = core::slice::from_raw_parts_mut(buf, len);
+        if !dw_xpc_read_all(conn_fd, slice) { return -1; }
+    }
+    len as i32
+}
+/// Send a framed message on an already-connected fd (server reply path).
+#[no_mangle] pub unsafe extern "C" fn dw_xpc_send_fd(conn_fd: i32, data: *const u8, len: usize) -> i32 {
+    let payload = if data.is_null() || len == 0 { &[][..] } else { core::slice::from_raw_parts(data, len) };
+    let mut frame = Vec::with_capacity(4 + len);
+    frame.extend_from_slice(&(len as u32).to_le_bytes());
+    frame.extend_from_slice(payload);
+    if dw_xpc_write_all(conn_fd, &frame) { len as i32 } else { -1 }
+}
+/// Round-trip request/response on the service `name`: send request, read one
+/// framed reply into `buf`.  Returns reply length, or -1 on failure.
+#[no_mangle] pub unsafe extern "C" fn dw_xpc_call(name: *const u8, req: *const u8, req_len: usize, buf: *mut u8, cap: usize) -> i32 {
+    let mut path = [0u8; 256];
+    let n = dw_xpc_path(cbytes(name), &mut path);
+    let fd = darwulator_hostsys::host().net_socket(1, 1, 0);
+    if fd < 0 { return -1; }
+    let (sa, sl) = dw_xpc_sockaddr(&path[..n]);
+    if darwulator_hostsys::host().net_connect(fd, sa.as_ptr() as *const c_void, sl) < 0 { return -1; }
+    let payload = if req.is_null() || req_len == 0 { &[][..] } else { core::slice::from_raw_parts(req, req_len) };
+    let mut frame = Vec::with_capacity(4 + req_len);
+    frame.extend_from_slice(&(req_len as u32).to_le_bytes());
+    frame.extend_from_slice(payload);
+    if !dw_xpc_write_all(fd, &frame) { let _ = darwulator_hostsys::host().file_close(fd); return -1; }
+    let r = dw_xpc_recv(fd, buf, cap);
+    let _ = darwulator_hostsys::host().file_close(fd);
+    r
+}
+#[no_mangle] pub unsafe extern "C" fn dw_xpc_close(fd: i32) { let _ = darwulator_hostsys::host().file_close(fd); }

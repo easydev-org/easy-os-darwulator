@@ -398,6 +398,13 @@ pub fn symbol_table() -> Vec<(&'static str, usize)> {
     t.push(("_xpc_dictionary_set_int64", libc_extra::_xpc_dictionary_set_int64 as *const () as usize));
     t.push(("_xpc_dictionary_set_bool", libc_extra::_xpc_dictionary_set_bool as *const () as usize));
     t.push(("_xpc_dictionary_create", libc_extra::_xpc_dictionary_create as *const () as usize));
+    t.push(("dw_xpc_listen", libc_extra::dw_xpc_listen as *const () as usize));
+    t.push(("dw_xpc_accept", libc_extra::dw_xpc_accept as *const () as usize));
+    t.push(("dw_xpc_send", libc_extra::dw_xpc_send as *const () as usize));
+    t.push(("dw_xpc_recv", libc_extra::dw_xpc_recv as *const () as usize));
+    t.push(("dw_xpc_send_fd", libc_extra::dw_xpc_send_fd as *const () as usize));
+    t.push(("dw_xpc_call", libc_extra::dw_xpc_call as *const () as usize));
+    t.push(("dw_xpc_close", libc_extra::dw_xpc_close as *const () as usize));
     t.push(("_xpc_retain", libc_extra::_xpc_retain as *const () as usize));
     t.push(("_xpc_release", libc_extra::_xpc_release as *const () as usize));
     t.push(("_xpc_connection_create_mach_service", libc_extra::_xpc_connection_create_mach_service as *const () as usize));
