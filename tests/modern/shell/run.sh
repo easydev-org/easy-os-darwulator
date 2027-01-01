@@ -22,6 +22,8 @@ workspace=front=nil
 webloc=wrote=true opened=true handler=https://example.com/from-webloc dispatched=1
 doc=wrote=true before=0 after=1 url=/tmp/dw-modern-shell-doc.txt name=dw-modern-shell-doc.txt
 sharing=svc=true title=com.apple.share.AirDrop.send can=true
+sheet=resp=1 url=/tmp/sheet-out.txt win=true pending=0
+begin=resp=1 urls=/tmp/s1.txt,/tmp/s2.txt
 SHELL_PROBE_DONE
 EXP
 )"

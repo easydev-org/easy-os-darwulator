@@ -166,6 +166,21 @@ struct ShellProbe {
         svc?.subject = "hi"
         svc?.perform(withItems: ["a", "b"])
         print("sharing=svc=\(svc != nil) title=\(svc?.title ?? "nil") can=\(svc?.canPerform(withItems: ["a"]) ?? false)")
+        // ---- P1.1 (P1-1): panel as sheet on a window + completion callback ----
+        let sheetWin = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 200, height: 120), styleMask: 1, backing: 0, defer: false)
+        sheetWin.windowNumber = 51
+        wsDialogScript(1, 1, "/tmp/sheet-out.txt")
+        let sp = NSSavePanel.savePanel()
+        var sresp = -1
+        sp.beginSheetModal(for: sheetWin) { r in sresp = r }
+        print("sheet=resp=\(sresp) url=\(sp.url?.path ?? "nil") win=\(sp.beginSheetModalWindow === sheetWin) pending=\(Int(wsDialogCount()))")
+        // open panel begin (non-sheet) with multiple selection
+        wsDialogScript(0, 1, "/tmp/s1.txt\n/tmp/s2.txt")
+        let op = NSOpenPanel.openPanel()
+        op.allowsMultipleSelection = true
+        var oresp = -1
+        op.begin { r in oresp = r }
+        print("begin=resp=\(oresp) urls=\(op.urls.map { $0.path }.joined(separator: ","))")
         print("SHELL_PROBE_DONE")
     }
 

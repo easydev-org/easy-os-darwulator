@@ -2568,3 +2568,38 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `tests/ui/run_p273.sh` 自 golden 不变（仍 PASS）。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P1.1/P1.3 AppKit 事件路径：tracking hover / 菜单 keyEquivalentModifierMask / 面板完成回调（P1-1）
+
+- `swift/AppKit/AppKitEventP40.swift`（新，extension + side table，**不向
+  NSWindow/NSApplication/NSMenu/NSMenuItem 类体加成员**）：
+  - `_dwViewPointInWindow(view, point)`：沿 superview 链累加 frame.origin 得到
+    窗口坐标；`_dwWindowDispatchTracking(window, point)`：在 contentView 子树
+    里找包含该点的最深 `trackingAreas` 矩形；按窗口记住上次 hover 的 view；
+    跨越 `.mouseEnteredAndExited` 区域时给 view 发 `mouseExited`/`mouseEntered`
+    （area.owner 与 view 不同时再用 `mouseExitedWithEvent:`/`mouseEnteredWithEvent:`
+    发给 owner）；`.mouseMoved` 区域发 `mouseMoved`；返回 "enter"/"exit"/"move"。
+    `_dwAppDispatchTracking(app, window)` 用输入泵当前鼠标位置调用。
+  - `_dwResponds(target, name)`（`respondsToSelector:` via `dw_objc_msg1`）+
+    `_dwMenuPerformKeyEquivalent(menu, event)`：`keyEquivalent` 比较（小写）+
+    `keyEquivalentModifierMask` 与事件的 `deviceIndependentFlagsMask` 位比较；
+    命中时 target 响应 selector 才 `_dwSendEventSelector` 并返回 true，否则
+    继续下一项；无 target 走 `app.sendAction(_:to:nil:from:)`，`terminate:`
+    直接 terminate。`_dwAppPerformKeyEquivalent(app, event)` 先 mainMenu 再
+    keyWindow。
+  - `_dwPanelFinish(panel, handler)`：`panel.runModal()`（脚本化对话框）→
+    回调 handler(resp)；`_dwPanelBeginSheet(panel, window, handler)` 记录
+    sheet 窗口并立即完成；`_dwPanelAttachedSheet(panel)`。
+  - **坑**：`NSMenuItem.target` 对局部变量 `newItem` 赋值后立刻读回是 nil
+    （ObjC 桥接的弱语义）→ 探针里把 target 存进 `let mt: MenuTarget` 再
+    `newItem.target = mt`；`NSSavePanel.beginSheetModal` 本身已有实现，
+    但 `begin` 只走 `runModal`，`_dwPanelFinish` 提供统一完成路径。
+- 门禁：`tests/modern/input` 新增
+  `hover=enter=enter move=move exit=exit log=enter,exit`、
+  `keymask=shiftcmd=true cmdonly=false fired=1`、
+  `panel=resp=1 url=/tmp/dw-input-panel.txt pending=0`；
+  `tests/modern/shell` 新增
+  `sheet=resp=1 url=/tmp/sheet-out.txt win=true pending=0`、
+  `begin=resp=1 urls=/tmp/s1.txt,/tmp/s2.txt` → `MODERN_INPUT_PASS` /
+  `MODERN_SHELL_PASS` 3 次；`modern/window` 仍 PASS。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

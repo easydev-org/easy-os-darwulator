@@ -15,6 +15,8 @@ func _dwOpen(_ path: UnsafePointer<CChar>?, _ flags: Int32, _ mode: Int32) -> In
 @_silgen_name("dw_ws_ime_text") func wsIMEText(_ kind: Int32, _ buf: UnsafeMutablePointer<UInt8>?, _ cap: Int) -> Int32
 @_silgen_name("dw_ws_hotkey_fire") func wsHotKeyFire(_ keycode: Int32, _ modifiers: Int32) -> UInt32
 @_silgen_name("dw_ws_hotkey_count") func wsHotKeyCount() -> Int32
+@_silgen_name("dw_ws_dialog_script") func wsDialogScript(_ kind: Int32, _ action: Int32, _ path: UnsafePointer<CChar>?) -> Int32
+@_silgen_name("dw_ws_dialog_count") func wsDialogCount() -> Int32
 @_silgen_name("dw_ws_hotkey_info") func wsHotKeyInfo(_ i: Int32, _ out: UnsafeMutablePointer<Int64>?) -> Int32
 @_silgen_name("dw_ws_input") func wsInput(_ kind: Int32, _ gx: Double, _ gy: Double, _ code: Int32, _ flags: Int32, _ ch: UInt32) -> Int64
 func openFile(_ path: String) -> Int32 { return path.withCString { _dwOpen($0, 0, 0) } }
@@ -46,6 +48,12 @@ final class KeyView: NSView {
 final class InputTarget: NSObject {
     var hits = 0
     @objc func onTap(_ sender: AnyObject?) { hits += 1 }
+}
+
+@objc(MenuTarget)
+final class MenuTarget: NSObject {
+    var fired = 0
+    @objc func onNew(_ sender: AnyObject?) { fired += 1 }
 }
 
 @main
@@ -159,6 +167,45 @@ struct InputProbe {
         _ = wsInput(7, 0, 0, 0x3d, Int32(bitPattern: UInt32(truncatingIfNeeded: NSEvent.ModifierFlags([.option]).rawValue)), 0)
         _ = app._wsPumpEvents()
         print("altf4=before=\(before) after=\(app.windows.count) closed=\(!app.windows.contains { $0 === w3 })")
+        // ---- P1.3 (P1-1): tracking-area hover dispatch + menu key equivalents with modifier masks ----
+        let hw = NSWindow(contentRect: CGRect(x: 0, y: 0, width: 200, height: 120), styleMask: 1, backing: 0, defer: false)
+        hw.windowNumber = 43
+        let hroot = NSView(frame: CGRect(x: 0, y: 0, width: 200, height: 120))
+        let hv = KeyView(frame: CGRect(x: 20, y: 20, width: 80, height: 50))
+        hroot.addSubview(hv)
+        hw.setContentView(hroot)
+        hw.makeKeyAndOrderFront(nil)
+        let hta = NSTrackingArea(rect: CGRect(x: 0, y: 0, width: 80, height: 50), options: [.mouseEnteredAndExited, .mouseMoved, .activeInKeyWindow], owner: hv, userInfo: nil)
+        hv.addTrackingArea(hta)
+        // point (30,30) in window coords is inside hv (20..100, 20..70)
+        let e1 = _dwWindowDispatchTracking(hw, CGPoint(x: 30, y: 30)) ?? "none"
+        let e2 = _dwWindowDispatchTracking(hw, CGPoint(x: 35, y: 35)) ?? "none"
+        let e3 = _dwWindowDispatchTracking(hw, CGPoint(x: 150, y: 100)) ?? "none"
+        print("hover=enter=\(e1) move=\(e2) exit=\(e3) log=\(hv.log.joined(separator: ","))")
+
+        // menu key equivalent with an explicit modifier mask: Cmd+Shift+N
+        let mm = NSMenu(title: "Main2")
+        let mItem = NSMenuItem(title: "File", action: nil, keyEquivalent: "")
+        let mMenu = NSMenu(title: "File")
+        let newItem = mMenu.addItemWithTitle("New", action: "onNew:", keyEquivalent: "n")
+        newItem.keyEquivalentModifierMask = [.command, .shift]
+        let mt: MenuTarget = MenuTarget()!
+        newItem.target = mt
+        mItem.submenu = mMenu
+        mm.addItem(mItem)
+        app.setMainMenu(mm)
+        let evShiftCmd = NSEvent(type: .keyDown, location: .zero, modifierFlags: [.command, .shift], timestamp: 0, windowNumber: 43, characters: "N", charactersIgnoringModifiers: "n", isARepeat: false, keyCode: 45, clickCount: 1, buttonNumber: 0)
+        let evCmdOnly = NSEvent(type: .keyDown, location: .zero, modifierFlags: [.command], timestamp: 0, windowNumber: 43, characters: "n", charactersIgnoringModifiers: "n", isARepeat: false, keyCode: 45, clickCount: 1, buttonNumber: 0)
+        let hitShift = _dwAppPerformKeyEquivalent(app, evShiftCmd)
+        let missCmd = _dwMenuPerformKeyEquivalent(mm, evCmdOnly)
+        print("keymask=shiftcmd=\(hitShift) cmdonly=\(missCmd) fired=\(mt.fired)")
+
+        // panel completion path: begin() calls the completion handler with the scripted response
+        wsDialogScript(0, 1, "/tmp/dw-input-panel.txt")
+        let bp = NSOpenPanel.openPanel()
+        var gotResp = -1
+        bp.begin { r in gotResp = r }
+        print("panel=resp=\(gotResp) url=\(bp.url?.path ?? "nil") pending=\(Int(wsDialogCount()))")
         print("INPUT_PROBE_DONE")
     }
 }

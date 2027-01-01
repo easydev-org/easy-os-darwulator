@@ -18,6 +18,9 @@ window=key=true count=2 firstResponder=true
 ime=marked1=にほ marked2=にほん text=日本 markedAfter= committed=1 last=日本 pendingMarked=true
 hotkey=id=true count=1 fire=true fired=1 none=true unreg=true countAfter=0
 altf4=before=3 after=2 closed=true
+hover=enter=enter move=move exit=exit log=enter,exit
+keymask=shiftcmd=true cmdonly=false fired=1
+panel=resp=1 url=/tmp/dw-input-panel.txt pending=0
 INPUT_PROBE_DONE
 EXP
 )"
