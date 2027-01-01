@@ -385,3 +385,31 @@ DARWINSERVER_EASYOS_OK
 - 已知限制：guest 的 BSD syscall（如 `open`/`read` 等真正走 `syscall` 指令的）
   还需在内核 `handle_unknown_syscall` 路径上确认是否按 `FAULT_UNKNOWN_SYSCALL`
   投递（本次探针只触发了 host-call 陷阱）；下一步用带真实 BSD syscall 的探针验证。
+
+## 11. 第六批：真实 BSD syscall 经 delegate 路径 + FsSession 文件（2026-01-01）
+
+- 新探针 `tests/easyos_qemu/bsd_syscall_probe.c`（无 libc，`-nostdlib -static`）：
+  用 `syscall` 指令直接发 Darwin BSD 系统调用 `getpid`(0x2000014)、
+  `open`(0x2000005)、`read`(0x2000003)、`write`(0x2000004)、
+  `close`(0x2000006)、`exit`(0x2000001)，编译为 12.6 KiB Mach-O。
+- `src/guest.rs`：`GuestProc` 增加 `files: Vec<Option<GuestFile>>`；
+  `open` 用 `crate::fs_reader`（FsClient `size`+`read_at`）读整个文件并分配
+  fd≥3；`read` 按偏移拷贝到 guest 缓冲区；`close` 释放 fd；`write` 写串口。
+  修复：`files` 表需先 `while len<=idx { push(None) }` 再赋值（否则 panic）。
+- 验证：内核 `handle_unknown_syscall` → `FAULT_UNKNOWN_SYSCALL`（18 字上下文）
+  → fault endpoint → `DarwinGuest::syscall` → 18 字 `reply_regs` 恢复 guest。
+  QEMU 串口：
+  ```
+  bsd=pid=1
+  bsd=open=3
+  bsd=read=28 data=hello from easyos FsSession
+  BSD_SYSCALL_PROBE_DONE
+  bsd=write=23
+  [darwin-lator] guest_rc=7 syscalls=19
+  [darwin-lator] sel4=frames=25 maps=49 protects=7
+  PHASE_QEMU_DARWINSERVER_PASS
+  ```
+  `guest_rc=7` = 探针的 `return 7` 经入口 trampoline 的 `exit(7)` 传回。
+- `run_qemu_darwin.sh`：默认 guest 改为 `bsd_syscall_probe.macho`，rootfs 增加
+  `/etc/motd`（`hello from easyos FsSession`），断言 `bsd=pid=1`、`bsd=open=3`、
+  `bsd=read=28 data=…`、`BSD_SYSCALL_PROBE_DONE`、`guest_rc=7 syscalls=`。

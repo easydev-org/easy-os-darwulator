@@ -15,8 +15,15 @@
 use crate::abi;
 use crate::dwabi;
 use crate::hostsyms;
+use alloc::vec::Vec;
 use easy_abirt::{Outcome, Personality};
 use easyrt as e;
+
+/// One open guest file (loaded from the easyos FsSession on `open`).
+pub struct GuestFile {
+    pub data: Vec<u8>,
+    pub off: usize,
+}
 
 /// Guest process state (the Darwin personality's associated state).
 pub struct GuestProc {
@@ -24,6 +31,7 @@ pub struct GuestProc {
     pub exit_code: i64,
     pub exited: bool,
     pub wrote: usize,
+    pub files: Vec<Option<GuestFile>>,
 }
 
 pub struct DarwinGuest;
@@ -60,9 +68,45 @@ impl Personality for DarwinGuest {
                     } else { Outcome::Done(-dwabi::EFAULT as i64) }
                 } else { Outcome::Done(-dwabi::EBADF as i64) }
             }
-            dwabi::SYS_READ => Outcome::Done(0),
-            dwabi::SYS_OPEN => Outcome::Done(3),
-            dwabi::SYS_CLOSE => Outcome::Done(0),
+            dwabi::SYS_OPEN => {
+                let p = args[0];
+                let path = match cstr_at(p) { Some(v) => v, None => return Outcome::Done(-dwabi::EFAULT as i64) };
+                match crate::fs_reader(&path) {
+                    Some(data) => {
+                        // fd 3+ (0..2 are stdin/stdout/stderr)
+                        let mut idx = 3usize;
+                        while idx < st.files.len() && st.files[idx].is_some() { idx += 1; }
+                        while st.files.len() <= idx { st.files.push(None); }
+                        st.files[idx] = Some(GuestFile { data, off: 0 });
+                        Outcome::Done(idx as i64)
+                    }
+                    None => Outcome::Done(-dwabi::ENOENT as i64),
+                }
+            }
+            dwabi::SYS_CLOSE => {
+                let fd = args[0] as usize;
+                if fd >= 3 && fd < st.files.len() && st.files[fd].is_some() {
+                    st.files[fd] = None;
+                    Outcome::Done(0)
+                } else { Outcome::Done(-dwabi::EBADF as i64) }
+            }
+            dwabi::SYS_READ => {
+                let (fd, buf, len) = (args[0] as usize, args[1], args[2] as usize);
+                if fd == 0 { return Outcome::Done(0); } // stdin: EOF
+                if fd < 3 || fd >= st.files.len() { return Outcome::Done(-dwabi::EBADF as i64); }
+                match st.files[fd].as_mut() {
+                    Some(f) => {
+                        let avail = f.data.len().saturating_sub(f.off);
+                        let n = core::cmp::min(len, avail);
+                        if n > 0 {
+                            if !write_guest(buf, &f.data[f.off..f.off + n]) { return Outcome::Done(-dwabi::EFAULT as i64); }
+                            f.off += n;
+                        }
+                        Outcome::Done(n as i64)
+                    }
+                    None => Outcome::Done(-dwabi::EBADF as i64),
+                }
+            }
             dwabi::SYS_GETENTROPY => {
                 let (buf, len) = (args[0], args[1] as usize);
                 let v = alloc::vec![0x5au8; len];
@@ -92,6 +136,20 @@ fn write_guest(va: u64, data: &[u8]) -> bool {
     if va == 0 { return false; }
     unsafe { core::ptr::copy_nonoverlapping(data.as_ptr(), va as *mut u8, data.len()); }
     true
+}
+
+fn cstr_at(va: u64) -> Option<alloc::string::String> {
+    if va == 0 { return None; }
+    let mut v: Vec<u8> = Vec::new();
+    let mut i = 0usize;
+    loop {
+        let b = unsafe { *((va + i as u64) as *const u8) };
+        if b == 0 { break; }
+        v.push(b);
+        i += 1;
+        if i > 4096 { return None; }
+    }
+    core::str::from_utf8(&v).ok().map(|s| alloc::string::String::from(s))
 }
 
 fn putn(v: u64) {
@@ -139,7 +197,7 @@ pub fn run_guest(vspace: usize, entry: u64, stack_top: u64, pid: u64) -> (i64, u
     if !abi::set_delegate(tid, true) { e::console_write(b"[guest] set_delegate failed\n"); return (-1, 0); }
     if !abi::start_task(tid) { e::console_write(b"[guest] start_task failed\n"); return (-1, 0); }
 
-    let mut st = GuestProc { pid, exit_code: 0, exited: false, wrote: 0 };
+    let mut st = GuestProc { pid, exit_code: 0, exited: false, wrote: 0, files: Vec::new() };
     let mut syscalls = 0u64;
     let mut i = 0;
     while i < 4096 && !st.exited {

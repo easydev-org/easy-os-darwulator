@@ -336,7 +336,7 @@ static mut FS_EP: u64 = 0;
 
 /// dyld file reader: open an FsClient on the IF_FS_OPEN endpoint, read the
 /// whole file with `size` + `read_at` loop, close the session.
-fn fs_reader(path: &str) -> Option<Vec<u8>> {
+pub fn fs_reader(path: &str) -> Option<Vec<u8>> {
     let ep = unsafe { FS_EP };
     if ep == 0 { return None; }
     unsafe {

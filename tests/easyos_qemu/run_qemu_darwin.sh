@@ -57,8 +57,8 @@ for b in init platformd stored imagefsd memd; do cp "$CORE_REL/$b" "$OUT/elfs/$b
 echo "[qemu] darwinserver: $(stat -c%s "$DS") bytes"
 
 # ---- guest Mach-O for /dw/guest.macho ----
-GUEST="${DW_GUEST_MACHO:-$ROOT/tests/modern/xpc/sock_client.macho}"
-[ -f "$GUEST" ] || GUEST="$ROOT/tests/modern/window/probe.macho"
+GUEST="${DW_GUEST_MACHO:-$ROOT/tests/easyos_qemu/bsd_syscall_probe.macho}"
+[ -f "$GUEST" ] || GUEST="$ROOT/tests/modern/xpc/sock_client.macho"
 if [ ! -f "$GUEST" ]; then
   GUEST="$OUT/guest.macho"
   python3 - "$GUEST" <<'PYEOF'
@@ -75,7 +75,8 @@ echo "[qemu] guest macho: $(stat -c%s "$OUT/rootfs/dw/guest.macho") bytes ($(bas
 python3 - "$OUT/rootfs.img" "$OUT/rootfs/dw/guest.macho" <<'PYEOF'
 import struct, sys
 data = open(sys.argv[2], "rb").read()
-ents = [(b"/", 1, 0o040755, b""), (b"/dw", 1, 0o040755, b""), (b"/dw/guest.macho", 0, 0o100644, data)]
+ents = [(b"/", 1, 0o040755, b""), (b"/dw", 1, 0o040755, b""), (b"/dw/guest.macho", 0, 0o100644, data),
+        (b"/etc", 1, 0o040755, b""), (b"/etc/motd", 0, 0o100644, b"hello from easyos FsSession\n")]
 n = len(ents); table_off = 32
 path_off = (table_off + n * 24 + 7) & ~7
 paths_blob = bytearray(); poffs = []
@@ -115,8 +116,11 @@ if grep -aq "DARWINSERVER_EASYOS_OK" "$OUT/serial.log" \
    && grep -aq "macho=parsed=1 segs=" "$OUT/serial.log" \
    && grep -aq "macho=mapped=1 libs=" "$OUT/serial.log" \
    && grep -aq "sel4=frames=" "$OUT/serial.log" \
-   && grep -aq "SOCK_CLIENT_DONE" "$OUT/serial.log" \
-   && grep -aq "guest_rc=0 syscalls=" "$OUT/serial.log" \
+   && grep -aq "BSD_SYSCALL_PROBE_DONE" "$OUT/serial.log" \
+   && grep -aq "bsd=pid=1" "$OUT/serial.log" \
+   && grep -aq "bsd=open=3" "$OUT/serial.log" \
+   && grep -aq "bsd=read=28 data=hello from easyos FsSession" "$OUT/serial.log" \
+   && grep -aq "guest_rc=7 syscalls=" "$OUT/serial.log" \
    && ! grep -aq "DARWINSERVER_EASYOS_FAIL" "$OUT/serial.log" \
    && ! grep -aq "DARWIN_LATOR_FAIL" "$OUT/serial.log"; then
   echo "PHASE_QEMU_DARWINSERVER_PASS"; exit 0

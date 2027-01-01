@@ -2849,3 +2849,11 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - `src/guest.rs`：fault-endpoint 循环 + DarwinGuest Personality（BSD class 掩码）。
 - QEMU：sock_client.macho 输出 SOCK_CLIENT_DONE，guest_rc=0 syscalls=7，
   sel4=frames=25 maps=49 protects=7。
+
+### 第六批迁移：真实 BSD syscall + FsSession（2026-01-01）
+
+- `tests/easyos_qemu/bsd_syscall_probe.c`：无 libc 的 `syscall` 探针（getpid/
+  open/read/write/close/exit），`tests/easyos_qemu/bsd_syscall_probe.macho`。
+- `src/guest.rs`：open/read/close 走 `crate::fs_reader`（FsClient），
+  `files` 表按 fd 索引；修复文件表越界 panic。
+- QEMU 断言 `bsd=read=28 data=hello from easyos FsSession` 与 `guest_rc=7`。
