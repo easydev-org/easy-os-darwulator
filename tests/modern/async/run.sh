@@ -19,6 +19,7 @@ readsource=pipe=true byte=true cancelled=true
 userdata=seen=7 total=7 merged=true
 specific=a=A b=B distinct=true
 workitemWait=result=true ran=true cancelledRan=false cancelWait=true
+concurrency=group=20 cancelAll=4 asynclet=7 actor=5 main=main stream=0,1,2 local=local/local cont=42 yield=3 throwgroup=6 sleep=1 spins<400=true
 ASYNC_PROBE_DONE
 EXP
 )"

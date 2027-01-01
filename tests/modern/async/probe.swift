@@ -11,6 +11,13 @@ import Dispatch
 @_silgen_name("pipe") func _dwPipe(_ fds: UnsafeMutablePointer<Int32>?) -> Int32
 @_silgen_name("getpid") func _dwGetpid() -> Int32
 
+actor Counter {
+    var v = 0
+    func inc() -> Int { v += 1; return v }
+}
+@MainActor func mainWork() -> String { return "main" }
+enum K { @TaskLocal static var v: String = "default" }
+
 @main
 struct AsyncProbe {
     static func main() {
@@ -184,6 +191,75 @@ struct AsyncProbe {
         lock.lock(); let ran99 = order.contains(99); let ranNeg = order.contains(-1); lock.unlock()
         print("workitemWait=result=\(wr == .success) ran=\(ran99) cancelledRan=\(ranNeg) cancelWait=\(cancWait == .success)")
 
+        // ---- P3.2 (P3.2-1): Swift Concurrency depth — TaskGroup / cancelAll / async let / actor / MainActor / AsyncStream / TaskLocal / continuation / Task.sleep ----
+        var gSum = 0, cCancelled = 0, alSum = 0, actorVal = 0, mainVal = "", streamOut: [Int] = []
+        var localVal = "", contVal = 0, yld = 0, tgSum = 0, sleepOk = 0
+        Task {
+            await withTaskGroup(of: Int.self) { g in
+                for i in 1...4 { g.addTask { i * 2 } }
+                for await v in g { gSum += v }
+            }
+        }
+        Task {
+            await withTaskGroup(of: Int.self) { g in
+                for _ in 0..<4 {
+                    g.addTask {
+                        var n = 0
+                        while !Task.isCancelled && n < 50 { n += 1; try? await Task.sleep(nanoseconds: 1_000_000) }
+                        return Task.isCancelled ? -1 : n
+                    }
+                }
+                try? await Task.sleep(nanoseconds: 5_000_000)
+                g.cancelAll()
+                for await v in g { if v == -1 { cCancelled += 1 } }
+            }
+        }
+        Task {
+            async let a = { () async -> Int in try? await Task.sleep(nanoseconds: 2_000_000); return 3 }()
+            async let b = { () async -> Int in return 4 }()
+            alSum = await a + b
+        }
+        Task {
+            let c = Counter()
+            for _ in 0..<5 { actorVal = await c.inc() }
+        }
+        Task {
+            mainVal = await MainActor.run { mainWork() }
+        }
+        Task {
+            let stream = AsyncStream<Int> { cont in
+                for i in 0..<3 { cont.yield(i) }
+                cont.finish()
+            }
+            for await v in stream { streamOut.append(v) }
+        }
+        Task {
+            localVal = await K.$v.withValue("local") { K.v + "/" + K.v }
+        }
+        Task {
+            contVal = await withCheckedContinuation { (c: CheckedContinuation<Int, Never>) in
+                DispatchQueue.global().async { c.resume(returning: 42) }
+            }
+        }
+        Task {
+            for _ in 0..<3 { await Task.yield(); yld += 1 }
+        }
+        Task {
+            try? await withThrowingTaskGroup(of: Int.self) { g in
+                for i in 1...3 { g.addTask { i } }
+                for try await v in g { tgSum += v }
+            }
+        }
+        Task {
+            try? await Task.sleep(nanoseconds: 3_000_000)
+            sleepOk = 1
+        }
+        var spins = 0
+        while (gSum == 0 || cCancelled == 0 || alSum == 0 || actorVal < 5 || mainVal.isEmpty || streamOut.count < 3 || localVal.isEmpty || contVal == 0 || yld == 0 || tgSum == 0 || sleepOk == 0) && spins < 400 {
+            NSThread.sleepForTimeInterval(0.01)
+            spins += 1
+        }
+        print("concurrency=group=\(gSum) cancelAll=\(cCancelled) asynclet=\(alSum) actor=\(actorVal) main=\(mainVal) stream=\(streamOut.map(String.init).joined(separator: ",")) local=\(localVal) cont=\(contVal) yield=\(yld) throwgroup=\(tgSum) sleep=\(sleepOk) spins<400=\(spins < 400)")
         print("ASYNC_PROBE_DONE")
     }
 }

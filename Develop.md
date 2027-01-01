@@ -2603,3 +2603,25 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_SHELL_PASS` 3 次；`modern/window` 仍 PASS。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.2 Swift Concurrency：TaskGroup / cancelAll / async let / actor / MainActor / AsyncStream / TaskLocal / continuation / Task.sleep
+
+- **根因与修复**（`crates/libsystem/src/concurrency_shims.rs`）：
+  `_dispatch_after_f(when, q, ctx, f)` 里 libswift_Concurrency 的
+  `_swift_dispatchEnqueueWithDeadline` 传入的 `dispatch_time_t` 带有
+  `0x8000_0000_0000_0000` 标志位，或在一个**绝对 monotonic 纳秒 deadline**
+  上（gdb 观测 `when=0x802eb599a2b78bae`）。原实现直接
+  `when.saturating_sub(dw_mono_ns())` 得到 ~2^63 ns 的延迟 → timer 永不触发
+  → `Task.sleep(nanoseconds:)` 永远挂起（连带 task group 里的 sleep/cancel
+  循环也卡住）。修法：`let when = when & 0x7FFF_FFFF_FFFF_FFFF;`（并把
+  `0x7FFF_FFFF_FFFF_FFFF` 当作“无限期”）。
+  - 诊断方法：最小复现（无 sleep 的 `withTaskGroup` 正常 r=3、`async let`
+    正常 r=14、仅 `Task.sleep` 不返回）→ 反汇编 libswift_Concurrency 找到
+    `Task.sleep` → `clock.sleep` → `_swift_dispatchEnqueueWithDeadline` →
+    `_dispatch_after_f`；gdb 断点打印 `when` 与 `/proc/uptime` 对比确认。
+  - 注意：`cargo build --release` 会重建 `target/release/darwulator-rt`，
+    之后需要重新跑 `tests/run_all.sh`（它会再 cargo build 一次，无影响）。
+- 门禁：`tests/modern/async/probe.swift` 新增 `concurrency=…` 行（见
+  MODERN_PLAN），`tests/modern/async/run.sh` 的 `want` 同步 →
+  `MODERN_ASYNC_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

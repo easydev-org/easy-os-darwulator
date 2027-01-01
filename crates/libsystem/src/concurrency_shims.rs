@@ -104,7 +104,14 @@ fn dw_is_global_like(q: *mut u8) -> bool {
 }
 #[no_mangle] pub unsafe extern "C" fn _dispatch_after_f(when: u64, q: *mut u8, ctx: *mut u8, f: Option<DispFn>) {
     let Some(f) = f else { return };
-    let delay = if when == u64::MAX { u64::MAX / 2 } else { when.saturating_sub(dw_mono_ns()) };
+    // libswift_Concurrency's `_swift_dispatchEnqueueWithDeadline` passes a
+    // dispatch_time_t with the top bit (0x8000_0000_0000_0000) set as a
+    // clock/flags marker on top of an absolute monotonic deadline in ns
+    // (e.g. 0x802eb599a2b78bae).  Treat it as a plain monotonic timestamp by
+    // stripping the flag; otherwise the delay is ~2^63 ns and timers never
+    // fire (this is what made Task.sleep hang).
+    let when = when & 0x7FFF_FFFF_FFFF_FFFF;
+    let delay = if when == 0x7FFF_FFFF_FFFF_FFFF { u64::MAX / 2 } else { when.saturating_sub(dw_mono_ns()) };
     let fire_at = std::time::Instant::now() + std::time::Duration::from_nanos(delay.min(u64::MAX / 4));
     if dw_is_global_like(q) { dw_enqueue(fire_at, f, ctx); return; }
     // Non-global queue: a detached thread sleeps then posts to the queue.
