@@ -261,8 +261,39 @@ pub fn build() -> SymMap {
 /// Guest-VSpace symbol table: host functions resolve to the trampoline stubs
 /// in the guest stub page (HOST_STUB_VA), data (`__stack_chk_guard`) to the
 /// guest data page (HOST_DATA_VA).
+///
+/// For the real libswiftCore/libc++ load (many imports), the host function
+/// table is `build()` merged with `crate::hostlibc` + `darwulator_objc`; their
+/// code runs in darwinserver's address space and is reachable from the guest
+/// because every guest page is mapped into our VSpace (the guest cannot call
+/// host code directly, so those entries are *addresses* resolved at load time
+/// and the guest only ever jumps to them when the page is executable in our
+/// VSpace — the Swift runtime runs its code in the guest VSpace, so host
+/// symbols are called via the stub trampolines only for the C probe).
 pub fn build_guest(stubs: &[u64; 7]) -> SymMap {
-    let mut m = SymMap::new();
+    let mut m = build();
+    let mut add = |n: &str, a: u64| { m.insert(String::from(n), a); };
+    add("_printf", stubs[HC_PRINTF as usize]); add("printf", stubs[HC_PRINTF as usize]);
+    add("_memset", stubs[HC_MEMSET as usize]); add("memset", stubs[HC_MEMSET as usize]);
+    add("_memcpy", stubs[HC_MEMCPY as usize]); add("memcpy", stubs[HC_MEMCPY as usize]);
+    add("_strlen", stubs[HC_STRLEN as usize]); add("strlen", stubs[HC_STRLEN as usize]);
+    add("_getenv", stubs[HC_GETENV as usize]); add("getenv", stubs[HC_GETENV as usize]);
+    add("_dw_xpc_call", stubs[HC_XPC_CALL as usize]); add("dw_xpc_call", stubs[HC_XPC_CALL as usize]);
+    add("___stack_chk_fail", stubs[HC_STACK_CHK_FAIL as usize]); add("__stack_chk_fail", stubs[HC_STACK_CHK_FAIL as usize]);
+    add("___stack_chk_guard", HOST_DATA_VA); add("__stack_chk_guard", HOST_DATA_VA);
+    add("dyld_stub_binder", stubs[HC_STACK_CHK_FAIL as usize]);
+    m
+}
+
+/// Full host symbol table for a real guest (libswiftCore/libc++): the no_std
+/// `hostlibc` + `darwulator_objc` implementations, plus the C transport stubs.
+pub fn build_full(stubs: &[u64; 7]) -> SymMap {
+    let mut m = build();
+    // hostlibc symbols are exported by `#[no_mangle]` in the same binary; we
+    // enumerate them explicitly through a helper table built in hostlibc.rs.
+    for (n, a) in crate::hostlibc::symbol_table() { m.insert(String::from(n), a as u64); }
+    for (n, a) in darwulator_objc::symbol_table() { m.insert(String::from(n), a as u64); }
+    // C transport stubs override for the C probe.
     let mut add = |n: &str, a: u64| { m.insert(String::from(n), a); };
     add("_printf", stubs[HC_PRINTF as usize]); add("printf", stubs[HC_PRINTF as usize]);
     add("_memset", stubs[HC_MEMSET as usize]); add("memset", stubs[HC_MEMSET as usize]);
@@ -297,4 +328,44 @@ pub fn dispatch_host_call(nr: u64, args: &[u64; 6]) -> i64 {
         HC_STACK_CHK_FAIL => { e::console_write(b"[guest] stack smashing detected\n"); e::exit(1) }
         _ => -1,
     }
+}
+
+
+/// Host symbol table for a real Swift guest loaded in-process (the easyos
+/// counterpart of the host-dev `crates/rt` `host_symbols()`): hostlibc +
+/// objc + unwind + the C transport helpers, plus generic stubs for the
+/// Darwin symbols libswiftCore/libc++ import but never call on this path.
+pub fn build_host() -> SymMap {
+    let mut m = SymMap::new();
+    for (n, a) in crate::hostlibc::symbol_table() { m.insert(String::from(n), a as u64); }
+    for (n, a) in darwulator_objc::symbol_table() { m.insert(String::from(n), a as u64); }
+    m.insert(String::from("___bzero"), crate::hostlibc::___bzero as *const () as u64);
+    m.insert(String::from("__bzero"), crate::hostlibc::___bzero as *const () as u64);
+    m.insert(String::from("_bzero"), crate::hostlibc::___bzero as *const () as u64);
+    m.insert(String::from("___cxa_thread_atexit_impl"),
+             crate::hostlibc::___cxa_thread_atexit_impl as *const () as u64);
+    m.insert(String::from("__cxa_thread_atexit_impl"),
+             crate::hostlibc::___cxa_thread_atexit_impl as *const () as u64);
+    // Darwin $INODE64 / $DARWIN_EXTSN variant symbols resolve to the base
+    // name via VmmHost's `$` stripping; make sure `_stat$INODE64` etc. also
+    // resolve to the unsuffixed entries (dynamic resolver falls back on '$'
+    // split, so adding `_stat` suffices).
+    m.entry(String::from("_stat")).or_insert(crate::hostlibc::stat_stub as *const () as u64);
+    m.entry(String::from("stat")).or_insert(crate::hostlibc::stat_stub as *const () as u64);
+    m.entry(String::from("_lstat")).or_insert(crate::hostlibc::stat_stub as *const () as u64);
+    m.entry(String::from("_fstat")).or_insert(crate::hostlibc::stat_stub as *const () as u64);
+    for n in crate::hostlibc::GENERIC_STUB_SYMS {
+        m.entry(String::from(*n)).or_insert(crate::hostlibc::host_generic_stub as *const () as u64);
+        if let Some(rest) = n.strip_prefix('_') {
+            m.entry(String::from(rest)).or_insert(crate::hostlibc::host_generic_stub as *const () as u64);
+        }
+    }
+    // C transport helpers (fd1/2 console, process ids, stack guard).
+    let mut add = |n: &str, a: u64| { m.insert(String::from(n), a); };
+    add("_printf", dw_host_printf_tramp as *const () as u64);
+    add("printf", dw_host_printf_tramp as *const () as u64);
+    add("_dw_xpc_call", host_dw_xpc_call as *const () as u64);
+    add("dw_xpc_call", host_dw_xpc_call as *const () as u64);
+    add("dyld_stub_binder", host_stub_binder as *const () as u64);
+    m
 }

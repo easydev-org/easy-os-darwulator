@@ -9,6 +9,12 @@
 
 #![allow(dead_code)]
 
+#![allow(non_snake_case)]
+#[cfg(feature = "no-std")]
+extern crate alloc;
+#[cfg(feature = "no-std")]
+use alloc::{format, vec, vec::Vec};
+
 use core::ffi::c_void;
 
 #[repr(C)]
@@ -704,14 +710,20 @@ static mut DEBUG: i32 = -1;
 fn unwind_debug() -> bool {
     unsafe {
         if DEBUG < 0 {
-            DEBUG = if std::env::var_os("DW_UNWIND_DEBUG").is_some() { 1 } else { 0 };
+            #[cfg(not(feature = "no-std"))]
+            { DEBUG = if std::env::var_os("DW_UNWIND_DEBUG").is_some() { 1 } else { 0 }; }
+            #[cfg(feature = "no-std")]
+            { DEBUG = 0; }
         }
         DEBUG != 0
     }
 }
 macro_rules! udbg { ($($t:tt)*) => { if unwind_debug() { dbg(format_args!($($t)*)); } }; }
 
+#[cfg(not(feature = "no-std"))]
 use darwulator_hostsys::hostlibc5::{abort, calloc, write};
+#[cfg(feature = "no-std")]
+use crate::no_std_host::{abort, calloc, write};
 
 static mut CURRENT_EXCEPTION: *mut UnwindException = core::ptr::null_mut();
 

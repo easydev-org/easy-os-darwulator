@@ -26,6 +26,7 @@ extern crate easy_alloc;
 
 mod abi;
 mod guest;
+mod hostlibc;
 mod hostsyms;
 mod service;
 mod vmm;
@@ -152,6 +153,14 @@ fn selftest() -> bool {
     // Darwin ABI constants/layout data.
     if dwabi::STAT64_SIZE != 144 || dwabi::STAT64_SIZE_OFF != 96 || dwabi::SYS_MMAP != 197 {
         puts(b"[darwin-lator] abi layout failed\n"); return false;
+    }
+    // Swift guest path: when the rootfs carries /swift/print.swift.macho,
+    // load it + its Swift runtime dylibs in-process and run it.
+    if let Some(main) = fs_reader("/swift/print.swift.macho") {
+        puts(b"[darwin-lator] mode=swift size="); putn(main.len() as u64); puts(b"\n");
+        if !run_swift_guest(&main) { return false; }
+        puts(b"[darwin-lator] swift selftest ok\n");
+        return true;
     }
     // Mach-O loader (no_std): read /dw/guest.macho over the real easyos
     // FsSession (imagefsd, IF_FS_OPEN) and parse it with darwulator-loader.
@@ -340,6 +349,11 @@ pub fn fs_reader(path: &str) -> Option<Vec<u8>> {
     let ep = unsafe { FS_EP };
     if ep == 0 { return None; }
     unsafe {
+        // One fixed 4 KiB-frame session per read: mixing 2 MiB large-frame
+        // sessions (mapped at the fixed FS_CLIENT_VA) with 4 KiB sessions
+        // conflicts at the page-table level when the size changes, so all
+        // file reads use the 4 KiB frame (the 8.8 MiB libswiftCore is ~2400
+        // small RPCs, still well within the gate timeout).
         let mut fs = easy_svc::fs::FsClient::open(ep)?;
         let size = fs.size(path.as_bytes()).ok()? as usize;
         if size == 0 { return Some(Vec::new()); }
@@ -354,6 +368,156 @@ pub fn fs_reader(path: &str) -> Option<Vec<u8>> {
         }
         out.truncate(got);
         Some(out)
+    }
+}
+
+/// Run a real Swift guest (`/swift/print.swift.macho` + the Swift runtime
+/// dylibs) in-process inside darwinserver (the easyos counterpart of the
+/// host-dev `crates/rt` `run_macho`): the images are mapped into the server's
+/// own VSpace through `EasyrtVmm::new_self`, fixups resolve against
+/// `hostsyms::build_host()` (hostlibc + darwulator_objc no_std), dylib
+/// initializers run, ObjC classes are registered, then `main` is called.
+fn run_swift_guest(main_file: &[u8]) -> bool {
+    darwulator_objc::objc_init();
+    let vm = match vmm::EasyrtVmm::new_self() {
+        Some(v) => v,
+        None => { puts(b"[darwin-lator] swift=vmm_failed\n"); return false; }
+    };
+    let mut host = darwulator_dyld::VmmHost::with_dirs(
+        alloc::boxed::Box::new(vm),
+        hostsyms::build_host(),
+        alloc::vec![String::from("/swift")],
+    );
+    let mut next_base: u64 = 0x2_0000_0000;
+    let libs = match darwulator_dyld::load_dylibs(&mut host, main_file, &mut next_base) {
+        Ok(l) => l,
+        Err(e) => { puts(b"[darwin-lator] swift=dylibs_failed: "); puts(e.as_bytes()); puts(b"\n"); return false; }
+    };
+    puts(b"[darwin-lator] swift=dylibs=ok libs="); putn(libs.len() as u64); puts(b"\n");
+    let img = match darwulator_dyld::load_exec(&mut host, main_file, &libs) {
+        Ok(i) => i,
+        Err(e) => { puts(b"[darwin-lator] swift=exec_failed: "); puts(e.as_bytes()); puts(b"\n"); return false; }
+    };
+    puts(b"[darwin-lator] swift=mapped=1 entry="); putn(img.macho.entry.unwrap_or(0)); puts(b"\n");
+
+    // Register Swift's class initializer so @objc metadata is completed.
+    for lib in &libs {
+        if lib.path.contains("libswiftCore.dylib") {
+            if let Some(&a) = lib.exports.get("_swift_getInitializedObjCClass") {
+                darwulator_objc::dw_objc_set_swift_initializer(a as usize);
+            }
+        }
+    }
+    // Register the loaded images with the host dladdr so libswiftCore can
+    // locate the Swift runtime path (it calls dladdr on its own function).
+    {
+        let main_path = b"/swift/print.swift.macho\0";
+        unsafe { crate::hostlibc::dw_host_register_image(img.base as usize, (img.base + 0x1000_0000) as usize, main_path.as_ptr()); }
+        for lib in &libs {
+            let mut p = lib.path.clone().into_bytes();
+            p.push(0);
+            let ptr = p.as_ptr();
+            core::mem::forget(p);
+            unsafe { crate::hostlibc::dw_host_register_image(lib.base as usize, (lib.base + 0x1000_0000) as usize, ptr); }
+        }
+    }
+    // Register ObjC classes from __objc_classlist / __objc_catlist.
+    let mut all_refs: Vec<&darwulator_dyld::Lib> = Vec::new();
+    all_refs.push(&img);
+    for l in &libs { all_refs.push(l); }
+    for lib in all_refs { register_objc_classes(&lib.macho, lib.slide); }
+    darwulator_objc::dw_objc_call_all_loads();
+
+    // Run dylib initializers (dependency order), then the main entry.
+    for lib in &libs {
+        match loader::run_init_offsets(&lib.file, &lib.macho, lib.slide) {
+            Ok(n) if n > 0 => {
+                puts(b"[darwin-lator] swift=init "); puts(lib.path.as_bytes());
+                puts(b" n="); putn(n as u64); puts(b"\n");
+            }
+            Ok(_) => {}
+            Err(e) => { puts(b"[darwin-lator] swift=init_failed: "); puts(e.as_bytes()); puts(b"\n"); return false; }
+        }
+    }
+    let entry = img.macho.entry.unwrap_or(0);
+    if entry == 0 { puts(b"[darwin-lator] swift=no_entry\n"); return false; }
+    let rc = call_guest_main(entry, 1, core::ptr::null_mut(), core::ptr::null_mut());
+    puts(b"[darwin-lator] swift=rc="); putn(rc as u64); puts(b"\n");
+    true
+}
+
+/// Call the guest entry with a correctly 16-byte-aligned stack.  The easyos
+/// `_start` shim is entered as a plain Rust fn with `rsp % 16 == 0` (init sets
+/// sp_top 16-aligned), so LLVM's usual "entry rsp % 16 == 8" assumption is off
+/// by 8 bytes for everything darwinserver calls; guest Mach-O code (Swift)
+/// uses aligned `movaps` and would #GP.  This thunk realigns rsp, calls
+/// `entry(argc, argv, envp)`, and restores the caller's stack.
+core::arch::global_asm!(
+    ".text",
+    ".globl dw_call_guest_main",
+    "dw_call_guest_main:",
+    // rdi=entry, rsi=argc, rdx=argv, rcx=envp
+    "push rbp",
+    "mov rbp, rsp",
+    "and rsp, -16",
+    "mov rax, rdi",
+    "mov rdi, rsi",
+    "mov rsi, rdx",
+    "mov rdx, rcx",
+    "call rax",
+    "mov rsp, rbp",
+    "pop rbp",
+    "ret",
+);
+extern "C" { fn dw_call_guest_main(entry: u64, argc: i32, argv: *mut *mut u8, envp: *mut *mut u8) -> i64; }
+fn call_guest_main(entry: u64, argc: i32, argv: *mut *mut u8, envp: *mut *mut u8) -> i64 {
+    unsafe { dw_call_guest_main(entry, argc, argv, envp) }
+}
+
+/// Walk __objc_classlist / __objc_catlist of a loaded image and register the
+/// classes / categories with darwulator_objc.
+fn register_objc_classes(macho: &loader::MachO, slide: u64) {
+    for seg in ["__DATA_CONST", "__DATA"] {
+        if let Some(sec) = macho.section(seg, "__objc_classlist") {
+            if sec.size == 0 || sec.offset == 0 { continue; }
+            let n = (sec.size / 8) as usize;
+            for i in 0..n {
+                let p = (sec.addr + slide + (i as u64) * 8) as *const u64;
+                let cls = unsafe { *p } as usize;
+                if cls < 0x10000 || cls % 8 != 0 { continue; }
+                unsafe {
+                    let data = (*((cls + 32) as *const u64) as usize) & !7usize;
+                    if data < 0x10000 || data % 8 != 0 { continue; }
+                    let name = *((data + 0x18) as *const u64) as *const u8;
+                    if !name.is_null() && (name as usize) >= 0x10000 {
+                        darwulator_objc::dw_objc_register_class(name, cls as *const darwulator_objc::Class);
+                    }
+                }
+            }
+        }
+        if let Some(csec) = macho.section(seg, "__objc_catlist") {
+            if csec.size == 0 { continue; }
+            let cn = (csec.size / 8) as usize;
+            for i in 0..cn {
+                let p = (csec.addr + slide + (i as u64) * 8) as *const u64;
+                let cat = unsafe { *p } as *const u64;
+                if cat.is_null() { continue; }
+                unsafe {
+                    let cls = *cat.add(1) as usize;
+                    let methods = *cat.add(2) as usize;
+                    let class_methods = *cat.add(3) as usize;
+                    if cls != 0 && methods != 0 {
+                        darwulator_objc::dw_objc_register_category(cls as *const darwulator_objc::Class, methods as *const darwulator_objc::MethodList);
+                    }
+                    if cls != 0 && class_methods != 0 {
+                        let meta = (*(cls as *const u64) as usize) & !7usize;
+                        if meta != 0 {
+                            darwulator_objc::dw_objc_register_category(meta as *const darwulator_objc::Class, class_methods as *const darwulator_objc::MethodList);
+                        }
+                    }
+                }
+            }
+        }
     }
 }
 
@@ -379,6 +543,7 @@ fn main() -> ! {
     abi::compat_init();
     abi::init_abirt_backend();
     unsafe { FS_EP = startup::cap_slot(2).unwrap_or(0); }
+    darwulator_dyld::set_fs_reader(fs_reader);
     puts(b"[darwinserver] personality: darwin-x86_64 over easy-abirt + ux-unix (shared crate)\n");
     if selftest() {
         puts(b"DARWIN_LATOR_OK\n");
@@ -391,11 +556,35 @@ fn main() -> ! {
     session::serve(ep, reply, DarwinSrv { pings: 0 })
 }
 
-e::easy_entry!(main);
+// easyos entry: init jumps to `_start` with `rsp % 16 == 0` and BootInfo in
+// rdi.  `easyrt::easy_entry!` (non-linux) exports `_start` as a plain Rust fn,
+// which makes LLVM assume the SysV "entry rsp % 16 == 8" convention and leaves
+// every stack frame in the server misaligned by 8 bytes (guest Swift code
+// using aligned `movaps` then #GPs).  Our own `_start` aligns the stack and
+// calls a Rust shim, so the whole server (and everything it calls) follows
+// the SysV ABI.
+core::arch::global_asm!(
+    ".text",
+    ".globl _start",
+    "_start:",
+    "xor rbp, rbp",
+    "and rsp, -16",
+    "call dw_start",
+    "ud2",
+);
+#[no_mangle]
+pub extern "C" fn dw_start(bootinfo: u64) -> ! {
+    unsafe { e::init_bootinfo(bootinfo); }
+    main()
+}
 
 #[panic_handler]
-fn panic(_info: &core::panic::PanicInfo) -> ! {
-    puts(b"[darwinserver] panic\n");
+fn panic(info: &core::panic::PanicInfo) -> ! {
+    puts(b"[darwinserver] panic at ");
+    if let Some(loc) = info.location() {
+        puts(loc.file().as_bytes()); puts(b":"); putn(loc.line() as u64);
+    }
+    puts(b"\n");
     puts(b"DARWINSERVER_EASYOS_FAIL\n");
     e::exit(127)
 }

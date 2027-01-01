@@ -3,7 +3,12 @@ name = "darwulator-objc"
 version = "0.1.0"
 edition = "2021"
 
+[features]
+default = ["hostsys"]
+hostsys = ["dep:darwulator-hostsys"]
+no-std = []
+
 [dependencies]
-darwulator-hostsys = { path = "../hostsys-host" }
+darwulator-hostsys = { path = "../hostsys-host", optional = true }
 
 [workspace]

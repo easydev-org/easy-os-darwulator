@@ -2857,3 +2857,17 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - `src/guest.rs`：open/read/close 走 `crate::fs_reader`（FsClient），
   `files` 表按 fd 索引；修复文件表越界 panic。
 - QEMU 断言 `bsd=read=28 data=hello from easyos FsSession` 与 `guest_rc=7`。
+
+### 第七批迁移：easyos 内运行真实 Swift（print.swift.macho，2027-01-01）
+
+- `src/hostlibc.rs`：no_std Darwin libc（malloc/mmap、asm `mem*`、stdio、
+  vsnprintf、dladdr、pthread keys、math、通用桩）。`mem*`/`str*` 必须
+  asm/volatile，避免 LLVM 自递归。
+- `crates/objc` 加 `no-std` feature（`no_std_host.rs` + 固定表自旋锁）。
+- `src/main.rs`：自写 `_start`（对齐栈）修复 `easy_entry!` 非 linux 入口的
+  8 字节栈偏移；`run_swift_guest()` 用 `EasyrtVmm::new_self` + `build_host`
+  运行 `/swift/print.swift.macho`；`call_guest_main` 对齐 thunk。
+- `qemu_darwin.ncl` memd pool_bits=28；`run_qemu_darwin.sh` 支持
+  `DW_EASYOS_SWIFT=1`（rootfs /swift/*，QEMU_MEM=2G，disk 131072）→
+  `hello swift stdlib` / `PHASE_QEMU_DARWINSERVER_SWIFT_PASS`。
+- `tests/run_all.sh` 增加 `easyos_qemu/run_qemu_darwin_swift`。

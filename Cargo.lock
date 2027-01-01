@@ -8,6 +8,7 @@ version = "0.1.0"
 dependencies = [
  "darwulator-dyld",
  "darwulator-loader",
+ "darwulator-objc",
  "dw-abi-layout",
  "dw-hostsys",
  "easy-abirt",
@@ -31,6 +32,10 @@ version = "0.1.0"
 dependencies = [
  "hashbrown",
 ]
+
+[[package]]
+name = "darwulator-objc"
+version = "0.1.0"
 
 [[package]]
 name = "dw-abi-layout"

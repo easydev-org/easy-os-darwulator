@@ -43,5 +43,11 @@ if [ -x "$HERE/easyos_qemu/run_qemu_darwin.sh" ] || [ -f "$HERE/easyos_qemu/run_
   printf '%-32s %s\n' "easyos_qemu/run_qemu_darwin" "$out"
   case "$out" in *PASS*) pass=$((pass+1));; *) fail=$((fail+1));; esac
 fi
+# easyos QEMU Swift gate: real libswiftCore + print.swift.macho in-process
+if [ -f "$HERE/easyos_qemu/run_qemu_darwin.sh" ]; then
+  out="$(DW_EASYOS_SWIFT=1 QEMU_OUT="${TMPDIR:-/tmp}/dw_qemu_swift" bash "$HERE/easyos_qemu/run_qemu_darwin.sh" 2>/dev/null | tail -1)"
+  printf '%-32s %s\n' "easyos_qemu/run_qemu_darwin_swift" "$out"
+  case "$out" in *PASS*) pass=$((pass+1));; *) fail=$((fail+1));; esac
+fi
 echo "summary: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

@@ -138,7 +138,7 @@ pub fn compat_init() {
     easy_alloc::init_memmgr(mem_slot, pt_slot);
     // Pre-grow the heap so the server starts with a few large arenas (same
     // reasoning as unixulator: memmgr caps leases at 128).
-    let target: usize = 8 * 1024 * 1024;
+    let target: usize = 64 * 1024 * 1024;
     let mut hold: Vec<Vec<u8>> = Vec::new();
     for _ in 0..8 {
         if easy_alloc::grow_bytes() >= target { break; }
@@ -416,18 +416,12 @@ pub fn create_task_in_vspace(vspace_slot: usize, entry: u64, stack_top: u64, arg
                 return None;
             }
         }
-        // Guarded guest root CNode: a guest RDX colliding with a seL4 syscall
-        // number becomes a CapFault (delivered to the server) instead of a
-        // silent InvalidCapability reply.
-        // try without a custom guarded CNode first (cspace = our own root)
-        let mut configured = false;
-        if rt::tcb_configure(tcb, cnode, 0, vspace_slot as u64, 0, GUEST_IPC_BUF_VA, ipc_frame).is_ok() { configured = true; }
-        if !configured {
-            // fall back: use SELF_CNODE (no guard) as the child's CSpace
-            if rt::tcb_configure(tcb, rt::SELF_CNODE, 0, vspace_slot as u64, 0, GUEST_IPC_BUF_VA, ipc_frame).is_ok() { configured = true; }
-        }
-        if !configured {
-            crate::puts(b"[abi] tcb_configure failed (both)\n"); return None;
+        // Guest CSpace: our own root CNode cap (SELF_CNODE, slot 2, the
+        // guarded root installed by init).  Passing SELF_CNODE hands the child
+        // the full CSpace so it can reach hostlibc/objc caps (and depth-64
+        // CNode lookups resolve exactly like the server's own CPtrs).
+        if rt::tcb_configure(tcb, rt::SELF_CNODE, 0, vspace_slot as u64, 0, GUEST_IPC_BUF_VA, ipc_frame).is_err() {
+            crate::puts(b"[abi] tcb_configure failed\n"); return None;
         }
         if rt::tcb_set_sched_params(tcb, rt::SELF_TCB, TASK_PRIO, TASK_PRIO, sc, 0).is_err() {
             crate::puts(b"[abi] tcb_set_sched_params failed\n"); return None;

@@ -15,9 +15,17 @@
 //! "side table" is not needed while everything is in one process and we keep
 //! a header word before the object).
 
+#![cfg_attr(feature = "no-std", no_std)]
 #![allow(non_snake_case)]
 
+#[cfg(feature = "no-std")]
+extern crate alloc;
+#[cfg(feature = "no-std")]
+use alloc::{boxed::Box, vec, vec::Vec};
+
 mod unwind;
+#[cfg(feature = "no-std")]
+mod no_std_host;
 pub use unwind::dw_register_unwind_image;
 
 use core::ffi::c_void;
@@ -217,7 +225,10 @@ pub static mut swift_isaMask: usize = 0x0000_7fff_ffff_fff8;
 
 // ---- NSObject methods (C ABI) --------------------------------------------
 
+#[cfg(not(feature = "no-std"))]
 use darwulator_hostsys::hostlibc5::{calloc, free, write, abort, mmap};
+#[cfg(feature = "no-std")]
+use crate::no_std_host::{calloc, free, write, abort, mmap};
 
 extern "C" fn ns_alloc(_self: *mut Class, _sel: *const u8) -> *mut u8 {
     objc_allocWithZone(_self)
@@ -494,6 +505,7 @@ fn init_swift_class(cls: *const Class) {
 #[no_mangle]
 pub extern "C" fn dw_objc_init_swift_classes() {
     unsafe {
+        #[cfg(not(feature = "no-std"))]
         if std::env::var("DW_OBJC_DEBUG").is_ok() { eprintln!("[objc] init_swift_classes f={:#x} count={}", SWIFT_CLASS_INIT.load(core::sync::atomic::Ordering::Relaxed), CLASS_COUNT); }
         for i in 0..CLASS_COUNT {
             let c = CLASS_PTRS[i];
@@ -648,6 +660,7 @@ pub extern "C" fn dw_objc_lookup(start: *const Class, sel: *const u8) -> usize {
             abort();
         }
         if let Some(imp) = lookup_method(start, sel) { return imp; }
+        #[cfg(not(feature = "no-std"))]
         if std::env::var("DW_OBJC_DEBUG").is_ok() {
             let c = (start as usize & !7usize) as *const Class;
             let ro = if c.is_null() { core::ptr::null() } else { (((*c).data as usize) & !7) as *const ClassRO };
@@ -889,41 +902,88 @@ unsafe fn cls_is_swift(cls: *const Class) -> bool {
 /// ObjC release path (the Swift compiler also uses the Swift runtime's own
 /// retain/release on them); only the side-header count is maintained.
 
+#[cfg(not(feature = "no-std"))]
 fn alloc_table() -> &'static std::sync::Mutex<std::collections::HashSet<usize>> {
     static T: std::sync::OnceLock<std::sync::Mutex<std::collections::HashSet<usize>>> = std::sync::OnceLock::new();
     T.get_or_init(|| std::sync::Mutex::new(std::collections::HashSet::new()))
 }
+#[cfg(not(feature = "no-std"))]
 fn alloc_track(obj: *mut u8) {
     if let Ok(mut t) = alloc_table().lock() { t.insert(obj as usize); }
 }
+#[cfg(not(feature = "no-std"))]
 fn alloc_untrack(obj: *mut u8) {
     if let Ok(mut t) = alloc_table().lock() { t.remove(&(obj as usize)); }
 }
+#[cfg(not(feature = "no-std"))]
 fn alloc_is_tracked(obj: *mut u8) -> bool {
     if let Ok(t) = alloc_table().lock() { t.contains(&(obj as usize)) } else { false }
+}
+// no_std (easyos): a small fixed-size table guarded by a spinlock.
+#[cfg(feature = "no-std")]
+mod alloc_tbl {
+    use core::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+    pub const CAP: usize = 4096;
+    pub static mut TBL: [usize; CAP] = [0; CAP];
+    pub static N: AtomicUsize = AtomicUsize::new(0);
+    pub static LOCK: AtomicBool = AtomicBool::new(false);
+    pub fn lock() { while LOCK.compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed).is_err() { core::hint::spin_loop(); } }
+    pub fn unlock() { LOCK.store(false, Ordering::Release); }
+}
+#[cfg(feature = "no-std")]
+fn alloc_track(obj: *mut u8) {
+    alloc_tbl::lock();
+    let n = alloc_tbl::N.load(core::sync::atomic::Ordering::Relaxed);
+    if n < alloc_tbl::CAP { unsafe { alloc_tbl::TBL[n] = obj as usize; } alloc_tbl::N.store(n + 1, core::sync::atomic::Ordering::Relaxed); }
+    alloc_tbl::unlock();
+}
+#[cfg(feature = "no-std")]
+fn alloc_untrack(obj: *mut u8) {
+    alloc_tbl::lock();
+    let n = alloc_tbl::N.load(core::sync::atomic::Ordering::Relaxed);
+    for i in 0..n { unsafe { if alloc_tbl::TBL[i] == obj as usize { alloc_tbl::TBL[i] = alloc_tbl::TBL[n - 1]; alloc_tbl::N.store(n - 1, core::sync::atomic::Ordering::Relaxed); break; } } }
+    alloc_tbl::unlock();
+}
+#[cfg(feature = "no-std")]
+fn alloc_is_tracked(obj: *mut u8) -> bool {
+    alloc_tbl::lock();
+    let n = alloc_tbl::N.load(core::sync::atomic::Ordering::Relaxed);
+    let mut r = false;
+    for i in 0..n { unsafe { if alloc_tbl::TBL[i] == obj as usize { r = true; break; } } }
+    alloc_tbl::unlock();
+    r
 }
 
 /// Number of live ObjC-allocated objects (tracked through objc_allocWithZone
 /// and released through objc_release).  Used by the leak-check tests/hooks.
 #[no_mangle]
 pub extern "C" fn dw_objc_live_count() -> u64 {
-    if let Ok(t) = alloc_table().lock() { t.len() as u64 } else { 0 }
+    #[cfg(not(feature = "no-std"))]
+    { if let Ok(t) = alloc_table().lock() { t.len() as u64 } else { 0 } }
+    #[cfg(feature = "no-std")]
+    { alloc_tbl::N.load(core::sync::atomic::Ordering::Relaxed) as u64 }
 }
 
 /// Reset the allocator's bookkeeping (test hook; does not free memory).
 #[no_mangle]
 pub extern "C" fn dw_objc_live_reset() {
-    if let Ok(mut t) = alloc_table().lock() { t.clear(); }
+    #[cfg(not(feature = "no-std"))]
+    { if let Ok(mut t) = alloc_table().lock() { t.clear(); } }
+    #[cfg(feature = "no-std")]
+    { alloc_tbl::N.store(0, core::sync::atomic::Ordering::Relaxed); }
 }
 
 /// 1 when NSZombie-style debugging is enabled (DW_OBJC_ZOMBIE=1).  In zombie
 /// mode a deallocated ObjC object is not freed: its isa is replaced with a
 /// marker so a later message send reports "message sent to deallocated
 /// object" instead of crashing in freed memory.
+#[cfg(not(feature = "no-std"))]
 fn zombie_enabled() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| std::env::var("DW_OBJC_ZOMBIE").map(|v| v == "1").unwrap_or(false))
 }
+#[cfg(feature = "no-std")]
+fn zombie_enabled() -> bool { false }
 
 /// Address marker written into a zombie object's isa slot (low bit set so
 /// objc_lookup reports it as a deallocated object).

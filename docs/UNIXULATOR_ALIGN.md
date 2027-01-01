@@ -413,3 +413,72 @@ DARWINSERVER_EASYOS_OK
 - `run_qemu_darwin.sh`：默认 guest 改为 `bsd_syscall_probe.macho`，rootfs 增加
   `/etc/motd`（`hello from easyos FsSession`），断言 `bsd=pid=1`、`bsd=open=3`、
   `bsd=read=28 data=…`、`BSD_SYSCALL_PROBE_DONE`、`guest_rc=7 syscalls=`。
+
+## 12. 第七批：easyos 内运行真实 Swift 程序（print.swift.macho，2027-01-01）
+
+目标：在 QEMU easyos 的 ring-3 `darwinserver` 里加载真实 `libswiftCore.dylib`
+等 Swift 运行时 dylib 并运行 `tests/hello/print.swift.macho`，输出
+`hello swift stdlib`（不再依赖 Linux host 的 `crates/rt`）。
+
+- **宿主 libc（no_std）`src/hostlibc.rs`**：easyos 侧的 Darwin libc 子集。
+  - `malloc/calloc/realloc/free` 基于 `easy_alloc`（16 字节头保存大小）；
+    `mmap/mprotect/munmap`；`mem*`/`str*`；`write/fwrite/fputs/fputc/putchar`
+    写 `easyrt::console_write`；`getenv` 读 startup page；
+    `__cxa_atexit/__cxa_guard_*`；x86_64 SysV `vsnprintf/vfprintf/snprintf`
+    （手工 va_list 解析）；`dladdr` + `dw_host_register_image`；
+    `_NSGetArgc/Argv`；`environ` 指向 NULL 结尾数组（libswiftCore 的 runtime
+    environment 初始化会遍历它）；`pthread_key_init_np/getspecific/setspecific`
+    （单线程 TLS）；数学函数（无 `std`/`libm`，多项式实现）；`__Block_*`、
+    C++ ABI、pthread、os_unfair_lock 等。
+  - **关键坑**：`memcpy/memmove/memset/bzero` 必须是 raw `global_asm!`
+    （`rep movsb`/`rep stosb`），`memcmp/strlen/strcmp/...` 用 `read_volatile`
+    循环——否则 LLVM 把 Rust 循环/`ptr::copy` 识别成库调用，造成自递归挂死。
+  - `GENERIC_STUB_SYMS` 给 `libswiftCore`/`libc++` 引用但 `print` 路径不调用的
+    Darwin 符号提供 `xor eax,eax; ret` 桩（file I/O、locale、dlopen、locale、
+    `$INODE64` 变体等；解析时 `$` 后缀由 `VmmHost::resolve_host` 回退到基名）。
+    `___bzero` 真实实现（jmp bzero）。
+- **`crates/objc` 的 `no-std` feature**：`#![cfg_attr(feature="no-std", no_std)]`
+  + `extern crate alloc`；`alloc_table` 改为固定表 + 自旋锁（`alloc_tbl`）；
+  调试输出/`std::env` 在 `no-std` 下关闭；`no_std_host.rs` 通过 `extern "C"`
+  绑定到 `hostlibc` 的 `calloc/free/write/abort/mmap`。根 `Cargo.toml` 依赖
+  `darwulator-objc = { path = "crates/objc", default-features = false, features = ["no-std"] }`。
+  默认 feature `hostsys` 保持 host dev 侧构建不变。
+- **`src/hostsyms.rs::build_host()`**：in-process 宿主符号表 =
+  `hostlibc::symbol_table()` + `darwulator_objc::symbol_table()` + `___bzero`
+  + `$INODE64` 基名（`_stat/_lstat/_fstat`→`stat_stub`）+ 通用桩 +
+  `_printf`/`_dw_xpc_call`。
+- **`src/main.rs::run_swift_guest()`**：`EasyrtVmm::new_self()` 把
+  `/swift/print.swift.macho` 与 dylib 映射进 `SELF_VSPACE`（与 hostlibc/objc
+  同地址空间），`VmmHost::with_dirs("/swift")` → `load_dylibs` →
+  `load_exec` → 设置 `dw_objc_set_swift_initializer` → 注册 `dladdr` 镜像
+  → `register_objc_classes` → `run_init_offsets`（dylib initializers）→
+  调用 guest main。
+  rootfs 存在 `/swift/print.swift.macho` 时 selftest 走该模式（`mode=swift`）。
+- **入口栈对齐修复（关键）**：`easyrt::easy_entry!` 在非 linux 目标把 `_start`
+  导出成普通 Rust 函数，而 `init` 以 `rsp % 16 == 0` 跳入 → LLVM 按 SysV
+  “入口 rsp%16==8”生成帧，整个 server 的栈偏移 8 字节；Rust 自身代码用
+  `movups` 所以正常，但 guest Swift 代码的 `movaps` 立即 #GP。
+  改为在 `src/main.rs` 自己写 `_start`（`xor rbp,rbp; and rsp,-16; call dw_start`）
+  + `call_guest_main` thunk（`and rsp,-16; call rax`），两套门禁均通过。
+- **QEMU 门禁 `tests/easyos_qemu/run_qemu_darwin.sh`（`DW_EASYOS_SWIFT=1`）**：
+  rootfs 额外放 `/swift/{libswiftCore,libswiftSwiftOnoneSupport,libswift_Builtin_float,
+  libc++.1,libc++abi,libswiftDarwin}.dylib` + `/swift/print.swift.macho`；
+  `memd.pool_bits=28`、`QEMU_MEM=2G`、disk 131072 块；断言 `hello swift stdlib`、
+  `swift selftest ok`。`tests/run_all.sh` 新增
+  `easyos_qemu/run_qemu_darwin_swift` 一项。
+- 实测串口：
+  ```
+  [darwin-lator] mode=swift size=13384
+  [darwin-lator] swift=dylibs=ok libs=4
+  [darwin-lator] swift=mapped=1 entry=4294968896
+  [darwin-lator] swift=init libc++.1.dylib n=1
+  [darwin-lator] swift=init libswiftCore.dylib n=5
+  hello swift stdlib
+  [darwin-lator] swift=rc=0
+  [darwin-lator] swift selftest ok
+  DARWIN_LATOR_OK
+  DARWINSERVER_EASYOS_OK
+  PHASE_QEMU_DARWINSERVER_SWIFT_PASS
+  ```
+  （C 探针门禁 `bsd_syscall_probe.macho` 仍走独立 TCB + fault endpoint 路径，
+  输出 `PHASE_QEMU_DARWINSERVER_PASS`。）

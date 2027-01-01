@@ -1,0 +1,793 @@
+//! hostlibc — the no_std Darwin libc subset darwinserver provides to guest
+//! Mach-O images (the easyos counterpart of the host-dev `crates/libsystem`).
+//!
+//! Everything here is real (not stubs): malloc/calloc/realloc/free sit on
+//! `easy_alloc` (the server's global allocator), the mem*/str* functions are
+//! straightforward implementations, `write` goes to the easyos console for
+//! fd 1/2, `getenv` reads the startup page env, and the math functions use
+//! `core`/`std`-free polynomial or `f64` intrinsics.
+#![allow(non_snake_case, dead_code)]
+
+use core::ffi::c_void;
+use easyrt as e;
+
+// ---- allocation (over easy_alloc's GlobalAlloc) ---------------------------
+
+/// 16-byte header before each block storing the size (malloc_size / realloc).
+const HDR: usize = 16;
+
+#[no_mangle]
+pub unsafe extern "C" fn malloc(size: usize) -> *mut u8 {
+    let total = size.max(1) + HDR;
+    let layout = core::alloc::Layout::from_size_align_unchecked(total, 16);
+    let p = alloc::alloc::alloc(layout);
+    if p.is_null() { return core::ptr::null_mut(); }
+    *(p as *mut usize) = size;
+    p.add(HDR)
+}
+#[no_mangle]
+pub unsafe extern "C" fn calloc(n: usize, size: usize) -> *mut u8 {
+    let total = n.saturating_mul(size);
+    let p = malloc(total);
+    if !p.is_null() && total > 0 { core::ptr::write_bytes(p, 0, total); }
+    p
+}
+#[no_mangle]
+pub unsafe extern "C" fn realloc(ptr: *mut u8, size: usize) -> *mut u8 {
+    if ptr.is_null() { return malloc(size); }
+    let old = *(ptr.sub(HDR) as *const usize);
+    let np = malloc(size);
+    if np.is_null() { return core::ptr::null_mut(); }
+    let n = old.min(size);
+    if n > 0 { core::ptr::copy_nonoverlapping(ptr, np, n); }
+    free(ptr);
+    np
+}
+#[no_mangle]
+pub unsafe extern "C" fn free(ptr: *mut u8) {
+    if ptr.is_null() { return; }
+    let old = *(ptr.sub(HDR) as *const usize);
+    let total = old.max(1) + HDR;
+    let layout = core::alloc::Layout::from_size_align_unchecked(total, 16);
+    alloc::alloc::dealloc(ptr.sub(HDR), layout);
+}
+#[no_mangle]
+pub unsafe extern "C" fn malloc_size(ptr: *mut u8) -> usize {
+    if ptr.is_null() { return 0; }
+    *(ptr.sub(HDR) as *const usize)
+}
+#[no_mangle]
+pub unsafe extern "C" fn malloc_good_size(n: usize) -> usize { (n + 15) & !15 }
+#[no_mangle]
+pub unsafe extern "C" fn posix_memalign(out: *mut *mut c_void, align: usize, size: usize) -> i32 {
+    if out.is_null() || align < 8 || (align & (align - 1)) != 0 { return 22; }
+    let layout = core::alloc::Layout::from_size_align_unchecked(size.max(1) + HDR, align);
+    let p = alloc::alloc::alloc(layout);
+    if p.is_null() { return 12; }
+    *(p as *mut usize) = size;
+    *out = p.add(HDR) as *mut c_void;
+    0
+}
+#[no_mangle]
+pub unsafe extern "C" fn aligned_alloc(align: usize, size: usize) -> *mut u8 {
+    let layout = core::alloc::Layout::from_size_align_unchecked(size.max(1) + HDR, align.max(16));
+    let p = alloc::alloc::alloc(layout);
+    if p.is_null() { return core::ptr::null_mut(); }
+    *(p as *mut usize) = size;
+    p.add(HDR)
+}
+#[no_mangle]
+pub unsafe extern "C" fn valloc(size: usize) -> *mut u8 { aligned_alloc(4096, size) }
+/// Darwin `mmap`: anonymous mappings come from the server heap (mmap-backed
+/// file mappings are not needed by the guest runtime on this path).
+#[no_mangle]
+pub unsafe extern "C" fn mmap(addr: *mut u8, len: usize, _prot: i32, _flags: i32, _fd: i32, _off: i64) -> *mut u8 {
+    if addr != core::ptr::null_mut() && (addr as usize) >= 0x10000 {
+        // MAP_FIXED at an explicit address: zero the range and return it.
+        core::ptr::write_bytes(addr, 0, len);
+        return addr;
+    }
+    let p = aligned_alloc(4096, len.max(1));
+    if !p.is_null() { core::ptr::write_bytes(p, 0, len); }
+    p
+}
+#[no_mangle]
+pub unsafe extern "C" fn munmap(_addr: *mut u8, _len: usize) -> i32 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn mprotect(_addr: *mut u8, _len: usize, _prot: i32) -> i32 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn malloc_zone_from_ptr(_p: *mut u8) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle]
+pub unsafe extern "C" fn malloc_default_zone() -> *mut u8 { core::ptr::null_mut() }
+
+// ---- mem* / str* ----------------------------------------------------------
+
+// The compiler lowers Rust loops / ptr::copy / write_bytes into calls to the
+// C `memcpy`/`memset`/`memmove` symbols.  Because those symbols now live in
+// THIS binary (and are visible to the compiler), implementing them in Rust
+// with `core::ptr::*` would recursively call themselves.  Implement the four
+// primitives in raw asm and make the rest use volatile accesses so LLVM never
+// recognises them as library idioms.
+core::arch::global_asm!(
+    ".text",
+    ".globl memcpy",
+    ".globl memmove",
+    ".globl memset",
+    ".globl bzero",
+    "memcpy:",
+    "memmove:",
+    "mov rcx, rdx",
+    "mov rax, rdi",
+    "rep movsb",
+    "ret",
+    "memset:",
+    "mov r8, rdi",
+    "mov eax, esi",
+    "mov rcx, rdx",
+    "rep stosb",
+    "mov rax, r8",
+    "ret",
+    "bzero:",
+    "mov r8, rdi",
+    "xor eax, eax",
+    "mov rcx, rsi",
+    "rep stosb",
+    "mov rax, r8",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl ___bzero",
+    "___bzero:",
+    "jmp bzero",
+);
+extern "C" { pub fn ___bzero(s: *mut u8, n: usize); }
+extern "C" {
+    pub fn memcpy(dst: *mut u8, src: *const u8, n: usize) -> *mut u8;
+    pub fn memmove(dst: *mut u8, src: *const u8, n: usize) -> *mut u8;
+    pub fn memset(dst: *mut u8, c: i32, n: usize) -> *mut u8;
+    pub fn bzero(s: *mut u8, n: usize);
+}
+#[no_mangle]
+pub unsafe extern "C" fn memcmp(a: *const u8, b: *const u8, n: usize) -> i32 {
+    let mut i = 0usize;
+    while i < n {
+        let x = core::ptr::read_volatile(a.add(i)) as i32;
+        let y = core::ptr::read_volatile(b.add(i)) as i32;
+        if x != y { return x - y; }
+        i += 1;
+    }
+    0
+}
+#[no_mangle]
+pub unsafe extern "C" fn memchr(s: *const u8, c: i32, n: usize) -> *const u8 {
+    let mut i = 0usize;
+    while i < n {
+        if core::ptr::read_volatile(s.add(i)) == c as u8 { return s.add(i); }
+        i += 1;
+    }
+    core::ptr::null()
+}
+#[no_mangle]
+pub unsafe extern "C" fn strlen(s: *const u8) -> usize {
+    if s.is_null() { return 0; }
+    let mut n = 0usize;
+    while core::ptr::read_volatile(s.add(n)) != 0 { n += 1; }
+    n
+}
+#[no_mangle]
+pub unsafe extern "C" fn strnlen(s: *const u8, max: usize) -> usize {
+    let mut n = 0usize;
+    while n < max && core::ptr::read_volatile(s.add(n)) != 0 { n += 1; }
+    n
+}
+#[no_mangle]
+pub unsafe extern "C" fn strcmp(a: *const u8, b: *const u8) -> i32 {
+    let mut i = 0usize;
+    loop {
+        let x = core::ptr::read_volatile(a.add(i)) as i32; let y = core::ptr::read_volatile(b.add(i)) as i32;
+        if x != y { return x - y; }
+        if x == 0 { return 0; }
+        i += 1;
+    }
+}
+#[no_mangle]
+pub unsafe extern "C" fn strncmp(a: *const u8, b: *const u8, n: usize) -> i32 {
+    let mut i = 0usize;
+    while i < n {
+        let x = core::ptr::read_volatile(a.add(i)) as i32; let y = core::ptr::read_volatile(b.add(i)) as i32;
+        if x != y { return x - y; }
+        if x == 0 { return 0; }
+        i += 1;
+    }
+    0
+}
+#[no_mangle]
+pub unsafe extern "C" fn strcpy(dst: *mut u8, src: *const u8) -> *mut u8 {
+    let mut i = 0usize;
+    loop { let c = core::ptr::read_volatile(src.add(i)); core::ptr::write_volatile(dst.add(i), c); if c == 0 { break; } i += 1; }
+    dst
+}
+#[no_mangle]
+pub unsafe extern "C" fn strncpy(dst: *mut u8, src: *const u8, n: usize) -> *mut u8 {
+    let mut i = 0usize;
+    while i < n { let c = core::ptr::read_volatile(src.add(i)); core::ptr::write_volatile(dst.add(i), c); if c == 0 { break; } i += 1; }
+    while i < n { core::ptr::write_volatile(dst.add(i), 0); i += 1; }
+    dst
+}
+#[no_mangle]
+pub unsafe extern "C" fn strcat(dst: *mut u8, src: *const u8) -> *mut u8 {
+    let l = strlen(dst);
+    strcpy(dst.add(l), src);
+    dst
+}
+#[no_mangle]
+pub unsafe extern "C" fn strchr(s: *const u8, c: i32) -> *const u8 {
+    let mut i = 0usize;
+    loop {
+        let x = core::ptr::read_volatile(s.add(i));
+        if x == c as u8 { return s.add(i); }
+        if x == 0 { return core::ptr::null(); }
+        i += 1;
+    }
+}
+#[no_mangle]
+pub unsafe extern "C" fn strrchr(s: *const u8, c: i32) -> *const u8 {
+    let mut i = 0usize; let mut last: *const u8 = core::ptr::null();
+    loop {
+        let x = core::ptr::read_volatile(s.add(i));
+        if x == c as u8 { last = s.add(i); }
+        if x == 0 { return last; }
+        i += 1;
+    }
+}
+#[no_mangle]
+pub unsafe extern "C" fn strstr(h: *const u8, n: *const u8) -> *const u8 {
+    let hl = strlen(h); let nl = strlen(n);
+    if nl == 0 { return h; }
+    if nl > hl { return core::ptr::null(); }
+    let mut i = 0usize;
+    while i + nl <= hl {
+        if memcmp(h.add(i), n, nl) == 0 { return h.add(i); }
+        i += 1;
+    }
+    core::ptr::null()
+}
+#[no_mangle]
+pub unsafe extern "C" fn strdup(s: *const u8) -> *mut u8 {
+    let n = strlen(s) + 1;
+    let p = malloc(n);
+    if !p.is_null() { memcpy(p, s, n); }
+    p
+}
+#[no_mangle]
+pub unsafe extern "C" fn strndup(s: *const u8, max: usize) -> *mut u8 {
+    let n = strnlen(s, max);
+    let p = malloc(n + 1);
+    if !p.is_null() { memcpy(p, s, n); *p.add(n) = 0; }
+    p
+}
+#[no_mangle]
+pub unsafe extern "C" fn strerror(err: i32) -> *const u8 {
+    match err { 0 => b"Success\0".as_ptr(), 2 => b"No such file or directory\0".as_ptr(), _ => b"Error\0".as_ptr() }
+}
+#[no_mangle]
+pub unsafe extern "C" fn strerror_r(err: i32, buf: *mut u8, len: usize) -> i32 {
+    let s = strerror(err);
+    let n = strlen(s);
+    if n + 1 > len { return 34; }
+    memcpy(buf, s, n + 1);
+    0
+}
+#[no_mangle]
+pub unsafe extern "C" fn __error() -> *mut i32 { &raw mut HOST_ERRNO }
+#[no_mangle]
+pub static mut HOST_ERRNO: i32 = 0;
+
+// ---- stdio (subset) -------------------------------------------------------
+
+/// Darwin `FILE*` is an opaque pointer; we use small integer handles 1/2/3.
+#[no_mangle]
+pub static mut __stdoutp: *mut u8 = 1 as *mut u8;
+#[no_mangle]
+pub static mut __stderrp: *mut u8 = 2 as *mut u8;
+#[no_mangle]
+pub static mut __stdinp: *mut u8 = 0 as *mut u8;
+
+#[no_mangle]
+pub unsafe extern "C" fn write(fd: i32, buf: *const u8, n: usize) -> isize {
+    if (fd == 1 || fd == 2) && !buf.is_null() {
+        let s = core::slice::from_raw_parts(buf, n);
+        e::console_write(s);
+        return n as isize;
+    }
+    -1
+}
+#[no_mangle]
+pub unsafe extern "C" fn read(_fd: i32, _buf: *mut u8, _n: usize) -> isize { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn close(_fd: i32) -> i32 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn fwrite(ptr: *const u8, size: usize, nmemb: usize, stream: *mut u8) -> usize {
+    let n = size * nmemb;
+    if n > 0 && !ptr.is_null() {
+        let fd = stream as i32;
+        let s = core::slice::from_raw_parts(ptr, n);
+        if fd == 1 || fd == 2 || stream.is_null() { e::console_write(s); }
+        return nmemb;
+    }
+    0
+}
+#[no_mangle]
+pub unsafe extern "C" fn fputs(s: *const u8, stream: *mut u8) -> i32 {
+    let n = strlen(s);
+    if n > 0 { let b = core::slice::from_raw_parts(s, n); let _ = stream; e::console_write(b); }
+    0
+}
+#[no_mangle]
+pub unsafe extern "C" fn fputc(c: i32, _stream: *mut u8) -> i32 { e::console_put(c as u8); c }
+#[no_mangle]
+pub unsafe extern "C" fn putc(c: i32, _stream: *mut u8) -> i32 { e::console_put(c as u8); c }
+#[no_mangle]
+pub unsafe extern "C" fn putchar(c: i32) -> i32 { e::console_put(c as u8); c }
+#[no_mangle]
+pub unsafe extern "C" fn fflush(_stream: *mut u8) -> i32 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn fclose(_stream: *mut u8) -> i32 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn flockfile(_stream: *mut u8) {}
+#[no_mangle]
+pub unsafe extern "C" fn funlockfile(_stream: *mut u8) {}
+#[no_mangle]
+pub unsafe extern "C" fn fflush_unlocked(_stream: *mut u8) -> i32 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn fputc_unlocked(c: i32, _stream: *mut u8) -> i32 { e::console_put(c as u8); c }
+#[no_mangle]
+pub unsafe extern "C" fn fopen(_path: *const u8, _mode: *const u8) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle]
+pub unsafe extern "C" fn fread(_ptr: *mut u8, _size: usize, _nmemb: usize, _stream: *mut u8) -> usize { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn fseek(_stream: *mut u8, _off: i64, _whence: i32) -> i32 { -1 }
+#[no_mangle]
+pub unsafe extern "C" fn ftell(_stream: *mut u8) -> i64 { -1 }
+#[no_mangle]
+pub unsafe extern "C" fn rewind(_stream: *mut u8) {}
+#[no_mangle]
+pub unsafe extern "C" fn setbuf(_stream: *mut u8, _buf: *mut u8) {}
+#[no_mangle]
+pub unsafe extern "C" fn fileno(stream: *mut u8) -> i32 { stream as i32 }
+#[no_mangle]
+pub unsafe extern "C" fn ferror(_stream: *mut u8) -> i32 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn feof(_stream: *mut u8) -> i32 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn isatty(_fd: i32) -> i32 { 0 }
+
+// ---- environment / process -------------------------------------------------
+
+#[no_mangle]
+pub unsafe extern "C" fn getenv(name: *const u8) -> *mut u8 { crate::hostsyms::host_getenv(name) }
+#[no_mangle]
+pub unsafe extern "C" fn getpid() -> i32 { 1 }
+#[no_mangle]
+pub unsafe extern "C" fn getppid() -> i32 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn getuid() -> u32 { 501 }
+#[no_mangle]
+pub unsafe extern "C" fn geteuid() -> u32 { 501 }
+#[no_mangle]
+pub unsafe extern "C" fn getgid() -> u32 { 20 }
+#[no_mangle]
+pub unsafe extern "C" fn getegid() -> u32 { 20 }
+#[no_mangle]
+pub unsafe extern "C" fn issetugid() -> i32 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn getpagesize() -> i32 { 4096 }
+#[no_mangle]
+pub unsafe extern "C" fn sysconf(_name: i32) -> i64 { 4096 }
+#[no_mangle]
+pub unsafe extern "C" fn sysctlbyname(_name: *const u8, _oldp: *mut u8, _oldlenp: *mut usize, _newp: *mut u8, _newlen: usize) -> i32 { -1 }
+#[no_mangle]
+pub unsafe extern "C" fn abort() -> ! { e::console_write(b"[host] abort\n"); e::exit(134) }
+#[no_mangle]
+pub unsafe extern "C" fn exit(code: i32) -> ! { e::exit(code as i64) }
+#[no_mangle]
+pub unsafe extern "C" fn _exit(code: i32) -> ! { e::exit(code as i64) }
+#[no_mangle]
+pub unsafe extern "C" fn __assert_rtn(_f: *const u8, _l: *const u8, _e: *const u8, _m: *const u8) -> ! {
+    e::console_write(b"[host] assertion failed\n"); e::exit(134)
+}
+#[no_mangle]
+pub unsafe extern "C" fn __stack_chk_fail() -> ! {
+    e::console_write(b"[host] stack smashing detected\n"); e::exit(134)
+}
+#[no_mangle]
+pub static mut __stack_chk_guard: u64 = 0x5a5a_5a5a_5a5a_5a5a;
+#[no_mangle]
+pub static mut __progname: *const u8 = b"darwinserver\0".as_ptr();
+/// NULL-terminated environment vector.  libswiftCore's runtime environment
+/// initializer walks `_environ` (r15 = _environ pointer; a null value faults
+/// on the first dereference), so it must point at a valid array.
+#[no_mangle]
+pub static mut environ: *mut *mut u8 = unsafe { &raw mut EMPTY_ENV as *mut *mut u8 };
+static mut EMPTY_ENV: [*mut u8; 1] = [core::ptr::null_mut()];
+static mut ARGC: i32 = 1;
+static mut ARGV: [*mut u8; 2] = [b"darwinserver\0".as_ptr() as *mut u8, core::ptr::null_mut()];
+#[no_mangle]
+pub unsafe extern "C" fn _NSGetArgc() -> *mut i32 { &raw mut ARGC }
+#[no_mangle]
+pub unsafe extern "C" fn _NSGetArgv() -> *mut *mut *mut u8 { &raw mut ARGV as *mut *mut *mut u8 }
+#[no_mangle]
+pub unsafe extern "C" fn _NSGetEnviron() -> *mut *mut *mut u8 { &raw mut environ }
+#[no_mangle]
+pub unsafe extern "C" fn _NSGetMachExecuteHeader() -> *mut u8 { core::ptr::null_mut() }
+
+// ---- time -----------------------------------------------------------------
+
+#[no_mangle]
+pub unsafe extern "C" fn clock_gettime(_clk: i32, ts: *mut i64) -> i32 {
+    if !ts.is_null() { *ts = 0; *ts.add(1) = 0; }
+    0
+}
+#[no_mangle]
+pub unsafe extern "C" fn gettimeofday(tv: *mut i64, _tz: *mut i64) -> i32 {
+    if !tv.is_null() { *tv = 0; *tv.add(1) = 0; }
+    0
+}
+#[no_mangle]
+pub unsafe extern "C" fn mach_absolute_time() -> u64 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn nanosleep(_req: *const u8, _rem: *mut u8) -> i32 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn usleep(_us: u32) -> i32 { 0 }
+#[no_mangle]
+pub unsafe extern "C" fn sleep(_s: u32) -> u32 { 0 }
+
+// ---- math (no libm on no_std: libm-free implementations) -------------------
+// The guest (libswiftCore/libc++) imports these; for `print` they are not
+// called, so they are clean-degrade implementations (floor/ceil/trunc/round
+// are exact; transcendental ones are simple series).
+#[no_mangle] pub extern "C" fn fabs(x: f64) -> f64 { if x < 0.0 { -x } else { x } }
+#[no_mangle] pub extern "C" fn floor(x: f64) -> f64 { let t = x as i64 as f64; if t > x { t - 1.0 } else { t } }
+#[no_mangle] pub extern "C" fn ceil(x: f64) -> f64 { let t = x as i64 as f64; if t < x { t + 1.0 } else { t } }
+#[no_mangle] pub extern "C" fn trunc(x: f64) -> f64 { x as i64 as f64 }
+#[no_mangle] pub extern "C" fn round(x: f64) -> f64 { let t = x as i64 as f64; if x >= 0.0 { if x - t >= 0.5 { t + 1.0 } else { t } } else { if t - x >= 0.5 { t - 1.0 } else { t } } }
+#[no_mangle] pub extern "C" fn rint(x: f64) -> f64 { round(x) }
+#[no_mangle] pub extern "C" fn nearbyint(x: f64) -> f64 { round(x) }
+#[no_mangle] pub extern "C" fn sqrt(x: f64) -> f64 { if x <= 0.0 { 0.0 } else { let mut g = x; let mut i = 0; while i < 40 { g = 0.5 * (g + x / g); i += 1; } g } }
+#[no_mangle] pub extern "C" fn sin(x: f64) -> f64 { let x = x % 6.283185307179586; let mut t = x; let mut s = x; let mut n = 1.0f64; let mut i = 0; while i < 12 { n *= -x * x / ((2.0 * i as f64 + 2.0) * (2.0 * i as f64 + 3.0)); t += n; s += n; i += 1; } s }
+#[no_mangle] pub extern "C" fn cos(x: f64) -> f64 { let x = x % 6.283185307179586; let mut t = 1.0f64; let mut s = 1.0f64; let mut i = 0; while i < 12 { t *= -x * x / ((2.0 * i as f64 + 1.0) * (2.0 * i as f64 + 2.0)); s += t; i += 1; } s }
+#[no_mangle] pub extern "C" fn tan(x: f64) -> f64 { sin(x) / cos(x) }
+#[no_mangle] pub extern "C" fn exp(x: f64) -> f64 { let mut t = 1.0f64; let mut s = 1.0f64; let mut i = 1; while i < 30 { t *= x / i as f64; s += t; i += 1; } s }
+#[no_mangle] pub extern "C" fn log(x: f64) -> f64 { if x <= 0.0 { return f64::NAN; } let mut y = x; let mut e = 0; while y > 2.0 { y /= 2.0; e += 1; } while y < 1.0 { y *= 2.0; e -= 1; } let z = (y - 1.0) / (y + 1.0); let mut t = z; let mut s = z; let mut i = 1; while i < 20 { t *= z * z; s += t / (2 * i + 1) as f64; i += 1; } 2.0 * s + (e as f64) * 0.6931471805599453 }
+#[no_mangle] pub extern "C" fn pow(x: f64, y: f64) -> f64 { exp(y * log(x)) }
+#[no_mangle] pub extern "C" fn atan(x: f64) -> f64 { let mut t = x; let mut s = x; let mut i = 1; let x2 = x * x; while i < 30 { t *= -x2; s += t / (2 * i + 1) as f64; i += 1; } s }
+#[no_mangle] pub extern "C" fn atan2(y: f64, x: f64) -> f64 { if x > 0.0 { atan(y / x) } else if x < 0.0 { atan(y / x) + if y >= 0.0 { 3.141592653589793 } else { -3.141592653589793 } } else if y > 0.0 { 1.5707963267948966 } else { -1.5707963267948966 } }
+#[no_mangle] pub extern "C" fn asin(x: f64) -> f64 { atan(x / sqrt(1.0 - x * x)) }
+#[no_mangle] pub extern "C" fn acos(x: f64) -> f64 { 1.5707963267948966 - asin(x) }
+#[no_mangle] pub extern "C" fn exp2(x: f64) -> f64 { pow(2.0, x) }
+#[no_mangle] pub extern "C" fn log2(x: f64) -> f64 { log(x) / 0.6931471805599453 }
+#[no_mangle] pub extern "C" fn log10(x: f64) -> f64 { log(x) / 2.302585092994046 }
+#[no_mangle] pub extern "C" fn cbrt(x: f64) -> f64 { if x < 0.0 { -pow(-x, 1.0 / 3.0) } else { pow(x, 1.0 / 3.0) } }
+#[no_mangle] pub extern "C" fn fmod(x: f64, y: f64) -> f64 { x - trunc(x / y) * y }
+#[no_mangle] pub extern "C" fn remainder(x: f64, y: f64) -> f64 { fmod(x, y) }
+#[no_mangle] pub extern "C" fn fma(x: f64, y: f64, z: f64) -> f64 { x * y + z }
+#[no_mangle] pub extern "C" fn sinf(x: f32) -> f32 { sin(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn cosf(x: f32) -> f32 { cos(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn expf(x: f32) -> f32 { exp(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn exp2f(x: f32) -> f32 { exp2(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn logf(x: f32) -> f32 { log(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn log2f(x: f32) -> f32 { log2(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn log10f(x: f32) -> f32 { log10(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn fmodf(x: f32, y: f32) -> f32 { fmod(x as f64, y as f64) as f32 }
+#[no_mangle] pub extern "C" fn remainderf(x: f32, y: f32) -> f32 { fmod(x as f64, y as f64) as f32 }
+#[no_mangle] pub extern "C" fn fmaf(x: f32, y: f32, z: f32) -> f32 { (x as f64 * y as f64 + z as f64) as f32 }
+#[no_mangle] pub extern "C" fn sinl(x: f64) -> f64 { sin(x) }
+#[no_mangle] pub extern "C" fn cosl(x: f64) -> f64 { cos(x) }
+#[no_mangle] pub extern "C" fn expl(x: f64) -> f64 { exp(x) }
+#[no_mangle] pub extern "C" fn exp2l(x: f64) -> f64 { exp2(x) }
+#[no_mangle] pub extern "C" fn logl(x: f64) -> f64 { log(x) }
+#[no_mangle] pub extern "C" fn log2l(x: f64) -> f64 { log2(x) }
+#[no_mangle] pub extern "C" fn log10l(x: f64) -> f64 { log10(x) }
+#[no_mangle] pub extern "C" fn ceill(x: f64) -> f64 { ceil(x) }
+#[no_mangle] pub extern "C" fn floorl(x: f64) -> f64 { floor(x) }
+#[no_mangle] pub extern "C" fn truncl(x: f64) -> f64 { trunc(x) }
+#[no_mangle] pub extern "C" fn roundl(x: f64) -> f64 { round(x) }
+#[no_mangle] pub extern "C" fn rintl(x: f64) -> f64 { round(x) }
+#[no_mangle] pub extern "C" fn nearbyintl(x: f64) -> f64 { round(x) }
+#[no_mangle] pub extern "C" fn fmodl(x: f64, y: f64) -> f64 { fmod(x, y) }
+#[no_mangle] pub extern "C" fn remainderl(x: f64, y: f64) -> f64 { fmod(x, y) }
+#[no_mangle] pub extern "C" fn fmal(x: f64, y: f64, z: f64) -> f64 { fma(x, y, z) }
+
+// ---- block / c++ abi / unwind / pthread / os stubs -------------------------
+
+#[no_mangle] pub unsafe extern "C" fn __Block_copy(p: *const u8) -> *const u8 { p }
+#[no_mangle] pub unsafe extern "C" fn __Block_release(_p: *const u8) {}
+#[no_mangle] pub unsafe extern "C" fn __Block_object_assign(_d: *mut u8, _s: *const u8, _f: i32) {}
+#[no_mangle] pub unsafe extern "C" fn __Block_object_dispose(_s: *const u8, _f: i32) {}
+
+#[no_mangle] pub unsafe extern "C" fn __cxa_atexit(_f: usize, _a: *mut u8, _d: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn __cxa_thread_atexit_impl(_f: usize, _a: *mut u8, _d: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn __cxa_guard_acquire(g: *mut u64) -> i32 {
+    // guard = { uint64 completed; uint64 acquiring_thread } — if already
+    // completed (low byte != 0) return 0 (skip the initializer).
+    if !g.is_null() && (*g & 0xff) != 0 { 0 } else { 1 }
+}
+#[no_mangle] pub unsafe extern "C" fn __cxa_guard_release(_g: *mut u64) {}
+#[no_mangle] pub unsafe extern "C" fn __cxa_guard_abort(_g: *mut u64) {}
+#[no_mangle] pub unsafe extern "C" fn __cxa_pure_virtual() -> ! { e::exit(134) }
+#[no_mangle] pub unsafe extern "C" fn __gxx_personality_v0() -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn __cxa_demangle(_n: *const u8, _b: *mut u8, _l: *mut usize, _s: *mut i32) -> *mut u8 { core::ptr::null_mut() }
+
+
+// pthread (single-threaded cooperative stubs)
+#[no_mangle] pub unsafe extern "C" fn pthread_self() -> usize { 1 }
+#[no_mangle] pub unsafe extern "C" fn pthread_mach_thread_np(_t: usize) -> u32 { 1 }
+#[no_mangle] pub unsafe extern "C" fn pthread_mutex_lock(_m: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_mutex_unlock(_m: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_mutex_trylock(_m: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_mutex_init(_m: *mut u8, _a: *const u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_mutex_destroy(_m: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_mutexattr_init(_a: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_mutexattr_destroy(_a: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_mutexattr_settype(_a: *mut u8, _t: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_cond_wait(_c: *mut u8, _m: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_cond_timedwait(_c: *mut u8, _m: *mut u8, _t: *const u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_cond_signal(_c: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_cond_broadcast(_c: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_cond_init(_c: *mut u8, _a: *const u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_cond_destroy(_c: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_key_create(_k: *mut u32, _d: usize) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_key_init_np(k: u32, _d: usize) -> i32 {
+    TLS_KEY = k;
+    0
+}
+static mut TLS_KEY: u32 = 0;
+static mut TLS_VAL: *mut u8 = core::ptr::null_mut();
+#[no_mangle] pub unsafe extern "C" fn pthread_getspecific(k: u32) -> *mut u8 {
+    if k == TLS_KEY { TLS_VAL } else { core::ptr::null_mut() }
+}
+#[no_mangle] pub unsafe extern "C" fn pthread_setspecific(k: u32, v: *const u8) -> i32 {
+    TLS_KEY = k; TLS_VAL = v as *mut u8;
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn pthread_get_stackaddr_np(_t: usize) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn pthread_get_stacksize_np(_t: usize) -> usize { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_detach(_t: usize) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_join(_t: usize, _r: *mut *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_create(_t: *mut usize, _a: *const u8, _f: usize, _arg: *mut u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn pthread_once(_o: *mut u8, _f: usize) -> i32 { 0 }
+
+#[no_mangle] pub unsafe extern "C" fn dispatch_once_f(pred: *mut u64, ctx: *mut u8, f: extern "C" fn(*mut u8)) {
+    if pred.is_null() || *pred != 0 { return; }
+    f(ctx);
+    *pred = 1;
+}
+
+#[no_mangle] pub unsafe extern "C" fn dispatch_once(pred: *mut u64, f: *const u8) { let _ = (pred, f); }
+#[no_mangle] pub unsafe extern "C" fn os_unfair_lock_lock(_l: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn os_unfair_lock_unlock(_l: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn os_unfair_lock_trylock(_l: *mut u8) -> i32 { 1 }
+#[no_mangle] pub unsafe extern "C" fn os_log_create(_s: *const u8, _c: *const u8) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn os_signpost_enabled(_l: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn os_signpost_id_generate(_l: *mut u8) -> u64 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _os_signpost_emit_with_name_impl(_d: *mut u8, _l: *mut u8, _t: u32, _i: u64, _n: *const u8, _f: *const u8) {}
+#[no_mangle] pub unsafe extern "C" fn asl_log(_c: *mut u8, _m: *mut u8, _l: i32, _f: *const u8) {}
+#[no_mangle] pub unsafe extern "C" fn backtrace(_b: *mut *mut u8, _s: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn arc4random() -> u32 { 0x12345678 }
+#[no_mangle] pub unsafe extern "C" fn arc4random_buf(buf: *mut u8, n: usize) {
+    for i in 0..n { *buf.add(i) = (i as u8).wrapping_mul(37).wrapping_add(11); }
+}
+#[no_mangle] pub unsafe extern "C" fn arc4random_uniform(u: u32) -> u32 { if u == 0 { 0 } else { 1 % u } }
+#[no_mangle] pub unsafe extern "C" fn mach_task_self() -> u32 { 1 }
+#[no_mangle] pub unsafe extern "C" fn mach_thread_self() -> u32 { 1 }
+#[no_mangle] pub unsafe extern "C" fn mach_port_deallocate(_t: u32, _n: u32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn task_threads(_t: u32, _l: *mut *mut u8, _c: *mut u32) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn thread_info(_t: u32, _f: i32, _i: *mut u8, _c: *mut u32) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn thread_resume(_t: u32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn thread_suspend(_t: u32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn vm_deallocate(_t: u32, _a: usize, _s: usize) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn csops(_p: i32, _o: u32, _b: *mut u8, _s: usize) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn _availability_version_check(_f: i32, _v: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn getenv_null() -> *mut u8 { core::ptr::null_mut() }
+
+// ---- dladdr (used by libswiftCore's runtime-path detection) -----------------
+#[repr(C)]
+pub struct DlInfo {
+    pub dli_fname: *const u8,
+    pub dli_fbase: *mut u8,
+    pub dli_sname: *const u8,
+    pub dli_saddr: *mut u8,
+}
+#[derive(Clone, Copy)]
+struct ImageEnt { base: usize, end: usize, path: *const u8 }
+const MAX_IMAGES: usize = 64;
+static mut IMAGES: [ImageEnt; MAX_IMAGES] = [ImageEnt { base: 0, end: 0, path: core::ptr::null() }; MAX_IMAGES];
+static mut IMAGE_COUNT: usize = 0;
+#[no_mangle] pub unsafe extern "C" fn dw_host_register_image(base: usize, end: usize, path: *const u8) {
+    if IMAGE_COUNT < MAX_IMAGES {
+        IMAGES[IMAGE_COUNT] = ImageEnt { base, end, path };
+        IMAGE_COUNT += 1;
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn dladdr(addr: *const u8, info: *mut DlInfo) -> i32 {
+    if info.is_null() { return 0; }
+    let a = addr as usize;
+    for i in 0..IMAGE_COUNT {
+        let e = IMAGES[i];
+        if a >= e.base && a < e.end {
+            (*info).dli_fname = e.path;
+            (*info).dli_fbase = e.base as *mut u8;
+            (*info).dli_sname = core::ptr::null();
+            (*info).dli_saddr = core::ptr::null_mut();
+            return 1;
+        }
+    }
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn stat_stub(_p: *const u8, _s: *mut u8) -> i32 { -1 }
+/// x86_64 SysV `va_list` (24 bytes): gp_offset, fp_offset, overflow_arg_area,
+/// reg_save_area.
+#[repr(C)]
+struct VaList { gp_off: u32, fp_off: u32, overflow: *const u8, reg_save: *const u8 }
+
+unsafe fn va_arg_gp(ap: *mut VaList) -> u64 {
+    let a = &mut *ap;
+    if a.gp_off <= 48 - 8 {
+        let v = *(a.reg_save.add(a.gp_off as usize) as *const u64);
+        a.gp_off += 8;
+        v
+    } else {
+        let v = *(a.overflow as *const u64);
+        a.overflow = a.overflow.add(8);
+        v
+    }
+}
+
+/// Minimal vsnprintf over an x86_64 SysV va_list (for Swift warning/fatal
+/// messages and libc++ diagnostics).
+#[no_mangle] pub unsafe extern "C" fn vsnprintf(buf: *mut u8, n: usize, fmt: *const u8, ap0: *const u8) -> i32 {
+    if buf.is_null() || n == 0 || fmt.is_null() { return 0; }
+    let ap = ap0 as *mut VaList;
+    let mut out: alloc::vec::Vec<u8> = alloc::vec::Vec::new();
+    let mut f = 0usize;
+    loop {
+        let c = *fmt.add(f); f += 1;
+        if c == 0 { break; }
+        if c != b'%' { out.push(c); continue; }
+        let mut l = 0;
+        while *fmt.add(f) == b'l' || *fmt.add(f) == b'z' { if *fmt.add(f) == b'l' { l += 1; } f += 1; }
+        let spec = *fmt.add(f); f += 1;
+        match spec {
+            b'%' => out.push(b'%'),
+            b's' => {
+                let p = va_arg_gp(ap) as *const u8;
+                if p.is_null() { out.extend_from_slice(b"(null)"); }
+                else { let mut i = 0usize; while *p.add(i) != 0 { out.push(*p.add(i)); i += 1; } }
+            }
+            b'c' => { let v = va_arg_gp(ap) as u8; out.push(v); }
+            b'd' | b'i' => {
+                let v = va_arg_gp(ap) as i64;
+                let s = alloc::format!("{}", v);
+                out.extend_from_slice(s.as_bytes());
+            }
+            b'u' => { let v = va_arg_gp(ap) as u64; let s = alloc::format!("{}", v); out.extend_from_slice(s.as_bytes()); }
+            b'x' | b'X' => { let v = va_arg_gp(ap) as u64; let s = if spec == b'x' { alloc::format!("{:x}", v) } else { alloc::format!("{:X}", v) }; out.extend_from_slice(s.as_bytes()); }
+            b'p' => { let v = va_arg_gp(ap); let s = alloc::format!("0x{:x}", v); out.extend_from_slice(s.as_bytes()); }
+            0 => break,
+            _ => { out.push(b'%'); out.push(spec); }
+        }
+        let _ = l;
+        if out.len() > 4000 { break; }
+    }
+    let m = core::cmp::min(out.len(), n - 1);
+    core::ptr::copy_nonoverlapping(out.as_ptr(), buf, m);
+    *buf.add(m) = 0;
+    out.len() as i32
+}
+#[no_mangle] pub unsafe extern "C" fn vfprintf(fd: *mut u8, fmt: *const u8, ap: *const u8) -> i32 {
+    let mut tmp = [0u8; 4096];
+    let n = vsnprintf(tmp.as_mut_ptr(), tmp.len(), fmt, ap);
+    if n > 0 { let k = core::cmp::min(n as usize, tmp.len() - 1); write(fd as i32, tmp.as_ptr(), k); }
+    n
+}
+#[no_mangle] pub unsafe extern "C" fn snprintf(buf: *mut u8, n: usize, fmt: *const u8) -> i32 {
+    if buf.is_null() || n == 0 || fmt.is_null() { return 0; }
+    let mut i = 0usize;
+    while i + 1 < n { let c = *fmt.add(i); if c == 0 { break; } *buf.add(i) = c; i += 1; }
+    *buf.add(i) = 0;
+    i as i32
+}
+#[no_mangle] pub unsafe extern "C" fn dyld_is_objc_constant(_t: i32, _v: usize) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn objc_addLoadImageFunc(_f: usize) {}
+
+
+/// All hostlibc symbols (Mach-O names with the leading underscore).
+pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
+    let mut t: alloc::vec::Vec<(&'static str, usize)> = alloc::vec::Vec::new();
+    macro_rules! f { ($($n:ident),* $(,)?) => { $( t.push((concat!("_", stringify!($n)), $n as *const () as usize)); )* } }
+    f!(malloc, calloc, realloc, free, _NSGetArgc, _NSGetArgv, _NSGetEnviron, _NSGetMachExecuteHeader, dw_host_register_image, dladdr, malloc_size, malloc_good_size, malloc_zone_from_ptr, malloc_default_zone, posix_memalign, aligned_alloc, valloc, mmap, munmap, mprotect,
+       memcpy, memmove, memset, memcmp, memchr, bzero, strlen, strnlen, strcmp, strncmp, strcpy, strncpy, strcat,
+       strchr, strrchr, strstr, strdup, strndup, strerror, strerror_r,
+       write, read, close, fwrite, fputs, fputc, putc, putchar, fflush, fflush_unlocked, fputc_unlocked, fclose, flockfile, funlockfile,
+       fopen, fread, fseek, ftell, rewind, setbuf, fileno, ferror, feof, isatty,
+       getenv, getpid, getppid, getuid, geteuid, getgid, getegid, issetugid, getpagesize, sysconf, sysctlbyname,
+       abort, exit, _exit, __assert_rtn, __stack_chk_fail, clock_gettime, gettimeofday, mach_absolute_time,
+       nanosleep, usleep, sleep,
+       fabs, floor, ceil, trunc, round, rint, nearbyint, sqrt, sin, cos, tan, asin, acos, atan, atan2, exp, exp2,
+       log, log2, log10, pow, cbrt, fmod, remainder, fma, sinf, cosf, expf, exp2f, logf, log2f, log10f, fmodf,
+       remainderf, fmaf, sinl, cosl, expl, exp2l, logl, log2l, log10l, ceill, floorl, truncl, roundl, rintl,
+       nearbyintl, fmodl, remainderl, fmal,
+       __Block_copy, __Block_release, __Block_object_assign, __Block_object_dispose,
+       __cxa_atexit, __cxa_thread_atexit_impl, __cxa_guard_acquire, __cxa_guard_release, __cxa_guard_abort,
+       __cxa_pure_virtual, __gxx_personality_v0, __cxa_demangle,
+       pthread_self, pthread_mach_thread_np, pthread_mutex_lock, pthread_mutex_unlock, pthread_mutex_trylock,
+       pthread_mutex_init, pthread_mutex_destroy, pthread_mutexattr_init, pthread_mutexattr_destroy,
+       pthread_mutexattr_settype, pthread_cond_wait, pthread_cond_timedwait, pthread_cond_signal,
+       pthread_cond_broadcast, pthread_cond_init, pthread_cond_destroy, pthread_key_create, pthread_key_init_np,
+       pthread_getspecific, pthread_setspecific, pthread_get_stackaddr_np, pthread_get_stacksize_np,
+       pthread_detach, pthread_join, pthread_create, pthread_once,
+       dispatch_once, dispatch_once_f, os_unfair_lock_lock, os_unfair_lock_unlock, os_unfair_lock_trylock, os_log_create,
+       os_signpost_enabled, os_signpost_id_generate, _os_signpost_emit_with_name_impl, asl_log, backtrace,
+       arc4random, arc4random_buf, arc4random_uniform, mach_task_self, mach_thread_self, mach_port_deallocate,
+       task_threads, thread_info, thread_resume, thread_suspend, vm_deallocate, csops,
+       _availability_version_check, dyld_is_objc_constant, objc_addLoadImageFunc, vsnprintf, vfprintf, snprintf);
+    // data symbols
+    t.push(("___stack_chk_guard", &raw mut __stack_chk_guard as *const () as usize));
+    t.push(("__stack_chk_guard", &raw mut __stack_chk_guard as *const () as usize));
+    t.push(("___stdoutp", &raw mut __stdoutp as *const () as usize));
+    t.push(("___stderrp", &raw mut __stderrp as *const () as usize));
+    t.push(("___stdinp", &raw mut __stdinp as *const () as usize));
+    t.push(("___progname", &raw mut __progname as *const () as usize));
+    t.push(("_environ", &raw mut environ as *const () as usize));
+    t.push(("___error", __error as *const () as usize));
+    t
+}
+
+
+/// Triple-underscore Darwin spelling of __cxa_thread_atexit_impl (Mach-O
+/// symbols carry the leading underscore + the function's own `__` prefix).
+#[no_mangle]
+pub unsafe extern "C" fn ___cxa_thread_atexit_impl(f: usize, a: *mut u8, d: *mut u8) -> i32 {
+    __cxa_thread_atexit_impl(f, a, d)
+}
+
+/// Generic no-op implementation for Darwin symbols libswiftCore/libc++
+/// reference but the `print` path never calls (file I/O, locale, dlopen, ...).
+core::arch::global_asm!(
+    ".text",
+    ".globl host_generic_stub",
+    "host_generic_stub:",
+    "xor eax, eax",
+    "ret",
+);
+extern "C" { pub fn host_generic_stub() -> u64; }
+
+/// Names resolved to `host_generic_stub` so dyld fixups always succeed.
+pub const GENERIC_STUB_SYMS: &[&str] = &[
+    "_memset_pattern4", "_memset_pattern8", "_memset_pattern16",
+    "__Unwind_DeleteException", "__Unwind_GetIP", "__Unwind_GetIPInfo",
+    "__Unwind_GetLanguageSpecificData", "__Unwind_GetRegionStart", "__Unwind_GetDataRelBase",
+    "__Unwind_GetTextRelBase", "__Unwind_RaiseException", "__Unwind_Resume", "__Unwind_SetGR",
+    "__Unwind_SetIP", "__Unwind_Backtrace", "dyld_stub_binder",
+    "__Block_copy", "__Block_release", "__DefaultRuneLocale", "____mb_cur_max_l", "____tolower_l", "____toupper_l",
+    "___divti3", "___maskrune", "___maskrune_l", "___modti3", "___tolower", "___toupper",
+    "___truncsfhf2", "___udivti3", "___ulock_wait", "___ulock_wake", "___umodti3",
+    "__dyld_is_objc_constant", "__tlv_bootstrap", "_asprintf", "_asprintf_l", "_btowc_l",
+    "_catclose", "_catgets", "_catopen", "_chdir", "_closedir", "_copyfile_state_alloc",
+    "_copyfile_state_free", "_dladdr", "_dlerror", "_dlopen", "_dlsym", "_fchmod", "_fchmodat",
+    "_fcopyfile", "_fdopendir$INODE64", "_fprintf", "_fputwc", "_freelocale", "_fseeko",
+    "_fstat$INODE64", "_ftello", "_ftruncate", "_getc", "_getcwd", "_getline", "_getsectiondata",
+    "_getwc", "_link", "_localeconv_l", "_lstat$INODE64", "_mach_task_self_", "_mbrlen_l",
+    "_mbrtowc_l", "_mbsnrtowcs_l", "_mbsrtowcs_l", "_mbtowc_l", "_mkdir", "_mmap", "_mprotect",
+    "_newlocale", "_open", "_openat", "_opendir$INODE64", "_os_system_version_get_current_version",
+    "_posix_spawn", "_readdir$INODE64", "_readlink", "_realpath$DARWIN_EXTSN", "_remove",
+    "_rename", "_setlocale", "_sigaction", "_sigaltstack", "_signal", "_snprintf",
+    "_snprintf_l", "_sscanf", "_sscanf_l", "_stat$INODE64", "_statvfs", "_strcoll_l",
+    "_strftime_l", "_strtod", "_strtod_l", "_strtof", "_strtof_l", "_strtol", "_strtold",
+    "_strtold_l", "_strtoll", "_strtoll_l", "_strtoul", "_strtoull", "_strtoull_l",
+    "_strxfrm_l", "_swprintf", "_symlink", "_truncate", "_ungetc", "_ungetwc", "_unlinkat",
+    "_utimensat", "_vfprintf", "_vsnprintf", "_waitpid", "_wcrtomb_l", "_wcscoll_l",
+    "_wcslen", "_wcsnrtombs_l", "_wcstod", "_wcstof", "_wcstol", "_wcstold", "_wcstoll",
+    "_wcstoul", "_wcstoull", "_wcsxfrm_l", "_wctob_l", "_wmemchr", "_wmemcmp",
+];

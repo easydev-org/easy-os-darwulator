@@ -11,7 +11,7 @@ let imagefsd = import "/home/easy-os-kernel/easy-os-coreland/imagefsd/service.nc
   generation = 1,
   services = [
     platformd.apply {},
-    memd.apply { options = { pool_bits = 25 } },
+    memd.apply { options = { pool_bits = 28 } },
     stored.apply {},
     imagefsd.apply { deps = ["stored"] },
     {
