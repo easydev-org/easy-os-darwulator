@@ -2625,3 +2625,52 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_ASYNC_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.3 CryptoKit shim + Keychain 持久化
+
+- `swift/CryptoKit/CryptoKit.swift`（新模块；构建：`bash $HOME/work/build_cryptokit.sh`）：
+  - install_name `/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit`；
+    `crates/dyld/src/lib.rs` 的 `framework_alias` 新增
+    `("CryptoKit.framework", "libCryptoKit.dylib")` 与
+    `("libswiftCryptoKit.dylib", "libCryptoKit.dylib")`（改完要
+    `cargo build --release` 重编 darwulator-rt）。
+  - `SHA256`/`SHA512`/`SHA384`、`Insecure.MD5`/`SHA1`：`Digest` 协议
+    （`bytes`/`description` 十六进制/`withUnsafeBytes`/`Sequence`）、
+    `HashFunction`（`hash(data:)`、`update(data:)`、`finalize()`）。
+  - `HMAC<H>`：`authenticationCode(for:using:)`、`isValidAuthenticationCode`；
+    **坑**：OpenSSL 的 `HMAC()` 第一个参数是 `const EVP_MD*`，要传
+    `EVP_sha256()` 等，不是字符串名字。
+  - `SymmetricKey`/`SymmetricKeySize`；`AES.GCM`（`Nonce`、`SealedBox`
+    （`combined`、`init(combined:)`、`init(nonce:ciphertext:tag:)`）、
+    `seal`/`open` 支持 AAD；EVP_CTRL_GCM_SET_IVLEN=0x9 / GET_TAG=0x10 /
+    SET_TAG=0x11；篡改抛 `CryptoKitError.authenticationFailure`）。
+  - `P256.Signing`：`PrivateKey`（`init()` 用 `EC_KEY_new_by_curve_name(415)`
+    +`EC_KEY_generate_key`，`rawRepresentation` 32 字节、`x963Representation`
+    97 字节、`derRepresentation`、`pemRepresentation`（`PEM_write_bio_PrivateKey`
+    + `BIO_ctrl(3)` 取 PEM 文本）；`init(pemRepresentation:)` 先用
+    `PEM_read_bio_PrivateKey` 再 `d2i_PKCS8PrivateKey_bio`；
+    `init(derRepresentation:)` 用 `d2i_AutoPrivateKey`（`d2i_PrivateKey(0,…)`
+    无法推断类型）；`signature(for:)` 用 `EVP_DigestSign`(SHA-256) → DER →
+    raw r||s；`PublicKey`（`x963`/`raw`/`der`/`pem`、`isValidSignature`）。
+  - **坑**：本仓库 Foundation 的 `Data` **没有**声明 `DataProtocol`/
+    `ContiguousBytes`，所以 CryptoKit 的泛型参数一律用
+    `Sequence where Element == UInt8`（`Array(...)` 传参），不要用
+    `DataProtocol`/`ContiguousBytes` 约束（否则编译报 “no member
+    withUnsafeBytes”）。
+  - **坑**：`EVP_PKEY_get1_EC_KEY` 返回 `UnsafeRawPointer?`，
+    `EC_KEY_get0_private_key`/`EC_POINT_point2oct` 需要可变指针 →
+    `UnsafeMutableRawPointer(mutating:)`；`EC_POINT_mul` 不在头文件里，用
+    `dlsym` 取；`P256.Signing.PrivateKey.publicKey` 在 `pub` 为空时回退
+    `derivePublic(raw)`。
+  - **坑**：`Digest.description` 里不要用 `Array(self)`（`self` 是 Sequence，
+    `Array(self)` 走 `makeIterator` → `Array(self)` 无限递归栈溢出）→ 直接
+    用 `bytes`。
+- `swift/Security/Security.swift`：`storePath()` 改为 `DW_KEYCHAIN_PATH` 优先，
+  否则 `$HOME/Library/Application Support/darwulator-keychain`（`dw_fs_mkdir`
+  建目录）；`dwSecCFArrayCreateMutable`/`AppendValue` 改为调用真实
+  `CFArrayCreateMutable`/`CFArrayAppendValue`（原来返回 nil/空实现导致
+  match-all 查询崩/空）。
+- 门禁：`tests/modern/crypto` 新增 `cryptokit.swift`（4 行 ck=…）与
+  `keychain2.c`（两个进程：add + `--read` 读回）→ `MODERN_CRYPTO_PASS` /
+  `MODERN_CRYPTOKIT_PASS` / `MODERN_KEYCHAIN_PASS` 3 次。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

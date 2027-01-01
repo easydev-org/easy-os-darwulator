@@ -36,8 +36,16 @@ private func dwSecCFBooleanGetValue(_ b: OpaquePointer?) -> Bool
 @_silgen_name("CFDictionaryGetTypeID")
 private func dwSecCFDictTypeID() -> UInt
 
-private func dwSecCFArrayCreateMutable(_ a: UnsafeRawPointer?, _ c: Int, _ cb: UnsafeRawPointer?) -> OpaquePointer? { return nil }
-private func dwSecCFArrayAppendValue(_ a: OpaquePointer, _ v: OpaquePointer) {}
+@_silgen_name("CFArrayCreateMutable")
+private func dwSecCFArrayCreateMutableReal(_ a: UnsafeRawPointer?, _ c: Int, _ cb: UnsafeRawPointer?) -> OpaquePointer?
+@_silgen_name("CFArrayAppendValue")
+private func dwSecCFArrayAppendValueReal(_ a: OpaquePointer?, _ v: OpaquePointer?)
+private func dwSecCFArrayCreateMutable(_ a: UnsafeRawPointer?, _ c: Int, _ cb: UnsafeRawPointer?) -> OpaquePointer? {
+    return dwSecCFArrayCreateMutableReal(a, c, cb)
+}
+private func dwSecCFArrayAppendValue(_ a: OpaquePointer, _ v: OpaquePointer) {
+    dwSecCFArrayAppendValueReal(a, v)
+}
 private func cfStr(_ p: OpaquePointer?) -> String? {
     guard let p else { return nil }
     var buf = [CChar](repeating: 0, count: 4096)
@@ -98,8 +106,26 @@ private func _dwGetCwd(_ buf: UnsafeMutablePointer<CChar>, _ len: Int) -> Int32
 @_silgen_name("dw_fs_mkdir")
 private func _dwFsMkdir(_ path: UnsafePointer<CChar>, _ rec: Int32) -> Int32
 
+@_silgen_name("getenv")
+private func dwSecGetenv(_ name: UnsafePointer<CChar>?) -> UnsafePointer<CChar>?
+private func secGetenv(_ name: String) -> String? {
+    return name.withCString { p in
+        guard let v = dwSecGetenv(p) else { return nil }
+        let s = String(cString: v)
+        return s.isEmpty ? nil : s
+    }
+}
+/// Keychain file: `DW_KEYCHAIN_PATH` override, else
+/// `$HOME/Library/Application Support/darwulator-keychain` (the user dir, so
+/// the store persists across processes and runs), falling back to
+/// `/tmp/darwulator-keychain` when HOME is unset.
 private func storePath() -> String {
-    return "/tmp/darwulator-keychain"
+    if let p = secGetenv("DW_KEYCHAIN_PATH") { return p }
+    let home = secGetenv("HOME") ?? "/tmp"
+    let dir = home + "/Library/Application Support"
+    let path = dir + "/darwulator-keychain"
+    _ = dir.withCString { _dwFsMkdir($0, 1) }
+    return path
 }
 private func loadStore() -> [[String: Any]] {
     let path = storePath()

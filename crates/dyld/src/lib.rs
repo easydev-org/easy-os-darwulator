@@ -159,6 +159,8 @@ pub fn framework_alias(name: &str) -> Option<&'static str> {
         ("AVFAudio.framework", "libAVFAudio.dylib"),
         ("CoreImage.framework", "libCoreImage.dylib"),
         ("CoreData.framework", "libCoreData.dylib"),
+        ("CryptoKit.framework", "libCryptoKit.dylib"),
+        ("libswiftCryptoKit.dylib", "libCryptoKit.dylib"),
         ("WebKit.framework", "libWebKit.dylib"),
         ("PDFKit.framework", "libPDFKit.dylib"),
         ("Charts.framework", "libCharts.dylib"),
