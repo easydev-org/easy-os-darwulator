@@ -8,7 +8,7 @@ ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
 PDF_OUT="${TMPDIR:-/tmp}/dw_pdf_probe.pdf"
 rm -f "$PDF_OUT"
-out="$(TZ=UTC PDF_OUT="$PDF_OUT" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+out="$(TZ=UTC PDF_OUT="$PDF_OUT" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 rm -f "$PDF_OUT"
 want="$(cat <<'EXP'
@@ -27,7 +27,7 @@ if [ "$out" = "$want" ]; then echo "MODERN_PDF_PASS"; else echo "MODERN_PDF_FAIL
 
 # P2.1 PDF rendering: CGContextDrawPDFPage replays the page content stream into
 # a raster context (red fill 10,10 30x20 + blue 2px stroke 60,40 20x20).
-dout="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/drawprobe.macho" 2>/dev/null)"
+dout="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/drawprobe.macho" 2>/dev/null)"
 printf '%s\n' "$dout"
 dwant="$(cat <<'EXP'
 ctx=true
@@ -39,7 +39,7 @@ EXP
 if [ "$dout" = "$dwant" ]; then echo "MODERN_PDF_DRAW_PASS"; else echo "MODERN_PDF_DRAW_FAIL"; diff <(printf '%s\n' "$dwant") <(printf '%s\n' "$dout") || true; exit 1; fi
 
 # P2.1 PDFKit: PDFDocument/PDFPage backed by the CoreGraphics PDF reader.
-kout="$(TZ=UTC DW_PDFK_PATH="${TMPDIR:-/tmp}/dw_pdf_draw_probe.pdf" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/pdfkitprobe.macho" 2>/dev/null)"
+kout="$(TZ=UTC DW_PDFK_PATH="${TMPDIR:-/tmp}/dw_pdf_draw_probe.pdf" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/pdfkitprobe.macho" 2>/dev/null)"
 printf '%s\n' "$kout"
 kwant="$(cat <<'EXP'
 pdfkit=doc=1 pages=1 ver=1.4 enc=0

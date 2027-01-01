@@ -23,7 +23,7 @@ cat > "$APP/Contents/Info.plist" <<'PLIST'
 <key>CFBundleExecutable</key><string>ModernSys</string>
 </dict></plist>
 PLIST
-out="$(TZ=UTC timeout 20 ./target/release/darwulator-rt "$APP/Contents/MacOS/ModernSys" 2>/dev/null)"
+out="$(TZ=UTC timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$APP/Contents/MacOS/ModernSys" 2>/dev/null)"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
 bundle=bid=com.example.modernsys name=ModernSys ver=2.1 res=1
@@ -41,7 +41,7 @@ if [ "$out" = "$want" ]; then echo "MODERN_SYS_PASS"; else echo "MODERN_SYS_FAIL
 # P3.5: SMAppService (agent/daemon/loginItem/mainApp status + register/unregister).
 SM_DIR="$HOME/Library/Application Support/darwulator-servicemanagement"
 rm -rf "$SM_DIR"
-out_sm="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/sm.macho" 2>/dev/null)"
+out_sm="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/sm.macho" 2>/dev/null)"
 printf '%s\n' "$out_sm"
 rm -rf "$SM_DIR"
 want_sm="$(cat <<'EXP'

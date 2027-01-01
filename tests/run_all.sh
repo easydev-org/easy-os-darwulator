@@ -37,5 +37,11 @@ if [ "${EASYOS_TESTS:-0}" = "1" ] && [ -f "$HERE/easyos_qemu/matrix.sh" ]; then
     case "$out" in *_PASS) pass=$((pass+1));; *) fail=$((fail+1));; esac
   fi
 fi
+# easyos QEMU gate: ring-3 darwinserver (no_std) + darwin-lator in easyos
+if [ -x "$HERE/easyos_qemu/run_qemu_darwin.sh" ] || [ -f "$HERE/easyos_qemu/run_qemu_darwin.sh" ]; then
+  out="$(bash "$HERE/easyos_qemu/run_qemu_darwin.sh" 2>/dev/null | tail -1)"
+  printf '%-32s %s\n' "easyos_qemu/run_qemu_darwin" "$out"
+  case "$out" in *PASS*) pass=$((pass+1));; *) fail=$((fail+1));; esac
+fi
 echo "summary: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

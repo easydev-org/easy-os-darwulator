@@ -13,7 +13,7 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
-cargo build --release -q 2>/dev/null
+( cd crates/rt && cargo build --release -q 2>/dev/null )
 SDK="${MACOSX_SDK:-/root/work/sdk/MacOSX.sdk}"
 RES="${SWIFT_RESOURCE_DIR:-/root/work/swift-osx/usr/lib/swift}"
 SWIFTC="${SWIFTC:-/root/work/swift-toolchain/usr/bin/swiftc}"
@@ -46,7 +46,7 @@ fi
 
 run() {
   TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation}" \
-    timeout 20 ./target/release/darwulator-rt "$1" 2>/dev/null
+    timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$1" 2>/dev/null
 }
 out="$(run "$HERE/objc_exc.macho")
 $(run "$HERE/pthread.macho")"

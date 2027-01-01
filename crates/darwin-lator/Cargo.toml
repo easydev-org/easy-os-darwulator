@@ -1,0 +1,23 @@
+[package]
+name = "darwin-lator"
+version = "0.1.0"
+edition = "2021"
+description = "Darwin ABI personality over easy-abirt + dw-unix (validates the shared runtime layer abstraction, like unixulator's freebsd-lator)"
+license = "Apache-2.0"
+
+[lib]
+name = "darwin_lator"
+path = "src/lib.rs"
+
+[[bin]]
+name = "darwinserver-selftest"
+path = "src/main.rs"
+test = false
+
+[dependencies]
+dw-unix = { path = "../dw-unix" }
+dw-abi-layout = { path = "../abi-layout" }
+easy-abirt = { git = "https://github.com/easydev-org/easy-os-coreland.git", branch = "main" }
+easyrt = { git = "https://github.com/easydev-org/easy-os-kernel.git", branch = "main", default-features = false }
+easy-svc = { git = "https://github.com/easydev-org/easy-os-coreland.git", branch = "main" }
+easy-alloc = { git = "https://github.com/easydev-org/easy-os-coreland.git", branch = "main" }

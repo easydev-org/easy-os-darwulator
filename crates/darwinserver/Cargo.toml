@@ -10,9 +10,13 @@ path = "src/main.rs"
 [dependencies]
 darwulator-loader = { path = "../loader" }
 darwulator-libsystem = { path = "../libsystem" }
-darwulator-hostsys = { path = "../hostsys" }
+darwulator-hostsys = { path = "../hostsys-host" }
 darwulator-objc = { path = "../objc" }
 darwulator-dyld = { path = "../dyld" }
 darwulator-corefoundation = { path = "../corefoundation" }
-easyrt = { git = "https://github.com/easydev-org/easy-os-kernel.git", branch = "sel4-align", default-features = false }
-easy-svc = { git = "https://github.com/easydev-org/easy-os-servers.git", branch = "sel4-align" }
+easyrt = { git = "https://github.com/easydev-org/easy-os-kernel.git", branch = "main", default-features = false }
+easy-svc = { git = "https://github.com/easydev-org/easy-os-coreland.git", branch = "main" }
+easy-abirt = { git = "https://github.com/easydev-org/easy-os-coreland.git", branch = "main" }
+easy-alloc = { git = "https://github.com/easydev-org/easy-os-coreland.git", branch = "main" }
+
+[workspace]

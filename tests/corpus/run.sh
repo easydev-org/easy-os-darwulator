@@ -9,7 +9,7 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
-cargo build --release -q 2>/dev/null
+( cd crates/rt && cargo build --release -q 2>/dev/null )
 SWIFTC="${SWIFTC:-/root/work/swift-toolchain/usr/bin/swiftc}"
 SDK="${MACOSX_SDK:-/root/work/sdk/MacOSX.sdk}"
 RES="${SWIFT_RESOURCE_DIR:-/root/work/swift-osx/usr/lib/swift}"
@@ -33,7 +33,7 @@ for d in "$HERE"/*/; do
     echo "corpus/$name  LINK_FAIL"; head -3 "$TMP/$name.lderr"; fail=$((fail+1)); continue
   fi
   cp "$TMP/$name.macho" "$d/app.macho"
-  out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs}" timeout 30 ./target/release/darwulator-rt "$TMP/$name.macho" 2>/dev/null || true)"
+  out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs}" timeout 30 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$TMP/$name.macho" 2>/dev/null || true)"
   if [ "${DW_CORPUS_REGEN:-0}" = "1" ] || [ ! -f "$d/golden.txt" ]; then
     printf '%s\n' "$out" > "$d/golden.txt"
   fi

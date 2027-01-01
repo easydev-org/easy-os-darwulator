@@ -3,52 +3,82 @@
 version = 4
 
 [[package]]
-name = "darwulator-corefoundation"
+name = "darwin-lator"
 version = "0.1.0"
 dependencies = [
- "darwulator-hostsys",
+ "dw-abi-layout",
+ "dw-unix",
+ "easy-abirt",
+ "easy-alloc",
+ "easy-svc",
+ "easyrt",
 ]
 
 [[package]]
-name = "darwulator-dyld"
+name = "darwinserver"
 version = "0.1.0"
 dependencies = [
- "darwulator-hostsys",
- "darwulator-loader",
+ "dw-abi-layout",
+ "dw-hostsys",
+ "dw-unix",
+ "easy-abirt",
+ "easy-alloc",
+ "easy-svc",
+ "easyrt",
 ]
 
 [[package]]
-name = "darwulator-hostsys"
+name = "dw-abi-layout"
 version = "0.1.0"
 
 [[package]]
-name = "darwulator-libsystem"
+name = "dw-hostsys"
 version = "0.1.0"
 dependencies = [
- "darwulator-hostsys",
+ "easyrt",
 ]
 
 [[package]]
-name = "darwulator-loader"
+name = "dw-unix"
 version = "0.1.0"
 dependencies = [
- "darwulator-hostsys",
+ "easy-abirt",
 ]
 
 [[package]]
-name = "darwulator-objc"
+name = "easy-abi"
 version = "0.1.0"
+source = "git+https://github.com/easydev-org/easy-os-kernel.git?branch=main#443526abd672545f350ed59c5e2250f8b2d4ee61"
+
+[[package]]
+name = "easy-abirt"
+version = "0.1.0"
+source = "git+https://github.com/easydev-org/easy-os-coreland.git?branch=main#f5ec78b7adcc683e5cf8cda0a17d679eb7294a33"
 dependencies = [
- "darwulator-hostsys",
+ "easy-svc",
+ "easyrt",
 ]
 
 [[package]]
-name = "darwulator-rt"
+name = "easy-alloc"
 version = "0.1.0"
+source = "git+https://github.com/easydev-org/easy-os-coreland.git?branch=main#f5ec78b7adcc683e5cf8cda0a17d679eb7294a33"
 dependencies = [
- "darwulator-corefoundation",
- "darwulator-dyld",
- "darwulator-libsystem",
- "darwulator-loader",
- "darwulator-objc",
+ "easyrt",
+]
+
+[[package]]
+name = "easy-svc"
+version = "0.1.0"
+source = "git+https://github.com/easydev-org/easy-os-coreland.git?branch=main#f5ec78b7adcc683e5cf8cda0a17d679eb7294a33"
+dependencies = [
+ "easyrt",
+]
+
+[[package]]
+name = "easyrt"
+version = "0.1.0"
+source = "git+https://github.com/easydev-org/easy-os-kernel.git?branch=main#443526abd672545f350ed59c5e2250f8b2d4ee61"
+dependencies = [
+ "easy-abi",
 ]

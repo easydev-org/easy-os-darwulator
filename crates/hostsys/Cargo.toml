@@ -1,8 +1,9 @@
 [package]
-name = "darwulator-hostsys"
+name = "dw-hostsys"
 version = "0.1.0"
 edition = "2021"
+description = "The single host-OS boundary module for darwinserver (audited by tests/abi/host_gate.py)"
+license = "Apache-2.0"
 
-[lib]
-name = "darwulator_hostsys"
-path = "src/lib.rs"
+[dependencies]
+easyrt = { git = "https://github.com/easydev-org/easy-os-kernel.git", branch = "main", default-features = false }

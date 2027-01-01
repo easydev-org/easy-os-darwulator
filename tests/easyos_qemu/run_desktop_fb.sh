@@ -30,14 +30,14 @@ PAGES=$(( (W * H * 4 + 4095) / 4096 ))
 CFLAGS="-C panic=abort -C relocation-model=pic -C opt-level=2 -C debuginfo=0 -C link-arg=-nostdlib -C link-arg=-static -C link-arg=-no-pie -C link-arg=--image-base=0x8000000000 -C link-arg=--build-id=none"
 
 cd "$ROOT"
-cargo build --release -q 2>/dev/null || true
+( cd crates/rt && cargo build --release -q 2>/dev/null ) || true
 [ -f "$KERNEL" ] || { echo "missing kernel: $KERNEL"; exit 1; }
 [ -f tests/ui/desktop_fb.swift.macho ] || { echo "missing tests/ui/desktop_fb.swift.macho"; exit 1; }
 
 rm -rf "$OUT"; mkdir -p "$OUT/rootfs" "$OUT/embed" "$OUT/w"
 python3 "$CUBE_SRC/tests/rootfs_min.py" / "$OUT/rootfs" bin/dash bin/cat >/dev/null
 mkdir -p "$OUT/rootfs/dw/tests/foundation" "$OUT/rootfs/dw/tests/swiftlibs" "$OUT/rootfs/dw/tests/ui/libs" "$OUT/rootfs/etc/cube"
-cp target/release/darwulator-rt "$OUT/rootfs/dw/"
+cp crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$OUT/rootfs/dw/"
 cp tests/foundation/libFoundation.dylib tests/foundation/libObjectiveC.dylib "$OUT/rootfs/dw/tests/foundation/"
 cp tests/swiftlibs/*.dylib "$OUT/rootfs/dw/tests/swiftlibs/"
 cp tests/ui/libs/*.dylib "$OUT/rootfs/dw/tests/ui/libs/"

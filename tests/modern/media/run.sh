@@ -7,7 +7,7 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
-out="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+out="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 rm -f "${TMPDIR:-/tmp}/dw_media_probe.wav"
 want="$(cat <<'EXP'
@@ -28,7 +28,7 @@ EXP
 if [ "$out" = "$want" ]; then echo "MODERN_MEDIA_PASS"; else echo "MODERN_MEDIA_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi
 
 # ---- P3.6 AVFAudio: AVAudioPlayer state machine on a 2 s WAV ----
-out_audio="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/audioprobe.macho" 2>/dev/null)"
+out_audio="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/audioprobe.macho" 2>/dev/null)"
 printf '%s\n' "$out_audio"
 rm -f "${TMPDIR:-/tmp}/dw_audio_probe.wav"
 want_audio="$(cat <<'EXP'
@@ -50,7 +50,7 @@ EXP
 if [ "$out_audio" = "$want_audio" ]; then echo "MODERN_AUDIO_PASS"; else echo "MODERN_AUDIO_FAIL"; diff <(printf '%s\n' "$want_audio") <(printf '%s\n' "$out_audio") || true; exit 1; fi
 
 # ---- P3.6 AVFoundation: AVAssetExportSession presets/types/export/cancel/fail ----
-out_export="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/exportprobe.macho" 2>/dev/null)"
+out_export="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/exportprobe.macho" 2>/dev/null)"
 printf '%s\n' "$out_export"
 want_export="$(cat <<'EXP'
 presets=11 passthrough=1
@@ -66,7 +66,7 @@ EXP
 if [ "$out_export" = "$want_export" ]; then echo "MODERN_EXPORT_PASS"; else echo "MODERN_EXPORT_FAIL"; diff <(printf '%s\n' "$want_export") <(printf '%s\n' "$out_export") || true; exit 1; fi
 
 # ---- P3.6 AVFAudio: AVAudioEngine offline manual rendering ----
-out_eng="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/audioprobe2.macho" 2>/dev/null)"
+out_eng="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/audioprobe2.macho" 2>/dev/null)"
 printf '%s\n' "$out_eng"
 want_eng="$(cat <<'EXP'
 fmt=rate=48000 ch=1 common=1 std=1 inter=0
@@ -86,7 +86,7 @@ data = b"\x00\x00" * n
 hdr = b"RIFF" + struct.pack("<I", 36 + len(data)) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, 1, 1, sr, sr * 2, 2, 16) + b"data" + struct.pack("<I", len(data))
 open(p, "wb").write(hdr + data)
 PY
-out_reader="$(TZ=UTC DW_WAV="${TMPDIR:-/tmp}/dw_reader_probe.wav" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/readerprobe.macho" 2>/dev/null)"
+out_reader="$(TZ=UTC DW_WAV="${TMPDIR:-/tmp}/dw_reader_probe.wav" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/readerprobe.macho" 2>/dev/null)"
 printf '%s\n' "$out_reader"
 rm -f "${TMPDIR:-/tmp}/dw_reader_probe.wav"
 want_reader="$(cat <<'EXP'
@@ -99,7 +99,7 @@ EXP
 if [ "$out_reader" = "$want_reader" ]; then echo "MODERN_READER_PASS"; else echo "MODERN_READER_FAIL"; diff <(printf '%s\n' "$want_reader") <(printf '%s\n' "$out_reader") || true; exit 1; fi
 
 # ---- P3.6 AVFoundation: AVAssetWriter / AVAssetWriterInput ----
-out_writer="$(TZ=UTC DW_OUT="${TMPDIR:-/tmp}/dw_writer_probe.wav" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/writerprobe.macho" 2>/dev/null)"
+out_writer="$(TZ=UTC DW_OUT="${TMPDIR:-/tmp}/dw_writer_probe.wav" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/writerprobe.macho" 2>/dev/null)"
 printf '%s\n' "$out_writer"
 rm -f "${TMPDIR:-/tmp}/dw_writer_probe.wav"
 want_writer="$(cat <<'EXP'
@@ -113,7 +113,7 @@ EXP
 if [ "$out_writer" = "$want_writer" ]; then echo "MODERN_WRITER_PASS"; else echo "MODERN_WRITER_FAIL"; diff <(printf '%s\n' "$want_writer") <(printf '%s\n' "$out_writer") || true; exit 1; fi
 
 # ---- P3.6 AVFAudio codecs: AVAudioFile WAV/MP3 + AVAudioConverter ----
-out_codec="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 30 ./target/release/darwulator-rt "$HERE/audioprobe3.macho" 2>/dev/null)"
+out_codec="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 30 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/audioprobe3.macho" 2>/dev/null)"
 printf '%s\n' "$out_codec"
 want_codec="$(cat <<'EXP'
 wav=write=1 read=1 len=22050 rate=44100 ch=1
@@ -128,7 +128,7 @@ out_codec="$(printf '%s\n' "$out_codec" | sed -E 's/^(mp3=write=1 bytes=)[0-9]+/
 if [ "$out_codec" = "$want_codec" ]; then echo "MODERN_AUDIO_CODEC_PASS"; else echo "MODERN_AUDIO_CODEC_FAIL"; diff <(printf '%s\n' "$want_codec") <(printf '%s\n' "$out_codec") || true; exit 1; fi
 
 # ---- P3.6 AVFoundation video codecs: VP8/VP9 (libvpx) via AVAssetWriter/Reader ----
-out_vpx="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 30 ./target/release/darwulator-rt "$HERE/vpxprobe.macho" 2>/dev/null)"
+out_vpx="$(TZ=UTC TMPDIR="${TMPDIR:-/tmp}" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 30 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/vpxprobe.macho" 2>/dev/null)"
 printf '%s\n' "$out_vpx"
 want_vpx="$(cat <<'EXP'
 vpx=vp8 writer=1 appended=3 finished=1 ivf=1 fourcc=1 bytes=N reader=1 frames=3 match=3 lastB=N status=2

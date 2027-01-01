@@ -5,7 +5,7 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
-cargo build --release -q
-out="$(timeout 20 ./target/release/darwulator-rt "$HERE/objc.swift.macho" 2>/dev/null)"
+( cd crates/rt && cargo build --release -q )
+out="$(timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/objc.swift.macho" 2>/dev/null)"
 echo "$out"
 test "$out" = "dw_report=7" && echo "PHASE0_OBJC_PASS" || { echo "PHASE0_OBJC_FAIL"; exit 1; }

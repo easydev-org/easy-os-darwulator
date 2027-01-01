@@ -7,9 +7,9 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
-cargo build --release -q 2>/dev/null
-out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" timeout 30 ./target/release/darwulator-rt "$HERE/p9.swift.macho" 2>/dev/null)"
-out10="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" timeout 30 ./target/release/darwulator-rt "$HERE/p10.swift.macho" 2>/dev/null | grep -v '^layout_dbg')"
+( cd crates/rt && cargo build --release -q 2>/dev/null )
+out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" timeout 30 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/p9.swift.macho" 2>/dev/null)"
+out10="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" timeout 30 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/p10.swift.macho" 2>/dev/null | grep -v '^layout_dbg')"
 printf '%s\n%s\n' "$out" "$out10"
 want="$(cat <<'EXP'
 aa=edge=128,0,0,128 inner=255,255 out=0

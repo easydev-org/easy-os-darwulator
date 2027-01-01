@@ -1,0 +1,12 @@
+[package]
+name = "dw-unix"
+version = "0.1.0"
+edition = "2021"
+description = "Unix/POSIX semantics shared by Darwin-family lators (fd table rules, POSIX signals, Unix path namespace, Mach port table helpers). Composable modules; Darwin-only policy stays in darwinserver."
+license = "Apache-2.0"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+easy-abirt = { git = "https://github.com/easydev-org/easy-os-coreland.git", branch = "main" }

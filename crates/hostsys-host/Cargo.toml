@@ -1,0 +1,10 @@
+[package]
+name = "darwulator-hostsys"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "darwulator_hostsys"
+path = "src/lib.rs"
+
+[workspace]

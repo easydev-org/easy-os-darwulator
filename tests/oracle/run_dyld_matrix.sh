@@ -12,7 +12,7 @@ LD="${LD64_LLD:-/usr/bin/ld64.lld}"
 CC="${CLANG:-/usr/bin/clang}"
 OUT="${CUBE_OUT:-${TMPDIR:-/tmp}/dw_oracle_dyld}"
 cd "$ROOT"
-cargo build --release -q 2>/dev/null
+( cd crates/rt && cargo build --release -q 2>/dev/null )
 rm -rf "$OUT"; mkdir -p "$OUT/libs"
 
 # ---- C fixtures: libA, libB (re-exports A), weak import, @rpath/@loader_path ----
@@ -71,8 +71,8 @@ EOF
 "$CC" -target x86_64-apple-macosx26.0 -isysroot "$SDK" -F"$SDK/System/Library/Frameworks" -fobjc-arc -c "$OUT/cat.m" -o "$OUT/cat.o"
 "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup -o "$OUT/cat" "$OUT/cat.o" -L "$SDK/usr/lib" -L "$RES/macosx" -F"$SDK/System/Library/Frameworks" -framework Foundation -lSystem
 
-out="$(DARWULATOR_LIBDIRS="$OUT/libs" timeout 20 ./target/release/darwulator-rt "$OUT/main" 2>/dev/null)"
-out2="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation}" timeout 20 ./target/release/darwulator-rt "$OUT/cat" 2>/dev/null)"
+out="$(DARWULATOR_LIBDIRS="$OUT/libs" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$OUT/main" 2>/dev/null)"
+out2="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$OUT/cat" 2>/dev/null)"
 printf '%s\n%s\n' "$out" "$out2"
 want="$(cat <<'EXP'
 a=11 b=22 weak=-1

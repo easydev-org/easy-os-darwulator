@@ -1,0 +1,4 @@
+# host-side development runner (base-linux): the ring-3 server at the repo root
+# targets x86_64-unknown-none (easyos); this dev workspace stays on the host.
+[build]
+target = "x86_64-unknown-linux-gnu"

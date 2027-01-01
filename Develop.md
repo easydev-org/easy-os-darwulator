@@ -2783,3 +2783,20 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_WEBKIT_CSS2_PASS` 3 次（`MODERN_WEBKIT_PASS` 同时通过）。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS（std_fs 33）、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+
+
+### unixulator 布局重构（2026-01-01）
+
+- 根目录改为 `darwinserver`（ring-3 no_std ABI server）+ workspace
+  `crates/{abi-layout,hostsys,dw-unix,darwin-lator}`，`src/{main,service}.rs`、
+  `service.ncl`、`.cargo/config.toml`（`x86_64-unknown-none`，`--image-base=0x8000000000`），
+  与 `unixulator/linuxserver` 同形。
+- 工具链：`/home/easy-os-kernel/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin`
+  （rustc 1.101，带 `x86_64-unknown-none` 的 core/alloc）。
+- 宿主 dev 运行时移到 `crates/rt`（独立 `[workspace]`，`.cargo/config.toml`
+  指向 `x86_64-unknown-linux-gnu`）；`crates/hostsys-host` 保留原 LinuxHostSys；
+  `crates/{loader,dyld,libsystem,objc,corefoundation,darwinserver}` 各自独立
+  `[workspace]`，逐步 no_std 化。
+- `tests/easyos_qemu/run_qemu_darwin.sh` 是新的 QEMU 门禁（`cargo build --release`
+  + `easy-manifests` + QEMU microvm）；已接入 `tests/run_all.sh`（112 项）。
+- 测试脚本路径统一：`./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt`。

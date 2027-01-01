@@ -4,7 +4,7 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
-cargo build --release -q
-out="$(timeout 20 ./target/release/darwulator-rt "$HERE/hello.swift.macho")"
+( cd crates/rt && cargo build --release -q )
+out="$(timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/hello.swift.macho")"
 echo "$out"
 echo "$out" | grep -q "hello darwin from swift mach-o" && echo "PHASE0_PASS" || { echo "PHASE0_FAIL"; exit 1; }

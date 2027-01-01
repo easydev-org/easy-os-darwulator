@@ -11,7 +11,7 @@ import os, random, struct, subprocess, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 os.chdir(ROOT)
-RT = "./target/release/darwulator-rt"
+RT = "./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt"
 BASE = open("tests/hello/hello.swift.macho", "rb").read()
 OUT = os.environ.get("CUBE_OUT", os.path.join(os.environ.get("TMPDIR", "/tmp"), "dw_oracle_fuzz"))
 os.makedirs(OUT, exist_ok=True)

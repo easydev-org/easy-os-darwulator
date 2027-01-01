@@ -47,7 +47,13 @@ def scan():
                 continue
             path = os.path.join(base, fn)
             rel = os.path.relpath(path, ROOT).replace(os.sep, "/")
-            if rel.startswith("crates/hostsys/"):
+            # unixulator layout: crates/hostsys is the easyos boundary (exempt);
+            # the host-side dev runtime (crates/rt, hostsys-host, loader, dyld,
+            # libsystem, objc, corefoundation, darwinserver) is a separate
+            # development workspace, not part of the ring-3 server.
+            if rel.startswith("crates/hostsys/") or rel.startswith("crates/hostsys-host/"):
+                continue
+            if rel.split("/")[1] in ("rt", "loader", "dyld", "libsystem", "objc", "corefoundation", "darwinserver"):
                 continue
             src = strip_comments(open(path, errors="replace").read())
             counts = {lab: len(re.findall(rx, src)) for lab, rx in PATTERNS}

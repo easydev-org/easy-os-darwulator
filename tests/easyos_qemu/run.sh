@@ -39,7 +39,7 @@ OUT="${CUBE_OUT:-/tmp/dw_easyos_qemu}"
 TGT=x86_64-unknown-none
 CFLAGS="-C panic=abort -C relocation-model=pic -C opt-level=2 -C debuginfo=0 -C link-arg=-nostdlib -C link-arg=-static -C link-arg=-no-pie -C link-arg=--image-base=0x8000000000 -C link-arg=--build-id=none"
 
-( cd "$ROOT" && cargo build --release -q 2>/dev/null || true )
+( cd "$ROOT" && ( cd crates/rt && cargo build --release -q 2>/dev/null ) || true )
 [ -f "$KERNEL" ] || { echo "missing kernel: $KERNEL"; exit 1; }
 [ -f "$MACHO" ] || { echo "missing macho: $MACHO"; exit 1; }
 rm -rf "$OUT"; mkdir -p "$OUT/rootfs" "$OUT/embed" "$OUT/w"
@@ -48,7 +48,7 @@ rm -rf "$OUT"; mkdir -p "$OUT/rootfs" "$OUT/embed" "$OUT/w"
 if [ -f "$REALROOT/usr/bin/dash" ]; then SRCROOT="$REALROOT"; else SRCROOT="/"; fi
 python3 "$CUBE_SRC/tests/rootfs_min.py" "$SRCROOT" "$OUT/rootfs" bin/dash bin/cat >/dev/null
 mkdir -p "$OUT/rootfs/dw/tests/foundation" "$OUT/rootfs/dw/tests/swiftlibs" "$OUT/rootfs/etc/cube"
-cp "${DW_ROOT:-$ROOT}/target/release/darwulator-rt" "$OUT/rootfs/dw/"
+cp "${DW_ROOT:-$ROOT}/crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt" "$OUT/rootfs/dw/"
 cp "${DW_ROOT:-$ROOT}/tests/foundation/libFoundation.dylib" "${DW_ROOT:-$ROOT}/tests/foundation/libObjectiveC.dylib" "$OUT/rootfs/dw/tests/foundation/"
 cp "${DW_ROOT:-$ROOT}"/tests/swiftlibs/*.dylib "$OUT/rootfs/dw/tests/swiftlibs/"
 if [ -d "${DW_ROOT:-$ROOT}/tests/ui/libs" ]; then

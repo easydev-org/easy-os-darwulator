@@ -25,7 +25,7 @@ TGT=x86_64-unknown-none
 CFLAGS="-C panic=abort -C relocation-model=pic -C opt-level=2 -C debuginfo=0 -C link-arg=-nostdlib -C link-arg=-static -C link-arg=-no-pie -C link-arg=--image-base=0x8000000000 -C link-arg=--build-id=none"
 
 cd "$ROOT"
-cargo build --release -q 2>/dev/null || true
+( cd crates/rt && cargo build --release -q 2>/dev/null ) || true
 [ -f "$KERNEL" ] || { echo "missing kernel: $KERNEL"; exit 1; }
 
 # ---- collect tests ----
@@ -83,7 +83,7 @@ if [ -d tests/ui/libs ]; then mkdir -p "$OUT/rootfs/dw/tests/ui/libs"; cp tests/
 if [ -d tests/metal/libs ]; then mkdir -p "$OUT/rootfs/dw/tests/metal/libs"; cp tests/metal/libs/*.dylib "$OUT/rootfs/dw/tests/metal/libs/"; fi
 if [ -d tests/text/libs ]; then mkdir -p "$OUT/rootfs/dw/tests/text/libs"; cp tests/text/libs/*.dylib "$OUT/rootfs/dw/tests/text/libs/"; fi
 if [ -f swift/CoreText/DejaVuSans.ttf ]; then mkdir -p "$OUT/rootfs/dw/fonts"; cp swift/CoreText/DejaVuSans.ttf "$OUT/rootfs/dw/fonts/"; fi
-cp target/release/darwulator-rt "$OUT/rootfs/dw/"
+cp crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$OUT/rootfs/dw/"
 cp tests/foundation/libFoundation.dylib tests/foundation/libObjectiveC.dylib tests/foundation/libCombine.dylib tests/foundation/libDispatch.dylib "$OUT/rootfs/dw/tests/foundation/"
 cp tests/swiftlibs/*.dylib "$OUT/rootfs/dw/tests/swiftlibs/"
 

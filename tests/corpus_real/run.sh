@@ -6,7 +6,7 @@ set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
-RT=./target/release/darwulator-rt
+RT=./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt
 export DARWULATOR_LIBDIRS="$ROOT/tests/tier2:$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/cxx"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -82,7 +82,7 @@ mkdir -p "$TMP/dsub"; printf '12345' > "$TMP/dsub/f.bin"
 check dust-size "$(timeout 10 $RT "$HERE/bin/dust" "$TMP/dsub" 2>/dev/null | grep -c 'f.bin')" "1"
 check just-version "$(timeout 10 $RT "$HERE/bin/just" --version 2>/dev/null)" "just 1.60.0"
 printf 'build:\n\techo built-ok\n' > "$TMP/justfile"
-check just-run "$(cd "$TMP" && timeout 15 "$ROOT/target/release/darwulator-rt" "$HERE/bin/just" build 2>/dev/null | tail -1)" "built-ok"
+check just-run "$(cd "$TMP" && timeout 15 "$ROOT/crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt" "$HERE/bin/just" build 2>/dev/null | tail -1)" "built-ok"
 check genact-version "$(timeout 10 $RT "$HERE/bin/genact" --version 2>/dev/null)" "genact 1.6.0"
 check genact-modules "$(timeout 10 $RT "$HERE/bin/genact" -l 2>/dev/null | head -2 | tr '\n' '|')" "Available modules:|  ansible|"
 

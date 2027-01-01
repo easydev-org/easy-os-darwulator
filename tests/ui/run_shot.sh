@@ -7,7 +7,7 @@ ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
 OUT="${1:-/tmp/dw_shot.png}"
 TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" \
-  timeout 30 ./target/release/darwulator-rt "$HERE/shot.swift.macho" >/dev/null 2>&1
+  timeout 30 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/shot.swift.macho" >/dev/null 2>&1
 python3 - "$OUT" <<'PY'
 import struct, sys, zlib
 W, H = 360, 248

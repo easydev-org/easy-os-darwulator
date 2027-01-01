@@ -10,7 +10,7 @@ ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
 STORE="${TMPDIR:-/tmp}/dw_modern_coredata_$$.sqlite"
 rm -f "$STORE"
-out="$(TZ=UTC DW_CD_STORE="$STORE" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+out="$(TZ=UTC DW_CD_STORE="$STORE" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 rm -f "$STORE"
 want="$(cat <<'EXP'

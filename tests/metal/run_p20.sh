@@ -13,12 +13,12 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
-cargo build --release -q 2>/dev/null
+( cd crates/rt && cargo build --release -q 2>/dev/null )
 # Default to the lavapipe ICD when the environment does not provide one.
 if [ -z "${VK_ICD_FILENAMES:-}" ] && [ -f /usr/share/vulkan/icd.d/lvp_icd.json ]; then
   export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json
 fi
-out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" timeout 30 ./target/release/darwulator-rt "$HERE/p20.swift.macho" 2>/dev/null)"
+out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" timeout 30 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/p20.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 if [ "${DW_P20_NO_VK:-0}" = "1" ]; then
 want="$(cat <<'EXP'

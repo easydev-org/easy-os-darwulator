@@ -9,12 +9,12 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
-cargo build --release -q 2>/dev/null
+( cd crates/rt && cargo build --release -q 2>/dev/null )
 export TZ=UTC
 export DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs}"
 export DW_FB_PATH="${DW_FB_PATH:-${TMPDIR:-/tmp}/dw_p24_fb.bin}" DW_FB_W=200 DW_FB_H=140
 
-out="$(timeout 60 ./target/release/darwulator-rt "$HERE/perf.swift.macho" 2>/dev/null)"
+out="$(timeout 60 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/perf.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 
 # 1) render/layout/raster budgets
@@ -44,12 +44,12 @@ printf '%s\n' "$out" | grep -q "perf_fb=200x140 dirtySwapBytes=6400 fullBytes=11
 printf '%s\n' "$out" | grep -q "P24_PERF_DONE" || { echo "PHASE24_PERF_FAIL"; exit 1; }
 
 # 3) robustness: ObjC live count, zombie detection, assertion diagnostics
-rob="$(timeout 20 ./target/release/darwulator-rt "$HERE/robust.macho" 2>/dev/null || true)"
+rob="$(timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/robust.macho" 2>/dev/null || true)"
 printf '%s\n' "$rob"
 [ "$rob" = "leak=before=0 alloc=2 after1=1 after2=0" ] || { echo "PHASE24_LEAK_HOOK_FAIL"; exit 1; }
-zout="$(P24_MODE=zombie DW_OBJC_ZOMBIE=1 timeout 20 ./target/release/darwulator-rt "$HERE/robust.macho" 2>&1 || true)"
+zout="$(P24_MODE=zombie DW_OBJC_ZOMBIE=1 timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/robust.macho" 2>&1 || true)"
 printf '%s\n' "$zout" | grep -q "message sent to deallocated object (zombie): tag" || { echo "PHASE24_ZOMBIE_FAIL"; exit 1; }
-aout="$(timeout 20 ./target/release/darwulator-rt "$HERE/assert.swift.macho" 2>&1 || true)"
+aout="$(timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/assert.swift.macho" 2>&1 || true)"
 printf '%s\n' "$aout" | grep -q "Fatal error: Index out of range" || { echo "PHASE24_ASSERT_FAIL"; exit 1; }
 printf '%s\n' "$aout" | grep -q "in file Swift/ContiguousArrayBuffer.swift:" || { echo "PHASE24_ASSERT_FILE_FAIL"; exit 1; }
 echo "PHASE24_PERF_ROBUST_PASS"

@@ -6,7 +6,7 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
-out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
 listener=accepted=1 connected=true name=com.example.dw.xpc pid=1
@@ -24,11 +24,11 @@ if [ "$out" = "$want" ]; then echo "MODERN_XPC_PASS"; else echo "MODERN_XPC_FAIL
 export DW_XPC_NAME="modern.xpc.$$.sock"
 rm -f "${TMPDIR:-/tmp}/dw-xpc-$DW_XPC_NAME.sock"
 srv_log="${TMPDIR:-/tmp}/dw-xpc-srv-$$.log"
-( TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 10 ./target/release/darwulator-rt "$HERE/sock_server.macho" > "$srv_log" 2>/dev/null ) &
+( TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 10 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/sock_server.macho" > "$srv_log" 2>/dev/null ) &
 srv_pid=$!
 # wait until the server has created its socket file (up to 3s)
 i=0; while [ ! -S "${TMPDIR:-/tmp}/dw-xpc-$DW_XPC_NAME.sock" ] && [ "$i" -lt 30 ]; do sleep 0.1; i=$((i+1)); done
-out_sock="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 10 ./target/release/darwulator-rt "$HERE/sock_client.macho" 2>/dev/null)"
+out_sock="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 10 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/sock_client.macho" 2>/dev/null)"
 wait "$srv_pid" 2>/dev/null || true
 out_sock="$(printf '%s\n%s' "$out_sock" "$(cat "$srv_log")")"
 printf '%s\n' "$out_sock"

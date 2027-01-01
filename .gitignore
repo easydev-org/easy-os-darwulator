@@ -12,3 +12,7 @@ tests/swiftui_vm/build/
 # easyos no_std ring-3 server (darwinserver) build artifacts
 crates/darwinserver-easyos/target/
 crates/darwinserver-easyos/Cargo.lock
+
+# unixulator-layout: root workspace target + dev runtime workspace artifacts
+crates/rt/target/
+crates/rt/Cargo.lock

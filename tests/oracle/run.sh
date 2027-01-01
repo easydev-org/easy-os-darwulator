@@ -13,12 +13,12 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
-cargo build --release -q 2>/dev/null
+( cd crates/rt && cargo build --release -q 2>/dev/null )
 pass=0; fail=0
 report() { printf '%-28s %s\n' "$1" "$2"; case "$2" in *_PASS) pass=$((pass+1));; *) fail=$((fail+1));; esac; }
 
 # ---- 1. oracle stdout vs golden ----
-out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs}" timeout 30 ./target/release/darwulator-rt "$HERE/app.swift.macho" 2>/dev/null)"
+out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs}" timeout 30 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/app.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 if [ "${DW_ORACLE_REGEN:-0}" = "1" ] || [ ! -f "$HERE/golden.txt" ]; then
   printf '%s\n' "$out" > "$HERE/golden.txt"
@@ -29,7 +29,7 @@ if [ "$out" = "$(cat "$HERE/golden.txt")" ]; then report "oracle/output" "PHASE2
 fi
 
 # ---- 2. screenshot tolerance ----
-shot_out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs}" timeout 30 ./target/release/darwulator-rt "$HERE/../ui/shot.swift.macho" 2>/dev/null || true)"
+shot_out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs}" timeout 30 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/../ui/shot.swift.macho" 2>/dev/null || true)"
 cp "${TMPDIR:-/tmp}/shot.rgba" "$HERE/shot.rgba" 2>/dev/null || true
 if [ "${DW_ORACLE_REGEN:-0}" = "1" ] || [ ! -f "$HERE/golden_shot.rgba" ]; then
   cp "$HERE/shot.rgba" "$HERE/golden_shot.rgba"

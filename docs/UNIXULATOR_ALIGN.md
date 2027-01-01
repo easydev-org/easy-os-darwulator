@@ -176,3 +176,82 @@ easyos ring-3 上，而是跑在 guest 的 ring-3 里，通过 syscall 陷入 da
   QEMU”迁移；可先在 QEMU 内跑一个 `darwinserver` 内建的 `selftest` 子命令，
   再逐个跑 Mach-O 探针（复用现有 `tests/modern/*/probe.macho`，通过 rootfs
   放进 guest）。
+
+---
+
+## 6. 已落地的 unixulator 布局（2026-01-01，commit 见 git log）
+
+根目录现在与 `unixulator` 同形：
+
+```
+Cargo.toml            package darwinserver（[[bin]] darwinserver）+ [workspace]
+                      members = crates/{abi-layout,hostsys,dw-unix,darwin-lator}
+.cargo/config.toml    x86_64-unknown-none，-nostdlib -static -no-pie
+                      --image-base=0x8000000000（与 unixulator 完全一致）
+src/main.rs           #![no_std] #![no_main] easyrt::easy_entry!(main)，
+                      easy_svc::startup::cap_slot + session::serve（IF_DARWIN
+                      控制端点 OP_PING/OP_INFO/OP_STOP），easy_alloc
+src/service.rs        ServiceDecl + embed_service!（name "darwinserver"）
+service.ncl           Nickel manifest（own_ep/own_reply/IF_FS_OPEN/untyped
+                      29/28/IF_DISPLAY_MGR/IF_INPUT/IF_NET_REQ/IF_MEMMGR）
+crates/abi-layout     dw-abi-layout：Darwin x86_64 syscall 号/errno/open/mmap
+                      flags/struct stat64 偏移（纯数据，no_std）
+crates/hostsys        dw-hostsys：easyos 后端（easyrt console/clock；FsSession/
+                      timerd/netd/displayd 接入点），no_std，host_gate 唯一豁免
+crates/dw-unix        FdTable（easy_abirt::HandleTable 上的 Unix fd 规则）、
+                      SignalState（pending/handler）、path::normalize/join
+crates/darwin-lator   Darwin Personality over easy_abirt + dw-unix（镜像
+                      unixulator 的 freebsd-lator）+ bin darwinserver-selftest
+                      （service.rs + easy_svc::session::serve）
+crates/rt             宿主 dev 运行时（base-linux，独立 [workspace]，
+                      .cargo/config.toml = x86_64-unknown-linux-gnu）
+crates/hostsys-host   原 darwulator-hostsys（LinuxHostSys，dev 用）
+crates/{loader,dyld,libsystem,objc,corefoundation,darwinserver}
+                      原 host 侧 crate，各自独立 [workspace]（逐步 no_std 化）
+```
+
+**构建**
+
+```sh
+# ring-3 server（easyos no_std）—— 与 unixulator 相同：在仓库根 cargo build
+export PATH=/home/easy-os-kernel/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/bin:$PATH
+cargo build --release                 # -> target/x86_64-unknown-none/release/darwinserver
+                                      #    + darwinserver-selftest
+# 宿主 dev 运行时（仅开发/调试；不是验收路径）
+( cd crates/rt && cargo build --release )
+#   -> crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt
+```
+
+**QEMU 门禁**：`tests/easyos_qemu/run_qemu_darwin.sh`（已接入
+`tests/run_all.sh` 末尾，输出 `PHASE_QEMU_DARWINSERVER_PASS`）：
+`cargo build --release` → `easy-manifests` 生成 `EASYSVM2` 磁盘（服务 =
+`darwinserver` + `darwinserver-selftest`）→ QEMU/KVM microvm 启动
+`easy-os-kernel/build/kernel.elf` + coreland `init` → 串口日志断言
+`DARWINSERVER_EASYOS_OK` 与 `DARWIN_LATOR_OK`。
+
+**实测串口**：
+```
+[init] spawned darwinserver
+[init] spawned darwinserver-selftest
+[darwinserver-selftest] easy-abirt + dw-unix selftest ok
+DARWIN_LATOR_OK
+[darwinserver] easyos ring-3 Darwin ABI server up
+[darwinserver] caps=2 ep=16 reply=17
+DARWINSERVER_EASYOS_OK
+```
+
+**host gate**：`tools/host_gate.py` 只扫描 ring-3 server 的 `src/` 与
+`crates/{abi-layout,dw-unix,darwin-lator}`（`crates/hostsys` 豁免），当前
+计数全 0（`HOST_GATE_PASS extern_c=0 std_fs=0 ...`）；`tests/abi/host_gate.py`
+是同一门禁的 unixulator 版（同一基线文件）。
+
+**测试脚本改动**：所有 `tests/**` 的 host dev 运行器路径从
+`./target/release/darwulator-rt` 改为
+`./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt`，构建
+改为 `( cd crates/rt && cargo build --release -q )`（root workspace 现在只
+编 no_std 服务器）。
+
+**下一步（未完成）**：把 `crates/{loader,dyld,libsystem,objc,corefoundation}`
+去 `std` 并接入 `src/main.rs` 的 Darwin personality（Mach-O 加载 →
+`easy_abirt::mem`/`GuestBackend`）；`crates/darwinserver`（旧 host 版）删除；
+所有 `tests/modern/*` 的 host 运行改为 QEMU 内运行。

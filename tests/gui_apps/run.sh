@@ -14,7 +14,7 @@ set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
-RT=./target/release/darwulator-rt
+RT=./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt
 DIR="${1:-${DW_GUI_APPS_DIR:-${TMPDIR:-/tmp}/gui_apps}}"
 if [ ! -d "$DIR" ]; then
   echo "gui_apps: no app directory at $DIR (unpack .app bundles there, e.g. Rectangle.app)"

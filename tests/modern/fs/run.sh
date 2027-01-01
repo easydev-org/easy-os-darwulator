@@ -8,7 +8,7 @@ ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
 TRASH_DIR="$ROOT/tmp/dw-modern-fs-trash"
 rm -rf "$TRASH_DIR"
-out="$(TZ=UTC DW_TRASH_DIR="$TRASH_DIR" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+out="$(TZ=UTC DW_TRASH_DIR="$TRASH_DIR" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
 write=mkdir=1 w=1 back=hello modern fs len=15
@@ -25,7 +25,7 @@ if [ "$out" = "$want" ]; then echo "MODERN_FS_PASS"; else echo "MODERN_FS_FAIL";
 # P3.4: FSEvents inotify backend (create/modify/rename/remove + ItemIsFile).
 FSE_DIR="$ROOT/tmp/dw-modern-fs-fse"
 rm -rf "$FSE_DIR"; mkdir -p "$FSE_DIR"
-out2="$(TZ=UTC DW_FSE_DIR="$FSE_DIR" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/fsevents.macho" 2>/dev/null)"
+out2="$(TZ=UTC DW_FSE_DIR="$FSE_DIR" DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/fsevents.macho" 2>/dev/null)"
 printf '%s\n' "$out2"
 want2="$(cat <<'EXP'
 create=1 start=1
@@ -36,7 +36,7 @@ EXP
 if [ "$out2" = "$want2" ]; then echo "MODERN_FSEVENTS_PASS"; else echo "MODERN_FSEVENTS_FAIL"; diff <(printf '%s\n' "$want2") <(printf '%s\n' "$out2") || true; exit 1; fi
 
 # P3.4: NSFileCoordinator / NSFilePresenter / NSFileAccessIntent.
-out3="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/coord.macho" 2>/dev/null)"
+out3="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/coord.macho" 2>/dev/null)"
 printf '%s\n' "$out3"
 want3="$(cat <<'EXP'
 coord=registered=true same=true n=1

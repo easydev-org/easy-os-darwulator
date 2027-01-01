@@ -5,7 +5,7 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
-out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
 keychain=add=0
@@ -25,7 +25,7 @@ EXP
 if [ "$out" = "$want" ]; then echo "MODERN_CRYPTO_PASS"; else echo "MODERN_CRYPTO_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi
 
 # ---- P3.3 CryptoKit shim (SHA/HMAC/AES-GCM/P256/PEM) ----
-out_ck="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/cryptokit.macho" 2>/dev/null)"
+out_ck="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/cryptokit.macho" 2>/dev/null)"
 printf '%s\n' "$out_ck"
 want_ck="$(cat <<'EXP'
 ck=hash=ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad sha512=ddaf35a193617aba md5=900150983cd24fb0d6963f7d28e17f72
@@ -39,8 +39,8 @@ if [ "$out_ck" = "$want_ck" ]; then echo "MODERN_CRYPTOKIT_PASS"; else echo "MOD
 
 # ---- P3.3 Keychain persistence in the user dir (cross-process) ----
 KC_DIR="$HOME/Library/Application Support"
-out_kc="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/keychain2.macho" 2>/dev/null)"
+out_kc="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/keychain2.macho" 2>/dev/null)"
 printf '%s\n' "$out_kc"
-out_kc2="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/keychain2.macho" --read 2>/dev/null)"
+out_kc2="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/keychain2.macho" --read 2>/dev/null)"
 printf '%s\n' "$out_kc2"
 if [ -f "$KC_DIR/darwulator-keychain" ] && [ "$out_kc" = "$(printf 'kc2=add=0\nkc2=all=0 count=1 secret=persisted')" ] && [ "$out_kc2" = "kc2read=0 secret=persisted" ]; then echo "MODERN_KEYCHAIN_PASS"; else echo "MODERN_KEYCHAIN_FAIL"; exit 1; fi

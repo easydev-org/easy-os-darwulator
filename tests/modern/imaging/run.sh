@@ -7,7 +7,7 @@ HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../../.." && pwd)"
 cd "$ROOT"
 export DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}"
-out="$(TZ=UTC timeout 20 ./target/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
+out="$(TZ=UTC timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/probe.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
 ctx=w=8 h=6 bytes=192 left=255,0,0,255 right=0,0,255,255
@@ -24,7 +24,7 @@ IMAGING_PROBE_DONE
 EXP
 )"
 if [ "$out" = "$want" ]; then echo "MODERN_IMAGING_PASS"; else echo "MODERN_IMAGING_FAIL"; diff <(printf '%s\n' "$want") <(printf '%s\n' "$out") || true; exit 1; fi
-out2="$(TZ=UTC timeout 20 ./target/release/darwulator-rt "$HERE/imageio.macho" 2>/dev/null)"
+out2="$(TZ=UTC timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/imageio.macho" 2>/dev/null)"
 printf '%s\n' "$out2"
 # libjpeg's encoder output size varies a few bytes run-to-run (internal
 # non-determinism); normalise the JPEG byte count before comparing.

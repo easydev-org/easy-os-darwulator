@@ -64,7 +64,7 @@ if [ "${DW_VM_LIVE:-0}" != "1" ]; then
     "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
       -o "$OUT/vmprobe_host" "$OUT/vmprobe_host.o" $LNK2 $LLIB2 \
       -L "$SDK/usr/lib" -L "$RES/macosx" -lSystem -lswiftCore
-    got="$(TZ=UTC DARWULATOR_LIBDIRS="$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs" timeout 60 "$ROOT/target/release/darwulator-rt" "$OUT/vmprobe_host" 2>/dev/null | grep -E '^(oracle|VM_PROBE)' || true)"
+    got="$(TZ=UTC DARWULATOR_LIBDIRS="$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs" timeout 60 "$ROOT/crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt" "$OUT/vmprobe_host" 2>/dev/null | grep -E '^(oracle|VM_PROBE)' || true)"
     echo "vm golden: $want"
     echo "vm ours  : $got"
     if [ "$got" = "$want" ]; then

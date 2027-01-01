@@ -63,7 +63,7 @@ build_c "$HERE/clients/network_media.c" "$HERE/network_media.macho" -framework N
 
 LIBDIRS="$HERE:$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/cxx"
 run() {
-  DARWULATOR_LIBDIRS="$LIBDIRS" timeout 30 ./target/release/darwulator-rt "$1" 2>/dev/null
+  DARWULATOR_LIBDIRS="$LIBDIRS" timeout 30 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$1" 2>/dev/null
 }
 expect() {  # name output pattern
   printf '%s\n' "$2" | grep -q "$3" || { echo "$1: $2"; exit 1; }

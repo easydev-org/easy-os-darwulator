@@ -13,8 +13,8 @@ set -eu
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
 cd "$ROOT"
-cargo build --release -q 2>/dev/null
-out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" timeout 20 ./target/release/darwulator-rt "$HERE/p21.swift.macho" 2>/dev/null)"
+( cd crates/rt && cargo build --release -q 2>/dev/null )
+out="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$HERE/../swiftlibs:$HERE/../foundation:$HERE/libs}" timeout 20 ./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt "$HERE/p21.swift.macho" 2>/dev/null)"
 printf '%s\n' "$out"
 want="$(cat <<'EXP'
 bundle=bid=com.example.demo name=DemoApp ver=2.1 res=/tmp/dw_p21_Demo.app/Contents/Resources/hello.txt exe=/tmp/dw_p21_Demo.app/Contents/MacOS/Demo
