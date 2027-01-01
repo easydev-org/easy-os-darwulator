@@ -2674,3 +2674,35 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_CRYPTOKIT_PASS` / `MODERN_KEYCHAIN_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.4 NSFileCoordinator / NSFilePresenter / NSFileAccessIntent
+
+- `swift/Foundation/FoundationFileCoord.swift`（新，已加入
+  `swift/Foundation/build.sh` 的 Foundation 源文件列表）：
+  - 进程级 `_dwFilePresenters` 列表 + `_dwCoordBusy: Set<String>`（per-URL
+    busy 集，重入同一 URL 返回 `NSError(domain:"NSCocoaErrorDomain", code:2572)`）。
+  - `_dwCoordPresentersFor(url)`：按 `presentedItemURL` 精确或目录前缀匹配
+    （目录 presenter 覆盖其下文件）。
+  - `_dwCoordRelinquish(p, reader:)`：先查 `dw_coord_set_hooks` 注册的 C hook，
+    再 `respondsToSelector:` ObjC selector，最后 Swift 协议默认实现。
+  - `NSFileCoordinator.addFilePresenter/removeFilePresenter/filePresenters`、
+    `coordinate(readingItemAt:options:error:byAccessor:)`、
+    `coordinate(writingItemAt:…)`、读写双项 / 写写双项、
+    `coordinate(with:queue:byAccessor:)`、`prepare(forReadingItemsAt:…)`、
+    `item(at:didMoveTo:)` / `willMoveTo:`、`didChangeUbiquityAttributes:`、
+    `purposeIdentifier`。
+  - `NSFileAccessIntent.readingIntent/writingIntent/url`（side table）；
+    `ReadingOptions`/`WritingOptions` 改为真实 OptionSet（`var rawValue`，
+    `union/intersection/insert/remove/contains/isEmpty` 不再 fatalError），
+    `forUploading=1`、`forReplacing=16`。
+  - **关键坑**：这个 runtime 上跨模块 Swift protocol existential（probe 里
+    实现 `NSFilePresenter` 的类，被 Foundation 模块调用）会落到协议的**默认
+    实现**而不是具体类的方法（`relinquishPresentedItem` 计数一直 0）。绕法：
+    `dw_coord_set_hooks(presenter, reader, writer, moved, changed)` 注册 C
+    函数指针（`@convention(c) (UnsafeMutableRawPointer?, UnsafeMutableRawPointer?)`），
+    coordinator 优先调用 hook；`moved` hook 的第二个参数是新路径的 C 字符串。
+  - 另：`@objc` 不能修饰带 `@Sendable` 闭包参数的方法（relinquish），
+    带 `URL` 参数的 `presentedItemDidMove` 在本模块也没声明 `@objc`。
+- 门禁：`tests/modern/fs/coord.swift` + `run.sh` 的 `out3/want3` →
+  `MODERN_FILECOORD_PASS` 3 次（同时 `MODERN_FS_PASS` / `MODERN_FSEVENTS_PASS`）。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

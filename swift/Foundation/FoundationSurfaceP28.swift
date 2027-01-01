@@ -5736,45 +5736,44 @@ public extension NSExpression {
 
 public extension NSFileCoordinator {
     public struct ReadingOptions: OptionSet, Equatable {
-        public let rawValue: UInt
+        public var rawValue: UInt
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
-        public init(arrayLiteral elements: Self...) { fatalError() }
-        public func union(_ other: Self) -> Self { fatalError() }
-        public func intersection(_ other: Self) -> Self { fatalError() }
-        public func symmetricDifference(_ other: Self) -> Self { fatalError() }
-        public mutating func formUnion(_ other: Self) { fatalError() }
-        public mutating func formIntersection(_ other: Self) { fatalError() }
-        public mutating func formSymmetricDifference(_ other: Self) { fatalError() }
-        public func contains(_ member: Self) -> Bool { fatalError() }
-        public mutating func insert(_ newMember: Self) -> (inserted: Bool, memberAfterInsert: Self) { fatalError() }
-        public mutating func remove(_ member: Self) -> Self? { fatalError() }
-        public mutating func update(with newMember: Self) -> Self? { fatalError() }
-        public var isEmpty: Bool { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
+        public init(arrayLiteral elements: Self...) { var v: UInt = 0; for e in elements { v |= e.rawValue }; self.rawValue = v }
+        public func union(_ other: Self) -> Self { return Self(rawValue: rawValue | other.rawValue) }
+        public func intersection(_ other: Self) -> Self { return Self(rawValue: rawValue & other.rawValue) }
+        public func symmetricDifference(_ other: Self) -> Self { return Self(rawValue: rawValue ^ other.rawValue) }
+        public mutating func formUnion(_ other: Self) { rawValue |= other.rawValue }
+        public mutating func formIntersection(_ other: Self) { rawValue &= other.rawValue }
+        public mutating func formSymmetricDifference(_ other: Self) { rawValue ^= other.rawValue }
+        public func contains(_ member: Self) -> Bool { return (rawValue & member.rawValue) == member.rawValue }
+        public mutating func insert(_ newMember: Self) -> (inserted: Bool, memberAfterInsert: Self) { let had = contains(newMember); rawValue |= newMember.rawValue; return (!had, newMember) }
+        public mutating func remove(_ member: Self) -> Self? { let had = contains(member); rawValue &= ~member.rawValue; return had ? member : nil }
+        public mutating func update(with newMember: Self) -> Self? { let old = contains(newMember) ? newMember : nil; rawValue |= newMember.rawValue; return old }
+        public var isEmpty: Bool { return rawValue == 0 }
     }
 
     public struct WritingOptions: OptionSet, Equatable {
-        public let rawValue: UInt
+        public var rawValue: UInt
         public init(rawValue: UInt) { self.rawValue = rawValue }
         public init(_ rawValue: UInt) { self.rawValue = rawValue }
         public init() { self.rawValue = 0 }
-        public init<S: Sequence>(_ sequence: S) where S.Element == Self { fatalError() }
-        public init(arrayLiteral elements: Self...) { fatalError() }
-        public func union(_ other: Self) -> Self { fatalError() }
-        public func intersection(_ other: Self) -> Self { fatalError() }
-        public func symmetricDifference(_ other: Self) -> Self { fatalError() }
-        public mutating func formUnion(_ other: Self) { fatalError() }
-        public mutating func formIntersection(_ other: Self) { fatalError() }
-        public mutating func formSymmetricDifference(_ other: Self) { fatalError() }
-        public func contains(_ member: Self) -> Bool { fatalError() }
-        public mutating func insert(_ newMember: Self) -> (inserted: Bool, memberAfterInsert: Self) { fatalError() }
-        public mutating func remove(_ member: Self) -> Self? { fatalError() }
-        public mutating func update(with newMember: Self) -> Self? { fatalError() }
-        public var isEmpty: Bool { fatalError() }
+        public init<S: Sequence>(_ sequence: S) where S.Element == Self { var v: UInt = 0; for e in sequence { v |= e.rawValue }; self.rawValue = v }
+        public init(arrayLiteral elements: Self...) { var v: UInt = 0; for e in elements { v |= e.rawValue }; self.rawValue = v }
+        public func union(_ other: Self) -> Self { return Self(rawValue: rawValue | other.rawValue) }
+        public func intersection(_ other: Self) -> Self { return Self(rawValue: rawValue & other.rawValue) }
+        public func symmetricDifference(_ other: Self) -> Self { return Self(rawValue: rawValue ^ other.rawValue) }
+        public mutating func formUnion(_ other: Self) { rawValue |= other.rawValue }
+        public mutating func formIntersection(_ other: Self) { rawValue &= other.rawValue }
+        public mutating func formSymmetricDifference(_ other: Self) { rawValue ^= other.rawValue }
+        public func contains(_ member: Self) -> Bool { return (rawValue & member.rawValue) == member.rawValue }
+        public mutating func insert(_ newMember: Self) -> (inserted: Bool, memberAfterInsert: Self) { let had = contains(newMember); rawValue |= newMember.rawValue; return (!had, newMember) }
+        public mutating func remove(_ member: Self) -> Self? { let had = contains(member); rawValue &= ~member.rawValue; return had ? member : nil }
+        public mutating func update(with newMember: Self) -> Self? { let old = contains(newMember) ? newMember : nil; rawValue |= newMember.rawValue; return old }
+        public var isEmpty: Bool { return rawValue == 0 }
     }
-
 }
 
 public extension NSFileVersion {
@@ -13079,68 +13078,29 @@ public extension NSFastEnumerationState {
 }
 
 public extension NSFileAccessIntent {
-    public class func readingIntent(with url: URL, options: NSFileCoordinator.ReadingOptions) -> Self { fatalError() }
-    public var url: URL { get { fatalError() } }
-    public class func writingIntent(with url: URL, options: NSFileCoordinator.WritingOptions) -> Self { fatalError() }
 }
 
 public extension NSFileCoordinator {
-    public class func addFilePresenter(_ filePresenter: NSFilePresenter) { fatalError() }
-    public func coordinate(readingItemAt url: URL, options: NSFileCoordinator.ReadingOptions, error outError: NSErrorPointer, byAccessor reader: (URL) -> Void) { fatalError() }
-    public func coordinate(readingItemAt readingURL: URL, options readingOptions: NSFileCoordinator.ReadingOptions, writingItemAt writingURL: URL, options writingOptions: NSFileCoordinator.WritingOptions, error outError: NSErrorPointer, byAccessor readerWriter: (URL, URL) -> Void) { fatalError() }
-    public func coordinate(with intents: [NSFileAccessIntent], queue: OperationQueue, byAccessor accessor: @escaping @Sendable ((any Error)?) -> Void) { fatalError() }
-    public func coordinate(writingItemAt url: URL, options: NSFileCoordinator.WritingOptions, error outError: NSErrorPointer, byAccessor writer: (URL) -> Void) { fatalError() }
-    public func coordinate(writingItemAt url1: URL, options options1: NSFileCoordinator.WritingOptions, writingItemAt url2: URL, options options2: NSFileCoordinator.WritingOptions, error outError: NSErrorPointer, byAccessor writer: (URL, URL) -> Void) { fatalError() }
-    public class var filePresenters: [NSFilePresenter] { fatalError() }
-    public func item(at url: URL, didChangeUbiquityAttributes attributes: Set<URLResourceKey>) { fatalError() }
-    public func item(at oldURL: URL, didMoveTo newURL: URL) { fatalError() }
-    public func item(at oldURL: URL, willMoveTo newURL: URL) { fatalError() }
-    public func prepare(forReadingItemsAt readingURLs: [URL], options readingOptions: NSFileCoordinator.ReadingOptions, writingItemsAt writingURLs: [URL], options writingOptions: NSFileCoordinator.WritingOptions, error outError: NSErrorPointer, byAccessor batchAccessor: (@escaping @Sendable () -> Void) -> Void) { fatalError() }
-    public var purposeIdentifier: String { get { fatalError() } set { fatalError() } }
-    public class func removeFilePresenter(_ filePresenter: NSFilePresenter) { fatalError() }
 }
 
 public extension NSFileCoordinator.ReadingOptions {
-    public static var forUploading: NSFileCoordinator.ReadingOptions { fatalError() }
-    public static var immediatelyAvailableMetadataOnly: NSFileCoordinator.ReadingOptions { fatalError() }
-    public static var resolvesSymbolicLink: NSFileCoordinator.ReadingOptions { fatalError() }
-    public static var withoutChanges: NSFileCoordinator.ReadingOptions { fatalError() }
 }
 
 public extension NSFileCoordinator.WritingOptions {
-    public static var contentIndependentMetadataOnly: NSFileCoordinator.WritingOptions { fatalError() }
-    public static var forDeleting: NSFileCoordinator.WritingOptions { fatalError() }
-    public static var forMerging: NSFileCoordinator.WritingOptions { fatalError() }
-    public static var forMoving: NSFileCoordinator.WritingOptions { fatalError() }
-    public static var forReplacing: NSFileCoordinator.WritingOptions { fatalError() }
 }
 
 public extension NSFilePresenter {
     public func accommodatePresentedItemDeletion() async throws { fatalError() }
-    public func accommodatePresentedItemDeletion(completionHandler: @escaping @Sendable ((any Error)?) -> Void) { fatalError() }
     public func accommodatePresentedItemEviction() async throws { fatalError() }
-    public func accommodatePresentedItemEviction(completionHandler: @escaping @Sendable ((any Error)?) -> Void) { fatalError() }
     public func accommodatePresentedSubitemDeletion(at url: URL) async throws { fatalError() }
     public func accommodatePresentedSubitemDeletion(at url: URL, completionHandler: @escaping @Sendable ((any Error)?) -> Void) { fatalError() }
-    public var observedPresentedItemUbiquityAttributes: Set<URLResourceKey> { get { fatalError() } }
-    public func presentedItemDidChange() { fatalError() }
     public func presentedItemDidChangeUbiquityAttributes(_ attributes: Set<URLResourceKey>) { fatalError() }
     public func presentedItemDidGain(_ version: NSFileVersion) { fatalError() }
     public func presentedItemDidLose(_ version: NSFileVersion) { fatalError() }
-    public func presentedItemDidMove(to newURL: URL) { fatalError() }
     public func presentedItemDidResolveConflict(_ version: NSFileVersion) { fatalError() }
-    public var presentedItemOperationQueue: OperationQueue { get { fatalError() } }
-    public func presentedSubitem(at url: URL, didGain version: NSFileVersion) { fatalError() }
-    public func presentedSubitem(at url: URL, didLose version: NSFileVersion) { fatalError() }
-    public func presentedSubitem(at oldURL: URL, didMoveTo newURL: URL) { fatalError() }
-    public func presentedSubitem(at url: URL, didResolve version: NSFileVersion) { fatalError() }
     public func presentedSubitemDidAppear(at url: URL) { fatalError() }
     public func presentedSubitemDidChange(at url: URL) { fatalError() }
-    public var primaryPresentedItemURL: URL? { get { fatalError() } }
-    public func relinquishPresentedItem(toReader reader: @escaping @Sendable ((@Sendable () -> Void)?) -> Void) { fatalError() }
-    public func relinquishPresentedItem(toWriter writer: @escaping @Sendable ((@Sendable () -> Void)?) -> Void) { fatalError() }
     public func savePresentedItemChanges() async throws { fatalError() }
-    public func savePresentedItemChanges(completionHandler: @escaping @Sendable ((any Error)?) -> Void) { fatalError() }
 }
 
 public extension NSFileProviderService {

@@ -34,3 +34,22 @@ FSEVENTS_PROBE_DONE
 EXP
 )"
 if [ "$out2" = "$want2" ]; then echo "MODERN_FSEVENTS_PASS"; else echo "MODERN_FSEVENTS_FAIL"; diff <(printf '%s\n' "$want2") <(printf '%s\n' "$out2") || true; exit 1; fi
+
+# P3.4: NSFileCoordinator / NSFilePresenter / NSFileAccessIntent.
+out3="$(TZ=UTC DARWULATOR_LIBDIRS="${DARWULATOR_LIBDIRS:-$ROOT/tests/swiftlibs:$ROOT/tests/foundation:$ROOT/tests/ui/libs:$ROOT/tests/tier2:$ROOT/tests/cxx}" timeout 20 ./target/release/darwulator-rt "$HERE/coord.macho" 2>/dev/null)"
+printf '%s\n' "$out3"
+want3="$(cat <<'EXP'
+coord=registered=true same=true n=1
+coord=read=/tmp/dw-coord/doc.txt err=true relinqRead=1
+coord=write=/tmp/dw-coord/doc.txt err=true relinqWrite=1
+coord=busy=2572 innerRan=false outerErr=true
+coord=free=true
+coord=move=moved=1 path=/tmp/dw-coord/new.txt
+coord=dir=ran=true relinq=1
+coord=intents=/tmp/dw-coord/doc.txt /tmp/dw-coord/doc.txt batch=true n=2
+coord=opts=1,16
+coord=removed=true
+COORD_PROBE_DONE
+EXP
+)"
+if [ "$out3" = "$want3" ]; then echo "MODERN_FILECOORD_PASS"; else echo "MODERN_FILECOORD_FAIL"; diff <(printf '%s\n' "$want3") <(printf '%s\n' "$out3") || true; exit 1; fi
