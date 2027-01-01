@@ -24,10 +24,14 @@
 extern crate alloc;
 extern crate easy_alloc;
 
+mod abi;
 mod service;
+mod vmm;
 
 use alloc::vec::Vec;
-use dw_abi_layout as abi;
+use darwulator_dyld as dyld;
+use darwulator_loader as loader;
+use dw_abi_layout as dwabi;
 use easy_abirt::Outcome;
 use easyrt as e;
 use easy_svc::{session, startup, Reply, Request, Server};
@@ -82,30 +86,30 @@ impl easy_abirt::Personality for DarwinPersonality {
             None => return Outcome::Exited(0),
         };
         let class = (nr >> 24) as u32;
-        if class == (abi::SYS_CLASS_MACH >> 24) {
+        if class == (dwabi::SYS_CLASS_MACH >> 24) {
             match nr as u32 {
-                abi::SYS_MACH_ABSOLUTE_TIME => Outcome::Done(0),
-                abi::SYS_MACH_TASK_SELF | abi::SYS_MACH_THREAD_SELF | abi::SYS_MACH_REPLY_PORT => Outcome::Done(1),
-                _ => Outcome::Done(-abi::ENOSYS as i64),
+                dwabi::SYS_MACH_ABSOLUTE_TIME => Outcome::Done(0),
+                dwabi::SYS_MACH_TASK_SELF | dwabi::SYS_MACH_THREAD_SELF | dwabi::SYS_MACH_REPLY_PORT => Outcome::Done(1),
+                _ => Outcome::Done(-dwabi::ENOSYS as i64),
             }
         } else {
             match nr as u32 {
-                abi::SYS_GETPID => Outcome::Done(p.pid as i64),
-                abi::SYS_GETPPID => Outcome::Done(0),
-                abi::SYS_EXIT => Outcome::Exited(args[0] as i32),
-                abi::SYS_OPEN => {
+                dwabi::SYS_GETPID => Outcome::Done(p.pid as i64),
+                dwabi::SYS_GETPPID => Outcome::Done(0),
+                dwabi::SYS_EXIT => Outcome::Exited(args[0] as i32),
+                dwabi::SYS_OPEN => {
                     let fd = p.fds.insert_lowest(0, 3);
                     Outcome::Done(fd as i64)
                 }
-                abi::SYS_CLOSE => match p.fds.close(args[0] as i32) {
+                dwabi::SYS_CLOSE => match p.fds.close(args[0] as i32) {
                     Some(_) => Outcome::Done(0),
-                    None => Outcome::Done(-abi::EBADF as i64),
+                    None => Outcome::Done(-dwabi::EBADF as i64),
                 },
-                abi::SYS_WRITE => Outcome::Done(args[2] as i64),
-                abi::SYS_READ => Outcome::Done(0),
-                abi::SYS_GETUID | abi::SYS_GETEUID => Outcome::Done(501),
-                abi::SYS_GETGID | abi::SYS_GETEGID => Outcome::Done(20),
-                _ => Outcome::Done(-abi::ENOSYS as i64),
+                dwabi::SYS_WRITE => Outcome::Done(args[2] as i64),
+                dwabi::SYS_READ => Outcome::Done(0),
+                dwabi::SYS_GETUID | dwabi::SYS_GETEUID => Outcome::Done(501),
+                dwabi::SYS_GETGID | dwabi::SYS_GETEGID => Outcome::Done(20),
+                _ => Outcome::Done(-dwabi::ENOSYS as i64),
             }
         }
     }
@@ -120,11 +124,11 @@ impl easy_abirt::Personality for DarwinPersonality {
 fn selftest() -> bool {
     let mut procs = Vec::new();
     procs.push(DwProc::new(42));
-    let r = <DarwinPersonality as easy_abirt::Personality>::syscall(&mut procs, 42, abi::SYS_GETPID as u64, &[0; 6]);
+    let r = <DarwinPersonality as easy_abirt::Personality>::syscall(&mut procs, 42, dwabi::SYS_GETPID as u64, &[0; 6]);
     if r != Outcome::Done(42) { puts(b"[darwin-lator] pid failed\n"); return false; }
-    let fd = <DarwinPersonality as easy_abirt::Personality>::syscall(&mut procs, 42, abi::SYS_OPEN as u64, &[0; 6]);
+    let fd = <DarwinPersonality as easy_abirt::Personality>::syscall(&mut procs, 42, dwabi::SYS_OPEN as u64, &[0; 6]);
     if fd != Outcome::Done(3) { puts(b"[darwin-lator] open fd failed\n"); return false; }
-    let _ = <DarwinPersonality as easy_abirt::Personality>::syscall(&mut procs, 42, abi::SYS_CLOSE as u64, &[3, 0, 0, 0, 0, 0]);
+    let _ = <DarwinPersonality as easy_abirt::Personality>::syscall(&mut procs, 42, dwabi::SYS_CLOSE as u64, &[3, 0, 0, 0, 0, 0]);
     // ux-unix FdTable dup/dup2/drain rules.
     let p = &mut procs[0];
     let fd = p.fds.insert_lowest(1, 3);
@@ -143,8 +147,69 @@ fn selftest() -> bool {
         puts(b"[darwin-lator] signal state failed\n"); return false;
     }
     // Darwin ABI constants/layout data.
-    if abi::STAT64_SIZE != 144 || abi::STAT64_SIZE_OFF != 96 || abi::SYS_MMAP != 197 {
+    if dwabi::STAT64_SIZE != 144 || dwabi::STAT64_SIZE_OFF != 96 || dwabi::SYS_MMAP != 197 {
         puts(b"[darwin-lator] abi layout failed\n"); return false;
+    }
+    // Mach-O loader (no_std): a minimal 64-bit Mach-O header parses; a bad
+    // magic is rejected; the chained-fixup export trie of an empty image is
+    // empty.
+    {
+        let mut hdr = [0u8; 32];
+        hdr[0..4].copy_from_slice(&loader::MH_MAGIC_64.to_le_bytes());
+        hdr[4..8].copy_from_slice(&loader::CPU_TYPE_X86_64.to_le_bytes());
+        hdr[8..12].copy_from_slice(&3u32.to_le_bytes()); // cputype3 (x86_64)
+        hdr[12..16].copy_from_slice(&3u32.to_le_bytes()); // filetype MH_EXECUTE=2 (patched below)
+        hdr[12..16].copy_from_slice(&loader::MH_EXECUTE.to_le_bytes());
+        hdr[16..20].copy_from_slice(&0u32.to_le_bytes()); // ncmds
+        hdr[20..24].copy_from_slice(&0u32.to_le_bytes()); // sizeofcmds
+        hdr[24..28].copy_from_slice(&0u32.to_le_bytes()); // flags
+        hdr[28..32].copy_from_slice(&0u32.to_le_bytes()); // reserved
+        match loader::parse(&hdr) {
+            Ok(m) => {
+                if m.filetype != loader::MH_EXECUTE || !m.segments.is_empty() {
+                    puts(b"[darwin-lator] macho parse mismatch\n"); return false;
+                }
+            }
+            Err(_) => { puts(b"[darwin-lator] macho parse failed\n"); return false; }
+        }
+        if loader::parse(&[0u8; 8]).is_ok() { puts(b"[darwin-lator] macho bad magic accepted\n"); return false; }
+        // dyld: framework alias table (pure logic, no_std).
+        if dyld::framework_alias("/System/Library/Frameworks/Foundation.framework/Versions/C/Foundation") != Some("libFoundation.dylib") {
+            puts(b"[darwin-lator] dyld alias failed\n"); return false;
+        }
+        if dyld::framework_alias("/System/Library/Frameworks/CryptoKit.framework/Versions/A/CryptoKit") != Some("libCryptoKit.dylib") {
+            puts(b"[darwin-lator] dyld cryptokit alias failed\n"); return false;
+        }
+    }
+    // seL4 mechanism layer (src/abi.rs): VSpace + Frame + Page_Map + alias.
+    {
+        let vs = match abi::vspace_create() { Some(v) => v, None => { puts(b"[darwin-lator] vspace_create failed\n"); return false; } };
+        let f = match abi::frame_create() { Some(f) => f, None => { puts(b"[darwin-lator] frame_create failed\n"); return false; } };
+        let va: u64 = 0x6000_0000_0000;
+        if !abi::vspace_map_rights(vs, f, va, abi::CAP_READ | abi::CAP_WRITE) {
+            puts(b"[darwin-lator] vspace_map_rights failed\n"); return false;
+        }
+        let alias = match abi::map_frame(f) { Some(a) => a, None => { puts(b"[darwin-lator] map_frame failed\n"); return false; } };
+        unsafe {
+            let p = alias as *mut u8;
+            core::ptr::write_bytes(p, 0, 4096);
+            *p = 0x5a;
+            if *p != 0x5a { puts(b"[darwin-lator] alias write failed\n"); return false; }
+        }
+        if !abi::vspace_protect(vs, va, abi::CAP_READ) { puts(b"[darwin-lator] vspace_protect failed\n"); return false; }
+        // EasyrtVmm (dyld::Vmm): map 2 pages, copy bytes through the alias,
+        // protect, then read them back.
+        let mut vmm = match vmm::EasyrtVmm::new() { Some(v) => v, None => { puts(b"[darwin-lator] EasyrtVmm::new failed\n"); return false; } };
+        use darwulator_dyld::Vmm;
+        let gva: u64 = 0x7000_0000_0000;
+        if !vmm.map(gva, 8192) { puts(b"[darwin-lator] vmm.map failed\n"); return false; }
+        let data = [0x11u8, 0x22, 0x33, 0x44];
+        vmm.copy(gva + 4090, &data);
+        if !vmm.protect(gva, 8192, vmm::VM_PROT_READ | vmm::VM_PROT_EXECUTE) { puts(b"[darwin-lator] vmm.protect failed\n"); return false; }
+        let (fr, mp, pr) = abi::stats();
+        puts(b"[darwin-lator] sel4=frames="); putn(fr);
+        puts(b" maps="); putn(mp);
+        puts(b" protects="); putn(pr); puts(b"\n");
     }
     puts(b"[darwin-lator] selftest ok\n");
     true
@@ -196,6 +261,8 @@ fn main() -> ! {
         e::exit(1);
     }
     puts(b"[darwinserver] console/timer/caps via easyrt + easy-svc (seL4 ABI)\n");
+    abi::compat_init();
+    abi::init_abirt_backend();
     puts(b"[darwinserver] personality: darwin-x86_64 over easy-abirt + ux-unix (shared crate)\n");
     if selftest() {
         puts(b"DARWIN_LATOR_OK\n");

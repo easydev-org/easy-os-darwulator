@@ -3,8 +3,13 @@ name = "darwulator-dyld"
 version = "0.1.0"
 edition = "2021"
 
+[features]
+default = ["host-dev", "host-env"]
+host-dev = ["dep:darwulator-hostsys", "darwulator-loader/host-mem"]
+host-env = []
+
 [dependencies]
-darwulator-loader = { path = "../loader" }
-darwulator-hostsys = { path = "../hostsys-host" }
+darwulator-loader = { path = "../loader", default-features = false }
+darwulator-hostsys = { path = "../hostsys-host", optional = true }
 
 [workspace]

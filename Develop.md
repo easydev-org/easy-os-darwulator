@@ -2803,3 +2803,15 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - `tests/easyos_qemu/run_qemu_darwin.sh` 是新的 QEMU 门禁（`cargo build --release`
   + `easy-manifests` + QEMU microvm）；已接入 `tests/run_all.sh`（112 项）。
 - 测试脚本路径统一：`./crates/rt/target/x86_64-unknown-linux-gnu/release/darwulator-rt`。
+
+
+### 第二批迁移：loader / dyld no_std（2026-01-01）
+
+- `crates/loader`：`#![no_std]` + alloc；`host-mem` feature 门控宿主
+  mmap/mprotect（no_std 下禁用 `map_image`）；`thread_local!` 换成 SpinLock
+  静态表。
+- `crates/dyld`：`host-dev`/`host-env` feature 才启用 std（LinuxHost/LinuxVmm/
+  env/fs）；no_std 下用 `VmmHost::with_dirs` + `set_fs_reader`；`Path/PathBuf`
+  换成字符串工具。
+- 根 `darwinserver` 依赖二者并自检 Mach-O 解析 + framework alias（QEMU PASS）。
+- 删除旧 `crates/darwinserver`；`crates/rt` 的 host_symbols 改 BTreeMap。

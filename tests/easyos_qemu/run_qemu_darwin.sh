@@ -65,6 +65,7 @@ timeout "${QEMU_TIMEOUT:-25}" qemu-system-x86_64 \
 tr -d '\000' < "$OUT/serial.log" | grep -aE "darwinserver|DARWIN|\[init\]" | sed 's/^/[serial] /' || true
 if grep -aq "DARWINSERVER_EASYOS_OK" "$OUT/serial.log" \
    && grep -aq "DARWIN_LATOR_OK" "$OUT/serial.log" \
+   && grep -aq "sel4=frames=3 maps=3 protects=3" "$OUT/serial.log" \
    && ! grep -aq "DARWINSERVER_EASYOS_FAIL" "$OUT/serial.log" \
    && ! grep -aq "DARWIN_LATOR_FAIL" "$OUT/serial.log"; then
   echo "PHASE_QEMU_DARWINSERVER_PASS"; exit 0

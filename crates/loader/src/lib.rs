@@ -5,7 +5,19 @@
 //! apply chained-fixup rebases, bind imports through a caller-provided symbol
 //! resolver, and return the entry point address.
 
-use std::collections::HashMap;
+#![no_std]
+extern crate alloc;
+
+use alloc::collections::BTreeMap;
+use alloc::vec;
+use alloc::format;
+use alloc::string::{String, ToString};
+use alloc::vec::Vec;
+
+/// Minimal string-keyed map (replaces `std::collections::HashMap`; the loader
+/// only needs lookup/insert/iteration, so a BTreeMap keeps it no_std).
+pub type HashMap<K, V> = BTreeMap<K, V>;
+
 
 pub const MH_MAGIC_64: u32 = 0xfeed_facf;
 pub const CPU_TYPE_X86_64: u32 = 0x0100_0007;
@@ -221,15 +233,31 @@ pub fn parse(file0: &[u8]) -> Result<MachO, String> {
     Ok(MachO { filetype, segments, sections, entryoff, entry, chained_fixups, exports_trie, dyld_info, unixthread, dylibs, dylib_flags, rpaths, id_dylib, base })
 }
 
+#[cfg(feature = "host-mem")]
 #[inline] unsafe fn mmap(addr: *mut u8, len: usize, prot: i32, flags: i32, fd: i32, off: i64) -> *mut u8 {
     let r = darwulator_hostsys::host().mem_map(addr as usize, len, prot, flags, fd, off);
     if r == usize::MAX { (-1isize) as *mut u8 } else { r as *mut u8 }
 }
+#[cfg(not(feature = "host-mem"))]
+#[inline] unsafe fn mmap(_addr: *mut u8, _len: usize, _prot: i32, _flags: i32, _fd: i32, _off: i64) -> *mut u8 {
+    // no_std / easyos: the ring-3 server maps guest segments via easy_abirt
+    // (VmmHost), never through the in-process `map_image` helper.
+    (-1isize) as *mut u8
+}
+#[cfg(feature = "host-mem")]
 #[inline] unsafe fn mprotect(addr: *mut u8, len: usize, prot: i32) -> i32 {
     darwulator_hostsys::host().mem_protect(addr as usize, len, prot)
 }
+#[cfg(not(feature = "host-mem"))]
+#[inline] unsafe fn mprotect(_addr: *mut u8, _len: usize, _prot: i32) -> i32 { 0 }
+#[cfg(feature = "host-mem")]
 #[inline] unsafe fn memcpy(dst: *mut u8, src: *const u8, n: usize) -> *mut u8 {
     darwulator_hostsys::host().mem_copy(dst, src, n)
+}
+#[cfg(not(feature = "host-mem"))]
+#[inline] unsafe fn memcpy(dst: *mut u8, src: *const u8, n: usize) -> *mut u8 {
+    core::ptr::copy_nonoverlapping(src, dst, n);
+    dst
 }
 const PROT_READ: i32 = 1;
 const PROT_WRITE: i32 = 2;
@@ -469,27 +497,35 @@ fn run_rebase_opcodes(file: &[u8], m: &MachO, slide: u64, off: u64, size: u64) -
 
 /// Parse the LC_DYLD_EXPORTS_TRIE and return symbol name -> vmaddr (relative to
 /// the image base, i.e. before adding slide/base).
-thread_local! {
-    static REEXPORT_LAST: std::cell::RefCell<Vec<(String, usize, String)>> = std::cell::RefCell::new(Vec::new());
+// no_std replacement for `thread_local!` (the server is single-threaded per
+// loader call; a tiny spinlock keeps the statics sound across reentrancy).
+static REEXPORT_LOCK: SpinLock = SpinLock::new();
+static mut REEXPORT_LAST: Vec<(String, usize, String)> = Vec::new();
+static ABS_LOCK: SpinLock = SpinLock::new();
+static mut ABS_LAST: Vec<(String, u64)> = Vec::new();
+
+struct SpinLock(core::sync::atomic::AtomicBool);
+impl SpinLock {
+    const fn new() -> SpinLock { SpinLock(core::sync::atomic::AtomicBool::new(false)) }
+    fn lock(&self) { while self.0.compare_exchange(false, true, core::sync::atomic::Ordering::Acquire, core::sync::atomic::Ordering::Relaxed).is_err() { core::hint::spin_loop(); } }
+    fn unlock(&self) { self.0.store(false, core::sync::atomic::Ordering::Release); }
 }
 
 /// Re-exports discovered by the most recent `parse_exports` call:
 /// (exported name, library ordinal, imported name).
 pub fn take_reexports() -> Vec<(String, usize, String)> {
-    REEXPORT_LAST.with(|r| r.borrow().clone())
-}
-
-thread_local! {
-    /// Absolute (`N_ABS`) exported symbols discovered by the most recent
-    /// `parse_exports` call: (name, value).  These are not offsets from the
-    /// image base; the value itself is the symbol address (e.g.
-    /// `__swiftImmortalRefCount` in libswiftCore).
-    static ABS_LAST: std::cell::RefCell<Vec<(String, u64)>> = std::cell::RefCell::new(Vec::new());
+    REEXPORT_LOCK.lock();
+    let r = unsafe { REEXPORT_LAST.clone() };
+    REEXPORT_LOCK.unlock();
+    r
 }
 
 /// Absolute symbols discovered by the most recent `parse_exports` call.
 pub fn take_absolute_exports() -> Vec<(String, u64)> {
-    ABS_LAST.with(|r| r.borrow().clone())
+    ABS_LOCK.lock();
+    let r = unsafe { ABS_LAST.clone() };
+    ABS_LOCK.unlock();
+    r
 }
 
 /// Parse `LC_SYMTAB` for external absolute (`N_ABS`) symbols.
@@ -542,7 +578,9 @@ pub fn parse_exports(file0: &[u8], m: &MachO) -> Result<HashMap<String, u64>, St
     let mut out = HashMap::new();
     let mut reexports: Vec<(String, usize, String)> = Vec::new();
     let abs_syms = parse_absolute_symbols(file);
-    ABS_LAST.with(|r| *r.borrow_mut() = abs_syms);
+    ABS_LOCK.lock();
+    unsafe { ABS_LAST = abs_syms; }
+    ABS_LOCK.unlock();
     let (off, size) = match m.exports_trie {
         Some(x) => x,
         None => match m.dyld_info {
@@ -596,7 +634,9 @@ pub fn parse_exports(file0: &[u8], m: &MachO) -> Result<HashMap<String, u64>, St
             stack.push((child_off, name));
         }
     }
-    REEXPORT_LAST.with(|r| *r.borrow_mut() = reexports);
+    REEXPORT_LOCK.lock();
+    unsafe { REEXPORT_LAST = reexports; }
+    REEXPORT_LOCK.unlock();
     Ok(out)
 }
 
@@ -860,7 +900,7 @@ pub fn run_init_offsets(file: &[u8], m: &MachO, slide: u64) -> Result<usize, Str
             for i in 0..n {
                 let off = unsafe { *((sec.addr + slide + (i as u64) * 4) as *const u32) } as u64;
                 if off == 0 { continue; }
-                let f: extern "C" fn() = unsafe { std::mem::transmute((m.base + slide + off) as *const ()) };
+                let f: extern "C" fn() = unsafe { core::mem::transmute((m.base + slide + off) as *const ()) };
                 f();
                 count += 1;
             }
@@ -875,7 +915,7 @@ pub fn run_init_offsets(file: &[u8], m: &MachO, slide: u64) -> Result<usize, Str
             for i in 0..n {
                 let fp = unsafe { *((sec.addr + slide + (i as u64) * 8) as *const u64) };
                 if fp == 0 { continue; }
-                let f: extern "C" fn() = unsafe { std::mem::transmute(fp as *const ()) };
+                let f: extern "C" fn() = unsafe { core::mem::transmute(fp as *const ()) };
                 f();
                 count += 1;
             }
@@ -887,7 +927,7 @@ pub fn run_init_offsets(file: &[u8], m: &MachO, slide: u64) -> Result<usize, Str
 /// Run the image: call its entry point (LC_MAIN) and return its return value.
 pub fn run_in_process(img: &Image) -> i64 {
     let entry = img.macho.entry.expect("no entry point");
-    let f: extern "C" fn() -> i64 = unsafe { std::mem::transmute(entry as *const ()) };
+    let f: extern "C" fn() -> i64 = unsafe { core::mem::transmute(entry as *const ()) };
     f()
 }
 

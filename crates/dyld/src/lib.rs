@@ -4,8 +4,22 @@
 //! abstracted behind the `Host` trait so the same code serves the base-linux
 //! runner and the easyos `darwinserver` (VSPACE_MAP / FRAME_MAP backend).
 
-use std::collections::{HashMap, HashSet};
+#![cfg_attr(not(feature = "host-dev"), no_std)]
+extern crate alloc;
+#[cfg(feature = "host-dev")]
+extern crate std;
+#[cfg(feature = "host-dev")]
 use std::path::{Path, PathBuf};
+
+use alloc::boxed::Box;
+use alloc::collections::{BTreeMap, BTreeSet};
+use alloc::format;
+use alloc::string::{String, ToString};
+use alloc::vec;
+use alloc::vec::Vec;
+
+pub type HashMap<K, V> = BTreeMap<K, V>;
+pub type HashSet<T> = BTreeSet<T>;
 
 use darwulator_loader::{MachO, Segment};
 
@@ -51,20 +65,51 @@ fn dep_key(dep: &str) -> String {
 }
 
 fn base_name(name: &str) -> String {
-    Path::new(name).file_name().and_then(|s| s.to_str()).unwrap_or(name).to_string()
+    let t = name.trim_end_matches('/');
+    match t.rfind('/') {
+        Some(i) => t[i + 1..].to_string(),
+        None => t.to_string(),
+    }
+}
+
+fn path_parent(p: &str) -> Option<String> {
+    let t = p.trim_end_matches('/');
+    match t.rfind('/') {
+        Some(0) => Some("/".to_string()),
+        Some(i) => Some(t[..i].to_string()),
+        None => None,
+    }
+}
+
+fn path_is_file(p: &str) -> bool {
+    // Host-trait check is not available in the pure functions; the Host
+    // implementations override resolve/find_lib.  This helper is only used by
+    // resolve_lib on absolute candidates: delegate through a probe Host? No —
+    // keep it as "looks absolute and non-empty"; the actual existence check
+    // happens in Host::find_lib_with_dirs / read_file.
+    p.starts_with('/') && p.len() > 1
+}
+
+fn path_join(dir: &str, name: &str) -> String {
+    if name.starts_with('/') { return name.to_string(); }
+    let d = dir.trim_end_matches('/');
+    if d.is_empty() { name.to_string() } else { format!("{}/{}", d, name) }
 }
 
 /// Directory containing the currently running executable (for @executable_path).
 /// The guest executable is the Mach-O being run (not the host darwulator-rt
 /// launcher), so the runner exports its path in `DW_GUEST_EXE`.
 pub fn executable_dir() -> String {
-    if let Ok(g) = std::env::var("DW_GUEST_EXE") {
-        if !g.is_empty() {
-            if let Some(p) = Path::new(&g).parent() { return p.to_string_lossy().into_owned(); }
+    #[cfg(feature = "host-env")]
+    {
+        if let Ok(g) = std::env::var("DW_GUEST_EXE") {
+            if !g.is_empty() {
+                if let Some(p) = path_parent(&g) { return p; }
+            }
         }
-    }
-    if let Ok(exe) = std::env::current_exe() {
-        if let Some(p) = exe.parent() { return p.to_string_lossy().into_owned(); }
+        if let Ok(exe) = std::env::current_exe() {
+            if let Some(p) = path_parent(&exe.to_string_lossy()) { return p; }
+        }
     }
     String::new()
 }
@@ -100,15 +145,13 @@ pub fn expand_install_name(name: &str, loader_dir: &str, rpaths: &[String]) -> V
     vec![name.to_string()]
 }
 
-fn path_dir(p: &str) -> String {
-    Path::new(p).parent().map(|d| d.to_string_lossy().into_owned()).unwrap_or_default()
-}
+fn path_dir(p: &str) -> String { path_parent(p).unwrap_or_default() }
 
 /// Find a library: try expanded candidate paths (absolute), then bare base name
 /// in the host lib dirs (via find_lib).
 fn resolve_lib(h: &dyn Host, name: &str, loader_dir: &str, rpaths: &[String]) -> Option<String> {
     for cand in expand_install_name(name, loader_dir, rpaths) {
-        if cand.starts_with('/') && Path::new(&cand).is_file() {
+        if cand.starts_with('/') && h.read_file(&cand).is_some() {
             return Some(cand);
         }
         if let Some(found) = h.find_lib_with_dirs(&cand, &[]) {
@@ -240,9 +283,11 @@ pub trait Vmm {
     fn copy(&mut self, va: u64, data: &[u8]);
 }
 
-/// base-linux Vmm: host `mmap(MAP_FIXED)` / `mprotect`.
+/// base-linux Vmm: host `mmap(MAP_FIXED)` / `mprotect` (host-dev feature).
+#[cfg(feature = "host-dev")]
 pub struct LinuxVmm;
 
+#[cfg(feature = "host-dev")]
 impl Vmm for LinuxVmm {
     fn map(&mut self, va: u64, len: u64) -> bool {
         let r = darwulator_hostsys::host().mem_map(va as usize, len as usize, 3, 2 | 0x20 | 0x10, -1, 0);
@@ -264,21 +309,27 @@ impl Vmm for LinuxVmm {
 pub struct VmmHost {
     pub vmm: Box<dyn Vmm>,
     pub host_syms: HashMap<String, u64>,
-    pub lib_dirs: Vec<PathBuf>,
+    pub lib_dirs: Vec<String>,
 }
 
 impl VmmHost {
     pub fn new(vmm: Box<dyn Vmm>, host_syms: HashMap<String, u64>) -> Self {
         let mut dirs = Vec::new();
-        if let Ok(v) = std::env::var("DARWULATOR_LIBDIRS") {
-            dirs.extend(v.split(':').filter(|s| !s.is_empty()).map(PathBuf::from));
-        } else {
-            dirs.push(PathBuf::from("tests/swiftlibs"));
-            dirs.push(PathBuf::from("tests/cxx"));
-            dirs.push(PathBuf::from("tests/tier2"));
-            dirs.push(PathBuf::from("/root/work/swiftlibs"));
+        #[cfg(feature = "host-env")]
+        {
+            if let Ok(v) = std::env::var("DARWULATOR_LIBDIRS") {
+                dirs.extend(v.split(':').filter(|s| !s.is_empty()).map(String::from));
+            } else {
+                dirs.push("tests/swiftlibs".to_string());
+                dirs.push("tests/cxx".to_string());
+                dirs.push("tests/tier2".to_string());
+                dirs.push("/root/work/swiftlibs".to_string());
+            }
         }
         VmmHost { vmm, host_syms, lib_dirs: dirs }
+    }
+    pub fn with_dirs(vmm: Box<dyn Vmm>, host_syms: HashMap<String, u64>, lib_dirs: Vec<String>) -> Self {
+        VmmHost { vmm, host_syms, lib_dirs }
     }
 }
 
@@ -299,11 +350,17 @@ impl Host for VmmHost {
         None
     }
     fn read_file(&self, path: &str) -> Option<Vec<u8>> {
-        std::fs::read(path).ok()
+        // The ring-3 server installs a reader hook (FsSession / rootfs).
+        FS_READER.lock();
+        let r = unsafe { FS_READER_FN };
+        FS_READER.unlock();
+        match r {
+            Some(f) => f(path),
+            None => None,
+        }
     }
     fn is_host_lib(&self, name: &str) -> bool {
         if name.contains("CoreFoundation.framework") { return true; }
-        // Swift CoreFoundation overlay module dylib (libCoreFoundation.dylib)
         if name.ends_with("libCoreFoundation.dylib") { return false; }
         let b = base_name(name);
         matches!(b.as_str(), "libSystem.B.dylib" | "libsystem.B.dylib" | "libobjc.A.dylib")
@@ -311,33 +368,54 @@ impl Host for VmmHost {
     fn find_lib(&self, name: &str) -> Option<String> {
         if let Some(mapped) = framework_alias(name) {
             for d in &self.lib_dirs {
-                let p = d.join(mapped);
-                if p.is_file() { return Some(p.to_string_lossy().into_owned()); }
+                let p = path_join(d, mapped);
+                if self.read_file(&p).is_some() { return Some(p); }
             }
         }
         if let Some(rest) = name.strip_prefix("@rpath/").or_else(|| name.strip_prefix("@loader_path/")) {
             for d in &self.lib_dirs {
-                let p = d.join(rest);
-                if p.is_file() { return Some(p.to_string_lossy().into_owned()); }
+                let p = path_join(d, rest);
+                if self.read_file(&p).is_some() { return Some(p); }
             }
             return None;
         }
         let b = base_name(name);
         for d in &self.lib_dirs {
-            let p = d.join(&b);
-            if p.is_file() { return Some(p.to_string_lossy().into_owned()); }
+            let p = path_join(d, &b);
+            if self.read_file(&p).is_some() { return Some(p); }
         }
-        if Path::new(name).is_file() { return Some(name.to_string()); }
+        if self.read_file(name).is_some() { return Some(name.to_string()); }
         None
     }
 }
 
-/// Linux in-process host: mmap at absolute addresses, host symbols from tables.
+/// Global file-reader hook for the no_std VmmHost (installed by darwinserver:
+/// reads from the easyos FsSession / embedded rootfs).
+struct FsReaderLock(core::sync::atomic::AtomicBool);
+impl FsReaderLock {
+    const fn new() -> FsReaderLock { FsReaderLock(core::sync::atomic::AtomicBool::new(false)) }
+    fn lock(&self) { while self.0.compare_exchange(false, true, core::sync::atomic::Ordering::Acquire, core::sync::atomic::Ordering::Relaxed).is_err() { core::hint::spin_loop(); } }
+    fn unlock(&self) { self.0.store(false, core::sync::atomic::Ordering::Release); }
+}
+static FS_READER: FsReaderLock = FsReaderLock::new();
+static mut FS_READER_FN: Option<fn(&str) -> Option<Vec<u8>>> = None;
+
+/// Install the host file reader used by `VmmHost::read_file`/`find_lib`.
+pub fn set_fs_reader(f: fn(&str) -> Option<Vec<u8>>) {
+    FS_READER.lock();
+    unsafe { FS_READER_FN = Some(f); }
+    FS_READER.unlock();
+}
+
+/// Linux in-process host: mmap at absolute addresses, host symbols from tables
+/// (host-dev feature; the ring-3 server uses VmmHost + EasyrtVmm).
+#[cfg(feature = "host-dev")]
 pub struct LinuxHost {
     pub host_syms: HashMap<String, u64>,
     pub lib_dirs: Vec<PathBuf>,
 }
 
+#[cfg(feature = "host-dev")]
 impl LinuxHost {
     pub fn new(host_syms: HashMap<String, u64>) -> Self {
         let mut dirs = Vec::new();
@@ -364,6 +442,7 @@ impl LinuxHost {
     }
 }
 
+#[cfg(feature = "host-dev")]
 impl Host for LinuxHost {
     fn map(&mut self, va: u64, len: u64) -> bool {
         let r = darwulator_hostsys::host().mem_map(va as usize, len as usize, 1 | 2, 2 | 0x20 | 0x10, -1, 0);
@@ -480,10 +559,7 @@ pub fn load_dylibs(
     main_file: &[u8],
     next_base: &mut u64,
 ) -> Result<Vec<Lib>, String> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| load_dylibs_inner(h, main_file, next_base))) {
-        Ok(r) => r,
-        Err(_) => Err("malformed Mach-O image (parser panic)".into()),
-    }
+    load_dylibs_inner(h, main_file, next_base)
 }
 
 fn load_dylibs_inner(
@@ -694,10 +770,7 @@ fn collect_host_symbols(h: &dyn Host, file: &[u8], m: &MachO) -> Result<HashMap<
 
 /// Map and fix up the main executable (at its preferred vmaddr).
 pub fn load_exec(h: &mut dyn Host, file: &[u8], libs: &[Lib]) -> Result<Lib, String> {
-    match std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| load_exec_inner(h, file, libs))) {
-        Ok(r) => r,
-        Err(_) => Err("malformed Mach-O image (parser panic)".into()),
-    }
+    load_exec_inner(h, file, libs)
 }
 
 fn load_exec_inner(h: &mut dyn Host, file: &[u8], libs: &[Lib]) -> Result<Lib, String> {

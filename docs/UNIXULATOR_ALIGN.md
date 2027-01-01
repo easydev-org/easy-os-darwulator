@@ -258,3 +258,24 @@ DARWINSERVER_EASYOS_OK
 去 `std` 并接入 `src/main.rs` 的 Darwin personality（Mach-O 加载 →
 `easy_abirt::mem`/`GuestBackend`）；`crates/darwinserver`（旧 host 版）删除；
 所有 `tests/modern/*` 的 host 运行改为 QEMU 内运行。
+
+## 7. 第二批：loader / dyld no_std 化并接入根 darwinserver（2026-01-01）
+
+- `crates/loader`：`#![no_std]` + `extern crate alloc`；`HashMap`→`BTreeMap`
+  别名、`RefCell`→`core::cell`、`thread_local!`→`SpinLock` 保护的静态表；
+  宿主 `mmap/mprotect/memcpy` 收进 `host-mem` feature（默认开，供 host-dev），
+  no_std 构建用 `--no-default-features`，此时 `map_image` 返回失败（guest
+  映射由 `dyld::VmmHost + EasyrtVmm` 负责）。
+- `crates/dyld`：`#![cfg_attr(not(feature="host-dev"), no_std)]`；`Path/PathBuf`
+  换成字符串工具（`base_name`/`path_parent`/`path_join`）；`std::env` 收进
+  `host-env`；`LinuxHost`/`LinuxVmm` 收进 `host-dev`；`catch_unwind` 去掉；
+  `VmmHost` 增加 `with_dirs` 与全局 `set_fs_reader(fn(&str)->Option<Vec<u8>>)`
+  hook（服务器从 FsSession/rootfs 读 dylib）。
+- 根 `Cargo.toml` 直接依赖 `darwulator-loader`（`default-features=false`）与
+  `darwulator-dyld`（`default-features=false`）；`src/main.rs` 的启动自检
+  现在也解析一个最小 Mach-O 头（`loader::parse`、坏 magic 被拒）并验证
+  `dyld::framework_alias`（Foundation / CryptoKit）。
+- 旧 host 版 `crates/darwinserver` 删除（`vmm.rs`/`fsproto.rs` 的 easyrt
+  Vmm 将在后续并入根 `src/`）。
+- host dev 兼容：`crates/rt`、`crates/darwinserver` 的 `host_symbols` 改用
+  `BTreeMap`（与 dyld 的 `HashMap` 别名一致）。

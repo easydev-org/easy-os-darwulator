@@ -6,6 +6,8 @@ version = 4
 name = "darwinserver"
 version = "0.1.0"
 dependencies = [
+ "darwulator-dyld",
+ "darwulator-loader",
  "dw-abi-layout",
  "dw-hostsys",
  "easy-abirt",
@@ -14,6 +16,17 @@ dependencies = [
  "easyrt",
  "ux-unix",
 ]
+
+[[package]]
+name = "darwulator-dyld"
+version = "0.1.0"
+dependencies = [
+ "darwulator-loader",
+]
+
+[[package]]
+name = "darwulator-loader"
+version = "0.1.0"
 
 [[package]]
 name = "dw-abi-layout"

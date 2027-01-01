@@ -16,3 +16,10 @@ crates/darwinserver-easyos/Cargo.lock
 # unixulator-layout: root workspace target + dev runtime workspace artifacts
 crates/rt/target/
 crates/rt/Cargo.lock
+
+# standalone no_std sub-workspace build artifacts (loader/dyld)
+crates/loader/target/
+crates/loader/Cargo.lock
+crates/dyld/target/
+crates/dyld/Cargo.lock
+crates/loader/.cargo/

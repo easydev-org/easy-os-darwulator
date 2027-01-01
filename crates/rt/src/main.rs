@@ -3,13 +3,13 @@
 //! runtime. The easyos backend will reuse the same dyld crate with an
 //! easyrt-backed `dyld::Host` inside the ring-3 `darwinserver`.
 
-use std::collections::HashMap;
+use std::collections::BTreeMap;
 use core::ffi::c_void;
 
-fn host_symbols() -> HashMap<String, u64> {
+fn host_symbols() -> BTreeMap<String, u64> {
     darwulator_objc::objc_init();
     darwulator_corefoundation::init();
-    let mut syms: HashMap<String, u64> = HashMap::new();
+    let mut syms: BTreeMap<String, u64> = BTreeMap::new();
     for (name, addr) in darwulator_libsystem::symbol_table() {
         syms.insert(name.to_string(), addr as u64);
     }

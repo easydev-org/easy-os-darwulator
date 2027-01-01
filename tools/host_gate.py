@@ -53,7 +53,7 @@ def scan():
             # development workspace, not part of the ring-3 server.
             if rel.startswith("crates/hostsys/") or rel.startswith("crates/hostsys-host/"):
                 continue
-            if rel.split("/")[1] in ("rt", "loader", "dyld", "libsystem", "objc", "corefoundation", "darwinserver"):
+            if rel.split("/")[1] in ("rt", "loader", "dyld", "libsystem", "objc", "corefoundation"):
                 continue
             # (dw-unix/darwin-lator removed: ux-unix is reused from unixulator)
             src = strip_comments(open(path, errors="replace").read())
