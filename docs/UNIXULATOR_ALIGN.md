@@ -311,3 +311,37 @@ DARWINSERVER_EASYOS_OK
   DARWINSERVER_EASYOS_OK
   PHASE_QEMU_DARWINSERVER_PASS
   ```
+
+## 9. 第四批：QEMU 内完整加载并执行 C 探针（2026-01-01）
+
+- `src/hostsyms.rs`（新）：darwinserver 的 host 符号表（guest 导入解析目标）。
+  `printf` 用真实的 SysV varargs trampoline（`global_asm!` 把 rdi..r9 溢写到
+  `[u64; 5]` 再调 `dw_host_printf_impl` 格式化到 `easyrt::console_write`）；
+  另有 `memset`/`memcpy`/`strlen`/`getenv`（读 startup page env）、
+  `__stack_chk_fail`/`__stack_chk_guard`、`dyld_stub_binder`、`dw_xpc_call`
+  （QEMU 内暂返回 -1，AF_UNIX 尚未接 netd）。符号表类型为
+  `darwulator_dyld::HashMap<String, u64>`（hashbrown）。
+- `src/vmm.rs`：`EasyrtVmm::new_self()` 把 guest 段映射进 `SELF_VSPACE`
+  （in-process 加载，dyld 的 fixup 写直接落到 guest VA；与 unixulator 的
+  Vmm 一致），`new()` 保留为独立 guest VSpace 的路径。
+- `src/main.rs`：`set_fs_reader(fs_reader)` 把 FsSession 客户端挂给 dyld；
+  `VmmHost::with_dirs(vm, hostsyms::build(), ["/usr/lib", "/usr/lib/swift"])`
+  → `load_dylibs` → `load_exec` → 直接调用 guest entry
+  `main(1, null, null)`；`dw_xpc_call` 返回 -1 使探针跑到 `exit(0)`。
+- `run_qemu_darwin.sh`：guest Mach-O 改为 `tests/modern/xpc/sock_client.macho`
+  （12.8 KiB，仅依赖 libSystem 符号）；新增断言 `SOCK_CLIENT_DONE`、
+  `guest_rc=0`。
+- 实测串口：
+  ```
+  [darwin-lator] macho=fsession_ok=1 size=12880
+  [darwin-lator] macho=parsed=1 segs=4 type=2
+  [darwin-lator] macho=dylibs=ok libs=0
+  [darwin-lator] macho=mapped=1 libs=0 entry=4294968464
+  client=call=4294967295 reply=
+  SOCK_CLIENT_DONE
+  [darwin-lator] guest_rc=0
+  [darwin-lator] sel4=frames=7 maps=7 protects=7
+  DARWIN_LATOR_OK
+  DARWINSERVER_EASYOS_OK
+  PHASE_QEMU_DARWINSERVER_PASS
+  ```

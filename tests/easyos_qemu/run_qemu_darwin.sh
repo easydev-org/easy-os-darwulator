@@ -57,8 +57,8 @@ for b in init platformd stored imagefsd memd; do cp "$CORE_REL/$b" "$OUT/elfs/$b
 echo "[qemu] darwinserver: $(stat -c%s "$DS") bytes"
 
 # ---- guest Mach-O for /dw/guest.macho ----
-GUEST="${DW_GUEST_MACHO:-$ROOT/tests/modern/window/probe.macho}"
-[ -f "$GUEST" ] || GUEST="$ROOT/tests/foundation/app.swift.macho"
+GUEST="${DW_GUEST_MACHO:-$ROOT/tests/modern/xpc/sock_client.macho}"
+[ -f "$GUEST" ] || GUEST="$ROOT/tests/modern/window/probe.macho"
 if [ ! -f "$GUEST" ]; then
   GUEST="$OUT/guest.macho"
   python3 - "$GUEST" <<'PYEOF'
@@ -113,8 +113,10 @@ if grep -aq "DARWINSERVER_EASYOS_OK" "$OUT/serial.log" \
    && grep -aq "DARWIN_LATOR_OK" "$OUT/serial.log" \
    && grep -aq "macho=fsession_ok=1" "$OUT/serial.log" \
    && grep -aq "macho=parsed=1 segs=" "$OUT/serial.log" \
-   && grep -aq "macho=mapped=1" "$OUT/serial.log" \
+   && grep -aq "macho=mapped=1 libs=" "$OUT/serial.log" \
    && grep -aq "sel4=frames=" "$OUT/serial.log" \
+   && grep -aq "SOCK_CLIENT_DONE" "$OUT/serial.log" \
+   && grep -aq "guest_rc=0" "$OUT/serial.log" \
    && ! grep -aq "DARWINSERVER_EASYOS_FAIL" "$OUT/serial.log" \
    && ! grep -aq "DARWIN_LATOR_FAIL" "$OUT/serial.log"; then
   echo "PHASE_QEMU_DARWINSERVER_PASS"; exit 0

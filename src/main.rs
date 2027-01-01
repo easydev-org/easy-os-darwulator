@@ -25,9 +25,11 @@ extern crate alloc;
 extern crate easy_alloc;
 
 mod abi;
+mod hostsyms;
 mod service;
 mod vmm;
 
+use alloc::string::String;
 use alloc::vec::Vec;
 use darwulator_dyld as dyld;
 use darwulator_loader as loader;
@@ -179,21 +181,44 @@ fn selftest() -> bool {
                                 Ok(m) => {
                                     puts(b"[darwin-lator] macho=parsed=1 segs="); putn(m.segments.len() as u64);
                                     puts(b" type="); putn(m.filetype as u64); puts(b"\n");
-                                    // map the guest Mach-O through EasyrtVmm (seL4 Frames + Page_Map)
-                                    use darwulator_dyld::Vmm;
-                                    match vmm::EasyrtVmm::new() {
-                                        Some(mut vm) => {
-                                            let mut ok = true;
-                                            for seg in &m.segments {
-                                                if seg.name == "__PAGEZERO" || seg.vmsize == 0 { continue; }
-                                                if !vm.map(seg.vmaddr, seg.vmsize) { ok = false; break; }
-                                                let fsz = core::cmp::min(seg.filesize, seg.vmsize) as usize;
-                                                if fsz > 0 && (seg.fileoff as usize) + fsz <= n {
-                                                    vm.copy(seg.vmaddr, &out[seg.fileoff as usize..seg.fileoff as usize + fsz]);
+                                    // dyld: load the Mach-O through VmmHost + EasyrtVmm
+                                    // with the FsSession-backed file reader and the
+                                    // host symbol table (hostsyms.rs).
+                                    match vmm::EasyrtVmm::new_self() {
+                                        Some(vm) => {
+                                            // install the FsSession reader for dyld
+                                            darwulator_dyld::set_fs_reader(fs_reader);
+                                            let mut host = darwulator_dyld::VmmHost::with_dirs(
+                                                alloc::boxed::Box::new(vm),
+                                                hostsyms::build(),
+                                                alloc::vec![String::from("/usr/lib"), String::from("/usr/lib/swift")],
+                                            );
+                                            let mut next_base: u64 = 0x2_0000_0000;
+                                            match darwulator_dyld::load_dylibs(&mut host, &out[..n], &mut next_base) {
+                                                Ok(libs) => {
+                                                    puts(b"[darwin-lator] macho=dylibs=ok libs="); putn(libs.len() as u64); puts(b"\n");
+                                                    match darwulator_dyld::load_exec(&mut host, &out[..n], &libs) {
+                                                        Ok(img) => {
+                                                            puts(b"[darwin-lator] macho=mapped=1 libs="); putn(libs.len() as u64);
+                                                            puts(b" entry="); putn(img.macho.entry.unwrap_or(0)); puts(b"\n");
+                                                            // run the guest entry (main(argc, argv, envp))
+                                                            let entry = img.macho.entry.unwrap_or(0);
+                                                            if entry != 0 {
+                                                                let f: extern "C" fn(i32, *mut *mut u8, *mut *mut u8) -> i64 =
+                                                                    unsafe { core::mem::transmute(entry as *const ()) };
+                                                                let rc = f(1, core::ptr::null_mut(), core::ptr::null_mut());
+                                                                puts(b"[darwin-lator] guest_rc="); putn(rc as u64); puts(b"\n");
+                                                            }
+                                                        }
+                                                        Err(e) => {
+                                                            puts(b"[darwin-lator] macho=exec_failed: "); puts(e.as_bytes()); puts(b"\n"); return false;
+                                                        }
+                                                    }
+                                                }
+                                                Err(e) => {
+                                                    puts(b"[darwin-lator] macho=dylibs_failed: "); puts(e.as_bytes()); puts(b"\n"); return false;
                                                 }
                                             }
-                                            puts(b"[darwin-lator] macho=mapped="); putn(if ok { 1 } else { 0 }); puts(b"\n");
-                                            if !ok { return false; }
                                         }
                                         None => { puts(b"[darwin-lator] macho=vmm_failed\n"); return false; }
                                     }
@@ -301,6 +326,32 @@ impl Server for DarwinSrv {
     }
 }
 
+/// Global FsSession endpoint for dyld's file reader hook (set at startup).
+static mut FS_EP: u64 = 0;
+
+/// dyld file reader: open an FsClient on the IF_FS_OPEN endpoint, read the
+/// whole file with `size` + `read_at` loop, close the session.
+fn fs_reader(path: &str) -> Option<Vec<u8>> {
+    let ep = unsafe { FS_EP };
+    if ep == 0 { return None; }
+    unsafe {
+        let mut fs = easy_svc::fs::FsClient::open(ep)?;
+        let size = fs.size(path.as_bytes()).ok()? as usize;
+        if size == 0 { return Some(Vec::new()); }
+        let mut out = alloc::vec![0u8; size];
+        let mut got = 0usize;
+        while got < size {
+            match fs.read_at(path.as_bytes(), got as u64, &mut out[got..]) {
+                Ok(0) => break,
+                Ok(n) => got += n,
+                Err(_) => break,
+            }
+        }
+        out.truncate(got);
+        Some(out)
+    }
+}
+
 fn main() -> ! {
     // Startup cap table (order = service.ncl requires list):
     //   0 own request endpoint, 1 own Reply object, 2 IF_FS_OPEN, ...
@@ -322,6 +373,7 @@ fn main() -> ! {
     puts(b"[darwinserver] console/timer/caps via easyrt + easy-svc (seL4 ABI)\n");
     abi::compat_init();
     abi::init_abirt_backend();
+    unsafe { FS_EP = startup::cap_slot(2).unwrap_or(0); }
     puts(b"[darwinserver] personality: darwin-x86_64 over easy-abirt + ux-unix (shared crate)\n");
     if selftest() {
         puts(b"DARWIN_LATOR_OK\n");

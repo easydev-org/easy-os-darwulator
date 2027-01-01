@@ -39,9 +39,16 @@ pub struct EasyrtVmm {
 }
 
 impl EasyrtVmm {
+    /// Map guest segments into a fresh child VSpace (for a separate guest TCB).
     pub fn new() -> Option<Self> {
         let vspace = abi::vspace_create()?;
         Some(EasyrtVmm { vspace, regions: Vec::new() })
+    }
+    /// Map guest segments into darwinserver's own VSpace (in-process loading:
+    /// the loader's fixup writes go directly to the guest VAs, like the
+    /// unixulator Vmm which maps into `SELF_VSPACE`).
+    pub fn new_self() -> Option<Self> {
+        Some(EasyrtVmm { vspace: easyrt::SELF_VSPACE as usize, regions: Vec::new() })
     }
 }
 

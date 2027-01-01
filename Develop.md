@@ -2828,3 +2828,13 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `macho=fsession_ok=1` / `macho=parsed=1 segs=5 type=2` / `macho=mapped=1`。
 - QEMU 系统服务：platformd + memd + stored + imagefsd + darwinserver；
   rootfs 里放 `tests/modern/window/probe.macho` 作为 `/dw/guest.macho`。
+
+### 第四批迁移：QEMU 内加载并执行 C 探针（2026-01-01）
+
+- `src/hostsyms.rs`：host 符号表（printf varargs trampoline / memset / memcpy /
+  strlen / getenv / __stack_chk_* / dyld_stub_binder / dw_xpc_call）。
+- `src/vmm.rs`：`EasyrtVmm::new_self()`（SELF_VSPACE，in-process load）。
+- `src/main.rs`：`set_fs_reader(fs_reader)` + `VmmHost` + `load_dylibs/load_exec`
+  + 调用 guest entry；QEMU 断言 `SOCK_CLIENT_DONE` 与 `guest_rc=0`。
+- 已知限制：`dw_xpc_call` 在 QEMU 内返回 -1（AF_UNIX 未接 netd）；guest 在
+  darwinserver 自身 VSpace 内执行（下一步改成独立 VSpace + fault-endpoint 派发）。
