@@ -40,8 +40,32 @@ const SELF_VA_BASE: u64 = 0x7100_0000_0000;
 pub fn slot_alloc() -> u64 { easy_abirt::slot::alloc() }
 pub fn slot_free(slot: u64) { easy_abirt::slot::free(slot) }
 
+#[derive(Clone, Copy)]
+pub struct TaskRec {
+    pub tid: u64,
+    pub tcb: u64,
+    pub sc: u64,
+    pub cnode: u64,
+    pub ipc_frame: u64,
+    pub vspace: u64,
+    pub fault_cap: u64,
+    pub tls: u64,
+}
+
+/// Guest IPC buffer VA (same convention as unixulator's GUEST_IPC_BUF_VA).
+pub const GUEST_IPC_BUF_VA: u64 = 0x80_3000_0000;
+pub const TASK_PRIO: u64 = 100;
+
 struct State {
     ut_list: Vec<u64>,
+    tasks: Vec<TaskRec>,
+    next_tid: u64,
+    cur_reply: u64,
+    reply_pool: Vec<u64>,
+    cur_badge: u64,
+    cur_is_fault: bool,
+    has_fault_regs: bool,
+    fault_regs: [u64; 18],
     /// (vspace_slot, va) -> (dup_cap_slot, source_frame_slot)
     vmaps: BTreeMap<(u64, u64), (u64, u64)>,
     /// source frame slot -> (server VA, dup cap)
@@ -59,6 +83,14 @@ fn st() -> &'static mut State {
         if STATE.is_none() {
             STATE = Some(State {
                 ut_list: Vec::new(),
+                tasks: Vec::new(),
+                next_tid: 0,
+                cur_reply: 0,
+                reply_pool: Vec::new(),
+                cur_badge: 0,
+                cur_is_fault: false,
+                has_fault_regs: false,
+                fault_regs: [0; 18],
                 vmaps: BTreeMap::new(),
                 self_maps: BTreeMap::new(),
                 self_va_next: SELF_VA_BASE,
@@ -358,3 +390,253 @@ static DARWIN_BACKEND: DarwinBackend = DarwinBackend;
 
 /// Register darwinserver's mechanism backend with `easy-abirt`.
 pub fn init_abirt_backend() { easy_abirt::set_backend(&DARWIN_BACKEND); }
+
+
+// ---- tasks / TCBs / fault endpoint (mirrors unixulator's src/abi.rs) --------
+
+pub fn create_endpoint(_rights: u8) -> Option<usize> {
+    create_any(rt::OT_ENDPOINT, 4).ok().map(|s| s as usize)
+}
+pub fn cap_objid(slot: usize) -> Option<u64> { Some(slot as u64) }
+
+pub fn find_task(tid: u64) -> Option<TaskRec> { st().tasks.iter().find(|t| t.tid == tid).copied() }
+
+/// Create a guest TCB in `vspace_slot` with its own CNode/SC/IPC buffer frame
+/// and the initial register context (entry, stack_top, arg).
+pub fn create_task_in_vspace(vspace_slot: usize, entry: u64, stack_top: u64, arg: u64) -> Option<usize> {
+    unsafe {
+        let tcb = match create_any(rt::OT_TCB, 0) { Ok(v) => v, Err(_) => { crate::puts(b"[abi] tcb retype failed\n"); return None; } };
+        let sc = match create_any(rt::OT_SCHED_CONTEXT, 7) { Ok(v) => v, Err(_) => { crate::puts(b"[abi] sc retype failed\n"); return None; } };
+        let cnode = match create_any(rt::OT_CAP_TABLE, 12) { Ok(v) => v, Err(_) => { crate::puts(b"[abi] cnode retype failed\n"); return None; } };
+        let ipc_frame = match create_any(rt::OT_X86_4K, 12) { Ok(v) => v, Err(_) => { crate::puts(b"[abi] ipcframe retype failed\n"); return None; } };
+        let _ = caps::configure_sc(sc, 100, 100);
+        if let Some(dup) = dup_frame_cap(ipc_frame) {
+            if frame_map_any(dup, vspace_slot as u64, GUEST_IPC_BUF_VA, rt::CAP_READ_WRITE, 0).is_err() {
+                let _ = slot_free(dup);
+                return None;
+            }
+        }
+        // Guarded guest root CNode: a guest RDX colliding with a seL4 syscall
+        // number becomes a CapFault (delivered to the server) instead of a
+        // silent InvalidCapability reply.
+        // try without a custom guarded CNode first (cspace = our own root)
+        let mut configured = false;
+        if rt::tcb_configure(tcb, cnode, 0, vspace_slot as u64, 0, GUEST_IPC_BUF_VA, ipc_frame).is_ok() { configured = true; }
+        if !configured {
+            // fall back: use SELF_CNODE (no guard) as the child's CSpace
+            if rt::tcb_configure(tcb, rt::SELF_CNODE, 0, vspace_slot as u64, 0, GUEST_IPC_BUF_VA, ipc_frame).is_ok() { configured = true; }
+        }
+        if !configured {
+            crate::puts(b"[abi] tcb_configure failed (both)\n"); return None;
+        }
+        if rt::tcb_set_sched_params(tcb, rt::SELF_TCB, TASK_PRIO, TASK_PRIO, sc, 0).is_err() {
+            crate::puts(b"[abi] tcb_set_sched_params failed\n"); return None;
+        }
+        // Logical context: 0=FaultIP(entry), 1=SP, 2=FLAGS, 6=RDX, 8=RDI.
+        let mut l = [0u64; 18];
+        l[0] = entry; l[1] = stack_top; l[2] = 0x202;
+        l[6] = arg; l[8] = arg;
+        if rt::tcb_write_registers(tcb, false, 18, &l).is_err() { return None; }
+        let s = st();
+        s.next_tid += 1;
+        let tid = s.next_tid;
+        s.tasks.push(TaskRec { tid, tcb, sc, cnode, ipc_frame, vspace: vspace_slot as u64, fault_cap: 0, tls: 0 });
+        Some(tid as usize)
+    }
+}
+
+pub fn set_fault_endpoint(child: usize, ep_slot: Option<usize>) -> bool {
+    let idx = match st().tasks.iter().position(|t| t.tid == child as u64) { Some(i) => i, None => return false };
+    let rec = st().tasks[idx];
+    let Ok(tcb) = rt::safe::Tcb::from_slot_borrowed(rec.tcb) else { return false; };
+    let Ok(sc) = rt::safe::SchedContext::from_slot_borrowed(rec.sc) else { return false; };
+    let auth = rt::safe::Tcb::self_tcb();
+    let mut minted = 0u64;
+    if let Some(ep) = ep_slot {
+        let dest = unsafe { slot_alloc() };
+        let root = rt::safe::CNode::root_borrowed();
+        if root.mint_into(dest, ep as u64, rt::safe::Rights::ALL, rec.tid).is_err() { return false; }
+        minted = dest;
+    }
+    let fault_ep = if minted != 0 {
+        match rt::safe::Endpoint::borrow_slot(minted) {
+            Ok(e) => Some(e),
+            Err(_) => { let _ = unsafe { slot_free(minted) }; return false; }
+        }
+    } else { None };
+    if tcb.set_fault_endpoint(&auth, &sc, TASK_PRIO, TASK_PRIO, fault_ep.as_ref()).is_err() {
+        if minted != 0 { let _ = unsafe { slot_free(minted) }; }
+        return false;
+    }
+    if rec.fault_cap != 0 { let _ = unsafe { slot_free(rec.fault_cap) }; }
+    st().tasks[idx].fault_cap = minted;
+    true
+}
+
+pub fn set_delegate(tid: usize, on: bool) -> bool {
+    let rec = match find_task(tid as u64) { Some(r) => r, None => return false };
+    unsafe { rt::tcb_set_syscall_delegate(rec.tcb, on).is_ok() }
+}
+
+pub fn start_task(tid: usize) -> bool {
+    match find_task(tid as u64) { Some(r) => unsafe { rt::tcb_resume(r.tcb).is_ok() }, None => false }
+}
+
+pub fn task_kill(tid: usize) -> bool {
+    let idx = match st().tasks.iter().position(|t| t.tid == tid as u64) { Some(i) => i, None => return false };
+    let rec = st().tasks.remove(idx);
+    unsafe {
+        let _ = rt::tcb_suspend(rec.tcb);
+        let _ = slot_free(rec.tcb);
+        let _ = slot_free(rec.cnode);
+        let _ = slot_free(rec.ipc_frame);
+        let _ = slot_free(rec.sc);
+        if rec.fault_cap != 0 { let _ = slot_free(rec.fault_cap); }
+    }
+    true
+}
+
+// ---- fault-endpoint IPC loop ------------------------------------------------
+
+const FAULT_SYSCALL: u64 = 3;
+const FAULT_VM: u64 = 1;
+const FAULT_USER: u64 = 2;
+
+fn take_reply() -> u64 {
+    let s = st();
+    if let Some(c) = s.reply_pool.pop() { c } else { unsafe { create_any(rt::OT_REPLY, 5).unwrap_or(0) } }
+}
+fn put_reply(c: u64) { if c != 0 { st().reply_pool.push(c); } }
+
+unsafe fn decode_msg(info: u64, badge: u64, mr: [u64; 4], out: &mut [u64]) -> usize {
+    let label = rt::mi_label(info);
+    let len = rt::mi_length(info) as usize;
+    let mut w = [0u64; 32];
+    let n = len.min(32);
+    for i in 0..n { w[i] = if i < 4 { mr[i] } else { rt::ipc_buf_get(rt::IPC_W_MSG + i) }; }
+    let s = st();
+    s.cur_badge = badge;
+    if label == rt::FAULT_UNKNOWN_SYSCALL && n >= 19 {
+        s.cur_is_fault = true;
+        s.fault_regs.copy_from_slice(&w[..18]);
+        s.has_fault_regs = true;
+        out[0] = FAULT_SYSCALL;
+        out[1] = 0;
+        out[2] = w[15]; // saved RIP
+        out[3] = 0;
+        return 4.min(out.len());
+    }
+    s.has_fault_regs = false;
+    if label == rt::FAULT_VM && n >= 4 {
+        s.cur_is_fault = true;
+        out[0] = FAULT_VM;
+        out[1] = w[1]; // addr
+        out[2] = w[0]; // ip
+        out[3] = w[3]; // fsr (x86 error code)
+        return 4.min(out.len());
+    }
+    if label == rt::FAULT_USER_EXCEPTION && n >= 5 {
+        s.cur_is_fault = true;
+        out[0] = FAULT_USER;
+        out[1] = w[3]; // exception vector
+        out[2] = w[0]; // ip
+        out[3] = w[4]; // code
+        return 4.min(out.len());
+    }
+    if label == rt::FAULT_CAP && n >= 4 {
+        s.cur_is_fault = true;
+        out[0] = FAULT_SYSCALL;
+        out[1] = 0;
+        out[2] = w[0];
+        out[3] = 0;
+        return 4.min(out.len());
+    }
+    s.cur_is_fault = false;
+    let m = out.len().min(n);
+    out[..m].copy_from_slice(&w[..m]);
+    m
+}
+
+pub fn recvv(ep: u64, out: &mut [u64]) -> usize {
+    let rc = take_reply();
+    if rc == 0 { return usize::MAX; }
+    let o = unsafe { rt::syscall_raw(rt::SYS_RECV, ep, 0, [0; 4], rc, 0) };
+    st().cur_reply = rc;
+    unsafe { decode_msg(o.info, o.cap, o.mr, out) }
+}
+
+pub fn msg_badge() -> u64 { st().cur_badge }
+
+pub fn reply(word: u64) -> bool {
+    st().has_fault_regs = false;
+    let rc = match { let s = st(); let c = s.cur_reply; s.cur_reply = 0; c } {
+        c if c != 0 => c, _ => return false,
+    };
+    let is_fault = st().cur_is_fault;
+    unsafe {
+        if is_fault { rt::reply_send(rc, rt::mi_new(0, 0, 0, 0), &[], &[]); }
+        else { rt::reply_send(rc, rt::mi_new(0, 0, 0, 1), &[word], &[]); }
+    }
+    put_reply(rc);
+    true
+}
+
+pub fn read_regs(tid: usize, out: &mut [u64]) -> Option<usize> {
+    let rec = find_task(tid as u64)?;
+    let Ok(t) = rt::safe::Tcb::from_slot_borrowed(rec.tcb) else { return None; };
+    let mut ctx = [0u64; 36];
+    let n = out.len().min(18);
+    match t.read_registers(&mut ctx[..n.max(20)]) {
+        Ok(cnt) if cnt > 0 => {
+            let mut l = [0u64; 18];
+            for i in 0..n.min(18) { l[i] = ctx[i]; }
+            let o = easy_abirt::ctx::logical_to_old(&l);
+            let m = out.len().min(o.len());
+            out[..m].copy_from_slice(&o[..m]);
+            Some(m)
+        }
+        _ => None,
+    }
+}
+
+pub fn write_regs(tid: usize, words: &[u64]) -> Option<usize> {
+    let rec = find_task(tid as u64)?;
+    let l = easy_abirt::ctx::old_to_logical(words);
+    let t = rt::safe::Tcb::from_slot_borrowed(rec.tcb).ok()?;
+    t.write_registers(&l, false).ok()?;
+    Some(words.len().min(22))
+}
+
+/// Take the register context captured from the last UnknownSyscall fault.
+pub fn take_fault_regs() -> Option<[u64; 18]> {
+    let s = st();
+    if !s.has_fault_regs { return None; }
+    Some(s.fault_regs)
+}
+
+
+/// Reply with the full 18-word SYSCALL_MSG_CTX register context (delegated
+/// syscall path): `SYS_REPLY_RECV` with MRs = ctx[0..4] and the rest in the
+/// IPC buffer (`IPC_W_MSG + 4..18`), matching the kernel's handleFaultReply.
+/// `ctx` is in SYSCALL_MSG_CTX order (see easy_abirt::ctx::old_to_sysctx).
+pub fn reply_regs(ctx: &[u64; 18], word: u64) -> bool {
+    let s = st();
+    let is_fault = s.cur_is_fault;
+    s.has_fault_regs = false;
+    let rc = match { let c = s.cur_reply; s.cur_reply = 0; c } { c if c != 0 => c, _ => return false };
+    unsafe {
+        if is_fault {
+            let info = rt::mi_new(0, 0, 0, 18);
+            rt::ipc_buf_set(rt::IPC_W_TAG, info);
+            for i in 0..18 { rt::ipc_buf_set(rt::IPC_W_MSG + i, ctx[i]); }
+            rt::reply_send(rc, info, &[ctx[0], ctx[1], ctx[2], ctx[3]], &[]);
+        } else {
+            let info = rt::mi_new(0, 0, 0, 1);
+            rt::ipc_buf_set(rt::IPC_W_TAG, info);
+            rt::ipc_buf_set(rt::IPC_W_MSG, word);
+            rt::reply_send(rc, info, &[word, 0, 0, 0], &[]);
+        }
+    }
+    put_reply(rc);
+    true
+}

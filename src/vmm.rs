@@ -50,6 +50,14 @@ impl EasyrtVmm {
     pub fn new_self() -> Option<Self> {
         Some(EasyrtVmm { vspace: easyrt::SELF_VSPACE as usize, regions: Vec::new() })
     }
+    /// Dual mapping for a separate guest TCB: every guest page is mapped into
+    /// the fresh child VSpace (where the guest runs) *and* into darwinserver's
+    /// own VSpace at the same VA (so the loader's fixup writes and the
+    /// syscall layer's guest-memory access go straight to the same Frames).
+    pub fn new_dual() -> Option<Self> {
+        let vspace = abi::vspace_create()?;
+        Some(EasyrtVmm { vspace, regions: Vec::new() })
+    }
 }
 
 impl darwulator_dyld::Vmm for EasyrtVmm {
@@ -63,10 +71,20 @@ impl darwulator_dyld::Vmm for EasyrtVmm {
             if !abi::vspace_map_rights(self.vspace, f, page_va, abi::CAP_READ | abi::CAP_WRITE) {
                 return false;
             }
-            let Some(alias) = abi::map_frame(f) else { return false; };
+            // Also map the same frame into darwinserver's own VSpace at the
+            // guest VA when the target VSpace is a child (dual mapping); for
+            // SELF_VSPACE the first mapping is already in our address space.
+            let alias = if self.vspace != easyrt::SELF_VSPACE as usize {
+                if !abi::vspace_map_rights(easyrt::SELF_VSPACE as usize, f, page_va, abi::CAP_READ | abi::CAP_WRITE) {
+                    return false;
+                }
+                page_va
+            } else {
+                page_va
+            };
             unsafe { core::ptr::write_bytes(alias as *mut u8, 0, 4096); }
             frames.push(f);
-            aliases.push(alias);
+            aliases.push(alias as usize);
         }
         self.regions.push((va, pages as u64, frames, aliases));
         true

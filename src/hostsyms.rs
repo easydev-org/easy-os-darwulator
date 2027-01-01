@@ -181,6 +181,59 @@ pub extern "C" fn host_dw_xpc_call(name: *const u8, _req: *const u8, _req_len: u
     -1
 }
 
+/// Guest-side trampoline page: each host function becomes a 8-byte stub
+/// `mov eax, HOST_CALL_BASE + idx; syscall; ret` that traps into our fault
+/// endpoint (the guest runs in its own VSpace, so it cannot call host code
+/// directly).
+pub const HOST_CALL_BASE: u64 = 0x4457_0000;
+pub const HOST_STUB_VA: u64 = 0x7000_2000_0000;
+pub const HOST_DATA_VA: u64 = 0x7000_2000_1000;
+
+pub const HC_PRINTF: u64 = 0;
+pub const HC_MEMSET: u64 = 1;
+pub const HC_MEMCPY: u64 = 2;
+pub const HC_STRLEN: u64 = 3;
+pub const HC_GETENV: u64 = 4;
+pub const HC_XPC_CALL: u64 = 5;
+pub const HC_STACK_CHK_FAIL: u64 = 6;
+
+/// Fill the guest stub page (16-byte aligned stubs) with the host-call
+/// trampolines; returns the guest VAs for each call.
+pub fn write_stubs(page: *mut u8) -> [u64; 7] {
+    let mut out = [0u64; 7];
+    for i in 0..7u64 {
+        let off = (i as usize) * 16;
+        let imm = (HOST_CALL_BASE + i) as u32;
+        unsafe {
+            *page.add(off) = 0xb8; // mov eax, imm32
+            let imm_bytes = imm.to_le_bytes();
+            for k in 0..4 { *page.add(off + 1 + k) = imm_bytes[k]; }
+            *page.add(off + 5) = 0x0f; // syscall
+            *page.add(off + 6) = 0x05;
+            *page.add(off + 7) = 0xc3; // ret
+        }
+        out[i as usize] = HOST_STUB_VA + off as u64;
+    }
+    out
+}
+
+/// Write the guest entry trampoline at HOST_STUB_VA + 0x800:
+///   mov rax, <main_entry>; call rax; mov rdi, rax; mov eax, 0x2000001; syscall; hlt
+/// so that when `main` returns, the guest calls Darwin exit(rc) cleanly.
+pub fn write_entry_trampoline(page: *mut u8, main_entry: u64) -> u64 {
+    let off = 0x800usize;
+    let mut code: alloc::vec::Vec<u8> = alloc::vec::Vec::new();
+    code.extend_from_slice(&[0x48, 0xb8]); // movabs rax, imm64
+    code.extend_from_slice(&main_entry.to_le_bytes());
+    code.extend_from_slice(&[0xff, 0xd0]); // call rax
+    code.extend_from_slice(&[0x48, 0x89, 0xc7]); // mov rdi, rax
+    code.extend_from_slice(&[0xb8, 0x01, 0x00, 0x00, 0x02]); // mov eax, 0x2000001 (SYS_exit)
+    code.extend_from_slice(&[0x0f, 0x05]); // syscall
+    code.push(0xf4); // hlt
+    unsafe { for (i, b) in code.iter().enumerate() { *page.add(off + i) = *b; } }
+    HOST_STUB_VA + off as u64
+}
+
 /// Build the host symbol table (names include the Mach-O leading underscore).
 pub fn build() -> SymMap {
     let mut m = SymMap::new();
@@ -203,4 +256,45 @@ pub fn build() -> SymMap {
     add("_dw_xpc_call", host_dw_xpc_call as *const () as u64);
     add("dw_xpc_call", host_dw_xpc_call as *const () as u64);
     m
+}
+
+/// Guest-VSpace symbol table: host functions resolve to the trampoline stubs
+/// in the guest stub page (HOST_STUB_VA), data (`__stack_chk_guard`) to the
+/// guest data page (HOST_DATA_VA).
+pub fn build_guest(stubs: &[u64; 7]) -> SymMap {
+    let mut m = SymMap::new();
+    let mut add = |n: &str, a: u64| { m.insert(String::from(n), a); };
+    add("_printf", stubs[HC_PRINTF as usize]); add("printf", stubs[HC_PRINTF as usize]);
+    add("_memset", stubs[HC_MEMSET as usize]); add("memset", stubs[HC_MEMSET as usize]);
+    add("_memcpy", stubs[HC_MEMCPY as usize]); add("memcpy", stubs[HC_MEMCPY as usize]);
+    add("_strlen", stubs[HC_STRLEN as usize]); add("strlen", stubs[HC_STRLEN as usize]);
+    add("_getenv", stubs[HC_GETENV as usize]); add("getenv", stubs[HC_GETENV as usize]);
+    add("_dw_xpc_call", stubs[HC_XPC_CALL as usize]); add("dw_xpc_call", stubs[HC_XPC_CALL as usize]);
+    add("___stack_chk_fail", stubs[HC_STACK_CHK_FAIL as usize]); add("__stack_chk_fail", stubs[HC_STACK_CHK_FAIL as usize]);
+    add("___stack_chk_guard", HOST_DATA_VA); add("__stack_chk_guard", HOST_DATA_VA);
+    add("dyld_stub_binder", stubs[HC_STACK_CHK_FAIL as usize]);
+    m
+}
+
+/// Dispatch a guest host-call trap (`nr` = HOST_CALL_BASE + idx) with the
+/// guest's argument words; the guest runs in its own VSpace but every guest
+/// page is also mapped into our VSpace at the same VA, so pointers are direct.
+pub fn dispatch_host_call(nr: u64, args: &[u64; 6]) -> i64 {
+    match nr - HOST_CALL_BASE {
+        HC_PRINTF => {
+            let fmt = args[0] as *const u8;
+            let rest = [args[1], args[2], args[3], args[4], args[5]];
+            let f = unsafe { cstr_bytes(fmt) };
+            let s = format_printf(&f, &rest);
+            e::console_write(s.as_bytes());
+            s.len() as i64
+        }
+        HC_MEMSET => { host_memset(args[0] as *mut u8, args[1] as i32, args[2] as usize) as i64 }
+        HC_MEMCPY => { host_memcpy(args[0] as *mut u8, args[1] as *const u8, args[2] as usize) as i64 }
+        HC_STRLEN => host_strlen(args[0] as *const u8) as i64,
+        HC_GETENV => host_getenv(args[0] as *const u8) as i64,
+        HC_XPC_CALL => -1,
+        HC_STACK_CHK_FAIL => { e::console_write(b"[guest] stack smashing detected\n"); e::exit(1) }
+        _ => -1,
+    }
 }

@@ -2838,3 +2838,14 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   + 调用 guest entry；QEMU 断言 `SOCK_CLIENT_DONE` 与 `guest_rc=0`。
 - 已知限制：`dw_xpc_call` 在 QEMU 内返回 -1（AF_UNIX 未接 netd）；guest 在
   darwinserver 自身 VSpace 内执行（下一步改成独立 VSpace + fault-endpoint 派发）。
+
+### 第五批迁移：guest 独立 TCB + fault-endpoint（2026-01-01）
+
+- `src/abi.rs`：TaskRec / create_task_in_vspace / set_fault_endpoint /
+  set_delegate / start_task / task_kill / decode_msg / recvv / reply /
+  reply_regs / read_regs / write_regs / take_fault_regs。
+- `src/vmm.rs`：EasyrtVmm::new_dual（子 VSpace + 自身 VSpace 同 VA 双映射）。
+- `src/hostsyms.rs`：guest 侧 trampoline 页（host-call 陷阱）+ 入口 trampoline。
+- `src/guest.rs`：fault-endpoint 循环 + DarwinGuest Personality（BSD class 掩码）。
+- QEMU：sock_client.macho 输出 SOCK_CLIENT_DONE，guest_rc=0 syscalls=7，
+  sel4=frames=25 maps=49 protects=7。

@@ -25,6 +25,7 @@ extern crate alloc;
 extern crate easy_alloc;
 
 mod abi;
+mod guest;
 mod hostsyms;
 mod service;
 mod vmm;
@@ -49,8 +50,8 @@ const OP_SELFTEST: u32 = 3;
 const OP_STOP: u32 = 4;
 const PING_MAGIC: u64 = 0x4457_5352_5652_3031; // "DWSRVR01"
 
-fn puts(s: &[u8]) { e::console_write(s); }
-fn putn(mut v: u64) {
+pub fn puts(s: &[u8]) { e::console_write(s); }
+pub fn putn(mut v: u64) {
     let mut b = [0u8; 20];
     let mut n = 0usize;
     if v == 0 { b[0] = b'0'; n = 1; }
@@ -184,13 +185,15 @@ fn selftest() -> bool {
                                     // dyld: load the Mach-O through VmmHost + EasyrtVmm
                                     // with the FsSession-backed file reader and the
                                     // host symbol table (hostsyms.rs).
-                                    match vmm::EasyrtVmm::new_self() {
+                                    match vmm::EasyrtVmm::new_dual() {
                                         Some(vm) => {
                                             // install the FsSession reader for dyld
                                             darwulator_dyld::set_fs_reader(fs_reader);
+                                            let guest_vspace = vm.vspace;
+                                            let guest_syms = guest::setup_host_symbols(guest_vspace);
                                             let mut host = darwulator_dyld::VmmHost::with_dirs(
                                                 alloc::boxed::Box::new(vm),
-                                                hostsyms::build(),
+                                                guest_syms,
                                                 alloc::vec![String::from("/usr/lib"), String::from("/usr/lib/swift")],
                                             );
                                             let mut next_base: u64 = 0x2_0000_0000;
@@ -201,13 +204,15 @@ fn selftest() -> bool {
                                                         Ok(img) => {
                                                             puts(b"[darwin-lator] macho=mapped=1 libs="); putn(libs.len() as u64);
                                                             puts(b" entry="); putn(img.macho.entry.unwrap_or(0)); puts(b"\n");
-                                                            // run the guest entry (main(argc, argv, envp))
+                                                            // run the guest entry in its own TCB + fault endpoint
                                                             let entry = img.macho.entry.unwrap_or(0);
                                                             if entry != 0 {
-                                                                let f: extern "C" fn(i32, *mut *mut u8, *mut *mut u8) -> i64 =
-                                                                    unsafe { core::mem::transmute(entry as *const ()) };
-                                                                let rc = f(1, core::ptr::null_mut(), core::ptr::null_mut());
-                                                                puts(b"[darwin-lator] guest_rc="); putn(rc as u64); puts(b"\n");
+                                                                // wrap main in a trampoline that calls exit(rc) on return
+                                                                let entry = hostsyms::write_entry_trampoline(hostsyms::HOST_STUB_VA as *mut u8, entry);
+                                                                let stack_top = guest::map_guest_stack(guest_vspace);
+                                                                let (rc, syscalls) = guest::run_guest(guest_vspace, entry, stack_top, 1);
+                                                                puts(b"[darwin-lator] guest_rc="); putn(rc as u64);
+                                                                puts(b" syscalls="); putn(syscalls); puts(b"\n");
                                                             }
                                                         }
                                                         Err(e) => {

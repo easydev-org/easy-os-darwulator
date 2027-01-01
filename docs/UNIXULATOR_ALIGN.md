@@ -345,3 +345,43 @@ DARWINSERVER_EASYOS_OK
   DARWINSERVER_EASYOS_OK
   PHASE_QEMU_DARWINSERVER_PASS
   ```
+
+## 10. 第五批：guest 独立 TCB + fault-endpoint 派发（2026-01-01）
+
+- `src/abi.rs` 扩展为完整的机制层（对齐 unixulator `src/abi.rs`）：
+  `create_endpoint`/`cap_objid`、`create_task_in_vspace`（`OT_TCB` + `OT_SCHED_CONTEXT`
+  + `OT_CAP_TABLE` + IPC buffer Frame + `tcb_configure`/`tcb_set_sched_params`/
+  `tcb_write_registers`，逻辑上下文 `[RIP=entry, SP=stack, FLAGS=0x202, RDI=arg]`）、
+  `set_fault_endpoint`（mint 带 tid badge 的故障端点 cap，`Tcb::set_fault_endpoint`）、
+  `set_delegate`（`tcb_set_syscall_delegate`）、`start_task`/`task_kill`、
+  `decode_msg`/`recvv`/`reply`/`reply_regs`（18 字 `SYSCALL_MSG_CTX` 回复）、
+  `read_regs`/`write_regs`（`easy_abirt::ctx` 转换）、`take_fault_regs`。
+- `src/vmm.rs`：`EasyrtVmm::new_dual()` —— 每页同时映射进子 VSpace 与
+  darwinserver 自己的 VSpace（同一 VA），这样 loader 的 fixup 写和 syscall 层
+  读 guest 内存都是直接地址访问（unixulator 的 Vmm 是单 VSpace，这里是双映射）。
+- `src/hostsyms.rs`：host 函数改为 **guest 侧 trampoline 页**（`HOST_STUB_VA`，
+  每 16 字节 `mov eax, 0x44570000+idx; syscall; ret`），guest 陷入后由
+  `dispatch_host_call` 处理（printf/memset/memcpy/strlen/getenv/dw_xpc_call）；
+  `__stack_chk_guard` 放在 `HOST_DATA_VA`；另写入入口 trampoline
+  （`mov rax, main; call rax; mov rdi, rax; mov eax, 0x2000001; syscall; hlt`），
+  `main` 返回后以 Darwin `exit(rc)` 退出。
+- `src/guest.rs`：fault-endpoint 循环 + `DarwinGuest` Personality（BSD 号掩掉
+  0x2000000 class 位后分派：exit/write/read/open/close/getpid/getentropy/
+  gettimeofday/mach traps/bsdthread_self），guest 栈 `GUEST_STACK_VA`
+  16 页映射进 guest VSpace。
+- 实测 QEMU 串口：
+  ```
+  [darwin-lator] macho=mapped=1 libs=0 entry=4294968464
+  client=call=4294967295 reply=
+  SOCK_CLIENT_DONE
+  [darwin-lator] guest_rc=0 syscalls=7
+  [darwin-lator] sel4=frames=25 maps=49 protects=7
+  DARWIN_LATOR_OK
+  DARWINSERVER_EASYOS_OK
+  PHASE_QEMU_DARWINSERVER_PASS
+  ```
+  （`syscalls=7` = printf×2、memset、strlen、getenv、dw_xpc_call、exit 的
+  host-call 陷阱；guest 的 `main` 由独立 TCB 执行。）
+- 已知限制：guest 的 BSD syscall（如 `open`/`read` 等真正走 `syscall` 指令的）
+  还需在内核 `handle_unknown_syscall` 路径上确认是否按 `FAULT_UNKNOWN_SYSCALL`
+  投递（本次探针只触发了 host-call 陷阱）；下一步用带真实 BSD syscall 的探针验证。
