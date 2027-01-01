@@ -3,7 +3,13 @@ name = "darwulator-corefoundation"
 version = "0.1.0"
 edition = "2021"
 
+[features]
+default = ["hostsys"]
+hostsys = ["dep:darwulator-hostsys"]
+no-std = ["dep:easyrt"]
+
 [dependencies]
-darwulator-hostsys = { path = "../hostsys-host" }
+darwulator-hostsys = { path = "../hostsys-host", optional = true }
+easyrt = { git = "https://github.com/easydev-org/easy-os-kernel.git", branch = "main", default-features = false, optional = true }
 
 [workspace]

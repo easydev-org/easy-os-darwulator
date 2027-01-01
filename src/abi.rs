@@ -130,17 +130,23 @@ pub fn compat_init() {
     s.ut_list = list;
     // Keep slot 128 free for easy-alloc's memmgr receive slot.
     unsafe { caps::bump_slot_allocator(129); }
-    // Heap growth: hand easy-alloc the memmgr endpoint (IF_MEMMGR, startup
-    // slot 5) and one untyped for its explicit PageTables (slot 4).
-    let mem_slot = startup::cap_slot(5).unwrap_or(0);
-    let pt_slot = startup::cap_slot(4).unwrap_or(0);
+    // Heap growth: hand easy-alloc the memmgr endpoint (IF_MEMMGR) and one
+    // untyped for its explicit PageTables.  Requirements order in
+    // qemu_darwin.ncl: own_ep, own_reply, IF_FS_OPEN, untyped27, untyped26,
+    // untyped24(pt), IF_MEMMGR -> startup indices 3,4,5,6.
+    let mem_slot = startup::cap_slot(6).unwrap_or(0);
+    let pt_slot = startup::cap_slot(5).unwrap_or(0);
     if pt_slot != 0 { st().ut_list.retain(|&u| u != pt_slot); }
     easy_alloc::init_memmgr(mem_slot, pt_slot);
     // Pre-grow the heap so the server starts with a few large arenas (same
     // reasoning as unixulator: memmgr caps leases at 128).
-    let target: usize = 64 * 1024 * 1024;
+    // The child root CNode has 65536 slots; each 4 KiB heap frame consumes
+    // one slot (easy-alloc reserves contiguous raw slots for its chunks).
+    // Pre-grow only ~96 MiB (24k slots) and let on-demand growth cover the
+    // rest so the large Swift/Foundation dylib mappings still have slots.
+    let target: usize = 96 * 1024 * 1024;
     let mut hold: Vec<Vec<u8>> = Vec::new();
-    for _ in 0..8 {
+    for _ in 0..64 {
         if easy_alloc::grow_bytes() >= target { break; }
         let mut v: Vec<u8> = Vec::new();
         if v.try_reserve_exact(4 * 1024 * 1024).is_err() { break; }

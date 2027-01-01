@@ -17,6 +17,7 @@ darwulator-dyld = { path = "crates/dyld", default-features = false }
 ux-unix = { git = "https://github.com/easydev-org/unixulator.git", branch = "main" }
 dw-hostsys = { path = "crates/hostsys" }
 darwulator-objc = { path = "crates/objc", default-features = false, features = ["no-std"] }
+darwulator-corefoundation = { path = "crates/corefoundation", default-features = false, features = ["no-std"] }
 easyrt = { git = "https://github.com/easydev-org/easy-os-kernel.git", branch = "main", default-features = false }
 easy-svc = { git = "https://github.com/easydev-org/easy-os-coreland.git", branch = "main" }
 easy-abirt = { git = "https://github.com/easydev-org/easy-os-coreland.git", branch = "main" }

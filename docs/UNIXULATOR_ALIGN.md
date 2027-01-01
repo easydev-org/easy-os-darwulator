@@ -482,3 +482,37 @@ DARWINSERVER_EASYOS_OK
   ```
   （C 探针门禁 `bsd_syscall_probe.macho` 仍走独立 TCB + fault endpoint 路径，
   输出 `PHASE_QEMU_DARWINSERVER_PASS`。）
+
+## 13. 第八批：corefoundation no_std + Foundation 依赖链在 QEMU 加载（2027-01-01）
+
+- **`crates/corefoundation` 加 `no-std` feature**（默认 `hostsys` 保持 host dev）：
+  - `no_std_host.rs`（extern 绑定到 `hostlibc` 的 malloc/free/vsnprintf/write/getenv）、
+    `extern crate core as std` 别名、`alloc` 宏/类型导入。
+  - `runloop.rs`：自制自旋 `Mutex` + `easyrt::clock::now_ns()`/`yield`；host 侧保留
+    `std::sync::Mutex`/`thread::sleep`。
+  - `format.rs`/`json.rs`/`plist.rs`/`lib.rs`：`std::fs/path/env/println` 在
+    `no-std` 下 cfg 门控（文件/plist 解析在建；CFTimeZone 用 `getenv("TZ")`）。
+  - 编译目标 `x86_64-unknown-none` 通过（`crates/corefoundation/.cargo/config.toml`）。
+- **根 `Cargo.toml`** 依赖 `darwulator-corefoundation = { path = "crates/corefoundation",
+  default-features = false, features = ["no-std"] }`；`hostsyms::build_host()` 加入
+  `darwulator_corefoundation::init()` + `symbol_table()`。
+- **`src/hostlibc.rs`** 补齐 libdispatch/Foundation 运行所需符号：`dispatch_*`
+  （queue/async/source/semaphore/group/once）、`__NSConcreteStackBlock`/
+  `__dispatch_main_q`/`__dispatch_source_type_*` 数据、`dw_dispatch_pump/next_ms`、
+  `dw_*`（fs/net/time/argv）、`memset_s`、`os_release`、`os_unfair_recursive_lock_*`、
+  `poll`、`pthread_main_np`、`qos_class_self`、`voucher_*`、`lseek`、`dw_xattr_*`、
+  `__snprintf_chk`（注意 Darwin 名字是 `__snprintf_chk` 即 Mach-O `___snprintf_chk`）。
+- **heap 预增长**：`abi::compat_init` 预增长 96 MiB（约 24k 个 4 KiB heap frame），
+  避免 CNode（65536 槽）被 256 MiB 预增长占满导致后续 `create_any` 失败
+  （`err=4 RangeError`）；`qemu_darwin.ncl` 增加第二个 untyped（bits=26）并从
+  startup 槽位 5/6 取页表 untyped / IF_MEMMGR。
+- **`tests/easyos_qemu/run_qemu_darwin.sh`**：`DW_EASYOS_FOUNDATION=1` 时把
+  `libFoundation/libCombine/libDispatch/libswift_Concurrency/libswift_StringProcessing/
+  libswift_RegexParser/libCoreFoundation/libObjectiveC` 一起放进 rootfs `/swift`；
+  probe 默认 `tests/foundation/headers/app.swift.macho`；QEMU_MEM=3G、disk 131072。
+- **当前状态**：Foundation 依赖链 11 个 dylib 全部加载 + fixups 成功 +
+  `libswiftCore/libswift_Concurrency/libFoundation` initializers 与 Foundation
+  `...CMa` 类元数据访问器执行通过；随后进入 `main` 时在
+  `libswiftCore 0x4c380 _$sSDyq_Sgxcis`（字典下标赋值）VM fault（rdx=0，addr=24）——
+  待查（疑似 Foundation 某个宿主桩返回 NULL 或 Swift 全局元数据访问路径）。
+  C 探针门禁与 Swift `print.swift.macho` 门禁保持 PASS。

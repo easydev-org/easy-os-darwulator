@@ -4,9 +4,46 @@
 //! run loop sources are signalled/woken flags; notification center callbacks
 //! are delivered synchronously on PostNotificationName.
 
-use std::ffi::c_void;
-use std::sync::Mutex;
-use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+use core::ffi::c_void;
+#[cfg(feature = "no-std")]
+use alloc::boxed::Box;
+#[cfg(feature = "no-std")]
+use alloc::vec::Vec;
+
+// A tiny no_std-compatible lock + clock abstraction (the host-dev build keeps
+// the std Mutex/time; the easyos build uses a spinlock and the easyrt clock).
+#[cfg(not(feature = "no-std"))]
+mod time_impl {
+    pub use std::sync::Mutex;
+    pub use std::time::{Duration, SystemTime, UNIX_EPOCH};
+    pub fn now_unix() -> f64 {
+        SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or(Duration::ZERO).as_secs_f64()
+    }
+    pub fn sleep_secs(d: f64) { if d > 0.0 { std::thread::sleep(Duration::from_secs_f64(d)); } }
+}
+#[cfg(feature = "no-std")]
+mod time_impl {
+    use core::sync::atomic::{AtomicBool, Ordering};
+    pub struct Mutex<T>(AtomicBool, core::cell::UnsafeCell<T>);
+    unsafe impl<T: Send> Sync for Mutex<T> {}
+    impl<T> Mutex<T> {
+        pub const fn new(t: T) -> Self { Mutex(AtomicBool::new(false), core::cell::UnsafeCell::new(t)) }
+        pub fn lock(&self) -> Result<Guard<'_, T>, ()> {
+            while self.0.compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed).is_err() { core::hint::spin_loop(); }
+            Ok(Guard(self))
+        }
+    }
+    pub struct Guard<'a, T>(&'a Mutex<T>);
+    impl<'a, T> core::ops::Deref for Guard<'a, T> { type Target = T; fn deref(&self) -> &T { unsafe { &*self.0.1.get() } } }
+    impl<'a, T> core::ops::DerefMut for Guard<'a, T> { fn deref_mut(&mut self) -> &mut T { unsafe { &mut *self.0.1.get() } } }
+    impl<'a, T> Drop for Guard<'a, T> { fn drop(&mut self) { self.0.0.store(false, Ordering::Release); } }
+    pub fn now_unix() -> f64 {
+        let ns = easyrt::clock::now_ns();
+        ns as f64 / 1e9
+    }
+    pub fn sleep_secs(d: f64) { if d > 0.0 { let _ = d; unsafe { easyrt::syscall_raw(easyrt::SYS_YIELD, 0, 0, [0; 4], 0, 0); } } }
+}
+use time_impl::Mutex;
 
 use crate::cf_string_bytes;
 
@@ -14,8 +51,7 @@ use crate::cf_string_bytes;
 const CF_EPOCH_OFFSET: f64 = 978_307_200.0;
 
 #[no_mangle] pub extern "C" fn CFAbsoluteTimeGetCurrent() -> f64 {
-    let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or(Duration::ZERO);
-    now.as_secs_f64() - CF_EPOCH_OFFSET
+    time_impl::now_unix() - CF_EPOCH_OFFSET
 }
 
 #[no_mangle] pub extern "C" fn CFDateCreate(_alloc: *const c_void, t: f64) -> *mut c_void {
@@ -203,12 +239,12 @@ extern "C" { fn dw_dispatch_pump() -> u64; }
             let wait = (nf - now).max(0.0);
             let cap = if seconds >= 0.0 { (deadline - now).max(0.0) } else { 0.05 };
             let d = wait.min(cap);
-            if d > 0.0 { std::thread::sleep(Duration::from_secs_f64(d.min(0.05))); }
+            time_impl::sleep_secs(d.min(0.05));
         } else if seconds < 0.0 {
-            std::thread::sleep(Duration::from_millis(10));
+            time_impl::sleep_secs(0.01);
         } else {
             let remain = deadline - now;
-            if remain > 0.0 { std::thread::sleep(Duration::from_secs_f64(remain.min(0.05))); }
+            time_impl::sleep_secs(remain.min(0.05));
         }
     }
 }

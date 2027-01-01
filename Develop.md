@@ -2871,3 +2871,13 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `DW_EASYOS_SWIFT=1`（rootfs /swift/*，QEMU_MEM=2G，disk 131072）→
   `hello swift stdlib` / `PHASE_QEMU_DARWINSERVER_SWIFT_PASS`。
 - `tests/run_all.sh` 增加 `easyos_qemu/run_qemu_darwin_swift`。
+
+### 第八批迁移：corefoundation no_std + Foundation 依赖链在 QEMU 加载（2027-01-01）
+
+- `crates/corefoundation` 加 `no-std` feature（`no_std_host.rs`、自旋 `Mutex`、
+  `easyrt::clock`）；host dev 保持不变。
+- `hostsyms::build_host` 加入 corefoundation `init`/`symbol_table`；`src/hostlibc.rs`
+  增加 libdispatch/dw_* 桩。
+- `run_qemu_darwin.sh` 支持 `DW_EASYOS_FOUNDATION=1`（11 个 dylib + headers 探针）。
+- 状态：11 dylib 加载与 initializers 通过；Foundation 探针 main 在 libswiftCore
+  字典下标处 VM fault，待继续排查。

@@ -23,6 +23,7 @@ let imagefsd = import "/home/easy-os-kernel/easy-os-coreland/imagefsd/service.nc
         { kind = "own_reply" },
         { kind = "interface", kind_id = 2 },  # IF_FS_OPEN (imagefsd)
         { kind = "untyped", bits = 27 },      # RAM untyped (frames + page tables; 128 MiB)
+        { kind = "untyped", bits = 26 },      # second RAM untyped (64 MiB) for the large dylib set
         { kind = "untyped", bits = 24 },      # page-table untyped for easy-alloc heap growth
         { kind = "interface", kind_id = 21 }, # IF_MEMMGR (memd): heap growth via child untypeds
       ],

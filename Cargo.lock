@@ -6,6 +6,7 @@ version = 4
 name = "darwinserver"
 version = "0.1.0"
 dependencies = [
+ "darwulator-corefoundation",
  "darwulator-dyld",
  "darwulator-loader",
  "darwulator-objc",
@@ -16,6 +17,13 @@ dependencies = [
  "easy-svc",
  "easyrt",
  "ux-unix",
+]
+
+[[package]]
+name = "darwulator-corefoundation"
+version = "0.1.0"
+dependencies = [
+ "easyrt",
 ]
 
 [[package]]

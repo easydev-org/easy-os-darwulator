@@ -6,6 +6,8 @@
 //! the same CFType graph our runtime uses (CFString/CFNumber/CFArray/
 //! CFDictionary/CFBoolean/CFData).
 
+#[cfg(feature = "no-std")]
+use alloc::{format, string::{String, ToString}, vec, vec::Vec};
 use std::ffi::c_void;
 use crate::{str_obj, obj_of, str_bytes, Obj, CFRetain, CFRelease,
             CFArrayAppendValue, CFArrayCreateMutable, CFArrayGetCount, CFArrayGetValueAtIndex,
@@ -66,8 +68,11 @@ fn parse_iso_date(s: &str) -> Option<f64> {
 }
 
 /// Format seconds since 1970 as "YYYY-MM-DDTHH:MM:SSZ".
+#[inline]
+fn f_floor(x: f64) -> f64 { let t = x as i64 as f64; if t > x { t - 1.0 } else { t } }
+
 fn format_iso_date(t: f64) -> String {
-    let secs = t.floor() as i64;
+    let secs = f_floor(t) as i64;
     let days = secs.div_euclid(86400);
     let rem = secs.rem_euclid(86400);
     let (y, m, d) = civil_from_days(days);

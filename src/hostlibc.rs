@@ -731,7 +731,27 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
        os_signpost_enabled, os_signpost_id_generate, _os_signpost_emit_with_name_impl, asl_log, backtrace,
        arc4random, arc4random_buf, arc4random_uniform, mach_task_self, mach_thread_self, mach_port_deallocate,
        task_threads, thread_info, thread_resume, thread_suspend, vm_deallocate, csops,
-       _availability_version_check, dyld_is_objc_constant, objc_addLoadImageFunc, vsnprintf, vfprintf, snprintf);
+       _availability_version_check, dyld_is_objc_constant, objc_addLoadImageFunc, vsnprintf, vfprintf, snprintf,
+       dispatch_get_main_queue, dispatch_get_current_queue, dispatch_get_global_queue, dispatch_queue_create,
+       dispatch_retain, dispatch_release, dispatch_activate, dispatch_resume, dispatch_suspend, dispatch_async,
+       dispatch_async_f, dispatch_sync, dispatch_sync_f, dispatch_after, dispatch_after_f, dispatch_main,
+       dispatch_assert_queue, dispatch_assert_queue_not, dispatch_set_context, dispatch_get_context,
+       dispatch_source_create, dispatch_source_set_event_handler, dispatch_source_set_event_handler_f,
+       dispatch_source_set_timer, dispatch_source_set_cancel_handler, dispatch_source_set_cancel_handler_f,
+       dispatch_source_cancel, dispatch_source_set_registration_handler, dispatch_time, dispatch_walltime,
+       dispatch_semaphore_create, dispatch_semaphore_signal, dispatch_semaphore_wait, dispatch_group_create,
+       dispatch_group_enter, dispatch_group_leave, dispatch_group_wait, dispatch_group_notify,
+       dispatch_barrier_async, dispatch_barrier_sync,
+       dw_dispatch_pump, dw_dispatch_next_ms, dw_argc, dw_argv, dw_malloc, dw_memcpy, dw_strlen, dw_getcwd,
+       dw_fs_read_file, dw_fs_write_file, dw_fs_exists, dw_fs_is_dir, dw_fs_size, dw_fs_mtime, dw_fs_mode,
+       dw_fs_mkdir, dw_fs_remove, dw_fs_move, dw_fs_copy, dw_fs_chdir, dw_fs_chmod, dw_fs_readlink,
+       dw_fs_listdir, dw_fs_free, dw_net_free, dw_net_http_request_raw, dw_proc_run, dw_epoch_from_civil,
+       dw_time_components, dw_time_interval_since_1970,
+      
+       clock_gettime_nsec_np, clock_getres, __snprintf_chk,
+       memset_s, os_release, os_signpost_id_make_with_pointer, os_unfair_recursive_lock_lock_with_options,
+       os_unfair_recursive_lock_unlock, poll, pthread_main_np, qos_class_self, voucher_adopt, voucher_copy,
+       lseek, dw_xattr_get, dw_xattr_set, dw_xattr_list, dw_xattr_remove);
     // data symbols
     t.push(("___stack_chk_guard", &raw mut __stack_chk_guard as *const () as usize));
     t.push(("__stack_chk_guard", &raw mut __stack_chk_guard as *const () as usize));
@@ -741,6 +761,16 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
     t.push(("___progname", &raw mut __progname as *const () as usize));
     t.push(("_environ", &raw mut environ as *const () as usize));
     t.push(("___error", __error as *const () as usize));
+    t.push(("__NSConcreteStackBlock", &raw mut __NSConcreteStackBlock as *const () as usize));
+    t.push(("__NSConcreteGlobalBlock", &raw mut __NSConcreteGlobalBlock as *const () as usize));
+    t.push(("__dispatch_main_q", &raw mut _dispatch_main_q as *const () as usize));
+    t.push(("__dispatch_source_type_timer", &raw mut __dispatch_source_type_timer as *const () as usize));
+    t.push(("__dispatch_source_type_read", &raw mut __dispatch_source_type_read as *const () as usize));
+    t.push(("__dispatch_source_type_write", &raw mut __dispatch_source_type_write as *const () as usize));
+    t.push(("__dispatch_source_type_signal", &raw mut __dispatch_source_type_signal as *const () as usize));
+    t.push(("__dispatch_source_type_vnode", &raw mut __dispatch_source_type_vnode as *const () as usize));
+    t.push(("__dispatch_source_type_proc", &raw mut __dispatch_source_type_proc as *const () as usize));
+    t.push(("__dispatch_queue_attr_concurrent", &raw mut __dispatch_queue_attr_concurrent as *const () as usize));
     t
 }
 
@@ -750,6 +780,132 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
 #[no_mangle]
 pub unsafe extern "C" fn ___cxa_thread_atexit_impl(f: usize, a: *mut u8, d: *mut u8) -> i32 {
     __cxa_thread_atexit_impl(f, a, d)
+}
+
+// ---- libdispatch / libSystem helpers used by Foundation --------------------
+
+#[no_mangle] pub static mut __NSConcreteStackBlock: [u8; 32] = [0; 32];
+#[no_mangle] pub static mut __NSConcreteGlobalBlock: [u8; 32] = [0; 32];
+#[no_mangle] pub static mut _dispatch_main_q: [u8; 64] = [0; 64];
+#[no_mangle] pub static mut __dispatch_source_type_timer: [u8; 64] = [0; 64];
+#[no_mangle] pub static mut __dispatch_source_type_read: [u8; 64] = [0; 64];
+#[no_mangle] pub static mut __dispatch_source_type_write: [u8; 64] = [0; 64];
+#[no_mangle] pub static mut __dispatch_source_type_signal: [u8; 64] = [0; 64];
+#[no_mangle] pub static mut __dispatch_source_type_vnode: [u8; 64] = [0; 64];
+#[no_mangle] pub static mut __dispatch_source_type_proc: [u8; 64] = [0; 64];
+#[no_mangle] pub static mut __dispatch_queue_attr_concurrent: [u8; 64] = [0; 64];
+#[no_mangle] pub unsafe extern "C" fn dispatch_get_main_queue() -> *mut u8 { &raw mut _dispatch_main_q as *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn dispatch_get_current_queue() -> *mut u8 { &raw mut _dispatch_main_q as *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn dispatch_get_global_queue(_prio: i64, _flags: u64) -> *mut u8 { &raw mut _dispatch_main_q as *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn dispatch_queue_create(_label: *const u8, _attr: *const u8) -> *mut u8 { &raw mut _dispatch_main_q as *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn dispatch_retain(_q: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_release(_q: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_activate(_q: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_resume(_q: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_suspend(_q: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_async(_q: *mut u8, _blk: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_async_f(_q: *mut u8, ctx: *mut u8, f: usize) {
+    if f != 0 { let g: extern "C" fn(*mut u8) = core::mem::transmute(f); g(ctx); }
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_sync(_q: *mut u8, _blk: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_sync_f(_q: *mut u8, ctx: *mut u8, f: usize) {
+    if f != 0 { let g: extern "C" fn(*mut u8) = core::mem::transmute(f); g(ctx); }
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_after(_when: u64, _q: *mut u8, _blk: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_after_f(_when: u64, _q: *mut u8, ctx: *mut u8, f: usize) {
+    if f != 0 { let g: extern "C" fn(*mut u8) = core::mem::transmute(f); g(ctx); }
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_main() -> ! { e::exit(0) }
+#[no_mangle] pub unsafe extern "C" fn dispatch_assert_queue(_q: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_assert_queue_not(_q: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_set_context(_o: *mut u8, _ctx: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_get_context(_o: *mut u8) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn dispatch_source_create(_ty: *const u8, _h: u64, _mask: u64, _q: *mut u8) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn dispatch_source_set_event_handler(_s: *mut u8, _b: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_source_set_event_handler_f(_s: *mut u8, _f: usize) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_source_set_timer(_s: *mut u8, _start: u64, _interval: u64, _leeway: u64) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_source_set_cancel_handler(_s: *mut u8, _b: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_source_set_cancel_handler_f(_s: *mut u8, _f: usize) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_source_cancel(_s: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_source_set_registration_handler(_s: *mut u8, _b: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_time(_when: u64, _delta: i64) -> u64 { 0 }
+#[no_mangle] pub unsafe extern "C" fn dispatch_walltime(_when: *const u8, _delta: i64) -> u64 { 0 }
+#[no_mangle] pub unsafe extern "C" fn dispatch_semaphore_create(_v: isize) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn dispatch_semaphore_signal(_s: *mut u8) -> isize { 0 }
+#[no_mangle] pub unsafe extern "C" fn dispatch_semaphore_wait(_s: *mut u8, _t: u64) -> isize { 0 }
+#[no_mangle] pub unsafe extern "C" fn dispatch_group_create() -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn dispatch_group_enter(_g: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_group_leave(_g: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_group_wait(_g: *mut u8, _t: u64) -> isize { 0 }
+#[no_mangle] pub unsafe extern "C" fn dispatch_group_notify(_g: *mut u8, _q: *mut u8, _b: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_barrier_async(_q: *mut u8, _b: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_barrier_sync(_q: *mut u8, _b: *mut u8) {}
+
+/// libdispatch/Foundation helper symbols the Rust runtime provides on the
+/// host-dev side (crates/libsystem fs_shims/net_shims): stubbed here until
+/// each subsystem is wired to easyos services.
+#[no_mangle] pub unsafe extern "C" fn dw_dispatch_pump() -> u64 { 0 }
+#[no_mangle] pub unsafe extern "C" fn dw_dispatch_next_ms() -> i64 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_argc() -> i32 { 1 }
+#[no_mangle] pub unsafe extern "C" fn dw_argv() -> *mut *mut u8 { &raw mut ARGV as *mut *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn dw_malloc(n: usize) -> *mut u8 { malloc(n) }
+#[no_mangle] pub unsafe extern "C" fn dw_memcpy(d: *mut u8, s: *const u8, n: usize) -> *mut u8 { memcpy(d, s, n) }
+#[no_mangle] pub unsafe extern "C" fn dw_strlen(s: *const u8) -> usize { strlen(s) }
+#[no_mangle] pub unsafe extern "C" fn dw_getcwd(buf: *mut u8, n: usize) -> *mut u8 {
+    if buf.is_null() || n == 0 { return core::ptr::null_mut(); }
+    *buf = b'/'; *buf.add(1) = 0; buf
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_read_file(_path: *const u8, out_len: *mut usize) -> *mut u8 {
+    if !out_len.is_null() { *out_len = 0; }
+    core::ptr::null_mut()
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_write_file(_p: *const u8, _d: *const u8, _l: usize) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_exists(_p: *const u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_is_dir(_p: *const u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_size(_p: *const u8) -> i64 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_mtime(_p: *const u8) -> i64 { 0 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_mode(_p: *const u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_mkdir(_p: *const u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_remove(_p: *const u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_move(_a: *const u8, _b: *const u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_copy(_a: *const u8, _b: *const u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_chdir(_p: *const u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_chmod(_p: *const u8, _m: i32) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_readlink(_p: *const u8, _b: *mut u8, _n: usize) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_listdir(_p: *const u8) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_free(_p: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dw_net_free(_p: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dw_net_http_request_raw(_a: *const u8, _b: usize, _c: *const u8, _d: usize, _e: *mut usize) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn dw_proc_run(_a: *const u8, _b: *const u8, _c: *mut u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_epoch_from_civil(_y: i64, _m: i64, _d: i64) -> i64 { 0 }
+#[no_mangle] pub unsafe extern "C" fn dw_time_components(_secs: f64, _out: *mut i32) {}
+#[no_mangle] pub unsafe extern "C" fn dw_time_interval_since_1970(_out: *mut f64) {}
+#[no_mangle] pub unsafe extern "C" fn clock_gettime_nsec_np(_clk: i32) -> u64 { 0 }
+#[no_mangle] pub unsafe extern "C" fn clock_getres(_clk: i32, res: *mut i64) -> i32 {
+    if !res.is_null() { *res = 0; *res.add(1) = 1_000_000; }
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn memset_s(dst: *mut u8, dstlen: usize, c: i32, n: usize) -> i32 {
+    if n > dstlen { return 22; }
+    if !dst.is_null() && n > 0 { core::ptr::write_bytes(dst, c as u8, n); }
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn os_release(_o: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn os_signpost_id_make_with_pointer(_l: *mut u8, _p: *mut u8) -> u64 { 0 }
+#[no_mangle] pub unsafe extern "C" fn os_unfair_recursive_lock_lock_with_options(_l: *mut u8, _o: u32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn os_unfair_recursive_lock_unlock(_l: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn poll(_fds: *mut u8, _n: u64, _t: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_main_np() -> i32 { 1 }
+#[no_mangle] pub unsafe extern "C" fn qos_class_self() -> u32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn voucher_adopt(_v: *mut u8) -> *mut u8 { _v }
+#[no_mangle] pub unsafe extern "C" fn voucher_copy() -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn lseek(_fd: i32, _off: i64, _whence: i32) -> i64 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_xattr_get(_p: *const u8, _n: *const u8, _b: *mut u8, _l: usize) -> isize { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_xattr_set(_p: *const u8, _n: *const u8, _v: *const u8, _l: usize, _f: i32) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_xattr_list(_p: *const u8, _b: *mut u8, _l: usize) -> isize { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_xattr_remove(_p: *const u8, _n: *const u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn __snprintf_chk(buf: *mut u8, maxlen: usize, _flag: i32, _dstlen: usize, fmt: *const u8) -> i32 {
+    snprintf(buf, maxlen, fmt)
 }
 
 /// Generic no-op implementation for Darwin symbols libswiftCore/libc++

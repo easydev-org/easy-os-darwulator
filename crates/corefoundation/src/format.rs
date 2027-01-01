@@ -1,9 +1,14 @@
 //! CFString formatting helpers (C variadic trampolines) and CFURL.
 
+#[cfg(feature = "no-std")]
+use alloc::{string::String, vec::Vec};
 use std::ffi::c_void;
 use crate::{str_obj, obj_of, str_bytes, Obj};
 
+#[cfg(not(feature = "no-std"))]
 use darwulator_hostsys::hostlibc4::{vsnprintf, malloc, free};
+#[cfg(feature = "no-std")]
+use crate::no_std_host::{malloc, free, vsnprintf};
 
 /// Darwin: CFStringRef CFStringCreateWithFormatAndArguments(CFAllocatorRef alloc,
 /// CFDictionaryRef formatOptions, CFStringRef format, va_list arguments).
@@ -241,6 +246,7 @@ fn normalize_path(p: &[u8]) -> Vec<u8> {
     if let Obj::Url(u) = &o.obj {
         let st = String::from_utf8_lossy(&u.bytes);
         let p = st.strip_prefix("file://").unwrap_or(&st);
+        #[cfg(not(feature = "no-std"))]
         if std::path::Path::new(p).exists() { return 1; }
     }
     0
@@ -457,10 +463,17 @@ fn url_part(url: *const c_void, marker: u8) -> *mut c_void {
     let Some(u) = url_of(url) else { return std::ptr::null_mut(); };
     if !u.is_file { return std::ptr::null_mut(); }
     let p = String::from_utf8_lossy(path_only(&u.bytes)).into_owned();
-    match std::fs::canonicalize(&p) {
-        Ok(c) => str_obj(c.to_string_lossy().as_bytes().to_vec()),
-        Err(_) => str_obj(path_only(&u.bytes).to_vec()),
+    #[cfg(feature = "no-std")]
+    let _ = &p;
+    #[cfg(not(feature = "no-std"))]
+    {
+        return match std::fs::canonicalize(&p) {
+            Ok(c) => str_obj(c.to_string_lossy().as_bytes().to_vec()),
+            Err(_) => str_obj(path_only(&u.bytes).to_vec()),
+        };
     }
+    #[cfg(feature = "no-std")]
+    { let _ = p; str_obj(path_only(&u.bytes).to_vec()) }
 }
 
 pub fn symbol_table() -> Vec<(&'static str, usize)> {

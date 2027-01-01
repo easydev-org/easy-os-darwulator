@@ -76,6 +76,7 @@ echo "[qemu] guest macho: $(stat -c%s "$OUT/rootfs/dw/guest.macho") bytes ($(bas
 # tests/hello/print.swift.macho; darwinserver then loads them in-process
 # (SELF_VSPACE) against its no_std hostlibc/objc and prints "hello swift stdlib".
 SWIFT_FILES=()
+SWIFT_PROBE="print.swift.macho"
 if [ "${DW_EASYOS_SWIFT:-0}" = "1" ]; then
   SW="$ROOT/tests/swiftlibs"
   for f in libswiftCore.dylib libswiftSwiftOnoneSupport.dylib libswift_Builtin_float.dylib libc++.1.dylib libc++abi.dylib libswiftDarwin.dylib; do
@@ -83,8 +84,21 @@ if [ "${DW_EASYOS_SWIFT:-0}" = "1" ]; then
     cp "$SW/$f" "$OUT/rootfs/swift_$f"
     SWIFT_FILES+=("$OUT/rootfs/swift_$f")
   done
-  cp "$ROOT/tests/hello/print.swift.macho" "$OUT/rootfs/print.swift.macho"
-  SWIFT_FILES+=("$OUT/rootfs/print.swift.macho")
+  if [ "${DW_EASYOS_FOUNDATION:-0}" = "1" ]; then
+    for f in libFoundation.dylib libCombine.dylib libDispatch.dylib libswift_Concurrency.dylib libswift_StringProcessing.dylib libswift_RegexParser.dylib libCoreFoundation.dylib; do
+      [ -f "$SW/$f" ] || { echo "[qemu] missing $SW/$f"; exit 1; }
+      cp "$SW/$f" "$OUT/rootfs/swift_$f"
+      SWIFT_FILES+=("$OUT/rootfs/swift_$f")
+    done
+    cp "$ROOT/tests/foundation/libObjectiveC.dylib" "$OUT/rootfs/swift_libObjectiveC.dylib"
+    SWIFT_FILES+=("$OUT/rootfs/swift_libObjectiveC.dylib")
+    PROBE="${DW_EASYOS_PROBE:-$ROOT/tests/foundation/headers/app.swift.macho}"
+    cp "$PROBE" "$OUT/rootfs/print.swift.macho"
+    SWIFT_FILES+=("$OUT/rootfs/print.swift.macho")
+  else
+    cp "$ROOT/tests/hello/print.swift.macho" "$OUT/rootfs/print.swift.macho"
+    SWIFT_FILES+=("$OUT/rootfs/print.swift.macho")
+  fi
 fi
 
 # ---- CUBEIMG1 rootfs blob (disk content-store object for imagefsd) ----
@@ -119,7 +133,7 @@ PYEOF
 echo "[qemu] rootfs: $(stat -c%s "$OUT/rootfs.img") bytes"
 
 DISK_BLOCKS=65536; [ "${DW_EASYOS_SWIFT:-0}" = "1" ] && DISK_BLOCKS=131072
-[ "${DW_EASYOS_SWIFT:-0}" = "1" ] && export QEMU_MEM="${QEMU_MEM:-2G}"
+[ "${DW_EASYOS_SWIFT:-0}" = "1" ] && export QEMU_MEM="${QEMU_MEM:-3G}"
 echo "[qemu] generating EASYSVM2 manifest + disk"
 "$EM" "$OUT/manifest.bin" --nickel "$HERE/qemu_darwin.ncl" --check "$OUT/elfs" 2>&1 | sed 's/^/[qemu] /'
 "$EM" "$OUT/manifest.bin" --nickel "$HERE/qemu_darwin.ncl" \
@@ -136,7 +150,19 @@ timeout "${QEMU_TIMEOUT:-30}" qemu-system-x86_64 \
 
 tr -d '\000' < "$OUT/serial.log" | grep -aE "darwinserver|DARWIN|macho|sel4|\[init\]|\[imagefsd\]" | sed 's/^/[serial] /' || true
 if [ "${DW_EASYOS_SWIFT:-0}" = "1" ]; then
-  tr -d '\000' < "$OUT/serial.log" | grep -aE "swift|darwin-lator|hello|DARWIN" | sed 's/^/[serial] /' || true
+  tr -d '\000' < "$OUT/serial.log" | grep -aE "swift|darwin-lator|hello|hdr|DARWIN" | sed 's/^/[serial] /' || true
+  if [ "${DW_EASYOS_FOUNDATION:-0}" = "1" ]; then
+    if grep -aq "DARWINSERVER_EASYOS_OK" "$OUT/serial.log" \
+       && grep -aq "DARWIN_LATOR_OK" "$OUT/serial.log" \
+       && grep -aq "hdrC=hdr-decl len=8 n=42 arr=2" "$OUT/serial.log" \
+       && grep -aq "hdrF=https example.com /p 8443" "$OUT/serial.log" \
+       && grep -aq "swift selftest ok" "$OUT/serial.log" \
+       && ! grep -aq "DARWINSERVER_EASYOS_FAIL" "$OUT/serial.log" \
+       && ! grep -aq "DARWIN_LATOR_FAIL" "$OUT/serial.log"; then
+      echo "PHASE_QEMU_FOUNDATION_PASS"; exit 0
+    fi
+    echo "PHASE_QEMU_FOUNDATION_FAIL"; exit 1
+  fi
   if grep -aq "DARWINSERVER_EASYOS_OK" "$OUT/serial.log" \
      && grep -aq "DARWIN_LATOR_OK" "$OUT/serial.log" \
      && grep -aq "hello swift stdlib" "$OUT/serial.log" \

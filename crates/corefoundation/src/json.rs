@@ -4,6 +4,8 @@
 //! Parse produces CFDictionary/CFArray/CFString/CFNumber/CFBoolean/CFNull.
 //! Serialize accepts the same CF graph and emits compact UTF-8 JSON.
 
+#[cfg(feature = "no-std")]
+use alloc::{string::String, vec::Vec};
 use std::ffi::c_void;
 use crate::{str_obj, obj_of, str_bytes, Obj, CFRetain, CFRelease, CF_TYPE_STRING, CF_TYPE_ARRAY,
             CF_TYPE_DICTIONARY, CF_TYPE_NUMBER, CF_TYPE_BOOLEAN, CF_TYPE_NULL,
@@ -11,9 +13,18 @@ use crate::{str_obj, obj_of, str_bytes, Obj, CFRetain, CFRelease, CF_TYPE_STRING
             CFDictionarySetValue, CFNumberCreate, CFBooleanGetValue, CFStringGetCStringPtr,
             kCFBooleanTrue, kCFBooleanFalse, kCFNull, CF_TYPE_DATA};
 
+#[cfg(not(feature = "no-std"))]
 #[inline] unsafe fn malloc(n: usize) -> *mut u8 { darwulator_hostsys::host().heap_alloc(n) }
+#[cfg(not(feature = "no-std"))]
 #[inline] unsafe fn free(p: *mut u8) { darwulator_hostsys::host().heap_free(p) }
+#[cfg(not(feature = "no-std"))]
 #[inline] unsafe fn memcpy(d: *mut u8, s: *const u8, n: usize) -> *mut u8 { darwulator_hostsys::host().mem_copy(d, s, n) }
+#[cfg(feature = "no-std")]
+#[inline] unsafe fn malloc(n: usize) -> *mut u8 { crate::no_std_host::malloc(n) }
+#[cfg(feature = "no-std")]
+#[inline] unsafe fn free(p: *mut u8) { crate::no_std_host::free(p) }
+#[cfg(feature = "no-std")]
+#[inline] unsafe fn memcpy(d: *mut u8, s: *const u8, n: usize) -> *mut u8 { crate::no_std_host::memcpy(d, s, n) }
 
 fn cstr_ptr(p: *const c_void) -> *const u8 {
     if p.is_null() { return std::ptr::null(); }

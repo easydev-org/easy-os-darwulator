@@ -5,11 +5,21 @@
 //! CFBoolean, CFNull, CFData. Objects are heap boxes with a common header;
 //! the public CF types are opaque pointers (as on Darwin).
 
+#![cfg_attr(feature = "no-std", no_std)]
 #![allow(non_snake_case)]
 
-use std::collections::HashMap;
-use std::ffi::c_void;
-use std::sync::atomic::{AtomicUsize, Ordering};
+#[cfg(feature = "no-std")]
+#[macro_use]
+extern crate alloc;
+#[cfg(feature = "no-std")]
+extern crate core as std;
+#[cfg(feature = "no-std")]
+use alloc::{boxed::Box, format, string::{String, ToString}, vec, vec::Vec};
+#[cfg(feature = "no-std")]
+mod no_std_host;
+
+use core::ffi::c_void;
+use core::sync::atomic::{AtomicUsize, Ordering};
 
 mod runloop;
 mod format;
@@ -686,7 +696,14 @@ fn desc(p: *const c_void) -> String {
 
 #[no_mangle] pub extern "C" fn CFShow(p: *const c_void) {
     let s = desc(p);
+    #[cfg(not(feature = "no-std"))]
     println!("{s}");
+    #[cfg(feature = "no-std")]
+    {
+        let mut b = s.into_bytes();
+        b.push(b'\n');
+        unsafe { crate::no_std_host::write(1, b.as_ptr(), b.len()); }
+    }
 }
 
 #[no_mangle] pub extern "C" fn CFShowStr(p: *const c_void) { CFShow(p); }
@@ -877,7 +894,17 @@ fn utf16_len_of(utf8: &[u8]) -> usize { utf16_len(&String::from_utf8_lossy(utf8)
 #[no_mangle] pub extern "C" fn CFTimeZoneGetTypeID() -> u64 { CF_TYPE_TIMEZONE }
 #[no_mangle] pub extern "C" fn CFTimeZoneCopySystem() -> *mut c_void {
     // Read TZ env or default UTC; localtime is not needed for name purposes.
+    #[cfg(not(feature = "no-std"))]
     let name = std::env::var("TZ").unwrap_or_else(|_| "GMT".to_string());
+    #[cfg(feature = "no-std")]
+    let name = {
+        let p = unsafe { crate::no_std_host::getenv(b"TZ\0".as_ptr()) };
+        if p.is_null() { String::from("GMT") } else {
+            let mut v = Vec::new(); let mut i = 0usize;
+            while unsafe { *p.add(i) } != 0 { v.push(unsafe { *p.add(i) }); i += 1; }
+            String::from_utf8_lossy(&v).into_owned()
+        }
+    };
     alloc_obj(CF_TYPE_TIMEZONE, Obj::TimeZone { name: name.into_bytes() })
 }
 #[no_mangle] pub extern "C" fn CFTimeZoneResetSystem() {}
@@ -925,24 +952,29 @@ fn utf16_len_of(utf8: &[u8]) -> usize { utf16_len(&String::from_utf8_lossy(utf8)
 /// CFBundleCopyInfoDictionaryInDirectory(alloc, url): parse Contents/Info.plist
 /// of a file URL (or the directory itself) as a CFDictionary.
 #[no_mangle] pub extern "C" fn CFBundleCopyInfoDictionaryInDirectory(_alloc: *const c_void, url: *const c_void) -> *mut c_void {
-    let Some(o) = (unsafe { obj_of(url) }) else { return std::ptr::null_mut(); };
+    let Some(o) = (unsafe { obj_of(url) }) else { return core::ptr::null_mut(); };
     let path = match &o.obj {
         Obj::Url(u) => { let st = String::from_utf8_lossy(&u.bytes); st.strip_prefix("file://").unwrap_or(&st).to_string() }
         Obj::String { utf8, .. } => String::from_utf8_lossy(utf8).into_owned(),
-        _ => return std::ptr::null_mut(),
+        _ => return core::ptr::null_mut(),
     };
-    let p = std::path::Path::new(&path);
-    let candidates = [p.join("Contents/Info.plist"), p.join("Info.plist"), p.to_path_buf()];
-    for c in candidates {
-        if let Some(data) = darwulator_hostsys::host().file_read_all(&c.to_string_lossy()) {
-            let d = CFDataCreate(std::ptr::null(), data.as_ptr(), data.len() as isize);
-            let mut fmt = 0u64;
-            let r = plist::CFPropertyListCreateWithData(std::ptr::null(), d, 0, &mut fmt, std::ptr::null_mut());
-            CFRelease(d);
-            if !r.is_null() { return r; }
+    #[cfg(not(feature = "no-std"))]
+    {
+        let p = std::path::Path::new(&path);
+        let candidates = [p.join("Contents/Info.plist"), p.join("Info.plist"), p.to_path_buf()];
+        for c in candidates {
+            if let Some(data) = darwulator_hostsys::host().file_read_all(&c.to_string_lossy()) {
+                let d = CFDataCreate(core::ptr::null(), data.as_ptr(), data.len() as isize);
+                let mut fmt = 0u64;
+                let r = plist::CFPropertyListCreateWithData(core::ptr::null(), d, 0, &mut fmt, core::ptr::null_mut());
+                CFRelease(d);
+                if !r.is_null() { return r; }
+            }
         }
     }
-    std::ptr::null_mut()
+    #[cfg(feature = "no-std")]
+    { let _ = path; }
+    core::ptr::null_mut()
 }
 #[no_mangle] pub static mut kCFBundleVersionKey: *const c_void = std::ptr::null();
 #[no_mangle] pub static mut kCFBundleIdentifierKey: *const c_void = std::ptr::null();

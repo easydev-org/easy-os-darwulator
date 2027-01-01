@@ -378,6 +378,8 @@ pub fn fs_reader(path: &str) -> Option<Vec<u8>> {
 /// `hostsyms::build_host()` (hostlibc + darwulator_objc no_std), dylib
 /// initializers run, ObjC classes are registered, then `main` is called.
 fn run_swift_guest(main_file: &[u8]) -> bool {
+    puts(b"[darwin-lator] heap grow="); putn(easy_alloc::grow_bytes() as u64);
+    puts(b" free="); putn(easy_alloc::free_bytes() as u64); puts(b"\n");
     darwulator_objc::objc_init();
     let vm = match vmm::EasyrtVmm::new_self() {
         Some(v) => v,
@@ -393,7 +395,9 @@ fn run_swift_guest(main_file: &[u8]) -> bool {
         Ok(l) => l,
         Err(e) => { puts(b"[darwin-lator] swift=dylibs_failed: "); puts(e.as_bytes()); puts(b"\n"); return false; }
     };
-    puts(b"[darwin-lator] swift=dylibs=ok libs="); putn(libs.len() as u64); puts(b"\n");
+    puts(b"[darwin-lator] swift=dylibs=ok libs="); putn(libs.len() as u64);
+    puts(b" grow="); putn(easy_alloc::grow_bytes() as u64);
+    puts(b" free="); putn(easy_alloc::free_bytes() as u64); puts(b"\n");
     let img = match darwulator_dyld::load_exec(&mut host, main_file, &libs) {
         Ok(i) => i,
         Err(e) => { puts(b"[darwin-lator] swift=exec_failed: "); puts(e.as_bytes()); puts(b"\n"); return false; }
@@ -439,8 +443,42 @@ fn run_swift_guest(main_file: &[u8]) -> bool {
             Err(e) => { puts(b"[darwin-lator] swift=init_failed: "); puts(e.as_bytes()); puts(b"\n"); return false; }
         }
     }
+    // Initialize Swift class metadata (field offsets / vpWvd symbols) for the
+    // Foundation classes the ObjC probe allocates directly: invoke each class
+    // metadata accessor (`...CMa`) with a null "requested metadata" argument,
+    // exactly as Swift callers do.
+    {
+        for lib in &libs {
+            let is_fnd = lib.path.ends_with("libFoundation.dylib");
+            let is_appkit = lib.path.ends_with("libAppKit.dylib");
+            if !is_fnd && !is_appkit { continue; }
+            let mut names: Vec<&String> = lib.exports.keys()
+                .filter(|n| {
+                    if !n.ends_with("CMa") { return false; }
+                    if is_fnd {
+                        return n.contains("NSString") || n.contains("NSData") || n.contains("NSArray")
+                            || n.contains("NSDictionary") || n.contains("NSURL")
+                            || n.contains("NSDate") || n.contains("NSNumber")
+                            || n.contains("NSLock") || n.contains("NSIndexSet") || n.contains("NSURLComponents");
+                    }
+                    n.contains("NSImageCMa") || n.contains("NSImageRepCMa")
+                        || n.contains("NSBitmapImageRepCMa") || n.contains("NSApplicationCMa")
+                        || n.contains("NSWindowCMa") || n.contains("NSViewCMa")
+                })
+                .collect();
+            names.sort();
+            for n in names {
+                if let Some(&addr) = lib.exports.get(n) {
+                    let f: extern "C" fn(usize) -> usize = unsafe { core::mem::transmute(addr as *const ()) };
+                    let _ = f(0);
+                }
+            }
+        }
+        puts(b"[darwin-lator] swift=cma_done\n");
+    }
     let entry = img.macho.entry.unwrap_or(0);
     if entry == 0 { puts(b"[darwin-lator] swift=no_entry\n"); return false; }
+    puts(b"[darwin-lator] swift=inits_done; call_main\n");
     let rc = call_guest_main(entry, 1, core::ptr::null_mut(), core::ptr::null_mut());
     puts(b"[darwin-lator] swift=rc="); putn(rc as u64); puts(b"\n");
     true
