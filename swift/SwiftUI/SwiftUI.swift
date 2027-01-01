@@ -1027,8 +1027,10 @@ public struct AnyTransition {
     public static let slide = AnyTransition(name: "slide")
     public static let scale = AnyTransition(name: "scale")
     public static let `default` = AnyTransition(name: "opacity")
-    public static func move(edge: Edge) -> AnyTransition { return AnyTransition(name: "move") }
-    public static func asymmetric(insertion: AnyTransition, removal: AnyTransition) -> AnyTransition { return AnyTransition(name: "asymmetric") }
+    public static func move(edge: Edge) -> AnyTransition { return AnyTransition(name: "move(edge:\(edge))") }
+    public static func asymmetric(insertion: AnyTransition, removal: AnyTransition) -> AnyTransition {
+        return AnyTransition(name: "asymmetric(\(insertion.name)&\(removal.name))")
+    }
     public func combined(with other: AnyTransition) -> AnyTransition { return AnyTransition(name: name + "+" + other.name) }
     public func animation(_ a: Animation?) -> AnyTransition { return self }
 }
@@ -4514,6 +4516,13 @@ public struct _RenderStats {
     public var navTitles: [String] = []
     public var rowSeparators: [String] = []
     public var foregroundStyles: [String] = []
+    // P2.2 (P0-1): deterministic animation / transition frame diagnostics.
+    // Appended at the end of the struct so prebuilt binaries keep their
+    // field offsets for every earlier member.
+    public var animationFrames: [String] = []      // "label@t=0.5 alpha=0.7 scale=0.85"
+    public var animationProgress: Double = 0.5
+    public var transitionDetails: [String] = []    // "name => descriptor@p=0.5 alpha=.. dx=.. dy=.. scale=.."
+
 }
 
 struct _Env {
@@ -7421,11 +7430,56 @@ public final class _SwiftUIRenderer {
         case "animation":
             if let a = m.anim { stats.animations.append(a.label) }
             else if let lbl = m.args["label"], lbl != "none" { stats.animations.append(lbl) }
+            // P2.2 (P0-1): deterministic animation frame — at the global
+            // progress t (default 0.5, DW_SW_ANIM_T override) the animated
+            // view is drawn with the eased alpha/scale/offset for its kind.
+            // Only non-degenerate frames are transformed so prebuilt probes
+            // that measure the final layout keep their golden output.
+            if rect.width > 0 && rect.height > 0 {
+                let anim: Animation = m.anim ?? Animation(.easeInOut, duration: 0.25)
+                let t = _dwAnimationProgress
+                stats.animationProgress = t
+                let v = _dwAnimValue(anim, at: t)
+                let alpha = 0.25 + 0.75 * v
+                let scale = 0.8 + 0.2 * v
+                stats.animationFrames.append("\(anim.label)@t=\(t) alpha=\(alpha) scale=\(scale)")
+                ctx.saveGState()
+                let cx = rect.midX, cy = rect.midY
+                ctx.translateBy(x: cx, y: cy)
+                ctx.scaleBy(x: CGFloat(scale), y: CGFloat(scale))
+                ctx.translateBy(x: -cx, y: -cy)
+                ctx.setAlpha(ctx.alpha * CGFloat(alpha))
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                ctx.restoreGState()
+                return
+            }
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return
         case "transition":
-            stats.transitions.append(m.args["name"] ?? "default")
+            let tname = m.args["name"] ?? "default"
+            stats.transitions.append(tname)
+            // P2.2 (P0-1): record the full descriptor and the transition
+            // geometry at the current progress; on a non-degenerate frame the
+            // view is drawn transformed like an insertion at progress p.
+            let tdesc = tname
+            let p = 1.0 - _dwAnimationProgress
+            stats.transitionProgress = p
+            let g = _dwTransitionGeometry(tdesc, progress: p)
+            stats.transitionDetails.append("\(tname) => \(tdesc)@p=\(p) alpha=\(g.alpha) dx=\(g.dx) dy=\(g.dy) scale=\(g.scale)")
+            if rect.width > 0 && rect.height > 0 && (g.alpha != 1 || g.dx != 0 || g.dy != 0 || g.scale != 1) {
+                ctx.saveGState()
+                let cx = rect.midX, cy = rect.midY
+                ctx.translateBy(x: cx + CGFloat(g.dx) * rect.width, y: cy + CGFloat(g.dy) * rect.height)
+                ctx.scaleBy(x: CGFloat(g.scale), y: CGFloat(g.scale))
+                ctx.translateBy(x: -cx, y: -cy)
+                ctx.setAlpha(ctx.alpha * CGFloat(g.alpha))
+                n.childRects = [rect]
+                _draw(child, rect: rect, env: env, ctx: ctx)
+                ctx.restoreGState()
+                return
+            }
             n.childRects = [rect]
             _draw(child, rect: rect, env: env, ctx: ctx)
             return

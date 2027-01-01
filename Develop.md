@@ -2532,3 +2532,39 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_CORETEXT_PASS` 3 次。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P2.2 SwiftUI：Animation / Transition 深化（P0-1）
+
+- `swift/SwiftUI/SwiftUIAnimationP40.swift`（新）：
+  - `_dwAnimationProgress`（默认 0.5；`DW_SW_ANIM_T` 环境变量或
+    `_dwSetAnimationProgress(_:)` 覆盖，用于首/中/末帧）。
+  - `_dwAnimCurve(kind, t)`：linear/easeIn/easeOut/easeInOut/spring（critically
+    damped `1-(1-t)^3`）。
+  - `_DwAnimMeta` + `_dwAnimMeta(_:)` 从 `Animation.label`（`kind:dur=…,delay=…,
+    speed=…,repeat=…,forever=…,autoreverse=…`）解析；`_dwAnimValue(_:at:)` 实现
+    delay、repeatCount/repeatForever、autoreverse、speed 语义；
+    `_dwAnimDescriptor` 输出 `easeInOut:dur=0.25`。
+  - `_dwTransitionDescriptor` / `_dwTransitionRegister` / `_dwTransitionParts`；
+    `_dwTransitionGeometry(descriptor, progress:)` → `(alpha, dx, dy, scale)`，
+    支持 `move(edge:leading/trailing/top/bottom)`、`push(from:…)`、`opacity`、
+    `slide`、`scale`、`offset(x:y:)`、`blurReplace`、`asymmetric(a&b)`（取
+    insertion 前半段）、`combined`（按 `+` 拼接逐项叠加）。
+- `swift/SwiftUI/SwiftUI.swift`：
+  - `_RenderStats` 末尾追加 `animationFrames: [String]`、
+    `animationProgress: Double`、`transitionDetails: [String]`（追加到 struct
+    末尾以保住旧字段偏移）。
+  - `AnyTransition.move(edge:)` 返回 `AnyTransition(name: "move(edge:\(edge))")`；
+    `asymmetric` 编码 `asymmetric(<ins>&<rem>)`（`combined(with:)` 原样相加）。
+  - `_draw` 的 `animation` 分支：当帧非退化（w/h>0）时按 `t =
+    _dwAnimationProgress` 与 `v = _dwAnimValue(anim, at: t)` 计算
+    alpha = 0.25+0.75v、scale = 0.8+0.2v，围绕帧中心变换后 `saveGState` 绘制，
+    并记录 `"<label>@t=<t> alpha=<a> scale=<s>"`；`transition` 分支记录
+    `"<name> => <descriptor>@p=<1-t> alpha=… dx=… dy=… scale=…"`，设置
+    `transitionProgress = 1 - t`，非退化帧时按几何变换绘制。
+  - 只在非退化帧变换：预编译旧探针（-0.0 宽）保持 golden 不变。
+- `swift/SwiftUI/SwiftUISurface4P27.swift` / `SwiftUIMembers3P27.swift`：
+  `push(from:)` → `push(from:\(edge))`，`offset(...)` → `offset(x:…,y:…)`。
+- 门禁：`tests/modern/swiftui` 新增 `anim2`/`anim3`/`trans2`/`trans3` 行 →
+  `MODERN_SWIFTUI_PASS` 3 次；`tests/ui/run2.sh`（`anim=easeInOut:0.25 trans=slide`）、
+  `tests/ui/run_p273.sh` 自 golden 不变（仍 PASS）。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。

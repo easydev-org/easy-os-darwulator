@@ -342,8 +342,8 @@ extension Transition where Self == OpacityTransition {
     public static var opacity: OpacityTransition { return OpacityTransition() }
 }
 extension AnyTransition {
-    public static func offset(_ offset: CGSize) -> AnyTransition { return AnyTransition(name: "offset") }
-    public static func offset(x: CGFloat = 0, y: CGFloat = 0) -> AnyTransition { return AnyTransition(name: "offset") }
+    public static func offset(_ offset: CGSize) -> AnyTransition { return AnyTransition(name: "offset(x:\(offset.width),y:\(offset.height))") }
+    public static func offset(x: CGFloat = 0, y: CGFloat = 0) -> AnyTransition { return AnyTransition(name: "offset(x:\(x),y:\(y))") }
 }
 
 // ---- Anchor / gradients / shaders ------------------------------------------

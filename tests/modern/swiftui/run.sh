@@ -22,6 +22,10 @@ mods3=rel=true trans=true group=true overlay=true
 mods4=private=true count=15 statusBar=1 safe=1 tight=1 menu=true
 mods5=styles=true count=9 text=true other=true
 mods6=phase=true all=true kf=true trail=true tl=0.0/5.0/10.0 dur=2.0
+anim2=curve=0.25/0.75/0.5/1.0 desc=easeInOut:dur=0.25 val=0.25
+anim3=frame=true label=easeInOut:0.25 p=0.5 t0=true t5=true t1=true text=true
+trans2=names=move(edge:leading)+opacity|asymmetric(scale&opacity)|push(from:bottom) details=3 move=true asym=true push=true p0=0.75
+trans3=move=0.75,-0.25,0.0 scale=0.5 slide=0.5 asym=1.0,0.5 ident=true
 SWIFTUI_PROBE_DONE
 EXP
 )"

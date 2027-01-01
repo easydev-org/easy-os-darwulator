@@ -31,7 +31,7 @@ extension Animation {
 }
 extension AnyTransition {
     public static func modifier<E: ViewModifier>(active: E, identity: E) -> AnyTransition { return AnyTransition(name: "modifier") }
-    public static func push(from edge: Edge) -> AnyTransition { return AnyTransition(name: "push") }
+    public static func push(from edge: Edge) -> AnyTransition { return AnyTransition(name: "push(from:\(edge))") }
     public static func scale(scale: CGFloat, anchor: UnitPoint = .center) -> AnyTransition { return AnyTransition(name: "scale") }
 }
 

@@ -246,6 +246,45 @@ struct SwiftUIProbe {
         _dwKeyframeTime = 0.0
         let tl = KeyframeTimeline(initialValue: 0.0) { LinearKeyframe(10.0, duration: 2.0) }
         print("mods6=phase=\(ph.stats.texts.contains("ph=2") && ph.stats.phaseAnimatorPhases == [0, 1, 2]) all=\(ph.stats.phaseAnimatorTexts == ["ph=0", "ph=1", "ph=2"]) kf=\(kf.stats.texts.contains("kf=5.0")) trail=\(kf.stats.keyframeEvaluated == ["kf=0.0,kf=5.0,kf=10.0"]) tl=\(tl.value(time: 0.0))/\(tl.value(time: 1.0))/\(tl.value(time: 2.0)) dur=\(tl.duration)")
+        // ---- P2.2 (P0-1): Animation curve / deterministic frames + Transition descriptors ----
+        print("anim2=curve=\(_dwAnimCurve("easeIn", 0.5))/\(_dwAnimCurve("easeOut", 0.5))/\(_dwAnimCurve("linear", 0.5))/\(_dwAnimCurve("spring", 1.0)) desc=\(_dwAnimDescriptor(.easeInOut)) val=\(_dwAnimValue(.linear, at: 0.25))")
+        struct AnimProbe: View {
+            var body: some View {
+                Text("A").frame(width: 100, height: 20).animation(.easeInOut)
+            }
+        }
+        _dwSetAnimationProgress(0.0)
+        let ra0 = _SwiftUIRenderer(width: 100, height: 20)
+        _ = ra0.render(AnimProbe())
+        _dwSetAnimationProgress(0.5)
+        let ra5 = _SwiftUIRenderer(width: 100, height: 20)
+        _ = ra5.render(AnimProbe())
+        _dwSetAnimationProgress(1.0)
+        let ra1 = _SwiftUIRenderer(width: 100, height: 20)
+        _ = ra1.render(AnimProbe())
+        _dwSetAnimationProgress(nil)
+        let f0 = ra0.stats.animationFrames.first ?? "", f5 = ra5.stats.animationFrames.first ?? "", f1 = ra1.stats.animationFrames.first ?? ""
+        print("anim3=frame=\(ra5.stats.animationFrames.count == 1) label=\(ra5.stats.animations.first ?? "") p=\(ra5.stats.animationProgress) t0=\(f0.contains("t=0.0 alpha=0.25 scale=0.8")) t5=\(f5.contains("t=0.5 alpha=0.625 scale=0.9")) t1=\(f1.contains("t=1.0 alpha=1.0 scale=1.0")) text=\(ra5.stats.texts.contains("A"))")
+        struct TransProbe: View {
+            var body: some View {
+                VStack {
+                    Text("m").frame(width: 100, height: 20).transition(.move(edge: .leading).combined(with: .opacity))
+                    Text("s").frame(width: 100, height: 20).transition(.asymmetric(insertion: .scale, removal: .opacity))
+                    Text("p").frame(width: 100, height: 20).transition(.push(from: .bottom))
+                }
+            }
+        }
+        _dwSetAnimationProgress(0.25)
+        let rt = _SwiftUIRenderer(width: 100, height: 60)
+        _ = rt.render(TransProbe())
+        _dwSetAnimationProgress(nil)
+        let td = rt.stats.transitionDetails
+        print("trans2=names=\(rt.stats.transitions.joined(separator: "|")) details=\(td.count) move=\(td.count > 0 && td[0].contains("move(edge:leading)+opacity") && td[0].contains("p=0.75") && td[0].contains("dx=-0.75") && td[0].contains("alpha=0.25")) asym=\(td.count > 1 && td[1].contains("asymmetric(scale&opacity)")) push=\(td.count > 2 && td[2].contains("push(from:bottom)") && td[2].contains("dy=0.75")) p0=\(rt.stats.transitionProgress)")
+        let gm = _dwTransitionGeometry("move(edge:leading)+opacity", progress: 0.25)
+        let gs = _dwTransitionGeometry("scale", progress: 0.5)
+        let gl = _dwTransitionGeometry("slide", progress: 0.5)
+        let ga = _dwTransitionGeometry("asymmetric(scale&opacity)", progress: 0.5)
+        print("trans3=move=\(gm.alpha),\(gm.dx),\(gm.dy) scale=\(gs.scale) slide=\(gl.dy) asym=\(ga.alpha),\(ga.scale) ident=\(_dwTransitionGeometry("identity", progress: 0.5).alpha == 1.0)")
         print("SWIFTUI_PROBE_DONE")
     }
 }
