@@ -19,6 +19,7 @@ src="$1"; out="$2"; obj="${out%.macho}.o"
   -I swift/UniformTypeIdentifiers -I swift/UserNotifications \
   -I swift/CoreTransferable -I swift/DeveloperToolsSupport \
   -I swift/QuartzCore -I swift/Metal -I swift/SwiftUI -I swift/CoreText \
+  -I swift/CryptoKit -I swift/ServiceManagement \
   -emit-object -o "$obj" "$src"
 "$LD" -arch x86_64 -platform_version macos 26.0 26.0 -undefined dynamic_lookup \
   -o "$out" "$obj" \
@@ -26,9 +27,10 @@ src="$1"; out="$2"; obj="${out%.macho}.o"
   -L swift/Foundation -L swift/ObjectiveC -L swift/AppKit -L swift/CoreGraphics \
   -L swift/Combine -L swift/Observation -L swift/QuartzCore -L swift/SwiftUI \
   -L swift/Dispatch -L swift/Metal -L swift/CoreText \
+  -L swift/CryptoKit -L swift/ServiceManagement \
   -F "$SDK/System/Library/Frameworks" \
   -framework ImageIO -framework Security -framework CoreServices \
   -framework CFNetwork -framework CoreFoundation \
   -lFoundation -lObjectiveC -lAppKit -lDispatch -lSwiftUI -lObservation \
-  -lCombine -lCoreGraphics -lQuartzCore -lMetal -lCoreText -lSystem -lswiftCore
+  -lCombine -lCoreGraphics -lQuartzCore -lMetal -lCoreText -lCryptoKit -lServiceManagement -lSystem -lswiftCore
 rm -f "$obj"

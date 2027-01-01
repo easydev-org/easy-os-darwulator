@@ -2706,3 +2706,28 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `MODERN_FILECOORD_PASS` 3 次（同时 `MODERN_FS_PASS` / `MODERN_FSEVENTS_PASS`）。
 - 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
   gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
+### P3.5 ServiceManagement：SMAppService
+
+- `swift/ServiceManagement/ServiceManagement.swift`（新模块；构建：
+  `bash $HOME/work/build_servicemgmt.sh`；install_name
+  `/System/Library/Frameworks/ServiceManagement.framework/Versions/A/ServiceManagement`，
+  dyld 已有 `ServiceManagement.framework → libServiceManagement.dylib` 映射）：
+  - `SMAppService`：`mainApp`、`agent(plistName:)`、`daemon(plistName:)`、
+    `loginItem(identifier:)`；`status`（0 notRegistered / 1 enabled /
+    2 requiresApproval / 3 notFound）；`registerAndReturnError(_:)`；
+    `unregisterAndReturnError(_:)`（未注册时返回 false + NSError code 1）；
+    `unregister(completionHandler:)`；`statusForLegacyPlist(at:)`（文件存在 →
+    enabled，否则 notFound）；`openSystemSettingsLoginItems()`。
+  - 状态持久化：`$HOME/Library/Application Support/darwulator-servicemanagement/
+    <kind>-<ident>.status`（`DW_SM_DIR` 可覆盖），文件内容为状态数字；
+    unregister 删除文件。
+  - `tests/modern/build_swift.sh` 增加 `-I swift/CryptoKit -I
+    swift/ServiceManagement` 与 `-lCryptoKit -lServiceManagement`。
+  - **坑**：`String.trimmingCharacters(in: .whitespacesAndNewlines)` 命中本
+    Foundation 的 fatalError 桩（CharacterSet.whitespacesAndNewlines）→
+    手动过滤空白字符；`@objc` 不能修饰带 `URL` 参数的静态方法。
+- 门禁：`tests/modern/sys/sm.swift` + run.sh 的 `out_sm/want_sm`（运行前删除
+  `$HOME/Library/Application Support/darwulator-servicemanagement`）→
+  `MODERN_SM_PASS` 3 次（`MODERN_SYS_PASS` 同时通过）。
+- 回归：run_all 111/111、corpus_real PASS、host_gate PASS、tier2 PASS、
+  gui_apps（Rectangle WINDOW_CREATED / KeyCastr LOAD_OK）。
