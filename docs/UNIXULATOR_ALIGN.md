@@ -279,3 +279,35 @@ DARWINSERVER_EASYOS_OK
   Vmm 将在后续并入根 `src/`）。
 - host dev 兼容：`crates/rt`、`crates/darwinserver` 的 `host_symbols` 改用
   `BTreeMap`（与 dyld 的 `HashMap` 别名一致）。
+
+## 8. 第三批：hashbrown + FsSession 读取真实 Mach-O（2026-01-01）
+
+- `hashbrown`（no_std HashMap，std 的同一实现；`foldhash` 确定性 hasher）加入
+  `crates/loader`、`crates/dyld`：`pub type HashMap<K,V> = hashbrown::HashMap<K,V>;`
+  `HashSet` 同理。`crates/rt` 的 `host_symbols()` 仍在边界 `collect()` 成
+  `darwulator_dyld::HashMap`。
+- `src/abi.rs`：`compat_init` 额外发现 `IF_MEMMGR`（startup slot 5）与页表
+  untyped（slot 4），调用 `easy_alloc::init_memmgr(mem, pt)` 并预增长 8 MiB
+  heap（与 unixulator 同理：memmgr 租约上限 128）。没有这一步，`alloc::vec!`
+  会在第一次分配时 panic。
+- `src/main.rs` 自检新增 FsSession 路径：`easy_svc::fs::FsClient::open(fs_slot)`
+  → `size` + `read_at` 循环（4 KiB frame 每次约 3.8 KiB）读
+  `/dw/guest.macho` → `loader::parse` → `EasyrtVmm` 逐段 `map/copy`。
+- `tests/easyos_qemu/qemu_darwin.ncl`：服务 = `platformd` + `memd`（pool_bits 25）
+  + `stored` + `imagefsd` + `darwinserver`（requires: own_ep, own_reply,
+  IF_FS_OPEN(2), untyped 27, untyped 24, IF_MEMMGR(21)）。
+- `run_qemu_darwin.sh`：把 `tests/modern/window/probe.macho`（31 KiB）打进
+  CUBEIMG1 rootfs 的 `/dw/guest.macho`（`--rootfs ... --rootfs-service imagefsd`），
+  启动 QEMU 后断言：
+  `macho=fsession_ok=1 size=31184`、`macho=parsed=1 segs=5 type=2`、
+  `macho=mapped=1`、`sel4=frames=11 maps=11 protects=3`。
+- 实测串口：
+  ```
+  [darwin-lator] macho=fsession_ok=1 size=31184
+  [darwin-lator] macho=parsed=1 segs=5 type=2
+  [darwin-lator] macho=mapped=1
+  [darwin-lator] sel4=frames=11 maps=11 protects=3
+  DARWIN_LATOR_OK
+  DARWINSERVER_EASYOS_OK
+  PHASE_QEMU_DARWINSERVER_PASS
+  ```

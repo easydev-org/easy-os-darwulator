@@ -18,8 +18,9 @@ use alloc::string::{String, ToString};
 use alloc::vec;
 use alloc::vec::Vec;
 
-pub type HashMap<K, V> = BTreeMap<K, V>;
-pub type HashSet<T> = BTreeSet<T>;
+/// `no_std` HashMap/HashSet via `hashbrown` (same as std's, no OS entropy).
+pub type HashMap<K, V> = hashbrown::HashMap<K, V>;
+pub type HashSet<T> = hashbrown::HashSet<T>;
 
 use darwulator_loader::{MachO, Segment};
 

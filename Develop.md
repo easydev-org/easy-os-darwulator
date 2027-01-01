@@ -2815,3 +2815,16 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   换成字符串工具。
 - 根 `darwinserver` 依赖二者并自检 Mach-O 解析 + framework alias（QEMU PASS）。
 - 删除旧 `crates/darwinserver`；`crates/rt` 的 host_symbols 改 BTreeMap。
+
+### 第三批迁移：hashbrown + FsSession 读真实 Mach-O（2026-01-01）
+
+- `crates/loader`/`crates/dyld` 的 `HashMap` 改为 `hashbrown::HashMap`
+  （no_std，`default-hasher` 的 foldhash）；`crates/rt` 在边界
+  `collect()` 成 `darwulator_dyld::HashMap`。
+- `src/abi.rs`：`easy_alloc::init_memmgr(mem_slot, pt_slot)` + 8 MiB 预增长；
+  manifest 需要 `memd`（IF_MEMMGR）与第二个 untyped（页表用）。
+- `src/main.rs` 自检：`FsClient::open` → `size`/`read_at` 循环 →
+  `loader::parse` → `EasyrtVmm::map/copy`；QEMU 断言
+  `macho=fsession_ok=1` / `macho=parsed=1 segs=5 type=2` / `macho=mapped=1`。
+- QEMU 系统服务：platformd + memd + stored + imagefsd + darwinserver；
+  rootfs 里放 `tests/modern/window/probe.macho` 作为 `/dw/guest.macho`。

@@ -17,7 +17,7 @@
 use alloc::collections::BTreeMap;
 use alloc::vec::Vec;
 use easyrt as rt;
-use easy_svc::caps;
+use easy_svc::{caps, startup};
 
 /// Legacy capability rights bits used by the ABI layer (same as unixulator).
 pub const CAP_READ: u8 = 1 << 0;
@@ -98,6 +98,23 @@ pub fn compat_init() {
     s.ut_list = list;
     // Keep slot 128 free for easy-alloc's memmgr receive slot.
     unsafe { caps::bump_slot_allocator(129); }
+    // Heap growth: hand easy-alloc the memmgr endpoint (IF_MEMMGR, startup
+    // slot 5) and one untyped for its explicit PageTables (slot 4).
+    let mem_slot = startup::cap_slot(5).unwrap_or(0);
+    let pt_slot = startup::cap_slot(4).unwrap_or(0);
+    if pt_slot != 0 { st().ut_list.retain(|&u| u != pt_slot); }
+    easy_alloc::init_memmgr(mem_slot, pt_slot);
+    // Pre-grow the heap so the server starts with a few large arenas (same
+    // reasoning as unixulator: memmgr caps leases at 128).
+    let target: usize = 8 * 1024 * 1024;
+    let mut hold: Vec<Vec<u8>> = Vec::new();
+    for _ in 0..8 {
+        if easy_alloc::grow_bytes() >= target { break; }
+        let mut v: Vec<u8> = Vec::new();
+        if v.try_reserve_exact(4 * 1024 * 1024).is_err() { break; }
+        hold.push(v);
+    }
+    drop(hold);
 }
 
 fn uts() -> Vec<u64> { st().ut_list.clone() }

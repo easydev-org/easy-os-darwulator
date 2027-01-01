@@ -10,6 +10,7 @@ host-env = []
 
 [dependencies]
 darwulator-loader = { path = "../loader", default-features = false }
+hashbrown = { version = "0.17.2", default-features = false, features = ["default-hasher"] }
 darwulator-hostsys = { path = "../hostsys-host", optional = true }
 
 [workspace]

@@ -8,15 +8,14 @@
 #![no_std]
 extern crate alloc;
 
-use alloc::collections::BTreeMap;
 use alloc::vec;
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;
 
-/// Minimal string-keyed map (replaces `std::collections::HashMap`; the loader
-/// only needs lookup/insert/iteration, so a BTreeMap keeps it no_std).
-pub type HashMap<K, V> = BTreeMap<K, V>;
+/// `no_std` HashMap: `hashbrown` (the same implementation std's HashMap is
+/// built on; pure `alloc`, deterministic `foldhash` hasher, no OS entropy).
+pub type HashMap<K, V> = hashbrown::HashMap<K, V>;
 
 
 pub const MH_MAGIC_64: u32 = 0xfeed_facf;

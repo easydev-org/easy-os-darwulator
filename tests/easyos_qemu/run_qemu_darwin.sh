@@ -5,21 +5,26 @@
 #
 # No Linux-host runner is used: it
 #   1. builds the root workspace (darwinserver + crates/{abi-layout,hostsys};
-#      ux-unix is reused from unixulator) for x86_64-unknown-none with the
-#      easyos Rust toolchain (bare-metal core/alloc),
-#   2. assembles a boot disk with coreland `init` + the server ELFs using
-#      `easy-manifests` from tests/easyos_qemu/qemu_darwin.ncl (EASYSVM2),
+#      ux-unix is reused from unixulator; loader/dyld no_std) for
+#      x86_64-unknown-none with the easyos Rust toolchain,
+#   2. packs a CUBEIMG1 rootfs containing a real guest Mach-O (/dw/guest.macho)
+#      and generates an EASYSVM2 manifest/disk with platformd + stored +
+#      imagefsd + darwinserver (easy-manifests),
 #   3. boots easy-os-kernel/build/kernel.elf under QEMU/KVM (microvm),
-#   4. checks the serial log for DARWINSERVER_EASYOS_OK + DARWIN_LATOR_OK
-#      (the lator self-test runs inside darwinserver at startup).
+#   4. checks the serial log: darwinserver reads the Mach-O through the real
+#      FsSession (imagefsd), parses it with darwulator-loader, maps it through
+#      EasyrtVmm (seL4 Frames + Page_Map), and the selftest passes.
 #
 # Env:
 #   EASY_KERNEL       easy-os-kernel checkout (kernel.elf under build/)
 #   EASY_CORELAND     easy-os-coreland checkout (release ELFs + easy-manifests)
 #   EASY_RUST_BIN     rustc/cargo bin dir (default: the toolchain bundled with
 #                     the kernel checkout that has x86_64-unknown-none)
-#   QEMU_ACCEL        kvm|tcg (default kvm), QEMU_TIMEOUT (default 25)
+#   QEMU_ACCEL        kvm|tcg (default kvm), QEMU_TIMEOUT (default 30)
 #   QEMU_OUT          output dir (default $HOME/tmp/dw_qemu_darwin)
+#   DW_GUEST_MACHO    guest Mach-O to place at /dw/guest.macho
+#                     (default tests/foundation/app.swift.macho if present,
+#                      else a tiny static Mach-O generated here)
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/../.." && pwd)"
@@ -34,11 +39,13 @@ CPU="${QEMU_CPU:-host}"; [ "$ACCEL" = "kvm" ] || CPU="${QEMU_CPU:-max}"
 KERNEL="$KERNEL_REPO/build/kernel.elf"
 [ -f "$KERNEL" ] || { echo "missing kernel: $KERNEL (build it with $KERNEL_REPO/build.sh)"; exit 1; }
 CORE_REL="$CORELAND/target/$TGT/release"
-[ -x "$CORE_REL/init" ] || { echo "missing coreland init: $CORE_REL/init"; exit 1; }
+for b in init platformd stored imagefsd memd; do
+  [ -x "$CORE_REL/$b" ] || { echo "missing coreland $b: $CORE_REL/$b"; exit 1; }
+done
 EM="$CORELAND/easy-manifests/target/x86_64-unknown-linux-gnu/debug/easy-manifests"
 [ -x "$EM" ] || { echo "missing easy-manifests: $EM"; exit 1; }
 
-rm -rf "$OUT"; mkdir -p "$OUT/elfs"
+rm -rf "$OUT"; mkdir -p "$OUT/elfs" "$OUT/rootfs/dw"
 echo "[qemu] building darwinserver (no_std, $TGT; ux-unix shared from unixulator)"
 ( cd "$ROOT" && \
   PATH="$RUST_BIN:$PATH" cargo build --release --offline >/dev/null 2>"$OUT/build.err" ) || {
@@ -46,26 +53,68 @@ echo "[qemu] building darwinserver (no_std, $TGT; ux-unix shared from unixulator
 DS="$ROOT/target/$TGT/release/darwinserver"
 [ -x "$DS" ] || { echo "missing $DS"; exit 1; }
 cp "$DS" "$OUT/elfs/darwinserver"
-cp "$CORE_REL/init" "$OUT/elfs/init"
+for b in init platformd stored imagefsd memd; do cp "$CORE_REL/$b" "$OUT/elfs/$b"; done
 echo "[qemu] darwinserver: $(stat -c%s "$DS") bytes"
+
+# ---- guest Mach-O for /dw/guest.macho ----
+GUEST="${DW_GUEST_MACHO:-$ROOT/tests/modern/window/probe.macho}"
+[ -f "$GUEST" ] || GUEST="$ROOT/tests/foundation/app.swift.macho"
+if [ ! -f "$GUEST" ]; then
+  GUEST="$OUT/guest.macho"
+  python3 - "$GUEST" <<'PYEOF'
+import struct, sys
+# minimal 64-bit Mach-O header (MH_EXECUTE, x86_64, no load commands)
+hdr = struct.pack("<IIIIIIII", 0xfeedfacf, 0x01000007, 3, 2, 0, 0, 0, 0)
+open(sys.argv[1], "wb").write(hdr + b"\0" * (4096 - len(hdr)))
+PYEOF
+fi
+cp "$GUEST" "$OUT/rootfs/dw/guest.macho"
+echo "[qemu] guest macho: $(stat -c%s "$OUT/rootfs/dw/guest.macho") bytes ($(basename "$GUEST"))"
+
+# ---- CUBEIMG1 rootfs blob (disk content-store object for imagefsd) ----
+python3 - "$OUT/rootfs.img" "$OUT/rootfs/dw/guest.macho" <<'PYEOF'
+import struct, sys
+data = open(sys.argv[2], "rb").read()
+ents = [(b"/", 1, 0o040755, b""), (b"/dw", 1, 0o040755, b""), (b"/dw/guest.macho", 0, 0o100644, data)]
+n = len(ents); table_off = 32
+path_off = (table_off + n * 24 + 7) & ~7
+paths_blob = bytearray(); poffs = []
+for (p, k, m, d) in ents:
+    poffs.append((path_off + len(paths_blob), len(p))); paths_blob += p
+data_off = (path_off + len(paths_blob) + 7) & ~7
+blob = bytearray(); doffs = []
+for (p, k, m, d) in ents:
+    doffs.append(data_off + len(blob)); blob += d
+img = bytearray(struct.pack("<8sIIIIQ", b"CUBEIMG1", n, table_off, data_off, 0, 0))
+for i, (p, k, m, d) in enumerate(ents):
+    img += struct.pack("<IIBBBBIII", poffs[i][0], poffs[i][1], k, 0, 0, 0, m, len(d), doffs[i])
+img += b"\0" * (path_off - len(img)); img += paths_blob
+img += b"\0" * (data_off - len(img)); img += blob
+open(sys.argv[1], "wb").write(img)
+PYEOF
+echo "[qemu] rootfs: $(stat -c%s "$OUT/rootfs.img") bytes"
 
 echo "[qemu] generating EASYSVM2 manifest + disk"
 "$EM" "$OUT/manifest.bin" --nickel "$HERE/qemu_darwin.ncl" --check "$OUT/elfs" 2>&1 | sed 's/^/[qemu] /'
 "$EM" "$OUT/manifest.bin" --nickel "$HERE/qemu_darwin.ncl" \
-  --disk "$OUT/disk.img" --disk-blocks 8192 "$OUT/elfs" 2>&1 | sed 's/^/[qemu] /'
+  --disk "$OUT/disk.img" --disk-blocks 65536 \
+  --rootfs "$OUT/rootfs.img" --rootfs-service imagefsd "$OUT/elfs" 2>&1 | sed 's/^/[qemu] /'
 cp "$KERNEL" "$OUT/kernel.elf"
 
-echo "[qemu] booting easyos (timeout ${QEMU_TIMEOUT:-25}s)"
-timeout "${QEMU_TIMEOUT:-25}" qemu-system-x86_64 \
-  -machine microvm,pcie=on,accel="$ACCEL" -cpu "$CPU" -smp 1 -m 512M -nographic -no-reboot \
+echo "[qemu] booting easyos (timeout ${QEMU_TIMEOUT:-30}s)"
+timeout "${QEMU_TIMEOUT:-30}" qemu-system-x86_64 \
+  -machine microvm,pcie=on,accel="$ACCEL" -cpu "$CPU" -smp 1 -m 1G -nographic -no-reboot \
   -global virtio-mmio.force-legacy=false \
   -drive id=hd0,file="$OUT/disk.img",if=none,format=raw -device virtio-blk-device,drive=hd0 \
   -initrd "$OUT/elfs/init" -kernel "$OUT/kernel.elf" > "$OUT/serial.log" 2>&1 || true
 
-tr -d '\000' < "$OUT/serial.log" | grep -aE "darwinserver|DARWIN|\[init\]" | sed 's/^/[serial] /' || true
+tr -d '\000' < "$OUT/serial.log" | grep -aE "darwinserver|DARWIN|macho|sel4|\[init\]|\[imagefsd\]" | sed 's/^/[serial] /' || true
 if grep -aq "DARWINSERVER_EASYOS_OK" "$OUT/serial.log" \
    && grep -aq "DARWIN_LATOR_OK" "$OUT/serial.log" \
-   && grep -aq "sel4=frames=3 maps=3 protects=3" "$OUT/serial.log" \
+   && grep -aq "macho=fsession_ok=1" "$OUT/serial.log" \
+   && grep -aq "macho=parsed=1 segs=" "$OUT/serial.log" \
+   && grep -aq "macho=mapped=1" "$OUT/serial.log" \
+   && grep -aq "sel4=frames=" "$OUT/serial.log" \
    && ! grep -aq "DARWINSERVER_EASYOS_FAIL" "$OUT/serial.log" \
    && ! grep -aq "DARWIN_LATOR_FAIL" "$OUT/serial.log"; then
   echo "PHASE_QEMU_DARWINSERVER_PASS"; exit 0

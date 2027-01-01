@@ -150,6 +150,65 @@ fn selftest() -> bool {
     if dwabi::STAT64_SIZE != 144 || dwabi::STAT64_SIZE_OFF != 96 || dwabi::SYS_MMAP != 197 {
         puts(b"[darwin-lator] abi layout failed\n"); return false;
     }
+    // Mach-O loader (no_std): read /dw/guest.macho over the real easyos
+    // FsSession (imagefsd, IF_FS_OPEN) and parse it with darwulator-loader.
+    {
+        // cap slots: 0 own ep, 1 own reply, 2 IF_FS_OPEN (imagefsd), 3 untyped
+        let fs_slot = startup::cap_slot(2).unwrap_or(0);
+        puts(b"[darwin-lator] macho=fs_slot="); putn(fs_slot); puts(b"\n");
+        if fs_slot != 0 {
+            unsafe {
+                if let Some(mut fs) = easy_svc::fs::FsClient::open(fs_slot) {
+                    // FsClient's 4 KiB frame carries ~3.8 KiB per call; loop
+                    // with read_at to load the whole Mach-O.
+                    let total = fs.size(b"/dw/guest.macho").unwrap_or(0) as usize;
+                    let mut out = alloc::vec![0u8; total.max(4096)];
+                    let mut got = 0usize;
+                    while got < out.len() {
+                        match fs.read_at(b"/dw/guest.macho", got as u64, &mut out[got..]) {
+                            Ok(0) => break,
+                            Ok(n) => got += n,
+                            Err(_) => break,
+                        }
+                    }
+                    let r: Result<usize, u32> = Ok(got);
+                    match r {
+                        Ok(n) if n >= 32 => {
+                            puts(b"[darwin-lator] macho=fsession_ok=1 size="); putn(n as u64); puts(b"\n");
+                            match loader::parse(&out[..n]) {
+                                Ok(m) => {
+                                    puts(b"[darwin-lator] macho=parsed=1 segs="); putn(m.segments.len() as u64);
+                                    puts(b" type="); putn(m.filetype as u64); puts(b"\n");
+                                    // map the guest Mach-O through EasyrtVmm (seL4 Frames + Page_Map)
+                                    use darwulator_dyld::Vmm;
+                                    match vmm::EasyrtVmm::new() {
+                                        Some(mut vm) => {
+                                            let mut ok = true;
+                                            for seg in &m.segments {
+                                                if seg.name == "__PAGEZERO" || seg.vmsize == 0 { continue; }
+                                                if !vm.map(seg.vmaddr, seg.vmsize) { ok = false; break; }
+                                                let fsz = core::cmp::min(seg.filesize, seg.vmsize) as usize;
+                                                if fsz > 0 && (seg.fileoff as usize) + fsz <= n {
+                                                    vm.copy(seg.vmaddr, &out[seg.fileoff as usize..seg.fileoff as usize + fsz]);
+                                                }
+                                            }
+                                            puts(b"[darwin-lator] macho=mapped="); putn(if ok { 1 } else { 0 }); puts(b"\n");
+                                            if !ok { return false; }
+                                        }
+                                        None => { puts(b"[darwin-lator] macho=vmm_failed\n"); return false; }
+                                    }
+                                }
+                                Err(_) => { puts(b"[darwin-lator] macho=parsed=0\n"); return false; }
+                            }
+                        }
+                        _ => { puts(b"[darwin-lator] macho=fsession_ok=0\n"); }
+                    }
+                } else {
+                    puts(b"[darwin-lator] macho=fsclient_open_failed\n");
+                }
+            }
+        }
+    }
     // Mach-O loader (no_std): a minimal 64-bit Mach-O header parses; a bad
     // magic is rejected; the chained-fixup export trie of an empty image is
     // empty.

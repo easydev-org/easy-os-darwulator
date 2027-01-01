@@ -9,5 +9,6 @@ host-mem = ["dep:darwulator-hostsys"]
 
 [dependencies]
 darwulator-hostsys = { path = "../hostsys-host", optional = true }
+hashbrown = { version = "0.17.2", default-features = false, features = ["default-hasher"] }
 
 [workspace]

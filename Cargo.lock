@@ -22,11 +22,15 @@ name = "darwulator-dyld"
 version = "0.1.0"
 dependencies = [
  "darwulator-loader",
+ "hashbrown",
 ]
 
 [[package]]
 name = "darwulator-loader"
 version = "0.1.0"
+dependencies = [
+ "hashbrown",
+]
 
 [[package]]
 name = "dw-abi-layout"
@@ -75,6 +79,21 @@ version = "0.1.0"
 source = "git+https://github.com/easydev-org/easy-os-kernel.git?branch=main#443526abd672545f350ed59c5e2250f8b2d4ee61"
 dependencies = [
  "easy-abi",
+]
+
+[[package]]
+name = "foldhash"
+version = "0.2.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
+
+[[package]]
+name = "hashbrown"
+version = "0.17.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc"
+dependencies = [
+ "foldhash",
 ]
 
 [[package]]
