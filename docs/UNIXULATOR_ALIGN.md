@@ -1,0 +1,178 @@
+# darwulator 对齐 unixulator / coreland / kernel 架构（2026-01-01）
+
+> 依据：`easydev-org/easy-os-kernel`（branch `main`，seL4 ABI + `easyrt`）、
+> `easydev-org/easy-os-coreland`（branch `main`：`easy-svc` / `easy-abirt` /
+> `easy-alloc` / `init` / `displayd` / `vfsd` / `timerd` / `consoled` / `netd` /
+> `zoned` / `memd`）、`easydev-org/unixulator`（`linuxserver`，ring-3 Linux ABI
+> server）、`easydev-org/easy-os-userland`（Wayland compositor / manifest 约定）。
+>
+> 目标：darwulator 从“Linux 宿主上的用户态兼容层 + 一个遗留的 easyrt 试验后端”
+> 改造为 **easyos ring-5 用户态 ABI server（`darwinserver`）**，结构、编译目标、
+> 服务接入方式与 unixulator 完全一致；测试一律在 QEMU 启动的 easyos 内跑。
+
+---
+
+## 1. 三层定位（与 coreland / unixulator 一致）
+
+```
+ring 0  easy-os-kernel (seL4 机制)        caps / VSpace / TCB / IPC / Untyped / Page_Map
+ring 4  easy-os-coreland                  init + drivers + stored/vfsd/imagefsd/minixfsd/sqfsd
+                                          + netd + displayd + timerd/consoled/named/memd/zoned
+ring 5  ABI servers (userland)            linuxserver (unixulator) / darwinserver (本仓库)
+                                          + compositors / zone managers
+app     guest Mach-O (macOS x86_64)       Rectangle / KeyCastr / Swift 测试程序
+```
+
+- **darwulator 在 easyos 上只有一个 ring-5 进程：`darwinserver`**。它拥有全部
+  Darwin 用户态状态（Mach-O 加载、地址空间、线程、fd/port 表、syscall 语义、
+  WindowServer 状态），只通过 seL4 机制原语（`easyrt`）+ coreland 服务端点
+  （`easy-svc`）与外界交互。
+- **不再有内核改动**：像 unixulator 一样，Darwin 语义全部在 ring 3 实现；
+  seL4 只提供 cap/VSpace/TCB/Endpoint/Notification。
+- **不再以 Linux 宿主作为验收路径**：`darwulator-rt`（base-linux runner）降级
+  为纯开发辅助（仅用于快速迭代 Swift/ObjC dylib 的语义调试），**所有门禁/回归
+  一律在 `qemu-system-x86_64` 启动的 easyos（kernel.elf + coreland init +
+  manifest）内运行**。
+
+## 2. 编译边界：哪些代码用 nostd / no_std，哪些保留原 ABI
+
+关键区分不是“Rust 还是 Swift”，而是 **代码运行在哪里**：
+
+### A. 运行在 easyos ring-3 进程内 → `no_std`，编到 `x86_64-unknown-none`
+
+这些 crate/文件是 **内核兼容层（ABI server）**，必须：
+`#![no_std]` + `#![no_main]`（bin）+ `easyrt::easy_entry!(main)` +
+`easy-svc`（session/startup/caps/ipc）+ `easy-abirt`（GuestBackend/Personality/
+mem/ctx/fault）+ `easy-alloc`（`#[global_allocator]`，`alloc` crate 可用，**没有
+std**：没有 `std::fs` / `std::process` / `std::env` / `std::io` / `std::sync::Mutex`
+（用 `easy_abirt::sync` 或 `easy-svc` 自带的锁）），链接参数与 unixulator 相同：
+
+```toml
+# .cargo/config.toml
+[build]
+target = "x86_64-unknown-none"
+[target.x86_64-unknown-none]
+rustflags = [
+  "-C","panic=abort", "-C","relocation-model=pic", "-C","opt-level=2",
+  "-C","debuginfo=0", "-C","link-arg=-nostdlib", "-C","link-arg=-static",
+  "-C","link-arg=-no-pie", "-C","link-arg=--image-base=0x8000000000",
+  "-C","link-arg=--build-id=none",
+]
+```
+
+| crate（目标） | 现状 | 目标形态 | 说明 |
+|---|---|---|---|
+| `crates/loader` | 已无 `std::`（仅 `hostsys`） | 保持 no_std | Mach-O 解析/段映射/chained fixups；纯数据逻辑，加 `#![no_std]` + `extern crate alloc` |
+| `crates/dyld` | 已无 `std::`（`VmmHost`/`Host` trait） | 保持 no_std | dylib 图/fixups/初始化器；`LinuxHost` 移出（或 `#[cfg(feature="host")]`），easyos 用 `VmmHost + EasyrtVmm` |
+| `crates/hostsys` | 目前是 `std` 宿主抽象 | **拆两个后端** | `easyos` 后端（默认，`easyrt`/`easy-svc` 实现：fs→FsSession、time→timerd、console→consoled/`debug_put_char`、net→netd、proc→init/zoned）；`linux` 后端仅 dev-only（`--features host-dev`） |
+| `crates/libsystem` | 154 处 `std::`（`Vec`/`String`/`HashMap`/`std::fs`/`std::sync`） | **no_std 化** | 把 `std::` 换成 `alloc::`/`core::`；`std::fs` 改走 `hostsys`（FsSession）；`std::sync::Mutex` 改 `easy_abirt::sync::Mutex` 或 spinlock；`libc_extra` 里 `std::os::unix` 等宿主依赖移入 `host-dev` 模块 |
+| `crates/objc` | 9 处 `std::` | no_std 化 | class registry / msgSend / ARC；`HashMap` → `alloc::collections::BTreeMap` 或自建表 |
+| `crates/corefoundation` | 159 处 `std::` | no_std 化 | CFString/Array/Dictionary/...；`std::sync` → spinlock，`std::collections` → `alloc::collections` |
+| `crates/darwinserver` | 现在是 `std` bin + 旧 `easyrt`（`sel4-align` 分支）+ 旧 `easy-os-servers` | **重写为 no_std ring-3 server** | 入口 `#![no_std] #![no_main]` + `easyrt::easy_entry!(main)` + `easy-svc` + `easy-abirt`；`src/service.rs` + `service.ncl`；通过 `easy_svc::startup` 读 cap；`console_write` 打串口日志 |
+| `crates/rt`（`darwulator-rt`） | `std` base-linux runner | **dev-only**（不进门禁） | 保留作本机快速调试；CI/验收不再使用 |
+| `crates/objc`/`libsystem` 中仅宿主用的 shim（`dlopen` 宿主库、`std::process::Command`） | 存在 | 移到 `host-dev` feature | easyos 上用 `easy-svc` 的 net/fs/display 替代 |
+
+### B. 运行在 guest（Mach-O 用户态）里 / 被 guest 动态链接 → 保留原 ABI
+
+这些是 **Apple ABI 的框架实现**，必须继续用 `x86_64-apple-macosx26.0` +
+`swiftc`/`clang` + `ld64.lld` 编译为 **Mach-O dylib / .swiftmodule**，由
+`darwinserver` 里的 `loader`/`dyld` 加载进 guest 地址空间（它们不跑在
+easyos ring-3 上，而是跑在 guest 的 ring-3 里，通过 syscall 陷入 darwinserver）：
+
+- `swift/Foundation`、`swift/AppKit`、`swift/SwiftUI`、`swift/Combine`、
+  `swift/Observation`、`swift/CoreGraphics`、`swift/CoreText`、`swift/QuartzCore`、
+  `swift/Metal`、`swift/CoreImage`、`swift/AVFoundation`、`swift/AVFAudio`、
+  `swift/CoreData`、`swift/WebKit`、`swift/CoreML`、`swift/Vision`、
+  `swift/Security`、`swift/CryptoKit`、`swift/ServiceManagement`、`swift/ImageIO`、
+  `swift/PDFKit`、`swift/Network`/`CFNetwork`、`swift/OSLog`、
+  `swift/UniformTypeIdentifiers`、`swift/UserNotifications`、`swift/Dispatch`、
+  `swift/ObjectiveC`、`swift/CoreVideo`、`swift/IOSurface`、`swift/CoreAudio` 等
+  （**全部保持原样：Swift/ObjC 源码，`swift/build_ui.sh` / `build_tier2.sh` 构建**）。
+- 它们依赖的宿主符号（`dw_fs_*`、`dw_objc_msg*`、`objc_msgSend` 等）由
+  `darwinserver` 的 `host_symbols()` 表解析到 **no_std 的 `libsystem`/`objc`/
+  `corefoundation` 实现**——即 A 部分的 crate 同时是 guest 的“宿主 libc/运行时”。
+- `third_party/`（duktape、Swift 工具链、SDK 头文件等）与 `swift/*.sh` 构建脚本、
+  `tools/sdkgen` 等 **宿主工具** 继续用宿主 ABI（Linux x86_64 / shell / python）。
+
+### C. 测试夹具（guest 程序）→ 保留 Apple ABI（Mach-O）
+
+`tests/**` 里用 `swiftc -target x86_64-apple-macosx26.0` 或
+`clang -target x86_64-apple-macosx26.0` 编出的 `.macho` 仍是 **guest 二进制**，
+必须保持 Apple ABI（它们是被 darwinserver 加载的“被兼容对象”，不是服务器代码）。
+测试的 **运行器** 从 Linux 宿主改为 QEMU easyos 内的 `darwinserver`。
+
+## 3. darwinserver 的 unixulator 化结构
+
+对照 unixulator：
+
+| unixulator | darwulator（目标） |
+|---|---|
+| `src/main.rs`（`#![no_std] #![no_main]`，`e::easy_entry!(main)`，7683 行） | `crates/darwinserver/src/main.rs`（no_std，`easy_entry!`）：fault endpoint 循环 + `easy_abirt` 事件循环，分派 Darwin syscall / page fault / Mach trap |
+| `src/service.rs`（`ServiceDecl` + `embed_service!`） | `crates/darwinserver/src/service.rs`：`PROVIDES = []`，`REQUIRES = [OwnEndpoint, OwnReply, Interface(IF_FS_OPEN), Untyped(29), Interface(IF_DISPLAY_MGR), Interface(IF_INPUT), Interface(IF_NET_REQ), Interface(IF_MEMMGR), ...]` |
+| `service.ncl`（Nickel manifest） | `crates/darwinserver/service.ncl`（同名结构，`lib.mkService { name = "darwinserver", ... }`） |
+| `src/abi.rs`（Linux syscall 表/常量） | `crates/darwinserver/src/abi.rs`（Darwin BSD syscall 表/常量 + Mach trap 表 + `struct stat`/dirent 等 Apple 布局） |
+| `src/vfs_mod.rs`（imagefs lower + overlay） | `crates/darwinserver/src/vfs.rs`：`easy-svc` FsSession 客户端 + VFS 合成（rootfs 来自 imagefsd/vfsd） |
+| `src/drm_virt.rs`（DRM/fb0 虚拟化） | `crates/darwinserver/src/display.rs`：`displayd` arena Frame + damage/present；guest 的 WindowServer 用 winsrv 合成后 present |
+| `crates/hostsys`（`EasyOsHostSys`） | 同名 crate：easyos 后端（`easyrt`/`easy-svc`），保留 `LinuxHostSys` 仅 `host-dev` |
+| `crates/abi-layout` / `crates/ux-unix` | `crates/abi-layout`（Darwin 结构体布局）+ 可复用 `easy-abirt`/`easy-svc`（Darwin 不需要另建 unix 层，直接 `easy_abirt`） |
+| `.cargo/config.toml`（`x86_64-unknown-none`，image base `0x8000000000`） | 同（新增，放 `crates/darwinserver/.cargo/config.toml` 或 workspace 根） |
+| `easy-abirt::Personality` | `impl easy_abirt::Personality for Darwin`：`State = Vec<DwProc>`（guest 进程/线程表），`syscall` → Darwin BSD/Mach 分派，`fault` → `vma_fault_action` |
+| `easy-abirt::mem`（VMA/Page/Frame/FCACHE/ELF64） | 复用；Mach-O 加载仍用 `loader`/`dyld`，`GuestBackend` 接 `EasyrtVmm` |
+| `easy-svc::fs::FsClient` | guest 的 `NSFileManager`/`open`/`stat` 等落到 FsSession |
+| `easy-svc::display` / `displayd` | guest 的 framebuffer/窗口系统 present 到 displayd |
+| `easy-svc::net` / `netd` | guest 的 socket 落到 netd |
+| `easy-svc::timer` / `timerd` | `mach_absolute_time`/`nanosleep`/`Task.sleep` 的时钟与等待 |
+| `easy-svc::startup` | `startup_argv`/`startup_env`（如 `ZONE_FS_ROOT`、`DW_LIBDIRS`） |
+| `easy_svc::session::serve` | darwinserver 的控制端点（IF_DARWIN 或 init 的 `IF_INIT_CTL`）用于探针/zone manager 查询状态 |
+
+## 4. 迁移步骤（建议顺序）
+
+1. **P0 — no_std 编译面**：给 `loader`/`dyld`/`libsystem`/`objc`/`corefoundation`/
+   `hostsys` 加 `#![no_std]` + `alloc`；把 `std::fs`/`std::process`/`std::sync`/
+   `std::collections` 替换为 `hostsys`/`easy_abirt`/`alloc` 版本；`hostsys` 拆
+   `easyos`（默认）与 `host-dev` 两个后端。验收：`cargo build --target
+   x86_64-unknown-none -p darwulator-{loader,dyld,libsystem,objc,corefoundation,hostsys}`。
+2. **P1 — darwinserver 重写为 ring-3 server**：`#![no_std] #![no_main]` +
+   `easyrt::easy_entry!(main)` + `easy-svc::session` + `easy_abirt`；fault
+   endpoint 循环（`create_endpoint` / `TCB_SetFaultEndpoint` / `TCB_ReadRegs` /
+   `TCB_WriteRegs` / `SYS_REPLY`）；替换 `easyrt` 依赖到
+   `easy-os-kernel@main`，`easy-svc` 依赖到 `easy-os-coreland@main`；
+   `service.rs` + `service.ncl`；去掉所有 `std::`/`std::process::exit`。
+3. **P2 — QEMU 测试基座**：把 `tests/easyos_qemu/*` 迁到
+   `easy-os-kernel@main`（seL4 ABI）+ `easy-os-coreland`（`init` + `easy-manifests`
+   + `EASYSVM2` manifest + `virtio-blkd`/`virtio-gpud`/`virtio-netd` +
+   `stored`/`imagefsd`/`vfsd`/`displayd`/`timerd`/`consoled`/`named`/`memd`）；
+   参考 `coreland/tests/run_qemu.sh` 的启动方式（`-machine microvm -initrd
+   elfs/init -kernel kernel.elf`，manifest 由 `easy-manifests` 从 `service.ncl`
+   生成）。**删除/停用 host 上的 `tests/run_all.sh` 作为验收路径**，改为
+   `tests/easyos_qemu/run_all_qemu.sh`：QEMU 里跑每个 modern 探针（guest Mach-O
+   经 darwinserver），以串口日志标记判定 PASS/FAIL。
+4. **P3 — 能力接入**：`FsSession`（imagefsd/vfsd）→ guest 文件系统；`displayd`
+   arena → winsrv 合成 present；`virtio-inputd` → evdev 输入；`netd` → socket；
+   `timerd` → 时钟/睡眠；`memd` → guest 内存增长；`zoned`/`init` → 服务生命周期。
+5. **P4 — 移除遗留**：`crates/rt` 标为 dev-only；`tests/easyos_qemu/ring3_*.rs`
+   与旧 `easyrt`/`imagefs_rs`/`easy-os-servers` 引用删除；`docs/COMPATIBILITY.md`
+   的 easyos 状态从“PARTIAL”更新为 QEMU 实测结果。
+
+## 5. 测试策略（一律 QEMU easyos）
+
+- **唯一验收入口**：`bash tests/easyos_qemu/run_all_qemu.sh`（或 `matrix.sh`）：
+  1. 构建 kernel（`easy-os-kernel/build.sh`，`EASYOS_UP=1` 可选）；
+  2. 构建 coreland 服务 + `init` + `easy-manifests`（`easy-os-coreland`）；
+  3. 构建 `darwinserver`（`x86_64-unknown-none`）与 guest Mach-O 探针（Apple
+     ABI，仍用 `swiftc`/`clang` + `ld64.lld`）；
+  4. 用 `easy-manifests` 从 `service.ncl` 生成 `EASYSVM2` manifest + 磁盘
+     （`stored`/`imagefsd`/`vfsd` 的 rootfs 里放 guest Mach-O、Swift 运行时
+     dylib 与探针依赖）；
+  5. `qemu-system-x86_64 -machine microvm,pcie=on,accel=kvm -cpu host -m 1G
+     -nographic -no-reboot -initrd elfs/init -kernel kernel.elf -drive ...
+     -device virtio-blk-device -device virtio-gpu-device -device virtio-net-device`；
+  6. 在串口日志里找每个探针的 PASS 标记（`MODERN_*_PASS`、`PHASE*_PASS`），
+     汇总 `summary: N passed, M failed` + `EASYOS_QEMU_MATRIX_PASS`。
+- **host 上只保留**：编译（`swiftc`/`clang`/`cargo build --target
+  x86_64-unknown-none`）、静态检查（`host_gate.py` 等）、生成测试输入文件。
+  **任何“运行测试”的脚本都不再直接跑 `./target/release/darwulator-rt`**。
+- 现有 `tests/run_all.sh` 里 111 个 host 用例：按“探针逻辑不变、运行器改为
+  QEMU”迁移；可先在 QEMU 内跑一个 `darwinserver` 内建的 `selftest` 子命令，
+  再逐个跑 Mach-O 探针（复用现有 `tests/modern/*/probe.macho`，通过 rootfs
+  放进 guest）。

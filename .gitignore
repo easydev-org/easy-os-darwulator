@@ -8,3 +8,7 @@ tests/swiftlibs/
 swift/build_ui/*.err
 swift/*/build/
 tests/swiftui_vm/build/
+
+# easyos no_std ring-3 server (darwinserver) build artifacts
+crates/darwinserver-easyos/target/
+crates/darwinserver-easyos/Cargo.lock
