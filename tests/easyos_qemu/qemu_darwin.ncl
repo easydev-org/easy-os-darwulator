@@ -18,7 +18,7 @@ let imagefsd = import "/home/easy-os-kernel/easy-os-coreland/imagefsd/service.nc
       name = "darwinserver",
       kind = "server",
       provides = [],
-      env = [ "DW_P22_OFFLINE=1" ],
+      env = [ "DW_P22_OFFLINE=1", "DW_TRASH_DIR=/tmp/dw_trash", "DW_GUEST_EXE=/tmp/dw_modern_sys/ModernSys.app/Contents/MacOS/ModernSys" ],
       # Same capability layout as unixulator/linuxserver (service.ncl):
       #   0 own_ep, 1 own_reply, 2 IF_FS_OPEN, 3 RAM untyped (28 = 256 MiB),
       #   4 RAM untyped #2 (28 = 256 MiB), 5 RAM untyped #3 (27 = 128 MiB,

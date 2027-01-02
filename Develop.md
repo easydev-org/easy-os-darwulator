@@ -2995,3 +2995,12 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   key 的 destructor 返回 0（libswiftCore TLS context）。
 - tests/modern/async QEMU PASS；run_all modern 门禁扩展为 corevideo/window/
   quartzcore/dpi/async。
+
+
+### 第十八批：modern/fs + sys shim（2027-01-02）
+
+- hostlibc `dw_xattr_*` 内存 xattr 表；`getxattr/setxattr/listxattr/removexattr`；
+  `DW_TRASH_DIR`。modern/fs PASS。
+- hostlibc `system/posix_spawn/waitpid` 在 memfs 上执行少量 shell 命令；
+  `snprintf/__snprintf_chk` 改 asm varargs 垫片走 `vsnprintf`。
+- ncl env: DW_TRASH_DIR、DW_GUEST_EXE。

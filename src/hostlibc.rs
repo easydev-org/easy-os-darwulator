@@ -1816,12 +1816,47 @@ unsafe fn va_arg_gp(ap: *mut VaList) -> u64 {
     if n > 0 { let k = core::cmp::min(n as usize, tmp.len() - 1); write(fd as i32, tmp.as_ptr(), k); }
     n
 }
+/// SysV varargs shim for snprintf(buf, n, fmt, ...): spill rdi/rsi/rdx/rcx/r8/r9
+/// into a reg_save area and route through vsnprintf.  (The old literal-copy
+/// snprintf broke `%s` formatting in probes that call snprintf for paths.)
+core::arch::global_asm!(
+    ".text",
+    ".globl dw_snprintf_tramp",
+    "dw_snprintf_tramp:",
+    "push rbp",
+    "mov rbp, rsp",
+    "sub rsp, 208",
+    // reg_save_area at [rsp+128]: rdi,rsi,rdx,rcx,r8,r9
+    "mov [rsp+128], rdi",
+    "mov [rsp+136], rsi",
+    "mov [rsp+144], rdx",
+    "mov [rsp+152], rcx",
+    "mov [rsp+160], r8",
+    "mov [rsp+168], r9",
+    // va_list at [rsp+96]: gp_off=8 (one named arg: rdx consumed rdi,rsi),
+    // fp_off=48, overflow=[rbp+16], reg_save=[rsp+128]
+    "mov dword ptr [rsp+96], 16",
+    "mov dword ptr [rsp+100], 48",
+    "lea rax, [rbp+16]",
+    "mov [rsp+104], rax",
+    "lea rax, [rsp+128]",
+    "mov [rsp+112], rax",
+    // rdi=buf, rsi=n, rdx=fmt, rcx=va_list
+    "lea rcx, [rsp+96]",
+    "call dw_vsnprintf_impl",
+    "mov rsp, rbp",
+    "pop rbp",
+    "ret",
+);
+#[no_mangle] pub unsafe extern "C" fn dw_vsnprintf_impl(buf: *mut u8, n: usize, fmt: *const u8, ap: *const u8) -> i32 {
+    vsnprintf(buf, n, fmt, ap)
+}
+extern "C" { fn dw_snprintf_tramp(); }
 #[no_mangle] pub unsafe extern "C" fn snprintf(buf: *mut u8, n: usize, fmt: *const u8) -> i32 {
-    if buf.is_null() || n == 0 || fmt.is_null() { return 0; }
-    let mut i = 0usize;
-    while i + 1 < n { let c = *fmt.add(i); if c == 0 { break; } *buf.add(i) = c; i += 1; }
-    *buf.add(i) = 0;
-    i as i32
+    // ABI varargs: call the trampoline which spills the arg registers.
+    let f = dw_snprintf_tramp as usize;
+    let g: extern "C" fn(*mut u8, usize, *const u8, ...) -> i32 = core::mem::transmute(f);
+    g(buf, n, fmt)
 }
 #[no_mangle] pub unsafe extern "C" fn dyld_is_objc_constant(_t: i32, _v: usize) -> i32 { 0 }
 /// Rodata/load-image callbacks registered by the Swift runtime
@@ -1919,7 +1954,9 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
        lseek, dw_xattr_get, dw_xattr_set, dw_xattr_list, dw_xattr_remove,
        getsectiondata, getsectdata, access, unlink, rmdir, mkdir, rename, remove, open, fsync, ftruncate,
        fcntl, time, pathconf, getpwnam, getpwuid, getgrgid, getgrnam, gethostname, uname,
-       sysctl, getloadavg, realpath, pipe, dup, dup2, pread, pwrite);
+       sysctl, getloadavg, realpath, pipe, dup, dup2, pread, pwrite, system, posix_spawn, waitpid,
+       posix_spawnattr_init, posix_spawnattr_destroy, posix_spawnattr_setflags, posix_spawn_file_actions_init,
+       posix_spawn_file_actions_destroy, posix_spawn_file_actions_adddup2);
     // data symbols
     t.push(("___stack_chk_guard", &raw mut __stack_chk_guard as *const () as usize));
     t.push(("__stack_chk_guard", &raw mut __stack_chk_guard as *const () as usize));
@@ -2960,11 +2997,165 @@ pub fn cf_abi_shims() -> alloc::vec::Vec<(&'static str, usize)> {
 #[no_mangle] pub unsafe extern "C" fn qos_class_self() -> u32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn voucher_adopt(_v: *mut u8) -> *mut u8 { _v }
 #[no_mangle] pub unsafe extern "C" fn voucher_copy() -> *mut u8 { core::ptr::null_mut() }
-#[no_mangle] pub unsafe extern "C" fn dw_xattr_get(_p: *const u8, _n: *const u8, _b: *mut u8, _l: usize) -> isize { -1 }
-#[no_mangle] pub unsafe extern "C" fn dw_xattr_set(_p: *const u8, _n: *const u8, _v: *const u8, _l: usize, _f: i32) -> i32 { -1 }
-#[no_mangle] pub unsafe extern "C" fn dw_xattr_list(_p: *const u8, _b: *mut u8, _l: usize) -> isize { -1 }
-#[no_mangle] pub unsafe extern "C" fn dw_xattr_remove(_p: *const u8, _n: *const u8) -> i32 { -1 }
-/// Darwin `getsectiondata(mh, segname, sectname, &size)`: locate a section
+// ---- extended attributes (in-memory table on the memfs paths) --------------
+// Darwin getxattr/setxattr/listxattr/removexattr semantics:
+//   get: buffer NULL/0 returns the value size; else copies up to size and
+//        returns the byte count; -1 (ENOATTR) when missing.
+//   set: name must be non-empty; replaces an existing value; returns 0.
+//   list: NUL-separated names; buffer NULL/0 returns the total size.
+//   remove: returns 0 or -1 when missing.
+struct XattrEnt { path: alloc::string::String, name: alloc::string::String, value: alloc::vec::Vec<u8> }
+static mut XATTRS: Option<alloc::vec::Vec<XattrEnt>> = None;
+fn xattrs() -> &'static mut alloc::vec::Vec<XattrEnt> {
+    unsafe { if XATTRS.is_none() { XATTRS = Some(alloc::vec::Vec::new()); } XATTRS.as_mut().unwrap() }
+}
+#[no_mangle] pub unsafe extern "C" fn dw_xattr_get(p: *const u8, n: *const u8, b: *mut u8, l: usize) -> isize {
+    let (Some(ps), Some(ns)) = (cstr_to_string(p), cstr_to_string(n)) else { return -1; };
+    let fs = memfs(); let q = fs_norm(&ps, &fs.cwd);
+    let Some(e) = xattrs().iter().find(|e| e.path == q && e.name == ns) else { return -1 };
+    if b.is_null() || l == 0 { return e.value.len() as isize; }
+    let n2 = e.value.len().min(l);
+    core::ptr::copy_nonoverlapping(e.value.as_ptr(), b, n2);
+    n2 as isize
+}
+#[no_mangle] pub unsafe extern "C" fn dw_xattr_set(p: *const u8, n: *const u8, v: *const u8, l: usize, _f: i32) -> i32 {
+    let (Some(ps), Some(ns)) = (cstr_to_string(p), cstr_to_string(n)) else { return -1; };
+    if ns.is_empty() { return -1; }
+    let fs = memfs(); let q = fs_norm(&ps, &fs.cwd);
+    if !fs_is_file(fs, &q) && !fs_is_dir(fs, &q) { return -1; }
+    let val = if v.is_null() || l == 0 { alloc::vec::Vec::new() } else { core::slice::from_raw_parts(v, l).to_vec() };
+    if let Some(e) = xattrs().iter_mut().find(|e| e.path == q && e.name == ns) { e.value = val; }
+    else { xattrs().push(XattrEnt { path: q, name: ns, value: val }); }
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn dw_xattr_list(p: *const u8, b: *mut u8, l: usize) -> isize {
+    let Some(ps) = cstr_to_string(p) else { return -1; };
+    let fs = memfs(); let q = fs_norm(&ps, &fs.cwd);
+    if !fs_is_file(fs, &q) && !fs_is_dir(fs, &q) { return -1; }
+    let mut total = 0usize;
+    for e in xattrs().iter() { if e.path == q { total += e.name.len() + 1; } }
+    if b.is_null() || l == 0 { return total as isize; }
+    let mut off = 0usize;
+    for e in xattrs().iter() {
+        if e.path != q { continue; }
+        let need = e.name.len() + 1;
+        if off + need > l { break; }
+        core::ptr::copy_nonoverlapping(e.name.as_ptr(), b.add(off), e.name.len());
+        *b.add(off + e.name.len()) = 0;
+        off += need;
+    }
+    off as isize
+}
+#[no_mangle] pub unsafe extern "C" fn dw_xattr_remove(p: *const u8, n: *const u8) -> i32 {
+    let (Some(ps), Some(ns)) = (cstr_to_string(p), cstr_to_string(n)) else { return -1; };
+    let fs = memfs(); let q = fs_norm(&ps, &fs.cwd);
+    let before = xattrs().len();
+    xattrs().retain(|e| !(e.path == q && e.name == ns));
+    if xattrs().len() != before { 0 } else { -1 }
+}
+// Darwin getxattr/setxattr/listxattr/removexattr (syscalls, used by libSystem
+// clients other than Foundation): map to the table above.
+#[no_mangle] pub unsafe extern "C" fn getxattr(p: *const u8, n: *const u8, b: *mut u8, l: usize, _pos: u32, _opts: i32) -> isize { dw_xattr_get(p, n, b, l) }
+#[no_mangle] pub unsafe extern "C" fn setxattr(p: *const u8, n: *const u8, v: *const u8, l: usize, _pos: u32, opts: i32) -> i32 { dw_xattr_set(p, n, v, l, opts) }
+#[no_mangle] pub unsafe extern "C" fn listxattr(p: *const u8, b: *mut u8, l: usize, _opts: i32) -> isize { dw_xattr_list(p, b, l) }
+#[no_mangle] pub unsafe extern "C" fn removexattr(p: *const u8, n: *const u8, _opts: i32) -> i32 { dw_xattr_remove(p, n) }
+// ---- process spawn helpers (minimal in-process shim) ---------------------
+// easyos has no child process here: `system()`/`posix_spawn()` emulate the
+// tiny "/bin/sh -c <cmd>" cases the modern probes use (echo/mkdir/cp) by
+// executing the shell command against the memfs.  Other commands fail (127).
+fn shell_exec(cmd: &str) -> i32 {
+    let c = cmd.trim();
+    let fs = memfs();
+    // redirection: echo TEXT > 'PATH' | echo TEXT > PATH
+    if let Some(pos) = c.find('>') {
+        let left = c[..pos].trim();
+        let mut right = alloc::string::String::from(c[pos + 1..].trim());
+        if right.starts_with('>') { right = alloc::string::String::from(right[1..].trim()); }
+        let path = alloc::string::String::from(right.trim_matches('\'').trim_matches('"'));
+        let text = left.strip_prefix("echo ").unwrap_or(left).trim_matches('\'').trim_matches('"');
+        let mut bytes = text.as_bytes().to_vec();
+        bytes.push(b'\n');
+        let p = fs_norm(&path, &fs.cwd);
+        if fs_parent_dirs_ok(fs, &p) || fs_is_dir(fs, fs_parent(&p)) {
+            if let Some(f) = fs.files.iter_mut().find(|f| f.path == p) { f.data = bytes; }
+            else { fs.files.push(MemFile { path: p, data: bytes, mode: 0o100644, mtime: 0.0 }); }
+            return 0;
+        }
+        return 1;
+    }
+    if let Some(rest) = c.strip_prefix("echo ") {
+        let mut bytes = rest.trim_matches('\'').trim_matches('"').as_bytes().to_vec();
+        bytes.push(b'\n');
+        e::console_write(&bytes);
+        return 0;
+    }
+    if let Some(rest) = c.strip_prefix("mkdir -p ") {
+        let path = alloc::string::String::from(rest.trim().trim_matches('\'').trim_matches('"'));
+        let p = fs_norm(&path, &fs.cwd);
+        if fs_is_dir(fs, &p) { return 0; }
+        let mut c = path.as_bytes().to_vec(); c.push(0);
+        return unsafe { if dw_fs_mkdir(c.as_ptr(), 1) == 0 { 0 } else { 1 } };
+    }
+    if let Some(rest) = c.strip_prefix("touch ") {
+        let path = alloc::string::String::from(rest.trim().trim_matches('\'').trim_matches('"'));
+        let p = fs_norm(&path, &fs.cwd);
+        if fs_is_file(fs, &p) { return 0; }
+        if !fs_parent_dirs_ok(fs, &p) { return 1; }
+        fs.files.push(MemFile { path: p, data: alloc::vec::Vec::new(), mode: 0o100644, mtime: 0.0 });
+        return 0;
+    }
+    let _ = fs.cwd.len();
+    127
+}
+#[no_mangle] pub unsafe extern "C" fn system(cmd: *const u8) -> i32 {
+    let Some(c) = cstr_to_string(cmd) else { return 1; };
+    shell_exec(&c)
+}
+#[no_mangle] pub unsafe extern "C" fn posix_spawn(pid: *mut i32, path: *const u8, _fa: *const u8, _attr: *const u8, argv: *const *const u8, _envp: *const *const u8) -> i32 {
+    // Execute "/bin/sh -c CMD" in-process (memfs shell subset).  Child pid is
+    // a synthetic 1; waitpid below reports success immediately.
+    let mut args: alloc::vec::Vec<alloc::string::String> = alloc::vec::Vec::new();
+    if !argv.is_null() {
+        let mut i = 0usize;
+        loop {
+            let p = *argv.add(i);
+            if p.is_null() { break; }
+            if let Some(s) = cstr_to_string(p) { args.push(s); }
+            i += 1;
+            if i > 64 { break; }
+        }
+    }
+    let pth = cstr_to_string(path).unwrap_or_default();
+    let rc = if args.iter().any(|a| a == "-c") {
+        let cmd = args.iter().position(|a| a == "-c").and_then(|i| args.get(i + 1)).cloned().unwrap_or_default();
+        if pth.ends_with("sh") || pth.ends_with("bash") || pth.ends_with("dash") { shell_exec(&cmd) } else { 127 }
+    } else { 127 };
+    if rc == 0 {
+        if !pid.is_null() { *pid = 1; }
+        0
+    } else { -1 }
+}
+#[no_mangle] pub unsafe extern "C" fn _posix_spawn(pid: *mut i32, path: *const u8, fa: *const u8, attr: *const u8, argv: *const *const u8, envp: *const *const u8) -> i32 {
+    posix_spawn(pid, path, fa, attr, argv, envp)
+}
+#[no_mangle] pub unsafe extern "C" fn _posix_spawnp(pid: *mut i32, path: *const u8, fa: *const u8, attr: *const u8, argv: *const *const u8, envp: *const *const u8) -> i32 {
+    posix_spawn(pid, path, fa, attr, argv, envp)
+}
+#[no_mangle] pub unsafe extern "C" fn waitpid(_pid: i32, status: *mut i32, _opts: i32) -> i32 {
+    if !status.is_null() { *status = 0; }
+    if _pid <= 0 { return -1; }
+    1
+}
+#[no_mangle] pub unsafe extern "C" fn _waitpid(pid: i32, status: *mut i32, opts: i32) -> i32 { waitpid(pid, status, opts) }
+#[no_mangle] pub unsafe extern "C" fn posix_spawnattr_init(_a: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn posix_spawnattr_destroy(_a: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn posix_spawnattr_setflags(_a: *mut u8, _f: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn posix_spawn_file_actions_init(_a: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn posix_spawn_file_actions_destroy(_a: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn posix_spawn_file_actions_adddup2(_a: *mut u8, _fd: i32, _newfd: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn _system(cmd: *const u8) -> i32 { system(cmd) }
+
+/// Darwin `getsectiondata(mh, segname, sectname, &size)`: locate a section/// Darwin `getsectiondata(mh, segname, sectname, &size)`: locate a section
 /// in the Mach-O image at `mh` (used by libswiftCore's override-section
 /// lookup).  Mirrors crates/libsystem's implementation.
 #[repr(C)]
@@ -3053,8 +3244,39 @@ unsafe fn cstr16_eq(a: *const u8, b: *const u8) -> bool {
     if dst.is_null() || fmt.is_null() { return 0; }
     let mut i = 0usize; loop { let c = *fmt.add(i); *dst.add(i) = c; if c == 0 { break; } i += 1; } i as i32
 }
+core::arch::global_asm!(
+    ".text",
+    ".globl dw_snprintf_chk_tramp",
+    "dw_snprintf_chk_tramp:",
+    // __snprintf_chk(buf=rdi, maxlen=rsi, flag=rdx, dstlen=rcx, fmt=r8, args r9, stack)
+    "push rbp",
+    "mov rbp, rsp",
+    "sub rsp, 208",
+    "mov [rsp+128], rdi",
+    "mov [rsp+136], rsi",
+    "mov [rsp+144], rdx",
+    "mov [rsp+152], rcx",
+    "mov [rsp+160], r8",
+    "mov [rsp+168], r9",
+    // 5 named integer args consumed (rdi..r8), va starts at r9 -> gp_offset 40
+    "mov dword ptr [rsp+96], 40",
+    "mov dword ptr [rsp+100], 48",
+    "lea rax, [rbp+16]",
+    "mov [rsp+104], rax",
+    "lea rax, [rsp+128]",
+    "mov [rsp+112], rax",
+    // rdi=buf, rsi=maxlen, rdx=fmt(r8), rcx=va_list
+    "mov rdx, r8",
+    "lea rcx, [rsp+96]",
+    "call dw_vsnprintf_impl",
+    "mov rsp, rbp",
+    "pop rbp",
+    "ret",
+);
+extern "C" { fn dw_snprintf_chk_tramp(); }
 #[no_mangle] pub unsafe extern "C" fn __snprintf_chk(buf: *mut u8, maxlen: usize, _flag: i32, _dstlen: usize, fmt: *const u8) -> i32 {
-    snprintf(buf, maxlen, fmt)
+    let g: extern "C" fn(*mut u8, usize, i32, usize, *const u8, ...) -> i32 = core::mem::transmute(dw_snprintf_chk_tramp as usize);
+    g(buf, maxlen, _flag, _dstlen, fmt)
 }
 
 /// Generic no-op implementation for Darwin symbols libswiftCore/libc++

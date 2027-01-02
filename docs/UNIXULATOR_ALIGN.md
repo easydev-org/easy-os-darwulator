@@ -895,3 +895,15 @@ darwulator 之前只接了一半：`DarwinBackend` 存在但 `clock_ns` 返回 0
   local=local/local cont=42 yield=3 throwgroup=6 sleep=1 spins<400=true`。
   `run_all.sh` 的 modern 门禁扩展为 `corevideo window quartzcore dpi async`。
   C/Swift/Foundation headers/Foundation app 门禁仍全 PASS。
+
+## 24. 第十八批：modern/fs 通过；sys 宿主调用 shim（2027-01-02）
+
+- **hostlibc xattr**：`dw_xattr_set/get/list/remove` 改为内存 xattr 表（按 memfs 路径
+  规范化后索引，NUL 列表语义同 Darwin）；补齐 `getxattr/setxattr/listxattr/removexattr`
+  导出。`qemu_darwin.ncl` 加 `DW_TRASH_DIR=/tmp/dw_trash`。`tests/modern/fs` QEMU PASS。
+- **hostlibc 进程/格式化 shim**：`system`/`_system` 与 `posix_spawn`/`_posix_spawn*` 支持
+  `/bin/sh -c` 的 `echo X > PATH`、`mkdir -p`、`touch` 在 memfs 上执行；`waitpid`/`_waitpid`
+  立即返回。`snprintf`/`__snprintf_chk` 原来是字面复制（不走 varargs），改为 asm
+  varargs 垫片调用 `vsnprintf`（`%s`/`%d` 真实格式化）。`tests/modern/sys` 的
+  `spawn=rc=0 pid=1 out=spawned-ok` 已匹配；剩余 `bundle`/`dirs`/`strings` 需要
+  NSBundle/NSFileManager 目录语义（`DW_GUEST_EXE` 已加入 ncl env）。
