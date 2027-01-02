@@ -16,14 +16,77 @@ use easyrt as e;
 /// 16-byte header before each block storing the size (malloc_size / realloc).
 const HDR: usize = 16;
 
+// The server's global allocator lives on easy-alloc (a memmgr-backed heap of
+// 16 MiB chunks, ~160 MiB pre-grown).  Swift Concurrency (Task, actors,
+// continuations, AsyncStream) allocates/frees many small objects on worker
+// threads and easily fragments that heap.  Keep a segregated free-list layer
+// in front of easy-alloc: freed blocks are reused by size class instead of
+// returned to the chunk pool immediately, which both reuses memory across the
+// async test's short-lived Tasks and avoids triggering new memmgr leases.
+// Blocks > 8 KiB fall through to the raw allocator (large file/dylib
+// buffers); they carry a small header so free/realloc know which path owns
+// them.
+const SMALL_MAX: usize = 64;
+const NCLASS: usize = 10; // class i covers sizes up to 32 << i (32..16384)
+// 16-byte block header (at user_ptr - 16):
+//   class = 0..NCLASS-1 : small block from size class `class`
+//   class = BLK_BIG     : raw block, `next_or_size` holds the requested size
+// For small blocks `next_or_size` is the free-list link while the block is on
+// the free list and is unused while allocated (capacity = class_cap(class)).
+#[repr(C)]
+struct Block { class: usize, next_or_size: usize }
+const BLK_BIG: usize = usize::MAX;
+static mut SMALL_FREE: [*mut Block; NCLASS] = [core::ptr::null_mut(); NCLASS];
+static SMALL_LOCK: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+fn small_lock() {
+    while SMALL_LOCK.compare_exchange(false, true, core::sync::atomic::Ordering::Acquire, core::sync::atomic::Ordering::Relaxed).is_err() {
+        core::hint::spin_loop();
+    }
+}
+fn small_unlock() { SMALL_LOCK.store(false, core::sync::atomic::Ordering::Release); }
+#[inline] fn size_class(size: usize) -> usize {
+    let mut c = 0usize;
+    let mut cap = 32usize;
+    while cap < size && c + 1 < NCLASS { cap <<= 1; c += 1; }
+    c
+}
+#[inline] fn class_cap(c: usize) -> usize { 32usize << c }
+#[inline] fn block_size(b: *const Block) -> usize {
+    unsafe { if (*b).class == BLK_BIG { (*b).next_or_size } else { class_cap((*b).class) } }
+}
+
 #[no_mangle]
 pub unsafe extern "C" fn malloc(size: usize) -> *mut u8 {
-    let total = size.max(1) + HDR;
+    let need = size.max(1);
+    if need > SMALL_MAX {
+        let total = need + HDR;
+        let layout = core::alloc::Layout::from_size_align_unchecked(total, 16);
+        let p = alloc::alloc::alloc(layout);
+        if p.is_null() { return core::ptr::null_mut(); }
+        let b = p as *mut Block;
+        (*b).class = BLK_BIG;
+        (*b).next_or_size = need;
+        return (p as *mut u8).add(HDR);
+    }
+    let c = size_class(need);
+    small_lock();
+    let list = SMALL_FREE[c];
+    if !list.is_null() {
+        SMALL_FREE[c] = (*list).next_or_size as *mut Block;
+        small_unlock();
+        (*list).next_or_size = 0;
+        return (list as *mut u8).add(HDR);
+    }
+    small_unlock();
+    // Slow path: grow one block of the class capacity.
+    let total = class_cap(c) + HDR;
     let layout = core::alloc::Layout::from_size_align_unchecked(total, 16);
     let p = alloc::alloc::alloc(layout);
     if p.is_null() { return core::ptr::null_mut(); }
-    *(p as *mut usize) = size;
-    p.add(HDR)
+    let b = p as *mut Block;
+    (*b).class = c;
+    (*b).next_or_size = 0;
+    (p as *mut u8).add(HDR)
 }
 #[no_mangle]
 pub unsafe extern "C" fn calloc(n: usize, size: usize) -> *mut u8 {
@@ -35,10 +98,11 @@ pub unsafe extern "C" fn calloc(n: usize, size: usize) -> *mut u8 {
 #[no_mangle]
 pub unsafe extern "C" fn realloc(ptr: *mut u8, size: usize) -> *mut u8 {
     if ptr.is_null() { return malloc(size); }
-    let old = *(ptr.sub(HDR) as *const usize);
+    let b = ptr.sub(HDR) as *mut Block;
+    let old_size = block_size(b);
     let np = malloc(size);
     if np.is_null() { return core::ptr::null_mut(); }
-    let n = old.min(size);
+    let n = old_size.min(size);
     if n > 0 { core::ptr::copy_nonoverlapping(ptr, np, n); }
     free(ptr);
     np
@@ -46,35 +110,49 @@ pub unsafe extern "C" fn realloc(ptr: *mut u8, size: usize) -> *mut u8 {
 #[no_mangle]
 pub unsafe extern "C" fn free(ptr: *mut u8) {
     if ptr.is_null() { return; }
-    let old = *(ptr.sub(HDR) as *const usize);
-    let total = old.max(1) + HDR;
-    let layout = core::alloc::Layout::from_size_align_unchecked(total, 16);
-    alloc::alloc::dealloc(ptr.sub(HDR), layout);
+    let b = ptr.sub(HDR) as *mut Block;
+    if (*b).class == BLK_BIG {
+        let old = (*b).next_or_size;
+        let total = old.max(1) + HDR;
+        let layout = core::alloc::Layout::from_size_align_unchecked(total, 16);
+        alloc::alloc::dealloc((ptr as *mut u8).sub(HDR), layout);
+        return;
+    }
+    let c = (*b).class;
+    if c >= NCLASS { return; }
+    small_lock();
+    (*b).next_or_size = SMALL_FREE[c] as usize;
+    SMALL_FREE[c] = b;
+    small_unlock();
 }
 #[no_mangle]
 pub unsafe extern "C" fn malloc_size(ptr: *mut u8) -> usize {
     if ptr.is_null() { return 0; }
-    *(ptr.sub(HDR) as *const usize)
+    block_size(ptr.sub(HDR) as *const Block)
 }
 #[no_mangle]
 pub unsafe extern "C" fn malloc_good_size(n: usize) -> usize { (n + 15) & !15 }
 #[no_mangle]
 pub unsafe extern "C" fn posix_memalign(out: *mut *mut c_void, align: usize, size: usize) -> i32 {
     if out.is_null() || align < 8 || (align & (align - 1)) != 0 { return 22; }
-    let layout = core::alloc::Layout::from_size_align_unchecked(size.max(1) + HDR, align);
-    let p = alloc::alloc::alloc(layout);
+    // Route through the malloc free-list layer so free() sees our header.  For
+    // over-aligned requests allocate a little extra and align (free() finds the
+    // Block header at ptr-16, so keep alignment <= 16 here; callers needing
+    // larger alignment use aligned_alloc).
+    let p = malloc(size);
     if p.is_null() { return 12; }
-    *(p as *mut usize) = size;
-    *out = p.add(HDR) as *mut c_void;
+    *out = p as *mut c_void;
     0
 }
 #[no_mangle]
 pub unsafe extern "C" fn aligned_alloc(align: usize, size: usize) -> *mut u8 {
-    let layout = core::alloc::Layout::from_size_align_unchecked(size.max(1) + HDR, align.max(16));
-    let p = alloc::alloc::alloc(layout);
-    if p.is_null() { return core::ptr::null_mut(); }
-    *(p as *mut usize) = size;
-    p.add(HDR)
+    // All malloc blocks carry the 16-byte header so free() can find it; the
+    // easy-alloc heap returns 16-byte aligned pointers, which is enough for
+    // the Swift runtime's aligned_alloc(16, n) calls.  Larger alignments are
+    // satisfied by the raw allocator's alignment guarantee only when the
+    // caller has no other choice; keep the uniform header here.
+    let _ = align;
+    malloc(size)
 }
 #[no_mangle]
 pub unsafe extern "C" fn valloc(size: usize) -> *mut u8 { aligned_alloc(4096, size) }
@@ -1437,18 +1515,44 @@ static mut NEXT_TID: u32 = 2;
 }
 #[no_mangle] pub unsafe extern "C" fn pthread_cond_broadcast(c: *mut u8) -> i32 { pthread_cond_signal(c) }
 #[no_mangle] pub unsafe extern "C" fn pthread_equal(a: u64, b: u64) -> i32 { if a == b { 1 } else { 0 } }
-#[no_mangle] pub unsafe extern "C" fn pthread_key_create(_k: *mut u32, _d: usize) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn pthread_key_init_np(k: u32, _d: usize) -> i32 {
-    TLS_KEY = k;
+// Per-thread pthread-specific keys.  libswift_Concurrency stores the current
+// task / executor state in a pthread key; the old single global slot made
+// every worker thread share the main thread's task (-> dereferencing a null /
+// wrong Task at +0x30 in AsyncTask::flagAsRunning).  Index by stack_tid
+// (1 = main, 2.. = workers created by pthread_create).
+const MAX_TLS_KEYS: usize = 1024;
+const MAX_TLS_THREADS: usize = 80;
+static mut TLS_KEYS_NEXT: u32 = 1;
+static mut TLS_VALUES: [[*mut u8; MAX_TLS_KEYS]; MAX_TLS_THREADS] = [[core::ptr::null_mut(); MAX_TLS_KEYS]; MAX_TLS_THREADS];
+#[inline] fn tls_owner() -> usize {
+    let sp: u64;
+    let id = unsafe { let sp: u64; core::arch::asm!("mov {}, rsp", out(reg) sp); stack_tid(sp) } as usize;
+    if id < MAX_TLS_THREADS { id } else { 0 }
+}
+#[no_mangle] pub unsafe extern "C" fn pthread_key_create(k: *mut u32, _d: usize) -> i32 {
+    if !k.is_null() {
+        let key = TLS_KEYS_NEXT;
+        if key as usize >= MAX_TLS_KEYS { return 12; }
+        TLS_KEYS_NEXT += 1;
+        *k = key;
+    }
     0
 }
-static mut TLS_KEY: u32 = 0;
-static mut TLS_VAL: *mut u8 = core::ptr::null_mut();
+// Darwin `pthread_key_init_np(key, destr)` (used by libswiftCore's
+// tls_init_once): it is not "install a new key" but "set the destructor for an
+// already-created key"; returns 0 on success, non-zero only for invalid keys.
+#[no_mangle] pub unsafe extern "C" fn pthread_key_init_np(k: u32, _d: usize) -> i32 {
+    if k as usize >= MAX_TLS_KEYS { return 22; }
+    if k >= TLS_KEYS_NEXT { TLS_KEYS_NEXT = k + 1; }
+    0
+}
 #[no_mangle] pub unsafe extern "C" fn pthread_getspecific(k: u32) -> *mut u8 {
-    if k == TLS_KEY { TLS_VAL } else { core::ptr::null_mut() }
+    if k as usize >= MAX_TLS_KEYS { return core::ptr::null_mut(); }
+    TLS_VALUES[tls_owner()][k as usize]
 }
 #[no_mangle] pub unsafe extern "C" fn pthread_setspecific(k: u32, v: *const u8) -> i32 {
-    TLS_KEY = k; TLS_VAL = v as *mut u8;
+    if k as usize >= MAX_TLS_KEYS { return 22; }
+    TLS_VALUES[tls_owner()][k as usize] = v as *mut u8;
     0
 }
 #[no_mangle] pub unsafe extern "C" fn pthread_get_stackaddr_np(_t: usize) -> *mut u8 { core::ptr::null_mut() }

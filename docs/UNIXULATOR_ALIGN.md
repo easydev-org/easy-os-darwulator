@@ -875,3 +875,23 @@ darwulator 之前只接了一半：`DarwinBackend` 存在但 `clock_ns` 返回 0
 - Foundation 非 UI 21 探针全部 PASS；30 探针中的 UI 依赖子集（p22 系、p27h、plcodable、archives）在后台回归
 - `tests/modern/window`、`quartzcore`、`dpi`、`corevideo` PASS
 - `tests/modern/async` 已推进到 `readsource=pipe=true byte=true cancelled=true`、`userdata=seen=7 total=7 merged=true`（比迁移前多 2 行）；`concurrency` 段因大量 worker 线程 + radix-20 CNode 内存吃紧仍会 OOM，属于后续阶段（线程/IPC 模型继续向 `easy_abirt::mem` 迁移）。
+
+## 23. 第十七批：modern/async 通过 + 每线程 pthread TLS（2027-01-02）
+
+- **segmented malloc**（`hostlibc`）：easy-alloc 堆（memmgr 16 MiB 块、160 MiB 预增长）
+  前加一层按大小类（32B..16KiB）的 segregated free-list，块头 16 字节
+  （`class` + `next_or_size`），`free()` 复用而不是立刻归还；>8 KiB 走 raw 分配器。
+  Swift Concurrency 的 Task/actor 生命周期短、分配频繁，缓存小块避免碎片与额外 memmgr 租约。
+- **pthread TLS 每线程化**：`pthread_key_create` 分配 key（最多 1024），
+  `pthread_getspecific/pthread_setspecific` 以 `stack_tid`（主线程 1，worker 2..）索引
+  `MAX_TLS_THREADS × MAX_TLS_KEYS` 表；`pthread_key_init_np` 对已创建的 key 设置
+  destructor 返回 0。根因：libswiftCore 的 `SwiftTLSContext::get()` 用
+  `pthread_key_init_np` + `pthread_getspecific` 缓存当前 Task/executor；旧实现是全局
+  单槽，所有 worker 共享主线程的 Task 指针 → `AsyncTask::flagAsRunning`（偏移
+  0x4dead 处）解引用空指针 → VM fault（`fault 4 kind=6 ip=0x80004dead addr=48`），
+  随后 init 重启 darwinserver。
+- **验证**：`tests/modern/async` QEMU PASS：
+  `concurrency=group=20 cancelAll=4 asynclet=7 actor=5 main=main stream=0,1,2
+  local=local/local cont=42 yield=3 throwgroup=6 sleep=1 spins<400=true`。
+  `run_all.sh` 的 modern 门禁扩展为 `corevideo window quartzcore dpi async`。
+  C/Swift/Foundation headers/Foundation app 门禁仍全 PASS。

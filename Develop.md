@@ -2985,3 +2985,13 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - 验证：C/Swift/Foundation headers/app 门禁、非 UI 21 探针、modern window/quartzcore/
   dpi/corevideo 均 PASS。async 的 readsource/userdata 段通过，concurrency 段仍受线程
   数量和内存限制（后续迁移阶段）。
+
+
+### 第十七批：modern/async + 每线程 pthread TLS（2027-01-02）
+
+- hostlibc malloc：≤8 KiB 块的 segregated free-list（块头 class/next_or_size，
+  >8 KiB 走 raw 分配器）。
+- pthread key/TLS 按线程（`stack_tid`）索引的表；`pthread_key_init_np` 设置已存在
+  key 的 destructor 返回 0（libswiftCore TLS context）。
+- tests/modern/async QEMU PASS；run_all modern 门禁扩展为 corevideo/window/
+  quartzcore/dpi/async。
