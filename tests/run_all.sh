@@ -56,6 +56,13 @@ if [ -f "$HERE/easyos_qemu/run_qemu_darwin.sh" ]; then
   out="$(DW_EASYOS_SWIFT=1 DW_EASYOS_FOUNDATION=1 QEMU_OUT="${TMPDIR:-/tmp}/dw_qemu_fnd" bash "$HERE/easyos_qemu/run_qemu_darwin.sh" 2>/dev/null | tail -1)"
   printf '%-32s %s\n' "easyos_qemu/run_qemu_darwin_foundation" "$out"
   case "$out" in *PASS*) pass=$((pass+1));; *) fail=$((fail+1));; esac
+  # Batch of Foundation probes (nscalendar/locale/datecal/extapi4/urlattr/notify/
+  # swiftcast/values/codable) run in QEMU and compared with the host expectations.
+  if [ -f "$HERE/easyos_qemu/run_foundation_probes.sh" ]; then
+    out="$(PROBE_TIMEOUT=120 bash "$HERE/easyos_qemu/run_foundation_probes.sh" 2>/dev/null | tail -1)"
+    printf '%-32s %s\n' "easyos_qemu/run_qemu_foundation_probes" "$out"
+    case "$out" in *PASS*) pass=$((pass+1));; *) fail=$((fail+1));; esac
+  fi
 fi
 echo "summary: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

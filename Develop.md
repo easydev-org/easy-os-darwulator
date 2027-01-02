@@ -2903,3 +2903,12 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   注意垫片调用前 `sub rsp,8` 保持 16 字节对齐。
 - 墙上时钟基准 2026-01-01 + monotonic；`dw_argv(i)` 签名；ARGV[0]=darwulator-rt。
 - 门禁 `DW_EASYOS_FOUNDATION_APP=1` → `PHASE_QEMU_FOUNDATION_APP_PASS`；run_all 115/115。
+
+
+### 第十一批迁移：Foundation 探针批量在 QEMU 通过（2027-01-02）
+
+- `tests/easyos_qemu/run_foundation_probe.sh`（单探针）+ `run_foundation_probes.sh`
+  （批量：nscalendar locale datecal extapi4 urlattr notify swiftcast values codable）。
+- `dw_getcwd` 真实 cwd；`dw_fs_mtime` soft-float ABI 垫片；内存 FS 初始目录 +
+  自动父目录；runner 过滤 NSLog(stderr)；`QEMU_DONE_RE` 提前结束 QEMU。
+- `run_all` 新增 `easyos_qemu/run_qemu_foundation_probes` → 116/116。

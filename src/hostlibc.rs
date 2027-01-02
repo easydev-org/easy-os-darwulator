@@ -1416,7 +1416,8 @@ static mut IMG_FUNC_COUNT: usize = 0;
 pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
     let mut t: alloc::vec::Vec<(&'static str, usize)> = alloc::vec::Vec::new();
     macro_rules! f { ($($n:ident),* $(,)?) => { $( t.push((concat!("_", stringify!($n)), $n as *const () as usize)); )* } }
-    extern "C" { fn dw_time_components_tramp(); fn dw_epoch_from_civil(); fn dw_time_interval_since_1970(); }
+    extern "C" { fn dw_time_components_tramp(); fn dw_epoch_from_civil(); fn dw_time_interval_since_1970(); fn dw_fs_mtime(); }
+    t.push(("_dw_fs_mtime", dw_fs_mtime as *const () as usize));
     t.push(("_dw_time_components", dw_time_components_tramp as *const () as usize));
     t.push(("_dw_epoch_from_civil", dw_epoch_from_civil as *const () as usize));
     t.push(("_dw_time_interval_since_1970", dw_time_interval_since_1970 as *const () as usize));
@@ -1457,7 +1458,7 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
        dispatch_group_enter, dispatch_group_leave, dispatch_group_wait, dispatch_group_notify,
        dispatch_barrier_async, dispatch_barrier_sync,
        dw_dispatch_pump, dw_dispatch_next_ms, dw_argc, dw_argv, dw_malloc, dw_memcpy, dw_strlen, dw_getcwd,
-       dw_fs_read_file, dw_fs_write_file, dw_fs_exists, dw_fs_is_dir, dw_fs_size, dw_fs_mtime, dw_fs_mode,
+       dw_fs_read_file, dw_fs_write_file, dw_fs_exists, dw_fs_is_dir, dw_fs_size, dw_fs_mode,
        dw_fs_mkdir, dw_fs_remove, dw_fs_move, dw_fs_copy, dw_fs_chdir, dw_fs_chmod, dw_fs_readlink,
        dw_fs_listdir, dw_fs_free, dw_fs_symlink, dw_fs_readlink, dw_fs_realpath, dw_fs_symlink_stat,
        dw_net_free, dw_net_http_request_raw, dw_proc_run,
@@ -1568,9 +1569,15 @@ pub unsafe extern "C" fn ___cxa_thread_atexit_impl(f: usize, a: *mut u8, d: *mut
 #[no_mangle] pub unsafe extern "C" fn dw_malloc(n: usize) -> *mut u8 { malloc(n) }
 #[no_mangle] pub unsafe extern "C" fn dw_memcpy(d: *mut u8, s: *const u8, n: usize) -> *mut u8 { memcpy(d, s, n) }
 #[no_mangle] pub unsafe extern "C" fn dw_strlen(s: *const u8) -> usize { strlen(s) }
-#[no_mangle] pub unsafe extern "C" fn dw_getcwd(buf: *mut u8, n: usize) -> *mut u8 {
-    if buf.is_null() || n == 0 { return core::ptr::null_mut(); }
-    *buf = b'/'; *buf.add(1) = 0; buf
+#[no_mangle] pub unsafe extern "C" fn dw_getcwd(buf: *mut u8, n: usize) -> i32 {
+    if buf.is_null() || n == 0 { return -1; }
+    let fs = memfs();
+    let cwd = fs.cwd.clone();
+    let b = cwd.as_bytes();
+    if b.len() + 1 > n { return -1; }
+    core::ptr::copy_nonoverlapping(b.as_ptr(), buf, b.len());
+    *buf.add(b.len()) = 0;
+    b.len() as i32
 }
 // ---- in-memory filesystem for the Foundation host helpers (dw_fs_*) --------
 // Darwin Foundation's Swift layer calls these Rust-side helpers (`@_silgen_name`)
@@ -1584,7 +1591,11 @@ static mut MEMFS: Option<MemFs> = None;
 fn memfs() -> &'static mut MemFs {
     unsafe {
         if MEMFS.is_none() {
-            MEMFS = Some(MemFs { dirs: alloc::vec![MemDir { path: alloc::string::String::from("/") }], files: alloc::vec::Vec::new(), cwd: alloc::string::String::from("/") });
+            let mut dirs: alloc::vec::Vec<MemDir> = alloc::vec::Vec::new();
+            for d in ["/", "/tmp", "/var", "/etc", "/usr", "/usr/local", "/usr/local/bin", "/private", "/private/tmp"] {
+                dirs.push(MemDir { path: alloc::string::String::from(d) });
+            }
+            MEMFS = Some(MemFs { dirs, files: alloc::vec::Vec::new(), cwd: alloc::string::String::from("/") });
         }
         MEMFS.as_mut().unwrap()
     }
@@ -1637,7 +1648,20 @@ fn fs_parent_dirs_ok(fs: &MemFs, p: &str) -> bool {
     let fs = memfs();
     let p = fs_norm(&ps, &fs.cwd);
     if p == "/" { return -1; }
-    if !fs_parent_dirs_ok(fs, &p) { return -1; }
+    if !fs_parent_dirs_ok(fs, &p) {
+        // auto-create parent directories (host /tmp etc. exist implicitly)
+        let mut cur = alloc::string::String::from("/");
+        let segs: alloc::vec::Vec<&str> = p.split('/').collect();
+        for seg in segs.iter().take(segs.len().saturating_sub(1)) {
+            if seg.is_empty() { continue; }
+            if cur != "/" { cur.push('/'); }
+            cur.push_str(seg);
+            if !fs_is_dir(fs, &cur) {
+                if fs_is_file(fs, &cur) { return -1; }
+                fs.dirs.push(MemDir { path: cur.clone() });
+            }
+        }
+    }
     let bytes = if data.is_null() || len == 0 { alloc::vec::Vec::new() } else { core::slice::from_raw_parts(data, len).to_vec() };
     if let Some(f) = fs.files.iter_mut().find(|f| f.path == p) { f.data = bytes; f.mtime = easyrt::clock::now_ns() as f64 / 1e9; }
     else { fs.files.push(MemFile { path: p, data: bytes, mode: 0o100644, mtime: easyrt::clock::now_ns() as f64 / 1e9 }); }
@@ -1661,12 +1685,23 @@ fn fs_parent_dirs_ok(fs: &MemFs, p: &str) -> bool {
     if let Some(f) = fs.files.iter().find(|f| f.path == p) { f.data.len() as i64 }
     else if fs_is_dir(fs, &p) { 4096 } else { -1 }
 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_mtime(path: *const u8) -> f64 {
-    let Some(ps) = cstr_to_string(path) else { return -1.0; };
+#[no_mangle] pub unsafe extern "C" fn dw_fs_mtime_impl(path: *const u8) -> u64 {
+    let Some(ps) = cstr_to_string(path) else { return (-1.0f64).to_bits(); };
     let fs = memfs();
     let p = fs_norm(&ps, &fs.cwd);
-    if let Some(f) = fs.files.iter().find(|f| f.path == p) { f.mtime } else { -1.0 }
+    let v = if let Some(f) = fs.files.iter().find(|f| f.path == p) { f.mtime } else if fs_is_dir(fs, &p) { 1_767_225_600.0 } else { -1.0 };
+    v.to_bits()
 }
+core::arch::global_asm!(
+    ".text",
+    ".globl dw_fs_mtime",
+    "dw_fs_mtime:",
+    "sub rsp, 8",
+    "call dw_fs_mtime_impl",
+    "add rsp, 8",
+    "movq xmm0, rax",
+    "ret",
+);
 #[no_mangle] pub unsafe extern "C" fn dw_fs_mode(path: *const u8) -> u32 {
     let Some(ps) = cstr_to_string(path) else { return 0; };
     let fs = memfs();

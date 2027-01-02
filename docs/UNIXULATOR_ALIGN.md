@@ -662,3 +662,34 @@ charset=1 0 / nf=1234 77 / class=NSJSONSerialization
    `tests/foundation/app.swift.macho`，断言 38 行关键输出，输出
    `PHASE_QEMU_FOUNDATION_APP_PASS`）；`run_all` 新增
    `easyos_qemu/run_qemu_darwin_foundation_app` → **115 passed, 0 failed**。
+
+## 16. 第十一批：Foundation 探针批量在 QEMU 通过（2027-01-02）
+
+新增通用 QEMU 探针运行器 `tests/easyos_qemu/run_foundation_probe.sh`（按
+`tests/foundation/<name>/app.swift.macho` 放入 rootfs 运行，自动解析 host `run.sh`
+的 heredoc / printf / grep 期望并比对 QEMU 输出）和批量门禁
+`run_foundation_probes.sh`。以下 9 个 Foundation 探针在 QEMU 内输出与 host
+`run.sh` 期望完全一致（`PHASE_QEMU_FOUNDATION_PROBES_PASS`）：
+
+```
+nscalendar locale datecal extapi4 urlattr notify swiftcast values codable
+```
+
+此前（8c7fd08 之后）还修复了：
+
+- `dw_getcwd` 返回真实 cwd（内存 FS 的 `cwd`），`dw_fs_mtime` 加 soft-float→SSE
+  ABI 垫片（`dw_fs_mtime_impl` + asm shim），`NSFileModificationDate` 恢复 >0。
+- 内存 FS 初始化 `/tmp /var /etc /usr/local/bin /private/tmp` 等目录，写文件时
+  自动补建父目录（对应 host 上已存在的 /tmp 等）。
+- runner 过滤 stderr-only 行（Swift `NSLog` 走 fd 2，host runner 只捕获 stdout）。
+- `run_qemu_darwin.sh` 增加 `QEMU_DONE_RE` 提前结束：串口出现
+  `swift selftest ok` / `BSD_SYSCALL_PROBE_DONE` 后 1s 关闭 QEMU，避免每个
+  探针都耗满超时。
+
+`tests/run_all.sh` 新增 `easyos_qemu/run_qemu_foundation_probes` →
+**116 passed, 0 failed**（C / Swift / Foundation headers / Foundation app /
+Foundation probes 五套 QEMU 门禁全 PASS）。
+
+仍待排查：`notifyblock`、`ops`、`predicate`、`collections` 等探针使用 Swift
+闭包/block 捕获（`movq 0x10(%rdi),%rax` 空 block invoke）；`archives` 依赖
+`libarchive` 相关宿主符号。

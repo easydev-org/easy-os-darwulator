@@ -166,7 +166,21 @@ timeout "${QEMU_TIMEOUT:-30}" qemu-system-x86_64 \
   -machine microvm,pcie=on,accel="$ACCEL" -cpu "$CPU" -smp 1 -m "${QEMU_MEM:-1G}" -nographic -no-reboot \
   -global virtio-mmio.force-legacy=false \
   -drive id=hd0,file="$OUT/disk.img",if=none,format=raw -device virtio-blk-device,drive=hd0 \
-  -initrd "$OUT/elfs/init" -kernel "$OUT/kernel.elf" > "$OUT/serial.log" 2>&1 || true
+  -initrd "$OUT/elfs/init" -kernel "$OUT/kernel.elf" > "$OUT/serial.log" 2>&1 &
+QPID=$!
+# Wait for the run to finish (the server prints its selftest ok line) instead of
+# burning the whole timeout in QEMU.
+DONE_RE="${QEMU_DONE_RE:-swift selftest ok|BSD_SYSCALL_PROBE_DONE}"
+for _ in $(seq 1 $(( ${QEMU_TIMEOUT:-30} * 10 ))); do
+  if ! kill -0 "$QPID" 2>/dev/null; then break; fi
+  if grep -aqE "$DONE_RE" "$OUT/serial.log" 2>/dev/null; then
+    sleep 1
+    kill "$QPID" 2>/dev/null || true
+    break
+  fi
+  sleep 0.1
+done
+wait "$QPID" 2>/dev/null || true
 
 tr -d '\000' < "$OUT/serial.log" | grep -aE "darwinserver|DARWIN|macho|sel4|\[init\]|\[imagefsd\]" | sed 's/^/[serial] /' || true
 if [ "${DW_EASYOS_SWIFT:-0}" = "1" ]; then
