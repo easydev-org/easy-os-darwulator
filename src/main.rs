@@ -380,6 +380,7 @@ pub fn fs_reader(path: &str) -> Option<Vec<u8>> {
 fn run_swift_guest(main_file: &[u8]) -> bool {
     puts(b"[darwin-lator] heap grow="); putn(easy_alloc::grow_bytes() as u64);
     puts(b" free="); putn(easy_alloc::free_bytes() as u64); puts(b"\n");
+    unsafe { crate::hostlibc::dw_hostlibc_init_environ(); }
     darwulator_objc::objc_init();
     let vm = match vmm::EasyrtVmm::new_self() {
         Some(v) => v,

@@ -560,3 +560,63 @@ demangler 的符号解析闭包（`ResolveToDemanglingForContext` /
   修复为 `*g |= 1`。C 探针 / print.swift.macho / host 回归均保持 PASS。
 - Foundation headers 探针仍停在 `swift_getTypeByMangledNameInContext2` 对全新泛型
   类型 `SDySuSo8NSObjectCG` 返回 0（demangle/TypeDecoder 路径），下一步继续排查。
+
+## 14. 第九批：Foundation headers 探针在 easyos QEMU 通过（2027-01-02）
+
+`tests/foundation/headers/app.swift.macho`（ObjC 程序，导入 `<Foundation/Foundation.h>`，
+链接 `@rpath/libFoundation.dylib`、`libObjectiveC.dylib`、`libswiftCore.dylib`）在
+QEMU easyos 的 ring-3 `darwinserver` 内运行成功：
+
+```
+[serial] [darwin-lator] swift=dylibs=ok libs=11 grow=100663296 free=64429184
+[serial] [darwin-lator] swift=init libc++.1.dylib n=1
+[serial] [darwin-lator] swift=init libswiftCore.dylib n=5
+[serial] [darwin-lator] swift=init libswift_Concurrency.dylib n=2
+[serial] [darwin-lator] swift=init libFoundation.dylib n=4
+[serial] [darwin-lator] swift=cma_done
+[serial] hdrC=hdr-decl len=8 n=42 arr=2
+[serial] hdrD=2024-05-01
+[serial] hdrE=hdr-decl
+[serial] hdrF=https example.com /p 8443
+[serial] hdrG=1 1
+[serial] [darwin-lator] swift=rc=0
+[serial] DARWIN_LATOR_OK
+[serial] DARWINSERVER_EASYOS_OK
+PHASE_QEMU_FOUNDATION_PASS
+```
+
+### 关键修复
+
+1. **`objc_addLoadImageFunc` 必须调用注册回调**：libswiftCore 用它在每个已加载
+   image 上注册 Swift 协议一致性表（DSO / conformance）。easyos 的 hostlibc 之前是
+   no-op，导致 `swift_getTypeByMangledNameInContext2("SDySuSo8NSObjectCG")` 失败：
+   `failed type lookup ...: subject type x does not conform to protocol Hashable`。
+   修复：`objc_addLoadImageFunc(f)` 对已注册 image 调 `f(base)`，且
+   `dw_host_register_image()` 注册新 image 时也回调所有已登记函数
+   （与 host-dev `crates/libsystem` 的 `_objc_addLoadImageFunc` 行为一致）。
+2. **`vsnprintf` 支持 `buf == NULL / n == 0` 的长度查询**（C99/Darwin 语义）：
+   libswiftCore 的 `warning(fmt, ...)` 用 `vsnprintf(NULL, 0, ...)` 计算长度再
+   `malloc`，之前直接返回 0 导致 warning 无输出（也导致 `swift::warning` 路径异常）。
+   同时补上 flags（`-+ #0`）/宽度/`.*` 精度解析。
+3. **`environ` 从 easyos startup page 读取**：`dw_hostlibc_init_environ()` 用
+   `easy_svc::startup::env(i)` 填 `environ`（`qemu_darwin.ncl` 的 `env = [...]`
+   也传入 darwinserver）。配合 `SWIFT_DEBUG_FAILED_TYPE_LOOKUP=1` 拿到上面的失败文本。
+4. **soft-float ↔ SSE ABI 差异（核心坑）**：`x86_64-unknown-none` Rust 目标是
+   **soft-float SysV ABI**：`extern "C" fn f(x: f64, p: *mut i32)` 的 `x` 在 `rdi`、
+   `p` 在 `rsi`，`f64` 返回值在 `rax`；而 guest Mach-O（Swift/ObjC/C）是正常 SSE
+   hard-float ABI（`f64` 在 `xmm0`，指针在 `rdi`，返回值在 `xmm0`）。
+   - `dw_time_components`：`asm` 垫片 `mov rsi, rdi; movq rdi, xmm0; jmp impl`。
+   - `dw_epoch_from_civil` / `dw_time_interval_since_1970`：返回值 `call impl; movq xmm0, rax`。
+   - `hostlibc` 里 51 个数学函数（`fabs/floor/ceil/trunc/round/sqrt/sin/cos/tan/exp/log/pow/...`
+     及 `f/l/f` 变体）：Rust 实现改名 `soft_*`，导出名用 `core::arch::global_asm!` 生成的
+     薄垫片（`xmmN → rdi/rsi/rdx` 调 `soft_*`，`rax → xmm0` 返回）。
+   - `fprintf` 由 `fprintf_tramp` asm 垫片构造 SysV `va_list` 后转 `vfprintf`。
+5. **`dw_epoch_from_civil` / `dw_time_components` 真实日期换算**：Howard Hinnant
+   civil-from-days / days-from-civil（替代空桩，`hdrD=2024-05-01` 由此正确）。
+6. **内核自动选择**：共享 `easy-os-kernel` checkout 的 `build/kernel.elf` 会被在研的
+   high-half 内核（issues #46，入口 `0xffffffff80xxxxxx`）覆盖，与当前 coreland
+   init 不兼容（QEMU 停在 `Booting from ROM..`）。`run_qemu_darwin.sh` 检测入口为
+   high-half 时自动回退到 `$HOME/work/easy-os-kernel-clean/build/kernel.elf`
+   （由 HEAD 干净导出 + `build.sh` 编译，1425624 bytes）或 `tests/easyos_qemu/kernel.elf`。
+7. **门禁**：`tests/run_all.sh` 新增 `easyos_qemu/run_qemu_darwin_foundation`
+   （`DW_EASYOS_SWIFT=1 DW_EASYOS_FOUNDATION=1`），全量 **114 passed, 0 failed**。

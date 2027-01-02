@@ -240,6 +240,8 @@ pub fn build() -> SymMap {
     let mut add = |n: &str, a: u64| { m.insert(String::from(n), a); };
     add("_printf", dw_host_printf_tramp as *const () as u64);
     add("printf", dw_host_printf_tramp as *const () as u64);
+    add("_fprintf", crate::hostlibc::fprintf_tramp as *const () as u64);
+    add("fprintf", crate::hostlibc::fprintf_tramp as *const () as u64);
     add("_memset", host_memset as *const () as u64);
     add("memset", host_memset as *const () as u64);
     add("_memcpy", host_memcpy as *const () as u64);

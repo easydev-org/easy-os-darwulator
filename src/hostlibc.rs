@@ -411,6 +411,29 @@ pub static mut __progname: *const u8 = b"darwinserver\0".as_ptr();
 #[no_mangle]
 pub static mut environ: *mut *mut u8 = unsafe { &raw mut EMPTY_ENV as *mut *mut u8 };
 static mut EMPTY_ENV: [*mut u8; 1] = [core::ptr::null_mut()];
+static mut ENV_STORAGE: [*mut u8; 64] = [core::ptr::null_mut(); 64];
+static mut ENV_LEN: usize = 0;
+/// Populate the `environ` array from the easyos startup page (argv/env are
+/// delivered there, not on the initial stack).
+#[no_mangle]
+pub unsafe extern "C" fn dw_hostlibc_init_environ() {
+    let mut n = 0usize;
+    while n < 63 {
+        let mut buf = [0u8; 512];
+        let k = easy_svc::startup::env(n, &mut buf);
+        if k == 0 { break; }
+        let mut v = alloc::vec::Vec::with_capacity(k + 1);
+        v.extend_from_slice(&buf[..k]);
+        v.push(0);
+        let b = v.into_boxed_slice();
+        ENV_STORAGE[n] = b.as_ptr() as *mut u8;
+        core::mem::forget(b);
+        n += 1;
+    }
+    ENV_STORAGE[n] = core::ptr::null_mut();
+    ENV_LEN = n;
+    environ = ENV_STORAGE.as_mut_ptr();
+}
 static mut ARGC: i32 = 1;
 static mut ARGV: [*mut u8; 2] = [b"darwinserver\0".as_ptr() as *mut u8, core::ptr::null_mut()];
 #[no_mangle]
@@ -449,62 +472,594 @@ pub unsafe extern "C" fn usleep(_us: u32) -> i32 { 0 }
 #[no_mangle]
 pub unsafe extern "C" fn sleep(_s: u32) -> u32 { 0 }
 
-// ---- math (no libm on no_std: libm-free implementations) -------------------
+// ---- math soft-float implementations (called via the ABI shims below) --------
 // The guest (libswiftCore/libc++) imports these; for `print` they are not
 // called, so they are clean-degrade implementations (floor/ceil/trunc/round
 // are exact; transcendental ones are simple series).
-#[no_mangle] pub extern "C" fn fabs(x: f64) -> f64 { if x < 0.0 { -x } else { x } }
-#[no_mangle] pub extern "C" fn floor(x: f64) -> f64 { let t = x as i64 as f64; if t > x { t - 1.0 } else { t } }
-#[no_mangle] pub extern "C" fn ceil(x: f64) -> f64 { let t = x as i64 as f64; if t < x { t + 1.0 } else { t } }
-#[no_mangle] pub extern "C" fn trunc(x: f64) -> f64 { x as i64 as f64 }
-#[no_mangle] pub extern "C" fn round(x: f64) -> f64 { let t = x as i64 as f64; if x >= 0.0 { if x - t >= 0.5 { t + 1.0 } else { t } } else { if t - x >= 0.5 { t - 1.0 } else { t } } }
-#[no_mangle] pub extern "C" fn rint(x: f64) -> f64 { round(x) }
-#[no_mangle] pub extern "C" fn nearbyint(x: f64) -> f64 { round(x) }
-#[no_mangle] pub extern "C" fn sqrt(x: f64) -> f64 { if x <= 0.0 { 0.0 } else { let mut g = x; let mut i = 0; while i < 40 { g = 0.5 * (g + x / g); i += 1; } g } }
-#[no_mangle] pub extern "C" fn sin(x: f64) -> f64 { let x = x % 6.283185307179586; let mut t = x; let mut s = x; let mut n = 1.0f64; let mut i = 0; while i < 12 { n *= -x * x / ((2.0 * i as f64 + 2.0) * (2.0 * i as f64 + 3.0)); t += n; s += n; i += 1; } s }
-#[no_mangle] pub extern "C" fn cos(x: f64) -> f64 { let x = x % 6.283185307179586; let mut t = 1.0f64; let mut s = 1.0f64; let mut i = 0; while i < 12 { t *= -x * x / ((2.0 * i as f64 + 1.0) * (2.0 * i as f64 + 2.0)); s += t; i += 1; } s }
-#[no_mangle] pub extern "C" fn tan(x: f64) -> f64 { sin(x) / cos(x) }
-#[no_mangle] pub extern "C" fn exp(x: f64) -> f64 { let mut t = 1.0f64; let mut s = 1.0f64; let mut i = 1; while i < 30 { t *= x / i as f64; s += t; i += 1; } s }
-#[no_mangle] pub extern "C" fn log(x: f64) -> f64 { if x <= 0.0 { return f64::NAN; } let mut y = x; let mut e = 0; while y > 2.0 { y /= 2.0; e += 1; } while y < 1.0 { y *= 2.0; e -= 1; } let z = (y - 1.0) / (y + 1.0); let mut t = z; let mut s = z; let mut i = 1; while i < 20 { t *= z * z; s += t / (2 * i + 1) as f64; i += 1; } 2.0 * s + (e as f64) * 0.6931471805599453 }
-#[no_mangle] pub extern "C" fn pow(x: f64, y: f64) -> f64 { exp(y * log(x)) }
-#[no_mangle] pub extern "C" fn atan(x: f64) -> f64 { let mut t = x; let mut s = x; let mut i = 1; let x2 = x * x; while i < 30 { t *= -x2; s += t / (2 * i + 1) as f64; i += 1; } s }
-#[no_mangle] pub extern "C" fn atan2(y: f64, x: f64) -> f64 { if x > 0.0 { atan(y / x) } else if x < 0.0 { atan(y / x) + if y >= 0.0 { 3.141592653589793 } else { -3.141592653589793 } } else if y > 0.0 { 1.5707963267948966 } else { -1.5707963267948966 } }
-#[no_mangle] pub extern "C" fn asin(x: f64) -> f64 { atan(x / sqrt(1.0 - x * x)) }
-#[no_mangle] pub extern "C" fn acos(x: f64) -> f64 { 1.5707963267948966 - asin(x) }
-#[no_mangle] pub extern "C" fn exp2(x: f64) -> f64 { pow(2.0, x) }
-#[no_mangle] pub extern "C" fn log2(x: f64) -> f64 { log(x) / 0.6931471805599453 }
-#[no_mangle] pub extern "C" fn log10(x: f64) -> f64 { log(x) / 2.302585092994046 }
-#[no_mangle] pub extern "C" fn cbrt(x: f64) -> f64 { if x < 0.0 { -pow(-x, 1.0 / 3.0) } else { pow(x, 1.0 / 3.0) } }
-#[no_mangle] pub extern "C" fn fmod(x: f64, y: f64) -> f64 { x - trunc(x / y) * y }
-#[no_mangle] pub extern "C" fn remainder(x: f64, y: f64) -> f64 { fmod(x, y) }
-#[no_mangle] pub extern "C" fn fma(x: f64, y: f64, z: f64) -> f64 { x * y + z }
-#[no_mangle] pub extern "C" fn sinf(x: f32) -> f32 { sin(x as f64) as f32 }
-#[no_mangle] pub extern "C" fn cosf(x: f32) -> f32 { cos(x as f64) as f32 }
-#[no_mangle] pub extern "C" fn expf(x: f32) -> f32 { exp(x as f64) as f32 }
-#[no_mangle] pub extern "C" fn exp2f(x: f32) -> f32 { exp2(x as f64) as f32 }
-#[no_mangle] pub extern "C" fn logf(x: f32) -> f32 { log(x as f64) as f32 }
-#[no_mangle] pub extern "C" fn log2f(x: f32) -> f32 { log2(x as f64) as f32 }
-#[no_mangle] pub extern "C" fn log10f(x: f32) -> f32 { log10(x as f64) as f32 }
-#[no_mangle] pub extern "C" fn fmodf(x: f32, y: f32) -> f32 { fmod(x as f64, y as f64) as f32 }
-#[no_mangle] pub extern "C" fn remainderf(x: f32, y: f32) -> f32 { fmod(x as f64, y as f64) as f32 }
-#[no_mangle] pub extern "C" fn fmaf(x: f32, y: f32, z: f32) -> f32 { (x as f64 * y as f64 + z as f64) as f32 }
-#[no_mangle] pub extern "C" fn sinl(x: f64) -> f64 { sin(x) }
-#[no_mangle] pub extern "C" fn cosl(x: f64) -> f64 { cos(x) }
-#[no_mangle] pub extern "C" fn expl(x: f64) -> f64 { exp(x) }
-#[no_mangle] pub extern "C" fn exp2l(x: f64) -> f64 { exp2(x) }
-#[no_mangle] pub extern "C" fn logl(x: f64) -> f64 { log(x) }
-#[no_mangle] pub extern "C" fn log2l(x: f64) -> f64 { log2(x) }
-#[no_mangle] pub extern "C" fn log10l(x: f64) -> f64 { log10(x) }
-#[no_mangle] pub extern "C" fn ceill(x: f64) -> f64 { ceil(x) }
-#[no_mangle] pub extern "C" fn floorl(x: f64) -> f64 { floor(x) }
-#[no_mangle] pub extern "C" fn truncl(x: f64) -> f64 { trunc(x) }
-#[no_mangle] pub extern "C" fn roundl(x: f64) -> f64 { round(x) }
-#[no_mangle] pub extern "C" fn rintl(x: f64) -> f64 { round(x) }
-#[no_mangle] pub extern "C" fn nearbyintl(x: f64) -> f64 { round(x) }
-#[no_mangle] pub extern "C" fn fmodl(x: f64, y: f64) -> f64 { fmod(x, y) }
-#[no_mangle] pub extern "C" fn remainderl(x: f64, y: f64) -> f64 { fmod(x, y) }
-#[no_mangle] pub extern "C" fn fmal(x: f64, y: f64, z: f64) -> f64 { fma(x, y, z) }
+#[no_mangle] pub extern "C" fn soft_fabs(x: f64) -> f64 { if x < 0.0 { -x } else { x } }
+#[no_mangle] pub extern "C" fn soft_floor(x: f64) -> f64 { let t = x as i64 as f64; if t > x { t - 1.0 } else { t } }
+#[no_mangle] pub extern "C" fn soft_ceil(x: f64) -> f64 { let t = x as i64 as f64; if t < x { t + 1.0 } else { t } }
+#[no_mangle] pub extern "C" fn soft_trunc(x: f64) -> f64 { x as i64 as f64 }
+#[no_mangle] pub extern "C" fn soft_round(x: f64) -> f64 { let t = x as i64 as f64; if x >= 0.0 { if x - t >= 0.5 { t + 1.0 } else { t } } else { if t - x >= 0.5 { t - 1.0 } else { t } } }
+#[no_mangle] pub extern "C" fn soft_rint(x: f64) -> f64 { soft_round(x) }
+#[no_mangle] pub extern "C" fn soft_nearbyint(x: f64) -> f64 { soft_round(x) }
+#[no_mangle] pub extern "C" fn soft_sqrt(x: f64) -> f64 { if x <= 0.0 { 0.0 } else { let mut g = x; let mut i = 0; while i < 40 { g = 0.5 * (g + x / g); i += 1; } g } }
+#[no_mangle] pub extern "C" fn soft_sin(x: f64) -> f64 { let x = x % 6.283185307179586; let mut t = x; let mut s = x; let mut n = 1.0f64; let mut i = 0; while i < 12 { n *= -x * x / ((2.0 * i as f64 + 2.0) * (2.0 * i as f64 + 3.0)); t += n; s += n; i += 1; } s }
+#[no_mangle] pub extern "C" fn soft_cos(x: f64) -> f64 { let x = x % 6.283185307179586; let mut t = 1.0f64; let mut s = 1.0f64; let mut i = 0; while i < 12 { t *= -x * x / ((2.0 * i as f64 + 1.0) * (2.0 * i as f64 + 2.0)); s += t; i += 1; } s }
+#[no_mangle] pub extern "C" fn soft_tan(x: f64) -> f64 { soft_sin(x) / soft_cos(x) }
+#[no_mangle] pub extern "C" fn soft_exp(x: f64) -> f64 { let mut t = 1.0f64; let mut s = 1.0f64; let mut i = 1; while i < 30 { t *= x / i as f64; s += t; i += 1; } s }
+#[no_mangle] pub extern "C" fn soft_log(x: f64) -> f64 { if x <= 0.0 { return f64::NAN; } let mut y = x; let mut e = 0; while y > 2.0 { y /= 2.0; e += 1; } while y < 1.0 { y *= 2.0; e -= 1; } let z = (y - 1.0) / (y + 1.0); let mut t = z; let mut s = z; let mut i = 1; while i < 20 { t *= z * z; s += t / (2 * i + 1) as f64; i += 1; } 2.0 * s + (e as f64) * 0.6931471805599453 }
+#[no_mangle] pub extern "C" fn soft_pow(x: f64, y: f64) -> f64 { soft_exp(y * soft_log(x)) }
+#[no_mangle] pub extern "C" fn soft_atan(x: f64) -> f64 { let mut t = x; let mut s = x; let mut i = 1; let x2 = x * x; while i < 30 { t *= -x2; s += t / (2 * i + 1) as f64; i += 1; } s }
+#[no_mangle] pub extern "C" fn soft_atan2(y: f64, x: f64) -> f64 { if x > 0.0 { soft_atan(y / x) } else if x < 0.0 { soft_atan(y / x) + if y >= 0.0 { 3.141592653589793 } else { -3.141592653589793 } } else if y > 0.0 { 1.5707963267948966 } else { -1.5707963267948966 } }
+#[no_mangle] pub extern "C" fn soft_asin(x: f64) -> f64 { soft_atan(x / soft_sqrt(1.0 - x * x)) }
+#[no_mangle] pub extern "C" fn soft_acos(x: f64) -> f64 { 1.5707963267948966 - soft_asin(x) }
+#[no_mangle] pub extern "C" fn soft_exp2(x: f64) -> f64 { soft_pow(2.0, x) }
+#[no_mangle] pub extern "C" fn soft_log2(x: f64) -> f64 { soft_log(x) / 0.6931471805599453 }
+#[no_mangle] pub extern "C" fn soft_log10(x: f64) -> f64 { soft_log(x) / 2.302585092994046 }
+#[no_mangle] pub extern "C" fn soft_cbrt(x: f64) -> f64 { if x < 0.0 { -soft_pow(-x, 1.0 / 3.0) } else { soft_pow(x, 1.0 / 3.0) } }
+#[no_mangle] pub extern "C" fn soft_fmod(x: f64, y: f64) -> f64 { x - soft_trunc(x / y) * y }
+#[no_mangle] pub extern "C" fn soft_remainder(x: f64, y: f64) -> f64 { soft_fmod(x, y) }
+#[no_mangle] pub extern "C" fn soft_fma(x: f64, y: f64, z: f64) -> f64 { x * y + z }
+#[no_mangle] pub extern "C" fn soft_sinf(x: f32) -> f32 { soft_sin(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn soft_cosf(x: f32) -> f32 { soft_cos(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn soft_expf(x: f32) -> f32 { soft_exp(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn soft_exp2f(x: f32) -> f32 { soft_exp2(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn soft_logf(x: f32) -> f32 { soft_log(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn soft_log2f(x: f32) -> f32 { soft_log2(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn soft_log10f(x: f32) -> f32 { soft_log10(x as f64) as f32 }
+#[no_mangle] pub extern "C" fn soft_fmodf(x: f32, y: f32) -> f32 { soft_fmod(x as f64, y as f64) as f32 }
+#[no_mangle] pub extern "C" fn soft_remainderf(x: f32, y: f32) -> f32 { soft_fmod(x as f64, y as f64) as f32 }
+#[no_mangle] pub extern "C" fn soft_fmaf(x: f32, y: f32, z: f32) -> f32 { (x as f64 * y as f64 + z as f64) as f32 }
+#[no_mangle] pub extern "C" fn soft_sinl(x: f64) -> f64 { soft_sin(x) }
+#[no_mangle] pub extern "C" fn soft_cosl(x: f64) -> f64 { soft_cos(x) }
+#[no_mangle] pub extern "C" fn soft_expl(x: f64) -> f64 { soft_exp(x) }
+#[no_mangle] pub extern "C" fn soft_exp2l(x: f64) -> f64 { soft_exp2(x) }
+#[no_mangle] pub extern "C" fn soft_logl(x: f64) -> f64 { soft_log(x) }
+#[no_mangle] pub extern "C" fn soft_log2l(x: f64) -> f64 { soft_log2(x) }
+#[no_mangle] pub extern "C" fn soft_log10l(x: f64) -> f64 { soft_log10(x) }
+#[no_mangle] pub extern "C" fn soft_ceill(x: f64) -> f64 { soft_ceil(x) }
+#[no_mangle] pub extern "C" fn soft_floorl(x: f64) -> f64 { soft_floor(x) }
+#[no_mangle] pub extern "C" fn soft_truncl(x: f64) -> f64 { soft_trunc(x) }
+#[no_mangle] pub extern "C" fn soft_roundl(x: f64) -> f64 { soft_round(x) }
+#[no_mangle] pub extern "C" fn soft_rintl(x: f64) -> f64 { soft_round(x) }
+#[no_mangle] pub extern "C" fn soft_nearbyintl(x: f64) -> f64 { soft_round(x) }
+#[no_mangle] pub extern "C" fn soft_fmodl(x: f64, y: f64) -> f64 { soft_fmod(x, y) }
+#[no_mangle] pub extern "C" fn soft_remainderl(x: f64, y: f64) -> f64 { soft_fmod(x, y) }
+#[no_mangle] pub extern "C" fn soft_fmal(x: f64, y: f64, z: f64) -> f64 { soft_fma(x, y, z) }
 
+
+// The `x86_64-unknown-none` Rust target uses the soft-float SysV ABI (f64/f32
+// arguments in integer registers, results in rax), while guest Mach-O code
+// (Swift/libc++) uses the normal SSE hard-float ABI (xmm0/xmm1).  The math
+// entries in the host symbol table are therefore asm shims that translate
+// between the two ABIs and call the Rust implementations (soft_*).
+core::arch::global_asm!(
+    ".text",
+    ".globl fabs",
+    "fabs:",
+    "movq rdi, xmm0",
+    "call soft_fabs",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl floor",
+    "floor:",
+    "movq rdi, xmm0",
+    "call soft_floor",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl ceil",
+    "ceil:",
+    "movq rdi, xmm0",
+    "call soft_ceil",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl trunc",
+    "trunc:",
+    "movq rdi, xmm0",
+    "call soft_trunc",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl round",
+    "round:",
+    "movq rdi, xmm0",
+    "call soft_round",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl rint",
+    "rint:",
+    "movq rdi, xmm0",
+    "call soft_rint",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl nearbyint",
+    "nearbyint:",
+    "movq rdi, xmm0",
+    "call soft_nearbyint",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl sqrt",
+    "sqrt:",
+    "movq rdi, xmm0",
+    "call soft_sqrt",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl sin",
+    "sin:",
+    "movq rdi, xmm0",
+    "call soft_sin",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl cos",
+    "cos:",
+    "movq rdi, xmm0",
+    "call soft_cos",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl tan",
+    "tan:",
+    "movq rdi, xmm0",
+    "call soft_tan",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl exp",
+    "exp:",
+    "movq rdi, xmm0",
+    "call soft_exp",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl log",
+    "log:",
+    "movq rdi, xmm0",
+    "call soft_log",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl pow",
+    "pow:",
+    "movq rdi, xmm0",
+    "movq rsi, xmm1",
+    "call soft_pow",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl atan",
+    "atan:",
+    "movq rdi, xmm0",
+    "call soft_atan",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl atan2",
+    "atan2:",
+    "movq rdi, xmm0",
+    "movq rsi, xmm1",
+    "call soft_atan2",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl asin",
+    "asin:",
+    "movq rdi, xmm0",
+    "call soft_asin",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl acos",
+    "acos:",
+    "movq rdi, xmm0",
+    "call soft_acos",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl exp2",
+    "exp2:",
+    "movq rdi, xmm0",
+    "call soft_exp2",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl log2",
+    "log2:",
+    "movq rdi, xmm0",
+    "call soft_log2",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl log10",
+    "log10:",
+    "movq rdi, xmm0",
+    "call soft_log10",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl cbrt",
+    "cbrt:",
+    "movq rdi, xmm0",
+    "call soft_cbrt",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl fmod",
+    "fmod:",
+    "movq rdi, xmm0",
+    "movq rsi, xmm1",
+    "call soft_fmod",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl remainder",
+    "remainder:",
+    "movq rdi, xmm0",
+    "movq rsi, xmm1",
+    "call soft_remainder",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl fma",
+    "fma:",
+    "movq rdi, xmm0",
+    "movq rsi, xmm1",
+    "movq rdx, xmm2",
+    "call soft_fma",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl sinf",
+    "sinf:",
+    "movd edi, xmm0",
+    "call soft_sinf",
+    "movd xmm0, eax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl cosf",
+    "cosf:",
+    "movd edi, xmm0",
+    "call soft_cosf",
+    "movd xmm0, eax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl expf",
+    "expf:",
+    "movd edi, xmm0",
+    "call soft_expf",
+    "movd xmm0, eax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl exp2f",
+    "exp2f:",
+    "movd edi, xmm0",
+    "call soft_exp2f",
+    "movd xmm0, eax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl logf",
+    "logf:",
+    "movd edi, xmm0",
+    "call soft_logf",
+    "movd xmm0, eax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl log2f",
+    "log2f:",
+    "movd edi, xmm0",
+    "call soft_log2f",
+    "movd xmm0, eax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl log10f",
+    "log10f:",
+    "movd edi, xmm0",
+    "call soft_log10f",
+    "movd xmm0, eax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl fmodf",
+    "fmodf:",
+    "movd edi, xmm0",
+    "movd esi, xmm1",
+    "call soft_fmodf",
+    "movd xmm0, eax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl remainderf",
+    "remainderf:",
+    "movd edi, xmm0",
+    "movd esi, xmm1",
+    "call soft_remainderf",
+    "movd xmm0, eax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl fmaf",
+    "fmaf:",
+    "movd edi, xmm0",
+    "movd esi, xmm1",
+    "movd edx, xmm2",
+    "call soft_fmaf",
+    "movd xmm0, eax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl sinl",
+    "sinl:",
+    "movq rdi, xmm0",
+    "call soft_sinl",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl cosl",
+    "cosl:",
+    "movq rdi, xmm0",
+    "call soft_cosl",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl expl",
+    "expl:",
+    "movq rdi, xmm0",
+    "call soft_expl",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl exp2l",
+    "exp2l:",
+    "movq rdi, xmm0",
+    "call soft_exp2l",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl logl",
+    "logl:",
+    "movq rdi, xmm0",
+    "call soft_logl",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl log2l",
+    "log2l:",
+    "movq rdi, xmm0",
+    "call soft_log2l",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl log10l",
+    "log10l:",
+    "movq rdi, xmm0",
+    "call soft_log10l",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl ceill",
+    "ceill:",
+    "movq rdi, xmm0",
+    "call soft_ceill",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl floorl",
+    "floorl:",
+    "movq rdi, xmm0",
+    "call soft_floorl",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl truncl",
+    "truncl:",
+    "movq rdi, xmm0",
+    "call soft_truncl",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl roundl",
+    "roundl:",
+    "movq rdi, xmm0",
+    "call soft_roundl",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl rintl",
+    "rintl:",
+    "movq rdi, xmm0",
+    "call soft_rintl",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl nearbyintl",
+    "nearbyintl:",
+    "movq rdi, xmm0",
+    "call soft_nearbyintl",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl fmodl",
+    "fmodl:",
+    "movq rdi, xmm0",
+    "movq rsi, xmm1",
+    "call soft_fmodl",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl remainderl",
+    "remainderl:",
+    "movq rdi, xmm0",
+    "movq rsi, xmm1",
+    "call soft_remainderl",
+    "movq xmm0, rax",
+    "ret",
+);
+core::arch::global_asm!(
+    ".text",
+    ".globl fmal",
+    "fmal:",
+    "movq rdi, xmm0",
+    "movq rsi, xmm1",
+    "movq rdx, xmm2",
+    "call soft_fmal",
+    "movq xmm0, rax",
+    "ret",
+);
+extern "C" {
+    pub fn fabs();
+    pub fn floor();
+    pub fn ceil();
+    pub fn trunc();
+    pub fn round();
+    pub fn rint();
+    pub fn nearbyint();
+    pub fn sqrt();
+    pub fn sin();
+    pub fn cos();
+    pub fn tan();
+    pub fn exp();
+    pub fn log();
+    pub fn pow();
+    pub fn atan();
+    pub fn atan2();
+    pub fn asin();
+    pub fn acos();
+    pub fn exp2();
+    pub fn log2();
+    pub fn log10();
+    pub fn cbrt();
+    pub fn fmod();
+    pub fn remainder();
+    pub fn fma();
+    pub fn sinf();
+    pub fn cosf();
+    pub fn expf();
+    pub fn exp2f();
+    pub fn logf();
+    pub fn log2f();
+    pub fn log10f();
+    pub fn fmodf();
+    pub fn remainderf();
+    pub fn fmaf();
+    pub fn sinl();
+    pub fn cosl();
+    pub fn expl();
+    pub fn exp2l();
+    pub fn logl();
+    pub fn log2l();
+    pub fn log10l();
+    pub fn ceill();
+    pub fn floorl();
+    pub fn truncl();
+    pub fn roundl();
+    pub fn rintl();
+    pub fn nearbyintl();
+    pub fn fmodl();
+    pub fn remainderl();
+    pub fn fmal();
+}
 // ---- block / c++ abi / unwind / pthread / os stubs -------------------------
 
 #[no_mangle] pub unsafe extern "C" fn __Block_copy(p: *const u8) -> *const u8 { p }
@@ -569,7 +1124,7 @@ static mut TLS_VAL: *mut u8 = core::ptr::null_mut();
 #[no_mangle] pub unsafe extern "C" fn dispatch_once_f(pred: *mut u64, ctx: *mut u8, f: extern "C" fn(*mut u8)) {
     if pred.is_null() || *pred != 0 { return; }
     f(ctx);
-    *pred = 1;
+    *pred = u64::MAX;
 }
 
 #[no_mangle] pub unsafe extern "C" fn dispatch_once(pred: *mut u64, f: *const u8) { let _ = (pred, f); }
@@ -616,6 +1171,12 @@ static mut IMAGE_COUNT: usize = 0;
     if IMAGE_COUNT < MAX_IMAGES {
         IMAGES[IMAGE_COUNT] = ImageEnt { base, end, path };
         IMAGE_COUNT += 1;
+        for i in 0..IMG_FUNC_COUNT {
+            if IMG_FUNCS[i] != 0 {
+                let cb: extern "C" fn(*const u8) = core::mem::transmute(IMG_FUNCS[i]);
+                cb(base as *const u8);
+            }
+        }
     }
 }
 #[no_mangle] pub unsafe extern "C" fn dladdr(addr: *const u8, info: *mut DlInfo) -> i32 {
@@ -655,7 +1216,9 @@ unsafe fn va_arg_gp(ap: *mut VaList) -> u64 {
 /// Minimal vsnprintf over an x86_64 SysV va_list (for Swift warning/fatal
 /// messages and libc++ diagnostics).
 #[no_mangle] pub unsafe extern "C" fn vsnprintf(buf: *mut u8, n: usize, fmt: *const u8, ap0: *const u8) -> i32 {
-    if buf.is_null() || n == 0 || fmt.is_null() { return 0; }
+    // Darwin/C99: buf may be NULL / n==0 to query the required length.
+    if fmt.is_null() { return 0; }
+    let no_write = buf.is_null() || n == 0;
     let ap = ap0 as *mut VaList;
     let mut out: alloc::vec::Vec<u8> = alloc::vec::Vec::new();
     let mut f = 0usize;
@@ -663,15 +1226,30 @@ unsafe fn va_arg_gp(ap: *mut VaList) -> u64 {
         let c = *fmt.add(f); f += 1;
         if c == 0 { break; }
         if c != b'%' { out.push(c); continue; }
+        // flags
+        while matches!(*fmt.add(f), b'-' | b'+' | b' ' | b'#' | b'0') { f += 1; }
+        // width
+        if *fmt.add(f) == b'*' { let _ = va_arg_gp(ap); f += 1; }
+        else { while (*fmt.add(f)).is_ascii_digit() { f += 1; } }
+        // precision
+        let mut prec: i64 = -1;
+        if *fmt.add(f) == b'.' {
+            f += 1;
+            if *fmt.add(f) == b'*' { prec = va_arg_gp(ap) as i32 as i64; f += 1; }
+            else { let mut v: i64 = 0; while (*fmt.add(f)).is_ascii_digit() { v = v * 10 + (*fmt.add(f) - b'0') as i64; f += 1; } prec = v; }
+        }
         let mut l = 0;
-        while *fmt.add(f) == b'l' || *fmt.add(f) == b'z' { if *fmt.add(f) == b'l' { l += 1; } f += 1; }
+        while *fmt.add(f) == b'l' || *fmt.add(f) == b'z' || *fmt.add(f) == b'h' { if *fmt.add(f) == b'l' { l += 1; } f += 1; }
         let spec = *fmt.add(f); f += 1;
         match spec {
             b'%' => out.push(b'%'),
             b's' => {
                 let p = va_arg_gp(ap) as *const u8;
                 if p.is_null() { out.extend_from_slice(b"(null)"); }
-                else { let mut i = 0usize; while *p.add(i) != 0 { out.push(*p.add(i)); i += 1; } }
+                else {
+                    let mut i = 0usize;
+                    while *p.add(i) != 0 { if prec >= 0 && i as i64 >= prec { break; } out.push(*p.add(i)); i += 1; }
+                }
             }
             b'c' => { let v = va_arg_gp(ap) as u8; out.push(v); }
             b'd' | b'i' => {
@@ -688,6 +1266,7 @@ unsafe fn va_arg_gp(ap: *mut VaList) -> u64 {
         let _ = l;
         if out.len() > 4000 { break; }
     }
+    if no_write { return out.len() as i32; }
     let m = core::cmp::min(out.len(), n - 1);
     core::ptr::copy_nonoverlapping(out.as_ptr(), buf, m);
     *buf.add(m) = 0;
@@ -707,13 +1286,38 @@ unsafe fn va_arg_gp(ap: *mut VaList) -> u64 {
     i as i32
 }
 #[no_mangle] pub unsafe extern "C" fn dyld_is_objc_constant(_t: i32, _v: usize) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn objc_addLoadImageFunc(_f: usize) {}
+/// Rodata/load-image callbacks registered by the Swift runtime
+/// (`objc_addLoadImageFunc`).  libswiftCore registers a callback that it
+/// expects to be invoked once per loaded image (the host-dev libsystem does
+/// this in `_objc_addLoadImageFunc`); this is how Swift's conformance /
+/// DSO tables get updated for the loaded dylibs.  Our easyos stub was a
+/// no-op, so Swift protocol conformances (e.g. NSObject: Hashable) were
+/// never registered → `swift_getTypeByMangledNameInContext2` failed with
+/// "subject type x does not conform to protocol Hashable".
+const MAX_IMG_FUNCS: usize = 16;
+static mut IMG_FUNCS: [usize; MAX_IMG_FUNCS] = [0; MAX_IMG_FUNCS];
+static mut IMG_FUNC_COUNT: usize = 0;
+#[no_mangle] pub unsafe extern "C" fn objc_addLoadImageFunc(f: usize) {
+    if f == 0 { return; }
+    if IMG_FUNC_COUNT < MAX_IMG_FUNCS {
+        IMG_FUNCS[IMG_FUNC_COUNT] = f;
+        IMG_FUNC_COUNT += 1;
+    }
+    let cb: extern "C" fn(*const u8) = core::mem::transmute(f);
+    for i in 0..IMAGE_COUNT {
+        cb(IMAGES[i].base as *const u8);
+    }
+}
 
 
 /// All hostlibc symbols (Mach-O names with the leading underscore).
 pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
     let mut t: alloc::vec::Vec<(&'static str, usize)> = alloc::vec::Vec::new();
     macro_rules! f { ($($n:ident),* $(,)?) => { $( t.push((concat!("_", stringify!($n)), $n as *const () as usize)); )* } }
+    extern "C" { fn dw_time_components_tramp(); fn dw_epoch_from_civil(); fn dw_time_interval_since_1970(); }
+    t.push(("_dw_time_components", dw_time_components_tramp as *const () as usize));
+    t.push(("_dw_epoch_from_civil", dw_epoch_from_civil as *const () as usize));
+    t.push(("_dw_time_interval_since_1970", dw_time_interval_since_1970 as *const () as usize));
     f!(malloc, calloc, realloc, free, _NSGetArgc, _NSGetArgv, _NSGetEnviron, _NSGetMachExecuteHeader, dw_host_register_image, dladdr, __NSGetMachExecuteHeader, malloc_size, malloc_good_size, malloc_zone_from_ptr, malloc_default_zone, posix_memalign, aligned_alloc, valloc, mmap, munmap, mprotect,
        memcpy, memmove, memset, memcmp, memchr, bzero, strlen, strnlen, strcmp, strncmp, strcpy, strncpy, strcat,
        strchr, strrchr, strstr, strdup, strndup, strerror, strerror_r,
@@ -753,8 +1357,7 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
        dw_dispatch_pump, dw_dispatch_next_ms, dw_argc, dw_argv, dw_malloc, dw_memcpy, dw_strlen, dw_getcwd,
        dw_fs_read_file, dw_fs_write_file, dw_fs_exists, dw_fs_is_dir, dw_fs_size, dw_fs_mtime, dw_fs_mode,
        dw_fs_mkdir, dw_fs_remove, dw_fs_move, dw_fs_copy, dw_fs_chdir, dw_fs_chmod, dw_fs_readlink,
-       dw_fs_listdir, dw_fs_free, dw_net_free, dw_net_http_request_raw, dw_proc_run, dw_epoch_from_civil,
-       dw_time_components, dw_time_interval_since_1970,
+       dw_fs_listdir, dw_fs_free, dw_net_free, dw_net_http_request_raw, dw_proc_run,
       
        clock_gettime_nsec_np, clock_getres, __snprintf_chk,
        memset_s, os_release, os_signpost_id_make_with_pointer, os_unfair_recursive_lock_lock_with_options,
@@ -886,9 +1489,92 @@ pub unsafe extern "C" fn ___cxa_thread_atexit_impl(f: usize, a: *mut u8, d: *mut
 #[no_mangle] pub unsafe extern "C" fn dw_net_free(_p: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn dw_net_http_request_raw(_a: *const u8, _b: usize, _c: *const u8, _d: usize, _e: *mut usize) -> *mut u8 { core::ptr::null_mut() }
 #[no_mangle] pub unsafe extern "C" fn dw_proc_run(_a: *const u8, _b: *const u8, _c: *mut u8) -> i32 { -1 }
-#[no_mangle] pub unsafe extern "C" fn dw_epoch_from_civil(_y: i64, _m: i64, _d: i64) -> i64 { 0 }
-#[no_mangle] pub unsafe extern "C" fn dw_time_components(_secs: f64, _out: *mut i32) {}
-#[no_mangle] pub unsafe extern "C" fn dw_time_interval_since_1970(_out: *mut f64) {}
+/// Days since 1970-01-01 from a civil date (Howard Hinnant's algorithm).
+fn dw_days_from_civil(y0: i64, m: i64, d: i64) -> i64 {
+    let y = if m <= 2 { y0 - 1 } else { y0 };
+    let era = if y >= 0 { y } else { y - 399 } / 400;
+    let yoe = y - era * 400;
+    let mp = if m > 2 { m - 3 } else { m + 9 };
+    let doy = (153 * mp + 2) / 5 + d - 1;
+    let doe = yoe * 365 + yoe / 4 - yoe / 100 + doy;
+    era * 146097 + doe - 719468
+}
+fn dw_civil_from_days(z0: i64) -> (i64, i64, i64) {
+    let z = z0 + 719468;
+    let era = if z >= 0 { z } else { z - 146096 } / 146097;
+    let doe = z - era * 146097;
+    let yoe = (doe - doe / 1460 + doe / 36524 - doe / 146096) / 365;
+    let y = yoe + era * 400;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let d = doy - (153 * mp + 2) / 5 + 1;
+    let m = if mp < 10 { mp + 3 } else { mp - 9 };
+    (if m <= 2 { y + 1 } else { y }, m, d)
+}
+// `dw_epoch_from_civil(y: i32, mo: i32, d: i32, h: i32, mi: i32, s: i32) -> f64`
+// (Foundation's `@_silgen_name` decl): integer args stay in the integer
+// registers, but the f64 result must come back in xmm0 (the soft-float Rust
+// target returns it in rax), so route through an asm shim.  Same for
+// `dw_time_interval_since_1970() -> f64`.
+#[no_mangle] pub unsafe extern "C" fn dw_epoch_from_civil_impl(year: i64, month: i64, day: i64, hour: i64, minute: i64, second: i64) -> u64 {
+    let days = dw_days_from_civil(year, month, 1) + (day - 1);
+    let secs = days * 86400 + hour * 3600 + minute * 60 + second;
+    (secs as f64).to_bits()
+}
+#[no_mangle] pub unsafe extern "C" fn dw_time_interval_since_1970_impl() -> u64 {
+    // Seconds since 1970-01-01 from the easyrt monotonic clock (boot time is
+    // close enough for the Foundation smoke tests; no RTC exposed yet).
+    (easyrt::clock::now_ns() as f64 / 1e9).to_bits()
+}
+core::arch::global_asm!(
+    ".text",
+    ".globl dw_epoch_from_civil",
+    "dw_epoch_from_civil:",
+    "movsxd rdi, edi",
+    "movsxd rsi, esi",
+    "movsxd rdx, edx",
+    "movsxd rcx, ecx",
+    "movsxd r8, r8d",
+    "movsxd r9, r9d",
+    "call dw_epoch_from_civil_impl",
+    "movq xmm0, rax",
+    "ret",
+    ".globl dw_time_interval_since_1970",
+    "dw_time_interval_since_1970:",
+    "call dw_time_interval_since_1970_impl",
+    "movq xmm0, rax",
+    "ret",
+);
+// The easyos `x86_64-unknown-none` Rust target uses the soft-float SysV
+// variant: an `extern "C"` function taking `f64` receives it in an integer
+// register (rdi), not xmm0.  Guest Swift/ObjC code follows the normal x86_64
+// SysV ABI (f64 in xmm0, the pointer argument in rdi), so `dw_time_components`
+// is exported through a tiny asm shim that moves xmm0 -> rdi and the real
+// pointer rdi -> rsi before calling the Rust implementation.
+core::arch::global_asm!(
+    ".text",
+    ".globl dw_time_components_tramp",
+    "dw_time_components_tramp:",
+    "mov rsi, rdi",
+    "movq rdi, xmm0",
+    "jmp dw_time_components_impl",
+);
+#[no_mangle] pub unsafe extern "C" fn dw_time_components_impl(secs_bits: u64, out: *mut i32) {
+    let secs = f64::from_bits(secs_bits);
+    if out.is_null() { return; }
+    let total = if secs < 0.0 { (secs as i64) - 1 } else { secs as i64 };
+    let days = total.div_euclid(86400);
+    let rem = total.rem_euclid(86400);
+    let (y, m, d) = dw_civil_from_days(days);
+    let wd = (days + 4).rem_euclid(7);
+    *out.add(0) = y as i32;
+    *out.add(1) = m as i32;
+    *out.add(2) = d as i32;
+    *out.add(3) = (rem / 3600) as i32;
+    *out.add(4) = ((rem % 3600) / 60) as i32;
+    *out.add(5) = (rem % 60) as i32;
+    *out.add(6) = wd as i32;
+}
 #[no_mangle] pub unsafe extern "C" fn clock_gettime_nsec_np(_clk: i32) -> u64 { 0 }
 #[no_mangle] pub unsafe extern "C" fn clock_getres(_clk: i32, res: *mut i64) -> i32 {
     if !res.is_null() { *res = 0; *res.add(1) = 1_000_000; }
@@ -1010,3 +1696,31 @@ pub const GENERIC_STUB_SYMS: &[&str] = &[
     "_wcslen", "_wcsnrtombs_l", "_wcstod", "_wcstof", "_wcstol", "_wcstold", "_wcstoll",
     "_wcstoul", "_wcstoull", "_wcsxfrm_l", "_wctob_l", "_wmemchr", "_wmemcmp",
 ];
+
+/// C variadic `fprintf(stream, fmt, ...)` trampoline: spills the variadic
+/// registers into an x86_64 SysV `va_list` and forwards to `vfprintf`.
+core::arch::global_asm!(
+    ".text",
+    ".globl fprintf_tramp",
+    "fprintf_tramp:",
+    "push rbp",
+    "mov rbp, rsp",
+    "sub rsp, 0xd0",
+    "mov [rbp-0xd0], rdi",
+    "mov [rbp-0xc8], rsi",
+    "mov [rbp-0xc0], rdx",
+    "mov [rbp-0xb8], rcx",
+    "mov [rbp-0xb0], r8",
+    "mov [rbp-0xa8], r9",
+    "mov dword ptr [rbp-0x40], 16",
+    "mov dword ptr [rbp-0x3c], 48",
+    "lea rax, [rbp+0x10]",
+    "mov [rbp-0x38], rax",
+    "lea rax, [rbp-0xd0]",
+    "mov [rbp-0x30], rax",
+    "lea rdx, [rbp-0x40]",
+    "call vfprintf",
+    "leave",
+    "ret",
+);
+extern "C" { pub fn fprintf_tramp(); }

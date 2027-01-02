@@ -2881,3 +2881,16 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - `run_qemu_darwin.sh` 支持 `DW_EASYOS_FOUNDATION=1`（11 个 dylib + headers 探针）。
 - 状态：11 dylib 加载与 initializers 通过；Foundation 探针 main 在 libswiftCore
   字典下标处 VM fault，待继续排查。
+
+
+### 第九批迁移：Foundation headers 探针在 easyos QEMU 通过（2027-01-02）
+
+- `hostlibc::objc_addLoadImageFunc` 必须真正回调已注册 image（Swift 协议一致性注册）。
+- `vsnprintf` 支持 `buf=NULL/n==0` 查询长度 + flags/width/精度（libswiftCore warning）。
+- `environ` 由 `dw_hostlibc_init_environ()` 从 easyos startup page 填充。
+- **ABI 关键坑**：`x86_64-unknown-none` 是 soft-float ABI，guest 是 SSE ABI；所有
+  guest 导入的 `f64/f32` 导出（math 51 个函数、`dw_time_components`、
+  `dw_epoch_from_civil`、`dw_time_interval_since_1970`、`fprintf`）都用
+  `global_asm!` 垫片转换参数/返回值。
+- `run_qemu_darwin.sh` 自动检测共享 kernel.elf 是否为 high-half 构建并回退干净内核。
+- `tests/run_all.sh` 新增 Foundation QEMU 门禁 → 114/114。

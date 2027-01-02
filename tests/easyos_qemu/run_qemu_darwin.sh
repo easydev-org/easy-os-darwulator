@@ -36,8 +36,24 @@ RUST_BIN="${EASY_RUST_BIN:-/home/easy-os-kernel/.rustup/toolchains/stable-x86_64
 ACCEL="${QEMU_ACCEL:-kvm}"
 CPU="${QEMU_CPU:-host}"; [ "$ACCEL" = "kvm" ] || CPU="${QEMU_CPU:-max}"
 
-KERNEL="$KERNEL_REPO/build/kernel.elf"
+KERNEL="${EASY_KERNEL:-$KERNEL_REPO}/build/kernel.elf"
 [ -f "$KERNEL" ] || { echo "missing kernel: $KERNEL (build it with $KERNEL_REPO/build.sh)"; exit 1; }
+# The shared kernel checkout may temporarily carry an in-progress high-half
+# kernel (issues #46) whose entry is 0xffffffff80xxxxxx; that build does not
+# boot with the current coreland init (serial stops at "Booting from ROM..").
+# Fall back to a clean build of the kernel HEAD when one is available.
+if [ -z "${EASY_KERNEL:-}" ]; then
+  KENTRY="$(readelf -h "$KERNEL" 2>/dev/null | awk '/Entry point/{print $4}')"
+  if [ "${KENTRY#0xffffffff}" != "$KENTRY" ]; then
+    for alt in "$HOME/work/easy-os-kernel-clean/build/kernel.elf" "$ROOT/tests/easyos_qemu/kernel.elf"; do
+      if [ -f "$alt" ]; then
+        echo "[qemu] shared kernel.elf is a high-half build (entry $KENTRY); using $alt"
+        KERNEL="$alt"
+        break
+      fi
+    done
+  fi
+fi
 CORE_REL="$CORELAND/target/$TGT/release"
 for b in init platformd stored imagefsd memd; do
   [ -x "$CORE_REL/$b" ] || { echo "missing coreland $b: $CORE_REL/$b"; exit 1; }
