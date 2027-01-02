@@ -755,3 +755,13 @@ opsdep ops
 - 已知剩余小差异：`objects` 的 `moset=… zero one one` vs host `zero three one`
   （NSMutableOrderedSet.insertObject/removeObjectAtIndex 语义，需查 host 侧
   Foundation.swift 与 Swift 调用约定）；`archives` 需要 UI dylib 集合。
+
+### 第十三批补记：memmove 重叠安全（2027-01-02）
+
+- `hostlibc` 的 `memmove` 之前直接 alias `memcpy`（`rep movsb` 正向拷贝），
+  重叠区间（dst > src 且 dst < src+n）会被破坏。Foundation 的 Swift Array /
+  NSMutableOrderedSet 的 insertObject/removeObjectAtIndex 都依赖重叠安全的
+  `memmove`，导致 `objects` 探针 `moset=… zero one one`（应为 `zero three one`）。
+  改为：`dst > src && dst < src+n` 时 `std; lea src+n-1; lea dst+n-1; rep movsb; cld`，
+  否则正向拷贝。`objects` 探针通过，批量 Foundation QEMU 探针 **21 个全 PASS**
+  （`run_foundation_probes.sh` 默认列表加入 objects）；`run_all` 116/116。
