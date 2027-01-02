@@ -1697,7 +1697,7 @@ open class ProcessInfo: NSObject {
     public class var processInfo: ProcessInfo { return shared }
     public var environment: [String: String] {
         var e: [String: String] = [:]
-        for k in ["HOME", "PATH", "TZ", "TMPDIR", "USER", "LANG", "DW_PROBE_OUT"] {
+        for k in ["HOME", "PATH", "TZ", "TMPDIR", "USER", "LANG", "DW_PROBE_OUT", "DW_TRASH_DIR", "DW_GUEST_EXE"] {
             if let v = dw_getenv_c(k) { e[k] = String(cString: v) }
         }
         return e
@@ -10549,7 +10549,10 @@ public extension FileManager {
     public func copyItem(at srcURL: URL, to dstURL: URL) throws { fatalError() }
     public func copyItem(atPath srcPath: String, toPath dstPath: String) throws { fatalError() }
     public func createDirectory(at url: URL, withIntermediateDirectories createIntermediates: Bool, attributes: [FileAttributeKey : Any]?) throws { fatalError() }
-    public func createDirectory(atPath path: String, withIntermediateDirectories createIntermediates: Bool, attributes: [FileAttributeKey : Any]?) throws { fatalError() }
+    public func createDirectory(atPath path: String, withIntermediateDirectories createIntermediates: Bool, attributes: [FileAttributeKey : Any]?) throws {
+        let rc = path.withCString { dw_fs_mkdir($0, createIntermediates ? 1 : 0) }
+        if rc != 0 { throw NSError(domain: "NSCocoaErrorDomain", code: 516, userInfo: NSDictionary()) }
+    }
     public func createFile(atPath path: String, contents data: Data?, attributes attr: [FileAttributeKey : Any]?) -> Bool { fatalError() }
     public func createSymbolicLink(at url: URL, withDestinationURL destURL: URL) throws { fatalError() }
     public func createSymbolicLink(atPath path: String, withDestinationPath destPath: String) throws { fatalError() }
@@ -10561,8 +10564,14 @@ public extension FileManager {
     public func enumerator(at url: URL, includingPropertiesForKeys keys: [URLResourceKey]?, options mask: FileManager.DirectoryEnumerationOptions, errorHandler handler: ((URL, any Error) -> Bool)?) -> FileManager.DirectoryEnumerator? { fatalError() }
     public func enumerator(atPath path: String) -> FileManager.DirectoryEnumerator? { fatalError() }
     public func evictUbiquitousItem(at url: URL) throws { fatalError() }
-    public func fileExists(atPath path: String) -> Bool { fatalError() }
-    public func fileExists(atPath path: String, isDirectory: UnsafeMutablePointer<ObjCBool>?) -> Bool { fatalError() }
+    public func fileExists(atPath path: String) -> Bool {
+        return path.withCString { dw_fs_exists($0) } != 0
+    }
+    public func fileExists(atPath path: String, isDirectory: UnsafeMutablePointer<ObjCBool>?) -> Bool {
+        let e = path.withCString { dw_fs_exists($0) }
+        if let d = isDirectory, e != 0 { d.pointee = ObjCBool(path.withCString { dw_fs_is_dir($0) } != 0) }
+        return e != 0
+    }
     public func fileProviderServicesForItem(at url: URL) async throws -> [NSFileProviderServiceName : NSFileProviderService] { fatalError() }
     public func fileSystemRepresentation(withPath path: String) -> UnsafePointer<CChar> { fatalError() }
     public func getFileProviderServicesForItem(at url: URL, completionHandler: @escaping @Sendable ([NSFileProviderServiceName : NSFileProviderService]?, (any Error)?) -> Void) { fatalError() }

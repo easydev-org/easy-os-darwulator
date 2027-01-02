@@ -72,7 +72,7 @@ if [ -f "$HERE/easyos_qemu/run_qemu_darwin.sh" ]; then
     out="$(QEMU_TIMEOUT=150 bash "$HERE/easyos_qemu/run_modern_probe.sh" corevideo libCoreVideo.dylib 2>/dev/null | tail -1)"
     printf '%-32s %s\n' "easyos_qemu/run_qemu_modern_corevideo" "$out"
     case "$out" in *PASS*) pass=$((pass+1));; *) fail=$((fail+1));; esac
-    for m in window quartzcore dpi async; do
+    for m in window quartzcore dpi async fs sys; do
       out="$(QEMU_TIMEOUT=180 bash "$HERE/easyos_qemu/run_modern_probe.sh" "$m" $MODERN_UI_LIBS 2>/dev/null | tail -1)"
       printf '%-32s %s\n' "easyos_qemu/run_qemu_modern_$m" "$out"
       case "$out" in *PASS*) pass=$((pass+1));; *) fail=$((fail+1));; esac

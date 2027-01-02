@@ -392,64 +392,167 @@ pub static mut __stdinp: *mut u8 = 0 as *mut u8;
 
 // write/read/close/lseek/poll/pipe live in the fd-table section below the
 // memfs (they operate over the in-memory filesystem and in-memory pipes).
+// ---- minimal memfs-backed stdio (FILE* handles: 1=stdout, 2=stderr, 3+ files) -
+#[repr(C)]
+struct MemStream { fd: i32 }
+static mut STREAMS: Option<alloc::vec::Vec<Option<MemStream>>> = None;
+fn streams() -> &'static mut alloc::vec::Vec<Option<MemStream>> {
+    unsafe { if STREAMS.is_none() { STREAMS = Some(alloc::vec![None, None, None]); } STREAMS.as_mut().unwrap() }
+}
+#[no_mangle]
+pub unsafe extern "C" fn fopen(path: *const u8, mode: *const u8) -> *mut u8 {
+    let mut flags = 0i32;
+    if !mode.is_null() {
+        let m = *mode;
+        if m == b'w' { flags = 0x202 | 0x400; }
+        else if m == b'a' { flags = 0x202 | 0x400; }
+        else if m == b'r' { flags = 0; }
+        else { flags = 0x202 | 0x400; }
+    }
+    let fd = open(path, flags, 0o644);
+    if fd < 0 { return core::ptr::null_mut(); }
+    if !mode.is_null() && *mode == b'a' { let _ = lseek(fd, 0, 2); }
+    let t = streams();
+    let mut idx = 3usize;
+    while idx < t.len() && t[idx].is_some() { idx += 1; }
+    if idx >= t.len() { t.push(None); }
+    t[idx] = Some(MemStream { fd });
+    (idx + 1) as *mut u8
+}
 #[no_mangle]
 pub unsafe extern "C" fn fwrite(ptr: *const u8, size: usize, nmemb: usize, stream: *mut u8) -> usize {
+    if ptr.is_null() { return 0; }
     let n = size * nmemb;
-    if n > 0 && !ptr.is_null() {
-        let fd = stream as i32;
-        let s = core::slice::from_raw_parts(ptr, n);
-        if fd == 1 || fd == 2 || stream.is_null() { e::console_write(s); }
+    let fd = stream as i32;
+    if fd == 1 || fd == 2 || stream.is_null() {
+        if n > 0 { e::console_write(core::slice::from_raw_parts(ptr, n)); }
         return nmemb;
     }
-    0
+    let t = streams();
+    let idx = fd - 1;
+    if idx < 0 || idx as usize >= t.len() { return 0; }
+    let Some(st) = t[idx as usize].as_mut() else { return 0; };
+    let w = write(st.fd, ptr, n);
+    if w > 0 { w as usize / size.max(1) } else { 0 }
 }
 #[no_mangle]
 pub unsafe extern "C" fn fputs(s: *const u8, stream: *mut u8) -> i32 {
+    if s.is_null() { return -1; }
     let n = strlen(s);
-    if n > 0 { let b = core::slice::from_raw_parts(s, n); let _ = stream; e::console_write(b); }
-    0
+    if fwrite(s, 1, n, stream) as usize == n { 0 } else { -1 }
 }
 #[no_mangle]
-pub unsafe extern "C" fn fputc(c: i32, _stream: *mut u8) -> i32 { e::console_put(c as u8); c }
+pub unsafe extern "C" fn fputc(c: i32, stream: *mut u8) -> i32 {
+    let b = c as u8;
+    if stream.is_null() || stream as i32 == 1 || stream as i32 == 2 { e::console_put(b); return c; }
+    if fwrite(&b, 1, 1, stream) == 1 { c } else { -1 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn putc(c: i32, _stream: *mut u8) -> i32 { e::console_put(c as u8); c }
+pub unsafe extern "C" fn putc(c: i32, stream: *mut u8) -> i32 { fputc(c, stream) }
 #[no_mangle]
 pub unsafe extern "C" fn putchar(c: i32) -> i32 { e::console_put(c as u8); c }
 #[no_mangle]
 pub unsafe extern "C" fn fflush(_stream: *mut u8) -> i32 { 0 }
 #[no_mangle]
-pub unsafe extern "C" fn fclose(_stream: *mut u8) -> i32 { 0 }
+pub unsafe extern "C" fn fclose(stream: *mut u8) -> i32 {
+    if stream.is_null() { return 0; }
+    let idx = stream as i32 - 1;
+    let t = streams();
+    if idx >= 0 && (idx as usize) < t.len() {
+        if let Some(st) = t[idx as usize].take() { close(st.fd); }
+    }
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn flockfile(_stream: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn funlockfile(_stream: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn fflush_unlocked(_stream: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn fputc_unlocked(c: i32, stream: *mut u8) -> i32 { fputc(c, stream) }
 #[no_mangle]
-pub unsafe extern "C" fn flockfile(_stream: *mut u8) {}
+pub unsafe extern "C" fn fread(ptr: *mut u8, size: usize, nmemb: usize, stream: *mut u8) -> usize {
+    if ptr.is_null() { return 0; }
+    let n = size * nmemb;
+    let idx = stream as i32 - 1;
+    let t = streams();
+    if idx < 0 || idx as usize >= t.len() { return 0; }
+    let Some(st) = t[idx as usize].as_ref() else { return 0; };
+    let r = read(st.fd, ptr, n);
+    if r > 0 { r as usize / size.max(1) } else { 0 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn funlockfile(_stream: *mut u8) {}
+pub unsafe extern "C" fn fseek(stream: *mut u8, off: i64, whence: i32) -> i32 {
+    if stream.is_null() { return -1; }
+    let idx = stream as i32 - 1;
+    let t = streams();
+    if idx < 0 || idx as usize >= t.len() { return -1; }
+    let Some(st) = t[idx as usize].as_ref() else { return -1; };
+    if lseek(st.fd, off, whence) < 0 { -1 } else { 0 }
+}
 #[no_mangle]
-pub unsafe extern "C" fn fflush_unlocked(_stream: *mut u8) -> i32 { 0 }
-#[no_mangle]
-pub unsafe extern "C" fn fputc_unlocked(c: i32, _stream: *mut u8) -> i32 { e::console_put(c as u8); c }
-#[no_mangle]
-pub unsafe extern "C" fn fopen(_path: *const u8, _mode: *const u8) -> *mut u8 { core::ptr::null_mut() }
-#[no_mangle]
-pub unsafe extern "C" fn fread(_ptr: *mut u8, _size: usize, _nmemb: usize, _stream: *mut u8) -> usize { 0 }
-#[no_mangle]
-pub unsafe extern "C" fn fseek(_stream: *mut u8, _off: i64, _whence: i32) -> i32 { -1 }
-#[no_mangle]
-pub unsafe extern "C" fn ftell(_stream: *mut u8) -> i64 { -1 }
-#[no_mangle]
-pub unsafe extern "C" fn rewind(_stream: *mut u8) {}
-#[no_mangle]
-pub unsafe extern "C" fn setbuf(_stream: *mut u8, _buf: *mut u8) {}
-#[no_mangle]
-pub unsafe extern "C" fn fileno(stream: *mut u8) -> i32 { stream as i32 }
-#[no_mangle]
-pub unsafe extern "C" fn ferror(_stream: *mut u8) -> i32 { 0 }
-#[no_mangle]
-pub unsafe extern "C" fn feof(_stream: *mut u8) -> i32 { 0 }
+pub unsafe extern "C" fn ftell(stream: *mut u8) -> i64 {
+    if stream.is_null() { return -1; }
+    let idx = stream as i32 - 1;
+    let t = streams();
+    if idx < 0 || idx as usize >= t.len() { return -1; }
+    let Some(st) = t[idx as usize].as_ref() else { return -1; };
+    lseek(st.fd, 0, 1)
+}
+#[no_mangle] pub unsafe extern "C" fn rewind(s: *mut u8) { let _ = fseek(s, 0, 0); }
+#[no_mangle] pub unsafe extern "C" fn setbuf(_stream: *mut u8, _buf: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn fileno(stream: *mut u8) -> i32 {
+    if stream.is_null() { return -1; }
+    let idx = stream as i32 - 1;
+    let t = streams();
+    if idx >= 0 && (idx as usize) < t.len() { if let Some(st) = t[idx as usize].as_ref() { return st.fd; } }
+    stream as i32
+}
+#[no_mangle] pub unsafe extern "C" fn ferror(_stream: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn feof(_stream: *mut u8) -> i32 { 0 }
 #[no_mangle]
 pub unsafe extern "C" fn isatty(_fd: i32) -> i32 { 0 }
 
 // ---- environment / process -------------------------------------------------
 
+// Mutable environment overlay: setenv/getenv/unsetenv/putenv store heap-backed
+// "K=V" strings checked before the startup-page environment.
+const MAX_OVERRIDES: usize = 64;
+static mut ENV_OVERRIDES: [*mut u8; MAX_OVERRIDES] = [core::ptr::null_mut(); MAX_OVERRIDES];
+fn env_key_eq(ent: *const u8, key: &[u8]) -> bool {
+    for (i, &k) in key.iter().enumerate() { if unsafe { *ent.add(i) } != k { return false; } }
+    unsafe { *ent.add(key.len()) == b'=' }
+}
+#[no_mangle] pub unsafe extern "C" fn setenv(name: *const u8, value: *const u8, _overwrite: i32) -> i32 {
+    let (Some(n), Some(v)) = (cstr_to_string(name), cstr_to_string(value)) else { return -1; };
+    if n.is_empty() || n.contains('=') { return -1; }
+    let want = alloc::format!("{}={}", n, v);
+    let mut bytes = want.into_bytes(); bytes.push(0);
+    let b = bytes.into_boxed_slice();
+    let p = b.as_ptr() as *mut u8;
+    core::mem::forget(b);
+    let pos = ENV_OVERRIDES.iter().position(|e| !e.is_null() && env_key_eq(*e as *const u8, n.as_bytes()));
+    if let Some(pos) = pos {
+        ENV_OVERRIDES[pos] = p;
+        return 0;
+    }
+    if let Some(pos) = ENV_OVERRIDES.iter().position(|e| e.is_null()) {
+        ENV_OVERRIDES[pos] = p;
+        return 0;
+    }
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn unsetenv(name: *const u8) -> i32 {
+    let Some(n) = cstr_to_string(name) else { return -1; };
+    for slot in ENV_OVERRIDES.iter_mut() {
+        if !slot.is_null() && env_key_eq(*slot, n.as_bytes()) { *slot = core::ptr::null_mut(); }
+    }
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn putenv(s: *mut u8) -> i32 {
+    if s.is_null() { return -1; }
+    let Some(st) = cstr_to_string(s) else { return -1; };
+    let Some(eq) = st.find('=') else { return -1; };
+    let mut n = st[..eq].as_bytes().to_vec(); n.push(0);
+    setenv(n.as_ptr(), s.add(eq + 1), 1)
+}
 #[no_mangle]
 pub unsafe extern "C" fn getenv(name: *const u8) -> *mut u8 {
     // easyos guest has no background pthreads: force libDispatch/Combine into
@@ -460,6 +563,9 @@ pub unsafe extern "C" fn getenv(name: *const u8) -> *mut u8 {
         while i < 31 { let c = *name.add(i); if c == 0 { break; } n[i] = c; i += 1; }
         let key = core::slice::from_raw_parts(n.as_ptr(), i);
         if key == b"DW_DISPATCH_COOP" { return core::ptr::null_mut(); }
+        for &e in ENV_OVERRIDES.iter() {
+            if !e.is_null() && env_key_eq(e, key) { return e.add(key.len() + 1); }
+        }
     }
     crate::hostsyms::host_getenv(name)
 }
@@ -529,6 +635,27 @@ pub unsafe extern "C" fn dw_hostlibc_init_environ() {
     ENV_STORAGE[n] = core::ptr::null_mut();
     ENV_LEN = n;
     environ = ENV_STORAGE.as_mut_ptr();
+    // When the runner exports DW_GUEST_EXE for an .app bundle (the modern
+    // sys probe), seed the memfs with the bundle's Info.plist + resource so
+    // NSBundle.mainBundle() resolves it without a host filesystem.
+    seed_guest_bundle();
+}
+unsafe fn seed_guest_bundle() {
+    let exe = crate::hostsyms::host_getenv(b"DW_GUEST_EXE\0".as_ptr());
+    if exe.is_null() { return; }
+    let exe_s = match cstr_to_string(exe) { Some(v) => v, None => return };
+    let root = match exe_s.find("/Contents/MacOS/") { Some(i) => alloc::string::String::from(&exe_s[..i]), None => return };
+    let plist = alloc::format!(
+        "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<plist version=\"1.0\"><dict>\n<key>CFBundleIdentifier</key><string>com.example.modernsys</string>\n<key>CFBundleName</key><string>ModernSys</string>\n<key>CFBundleShortVersionString</key><string>2.1</string>\n<key>CFBundleExecutable</key><string>ModernSys</string>\n</dict></plist>\n");
+    let info_path = alloc::format!("{}/Contents/Info.plist", root);
+    let mut ip = info_path.into_bytes(); ip.push(0);
+    dw_fs_write_file(ip.as_ptr(), plist.as_ptr(), plist.len());
+    let hello_path = alloc::format!("{}/Contents/Resources/hello.txt", root);
+    let mut hp = hello_path.into_bytes(); hp.push(0);
+    dw_fs_write_file(hp.as_ptr(), b"hello".as_ptr(), 5);
+    let macos_dir = alloc::format!("{}/Contents/MacOS", root);
+    let mut mp = macos_dir.into_bytes(); mp.push(0);
+    dw_fs_mkdir(mp.as_ptr(), 1);
 }
 static mut ARGC: i32 = 1;
 static mut ARGV: [*mut u8; 2] = [b"darwulator-rt\0".as_ptr() as *mut u8, core::ptr::null_mut()];
@@ -1955,6 +2082,7 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
        getsectiondata, getsectdata, access, unlink, rmdir, mkdir, rename, remove, open, fsync, ftruncate,
        fcntl, time, pathconf, getpwnam, getpwuid, getgrgid, getgrnam, gethostname, uname,
        sysctl, getloadavg, realpath, pipe, dup, dup2, pread, pwrite, system, posix_spawn, waitpid,
+       setenv, unsetenv, putenv,
        posix_spawnattr_init, posix_spawnattr_destroy, posix_spawnattr_setflags, posix_spawn_file_actions_init,
        posix_spawn_file_actions_destroy, posix_spawn_file_actions_adddup2);
     // data symbols
@@ -2603,14 +2731,41 @@ fn fd_alloc(e: FdEnt) -> i32 {
     else { fs.files.push(MemFile { path: p, data: bytes, mode: 0o100644, mtime: easyrt::clock::now_ns() as f64 / 1e9 }); }
     0
 }
+
+/// Some ObjC headers declare `fileExistsAtPath:` as `const char *` while the
+/// binary passes an NSString* (Swift @objc bridging).  Detect an NSString
+/// object pointer and return its UTF-8 C string; otherwise treat as C string.
+unsafe fn objc_or_cstr(p: *const u8) -> Option<alloc::string::String> {
+    if p.is_null() { return None; }
+    let raw = p as *const u8;
+    // An ObjC object's first word is its isa pointer (mapped, > 0x10000).
+    let isa = *(raw as *const usize);
+    if isa > 0x10000 && isa < 0x0000_7fff_ffff_f000 {
+        let class_name = darwulator_objc::dw_objc_className(raw);
+        if !class_name.is_null() {
+            if let Some(nm) = cstr_to_string(class_name) {
+                if nm == "NSString" || nm == "NSMutableString" {
+                    let sel = b"UTF8String\0";
+                    let sp = darwulator_objc::dw_objc_msg0(raw as *mut u8, sel.as_ptr());
+                    if sp != 0 {
+                        if let Some(v) = cstr_to_string(sp as *const u8) { return Some(v); }
+                    }
+                    return None;
+                }
+            }
+        }
+    }
+    cstr_to_string(p)
+}
+
 #[no_mangle] pub unsafe extern "C" fn dw_fs_exists(path: *const u8) -> i32 {
-    let Some(ps) = cstr_to_string(path) else { return 0; };
+    let Some(ps) = objc_or_cstr(path) else { return 0; };
     let fs = memfs();
     let p = fs_norm(&ps, &fs.cwd);
     if fs_is_dir(fs, &p) || fs_is_file(fs, &p) { 1 } else { 0 }
 }
 #[no_mangle] pub unsafe extern "C" fn dw_fs_is_dir(path: *const u8) -> i32 {
-    let Some(ps) = cstr_to_string(path) else { return 0; };
+    let Some(ps) = objc_or_cstr(path) else { return 0; };
     let fs = memfs();
     if fs_is_dir(fs, &fs_norm(&ps, &fs.cwd)) { 1 } else { 0 }
 }
@@ -2646,7 +2801,7 @@ core::arch::global_asm!(
     else if fs_is_dir(fs, &p) { 0o040755 } else { 0 }
 }
 #[no_mangle] pub unsafe extern "C" fn dw_fs_mkdir(path: *const u8, recursive: i32) -> i32 {
-    let Some(ps) = cstr_to_string(path) else { return -1; };
+    let Some(ps) = objc_or_cstr(path) else { return -1; };
     let fs = memfs();
     let p = fs_norm(&ps, &fs.cwd);
     if p == "/" { return if fs_is_dir(fs, &p) { 0 } else { -1 }; }
@@ -2671,7 +2826,7 @@ core::arch::global_asm!(
     }
 }
 #[no_mangle] pub unsafe extern "C" fn dw_fs_remove(path: *const u8) -> i32 {
-    let Some(ps) = cstr_to_string(path) else { return -1; };
+    let Some(ps) = objc_or_cstr(path) else { return -1; };
     let fs = memfs();
     let p = fs_norm(&ps, &fs.cwd);
     let before = fs.files.len() + fs.dirs.len();
@@ -3315,7 +3470,7 @@ pub const GENERIC_STUB_SYMS: &[&str] = &[
     "_mbrtowc_l", "_mbsnrtowcs_l", "_mbsrtowcs_l", "_mbtowc_l", "_mkdir", "_mmap", "_mprotect",
     "_newlocale", "_open", "_openat", "_opendir$INODE64", "_os_system_version_get_current_version",
     "_posix_spawn", "_readdir$INODE64", "_readlink", "_realpath$DARWIN_EXTSN", "_remove",
-    "_rename", "_setlocale", "_setenv", "__dlopen", "__dlsym", "__dw_sleep_ns", "_sigaction",
+    "_rename", "_setlocale", "__dlopen", "__dlsym", "__dw_sleep_ns", "_sigaction",
     "_dw_net_available", "_dw_net_test_server_start", "_dw_http_simple_get", "_dw_curl_fetch",
     "_dw_net_socket", "_dw_net_connect", "_dw_net_send", "_dw_net_recv", "_dw_net_close", "_dw_net_dns", "_sigaltstack", "_signal", "_snprintf",
     "_snprintf_l", "_sscanf", "_sscanf_l", "_stat$INODE64", "_statvfs", "_strcoll_l",

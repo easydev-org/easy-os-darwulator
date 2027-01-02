@@ -907,3 +907,25 @@ darwulator 之前只接了一半：`DarwinBackend` 存在但 `clock_ns` 返回 0
   varargs 垫片调用 `vsnprintf`（`%s`/`%d` 真实格式化）。`tests/modern/sys` 的
   `spawn=rc=0 pid=1 out=spawned-ok` 已匹配；剩余 `bundle`/`dirs`/`strings` 需要
   NSBundle/NSFileManager 目录语义（`DW_GUEST_EXE` 已加入 ncl env）。
+
+## 25. 第十九批：modern/sys 通过（NSBundle/FileManager/ObjC 桥接，2027-01-02）
+
+- `tests/modern/sys` QEMU PASS（bundle/os/spawn/codesign/dirs/container/strings 全行）。
+  修复点：
+  1. `DW_GUEST_EXE` 存在时在 memfs 种下 `.app/Contents/{Info.plist,Resources/hello.txt}`；
+     `NSBundle._rootPath` 在 easyos 下用 `DW_GUEST_EXE` 确定 .app 根目录。
+  2. `hostlibc` 实现 memfs-backed stdio（`fopen/fputs/fwrite/fgetc/fclose/fseek/ftell`），
+     C 探针可以把 `Localizable.strings` 写进 memfs；`NSBundle.localizedStringFromTable`
+     从 `en.lproj/Localizable.strings` 解析（`DW_APPLE_LANGUAGES`）。
+  3. `setenv/unsetenv/putenv` + `getenv` 覆盖表；`NSProcessInfo.environment` 增加
+     `DW_TRASH_DIR/DW_GUEST_EXE`。
+  4. `system/posix_spawn` 支持 `echo X > 'path'`、`mkdir -p`、`touch`；`snprintf`/
+     `__snprintf_chk` 改 asm varargs 垫片走 `vsnprintf`。
+  5. **ObjC 桥接**：头文件里 `fileExistsAtPath:`/`createDirectoryAtPath:` 声明成
+     `const char *`，但 ObjC 二进制传的是 `NSString*`；`hostlibc` 的 `objc_or_cstr`
+     检测 ObjC 对象 isa，用 `dw_objc_className` + `dw_objc_msg0("UTF8String")` 取出
+     C 字符串（dw_fs_exists/is_dir/mkdir/remove 都用它）。
+  6. `FoundationSurfaceP28.swift` 里 `FileManager.fileExists(atPath: String)` /
+     `createDirectory(atPath:...)` 的 `fatalError()` 桩换成 memfs 实现。
+- `tests/run_all.sh` 的 modern 门禁扩展为 `corevideo window quartzcore dpi async fs sys`；
+  全量 `run_all` 上次跑出 `122 passed, 0 failed`（corevideo/window/quartzcore/dpi/async）。

@@ -3004,3 +3004,11 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - hostlibc `system/posix_spawn/waitpid` 在 memfs 上执行少量 shell 命令；
   `snprintf/__snprintf_chk` 改 asm varargs 垫片走 `vsnprintf`。
 - ncl env: DW_TRASH_DIR、DW_GUEST_EXE。
+
+
+### 第十九批：modern/sys（2027-01-02）
+
+- modern/sys QEMU PASS；hostlibc memfs stdio、setenv 覆盖表、objc_or_cstr（NSString*
+  指向 const char* 方法）、memfs 种 .app；NSBundle._rootPath 读 DW_GUEST_EXE、
+  localizedStringFromTable 解析 Localizable.strings；FileManager String 重载实现。
+- run_all modern 门禁：corevideo window quartzcore dpi async fs sys。

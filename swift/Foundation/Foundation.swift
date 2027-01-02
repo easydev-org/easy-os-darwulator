@@ -8249,6 +8249,7 @@ extension NSNumber {
 // =====================================================================
 
 extension NSFileManager {
+
     private func pathString(_ p: UnsafePointer<CChar>?) -> String {
         return p == nil ? "" : String(cString: p!)
     }

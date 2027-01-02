@@ -2558,7 +2558,8 @@ extension NSBundle {
     public var _rootPath: String {
         let stored = _nsbPaths[_nsbKey(self)] ?? "/"
         if stored != "/" { return stored }
-        let exe = dw_argv(0).map { String(cString: $0) } ?? ""
+        var exe = dw_argv(0).map { String(cString: $0) } ?? ""
+        if let g = dw_getenv_c("DW_GUEST_EXE") { let gs = String(cString: g); if !gs.isEmpty { exe = gs } }
         if let r = exe.range(of: "/Contents/MacOS/") {
             return String(exe[..<r.lowerBound])
         }
@@ -9374,7 +9375,29 @@ extension NSLocale {
 
 extension NSBundle {
     @objc public func localizedString(forKey key: NSString, value: NSString?, table: NSString?) -> NSString {
-        _ = table
+        let k = String(cString: key.utf8String()!)
+        let tableName = table.flatMap { $0.utf8String().map { String(cString: $0) } } ?? "Localizable"
+        let langEnv = dw_getenv_c("DW_APPLE_LANGUAGES").map { String(cString: $0) } ?? "en"
+        let langs = langEnv.split(separator: ",").map(String.init)
+        var dirs: [String] = langs.map { _resourcesPath + "/" + $0 + ".lproj" }
+        dirs.append(_resourcesPath + "/Base.lproj")
+        dirs.append(_resourcesPath)
+        for d in dirs {
+            let p = d + "/" + tableName + ".strings"
+            if let t = NSString(contentsOfFile: p)?.utf8String, let text = NSString(string: String(cString: t)) {
+                // Parse "key" = "value"; lines with simple // comments.
+                for rawLine in text.components(separatedBy: "\n") {
+                    let line = rawLine.trimmingCharacters(in: CharacterSet.whitespaces)
+                    if line.isEmpty || line.hasPrefix("//") || line.hasPrefix("/*") { continue }
+                    if let eq = line.range(of: "=") {
+                        let l = line[..<eq.lowerBound].trimmingCharacters(in: CharacterSet(charactersIn: " \""))
+                        var r = line[eq.upperBound...].trimmingCharacters(in: CharacterSet(charactersIn: " \""))
+                        if let sc = r.range(of: ";") { r = String(r[..<sc.lowerBound]) }
+                        if l == k { return NSString(utf8String: r) }
+                    }
+                }
+            }
+        }
         if let v = value { return v }
         return key
     }
