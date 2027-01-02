@@ -2912,3 +2912,14 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - `dw_getcwd` 真实 cwd；`dw_fs_mtime` soft-float ABI 垫片；内存 FS 初始目录 +
   自动父目录；runner 过滤 NSLog(stderr)；`QEMU_DONE_RE` 提前结束 QEMU。
 - `run_all` 新增 `easyos_qemu/run_qemu_foundation_probes` → 116/116。
+
+
+### 第十二批迁移：Foundation 探针 13 个（2027-01-02）
+
+- hostlibc 真实 `__Block_copy/__Block_release`（堆拷贝 + 引用计数 + dispose）；
+  注意 Mach-O 符号名是 `__Block_copy`（f! 宏会生成 `___Block_copy`）。
+- 内存 FS 非递归 mkdir 已存在返回 -1（EEXIST → 516）。
+- run_qemu_darwin.sh 未指定 EASY_KERNEL 时优先干净内核
+  `$HOME/work/easy-os-kernel-clean/build/kernel.elf`。
+- run_foundation_probes.sh 默认 13 个探针：nscalendar locale datecal extapi4
+  urlattr notify swiftcast values codable notifyblock predicate collections ops。

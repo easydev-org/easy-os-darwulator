@@ -1164,8 +1164,65 @@ extern "C" {
 }
 // ---- block / c++ abi / unwind / pthread / os stubs -------------------------
 
-#[no_mangle] pub unsafe extern "C" fn __Block_copy(p: *const u8) -> *const u8 { p }
-#[no_mangle] pub unsafe extern "C" fn __Block_release(_p: *const u8) {}
+// ---- ObjC blocks (__Block_copy / __Block_release) --------------------------
+// Swift @convention(block) closures are stack blocks whose descriptor carries
+// the copy/dispose helpers (objc_retain/release on captured objects).  The
+// easyos hostlibc previously returned the stack block unchanged, so structs
+// capturing context (e.g. NSNotificationCenter's ObserverEntry) read garbage
+// through the saved copy.  Implement the real copy-to-heap semantics here.
+const BLOCK_NEEDS_FREE: i32 = 1 << 24;
+const BLOCK_HAS_COPY_DISPOSE: i32 = 1 << 25;
+const BLOCK_IS_GLOBAL: i32 = 1 << 28;
+#[repr(C)]
+struct BlockHeader { isa: *const u8, flags: i32, reserved: i32, invoke: usize, descriptor: *const u8 }
+#[no_mangle] pub static mut __NSConcreteMallocBlock: [u8; 32] = [0; 32];
+#[no_mangle] pub unsafe extern "C" fn __Block_copy(p: *const u8) -> *const u8 {
+    if p.is_null() { return p; }
+    let b = p as *const BlockHeader;
+    let flags = (*b).flags;
+    if flags & BLOCK_IS_GLOBAL != 0 { return p; }
+    if flags & BLOCK_NEEDS_FREE != 0 {
+        // heap block: bump refcount stored just before the header
+        let rc = (p as *mut u64).sub(2);
+        *rc += 1;
+        return p;
+    }
+    let desc = (*b).descriptor as *const u64;
+    let size = if desc.is_null() { 32 } else { (*desc.add(1)) as usize };
+    let size = size.max(32);
+    let base = malloc(size + 16);
+    if base.is_null() { return p; }
+    *(base as *mut u64) = 1;
+    let obj = base.add(16) as *mut BlockHeader;
+    core::ptr::copy_nonoverlapping(p, obj as *mut u8, size);
+    (*obj).isa = &raw const __NSConcreteMallocBlock as *const u8;
+    (*obj).flags = (flags & !1) | BLOCK_NEEDS_FREE;
+    if flags & BLOCK_HAS_COPY_DISPOSE != 0 && !desc.is_null() {
+        let copy_fn = *desc.add(2);
+        if copy_fn != 0 {
+            let f: extern "C" fn(*mut u8, *const u8) = core::mem::transmute(copy_fn);
+            f(obj as *mut u8, p);
+        }
+    }
+    obj as *const u8
+}
+#[no_mangle] pub unsafe extern "C" fn __Block_release(p: *const u8) {
+    if p.is_null() { return; }
+    let b = p as *const BlockHeader;
+    if ((*b).flags & BLOCK_NEEDS_FREE) == 0 { return; }
+    let rc = (p as *mut u64).sub(2);
+    if *rc > 1 { *rc -= 1; return; }
+    let flags = (*b).flags;
+    let desc = (*b).descriptor as *const u64;
+    if flags & BLOCK_HAS_COPY_DISPOSE != 0 && !desc.is_null() {
+        let dispose_fn = *desc.add(3);
+        if dispose_fn != 0 {
+            let f: extern "C" fn(*const u8) = core::mem::transmute(dispose_fn);
+            f(p);
+        }
+    }
+    free((p as *mut u8).sub(16));
+}
 #[no_mangle] pub unsafe extern "C" fn __Block_object_assign(_d: *mut u8, _s: *const u8, _f: i32) {}
 #[no_mangle] pub unsafe extern "C" fn __Block_object_dispose(_s: *const u8, _f: i32) {}
 
@@ -1418,6 +1475,12 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
     macro_rules! f { ($($n:ident),* $(,)?) => { $( t.push((concat!("_", stringify!($n)), $n as *const () as usize)); )* } }
     extern "C" { fn dw_time_components_tramp(); fn dw_epoch_from_civil(); fn dw_time_interval_since_1970(); fn dw_fs_mtime(); }
     t.push(("_dw_fs_mtime", dw_fs_mtime as *const () as usize));
+    // ObjC block runtime: Darwin C names are __Block_copy/__Block_release, which
+    // are Mach-O symbols "__Block_copy"/"__Block_release" (only one extra "_").
+    t.push(("__Block_copy", __Block_copy as *const () as usize));
+    t.push(("__Block_release", __Block_release as *const () as usize));
+    t.push(("__Block_object_assign", __Block_object_assign as *const () as usize));
+    t.push(("__Block_object_dispose", __Block_object_dispose as *const () as usize));
     t.push(("_dw_time_components", dw_time_components_tramp as *const () as usize));
     t.push(("_dw_epoch_from_civil", dw_epoch_from_civil as *const () as usize));
     t.push(("_dw_time_interval_since_1970", dw_time_interval_since_1970 as *const () as usize));
@@ -1433,7 +1496,6 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
        log, log2, log10, pow, cbrt, fmod, remainder, fma, sinf, cosf, expf, exp2f, logf, log2f, log10f, fmodf,
        remainderf, fmaf, sinl, cosl, expl, exp2l, logl, log2l, log10l, ceill, floorl, truncl, roundl, rintl,
        nearbyintl, fmodl, remainderl, fmal,
-       __Block_copy, __Block_release, __Block_object_assign, __Block_object_dispose,
        __cxa_atexit, __cxa_thread_atexit_impl, __cxa_guard_acquire, __cxa_guard_release, __cxa_guard_abort,
        __cxa_pure_virtual, __gxx_personality_v0, __cxa_demangle,
        pthread_self, pthread_mach_thread_np, pthread_mutex_lock, pthread_mutex_unlock, pthread_mutex_trylock,
@@ -1479,6 +1541,7 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
     t.push(("___error", __error as *const () as usize));
     t.push(("__NSConcreteStackBlock", &raw mut __NSConcreteStackBlock as *const () as usize));
     t.push(("__NSConcreteGlobalBlock", &raw mut __NSConcreteGlobalBlock as *const () as usize));
+    t.push(("__NSConcreteMallocBlock", &raw mut __NSConcreteMallocBlock as *const () as usize));
     t.push(("__dispatch_main_q", &raw mut _dispatch_main_q as *const () as usize));
     t.push(("__dispatch_source_type_timer", &raw mut __dispatch_source_type_timer as *const () as usize));
     t.push(("__dispatch_source_type_read", &raw mut __dispatch_source_type_read as *const () as usize));
@@ -1727,7 +1790,8 @@ core::arch::global_asm!(
         }
         0
     } else {
-        if fs_is_dir(fs, &p) { return 0; }
+        // non-recursive mkdir fails when the directory already exists (EEXIST)
+        if fs_is_dir(fs, &p) || fs_is_file(fs, &p) { return -1; }
         if !fs_parent_dirs_ok(fs, &p) { return -1; }
         fs.dirs.push(MemDir { path: p });
         0
@@ -2141,7 +2205,7 @@ pub const GENERIC_STUB_SYMS: &[&str] = &[
     "__Unwind_GetLanguageSpecificData", "__Unwind_GetRegionStart", "__Unwind_GetDataRelBase",
     "__Unwind_GetTextRelBase", "__Unwind_RaiseException", "__Unwind_Resume", "__Unwind_SetGR",
     "__Unwind_SetIP", "__Unwind_Backtrace", "dyld_stub_binder",
-    "__Block_copy", "__Block_release", "__DefaultRuneLocale", "____mb_cur_max_l", "____tolower_l", "____toupper_l",
+    "__DefaultRuneLocale", "____mb_cur_max_l", "____tolower_l", "____toupper_l",
     "___divti3", "___maskrune", "___maskrune_l", "___modti3", "___tolower", "___toupper",
     "___truncsfhf2", "___udivti3", "___ulock_wait", "___ulock_wake", "___umodti3",
     "__dyld_is_objc_constant", "__tlv_bootstrap", "_asprintf", "_asprintf_l", "_btowc_l",

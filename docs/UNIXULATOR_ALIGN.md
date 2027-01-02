@@ -693,3 +693,32 @@ Foundation probes 五套 QEMU 门禁全 PASS）。
 仍待排查：`notifyblock`、`ops`、`predicate`、`collections` 等探针使用 Swift
 闭包/block 捕获（`movq 0x10(%rdi),%rax` 空 block invoke）；`archives` 依赖
 `libarchive` 相关宿主符号。
+
+## 17. 第十二批：Foundation 探针 9 → 13 个（block runtime + mkdir 语义，2027-01-02）
+
+新增通过的 QEMU Foundation 探针（共 13 个，批量门禁 `run_foundation_probes.sh`）：
+
+```
+nscalendar locale datecal extapi4 urlattr notify swiftcast values codable
+notifyblock predicate collections ops
+```
+
+修复：
+
+1. **ObjC block runtime 真实实现**（`hostlibc.rs`）：`__Block_copy` 把栈 block 拷贝到堆
+   （分配 size+16：前 8 字节引用计数，后接 block 头），设置
+   `__NSConcreteMallocBlock` isa 与 `BLOCK_NEEDS_FREE`，调用 descriptor 的
+   copy helper；`__Block_release` 递减引用计数并在归零时调用 dispose helper 后
+   释放。**关键符号名陷阱**：Darwin C 名 `__Block_copy` 在 Mach-O 里就是
+   `__Block_copy`（两个下划线），而 `f!(__Block_copy)` 宏会给 Rust 函数名再加一个
+   下划线变成 `___Block_copy`，FIXME→ 之前一直被 `GENERIC_STUB_SYMS` 的旧项匹配到
+   空桩，导致 Swift 闭包 block 未被拷贝、invoke 时 rdi 读空 → notifyblock /
+   predicate / collections 的 block invoke `#GP`。现在显式注册
+   `("__Block_copy", ...)`/`("__Block_release", ...)`。
+2. **内存 FS `mkdir` 非递归语义**：目录已存在时返回 -1（EEXIST），对应
+   `NSFileManager.createDirectoryAtPath:withIntermediateDirectories:NO` 报
+   NSCocoaErrorDomain 516（`ops` 探针 `fmmk=1 again=0 NSFileManager...`）。
+3. **内核选择**：共享 `easy-os-kernel` checkout 的 `build/kernel.elf` 频繁被高半区
+   WIP 覆盖（入口 0x101000 / `#PF` 挂内核）。`run_qemu_darwin.sh` 在未指定
+   `EASY_KERNEL` 时优先用 `$HOME/work/easy-os-kernel-clean/build/kernel.elf`
+   （HEAD 干净构建，1425624 bytes），C/Swift/Foundation 门禁恢复稳定 PASS。
