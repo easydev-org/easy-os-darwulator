@@ -851,3 +851,27 @@ p22c 输出（关键行）：`dq_async=10 ordered=true`、`dq_sem=42 wait=true t
   `open/write` 系统调用（easyos 无 host FS，需改走 `dw_fs_*` 内存 FS 或移植 sqlite VFS）；
   `tests/modern/net` CFNetwork 依赖 `_dw_http_simple_get` 真实网络（easyos QEMU 无网）；
   `tests/modern/sys` 依赖 `_system`/`posix_spawn` 子进程。
+
+## 22. 第十六批：机制层对齐 unixulator（easy-abirt 架构迁移第一阶段，2027-01-02）
+
+对照 unixulator 最新 `main`（f8f7e94）重审了 lator 分层：
+
+```
+easy-abirt   ABI 中立机制（GuestBackend / mem / slot / timer / EventLoop / Personality / HandleTable / WaitQueue / ctx / fault）
+ux-unix      Unix 语义（FdTable / SignalState / path / layout）
+lator        ABI 策略（syscall 表、布局、解释器路径、设备）
+```
+
+darwulator 之前只接了一半：`DarwinBackend` 存在但 `clock_ns` 返回 0、事件循环是自研轮询、fd 表有两套、ncl quota 是临时调过的 27/26/28/24。本轮按 unixulator 的 `src/abi.rs` 重写了 darwulator 的机制层：
+
+- **src/abi.rs**（从 unixulator `src/abi.rs` 适配）：`compat_init` 按 cap kind 发现 startup 授权；`upgrade_root_cnode` 把 init 给的 radix-16 CNode 升级到 radix 20（1M 槽，不再依赖“直接映射 frame 省槽”的 hack，恢复「每映射一 dup cap」的 seL4 语义）；`memmgr_get_untyped` 在 untyped 用尽时通过 IF_MEMMGR 申请子 untyped；`create_any/retype_n/frame_map_any/vspace_*/create_task_in_vspace/recvv/recvv_nb/reply/save_caller/reply_cap/reply_recv_regs` 与 unixulator 同构；`easy_abirt::timer` 通知定时器接入 `recvv`。
+- **hostlibc**：保留真实 fd 表/pipe/poll/pread/pwrite 与协作式 libdispatch，`pthread_create` 改用 `abi::spawn_thread(entry, arg, stack_top)` —— worker TCB 配置为共享主线程的 bootinfo IPC buffer（`rt::IPCBUFFER_SLOT`，因 easyrt 的 `IPC_BUF_ADDR` 为进程全局），去掉 per-thread ipb；`create_any` 自旋锁串行化并发 retype。
+- **清单对齐**：`src/service.rs` 与 `tests/easyos_qemu/qemu_darwin.ncl` 改为 `own_ep / own_reply / IF_FS_OPEN / untyped(28) / untyped(28) / untyped(27, page-table for easy-alloc) / IF_MEMMGR`，memd `pool_bits=29`，`run_qemu_darwin.sh` 默认 `QEMU_MEM=2G`（Swift 3G）。init 的 `untyped retype failed` 经查是 29-bit 与 memd(pool_bits=29) 冲突，改为 28/28/27 后消失。
+- **保留**：`src/winsrv.rs`（no_std winsrv）、`hostlibc` 的 UI 宿主桩、custom `_start`（SysV 16 字节栈对齐）、进程内 Swift 宿主路径。
+
+### 验证（QEMU）
+
+- `PHASE_QEMU_DARWINSERVER_PASS`、`PHASE_QEMU_DARWINSERVER_SWIFT_PASS`、`PHASE_QEMU_FOUNDATION_PASS`、`PHASE_QEMU_FOUNDATION_APP_PASS`
+- Foundation 非 UI 21 探针全部 PASS；30 探针中的 UI 依赖子集（p22 系、p27h、plcodable、archives）在后台回归
+- `tests/modern/window`、`quartzcore`、`dpi`、`corevideo` PASS
+- `tests/modern/async` 已推进到 `readsource=pipe=true byte=true cancelled=true`、`userdata=seen=7 total=7 merged=true`（比迁移前多 2 行）；`concurrency` 段因大量 worker 线程 + radix-20 CNode 内存吃紧仍会 OOM，属于后续阶段（线程/IPC 模型继续向 `easy_abirt::mem` 迁移）。

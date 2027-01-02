@@ -30,6 +30,7 @@ mod hostlibc;
 mod hostsyms;
 mod service;
 mod vmm;
+mod winsrv;
 
 use alloc::string::String;
 use alloc::vec::Vec;

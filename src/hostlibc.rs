@@ -312,19 +312,8 @@ pub static mut __stderrp: *mut u8 = 2 as *mut u8;
 #[no_mangle]
 pub static mut __stdinp: *mut u8 = 0 as *mut u8;
 
-#[no_mangle]
-pub unsafe extern "C" fn write(fd: i32, buf: *const u8, n: usize) -> isize {
-    if (fd == 1 || fd == 2) && !buf.is_null() {
-        let s = core::slice::from_raw_parts(buf, n);
-        e::console_write(s);
-        return n as isize;
-    }
-    -1
-}
-#[no_mangle]
-pub unsafe extern "C" fn read(_fd: i32, _buf: *mut u8, _n: usize) -> isize { 0 }
-#[no_mangle]
-pub unsafe extern "C" fn close(_fd: i32) -> i32 { 0 }
+// write/read/close/lseek/poll/pipe live in the fd-table section below the
+// memfs (they operate over the in-memory filesystem and in-memory pipes).
 #[no_mangle]
 pub unsafe extern "C" fn fwrite(ptr: *const u8, size: usize, nmemb: usize, stream: *mut u8) -> usize {
     let n = size * nmemb;
@@ -1386,7 +1375,7 @@ struct BlockHeader { isa: *const u8, flags: i32, reserved: i32, invoke: usize, d
 #[no_mangle] pub unsafe extern "C" fn pthread_mutexattr_destroy(_a: *mut u8) -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn pthread_mutexattr_settype(_a: *mut u8, _t: i32) -> i32 { 0 }
 #[no_mangle] pub static mut PTHREAD_MAIN_ID: u64 = 1;
-// Worker stack ranges [lo, hi) → thread id; 0 means the main thread (id 1).
+// Worker stack ranges [lo, hi) → thread id; 1 means the main thread.
 static mut THREAD_STACKS: [(u64, u64, u32); 64] = [(0, 0, 0); 64];
 static mut THREAD_STACK_N: usize = 0;
 static mut NEXT_TID: u32 = 2;
@@ -1469,17 +1458,19 @@ struct ThreadStart { f: extern "C" fn(*mut u8) -> *mut u8, arg: *mut u8, tid: u6
 // Worker thread exit: suspend our own TCB cap (not SELF_TCB, which is the
 // main thread's TCB in this shared CSpace) then yield forever.
 extern "C" fn thread_tramp(arg: u64) -> ! {
+
     let st = unsafe { alloc::boxed::Box::from_raw(arg as *mut ThreadStart) };
     let _ = (st.f)(st.arg);
+
     let tcb = st.tid;
     unsafe {
         if tcb != 0 { let _ = easyrt::tcb_suspend(tcb); }
     }
     loop { unsafe { easyrt::syscall_raw(easyrt::SYS_YIELD, 0, 0, [0; 4], 0, 0); } }
 }
-static mut THREAD_IPB_NEXT: u64 = 0;
 #[no_mangle] pub unsafe extern "C" fn pthread_create(t: *mut usize, _a: *const u8, f: usize, arg: *mut u8) -> i32 {
     if f == 0 { return 22; }
+
     let stack_size = 256 * 1024usize;
     let base = malloc(stack_size + 16);
     if base.is_null() { return 12; }
@@ -1490,17 +1481,19 @@ static mut THREAD_IPB_NEXT: u64 = 0;
     let tid = {
         let t = NEXT_TID; NEXT_TID = NEXT_TID.wrapping_add(1).max(2); t
     };
-    if THREAD_STACK_N < 64 { THREAD_STACKS[THREAD_STACK_N] = (lo, hi, tid); THREAD_STACK_N += 1; }
-    let ipb_va = 0x7100_0000_0000u64 + (THREAD_IPB_NEXT & 0x3ff) * 0x1000;
-    THREAD_IPB_NEXT += 1;
+    if THREAD_STACK_N < 64 {
+        THREAD_STACKS[THREAD_STACK_N] = (lo, hi, tid);
+        THREAD_STACK_N += 1;
+    }
     let st = alloc::boxed::Box::into_raw(alloc::boxed::Box::new(ThreadStart {
         f: core::mem::transmute(f), arg, tid: 0,
     }));
     let stp = st as u64;
-    let tcb = match crate::abi::spawn_thread(thread_tramp as usize as u64, stp, stack_top, ipb_va) {
+    let tcb = match crate::abi::spawn_thread(thread_tramp as usize as u64, stp, stack_top) {
         Some(v) => v,
         None => return 11,
     };
+
     (*st).tid = tcb;
     if !t.is_null() { *t = tcb as usize; }
     0
@@ -1593,6 +1586,49 @@ static mut IMAGE_COUNT: usize = 0;
     0
 }
 #[no_mangle] pub unsafe extern "C" fn stat_stub(_p: *const u8, _s: *mut u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn access(p: *const u8, _mode: i32) -> i32 {
+    let Some(ps) = cstr_to_string(p) else { return -1; };
+    let fs = memfs();
+    let q = fs_norm(&ps, &fs.cwd);
+    if fs_is_dir(fs, &q) || fs_is_file(fs, &q) { 0 } else { -1 }
+}
+#[no_mangle] pub unsafe extern "C" fn unlink(p: *const u8) -> i32 { dw_fs_remove(p) }
+#[no_mangle] pub unsafe extern "C" fn rmdir(p: *const u8) -> i32 { dw_fs_remove(p) }
+#[no_mangle] pub unsafe extern "C" fn mkdir(p: *const u8, _m: u32) -> i32 { if dw_fs_mkdir(p, 0) == 0 { 0 } else { -1 } }
+#[no_mangle] pub unsafe extern "C" fn rename(a: *const u8, b: *const u8) -> i32 { if dw_fs_move(a, b) == 0 { 0 } else { -1 } }
+#[no_mangle] pub unsafe extern "C" fn remove(p: *const u8) -> i32 { dw_fs_remove(p) }
+#[no_mangle] pub unsafe extern "C" fn fsync(_fd: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn ftruncate(_fd: i32, _len: i64) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn fcntl(_fd: i32, _cmd: i32, _arg: i64) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn getpid_stub() -> i32 { 1 }
+#[no_mangle] pub unsafe extern "C" fn time(t: *mut i64) -> i64 {
+    let sec = ((1_767_225_600u64.wrapping_mul(1_000_000_000).wrapping_add(easyrt::clock::now_ns())) / 1_000_000_000) as i64;
+    if !t.is_null() { *t = sec; }
+    sec
+}
+#[no_mangle] pub unsafe extern "C" fn gettimeofday_sec() -> i64 {
+    ((1_767_225_600u64.wrapping_mul(1_000_000_000).wrapping_add(easyrt::clock::now_ns())) / 1_000_000_000) as i64
+}
+#[no_mangle] pub unsafe extern "C" fn pathconf(_p: *const u8, _name: i32) -> i64 { 255 }
+#[no_mangle] pub unsafe extern "C" fn getpwnam(_n: *const u8) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn getpwuid(_u: u32) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn getgrgid(_g: u32) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn getgrnam(_n: *const u8) -> *mut u8 { core::ptr::null_mut() }
+#[no_mangle] pub unsafe extern "C" fn getuid_stub() -> u32 { 501 }
+#[no_mangle] pub unsafe extern "C" fn geteuid_stub() -> u32 { 501 }
+#[no_mangle] pub unsafe extern "C" fn gethostname(buf: *mut u8, len: usize) -> i32 {
+    if buf.is_null() || len < 9 { return -1; }
+    let h = b"localhost\0";
+    core::ptr::copy_nonoverlapping(h.as_ptr(), buf, h.len());
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn uname(buf: *mut u8) -> i32 { if !buf.is_null() { core::ptr::write_bytes(buf, 0, 256); } 0 }
+#[no_mangle] pub unsafe extern "C" fn sysctl(_a: *const u8, _b: u32, _c: *mut u8, _d: *mut usize, _e: *const u8, _f: usize) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn getloadavg(_a: *mut f64, _b: i32) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn realpath(p: *const u8, out: *mut u8) -> *mut u8 {
+    if p.is_null() || out.is_null() { return core::ptr::null_mut(); }
+    let n = strlen(p); core::ptr::copy_nonoverlapping(p, out, n); *out.add(n) = 0; out
+}
 /// x86_64 SysV `va_list` (24 bytes): gp_offset, fp_offset, overflow_arg_area,
 /// reg_save_area.
 #[repr(C)]
@@ -1716,6 +1752,13 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
     t.push(("_dw_fs_mtime", dw_fs_mtime as *const () as usize));
     // ObjC block runtime: Darwin C names are __Block_copy/__Block_release, which
     // are Mach-O symbols "__Block_copy"/"__Block_release" (only one extra "_").
+    extern "C" { fn setjmp(); fn longjmp(); fn _setjmp(); fn _longjmp(); }
+    t.push(("_setjmp", _setjmp as *const () as usize));
+    t.push(("__setjmp", _setjmp as *const () as usize));
+    t.push(("setjmp", setjmp as *const () as usize));
+    t.push(("_longjmp", _longjmp as *const () as usize));
+    t.push(("__longjmp", _longjmp as *const () as usize));
+    t.push(("longjmp", longjmp as *const () as usize));
     t.push(("__Block_copy", __Block_copy as *const () as usize));
     t.push(("__Block_release", __Block_release as *const () as usize));
     t.push(("__Block_object_assign", __Block_object_assign as *const () as usize));
@@ -1770,7 +1813,9 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
        memset_s, os_release, os_signpost_id_make_with_pointer, os_unfair_recursive_lock_lock_with_options,
        os_unfair_recursive_lock_unlock, poll, pthread_main_np, qos_class_self, voucher_adopt, voucher_copy,
        lseek, dw_xattr_get, dw_xattr_set, dw_xattr_list, dw_xattr_remove,
-       getsectiondata, getsectdata);
+       getsectiondata, getsectdata, access, unlink, rmdir, mkdir, rename, remove, open, fsync, ftruncate,
+       fcntl, time, pathconf, getpwnam, getpwuid, getgrgid, getgrnam, gethostname, uname,
+       sysctl, getloadavg, realpath, pipe, dup, dup2, pread, pwrite);
     // data symbols
     t.push(("___stack_chk_guard", &raw mut __stack_chk_guard as *const () as usize));
     t.push(("__stack_chk_guard", &raw mut __stack_chk_guard as *const () as usize));
@@ -1794,6 +1839,50 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
     t
 }
 
+
+// ---- setjmp / longjmp (jmp_buf: 8 u64: rbx, rbp, r12..r15, rsp, rip) ------
+core::arch::global_asm!(
+    ".text",
+    ".globl setjmp",
+    ".globl _setjmp",
+    ".globl __setjmp",
+    "setjmp:",
+    "_setjmp:",
+    "__setjmp:",
+    "mov [rdi + 0], rbx",
+    "mov [rdi + 8], rbp",
+    "mov [rdi + 16], r12",
+    "mov [rdi + 24], r13",
+    "mov [rdi + 32], r14",
+    "mov [rdi + 40], r15",
+    "lea rax, [rsp + 8]",
+    "mov [rdi + 48], rax",
+    "mov rax, [rsp]",
+    "mov [rdi + 56], rax",
+    "xor eax, eax",
+    "ret",
+    ".globl longjmp",
+    ".globl _longjmp",
+    ".globl __longjmp",
+    "longjmp:",
+    "_longjmp:",
+    "__longjmp:",
+    "mov rbx, [rdi + 0]",
+    "mov rbp, [rdi + 8]",
+    "mov r12, [rdi + 16]",
+    "mov r13, [rdi + 24]",
+    "mov r14, [rdi + 32]",
+    "mov r15, [rdi + 40]",
+    "mov rsp, [rdi + 48]",
+    "mov rax, [rdi + 56]",
+    "test rsi, rsi",
+    "jnz 2f",
+    "mov rsi, 1",
+    "2:",
+    "mov rax, rsi",
+    "jmp [rdi + 56]",
+);
+extern "C" { fn setjmp(env: *mut u8) -> i32; fn longjmp(env: *mut u8, val: i32) -> !; }
 
 /// Triple-underscore Darwin spelling of __cxa_thread_atexit_impl (Mach-O
 /// symbols carry the leading underscore + the function's own `__` prefix).
@@ -2096,6 +2185,245 @@ fn fs_parent_dirs_ok(fs: &MemFs, p: &str) -> bool {
         cur = fs_parent(cur);
     }
 }
+// ---- file descriptor table (in-memory files + pipes) ----------------------
+// Open files read/write the memfs files; pipes are in-memory byte queues used
+// by libDispatch's DispatchIO / DispatchSource read sources and the evdev input
+// pump.  poll() reports readiness without blocking the main thread.
+enum FdKind {
+    File { path: alloc::string::String, off: usize },
+    PipeRead(usize),
+    PipeWrite(usize),
+    Dir,
+}
+struct FdEnt { kind: FdKind }
+struct PipeBuf { data: alloc::vec::Vec<u8>, write_open: bool, read_open: bool }
+static mut FD_TABLE: Option<alloc::vec::Vec<Option<FdEnt>>> = None;
+static mut PIPES: Option<alloc::vec::Vec<PipeBuf>> = None;
+fn fd_table() -> &'static mut alloc::vec::Vec<Option<FdEnt>> {
+    unsafe { if FD_TABLE.is_none() { FD_TABLE = Some(alloc::vec![None, None, None]); } FD_TABLE.as_mut().unwrap() }
+}
+fn pipes() -> &'static mut alloc::vec::Vec<PipeBuf> {
+    unsafe { if PIPES.is_none() { PIPES = Some(alloc::vec::Vec::new()); } PIPES.as_mut().unwrap() }
+}
+fn fd_alloc(e: FdEnt) -> i32 {
+    let t = fd_table();
+    for i in 3..t.len() { if t[i].is_none() { t[i] = Some(e); return i as i32; } }
+    t.push(Some(e));
+    (t.len() - 1) as i32
+}
+#[no_mangle] pub unsafe extern "C" fn open(p: *const u8, flags: i32, _mode: u32) -> i32 {
+    let Some(ps) = cstr_to_string(p) else { return -1; };
+    let fs = memfs();
+    let q = fs_norm(&ps, &fs.cwd);
+    let creat = (flags & 0x200) != 0; // O_CREAT
+    let trunc = (flags & 0x400) != 0 || (flags & 0x200) != 0; // O_TRUNC / O_CREAT
+    if fs_is_dir(fs, &q) { return fd_alloc(FdEnt { kind: FdKind::Dir }); }
+    if !fs_is_file(fs, &q) {
+        if !creat { return -1; }
+        if q == "/" { return -1; }
+        if !fs_parent_dirs_ok(fs, &q) { return -1; }
+        fs.files.push(MemFile { path: q.clone(), data: alloc::vec::Vec::new(), mode: 0o100644, mtime: 0.0 });
+    } else if trunc {
+        if let Some(f) = fs.files.iter_mut().find(|f| f.path == q) { f.data.clear(); }
+    }
+    fd_alloc(FdEnt { kind: FdKind::File { path: q, off: 0 } })
+}
+#[no_mangle] pub unsafe extern "C" fn close(fd: i32) -> i32 {
+    let t = fd_table();
+    if fd < 3 || fd as usize >= t.len() { return 0; }
+    match t[fd as usize].take() {
+        Some(FdEnt { kind: FdKind::PipeRead(id) }) => {
+            let ps = pipes();
+            if id < ps.len() { ps[id].read_open = false; ps[id].data.clear(); }
+            0
+        }
+        Some(FdEnt { kind: FdKind::PipeWrite(id) }) => {
+            let ps = pipes();
+            if id < ps.len() { ps[id].write_open = false; }
+            0
+        }
+        Some(_) => 0,
+        None => -1,
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn write(fd: i32, buf: *const u8, n: usize) -> isize {
+    if (fd == 1 || fd == 2) && !buf.is_null() {
+        let s = core::slice::from_raw_parts(buf, n);
+        e::console_write(s);
+        return n as isize;
+    }
+    if buf.is_null() { return -1; }
+    let t = fd_table();
+    if fd < 3 || fd as usize >= t.len() { return -1; }
+    let data = core::slice::from_raw_parts(buf, n);
+    match t[fd as usize].as_mut() {
+        Some(FdEnt { kind: FdKind::File { path, off } }) => {
+            let fs = memfs();
+            let Some(f) = fs.files.iter_mut().find(|f| f.path == *path) else { return -1; };
+            let end = (*off + n).max(f.data.len());
+            if f.data.len() < end { f.data.resize(end, 0); }
+            f.data[*off..*off + n].copy_from_slice(data);
+            *off += n;
+            f.mtime = easyrt::clock::now_ns() as f64 / 1e9;
+            n as isize
+        }
+        Some(FdEnt { kind: FdKind::PipeWrite(id) }) => {
+            let ps = pipes();
+            if *id >= ps.len() || !ps[*id].read_open { return -1; }
+            ps[*id].data.extend_from_slice(data);
+            n as isize
+        }
+        _ => -1,
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn read(fd: i32, buf: *mut u8, n: usize) -> isize {
+    if buf.is_null() { return -1; }
+    let t = fd_table();
+    if fd < 3 || fd as usize >= t.len() { return 0; }
+    match t[fd as usize].as_mut() {
+        Some(FdEnt { kind: FdKind::File { path, off } }) => {
+            let fs = memfs();
+            let Some(f) = fs.files.iter().find(|f| f.path == *path) else { return -1; };
+            if *off >= f.data.len() { return 0; }
+            let take = n.min(f.data.len() - *off);
+            core::ptr::copy_nonoverlapping(f.data.as_ptr().add(*off), buf, take);
+            *off += take;
+            take as isize
+        }
+        Some(FdEnt { kind: FdKind::PipeRead(id) }) => {
+            let ps = pipes();
+            if *id >= ps.len() { return 0; }
+            let p = &mut ps[*id];
+            let take = n.min(p.data.len());
+            if take > 0 {
+                core::ptr::copy_nonoverlapping(p.data.as_ptr(), buf, take);
+                p.data.drain(..take);
+            }
+            take as isize
+        }
+        _ => -1,
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn pread(fd: i32, buf: *mut u8, n: usize, off: i64) -> isize {
+    let t = fd_table();
+    if fd < 3 || fd as usize >= t.len() || buf.is_null() { return -1; }
+    if let Some(FdEnt { kind: FdKind::File { path, .. } }) = t[fd as usize].as_ref() {
+        let fs = memfs();
+        let Some(f) = fs.files.iter().find(|f| f.path == *path) else { return -1; };
+        let o = off.max(0) as usize;
+        if o >= f.data.len() { return 0; }
+        let take = n.min(f.data.len() - o);
+        core::ptr::copy_nonoverlapping(f.data.as_ptr().add(o), buf, take);
+        return take as isize;
+    }
+    -1
+}
+#[no_mangle] pub unsafe extern "C" fn pwrite(fd: i32, buf: *const u8, n: usize, off: i64) -> isize {
+    let t = fd_table();
+    if fd < 3 || fd as usize >= t.len() || buf.is_null() { return -1; }
+    if let Some(FdEnt { kind: FdKind::File { path, .. } }) = t[fd as usize].as_ref() {
+        let fs = memfs();
+        let Some(f) = fs.files.iter_mut().find(|f| f.path == *path) else { return -1; };
+        let o = off.max(0) as usize;
+        let end = (o + n).max(f.data.len());
+        if f.data.len() < end { f.data.resize(end, 0); }
+        f.data[o..o + n].copy_from_slice(core::slice::from_raw_parts(buf, n));
+        return n as isize;
+    }
+    -1
+}
+#[no_mangle] pub unsafe extern "C" fn lseek(fd: i32, off: i64, whence: i32) -> i64 {
+    let t = fd_table();
+    if fd < 3 || fd as usize >= t.len() { return -1; }
+    let fs = memfs();
+    match t[fd as usize].as_mut() {
+        Some(FdEnt { kind: FdKind::File { path, off: pos } }) => {
+            let len = fs.files.iter().find(|f| f.path == *path).map(|f| f.data.len()).unwrap_or(0) as i64;
+            let base = match whence { 0 => 0, 1 => *pos as i64, 2 => len, _ => return -1 };
+            let np = base + off;
+            if np < 0 { return -1; }
+            *pos = np as usize;
+            np
+        }
+        _ => -1,
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn pipe(fds: *mut i32) -> i32 {
+    if fds.is_null() { return -1; }
+    let ps = pipes();
+    let id = ps.len();
+    ps.push(PipeBuf { data: alloc::vec::Vec::new(), write_open: true, read_open: true });
+    let r = fd_alloc(FdEnt { kind: FdKind::PipeRead(id) });
+    let w = fd_alloc(FdEnt { kind: FdKind::PipeWrite(id) });
+    *fds = r; *fds.add(1) = w;
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn dup(fd: i32) -> i32 {
+    let t = fd_table();
+    if fd < 0 || fd as usize >= t.len() { return -1; }
+    let Some(e) = t[fd as usize].as_ref() else { return -1; };
+    match &e.kind {
+        FdKind::File { path, off } => fd_alloc(FdEnt { kind: FdKind::File { path: path.clone(), off: *off } }),
+        FdKind::PipeRead(id) => fd_alloc(FdEnt { kind: FdKind::PipeRead(*id) }),
+        FdKind::PipeWrite(id) => fd_alloc(FdEnt { kind: FdKind::PipeWrite(*id) }),
+        FdKind::Dir => fd_alloc(FdEnt { kind: FdKind::Dir }),
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn dup2(old: i32, new: i32) -> i32 {
+    if old == new { return new; }
+    let d = dup(old);
+    if d < 0 { return -1; }
+    let t = fd_table();
+    if new >= 3 && (new as usize) < t.len() { t[new as usize] = t[d as usize].take(); t[d as usize] = None; new } else { -1 }
+}
+#[no_mangle] pub unsafe extern "C" fn poll(fds: *mut u8, nfds: u64, timeout: i32) -> i32 {
+    // Each pollfd: { i32 fd; i16 events; i16 revents }
+    if fds.is_null() { return 0; }
+
+    let check = |fds: *mut u8, nfds: u64| -> i32 {
+        let mut ready = 0i32;
+        let t = fd_table();
+        let ps = pipes();
+        for i in 0..nfds as usize {
+            let p = fds.add(i * 8);
+            let fd = core::ptr::read_unaligned(p as *const i32);
+            let events = core::ptr::read_unaligned(p.add(4) as *const i16);
+            let mut rev: i16 = 0;
+            let readable = match t.get(fd as usize).and_then(|o| o.as_ref()) {
+                Some(FdEnt { kind: FdKind::File { .. } }) => true,
+                Some(FdEnt { kind: FdKind::PipeRead(id) }) => {
+                    id < &ps.len() && (!ps[*id].data.is_empty() || !ps[*id].write_open)
+                }
+                Some(FdEnt { kind: FdKind::PipeWrite(id) }) => id < &ps.len() && ps[*id].read_open,
+                _ => false,
+            };
+            if (events & 1) != 0 && readable { rev |= 1; }            // POLLIN
+            if (events & 4) != 0 { rev |= 4; }                         // POLLOUT
+            if readable && matches!(t.get(fd as usize).and_then(|o| o.as_ref()), Some(FdEnt { kind: FdKind::PipeRead(id) }) if id < &ps.len() && !ps[*id].write_open) { rev |= 16; } // POLLHUP on EOF
+            core::ptr::write_unaligned(p.add(6) as *mut i16, rev);
+            if rev != 0 { ready += 1; }
+        }
+        ready
+    };
+    let r = check(fds, nfds);
+    if r > 0 || timeout == 0 {
+        // The caller (a poll loop in a worker thread) would otherwise spin
+        // immediately on the still-ready fd and starve the thread it just
+        // woke; yield one slice so the handler runs.
+        if r > 0 && timeout > 0 { easyrt::syscall_raw(easyrt::SYS_YIELD, 0, 0, [0; 4], 0, 0); }
+        return r;
+    }
+    let limit_ms = if timeout < 0 { 20 } else { timeout.min(200) };
+    let start = easyrt::clock::now_ns();
+    loop {
+        waiting_sleep_us(1000);
+        let r = check(fds, nfds);
+        if r > 0 { return r; }
+        let elapsed_ms = (easyrt::clock::now_ns().saturating_sub(start)) / 1_000_000;
+        if elapsed_ms >= limit_ms as u64 { return 0; }
+    }
+}
+
 #[no_mangle] pub unsafe extern "C" fn dw_fs_read_file(path: *const u8, out_len: *mut usize) -> *mut u8 {
     let Some(ps) = cstr_to_string(path) else { if !out_len.is_null() { *out_len = 0; } return core::ptr::null_mut(); };
     let fs = memfs();
@@ -2524,12 +2852,10 @@ pub fn cf_abi_shims() -> alloc::vec::Vec<(&'static str, usize)> {
 #[no_mangle] pub unsafe extern "C" fn os_signpost_id_make_with_pointer(_l: *mut u8, _p: *mut u8) -> u64 { 0 }
 #[no_mangle] pub unsafe extern "C" fn os_unfair_recursive_lock_lock_with_options(_l: *mut u8, _o: u32) -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn os_unfair_recursive_lock_unlock(_l: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn poll(_fds: *mut u8, _n: u64, _t: i32) -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn pthread_main_np() -> i32 { 1 }
 #[no_mangle] pub unsafe extern "C" fn qos_class_self() -> u32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn voucher_adopt(_v: *mut u8) -> *mut u8 { _v }
 #[no_mangle] pub unsafe extern "C" fn voucher_copy() -> *mut u8 { core::ptr::null_mut() }
-#[no_mangle] pub unsafe extern "C" fn lseek(_fd: i32, _off: i64, _whence: i32) -> i64 { -1 }
 #[no_mangle] pub unsafe extern "C" fn dw_xattr_get(_p: *const u8, _n: *const u8, _b: *mut u8, _l: usize) -> isize { -1 }
 #[no_mangle] pub unsafe extern "C" fn dw_xattr_set(_p: *const u8, _n: *const u8, _v: *const u8, _l: usize, _f: i32) -> i32 { -1 }
 #[no_mangle] pub unsafe extern "C" fn dw_xattr_list(_p: *const u8, _b: *mut u8, _l: usize) -> isize { -1 }

@@ -11,7 +11,7 @@ let imagefsd = import "/home/easy-os-kernel/easy-os-coreland/imagefsd/service.nc
   generation = 1,
   services = [
     platformd.apply {},
-    memd.apply { options = { pool_bits = 28 } },
+    memd.apply { options = { pool_bits = 29 } },
     stored.apply {},
     imagefsd.apply { deps = ["stored"] },
     {
@@ -19,14 +19,17 @@ let imagefsd = import "/home/easy-os-kernel/easy-os-coreland/imagefsd/service.nc
       kind = "server",
       provides = [],
       env = [ "DW_P22_OFFLINE=1" ],
+      # Same capability layout as unixulator/linuxserver (service.ncl):
+      #   0 own_ep, 1 own_reply, 2 IF_FS_OPEN, 3 RAM untyped (28 = 256 MiB),
+      #   4 RAM untyped #2 (28 = 256 MiB), 5 RAM untyped #3 (27 = 128 MiB,
+      #   page-table untyped adopted by easy-alloc), 6 IF_MEMMGR (heap growth).
       requires = [
         { kind = "own_ep" },
         { kind = "own_reply" },
         { kind = "interface", kind_id = 2 },  # IF_FS_OPEN (imagefsd)
-        { kind = "untyped", bits = 27 },      # RAM untyped (frames + page tables; 128 MiB)
-        { kind = "untyped", bits = 26 },      # second RAM untyped (64 MiB) for the large dylib set
-        { kind = "untyped", bits = 28 },      # third RAM untyped (256 MiB) for the UI dylib set
-        { kind = "untyped", bits = 24 },      # page-table untyped for easy-alloc heap growth
+        { kind = "untyped", bits = 28 },      # RAM untyped (frames + page tables; 256 MiB)
+        { kind = "untyped", bits = 28 },      # second RAM untyped (256 MiB)
+        { kind = "untyped", bits = 27 },      # third RAM untyped (128 MiB; page-table untyped for easy-alloc)
         { kind = "interface", kind_id = 21 }, # IF_MEMMGR (memd): heap growth via child untypeds
       ],
     },

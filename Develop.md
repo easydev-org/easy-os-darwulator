@@ -2972,3 +2972,16 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `*_chk`；dyld 对 `_dw_*` 回退通用桩。
 - 通过：`tests/modern/corevideo`（PHASE_QEMU_MODERN_corevideo_PASS）。
 - 待推进：coredata（sqlite 文件后端需走 dw_fs 内存 FS）、net（无网）、sys（posix_spawn/system）。
+
+
+### 第十六批迁移：机制层对齐 unixulator / easy-abirt 架构（2027-01-02）
+
+- `src/abi.rs` 重写为 unixulator `src/abi.rs` 的适配版：cap kind 发现、root CNode
+  radix-20 升级、memmgr 子 untyped、每映射一 dup cap、`easy_abirt::timer`。
+- `hostlibc::pthread_create` 改调 `abi::spawn_thread(entry,arg,stack_top)`，worker 共享
+  主线程 bootinfo IPC buffer（easyrt IPC 指针是全局）；`create_any` 自旋锁。
+- 清单：`service.rs`/`qemu_darwin.ncl` 为 28/28/27 + memmgr(pool_bits=29)，
+  `QEMU_MEM=2G`（Swift 3G）。
+- 验证：C/Swift/Foundation headers/app 门禁、非 UI 21 探针、modern window/quartzcore/
+  dpi/corevideo 均 PASS。async 的 readsource/userdata 段通过，concurrency 段仍受线程
+  数量和内存限制（后续迁移阶段）。

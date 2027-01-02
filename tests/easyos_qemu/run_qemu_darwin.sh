@@ -168,6 +168,9 @@ PYEOF
 echo "[qemu] rootfs: $(stat -c%s "$OUT/rootfs.img") bytes"
 
 DISK_BLOCKS=65536; [ "${DW_EASYOS_SWIFT:-0}" = "1" ] && DISK_BLOCKS=131072
+# unixulator-style manifest: memd pool_bits=29 needs >= 2 GiB of guest RAM;
+# Swift/Foundation/UI dylibs want 3 GiB.
+export QEMU_MEM="${QEMU_MEM:-2G}"
 [ "${DW_EASYOS_SWIFT:-0}" = "1" ] && export QEMU_MEM="${QEMU_MEM:-3G}"
 echo "[qemu] generating EASYSVM2 manifest + disk"
 "$EM" "$OUT/manifest.bin" --nickel "$HERE/qemu_darwin.ncl" --check "$OUT/elfs" 2>&1 | sed 's/^/[qemu] /'
