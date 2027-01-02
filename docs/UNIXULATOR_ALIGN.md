@@ -722,3 +722,21 @@ notifyblock predicate collections ops
    WIP 覆盖（入口 0x101000 / `#PF` 挂内核）。`run_qemu_darwin.sh` 在未指定
    `EASY_KERNEL` 时优先用 `$HOME/work/easy-os-kernel-clean/build/kernel.elf`
    （HEAD 干净构建，1425624 bytes），C/Swift/Foundation 门禁恢复稳定 PASS。
+
+## 18. 第十三批：Foundation 探针 13 → 20 个（2027-01-02）
+
+新增通过（QEMU，与 host run.sh 期望一致）：`extapi2 extapi3 relfmt extra
+enhance attach opsdep`，批量门禁默认列表 20 个：
+
+```
+nscalendar locale datecal extapi2 extapi3 extapi4 urlattr notify swiftcast
+values codable notifyblock predicate collections relfmt extra enhance attach
+opsdep ops
+```
+
+- 修复 `dw_time_components` 对负数时间的取整：`secs as i64` 截断向零，
+  -19800.0 这类精确负整点会被减成 -19801（`enhance` 的
+  `df2=1969-12-31 18:29`）；改为 floor 语义（`trunc as f64 > secs` 时减 1）。
+- 待办：`p22/p22b/p22c/p22d/p27g/p27h/plcodable/archives/objects` 需要
+  CoreGraphics 等 UI dylib 或仍有差异；`notifyblock`/`predicate`/`collections`
+  已在上一批通过（block runtime）。

@@ -2923,3 +2923,10 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `$HOME/work/easy-os-kernel-clean/build/kernel.elf`。
 - run_foundation_probes.sh 默认 13 个探针：nscalendar locale datecal extapi4
   urlattr notify swiftcast values codable notifyblock predicate collections ops。
+
+
+### 第十三批迁移：Foundation 探针 20 个（2027-01-02）
+
+- `dw_time_components` 负数取整改 floor（enhance）。
+- run_foundation_probes.sh 默认 20 个探针（新增 extapi2 extapi3 relfmt extra
+  enhance attach opsdep）。

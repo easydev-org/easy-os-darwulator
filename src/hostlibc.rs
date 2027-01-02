@@ -1961,7 +1961,9 @@ core::arch::global_asm!(
 #[no_mangle] pub unsafe extern "C" fn dw_time_components_impl(secs_bits: u64, out: *mut i32) {
     let secs = f64::from_bits(secs_bits);
     if out.is_null() { return; }
-    let total = if secs < 0.0 { (secs as i64) - 1 } else { secs as i64 };
+    // floor towards -infinity (exact negative integers stay exact)
+    let trunc = secs as i64;
+    let total = if (trunc as f64) > secs { trunc - 1 } else { trunc };
     let days = total.div_euclid(86400);
     let rem = total.rem_euclid(86400);
     let (y, m, d) = dw_civil_from_days(days);
