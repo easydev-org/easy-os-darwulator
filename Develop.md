@@ -2930,3 +2930,10 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - `dw_time_components` 负数取整改 floor（enhance）。
 - run_foundation_probes.sh 默认 20 个探针（新增 extapi2 extapi3 relfmt extra
   enhance attach opsdep）。
+
+
+### 实验性：UI dylib 集合（2027-01-02）
+
+- `run_qemu_darwin.sh` 新增 `DW_EASYOS_FOUNDATION_UI=1` 复制 `tests/ui/libs/*.dylib`
+  到 rootfs（p22/p27g 等需要）。当前 96 MiB 堆 + 64 MiB untyped 在加载 libSwiftUI 时
+  OOM（alloc.rs:699），需要先扩大 darwinserver 的 untyped/堆再纳入门禁。

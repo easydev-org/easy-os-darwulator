@@ -740,3 +740,18 @@ opsdep ops
 - 待办：`p22/p22b/p22c/p22d/p27g/p27h/plcodable/archives/objects` 需要
   CoreGraphics 等 UI dylib 或仍有差异；`notifyblock`/`predicate`/`collections`
   已在上一批通过（block runtime）。
+
+## 19. 下一步方向（UI 依赖的 Foundation 探针，2027-01-02）
+
+- `run_qemu_darwin.sh` 增加 `DW_EASYOS_FOUNDATION_UI=1`（实验性）：把
+  `tests/ui/libs/` 的 AppKit / CoreGraphics / QuartzCore / Metal / CoreText /
+  SwiftUI / Observation / OSLog / UniformTypeIdentifiers / UserNotifications /
+  ApplicationServices / Carbon / CloudKit / DeveloperToolsSupport / OpenGL 放进
+  rootfs `/swift`。`p22` 等探针需要这组 dylib；但整套 dylib 解压/映射约 40 MiB
+  + 60 MiB vmem，当前 `EasyrtVmm` 的 64 MiB 第二 untyped + 96 MiB 预增长堆在加载
+  `libSwiftUI` 时仍会 OOM（`alloc.rs:699` panic）。需要先给 darwinserver 更大的
+  物理 untyped（memd pool_bits 29 / 额外 untyped）与按需堆增长，再把
+  p22/p22b/p22c/p22d/p27g/p27h/plcodable/archives 纳入门禁。
+- 已知剩余小差异：`objects` 的 `moset=… zero one one` vs host `zero three one`
+  （NSMutableOrderedSet.insertObject/removeObjectAtIndex 语义，需查 host 侧
+  Foundation.swift 与 Swift 调用约定）；`archives` 需要 UI dylib 集合。

@@ -105,6 +105,16 @@ if [ "${DW_EASYOS_SWIFT:-0}" = "1" ]; then
     done
     cp "$ROOT/tests/foundation/libObjectiveC.dylib" "$OUT/rootfs/swift_libObjectiveC.dylib"
     SWIFT_FILES+=("$OUT/rootfs/swift_libObjectiveC.dylib")
+    if [ "${DW_EASYOS_FOUNDATION_UI:-0}" = "1" ]; then
+      for f in libAppKit.dylib libCoreGraphics.dylib libQuartzCore.dylib libMetal.dylib libCoreText.dylib libSwiftUI.dylib libObservation.dylib libOSLog.dylib libUniformTypeIdentifiers.dylib libUserNotifications.dylib libApplicationServices.dylib libCarbon.dylib libCloudKit.dylib libDeveloperToolsSupport.dylib libOpenGL.dylib; do
+        [ -f "$ROOT/tests/ui/libs/$f" ] || { echo "[qemu] missing ui lib $f"; exit 1; }
+        cp "$ROOT/tests/ui/libs/$f" "$OUT/rootfs/swift_$f"
+        SWIFT_FILES+=("$OUT/rootfs/swift_$f")
+      done
+      # Experimental: needs a larger heap/untyped pool for the UI dylib set
+      # (~40 MiB of dylibs); currently libSwiftUI load can run the allocator out
+      # of chunks, so the UI probe runs are not part of the default gates yet.
+    fi
     if [ "${DW_EASYOS_FOUNDATION_APP:-0}" = "1" ]; then
       PROBE="${DW_EASYOS_PROBE:-$ROOT/tests/foundation/app.swift.macho}"
     else
