@@ -535,3 +535,20 @@ DARWINSERVER_EASYOS_OK
   （Swift 类型元数据查找/并发 `swift_once` 或 `__swift_instantiateConcreteTypeFromMangledName`
   的缓存初始化路径）。
 - C 探针与 print.swift.macho 门禁仍 PASS；`tests/run_all.sh` 112/112。
+
+### 第八批补记 2：Foundation 泛型元数据查找的调试结论（2027-01-02）
+
+用 host 符号覆盖 `_swift_getTypeByMangledNameInContext2` 观察（临时调试，已回退）：
+```
+[tl] SS_So8NSObjectCt  -> 17185563248   （已缓存，非 0）
+[tl] Su_So8NSObjectCt  -> 17185563416   （已缓存，非 0）
+[tl] SDySuSo8NSObjectCG -> 0            （未缓存，真实构造失败）
+```
+`SS_/Su_` 是 `...CMa` 阶段写入 `MD` 缓存的，所以命中缓存；`[UInt: NSObject]`
+字典没有预缓存，走真实 demangle/TypeConverter 构造后返回 NULL。即：easyos 下
+**新泛型类型的元数据构造**（`swift_getTypeByMangledNameImpl` → demangler →
+TypeLookup）失败，`NSArray.addString:` → `registerCFWrapper` →
+`CFWrapTable.map[key] = obj` 因此拿到 rdx=0 而 VM fault。下一步应从
+demangler 的符号解析闭包（`ResolveToDemanglingForContext` /
+`ResolveAsSymbolicReference`）或 `swift_getGenericMetadata` 缓存路径入手，
+对比 host 版 `crates/libsystem` 提供了哪些 easyos 侧仍是桩的符号。
