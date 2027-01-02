@@ -782,3 +782,48 @@ opsdep ops
 
 后续方向：给 UI dylib 集合单独做低内存 pre-grow / 提高 memd 池 + QEMU 内存并
 释放无用页（或分两次加载），或让 Vmm 在大 dylib 上不预清零全部页。
+
+## 20. 第十四批：UI dylib 集合 + 协作式 libdispatch + 真实 pthread → Foundation 探针 30 个（2027-01-02）
+
+### 让 UI 依赖探针在 QEMU 跑通的关键修复
+
+1. **Vmm 直接复用 frame cap**（`src/abi.rs::vspace_map_rights`）：对 `SELF_VSPACE`
+   的映射不再每页 `cnode_copy` 一个 dup cap（seL4 只要求"每个映射一个独立 cap"，
+   而 in-process Swift 路径不会把同一帧映射两次），CNode 槽消耗减半；配合第三个
+   RAM untyped `bits=28`（256 MiB，`qemu_darwin.ncl`，startup 槽 7/6）和 160 MiB
+   堆预增长，22 个 dylib（含 AppKit/SwiftUI/Metal/QuartzCore/CoreGraphics/
+   CoreText/Observation/OSLog/UTI/UserNotifications 等）全部加载成功。
+2. **UI 宿主符号桩**：`GENERIC_STUB_SYMS` 增加 `_dw_ct_font_*`/`_dw_fb_*`/
+   `_dw_ws_*`/`_dw_vk_*`/`_dw_input_*`/`_dw_host_dlopen/dlsym`/`_dw_net_*`/
+   `__dlopen/__dlsym/__dw_sleep_ns/_setenv`；`build_host()` 为
+   `darwulator_objc::symbol_table()` 的 `dw_objc_*` 增加 `_dw_objc_*` Mach-O 别名
+   （`dw_objc_msg0/1/2/4`、`isKindOf`、`className`、`alloc_init`、`find_class_suffix`）。
+3. **协作式 libdispatch**（`hostlibc.rs`）：`dispatch_async_f/after_f/time/
+   walltime/semaphore_*/group_*/source_*` + `dw_dispatch_pump/next_ms`，由真实
+   时钟 `clock_gettime_nsec_np`/`clock_gettime`（easyrt::clock）驱动；`usleep`/
+   `sleep`/`nanosleep` 在睡眠期间泵队列（仅主线程泵，避免 worker 抢队列）；
+   队列/信号量/组用自旋锁保护。`getenv("DW_DISPATCH_COOP")` 返回 NULL，允许
+   `DispatchQueue` 使用真实 worker 线程。
+4. **真实 pthread（seL4 TCB 线程）**：`abi::spawn_thread` 从 RAM untyped retype
+   TCB + SchedContext + IPC buffer frame，配置为共享 SELF_CNODE / SELF_VSPACE 的
+   线程；`pthread_create` 分配 256 KiB 栈并记录 `[lo,hi)→tid` 表；`pthread_self`
+   按当前 rsp 查表；worker 退出时 suspend 自己的 TCB 槽（不是 SELF_TCB）。
+   互斥锁为递归（owner+count），cond 用序列号 + SYS_YIELD 轮询。
+5. **`qemu_darwin.ncl` 增加 `env = ["DW_P22_OFFLINE=1"]`**：easyos 无 AF_INET/
+   host FS，p22 系列走 run.sh 的 OFFLINE 期望分支。
+6. **runner 增强**（`run_foundation_probe.sh`）：自动检测 UI 依赖（`DW_EASYOS_FOUNDATION_UI=1`）；
+   支持 `cat <<'EXP'` 带引号 heredoc、优先 OFFLINE 期望块、剥离探针末尾
+   `*_TEST_DONE` 哨兵（host run.sh 的 heredoc 不含它）。
+
+### QEMU 通过（新增 9 个，合计 30 个）
+
+```
+p22 p22b p22c p22d p27g p27h plcodable archives   (UI 集合)
+nscalendar locale datecal extapi2 extapi3 extapi4 urlattr notify swiftcast
+values codable notifyblock predicate collections relfmt extra enhance attach
+opsdep objects ops
+```
+
+p22c 输出（关键行）：`dq_async=10 ordered=true`、`dq_sem=42 wait=true timeout=true`、
+`delay=["d"] elapsed_ok=true`、`runloop=... timer=1 valid=true`、
+`threads=serialOffMain=true concurrent=true finished=true`。

@@ -134,8 +134,8 @@ pub fn compat_init() {
     // untyped for its explicit PageTables.  Requirements order in
     // qemu_darwin.ncl: own_ep, own_reply, IF_FS_OPEN, untyped27, untyped26,
     // untyped24(pt), IF_MEMMGR -> startup indices 3,4,5,6.
-    let mem_slot = startup::cap_slot(6).unwrap_or(0);
-    let pt_slot = startup::cap_slot(5).unwrap_or(0);
+    let mem_slot = startup::cap_slot(7).unwrap_or(0);
+    let pt_slot = startup::cap_slot(6).unwrap_or(0);
     if pt_slot != 0 { st().ut_list.retain(|&u| u != pt_slot); }
     easy_alloc::init_memmgr(mem_slot, pt_slot);
     // Pre-grow the heap so the server starts with a few large arenas (same
@@ -144,7 +144,7 @@ pub fn compat_init() {
     // one slot (easy-alloc reserves contiguous raw slots for its chunks).
     // Pre-grow only ~96 MiB (24k slots) and let on-demand growth cover the
     // rest so the large Swift/Foundation dylib mappings still have slots.
-    let target: usize = 96 * 1024 * 1024;
+    let target: usize = 160 * 1024 * 1024;
     let mut hold: Vec<Vec<u8>> = Vec::new();
     for _ in 0..64 {
         if easy_alloc::grow_bytes() >= target { break; }
@@ -275,9 +275,17 @@ pub fn vspace_map_rights(vspace: usize, frame: usize, va: u64, rights: u8) -> bo
         }
         s.vmaps.remove(&(vs, va));
     }
-    let dup = match dup_frame_cap(fr) { Some(d) => d, None => return false };
+    // When mapping into our own VSpace (the in-process Swift/Foundation path)
+    // the Frame cap itself can be mapped directly: seL4 only requires a
+    // separate cap per *mapping*, and we never map the same frame twice into
+    // SELF_VSPACE.  This halves the CNode slot usage for large dylib sets
+    // (the 65536-slot root CNode otherwise runs out for UI frameworks).
+    let direct = vs == rt::SELF_VSPACE as u64;
+    let dup = if direct { fr } else {
+        match dup_frame_cap(fr) { Some(d) => d, None => return false }
+    };
     if unsafe { frame_map_any(dup, vs, va, rights_word(rights), 0) }.is_err() {
-        unsafe { let _ = slot_free(dup); }
+        if !direct { unsafe { let _ = slot_free(dup); } }
         return false;
     }
     s.vmaps.insert((vs, va), (dup, fr));
@@ -295,6 +303,47 @@ pub fn vspace_protect(vspace: usize, va: u64, rights: u8) -> bool {
         return ok;
     }
     false
+}
+
+/// Spawn a real kernel thread (seL4 root-task style: TCB + SchedContext +
+/// IPC buffer frame retyped from the server's RAM untypeds) that runs
+/// `entry(arg)` on its own 128 KiB stack and shares our CSpace and VSpace.
+/// Used by hostlibc's `pthread_create` (libDispatch workers, libswift's
+/// pthread-based concurrency).
+pub fn spawn_thread(entry: u64, arg: u64, stack_top: u64, ipb_va: u64) -> Option<u64> {
+    unsafe {
+        let tcb = match create_any(rt::OT_TCB, 0) { Ok(v) => v, Err(e) => { crate::puts(b"[thr] tcb fail "); crate::putn(e as u64); crate::puts(b"\n"); return None; } };
+        let sc = match create_any(rt::OT_SCHED_CONTEXT, 7) { Ok(v) => v, Err(e) => { crate::puts(b"[thr] sc fail "); crate::putn(e as u64); crate::puts(b"\n"); let _ = slot_free(tcb); return None; } };
+        let ipb = match create_any(ty_4k(), 12) { Ok(v) => v, Err(e) => { crate::puts(b"[thr] ipb fail "); crate::putn(e as u64); crate::puts(b"\n"); let _ = slot_free(tcb); let _ = slot_free(sc); return None; } };
+        if !vspace_map_rights(rt::SELF_VSPACE as usize, ipb as usize, ipb_va, CAP_READ | CAP_WRITE) {
+            crate::puts(b"[thr] map ipb fail\n");
+            let _ = slot_free(tcb); let _ = slot_free(sc); let _ = slot_free(ipb);
+            return None;
+        }
+        unsafe { core::ptr::write_bytes(ipb_va as *mut u8, 0, 4096); }
+        if let Err(e) = rt::tcb_configure(tcb, rt::SELF_CNODE, 0, rt::SELF_VSPACE, 0, ipb_va, ipb) {
+            crate::puts(b"[thr] tcb_configure fail "); crate::putn(e as u64); crate::puts(b"\n");
+            let _ = slot_free(tcb); let _ = slot_free(sc); let _ = slot_free(ipb); return None;
+        }
+        if let Err(e) = rt::tcb_set_sched_params(tcb, rt::SELF_TCB, 100, 100, sc, 0) {
+            crate::puts(b"[thr] sched_params fail "); crate::putn(e as u64); crate::puts(b"\n");
+            let _ = slot_free(tcb); let _ = slot_free(sc); let _ = slot_free(ipb); return None;
+        }
+        // x86_64 UserContext order: [FaultIP, RSP, RFLAGS, ..., RDI] (9 words)
+        #[cfg(target_arch = "x86_64")]
+        let regs: [u64; 9] = [entry, stack_top, 0x202, 0, 0, 0, 0, 0, arg];
+        #[cfg(target_arch = "aarch64")]
+        let regs: [u64; 4] = [entry, stack_top, 0, arg];
+        #[cfg(target_arch = "riscv64")]
+        let regs: [u64; 17] = { let mut r = [0u64; 17]; r[0] = entry; r[2] = stack_top; r[16] = arg; r };
+        if rt::tcb_write_registers(tcb, false, regs.len() as u64, &regs).is_err() {
+            let _ = slot_free(tcb); let _ = slot_free(sc); let _ = slot_free(ipb); return None;
+        }
+        if rt::tcb_resume(tcb).is_err() {
+            let _ = slot_free(tcb); let _ = slot_free(sc); let _ = slot_free(ipb); return None;
+        }
+        Some(tcb)
+    }
 }
 
 /// Map a guest Frame into darwinserver's own VSpace (the syscall layer reads

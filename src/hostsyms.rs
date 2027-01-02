@@ -345,6 +345,12 @@ pub fn build_host() -> SymMap {
     for (n, a) in darwulator_corefoundation::symbol_table() { m.insert(String::from(n), a as u64); }
     // soft-float Rust -> SSE guest ABI shims for CF entries taking/returning f64
     for (n, a) in crate::hostlibc::cf_abi_shims() { m.insert(String::from(n), a as u64); }
+    // dw_objc_msg*/dw_objc_isKindOf/dw_objc_className/dw_objc_alloc_init are
+    // exported by the objc crate with their C names; Mach-O code refers to
+    // them as `_dw_objc_*` (one extra underscore) — add those aliases too.
+    for (n, a) in darwulator_objc::symbol_table() {
+        if n.starts_with("dw_objc_") { m.insert(String::from("_") + n, a as u64); }
+    }
     m.insert(String::from("___bzero"), crate::hostlibc::___bzero as *const () as u64);
     m.insert(String::from("__bzero"), crate::hostlibc::___bzero as *const () as u64);
     m.insert(String::from("_bzero"), crate::hostlibc::___bzero as *const () as u64);

@@ -2950,3 +2950,16 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - 见 docs/UNIXULATOR_ALIGN.md「UI 依赖探针实验记录」：160 MiB 堆 + 256 MiB
   untyped 时在 map __LINKEDIT 失败；24–48 MiB 预增长会 OOM。默认配置
   （96 MiB 预增长、pool_bits=28）下 21 探针 + Foundation headers/app 全 PASS。
+
+
+### 第十四批迁移：UI dylib 集合 + 协作式 libdispatch + 真实 pthread（2027-01-02）
+
+- `abi::vspace_map_rights` 对 SELF_VSPACE 直接映射 frame cap（不再每页 dup，省一半
+  CNode 槽）；`qemu_darwin.ncl` 第三 RAM untyped bits=28（startup 槽 7/6）；预增长
+  160 MiB；`DW_EASYOS_FOUNDATION_UI=1` 时 rootfs 放 15 个 UI dylib。
+- hostlibc：协作式 dispatch（队列/定时/信号量/组/source + pump + usleep 泵，主线程
+  才泵）+ 真实 `clock_gettime_nsec_np`；真实 pthread（abi::spawn_thread retype
+  TCB/SC/ipb，线程退出 suspend 自身 TCB；递归 mutex + cond 序列号）；UI `_dw_*` 桩。
+- `qemu_darwin.ncl` env `DW_P22_OFFLINE=1`；runner 支持 UI 自动检测/带引号 heredoc/
+  OFFLINE 期望/剥离 `*_TEST_DONE`。
+- 批量探针共 30 个（新增 p22 p22b p22c p22d p27g p27h plcodable archives）。

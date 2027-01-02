@@ -384,7 +384,18 @@ pub unsafe extern "C" fn isatty(_fd: i32) -> i32 { 0 }
 // ---- environment / process -------------------------------------------------
 
 #[no_mangle]
-pub unsafe extern "C" fn getenv(name: *const u8) -> *mut u8 { crate::hostsyms::host_getenv(name) }
+pub unsafe extern "C" fn getenv(name: *const u8) -> *mut u8 {
+    // easyos guest has no background pthreads: force libDispatch/Combine into
+    // their cooperative single-threaded mode (the host-dev runner does this
+    // via DW_DISPATCH_COOP=1).
+    if !name.is_null() {
+        let mut n = [0u8; 32]; let mut i = 0usize;
+        while i < 31 { let c = *name.add(i); if c == 0 { break; } n[i] = c; i += 1; }
+        let key = core::slice::from_raw_parts(n.as_ptr(), i);
+        if key == b"DW_DISPATCH_COOP" { return core::ptr::null_mut(); }
+    }
+    crate::hostsyms::host_getenv(name)
+}
 #[no_mangle]
 pub unsafe extern "C" fn getpid() -> i32 { 1 }
 #[no_mangle]
@@ -473,8 +484,20 @@ pub unsafe extern "C" fn __NSGetMachExecuteHeader() -> *mut *mut u8 { &raw mut M
 
 #[no_mangle]
 pub unsafe extern "C" fn clock_gettime(_clk: i32, ts: *mut i64) -> i32 {
-    if !ts.is_null() { *ts = 0; *ts.add(1) = 0; }
+    if !ts.is_null() {
+        let ns = easyrt::clock::now_ns();
+        *ts = (ns / 1_000_000_000) as i64;
+        *ts.add(1) = (ns % 1_000_000_000) as i64;
+    }
     0
+}
+#[no_mangle] pub unsafe extern "C" fn clock_gettime_nsec_np(clk: i32) -> u64 {
+    // Darwin clock ids: 0 wall, 4 monotonic_raw, 6 monotonic, 8 uptime_raw, 9 uptime_raw_approx.
+    let mono = easyrt::clock::now_ns();
+    match clk {
+        0 | 1 => (1_767_225_600u64.wrapping_mul(1_000_000_000)).wrapping_add(mono),
+        _ => mono,
+    }
 }
 #[no_mangle]
 pub unsafe extern "C" fn gettimeofday(tv: *mut i64, _tz: *mut i64) -> i32 {
@@ -484,11 +507,46 @@ pub unsafe extern "C" fn gettimeofday(tv: *mut i64, _tz: *mut i64) -> i32 {
 #[no_mangle]
 pub unsafe extern "C" fn mach_absolute_time() -> u64 { 0 }
 #[no_mangle]
-pub unsafe extern "C" fn nanosleep(_req: *const u8, _rem: *mut u8) -> i32 { 0 }
+pub unsafe extern "C" fn nanosleep(req: *const u8, _rem: *mut u8) -> i32 {
+    if !req.is_null() {
+        let secs = core::ptr::read_unaligned(req as *const i64).max(0) as u64;
+        let nsec = core::ptr::read_unaligned(req.add(8) as *const i64).max(0) as u64;
+        sleep_ns(secs.saturating_mul(1_000_000_000).saturating_add(nsec));
+    }
+    0
+}
 #[no_mangle]
-pub unsafe extern "C" fn usleep(_us: u32) -> i32 { 0 }
+pub unsafe extern "C" fn usleep(us: u32) -> i32 {
+    if us == 0 { dw_dispatch_pump(); return 0; }
+    sleep_ns(us as u64 * 1000);
+    0
+}
 #[no_mangle]
-pub unsafe extern "C" fn sleep(_s: u32) -> u32 { 0 }
+pub unsafe extern "C" fn sleep(s: u32) -> u32 { sleep_ns(s as u64 * 1_000_000_000); 0 }
+/// Sleep while pumping due dispatch work (the cooperative single-threaded model).
+pub unsafe fn sleep_ns(ns: u64) {
+    let sp: u64; core::arch::asm!("mov {}, rsp", out(reg) sp);
+    let is_main = stack_tid(sp) == 1;
+    if ns == 0 { if is_main { dw_dispatch_pump(); } return; }
+    let end = easyrt::clock::now_ns().saturating_add(ns);
+    loop {
+        if is_main { dw_dispatch_pump(); }
+        let now = easyrt::clock::now_ns();
+        if now >= end { break; }
+        let remain_us = ((end - now) / 1000).min(500) as u64;
+        if remain_us == 0 { break; }
+        waiting_sleep_us(remain_us);
+    }
+    if is_main { dw_dispatch_pump(); }
+}
+fn waiting_sleep_us(us: u64) {
+    // spin-yield the scheduler for the slice (easyrt has no precise sleep on bare metal)
+    let end = easyrt::clock::now_ns().saturating_add(us * 1000);
+    loop {
+        unsafe { easyrt::syscall_raw(easyrt::SYS_YIELD, 0, 0, [0; 4], 0, 0); }
+        if easyrt::clock::now_ns() >= end { break; }
+    }
+}
 
 // ---- math soft-float implementations (called via the ABI shims below) --------
 // The guest (libswiftCore/libc++) imports these; for `print` they are not
@@ -1261,22 +1319,128 @@ struct BlockHeader { isa: *const u8, flags: i32, reserved: i32, invoke: usize, d
 
 
 // pthread (single-threaded cooperative stubs)
-#[no_mangle] pub unsafe extern "C" fn pthread_self() -> usize { 1 }
 #[no_mangle] pub unsafe extern "C" fn pthread_mach_thread_np(_t: usize) -> u32 { 1 }
-#[no_mangle] pub unsafe extern "C" fn pthread_mutex_lock(_m: *mut u8) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn pthread_mutex_unlock(_m: *mut u8) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn pthread_mutex_trylock(_m: *mut u8) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn pthread_mutex_init(_m: *mut u8, _a: *const u8) -> i32 { 0 }
+// ---- real pthreads over seL4 TCBs (kernel threads) ------------------------
+// Darwin pthread_t is a pointer; the TCB cap slot is stored at *pthread_t.
+// Mutexes are recursive (libc++/Foundation lock recursively): one u64 word
+// packs owner id (high 32) + recursion count (low 32).  Conds are a sequence
+// counter.  Waiters spin with SYS_YIELD (kernel timer preempts).
+#[inline] fn self_id() -> u32 {
+    let sp: u64; unsafe { core::arch::asm!("mov {}, rsp", out(reg) sp); }
+    stack_tid(sp)
+}
+#[no_mangle] pub unsafe extern "C" fn pthread_mutex_lock(m: *mut u8) -> i32 {
+    if m.is_null() { return 0; }
+    let p = m as *mut core::sync::atomic::AtomicU64;
+    let me = self_id() as u64;
+    loop {
+        let cur = (*p).load(core::sync::atomic::Ordering::Acquire);
+        let owner = cur >> 32;
+        if owner == me {
+            // recursive re-lock: increment count
+            if (*p).compare_exchange(cur, cur + 1, core::sync::atomic::Ordering::AcqRel, core::sync::atomic::Ordering::Relaxed).is_ok() { return 0; }
+            continue;
+        }
+        if owner == 0 {
+            let newv = (me << 32) | 1;
+            if (*p).compare_exchange(cur, newv, core::sync::atomic::Ordering::AcqRel, core::sync::atomic::Ordering::Relaxed).is_ok() { return 0; }
+            continue;
+        }
+        easyrt::syscall_raw(easyrt::SYS_YIELD, 0, 0, [0; 4], 0, 0);
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn pthread_mutex_unlock(m: *mut u8) -> i32 {
+    if m.is_null() { return 0; }
+    let p = m as *mut core::sync::atomic::AtomicU64;
+    loop {
+        let cur = (*p).load(core::sync::atomic::Ordering::Acquire);
+        let cnt = cur & 0xffff_ffff;
+        if cnt <= 1 {
+            if (*p).compare_exchange(cur, 0, core::sync::atomic::Ordering::AcqRel, core::sync::atomic::Ordering::Relaxed).is_ok() { return 0; }
+        } else if (*p).compare_exchange(cur, cur - 1, core::sync::atomic::Ordering::AcqRel, core::sync::atomic::Ordering::Relaxed).is_ok() { return 0; }
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn pthread_mutex_trylock(m: *mut u8) -> i32 {
+    if m.is_null() { return 0; }
+    let p = m as *mut core::sync::atomic::AtomicU64;
+    let me = self_id() as u64;
+    let cur = (*p).load(core::sync::atomic::Ordering::Acquire);
+    let owner = cur >> 32;
+    if owner == me { if (*p).compare_exchange(cur, cur + 1, core::sync::atomic::Ordering::AcqRel, core::sync::atomic::Ordering::Relaxed).is_ok() { return 0; } return 16; }
+    if owner == 0 { if (*p).compare_exchange(cur, (me << 32) | 1, core::sync::atomic::Ordering::AcqRel, core::sync::atomic::Ordering::Relaxed).is_ok() { return 0; } }
+    16
+}
+#[no_mangle] pub unsafe extern "C" fn pthread_mutex_init(m: *mut u8, _a: *const u8) -> i32 {
+    if !m.is_null() { (*(m as *mut core::sync::atomic::AtomicU64)).store(0, core::sync::atomic::Ordering::Release); }
+    0
+}
 #[no_mangle] pub unsafe extern "C" fn pthread_mutex_destroy(_m: *mut u8) -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn pthread_mutexattr_init(_a: *mut u8) -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn pthread_mutexattr_destroy(_a: *mut u8) -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn pthread_mutexattr_settype(_a: *mut u8, _t: i32) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn pthread_cond_wait(_c: *mut u8, _m: *mut u8) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn pthread_cond_timedwait(_c: *mut u8, _m: *mut u8, _t: *const u8) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn pthread_cond_signal(_c: *mut u8) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn pthread_cond_broadcast(_c: *mut u8) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn pthread_cond_init(_c: *mut u8, _a: *const u8) -> i32 { 0 }
+#[no_mangle] pub static mut PTHREAD_MAIN_ID: u64 = 1;
+// Worker stack ranges [lo, hi) → thread id; 0 means the main thread (id 1).
+static mut THREAD_STACKS: [(u64, u64, u32); 64] = [(0, 0, 0); 64];
+static mut THREAD_STACK_N: usize = 0;
+static mut NEXT_TID: u32 = 2;
+#[inline] fn stack_tid(sp: u64) -> u32 {
+    unsafe {
+        for i in 0..THREAD_STACK_N {
+            let (lo, hi, id) = THREAD_STACKS[i];
+            if sp >= lo && sp < hi { return id; }
+        }
+        1
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn pthread_self() -> u64 {
+    let sp: u64; core::arch::asm!("mov {}, rsp", out(reg) sp);
+    stack_tid(sp) as u64
+}
+// cond: word 0 = sequence number incremented on signal/broadcast
+#[no_mangle] pub unsafe extern "C" fn pthread_cond_init(c: *mut u8, _a: *const u8) -> i32 {
+    if !c.is_null() { (*(c as *mut core::sync::atomic::AtomicU32)).store(0, core::sync::atomic::Ordering::Release); }
+    0
+}
 #[no_mangle] pub unsafe extern "C" fn pthread_cond_destroy(_c: *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_cond_wait(c: *mut u8, m: *mut u8) -> i32 {
+    if c.is_null() || m.is_null() { return 0; }
+    let seqp = c as *mut core::sync::atomic::AtomicU32;
+    let seq = (*seqp).load(core::sync::atomic::Ordering::Acquire);
+    pthread_mutex_unlock(m);
+    loop {
+        if (*seqp).load(core::sync::atomic::Ordering::Acquire) != seq { break; }
+        easyrt::syscall_raw(easyrt::SYS_YIELD, 0, 0, [0; 4], 0, 0);
+    }
+    pthread_mutex_lock(m);
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn pthread_cond_timedwait(c: *mut u8, m: *mut u8, abstime: *const u8) -> i32 {
+    if c.is_null() || m.is_null() { return 0; }
+    let seqp = c as *mut core::sync::atomic::AtomicU32;
+    let seq = (*seqp).load(core::sync::atomic::Ordering::Acquire);
+    pthread_mutex_unlock(m);
+    // Darwin struct timespec { i64 tv_sec; i64 tv_nsec }
+    let (mut sec, mut nsec) = (0i64, 0i64);
+    if !abstime.is_null() {
+        sec = core::ptr::read_unaligned(abstime as *const i64);
+        nsec = core::ptr::read_unaligned(abstime.add(8) as *const i64);
+    }
+    let deadline_ns = (sec.max(0) as u64).saturating_mul(1_000_000_000).saturating_add(nsec.max(0) as u64);
+    let rc = loop {
+        if (*seqp).load(core::sync::atomic::Ordering::Acquire) != seq { break 0; }
+        let now_ns = 1_767_225_600u64.wrapping_mul(1_000_000_000).wrapping_add(easyrt::clock::now_ns());
+        if deadline_ns != 0 && now_ns >= deadline_ns { break 110; }
+        easyrt::syscall_raw(easyrt::SYS_YIELD, 0, 0, [0; 4], 0, 0);
+    };
+    pthread_mutex_lock(m);
+    rc
+}
+#[no_mangle] pub unsafe extern "C" fn pthread_cond_signal(c: *mut u8) -> i32 {
+    if !c.is_null() { (*(c as *mut core::sync::atomic::AtomicU32)).fetch_add(1, core::sync::atomic::Ordering::Release); }
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn pthread_cond_broadcast(c: *mut u8) -> i32 { pthread_cond_signal(c) }
+#[no_mangle] pub unsafe extern "C" fn pthread_equal(a: u64, b: u64) -> i32 { if a == b { 1 } else { 0 } }
 #[no_mangle] pub unsafe extern "C" fn pthread_key_create(_k: *mut u32, _d: usize) -> i32 { 0 }
 #[no_mangle] pub unsafe extern "C" fn pthread_key_init_np(k: u32, _d: usize) -> i32 {
     TLS_KEY = k;
@@ -1293,10 +1457,60 @@ static mut TLS_VAL: *mut u8 = core::ptr::null_mut();
 }
 #[no_mangle] pub unsafe extern "C" fn pthread_get_stackaddr_np(_t: usize) -> *mut u8 { core::ptr::null_mut() }
 #[no_mangle] pub unsafe extern "C" fn pthread_get_stacksize_np(_t: usize) -> usize { 0 }
+// pthread_create: spawn a real kernel thread that calls f(arg).
+struct ThreadStart { f: extern "C" fn(*mut u8) -> *mut u8, arg: *mut u8, tid: u64 }
+// Worker thread exit: suspend our own TCB cap (not SELF_TCB, which is the
+// main thread's TCB in this shared CSpace) then yield forever.
+extern "C" fn thread_tramp(arg: u64) -> ! {
+    let st = unsafe { alloc::boxed::Box::from_raw(arg as *mut ThreadStart) };
+    let _ = (st.f)(st.arg);
+    let tcb = st.tid;
+    unsafe {
+        if tcb != 0 { let _ = easyrt::tcb_suspend(tcb); }
+    }
+    loop { unsafe { easyrt::syscall_raw(easyrt::SYS_YIELD, 0, 0, [0; 4], 0, 0); } }
+}
+static mut THREAD_IPB_NEXT: u64 = 0;
+#[no_mangle] pub unsafe extern "C" fn pthread_create(t: *mut usize, _a: *const u8, f: usize, arg: *mut u8) -> i32 {
+    if f == 0 { return 22; }
+    let stack_size = 256 * 1024usize;
+    let base = malloc(stack_size + 16);
+    if base.is_null() { return 12; }
+    let aligned = ((base as usize + 15) & !15) as *mut u8;
+    let stack_top = ((aligned as usize) + stack_size - 8) as u64; // entry rsp%16 == 8
+    let lo = aligned as u64;
+    let hi = (aligned as usize + stack_size) as u64;
+    let tid = {
+        let t = NEXT_TID; NEXT_TID = NEXT_TID.wrapping_add(1).max(2); t
+    };
+    if THREAD_STACK_N < 64 { THREAD_STACKS[THREAD_STACK_N] = (lo, hi, tid); THREAD_STACK_N += 1; }
+    let ipb_va = 0x7100_0000_0000u64 + (THREAD_IPB_NEXT & 0x3ff) * 0x1000;
+    THREAD_IPB_NEXT += 1;
+    let st = alloc::boxed::Box::into_raw(alloc::boxed::Box::new(ThreadStart {
+        f: core::mem::transmute(f), arg, tid: 0,
+    }));
+    let stp = st as u64;
+    let tcb = match crate::abi::spawn_thread(thread_tramp as usize as u64, stp, stack_top, ipb_va) {
+        Some(v) => v,
+        None => return 11,
+    };
+    (*st).tid = tcb;
+    if !t.is_null() { *t = tcb as usize; }
+    0
+}
 #[no_mangle] pub unsafe extern "C" fn pthread_detach(_t: usize) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn pthread_join(_t: usize, _r: *mut *mut u8) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn pthread_create(_t: *mut usize, _a: *const u8, _f: usize, _arg: *mut u8) -> i32 { -1 }
-#[no_mangle] pub unsafe extern "C" fn pthread_once(_o: *mut u8, _f: usize) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_join(_t: usize, _ret: *mut *mut u8) -> i32 { 0 }
+#[no_mangle] pub unsafe extern "C" fn pthread_once(o: *mut u8, f: usize) -> i32 {
+    if o.is_null() { return 0; }
+    let p = o as *mut u32;
+    if core::ptr::read_volatile(p) == 2 { return 0; }
+    if core::ptr::read_volatile(p) == 0 {
+        core::ptr::write_volatile(p, 1);
+        if f != 0 { let g: extern "C" fn() = core::mem::transmute(f); g(); }
+        core::ptr::write_volatile(p, 2);
+    }
+    0
+}
 
 #[no_mangle] pub unsafe extern "C" fn dispatch_once_f(pred: *mut u64, ctx: *mut u8, f: extern "C" fn(*mut u8)) {
     if pred.is_null() || *pred != 0 { return; }
@@ -1591,6 +1805,27 @@ pub unsafe extern "C" fn ___cxa_thread_atexit_impl(f: usize, a: *mut u8, d: *mut
 #[no_mangle] pub static mut __dispatch_source_type_vnode: [u8; 64] = [0; 64];
 #[no_mangle] pub static mut __dispatch_source_type_proc: [u8; 64] = [0; 64];
 #[no_mangle] pub static mut __dispatch_queue_attr_concurrent: [u8; 64] = [0; 64];
+// ---- cooperative libdispatch (single-threaded pump, like host-dev) --------
+// The easyos guest has no background pthreads; queues/timers/semaphores are
+// cooperative: work items run when the main thread pumps (usleep / RunLoop /
+// semaphore waits).  Matches the host-dev concurrency_shims semantics so the
+// Swift Dispatch/Combine shims behave the same.
+struct DispItem { at: u64, seq: u64, f: extern "C" fn(*mut u8), ctx: *mut u8 }
+static mut DISP_Q: Option<alloc::vec::Vec<DispItem>> = None;
+static mut DISP_SEQ: u64 = 0;
+static DISP_LOCK: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+fn disp_lock() { while DISP_LOCK.compare_exchange(false, true, core::sync::atomic::Ordering::Acquire, core::sync::atomic::Ordering::Relaxed).is_err() { core::hint::spin_loop(); } }
+fn disp_unlock() { DISP_LOCK.store(false, core::sync::atomic::Ordering::Release); }
+fn disp_q() -> &'static mut alloc::vec::Vec<DispItem> {
+    unsafe { if DISP_Q.is_none() { DISP_Q = Some(alloc::vec::Vec::new()); } DISP_Q.as_mut().unwrap() }
+}
+fn disp_enqueue(at: u64, f: extern "C" fn(*mut u8), ctx: *mut u8) {
+    disp_lock();
+    let q = disp_q();
+    let seq = unsafe { DISP_SEQ += 1; DISP_SEQ };
+    q.push(DispItem { at, seq, f, ctx });
+    disp_unlock();
+}
 #[no_mangle] pub unsafe extern "C" fn dispatch_get_main_queue() -> *mut u8 { &raw mut _dispatch_main_q as *mut u8 }
 #[no_mangle] pub unsafe extern "C" fn dispatch_get_current_queue() -> *mut u8 { &raw mut _dispatch_main_q as *mut u8 }
 #[no_mangle] pub unsafe extern "C" fn dispatch_get_global_queue(_prio: i64, _flags: u64) -> *mut u8 { &raw mut _dispatch_main_q as *mut u8 }
@@ -1600,49 +1835,191 @@ pub unsafe extern "C" fn ___cxa_thread_atexit_impl(f: usize, a: *mut u8, d: *mut
 #[no_mangle] pub unsafe extern "C" fn dispatch_activate(_q: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn dispatch_resume(_q: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn dispatch_suspend(_q: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn dispatch_async(_q: *mut u8, _blk: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn dispatch_async_f(_q: *mut u8, ctx: *mut u8, f: usize) {
-    if f != 0 { let g: extern "C" fn(*mut u8) = core::mem::transmute(f); g(ctx); }
+#[no_mangle] pub unsafe extern "C" fn dispatch_async(_q: *mut u8, blk: *mut u8) {
+    if blk.is_null() { return; }
+    // block invoke is at offset 16 in the block header (isa, flags, reserved, invoke)
+    let invoke = *((blk as *const u8).add(16) as *const usize);
+    if invoke != 0 { disp_enqueue(easyrt::clock::now_ns(), core::mem::transmute(invoke), blk); }
 }
-#[no_mangle] pub unsafe extern "C" fn dispatch_sync(_q: *mut u8, _blk: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_async_f(_q: *mut u8, ctx: *mut u8, f: usize) {
+    if f != 0 { disp_enqueue(easyrt::clock::now_ns(), core::mem::transmute(f), ctx); }
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_sync(_q: *mut u8, blk: *mut u8) {
+    if blk.is_null() { return; }
+    let invoke = *((blk as *const u8).add(16) as *const usize);
+    if invoke != 0 { let g: extern "C" fn(*mut u8) = core::mem::transmute(invoke); g(blk); }
+}
 #[no_mangle] pub unsafe extern "C" fn dispatch_sync_f(_q: *mut u8, ctx: *mut u8, f: usize) {
     if f != 0 { let g: extern "C" fn(*mut u8) = core::mem::transmute(f); g(ctx); }
 }
-#[no_mangle] pub unsafe extern "C" fn dispatch_after(_when: u64, _q: *mut u8, _blk: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn dispatch_after_f(_when: u64, _q: *mut u8, ctx: *mut u8, f: usize) {
-    if f != 0 { let g: extern "C" fn(*mut u8) = core::mem::transmute(f); g(ctx); }
+#[no_mangle] pub unsafe extern "C" fn dispatch_time(when: u64, delta: i64) -> u64 {
+    let base = if when == 0 { easyrt::clock::now_ns() } else { when };
+    if delta >= 0 { base.saturating_add(delta as u64) } else { base.saturating_sub(delta.unsigned_abs()) }
 }
-#[no_mangle] pub unsafe extern "C" fn dispatch_main() -> ! { e::exit(0) }
+#[no_mangle] pub unsafe extern "C" fn dispatch_walltime(when: *const u8, delta: i64) -> u64 {
+    // dispatch_walltime expects struct timespec { i64 tv_sec; i64 tv_nsec }
+    let base = if when.is_null() { 1_767_225_600u64.wrapping_mul(1_000_000_000).wrapping_add(easyrt::clock::now_ns()) }
+        else { let sec = core::ptr::read_unaligned(when as *const i64) as u64; let ns = core::ptr::read_unaligned(when.add(8) as *const i64) as u64; sec.wrapping_mul(1_000_000_000).wrapping_add(ns) };
+    if delta >= 0 { base.saturating_add(delta as u64) } else { base.saturating_sub(delta.unsigned_abs()) }
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_after(_when: u64, q: *mut u8, blk: *mut u8) { dispatch_after_f(_when, q, blk, block_invoke(blk)); }
+fn block_invoke(blk: *mut u8) -> usize { if blk.is_null() { 0 } else { unsafe { *((blk as *const u8).add(16) as *const usize) } } }
+#[no_mangle] pub unsafe extern "C" fn dispatch_after_f(when: u64, _q: *mut u8, ctx: *mut u8, f: usize) {
+    if f == 0 { return; }
+    let when = when & 0x7FFF_FFFF_FFFF_FFFF;
+    let g: extern "C" fn(*mut u8) = core::mem::transmute(f);
+    disp_enqueue(when.max(easyrt::clock::now_ns()), g, ctx);
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_main() -> ! {
+    loop { dw_dispatch_pump(); waiting_sleep_us(50); }
+}
 #[no_mangle] pub unsafe extern "C" fn dispatch_assert_queue(_q: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn dispatch_assert_queue_not(_q: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn dispatch_set_context(_o: *mut u8, _ctx: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn dispatch_get_context(_o: *mut u8) -> *mut u8 { core::ptr::null_mut() }
-#[no_mangle] pub unsafe extern "C" fn dispatch_source_create(_ty: *const u8, _h: u64, _mask: u64, _q: *mut u8) -> *mut u8 { core::ptr::null_mut() }
+// ---- sources (timer) ----
+#[repr(C)] struct DispSource { q: *mut u8, handler: Option<extern "C" fn(*mut u8)>, start: u64, interval: u64, ctx: *mut u8, cancelled: bool }
+#[no_mangle] pub unsafe extern "C" fn dispatch_source_create(_ty: *const u8, _h: u64, _mask: u64, q: *mut u8) -> *mut u8 {
+    let s = alloc::boxed::Box::new(DispSource { q, handler: None, start: 0, interval: 0, ctx: core::ptr::null_mut(), cancelled: false });
+    alloc::boxed::Box::into_raw(s) as *mut u8
+}
 #[no_mangle] pub unsafe extern "C" fn dispatch_source_set_event_handler(_s: *mut u8, _b: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn dispatch_source_set_event_handler_f(_s: *mut u8, _f: usize) {}
-#[no_mangle] pub unsafe extern "C" fn dispatch_source_set_timer(_s: *mut u8, _start: u64, _interval: u64, _leeway: u64) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_source_set_event_handler_f(s: *mut u8, f: usize) {
+    if !s.is_null() && f != 0 { (*(s as *mut DispSource)).handler = Some(core::mem::transmute(f)); }
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_source_set_timer(s: *mut u8, start: u64, interval: u64, _leeway: u64) {
+    if s.is_null() { return; }
+    let src = &mut *(s as *mut DispSource);
+    src.start = start & 0x7FFF_FFFF_FFFF_FFFF;
+    src.interval = interval & 0x7FFF_FFFF_FFFF_FFFF;
+    src.cancelled = false;
+    disp_source_arm(s as usize, src.start, src.interval);
+}
+fn disp_source_arm(s: usize, when: u64, interval: u64) {
+    let now = unsafe { easyrt::clock::now_ns() };
+    let at = when.max(now);
+    unsafe { disp_enqueue(at, disp_source_fire, s as *mut u8); }
+    let _ = interval;
+}
+extern "C" fn disp_source_fire(p: *mut u8) {
+    unsafe {
+        let s = &mut *(p as *mut DispSource);
+        if s.cancelled { return; }
+        if let Some(h) = s.handler { h(s.ctx); }
+        if s.interval > 0 && !s.cancelled {
+            let next = easyrt::clock::now_ns().saturating_add(s.interval);
+            disp_enqueue(next, disp_source_fire, p);
+        }
+    }
+}
 #[no_mangle] pub unsafe extern "C" fn dispatch_source_set_cancel_handler(_s: *mut u8, _b: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn dispatch_source_set_cancel_handler_f(_s: *mut u8, _f: usize) {}
-#[no_mangle] pub unsafe extern "C" fn dispatch_source_cancel(_s: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dispatch_source_cancel(s: *mut u8) {
+    if !s.is_null() { (*(s as *mut DispSource)).cancelled = true; }
+}
 #[no_mangle] pub unsafe extern "C" fn dispatch_source_set_registration_handler(_s: *mut u8, _b: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn dispatch_time(_when: u64, _delta: i64) -> u64 { 0 }
-#[no_mangle] pub unsafe extern "C" fn dispatch_walltime(_when: *const u8, _delta: i64) -> u64 { 0 }
-#[no_mangle] pub unsafe extern "C" fn dispatch_semaphore_create(_v: isize) -> *mut u8 { core::ptr::null_mut() }
-#[no_mangle] pub unsafe extern "C" fn dispatch_semaphore_signal(_s: *mut u8) -> isize { 0 }
-#[no_mangle] pub unsafe extern "C" fn dispatch_semaphore_wait(_s: *mut u8, _t: u64) -> isize { 0 }
-#[no_mangle] pub unsafe extern "C" fn dispatch_group_create() -> *mut u8 { core::ptr::null_mut() }
-#[no_mangle] pub unsafe extern "C" fn dispatch_group_enter(_g: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn dispatch_group_leave(_g: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn dispatch_group_wait(_g: *mut u8, _t: u64) -> isize { 0 }
-#[no_mangle] pub unsafe extern "C" fn dispatch_group_notify(_g: *mut u8, _q: *mut u8, _b: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn dispatch_barrier_async(_q: *mut u8, _b: *mut u8) {}
-#[no_mangle] pub unsafe extern "C" fn dispatch_barrier_sync(_q: *mut u8, _b: *mut u8) {}
+// ---- semaphores ----
+#[repr(C)] struct DispSem { count: i32 }
+#[no_mangle] pub unsafe extern "C" fn dispatch_semaphore_create(v: isize) -> *mut u8 {
+    let s = alloc::boxed::Box::new(DispSem { count: v as i32 });
+    alloc::boxed::Box::into_raw(s) as *mut u8
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_semaphore_signal(s: *mut u8) -> isize {
+    if s.is_null() { return 0; }
+    let sem = &mut *(s as *mut DispSem);
+    sem.count += 1;
+    1
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_semaphore_wait(s: *mut u8, timeout: u64) -> isize {
+    if s.is_null() { return 0; }
+    let deadline = timeout & 0x7FFF_FFFF_FFFF_FFFF;
+    let sp: u64; core::arch::asm!("mov {}, rsp", out(reg) sp);
+    let is_main = stack_tid(sp) == 1;
+    loop {
+        if is_main { dw_dispatch_pump(); }
+        let sem = &mut *(s as *mut DispSem);
+        if sem.count > 0 { sem.count -= 1; return 0; }
+        let now = easyrt::clock::now_ns();
+        if deadline != u64::MAX && now >= deadline { return 1; }
+        waiting_sleep_us(100);
+    }
+}
+// ---- groups ----
+#[repr(C)] struct DispGroup { count: i32, pending_notify: Option<(usize, usize)> }
+#[no_mangle] pub unsafe extern "C" fn dispatch_group_create() -> *mut u8 {
+    let g = alloc::boxed::Box::new(DispGroup { count: 0, pending_notify: None });
+    alloc::boxed::Box::into_raw(g) as *mut u8
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_group_enter(g: *mut u8) {
+    if !g.is_null() { (*(g as *mut DispGroup)).count += 1; }
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_group_leave(g: *mut u8) {
+    if g.is_null() { return; }
+    let grp = &mut *(g as *mut DispGroup);
+    grp.count -= 1;
+    if grp.count <= 0 {
+        grp.count = 0;
+        if let Some((q, f)) = grp.pending_notify.take() {
+            if f != 0 { disp_enqueue(easyrt::clock::now_ns(), core::mem::transmute(f), q as *mut u8); }
+        }
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_group_wait(g: *mut u8, timeout: u64) -> isize {
+    if g.is_null() { return 0; }
+    let deadline = timeout & 0x7FFF_FFFF_FFFF_FFFF;
+    loop {
+        dw_dispatch_pump();
+        if (*(g as *mut DispGroup)).count <= 0 { return 0; }
+        let now = easyrt::clock::now_ns();
+        if timeout != u64::MAX && now >= deadline { return 1; }
+        waiting_sleep_us(100);
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_group_notify(g: *mut u8, q: *mut u8, b: *mut u8) {
+    if g.is_null() { return; }
+    let f = block_invoke(b);
+    let grp = &mut *(g as *mut DispGroup);
+    if grp.count <= 0 { if f != 0 { disp_enqueue(easyrt::clock::now_ns(), core::mem::transmute(f), b); } }
+    else { grp.pending_notify = Some((q as usize, f)); }
+}
+#[no_mangle] pub unsafe extern "C" fn dispatch_barrier_async(q: *mut u8, b: *mut u8) { dispatch_async(q, b); }
+#[no_mangle] pub unsafe extern "C" fn dispatch_barrier_sync(q: *mut u8, b: *mut u8) { dispatch_sync(q, b); }
+
+/// Run all due dispatch items (deadline order); returns how many ran.
+#[no_mangle] pub unsafe extern "C" fn dw_dispatch_pump() -> u64 {
+    let mut n = 0u64;
+    loop {
+        let now = easyrt::clock::now_ns();
+        disp_lock();
+        let q = disp_q();
+        let mut best: Option<usize> = None;
+        for i in 0..q.len() {
+            if q[i].at <= now {
+                best = match best { None => Some(i), Some(b) => if q[i].at < q[b].at || (q[i].at == q[b].at && q[i].seq < q[b].seq) { Some(i) } else { Some(b) } };
+            }
+        }
+        let it = best.map(|i| disp_q().remove(i));
+        disp_unlock();
+        let Some(it) = it else { break };
+        (it.f)(it.ctx);
+        n += 1;
+    }
+    n
+}
+#[no_mangle] pub unsafe extern "C" fn dw_dispatch_next_ms() -> i64 {
+    let now = easyrt::clock::now_ns();
+    disp_lock();
+    let r = match disp_q().iter().map(|i| i.at).min() {
+        Some(t) => if t <= now { 0 } else { ((t - now) / 1_000_000).min(i64::MAX as u64) as i64 },
+        None => -1,
+    };
+    disp_unlock();
+    r
+}
 
 /// libdispatch/Foundation helper symbols the Rust runtime provides on the
 /// host-dev side (crates/libsystem fs_shims/net_shims): stubbed here until
 /// each subsystem is wired to easyos services.
-#[no_mangle] pub unsafe extern "C" fn dw_dispatch_pump() -> u64 { 0 }
-#[no_mangle] pub unsafe extern "C" fn dw_dispatch_next_ms() -> i64 { -1 }
 #[no_mangle] pub unsafe extern "C" fn dw_argc() -> i32 { 1 }
 #[no_mangle] pub unsafe extern "C" fn dw_argv(i: i32) -> *const u8 {
     if i >= 0 && (i as usize) < ARGV.len() { ARGV[i as usize] as *const u8 } else { core::ptr::null() }
@@ -2125,7 +2502,6 @@ pub fn cf_abi_shims() -> alloc::vec::Vec<(&'static str, usize)> {
     ]
 }
 
-#[no_mangle] pub unsafe extern "C" fn clock_gettime_nsec_np(_clk: i32) -> u64 { 0 }
 #[no_mangle] pub unsafe extern "C" fn clock_getres(_clk: i32, res: *mut i64) -> i32 {
     if !res.is_null() { *res = 0; *res.add(1) = 1_000_000; }
     0
@@ -2220,6 +2596,12 @@ extern "C" { pub fn host_generic_stub() -> u64; }
 
 /// Names resolved to `host_generic_stub` so dyld fixups always succeed.
 pub const GENERIC_STUB_SYMS: &[&str] = &[
+    "_dw_ct_default_font", "_dw_ct_font_advance", "_dw_ct_font_advance_px", "_dw_ct_font_ascent", "_dw_ct_font_create", "_dw_ct_font_create_path", "_dw_ct_font_descent", "_dw_ct_font_glyph_id", "_dw_ct_font_has_glyph", "_dw_ct_font_kern", "_dw_ct_font_linegap", "_dw_ct_font_num_glyphs",
+    "_dw_ct_font_outline", "_dw_ct_font_rasterize", "_dw_ct_font_units", "_dw_fb_close", "_dw_fb_open", "_dw_fb_pread", "_dw_fb_pwrite", "_dw_input_close", "_dw_input_open", "_dw_input_read", "_dw_host_dlopen", "_dw_host_dlsym",
+    "_dw_vk_dispatch_compute", "_dw_vk_render_triangle", "_dw_ws_app_activate", "_dw_ws_app_count", "_dw_ws_app_hide", "_dw_ws_app_info", "_dw_ws_app_terminate", "_dw_ws_app_text", "_dw_ws_clipboard_change_count", "_dw_ws_clipboard_clear", "_dw_ws_clipboard_get", "_dw_ws_clipboard_set",
+    "_dw_ws_clipboard_type_at", "_dw_ws_clipboard_types", "_dw_ws_composite", "_dw_ws_cursor_kind", "_dw_ws_dialog_create", "_dw_ws_dialog_pending", "_dw_ws_dialog_pick", "_dw_ws_dialog_result", "_dw_ws_display_bounds", "_dw_ws_display_count", "_dw_ws_display_info", "_dw_ws_display_text",
+    "_dw_ws_dock_height", "_dw_ws_drag_begin", "_dw_ws_drag_drop", "_dw_ws_event_pop", "_dw_ws_hotkey_fire", "_dw_ws_hotkey_register", "_dw_ws_hotkey_unregister", "_dw_ws_ime_text", "_dw_ws_menu_add", "_dw_ws_menu_bar_height", "_dw_ws_menu_clear", "_dw_ws_menu_item_text",
+    "_dw_ws_menu_select", "_dw_ws_register_app", "_dw_ws_reset", "_dw_ws_scene_pixel", "_dw_ws_status_add_menu", "_dw_ws_status_clear_menu", "_dw_ws_status_click", "_dw_ws_status_menu_select", "_dw_ws_status_register", "_dw_ws_status_update", "_dw_ws_title_bar_height", "_dw_ws_window_close", "_dw_ws_window_create", "_dw_ws_window_focus", "_dw_ws_window_minimize", "_dw_ws_window_set_accept_drop", "_dw_ws_window_set_main", "_dw_ws_window_set_pixels", "_dw_ws_window_set_visible", "_dw_ws_window_update", "_dw_ws_window_zoom", "_dw_ws_screen_scale", "_dw_ws_window_parent",
     "_memset_pattern4", "_memset_pattern8", "_memset_pattern16",
     "__Unwind_DeleteException", "__Unwind_GetIP", "__Unwind_GetIPInfo",
     "__Unwind_GetLanguageSpecificData", "__Unwind_GetRegionStart", "__Unwind_GetDataRelBase",
@@ -2237,7 +2619,9 @@ pub const GENERIC_STUB_SYMS: &[&str] = &[
     "_mbrtowc_l", "_mbsnrtowcs_l", "_mbsrtowcs_l", "_mbtowc_l", "_mkdir", "_mmap", "_mprotect",
     "_newlocale", "_open", "_openat", "_opendir$INODE64", "_os_system_version_get_current_version",
     "_posix_spawn", "_readdir$INODE64", "_readlink", "_realpath$DARWIN_EXTSN", "_remove",
-    "_rename", "_setlocale", "_sigaction", "_sigaltstack", "_signal", "_snprintf",
+    "_rename", "_setlocale", "_setenv", "__dlopen", "__dlsym", "__dw_sleep_ns", "_sigaction",
+    "_dw_net_available", "_dw_net_test_server_start", "_dw_http_simple_get", "_dw_curl_fetch",
+    "_dw_net_socket", "_dw_net_connect", "_dw_net_send", "_dw_net_recv", "_dw_net_close", "_dw_net_dns", "_sigaltstack", "_signal", "_snprintf",
     "_snprintf_l", "_sscanf", "_sscanf_l", "_stat$INODE64", "_statvfs", "_strcoll_l",
     "_strftime_l", "_strtod", "_strtod_l", "_strtof", "_strtof_l", "_strtol", "_strtold",
     "_strtold_l", "_strtoll", "_strtoll_l", "_strtoul", "_strtoull", "_strtoull_l",

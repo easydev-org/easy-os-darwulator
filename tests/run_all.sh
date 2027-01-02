@@ -59,8 +59,12 @@ if [ -f "$HERE/easyos_qemu/run_qemu_darwin.sh" ]; then
   # Batch of Foundation probes (nscalendar/locale/datecal/extapi4/urlattr/notify/
   # swiftcast/values/codable) run in QEMU and compared with the host expectations.
   if [ -f "$HERE/easyos_qemu/run_foundation_probes.sh" ]; then
-    out="$(PROBE_TIMEOUT=120 bash "$HERE/easyos_qemu/run_foundation_probes.sh" 2>/dev/null | tail -1)"
+    NONUI="nscalendar locale datecal extapi2 extapi3 extapi4 urlattr notify swiftcast values codable notifyblock predicate collections relfmt extra enhance attach opsdep objects ops"
+    out="$(PROBE_TIMEOUT=90 bash "$HERE/easyos_qemu/run_foundation_probes.sh" $NONUI 2>/dev/null | tail -1)"
     printf '%-32s %s\n' "easyos_qemu/run_qemu_foundation_probes" "$out"
+    case "$out" in *PASS*) pass=$((pass+1));; *) fail=$((fail+1));; esac
+    out="$(PROBE_TIMEOUT=180 bash "$HERE/easyos_qemu/run_foundation_probes.sh" p22 p22b p22c p22d p27g p27h plcodable archives 2>/dev/null | tail -1)"
+    printf '%-32s %s\n' "easyos_qemu/run_qemu_foundation_probes_ui" "$out"
     case "$out" in *PASS*) pass=$((pass+1));; *) fail=$((fail+1));; esac
   fi
 fi
