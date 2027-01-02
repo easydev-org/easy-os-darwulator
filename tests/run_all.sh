@@ -67,6 +67,11 @@ if [ -f "$HERE/easyos_qemu/run_qemu_darwin.sh" ]; then
     printf '%-32s %s\n' "easyos_qemu/run_qemu_foundation_probes_ui" "$out"
     case "$out" in *PASS*) pass=$((pass+1));; *) fail=$((fail+1));; esac
   fi
+  if [ -f "$HERE/easyos_qemu/run_modern_probe.sh" ]; then
+    out="$(QEMU_TIMEOUT=150 bash "$HERE/easyos_qemu/run_modern_probe.sh" corevideo libCoreVideo.dylib 2>/dev/null | tail -1)"
+    printf '%-32s %s\n' "easyos_qemu/run_qemu_modern_corevideo" "$out"
+    case "$out" in *PASS*) pass=$((pass+1));; *) fail=$((fail+1));; esac
+  fi
 fi
 echo "summary: $pass passed, $fail failed"
 [ "$fail" -eq 0 ]

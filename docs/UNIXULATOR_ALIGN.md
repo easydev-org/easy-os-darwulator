@@ -827,3 +827,27 @@ opsdep objects ops
 p22c 输出（关键行）：`dq_async=10 ordered=true`、`dq_sem=42 wait=true timeout=true`、
 `delay=["d"] elapsed_ok=true`、`runloop=... timer=1 valid=true`、
 `threads=serialOffMain=true concurrent=true finished=true`。
+
+## 21. 第十五批：开始迁移 tests/modern/*（corevideo PASS，2027-01-02）
+
+- `printf` 格式化修正：C `printf` 的 `%d/%i/%u/%x` 按 **32-bit int** 语义（无长度修饰符时
+  截断/符号扩展 32 位，`l/ll` 才 64 位）——之前 `%d` 把 32 位无符号值当 64 位打印
+  （`startAgain=-6671` 打成 `4294960625`）。
+- `clock_gettime`：`CLOCK_REALTIME(0)` = 2026-01-01 基准 + monotonic；`CLOCK_MONOTONIC(1)` =
+  开机 ns；`gettimeofday` 同样返回真实墙钟。CVDisplayLink 在 `pthread_cond_timedwait`
+  上等待绝对时间，之前时钟为 0 导致永远等不到 → 现在 `tests/modern/corevideo`
+  （CVDisplayLink 创建/回调/启停/显示切换）输出与 host `run.sh` 期望完全一致：
+  `PHASE_QEMU_MODERN_corevideo_PASS`。
+- `run_qemu_darwin.sh`：`DW_EASYOS_EXTRA_LIBS="libCoreVideo.dylib ..."` 从
+  `tests/tier2`、`tests/ui/libs`、`tests/foundation` 拷贝额外 dylib 进 rootfs。
+- 新增 `tests/easyos_qemu/run_modern_probe.sh`（modern 流通用 QEMU runner，比对
+  `run.sh` 的 heredoc 期望）。
+- `hostlibc` 增加 `strcasecmp/strncasecmp` 与 Fortify `*_chk` 变体
+  （`__memcpy_chk/__memmove_chk/__memset_chk/__strcpy_chk/__strncpy_chk/__strcat_chk/
+  __sprintf_chk`）；`dyld` 对未实现的 `_dw_*` 宿主符号回退到通用桩
+  （`__dw_generic_fallback`），让更多 dylib 集合（Security/CoreData/CFNetwork 等）
+  能完成加载。
+- 当前仍在推进：`tests/modern/coredata` 已跑到数据持久化段但 sqlite 文件后端走宿主
+  `open/write` 系统调用（easyos 无 host FS，需改走 `dw_fs_*` 内存 FS 或移植 sqlite VFS）；
+  `tests/modern/net` CFNetwork 依赖 `_dw_http_simple_get` 真实网络（easyos QEMU 无网）；
+  `tests/modern/sys` 依赖 `_system`/`posix_spawn` 子进程。

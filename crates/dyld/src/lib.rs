@@ -348,9 +348,16 @@ impl Host for VmmHost {
         if let Some(base) = name.split('$').next() {
             if let Some(&a) = self.host_syms.get(base) { return Some(a); }
         }
+        // Darwin toolchain host helpers (`_dw_*`, implemented in the host-dev
+        // libsystem) that have no easyos implementation yet: resolve to the
+        // generic no-op stub so the dylib collection still loads.
+        if name.starts_with("_dw_") {
+            if let Some(&a) = self.host_syms.get("__dw_generic_fallback") { return Some(a); }
+        }
         None
     }
     fn read_file(&self, path: &str) -> Option<Vec<u8>> {
+        let _ = path;
         // The ring-3 server installs a reader hook (FsSession / rootfs).
         FS_READER.lock();
         let r = unsafe { FS_READER_FN };

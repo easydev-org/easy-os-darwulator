@@ -2963,3 +2963,12 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 - `qemu_darwin.ncl` env `DW_P22_OFFLINE=1`；runner 支持 UI 自动检测/带引号 heredoc/
   OFFLINE 期望/剥离 `*_TEST_DONE`。
 - 批量探针共 30 个（新增 p22 p22b p22c p22d p27g p27h plcodable archives）。
+
+
+### 第十五批迁移：tests/modern 开始（corevideo，2027-01-02）
+
+- printf 32-bit int 语义；clock_gettime REALTIME 基准 + gettimeofday 真实墙钟。
+- `DW_EASYOS_EXTRA_LIBS` + `run_modern_probe.sh`；hostlibc 加 strcasecmp/strncasecmp/Fortify
+  `*_chk`；dyld 对 `_dw_*` 回退通用桩。
+- 通过：`tests/modern/corevideo`（PHASE_QEMU_MODERN_corevideo_PASS）。
+- 待推进：coredata（sqlite 文件后端需走 dw_fs 内存 FS）、net（无网）、sys（posix_spawn/system）。

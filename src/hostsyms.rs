@@ -80,14 +80,15 @@ pub fn format_printf(fmt: &[u8], args: &[u64; 5]) -> String {
         match c {
             b'd' | b'i' | b'u' | b'x' | b'X' | b'p' => {
                 let v = if ai < 5 { args[ai] } else { 0 }; ai += 1;
+                // C printf: without a length modifier, int = 32-bit (sign-extended
+                // for %d/%i) and unsigned = 32-bit; with l/ll it is 64-bit.
                 let s = match c {
-                    b'd' | b'i' => format!("{}", v as i64),
-                    b'u' => format!("{}", v),
-                    b'x' => format!("{:x}", v),
-                    b'X' => format!("{:X}", v),
+                    b'd' | b'i' => if l >= 1 { format!("{}", v as i64) } else { format!("{}", v as i32) },
+                    b'u' => if l >= 1 { format!("{}", v) } else { format!("{}", v as u32) },
+                    b'x' => if l >= 1 { format!("{:x}", v) } else { format!("{:x}", v as u32) },
+                    b'X' => if l >= 1 { format!("{:X}", v) } else { format!("{:X}", v as u32) },
                     _ => format!("0x{:x}", v),
                 };
-                let _ = l;
                 out.push_str(&s);
             }
             b's' => {
@@ -345,6 +346,7 @@ pub fn build_host() -> SymMap {
     for (n, a) in darwulator_corefoundation::symbol_table() { m.insert(String::from(n), a as u64); }
     // soft-float Rust -> SSE guest ABI shims for CF entries taking/returning f64
     for (n, a) in crate::hostlibc::cf_abi_shims() { m.insert(String::from(n), a as u64); }
+    m.insert(String::from("__dw_generic_fallback"), crate::hostlibc::host_generic_stub as *const () as u64);
     // dw_objc_msg*/dw_objc_isKindOf/dw_objc_className/dw_objc_alloc_init are
     // exported by the objc crate with their C names; Mach-O code refers to
     // them as `_dw_objc_*` (one extra underscore) — add those aliases too.

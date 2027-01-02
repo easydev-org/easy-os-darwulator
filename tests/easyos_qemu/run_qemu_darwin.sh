@@ -111,9 +111,17 @@ if [ "${DW_EASYOS_SWIFT:-0}" = "1" ]; then
         cp "$ROOT/tests/ui/libs/$f" "$OUT/rootfs/swift_$f"
         SWIFT_FILES+=("$OUT/rootfs/swift_$f")
       done
-      # Experimental: needs a larger heap/untyped pool for the UI dylib set
-      # (~40 MiB of dylibs); currently libSwiftUI load can run the allocator out
-      # of chunks, so the UI probe runs are not part of the default gates yet.
+      # extra dylibs requested by modern-stream probes (looked up in
+      # tests/tier2, tests/ui/libs and tests/foundation)
+      for f in ${DW_EASYOS_EXTRA_LIBS:-}; do
+        src=""
+        for dir in "$ROOT/tests/tier2" "$ROOT/tests/ui/libs" "$ROOT/tests/foundation"; do
+          [ -f "$dir/$f" ] && { src="$dir/$f"; break; }
+        done
+        [ -n "$src" ] || { echo "[qemu] missing extra lib $f"; exit 1; }
+        cp "$src" "$OUT/rootfs/swift_$f"
+        SWIFT_FILES+=("$OUT/rootfs/swift_$f")
+      done
     fi
     if [ "${DW_EASYOS_FOUNDATION_APP:-0}" = "1" ]; then
       PROBE="${DW_EASYOS_PROBE:-$ROOT/tests/foundation/app.swift.macho}"

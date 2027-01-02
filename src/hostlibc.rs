@@ -483,9 +483,12 @@ pub unsafe extern "C" fn __NSGetMachExecuteHeader() -> *mut *mut u8 { &raw mut M
 // ---- time -----------------------------------------------------------------
 
 #[no_mangle]
-pub unsafe extern "C" fn clock_gettime(_clk: i32, ts: *mut i64) -> i32 {
+pub unsafe extern "C" fn clock_gettime(clk: i32, ts: *mut i64) -> i32 {
     if !ts.is_null() {
-        let ns = easyrt::clock::now_ns();
+        let mono = easyrt::clock::now_ns();
+        // CLOCK_REALTIME=0 (Darwin): epoch base 2026-01-01 + monotonic;
+        // CLOCK_MONOTONIC=1 (and others): monotonic since boot.
+        let ns = if clk == 0 { 1_767_225_600u64.wrapping_mul(1_000_000_000).wrapping_add(mono) } else { mono };
         *ts = (ns / 1_000_000_000) as i64;
         *ts.add(1) = (ns % 1_000_000_000) as i64;
     }
@@ -501,7 +504,11 @@ pub unsafe extern "C" fn clock_gettime(_clk: i32, ts: *mut i64) -> i32 {
 }
 #[no_mangle]
 pub unsafe extern "C" fn gettimeofday(tv: *mut i64, _tz: *mut i64) -> i32 {
-    if !tv.is_null() { *tv = 0; *tv.add(1) = 0; }
+    if !tv.is_null() {
+        let ns = 1_767_225_600u64.wrapping_mul(1_000_000_000).wrapping_add(easyrt::clock::now_ns());
+        *tv = (ns / 1_000_000_000) as i64;
+        *tv.add(1) = (ns % 1_000_000) as i64;
+    }
     0
 }
 #[no_mangle]
@@ -1758,6 +1765,8 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
        dw_net_free, dw_net_http_request_raw, dw_proc_run,
       
        clock_gettime_nsec_np, clock_getres, __snprintf_chk,
+       strcasecmp, strncasecmp, __memcpy_chk, __memmove_chk, __memset_chk, __strcpy_chk, __strncpy_chk,
+       __strcat_chk, __sprintf_chk,
        memset_s, os_release, os_signpost_id_make_with_pointer, os_unfair_recursive_lock_lock_with_options,
        os_unfair_recursive_lock_unlock, poll, pthread_main_np, qos_class_self, voucher_adopt, voucher_copy,
        lseek, dw_xattr_get, dw_xattr_set, dw_xattr_list, dw_xattr_remove,
@@ -2578,6 +2587,41 @@ unsafe fn cstr16_eq(a: *const u8, b: *const u8) -> bool {
 }
 #[no_mangle] pub unsafe extern "C" fn getsectdata(segname: *const u8, sectname: *const u8, size: *mut usize) -> *mut u8 {
     getsectiondata(core::ptr::null(), segname, sectname, size)
+}
+// ---- *_chk / case-insensitive string helpers (FORTIFY + CFNetwork) --------
+#[no_mangle] pub unsafe extern "C" fn strcasecmp(a: *const u8, b: *const u8) -> i32 {
+    let mut i = 0usize;
+    loop {
+        let x = tolower_ascii(*a.add(i)) as i32; let y = tolower_ascii(*b.add(i)) as i32;
+        if x != y || x == 0 { return x - y; }
+        i += 1;
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn strncasecmp(a: *const u8, b: *const u8, n: usize) -> i32 {
+    for i in 0..n {
+        let x = tolower_ascii(*a.add(i)) as i32; let y = tolower_ascii(*b.add(i)) as i32;
+        if x != y || x == 0 { return x - y; }
+    }
+    0
+}
+#[inline] fn tolower_ascii(c: u8) -> u8 { if c >= b'A' && c <= b'Z' { c + 32 } else { c } }
+#[no_mangle] pub unsafe extern "C" fn __memcpy_chk(dst: *mut u8, src: *const u8, n: usize, _dstlen: usize) -> *mut u8 { memcpy(dst, src, n) }
+#[no_mangle] pub unsafe extern "C" fn __memmove_chk(dst: *mut u8, src: *const u8, n: usize, _dstlen: usize) -> *mut u8 { memmove(dst, src, n) }
+#[no_mangle] pub unsafe extern "C" fn __memset_chk(dst: *mut u8, c: i32, n: usize, _dstlen: usize) -> *mut u8 { memset(dst, c, n) }
+#[no_mangle] pub unsafe extern "C" fn __strcpy_chk(dst: *mut u8, src: *const u8, _dstlen: usize) -> *mut u8 {
+    let mut i = 0usize; loop { let c = *src.add(i); *dst.add(i) = c; if c == 0 { break; } i += 1; } dst
+}
+#[no_mangle] pub unsafe extern "C" fn __strncpy_chk(dst: *mut u8, src: *const u8, n: usize, _dstlen: usize) -> *mut u8 {
+    for i in 0..n { let c = *src.add(i); *dst.add(i) = c; if c == 0 { for k in (i+1)..n { *dst.add(k) = 0; } break; } }
+    dst
+}
+#[no_mangle] pub unsafe extern "C" fn __strcat_chk(dst: *mut u8, src: *const u8, _dstlen: usize) -> *mut u8 {
+    let mut i = 0usize; while *dst.add(i) != 0 { i += 1; }
+    let mut j = 0usize; loop { let c = *src.add(j); *dst.add(i + j) = c; if c == 0 { break; } j += 1; } dst
+}
+#[no_mangle] pub unsafe extern "C" fn __sprintf_chk(dst: *mut u8, _flag: i32, _dstlen: usize, fmt: *const u8) -> i32 {
+    if dst.is_null() || fmt.is_null() { return 0; }
+    let mut i = 0usize; loop { let c = *fmt.add(i); *dst.add(i) = c; if c == 0 { break; } i += 1; } i as i32
 }
 #[no_mangle] pub unsafe extern "C" fn __snprintf_chk(buf: *mut u8, maxlen: usize, _flag: i32, _dstlen: usize, fmt: *const u8) -> i32 {
     snprintf(buf, maxlen, fmt)
