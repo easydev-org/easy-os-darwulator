@@ -785,6 +785,7 @@ fn utf16_len_of(utf8: &[u8]) -> usize { utf16_len(&String::from_utf8_lossy(utf8)
     let st = String::from_utf8_lossy(&b);
     st.trim().parse::<f64>().unwrap_or(0.0)
 }
+#[no_mangle] pub extern "C" fn CFStringGetDoubleValue_impl(s: *const c_void) -> u64 { CFStringGetDoubleValue(s).to_bits() }
 
 /// CFStringCreateWithFormat (no formatting; returns the literal format string).
 #[no_mangle] pub extern "C" fn dw_cfstring_literal(c: *const u8) -> *mut c_void {

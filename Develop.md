@@ -2894,3 +2894,12 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
   `global_asm!` 垫片转换参数/返回值。
 - `run_qemu_darwin.sh` 自动检测共享 kernel.elf 是否为 high-half 构建并回退干净内核。
 - `tests/run_all.sh` 新增 Foundation QEMU 门禁 → 114/114。
+
+
+### 第十批迁移：Foundation 完整 app 探针在 easyos QEMU 通过（2027-01-02）
+
+- `hostlibc.rs` 内存文件系统 `dw_fs_*`（无 host FS）。
+- corefoundation f64 入口 `*_impl` + hostlibc `cf_shim_*` asm 垫片（soft-float ↔ SSE），
+  注意垫片调用前 `sub rsp,8` 保持 16 字节对齐。
+- 墙上时钟基准 2026-01-01 + monotonic；`dw_argv(i)` 签名；ARGV[0]=darwulator-rt。
+- 门禁 `DW_EASYOS_FOUNDATION_APP=1` → `PHASE_QEMU_FOUNDATION_APP_PASS`；run_all 115/115。

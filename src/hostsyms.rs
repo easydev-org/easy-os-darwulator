@@ -343,6 +343,8 @@ pub fn build_host() -> SymMap {
     for (n, a) in crate::hostlibc::symbol_table() { m.insert(String::from(n), a as u64); }
     for (n, a) in darwulator_objc::symbol_table() { m.insert(String::from(n), a as u64); }
     for (n, a) in darwulator_corefoundation::symbol_table() { m.insert(String::from(n), a as u64); }
+    // soft-float Rust -> SSE guest ABI shims for CF entries taking/returning f64
+    for (n, a) in crate::hostlibc::cf_abi_shims() { m.insert(String::from(n), a as u64); }
     m.insert(String::from("___bzero"), crate::hostlibc::___bzero as *const () as u64);
     m.insert(String::from("__bzero"), crate::hostlibc::___bzero as *const () as u64);
     m.insert(String::from("_bzero"), crate::hostlibc::___bzero as *const () as u64);

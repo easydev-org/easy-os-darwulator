@@ -435,7 +435,7 @@ pub unsafe extern "C" fn dw_hostlibc_init_environ() {
     environ = ENV_STORAGE.as_mut_ptr();
 }
 static mut ARGC: i32 = 1;
-static mut ARGV: [*mut u8; 2] = [b"darwinserver\0".as_ptr() as *mut u8, core::ptr::null_mut()];
+static mut ARGV: [*mut u8; 2] = [b"darwulator-rt\0".as_ptr() as *mut u8, core::ptr::null_mut()];
 #[no_mangle]
 pub unsafe extern "C" fn _NSGetArgc() -> *mut i32 { &raw mut ARGC }
 #[no_mangle]
@@ -538,473 +538,575 @@ core::arch::global_asm!(
     ".text",
     ".globl fabs",
     "fabs:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_fabs",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl floor",
     "floor:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_floor",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl ceil",
     "ceil:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_ceil",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl trunc",
     "trunc:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_trunc",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl round",
     "round:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_round",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl rint",
     "rint:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_rint",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl nearbyint",
     "nearbyint:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_nearbyint",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl sqrt",
     "sqrt:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_sqrt",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl sin",
     "sin:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_sin",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl cos",
     "cos:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_cos",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl tan",
     "tan:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_tan",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl exp",
     "exp:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_exp",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl log",
     "log:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_log",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl pow",
     "pow:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "movq rsi, xmm1",
     "call soft_pow",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl atan",
     "atan:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_atan",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl atan2",
     "atan2:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "movq rsi, xmm1",
     "call soft_atan2",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl asin",
     "asin:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_asin",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl acos",
     "acos:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_acos",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl exp2",
     "exp2:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_exp2",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl log2",
     "log2:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_log2",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl log10",
     "log10:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_log10",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl cbrt",
     "cbrt:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_cbrt",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl fmod",
     "fmod:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "movq rsi, xmm1",
     "call soft_fmod",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl remainder",
     "remainder:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "movq rsi, xmm1",
     "call soft_remainder",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl fma",
     "fma:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "movq rsi, xmm1",
     "movq rdx, xmm2",
     "call soft_fma",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl sinf",
     "sinf:",
+    "sub rsp, 8",
     "movd edi, xmm0",
     "call soft_sinf",
     "movd xmm0, eax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl cosf",
     "cosf:",
+    "sub rsp, 8",
     "movd edi, xmm0",
     "call soft_cosf",
     "movd xmm0, eax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl expf",
     "expf:",
+    "sub rsp, 8",
     "movd edi, xmm0",
     "call soft_expf",
     "movd xmm0, eax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl exp2f",
     "exp2f:",
+    "sub rsp, 8",
     "movd edi, xmm0",
     "call soft_exp2f",
     "movd xmm0, eax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl logf",
     "logf:",
+    "sub rsp, 8",
     "movd edi, xmm0",
     "call soft_logf",
     "movd xmm0, eax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl log2f",
     "log2f:",
+    "sub rsp, 8",
     "movd edi, xmm0",
     "call soft_log2f",
     "movd xmm0, eax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl log10f",
     "log10f:",
+    "sub rsp, 8",
     "movd edi, xmm0",
     "call soft_log10f",
     "movd xmm0, eax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl fmodf",
     "fmodf:",
+    "sub rsp, 8",
     "movd edi, xmm0",
     "movd esi, xmm1",
     "call soft_fmodf",
     "movd xmm0, eax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl remainderf",
     "remainderf:",
+    "sub rsp, 8",
     "movd edi, xmm0",
     "movd esi, xmm1",
     "call soft_remainderf",
     "movd xmm0, eax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl fmaf",
     "fmaf:",
+    "sub rsp, 8",
     "movd edi, xmm0",
     "movd esi, xmm1",
     "movd edx, xmm2",
     "call soft_fmaf",
     "movd xmm0, eax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl sinl",
     "sinl:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_sinl",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl cosl",
     "cosl:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_cosl",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl expl",
     "expl:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_expl",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl exp2l",
     "exp2l:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_exp2l",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl logl",
     "logl:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_logl",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl log2l",
     "log2l:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_log2l",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl log10l",
     "log10l:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_log10l",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl ceill",
     "ceill:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_ceill",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl floorl",
     "floorl:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_floorl",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl truncl",
     "truncl:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_truncl",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl roundl",
     "roundl:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_roundl",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl rintl",
     "rintl:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_rintl",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl nearbyintl",
     "nearbyintl:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "call soft_nearbyintl",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl fmodl",
     "fmodl:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "movq rsi, xmm1",
     "call soft_fmodl",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl remainderl",
     "remainderl:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "movq rsi, xmm1",
     "call soft_remainderl",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 core::arch::global_asm!(
     ".text",
     ".globl fmal",
     "fmal:",
+    "sub rsp, 8",
     "movq rdi, xmm0",
     "movq rsi, xmm1",
     "movq rdx, xmm2",
     "call soft_fmal",
     "movq xmm0, rax",
+    "add rsp, 8",
     "ret",
 );
 extern "C" {
@@ -1357,7 +1459,8 @@ pub fn symbol_table() -> alloc::vec::Vec<(&'static str, usize)> {
        dw_dispatch_pump, dw_dispatch_next_ms, dw_argc, dw_argv, dw_malloc, dw_memcpy, dw_strlen, dw_getcwd,
        dw_fs_read_file, dw_fs_write_file, dw_fs_exists, dw_fs_is_dir, dw_fs_size, dw_fs_mtime, dw_fs_mode,
        dw_fs_mkdir, dw_fs_remove, dw_fs_move, dw_fs_copy, dw_fs_chdir, dw_fs_chmod, dw_fs_readlink,
-       dw_fs_listdir, dw_fs_free, dw_net_free, dw_net_http_request_raw, dw_proc_run,
+       dw_fs_listdir, dw_fs_free, dw_fs_symlink, dw_fs_readlink, dw_fs_realpath, dw_fs_symlink_stat,
+       dw_net_free, dw_net_http_request_raw, dw_proc_run,
       
        clock_gettime_nsec_np, clock_getres, __snprintf_chk,
        memset_s, os_release, os_signpost_id_make_with_pointer, os_unfair_recursive_lock_lock_with_options,
@@ -1459,7 +1562,9 @@ pub unsafe extern "C" fn ___cxa_thread_atexit_impl(f: usize, a: *mut u8, d: *mut
 #[no_mangle] pub unsafe extern "C" fn dw_dispatch_pump() -> u64 { 0 }
 #[no_mangle] pub unsafe extern "C" fn dw_dispatch_next_ms() -> i64 { -1 }
 #[no_mangle] pub unsafe extern "C" fn dw_argc() -> i32 { 1 }
-#[no_mangle] pub unsafe extern "C" fn dw_argv() -> *mut *mut u8 { &raw mut ARGV as *mut *mut u8 }
+#[no_mangle] pub unsafe extern "C" fn dw_argv(i: i32) -> *const u8 {
+    if i >= 0 && (i as usize) < ARGV.len() { ARGV[i as usize] as *const u8 } else { core::ptr::null() }
+}
 #[no_mangle] pub unsafe extern "C" fn dw_malloc(n: usize) -> *mut u8 { malloc(n) }
 #[no_mangle] pub unsafe extern "C" fn dw_memcpy(d: *mut u8, s: *const u8, n: usize) -> *mut u8 { memcpy(d, s, n) }
 #[no_mangle] pub unsafe extern "C" fn dw_strlen(s: *const u8) -> usize { strlen(s) }
@@ -1467,25 +1572,216 @@ pub unsafe extern "C" fn ___cxa_thread_atexit_impl(f: usize, a: *mut u8, d: *mut
     if buf.is_null() || n == 0 { return core::ptr::null_mut(); }
     *buf = b'/'; *buf.add(1) = 0; buf
 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_read_file(_path: *const u8, out_len: *mut usize) -> *mut u8 {
+// ---- in-memory filesystem for the Foundation host helpers (dw_fs_*) --------
+// Darwin Foundation's Swift layer calls these Rust-side helpers (`@_silgen_name`)
+// for file IO, directory listing, stat, etc.  easyos has no host filesystem
+// (the rootfs is only readable through imagefsd), so keep a small writable
+// in-memory tree keyed by absolute path.  Directories are tracked separately.
+struct MemDir { path: alloc::string::String }
+struct MemFile { path: alloc::string::String, data: alloc::vec::Vec<u8>, mode: u32, mtime: f64 }
+struct MemFs { dirs: alloc::vec::Vec<MemDir>, files: alloc::vec::Vec<MemFile>, cwd: alloc::string::String }
+static mut MEMFS: Option<MemFs> = None;
+fn memfs() -> &'static mut MemFs {
+    unsafe {
+        if MEMFS.is_none() {
+            MEMFS = Some(MemFs { dirs: alloc::vec![MemDir { path: alloc::string::String::from("/") }], files: alloc::vec::Vec::new(), cwd: alloc::string::String::from("/") });
+        }
+        MEMFS.as_mut().unwrap()
+    }
+}
+unsafe fn cstr_to_string(p: *const u8) -> Option<alloc::string::String> {
+    if p.is_null() { return None; }
+    let n = strlen(p);
+    let v = core::slice::from_raw_parts(p, n);
+    Some(alloc::string::String::from_utf8_lossy(v).into_owned())
+}
+fn fs_norm(path: &str, cwd: &str) -> alloc::string::String {
+    let mut full = alloc::string::String::new();
+    if path.starts_with('/') { full.push_str(path); } else { full.push_str(cwd); if !full.ends_with('/') { full.push('/'); } full.push_str(path); }
+    let mut parts: alloc::vec::Vec<&str> = alloc::vec::Vec::new();
+    for seg in full.split('/') {
+        if seg.is_empty() || seg == "." { continue; }
+        if seg == ".." { parts.pop(); } else { parts.push(seg); }
+    }
+    let mut out = alloc::string::String::from("/");
+    for (i, p) in parts.iter().enumerate() { if i > 0 { out.push('/'); } out.push_str(p); }
+    out
+}
+fn fs_parent(p: &str) -> &str { match p.rfind('/') { Some(0) => "/", Some(i) => &p[..i], None => "/" } }
+fn fs_is_dir(fs: &MemFs, p: &str) -> bool { fs.dirs.iter().any(|d| d.path == p) }
+fn fs_is_file(fs: &MemFs, p: &str) -> bool { fs.files.iter().any(|f| f.path == p) }
+fn fs_parent_dirs_ok(fs: &MemFs, p: &str) -> bool {
+    let mut cur = fs_parent(p);
+    loop {
+        if cur == "/" { return true; }
+        if !fs_is_dir(fs, cur) { return false; }
+        cur = fs_parent(cur);
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_read_file(path: *const u8, out_len: *mut usize) -> *mut u8 {
+    let Some(ps) = cstr_to_string(path) else { if !out_len.is_null() { *out_len = 0; } return core::ptr::null_mut(); };
+    let fs = memfs();
+    let p = fs_norm(&ps, &fs.cwd);
+    if let Some(f) = fs.files.iter().find(|f| f.path == p) {
+        let n = f.data.len();
+        let buf = malloc(n.max(1));
+        if !buf.is_null() && n > 0 { core::ptr::copy_nonoverlapping(f.data.as_ptr(), buf, n); }
+        if !out_len.is_null() { *out_len = n; }
+        return buf;
+    }
     if !out_len.is_null() { *out_len = 0; }
     core::ptr::null_mut()
 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_write_file(_p: *const u8, _d: *const u8, _l: usize) -> i32 { -1 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_exists(_p: *const u8) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_is_dir(_p: *const u8) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_size(_p: *const u8) -> i64 { -1 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_mtime(_p: *const u8) -> i64 { 0 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_mode(_p: *const u8) -> i32 { 0 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_mkdir(_p: *const u8) -> i32 { -1 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_remove(_p: *const u8) -> i32 { -1 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_move(_a: *const u8, _b: *const u8) -> i32 { -1 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_copy(_a: *const u8, _b: *const u8) -> i32 { -1 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_chdir(_p: *const u8) -> i32 { -1 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_chmod(_p: *const u8, _m: i32) -> i32 { -1 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_readlink(_p: *const u8, _b: *mut u8, _n: usize) -> i32 { -1 }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_listdir(_p: *const u8) -> *mut u8 { core::ptr::null_mut() }
-#[no_mangle] pub unsafe extern "C" fn dw_fs_free(_p: *mut u8) {}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_write_file(path: *const u8, data: *const u8, len: usize) -> i32 {
+    let Some(ps) = cstr_to_string(path) else { return -1; };
+    let fs = memfs();
+    let p = fs_norm(&ps, &fs.cwd);
+    if p == "/" { return -1; }
+    if !fs_parent_dirs_ok(fs, &p) { return -1; }
+    let bytes = if data.is_null() || len == 0 { alloc::vec::Vec::new() } else { core::slice::from_raw_parts(data, len).to_vec() };
+    if let Some(f) = fs.files.iter_mut().find(|f| f.path == p) { f.data = bytes; f.mtime = easyrt::clock::now_ns() as f64 / 1e9; }
+    else { fs.files.push(MemFile { path: p, data: bytes, mode: 0o100644, mtime: easyrt::clock::now_ns() as f64 / 1e9 }); }
+    0
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_exists(path: *const u8) -> i32 {
+    let Some(ps) = cstr_to_string(path) else { return 0; };
+    let fs = memfs();
+    let p = fs_norm(&ps, &fs.cwd);
+    if fs_is_dir(fs, &p) || fs_is_file(fs, &p) { 1 } else { 0 }
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_is_dir(path: *const u8) -> i32 {
+    let Some(ps) = cstr_to_string(path) else { return 0; };
+    let fs = memfs();
+    if fs_is_dir(fs, &fs_norm(&ps, &fs.cwd)) { 1 } else { 0 }
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_size(path: *const u8) -> i64 {
+    let Some(ps) = cstr_to_string(path) else { return -1; };
+    let fs = memfs();
+    let p = fs_norm(&ps, &fs.cwd);
+    if let Some(f) = fs.files.iter().find(|f| f.path == p) { f.data.len() as i64 }
+    else if fs_is_dir(fs, &p) { 4096 } else { -1 }
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_mtime(path: *const u8) -> f64 {
+    let Some(ps) = cstr_to_string(path) else { return -1.0; };
+    let fs = memfs();
+    let p = fs_norm(&ps, &fs.cwd);
+    if let Some(f) = fs.files.iter().find(|f| f.path == p) { f.mtime } else { -1.0 }
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_mode(path: *const u8) -> u32 {
+    let Some(ps) = cstr_to_string(path) else { return 0; };
+    let fs = memfs();
+    let p = fs_norm(&ps, &fs.cwd);
+    if let Some(f) = fs.files.iter().find(|f| f.path == p) { f.mode }
+    else if fs_is_dir(fs, &p) { 0o040755 } else { 0 }
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_mkdir(path: *const u8, recursive: i32) -> i32 {
+    let Some(ps) = cstr_to_string(path) else { return -1; };
+    let fs = memfs();
+    let p = fs_norm(&ps, &fs.cwd);
+    if p == "/" { return if fs_is_dir(fs, &p) { 0 } else { -1 }; }
+    if recursive != 0 {
+        let mut cur = alloc::string::String::from("/");
+        for seg in p.split('/') {
+            if seg.is_empty() { continue; }
+            if cur != "/" { cur.push('/'); }
+            cur.push_str(seg);
+            if !fs_is_dir(fs, &cur) {
+                if fs_is_file(fs, &cur) { return -1; }
+                fs.dirs.push(MemDir { path: cur.clone() });
+            }
+        }
+        0
+    } else {
+        if fs_is_dir(fs, &p) { return 0; }
+        if !fs_parent_dirs_ok(fs, &p) { return -1; }
+        fs.dirs.push(MemDir { path: p });
+        0
+    }
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_remove(path: *const u8) -> i32 {
+    let Some(ps) = cstr_to_string(path) else { return -1; };
+    let fs = memfs();
+    let p = fs_norm(&ps, &fs.cwd);
+    let before = fs.files.len() + fs.dirs.len();
+    let prefix = alloc::format!("{}/", p);
+    // remove file, or directory + all descendants
+    fs.files.retain(|f| f.path != p && !f.path.starts_with(&prefix));
+    fs.dirs.retain(|d| d.path != p && !d.path.starts_with(&prefix));
+    if fs.files.len() + fs.dirs.len() != before { 0 } else { -1 }
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_move(src: *const u8, dst: *const u8) -> i32 {
+    let (Some(a), Some(b)) = (cstr_to_string(src), cstr_to_string(dst)) else { return -1; };
+    let fs = memfs();
+    let pa = fs_norm(&a, &fs.cwd);
+    let pb = fs_norm(&b, &fs.cwd);
+    let mut ok = false;
+    if let Some(f) = fs.files.iter_mut().find(|f| f.path == pa) { f.path = pb.clone(); ok = true; }
+    if !ok { if let Some(d) = fs.dirs.iter_mut().find(|d| d.path == pa) { d.path = pb.clone(); ok = true; } }
+    if ok { 0 } else { -1 }
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_copy(src: *const u8, dst: *const u8) -> i32 {
+    let (Some(a), Some(b)) = (cstr_to_string(src), cstr_to_string(dst)) else { return -1; };
+    let fs = memfs();
+    let pa = fs_norm(&a, &fs.cwd);
+    let pb = fs_norm(&b, &fs.cwd);
+    if let Some(f) = fs.files.iter().find(|f| f.path == pa).map(|f| f.data.clone()) {
+        let mtime = fs.files.iter().find(|f| f.path == pa).map(|f| f.mtime).unwrap_or(0.0);
+        if let Some(ex) = fs.files.iter_mut().find(|x| x.path == pb) { ex.data = f; ex.mtime = mtime; }
+        else { fs.files.push(MemFile { path: pb, data: f, mode: 0o100644, mtime }); }
+        0
+    } else { -1 }
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_chdir(path: *const u8) -> i32 {
+    let Some(ps) = cstr_to_string(path) else { return -1; };
+    let fs = memfs();
+    let p = fs_norm(&ps, &fs.cwd);
+    if fs_is_dir(fs, &p) { fs.cwd = p; 0 } else { -1 }
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_chmod(path: *const u8, mode: u32) -> i32 {
+    let Some(ps) = cstr_to_string(path) else { return -1; };
+    let fs = memfs();
+    let p = fs_norm(&ps, &fs.cwd);
+    if let Some(f) = fs.files.iter_mut().find(|f| f.path == p) { f.mode = (f.mode & 0o170000) | (mode & 0o7777); 0 } else { -1 }
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_symlink(_target: *const u8, _linkpath: *const u8) -> i32 { -1 }
+#[no_mangle] pub unsafe extern "C" fn dw_fs_readlink(path: *const u8, out_len: *mut usize) -> *mut u8 {
+    let _ = path; if !out_len.is_null() { *out_len = 0; } core::ptr::null_mut()
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_realpath(path: *const u8, out_len: *mut usize) -> *mut u8 {
+    let Some(ps) = cstr_to_string(path) else { if !out_len.is_null() { *out_len = 0; } return core::ptr::null_mut(); };
+    let fs = memfs();
+    let p = fs_norm(&ps, &fs.cwd);
+    let n = p.len();
+    let buf = malloc(n + 1);
+    if !buf.is_null() { core::ptr::copy_nonoverlapping(p.as_ptr(), buf, n); *buf.add(n) = 0; }
+    if !out_len.is_null() { *out_len = n; }
+    buf
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_symlink_stat(_path: *const u8) -> i32 { 0 }
+/// List directory entries (newline separated) into a malloc'd buffer.
+#[no_mangle] pub unsafe extern "C" fn dw_fs_listdir(path: *const u8, out_len: *mut usize) -> *mut u8 {
+    let Some(ps) = cstr_to_string(path) else { if !out_len.is_null() { *out_len = 0; } return core::ptr::null_mut(); };
+    let fs = memfs();
+    let p = fs_norm(&ps, &fs.cwd);
+    if !fs_is_dir(fs, &p) { if !out_len.is_null() { *out_len = 0; } return core::ptr::null_mut(); }
+    let mut out: alloc::vec::Vec<u8> = alloc::vec::Vec::new();
+    for d in &fs.dirs {
+        if d.path != p && fs_parent(&d.path) == p && d.path != "/" {
+            if let Some(name) = d.path.rsplit('/').next() { out.extend_from_slice(name.as_bytes()); out.push(b'\n'); }
+        }
+    }
+    for f in &fs.files {
+        if fs_parent(&f.path) == p {
+            if let Some(name) = f.path.rsplit('/').next() { out.extend_from_slice(name.as_bytes()); out.push(b'\n'); }
+        }
+    }
+    let n = out.len();
+    let buf = malloc(n.max(1));
+    if !buf.is_null() && n > 0 { core::ptr::copy_nonoverlapping(out.as_ptr(), buf, n); }
+    if !out_len.is_null() { *out_len = n; }
+    buf
+}
+#[no_mangle] pub unsafe extern "C" fn dw_fs_free(p: *mut u8) { free(p); }
 #[no_mangle] pub unsafe extern "C" fn dw_net_free(_p: *mut u8) {}
 #[no_mangle] pub unsafe extern "C" fn dw_net_http_request_raw(_a: *const u8, _b: usize, _c: *const u8, _d: usize, _e: *mut usize) -> *mut u8 { core::ptr::null_mut() }
 #[no_mangle] pub unsafe extern "C" fn dw_proc_run(_a: *const u8, _b: *const u8, _c: *mut u8) -> i32 { -1 }
@@ -1524,7 +1820,7 @@ fn dw_civil_from_days(z0: i64) -> (i64, i64, i64) {
 #[no_mangle] pub unsafe extern "C" fn dw_time_interval_since_1970_impl() -> u64 {
     // Seconds since 1970-01-01 from the easyrt monotonic clock (boot time is
     // close enough for the Foundation smoke tests; no RTC exposed yet).
-    (easyrt::clock::now_ns() as f64 / 1e9).to_bits()
+    (1_767_225_600.0 + easyrt::clock::now_ns() as f64 / 1e9).to_bits()
 }
 core::arch::global_asm!(
     ".text",
@@ -1536,12 +1832,16 @@ core::arch::global_asm!(
     "movsxd rcx, ecx",
     "movsxd r8, r8d",
     "movsxd r9, r9d",
+    "sub rsp, 8",
     "call dw_epoch_from_civil_impl",
+    "add rsp, 8",
     "movq xmm0, rax",
     "ret",
     ".globl dw_time_interval_since_1970",
     "dw_time_interval_since_1970:",
+    "sub rsp, 8",
     "call dw_time_interval_since_1970_impl",
+    "add rsp, 8",
     "movq xmm0, rax",
     "ret",
 );
@@ -1575,6 +1875,137 @@ core::arch::global_asm!(
     *out.add(5) = (rem % 60) as i32;
     *out.add(6) = wd as i32;
 }
+// ---- CoreFoundation ABI shims (soft-float Rust <-> SSE guests) -------------
+// The corefoundation crate is compiled with the same soft-float ABI, so any
+// CF entry that takes or returns f64 also needs a small translation shim when
+// called by the Mach-O guest.  Each shim calls the Rust impl (declared extern)
+// after moving xmmN arguments into integer registers and the result back.
+extern "C" {
+    fn CFAbsoluteTimeGetCurrent_impl() -> u64;
+    fn CFDateCreate_impl(alloc: *const u8, t_bits: u64) -> *mut u8;
+    fn CFDateGetAbsoluteTime_impl(d: *const u8) -> u64;
+    fn CFDateGetTimeIntervalSinceDate_impl(a: *const u8, b: *const u8) -> u64;
+    fn CFRunLoopTimerSetNextFireDate_impl(t: *const u8, fire_bits: u64);
+    fn CFRunLoopRunInMode_impl(mode: *const u8, seconds_bits: u64, after: u8) -> i32;
+    fn dw_cf_add_timer_impl(seconds_bits: u64, callout: usize, info: *mut u8);
+    fn CFRunLoopTimerSetTolerance_impl(t: *const u8, tol_bits: u64);
+    fn CFRunLoopTimerGetInterval_impl(t: *const u8) -> u64;
+    fn CFRunLoopTimerGetNextFireDate_impl(t: *const u8) -> u64;
+    fn CFStringGetDoubleValue_impl(s: *const u8) -> u64;
+}
+core::arch::global_asm!(
+    ".text",
+    ".globl cf_shim_CFAbsoluteTimeGetCurrent",
+    "cf_shim_CFAbsoluteTimeGetCurrent:",
+    "sub rsp, 8",
+    "call CFAbsoluteTimeGetCurrent_impl",
+    "movq xmm0, rax",
+    "add rsp, 8",
+    "ret",
+    ".globl cf_shim_CFDateCreate",
+    "cf_shim_CFDateCreate:",
+    "movq rsi, xmm0",
+    "sub rsp, 8",
+    "call CFDateCreate_impl",
+    "add rsp, 8",
+    "ret",
+    ".globl cf_shim_CFDateGetAbsoluteTime",
+    "cf_shim_CFDateGetAbsoluteTime:",
+    "sub rsp, 8",
+    "call CFDateGetAbsoluteTime_impl",
+    "movq xmm0, rax",
+    "add rsp, 8",
+    "ret",
+    ".globl cf_shim_CFDateGetTimeIntervalSinceDate",
+    "cf_shim_CFDateGetTimeIntervalSinceDate:",
+    "sub rsp, 8",
+    "call CFDateGetTimeIntervalSinceDate_impl",
+    "movq xmm0, rax",
+    "add rsp, 8",
+    "ret",
+    ".globl cf_shim_CFRunLoopTimerSetNextFireDate",
+    "cf_shim_CFRunLoopTimerSetNextFireDate:",
+    "movq rsi, xmm0",
+    "sub rsp, 8",
+    "call CFRunLoopTimerSetNextFireDate_impl",
+    "add rsp, 8",
+    "ret",
+    ".globl cf_shim_CFRunLoopRunInMode",
+    "cf_shim_CFRunLoopRunInMode:",
+    "mov rdx, rsi",
+    "movq rsi, xmm0",
+    "sub rsp, 8",
+    "call CFRunLoopRunInMode_impl",
+    "add rsp, 8",
+    "ret",
+    ".globl cf_shim_dw_cf_add_timer",
+    "cf_shim_dw_cf_add_timer:",
+    "mov rdx, rsi",
+    "mov rsi, rdi",
+    "movq rdi, xmm0",
+    "sub rsp, 8",
+    "call dw_cf_add_timer_impl",
+    "add rsp, 8",
+    "ret",
+    ".globl cf_shim_CFRunLoopTimerSetTolerance",
+    "cf_shim_CFRunLoopTimerSetTolerance:",
+    "movq rsi, xmm0",
+    "sub rsp, 8",
+    "call CFRunLoopTimerSetTolerance_impl",
+    "add rsp, 8",
+    "ret",
+    ".globl cf_shim_CFRunLoopTimerGetInterval",
+    "cf_shim_CFRunLoopTimerGetInterval:",
+    "sub rsp, 8",
+    "call CFRunLoopTimerGetInterval_impl",
+    "movq xmm0, rax",
+    "add rsp, 8",
+    "ret",
+    ".globl cf_shim_CFRunLoopTimerGetNextFireDate",
+    "cf_shim_CFRunLoopTimerGetNextFireDate:",
+    "sub rsp, 8",
+    "call CFRunLoopTimerGetNextFireDate_impl",
+    "movq xmm0, rax",
+    "add rsp, 8",
+    "ret",
+    ".globl cf_shim_CFStringGetDoubleValue",
+    "cf_shim_CFStringGetDoubleValue:",
+    "sub rsp, 8",
+    "call CFStringGetDoubleValue_impl",
+    "movq xmm0, rax",
+    "add rsp, 8",
+    "ret",
+);
+extern "C" {
+    fn cf_shim_CFAbsoluteTimeGetCurrent();
+    fn cf_shim_CFDateCreate();
+    fn cf_shim_CFDateGetAbsoluteTime();
+    fn cf_shim_CFDateGetTimeIntervalSinceDate();
+    fn cf_shim_CFRunLoopTimerSetNextFireDate();
+    fn cf_shim_CFRunLoopRunInMode();
+    fn cf_shim_dw_cf_add_timer();
+    fn cf_shim_CFRunLoopTimerSetTolerance();
+    fn cf_shim_CFRunLoopTimerGetInterval();
+    fn cf_shim_CFRunLoopTimerGetNextFireDate();
+    fn cf_shim_CFStringGetDoubleValue();
+}
+/// Map of CF symbol names to their ABI shims (overrides in build_host).
+pub fn cf_abi_shims() -> alloc::vec::Vec<(&'static str, usize)> {
+    alloc::vec![
+        ("_CFAbsoluteTimeGetCurrent", cf_shim_CFAbsoluteTimeGetCurrent as *const () as usize),
+        ("_CFDateCreate", cf_shim_CFDateCreate as *const () as usize),
+        ("_CFDateGetAbsoluteTime", cf_shim_CFDateGetAbsoluteTime as *const () as usize),
+        ("_CFDateGetTimeIntervalSinceDate", cf_shim_CFDateGetTimeIntervalSinceDate as *const () as usize),
+        ("_CFRunLoopTimerSetNextFireDate", cf_shim_CFRunLoopTimerSetNextFireDate as *const () as usize),
+        ("_CFRunLoopRunInMode", cf_shim_CFRunLoopRunInMode as *const () as usize),
+        ("_dw_cf_add_timer", cf_shim_dw_cf_add_timer as *const () as usize),
+        ("_CFRunLoopTimerSetTolerance", cf_shim_CFRunLoopTimerSetTolerance as *const () as usize),
+        ("_CFRunLoopTimerGetInterval", cf_shim_CFRunLoopTimerGetInterval as *const () as usize),
+        ("_CFRunLoopTimerGetNextFireDate", cf_shim_CFRunLoopTimerGetNextFireDate as *const () as usize),
+        ("_CFStringGetDoubleValue", cf_shim_CFStringGetDoubleValue as *const () as usize),
+    ]
+}
+
 #[no_mangle] pub unsafe extern "C" fn clock_gettime_nsec_np(_clk: i32) -> u64 { 0 }
 #[no_mangle] pub unsafe extern "C" fn clock_getres(_clk: i32, res: *mut i64) -> i32 {
     if !res.is_null() { *res = 0; *res.add(1) = 1_000_000; }

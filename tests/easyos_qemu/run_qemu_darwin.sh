@@ -108,7 +108,11 @@ if [ "${DW_EASYOS_SWIFT:-0}" = "1" ]; then
     done
     cp "$ROOT/tests/foundation/libObjectiveC.dylib" "$OUT/rootfs/swift_libObjectiveC.dylib"
     SWIFT_FILES+=("$OUT/rootfs/swift_libObjectiveC.dylib")
-    PROBE="${DW_EASYOS_PROBE:-$ROOT/tests/foundation/headers/app.swift.macho}"
+    if [ "${DW_EASYOS_FOUNDATION_APP:-0}" = "1" ]; then
+      PROBE="${DW_EASYOS_PROBE:-$ROOT/tests/foundation/app.swift.macho}"
+    else
+      PROBE="${DW_EASYOS_PROBE:-$ROOT/tests/foundation/headers/app.swift.macho}"
+    fi
     cp "$PROBE" "$OUT/rootfs/print.swift.macho"
     SWIFT_FILES+=("$OUT/rootfs/print.swift.macho")
   else
@@ -167,6 +171,26 @@ timeout "${QEMU_TIMEOUT:-30}" qemu-system-x86_64 \
 tr -d '\000' < "$OUT/serial.log" | grep -aE "darwinserver|DARWIN|macho|sel4|\[init\]|\[imagefsd\]" | sed 's/^/[serial] /' || true
 if [ "${DW_EASYOS_SWIFT:-0}" = "1" ]; then
   tr -d '\000' < "$OUT/serial.log" | grep -aE "swift|darwin-lator|hello|hdr|DARWIN" | sed 's/^/[serial] /' || true
+  if [ "${DW_EASYOS_FOUNDATION:-0}" = "1" ] && [ "${DW_EASYOS_FOUNDATION_APP:-0}" = "1" ]; then
+    tr -d '\000' < "$OUT/serial.log" | sed -n '/^app=42$/,/^class=NSJSONSerialization$/p' > "$OUT/app_probe.out" || true
+    if grep -aq "DARWINSERVER_EASYOS_OK" "$OUT/serial.log" \
+       && grep -aq "DARWIN_LATOR_OK" "$OUT/serial.log" \
+       && grep -aq "swift selftest ok" "$OUT/serial.log" \
+       && grep -aq "^app=42$" "$OUT/app_probe.out" \
+       && grep -aq "^fs=1 1 file io works 13 1 second hello.txt dir=1 exists=1$" "$OUT/app_probe.out" \
+       && grep -aq "^json=darw 7 3 2.5 nested=1$" "$OUT/app_probe.out" \
+       && grep -aq "^ud=1 1 alice 42$" "$OUT/app_probe.out" \
+       && grep -aq "^loop=true timer=1 tick=true$" "$OUT/app_probe.out" \
+       && grep -aq "^bundle=/ true$" "$OUT/app_probe.out" \
+       && grep -aq "^nf=1234 77$" "$OUT/app_probe.out" \
+       && grep -aq "^class=NSJSONSerialization$" "$OUT/app_probe.out" \
+       && [ "$(wc -l < "$OUT/app_probe.out")" -ge 38 ] \
+       && ! grep -aq "DARWINSERVER_EASYOS_FAIL" "$OUT/serial.log" \
+       && ! grep -aq "DARWIN_LATOR_FAIL" "$OUT/serial.log"; then
+      echo "PHASE_QEMU_FOUNDATION_APP_PASS"; exit 0
+    fi
+    echo "PHASE_QEMU_FOUNDATION_APP_FAIL"; exit 1
+  fi
   if [ "${DW_EASYOS_FOUNDATION:-0}" = "1" ]; then
     if grep -aq "DARWINSERVER_EASYOS_OK" "$OUT/serial.log" \
        && grep -aq "DARWIN_LATOR_OK" "$OUT/serial.log" \

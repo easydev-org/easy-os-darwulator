@@ -42,6 +42,10 @@ if [ -x "$HERE/easyos_qemu/run_qemu_darwin.sh" ] || [ -f "$HERE/easyos_qemu/run_
   out="$(bash "$HERE/easyos_qemu/run_qemu_darwin.sh" 2>/dev/null | tail -1)"
   printf '%-32s %s\n' "easyos_qemu/run_qemu_darwin" "$out"
   case "$out" in *PASS*) pass=$((pass+1));; *) fail=$((fail+1));; esac
+  # full Foundation app probe (fs/json/runloop/timer/set/uuid/bundle/...)
+  out="$(DW_EASYOS_SWIFT=1 DW_EASYOS_FOUNDATION=1 DW_EASYOS_FOUNDATION_APP=1 QEMU_TIMEOUT=90 QEMU_OUT="${TMPDIR:-/tmp}/dw_qemu_fapp" bash "$HERE/easyos_qemu/run_qemu_darwin.sh" 2>/dev/null | tail -1)"
+  printf '%-32s %s\n' "easyos_qemu/run_qemu_darwin_foundation_app" "$out"
+  case "$out" in *PASS*) pass=$((pass+1));; *) fail=$((fail+1));; esac
 fi
 # easyos QEMU Swift gate: real libswiftCore + print.swift.macho in-process
 if [ -f "$HERE/easyos_qemu/run_qemu_darwin.sh" ]; then

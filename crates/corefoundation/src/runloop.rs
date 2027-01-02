@@ -38,8 +38,10 @@ mod time_impl {
     impl<'a, T> core::ops::DerefMut for Guard<'a, T> { fn deref_mut(&mut self) -> &mut T { unsafe { &mut *self.0.1.get() } } }
     impl<'a, T> Drop for Guard<'a, T> { fn drop(&mut self) { self.0.0.store(false, Ordering::Release); } }
     pub fn now_unix() -> f64 {
+        // easyos exposes no RTC: use a fixed epoch base (2026-01-01T00:00:00Z)
+        // plus the monotonic clock so relative comparisons work.
         let ns = easyrt::clock::now_ns();
-        ns as f64 / 1e9
+        1_767_225_600.0 + ns as f64 / 1e9
     }
     pub fn sleep_secs(d: f64) { if d > 0.0 { let _ = d; unsafe { easyrt::syscall_raw(easyrt::SYS_YIELD, 0, 0, [0; 4], 0, 0); } } }
 }
@@ -69,6 +71,21 @@ const CF_EPOCH_OFFSET: f64 = 978_307_200.0;
 #[no_mangle] pub extern "C" fn CFDateGetTimeIntervalSinceDate(a: *const c_void, b: *const c_void) -> f64 {
     CFDateGetAbsoluteTime(a) - CFDateGetAbsoluteTime(b)
 }
+
+// ---- soft-float ABI wrappers for the guest (SSE) cf symbols ---------------
+// The easyos x86_64-unknown-none Rust target passes f64 in integer registers
+// / returns it in rax; the asm shims in darwinserver's hostlibc translate
+// xmm0 <-> rax and call these `*_impl` entry points with the f64 bits as u64.
+#[no_mangle] pub extern "C" fn CFAbsoluteTimeGetCurrent_impl() -> u64 { CFAbsoluteTimeGetCurrent().to_bits() }
+#[no_mangle] pub extern "C" fn CFDateCreate_impl(alloc: *const c_void, t_bits: u64) -> *mut c_void { CFDateCreate(alloc, f64::from_bits(t_bits)) }
+#[no_mangle] pub extern "C" fn CFDateGetAbsoluteTime_impl(d: *const c_void) -> u64 { CFDateGetAbsoluteTime(d).to_bits() }
+#[no_mangle] pub extern "C" fn CFDateGetTimeIntervalSinceDate_impl(a: *const c_void, b: *const c_void) -> u64 { CFDateGetTimeIntervalSinceDate(a, b).to_bits() }
+#[no_mangle] pub extern "C" fn CFRunLoopTimerSetNextFireDate_impl(t: *const c_void, fire_bits: u64) { CFRunLoopTimerSetNextFireDate(t, f64::from_bits(fire_bits)); }
+#[no_mangle] pub extern "C" fn CFRunLoopRunInMode_impl(mode: *const c_void, seconds_bits: u64, after: u8) -> i32 { CFRunLoopRunInMode(mode, f64::from_bits(seconds_bits), after) }
+#[no_mangle] pub extern "C" fn dw_cf_add_timer_impl(seconds_bits: u64, callout: usize, info: *mut c_void) { dw_cf_add_timer(f64::from_bits(seconds_bits), callout, info); }
+#[no_mangle] pub extern "C" fn CFRunLoopTimerSetTolerance_impl(t: *const c_void, tol_bits: u64) { CFRunLoopTimerSetTolerance(t, f64::from_bits(tol_bits)); }
+#[no_mangle] pub extern "C" fn CFRunLoopTimerGetInterval_impl(t: *const c_void) -> u64 { CFRunLoopTimerGetInterval(t).to_bits() }
+#[no_mangle] pub extern "C" fn CFRunLoopTimerGetNextFireDate_impl(t: *const c_void) -> u64 { CFRunLoopTimerGetNextFireDate(t).to_bits() }
 
 // ---- run loop ------------------------------------------------------------
 

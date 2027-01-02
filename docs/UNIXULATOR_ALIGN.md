@@ -620,3 +620,45 @@ PHASE_QEMU_FOUNDATION_PASS
    （由 HEAD 干净导出 + `build.sh` 编译，1425624 bytes）或 `tests/easyos_qemu/kernel.elf`。
 7. **门禁**：`tests/run_all.sh` 新增 `easyos_qemu/run_qemu_darwin_foundation`
    （`DW_EASYOS_SWIFT=1 DW_EASYOS_FOUNDATION=1`），全量 **114 passed, 0 failed**。
+
+## 15. 第十批：Foundation 完整 app 探针（tests/foundation/app.swift.macho）在 QEMU 通过（2027-01-02）
+
+`tests/foundation/app.swift.macho`（完整 Foundation 程序，38 行输出）在 QEMU easyos
+darwinserver 内逐行匹配 host 版输出（`PHASE_QEMU_FOUNDATION_APP_PASS`）：
+
+```
+app=42 / s=via Foundation module len=21 / num=-42 dbl=2.5 isf=0 / arr=2 ... /
+dict=2 answer=42 ... / data=4 ok=true / url=... /
+fs=1 1 file io works 13 1 second hello.txt dir=1 exists=1 /
+time=true cmp=1 t42=42.0 / proc=true args=true name=true / removed=1 gone=true /
+json=darw 7 3 2.5 nested=1 / jsonOut=true true / null=true / err=7 com.example /
+fmt=1970-01-01 00:00:00 / fh=abcd-efghij off=10 / ud=1 1 alice 42 / note=1 /
+loop=true timer=1 tick=true / marr=1 5 / set=2 has=1 / uuid=36 true / ip=3 3 9 /
+bundle=/ true / date=1002.5 ... / urlv=... / thread=1 / except=NSException /
+charset=1 0 / nf=1234 77 / class=NSJSONSerialization
+```
+
+### 新增/修复
+
+1. **内存文件系统 `dw_fs_*`**（`hostlibc.rs`）：easyos 无 host FS，按路径在
+   `MEMFS` 里维护目录表 + 文件表（`mkdir`/`write_file`/`read_file`/`listdir`/
+   `remove`（递归）/`exists`/`is_dir`/`size`/`mtime`/`mode`/`copy`/`move`/
+   `realpath`/`chdir`/`chmod`/`symlink` 等），`dw_fs_free` 走 `free`。
+2. **CoreFoundation f64 ABI 垫片**：`CFAbsoluteTimeGetCurrent`、`CFDateCreate`、
+   `CFDateGetAbsoluteTime`、`CFDateGetTimeIntervalSinceDate`、
+   `CFRunLoopTimerSetNextFireDate`、`CFRunLoopRunInMode`、`dw_cf_add_timer`、
+   `CFRunLoopTimerSetTolerance/GetInterval/GetNextFireDate`、`CFStringGetDoubleValue`
+   在 corefoundation crate 里改为 `*_impl`（soft-float ABI）+ hostlibc 的
+   `cf_shim_*` asm 垫片（SSE xmm0 ↔ 整数寄存器/rax），经 `cf_abi_shims()` 覆盖进
+   `build_host()`。修复了 NSTimer/runloop 路径 `movaps` 栈对齐 `#GP`（0x369313）。
+3. **asm 垫片栈对齐**：调用 Rust `*_impl` 之前 `sub rsp, 8`、返回前 `add rsp, 8`，
+   保证 SysV 调用点 rsp 16 字节对齐（否则 callee 用 `movaps` 写栈会 #GP）。
+4. **墙上时钟**：easyos 无 RTC，`CFAbsoluteTimeGetCurrent` /
+   `dw_time_interval_since_1970` 用固定基准 `2026-01-01T00:00:00Z` + monotonic
+   easyrt clock（`cmp=1`、`time=true` 依此成立）。
+5. `dw_argv(i)` 签名修正为取第 i 个参数指针；`ARGV[0] = "darwulator-rt"` 使
+   `NSProcessInfo.processName` 检查（`name=true`）通过。
+6. 门禁：`run_qemu_darwin.sh` 增加 `DW_EASYOS_FOUNDATION_APP=1`（probe 默认
+   `tests/foundation/app.swift.macho`，断言 38 行关键输出，输出
+   `PHASE_QEMU_FOUNDATION_APP_PASS`）；`run_all` 新增
+   `easyos_qemu/run_qemu_darwin_foundation_app` → **115 passed, 0 failed**。
