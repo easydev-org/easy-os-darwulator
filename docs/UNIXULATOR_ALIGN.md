@@ -765,3 +765,20 @@ opsdep ops
   改为：`dst > src && dst < src+n` 时 `std; lea src+n-1; lea dst+n-1; rep movsb; cld`，
   否则正向拷贝。`objects` 探针通过，批量 Foundation QEMU 探针 **21 个全 PASS**
   （`run_foundation_probes.sh` 默认列表加入 objects）；`run_all` 116/116。
+
+### UI 依赖探针实验记录（2027-01-02，p22 等）
+
+尝试过的配置（均失败在 UI dylib 集合的 `map __LINKEDIT` 或 Swift 侧分配）：
+
+- 默认 96 MiB 堆 + untyped(27, 26)：加载 libSwiftUI 前 OOM（alloc.rs:699）。
+- `qemu_darwin.ncl` 加 untyped bits=28、`abi.rs` 预增长 160 MiB、mem_slot/pt_slot
+  改到 startup 槽 7/6 并提高 QEMU 内存：`map __LINKEDIT at 0x13007cb000 len
+  0x4c3220 failed`（`create_any` 未报失败 → 是 VSpace 映射/页表或 CNode 槽位耗尽）。
+- 预增长降到 24–48 MiB 反而更早 OOM（后续按需增长依赖 `memd` 池；
+  memd pool_bits=29 需要 QEMU 内存 ≥2G，默认 1G 会 `untyped retype failed for
+  memd`）。
+- 恢复默认（96 MiB 预增长 + pool_bits=28 + QEMU_MEM 2G/3G）：C 探针、
+  print.swift.macho、Foundation headers/app、21 个 Foundation 探针全部 PASS。
+
+后续方向：给 UI dylib 集合单独做低内存 pre-grow / 提高 memd 池 + QEMU 内存并
+释放无用页（或分两次加载），或让 Vmm 在大 dylib 上不预清零全部页。

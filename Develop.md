@@ -2943,3 +2943,10 @@ dfb7778 P28.9 text weight axis + Apple text style widths + layout fixes + handof
 
 - hostlibc memmove 改为重叠安全（dst>src 时反向拷贝），修复 NSMutableOrderedSet
   insertObject/removeObjectAtIndex 的数组移动；objects 探针 PASS，批量 21 个。
+
+
+### UI 依赖探针实验（2027-01-02）
+
+- 见 docs/UNIXULATOR_ALIGN.md「UI 依赖探针实验记录」：160 MiB 堆 + 256 MiB
+  untyped 时在 map __LINKEDIT 失败；24–48 MiB 预增长会 OOM。默认配置
+  （96 MiB 预增长、pool_bits=28）下 21 探针 + Foundation headers/app 全 PASS。
