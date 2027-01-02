@@ -552,3 +552,11 @@ TypeLookup）失败，`NSArray.addString:` → `registerCFWrapper` →
 demangler 的符号解析闭包（`ResolveToDemanglingForContext` /
 `ResolveAsSymbolicReference`）或 `swift_getGenericMetadata` 缓存路径入手，
 对比 host 版 `crates/libsystem` 提供了哪些 easyos 侧仍是桩的符号。
+
+### 第八批补记 3：__cxa_guard_release 修复（2027-01-02）
+
+- `hostlibc::__cxa_guard_release` 之前是空实现，`__cxa_guard_acquire` 只看低字节是否
+  已置 1，导致静态初始化器（`__cxa_guard_acquire/release` 保护）在每次调用时重复执行。
+  修复为 `*g |= 1`。C 探针 / print.swift.macho / host 回归均保持 PASS。
+- Foundation headers 探针仍停在 `swift_getTypeByMangledNameInContext2` 对全新泛型
+  类型 `SDySuSo8NSObjectCG` 返回 0（demangle/TypeDecoder 路径），下一步继续排查。

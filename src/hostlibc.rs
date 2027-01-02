@@ -519,7 +519,9 @@ pub unsafe extern "C" fn sleep(_s: u32) -> u32 { 0 }
     // completed (low byte != 0) return 0 (skip the initializer).
     if !g.is_null() && (*g & 0xff) != 0 { 0 } else { 1 }
 }
-#[no_mangle] pub unsafe extern "C" fn __cxa_guard_release(_g: *mut u64) {}
+#[no_mangle] pub unsafe extern "C" fn __cxa_guard_release(g: *mut u64) {
+    if !g.is_null() { *g |= 1; }
+}
 #[no_mangle] pub unsafe extern "C" fn __cxa_guard_abort(_g: *mut u64) {}
 #[no_mangle] pub unsafe extern "C" fn __cxa_pure_virtual() -> ! { e::exit(134) }
 #[no_mangle] pub unsafe extern "C" fn __gxx_personality_v0() -> i32 { 0 }
